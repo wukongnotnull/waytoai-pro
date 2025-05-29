@@ -13,12 +13,19 @@
 ## 📁 项目结构
 
 ```
-trae-pro/
+waytoai-pro/
 ├── index.html          # 主页面文件
 ├── styles.css          # 样式文件
 ├── script.js           # JavaScript功能文件
+├── build.js            # 构建脚本
+├── package.json        # 项目配置和依赖
+├── package-lock.json   # 依赖锁定文件
+├── .gitignore          # Git忽略规则
+├── image/              # 图片资源目录
+│   └── weixin-pa.jpg   # 微信公众号二维码
+├── dist/               # 构建输出目录（生产版本）
 ├── README.md           # 项目说明文档
-└── test.txt            # 测试文件
+└── 部署指南.md         # 部署指南文档
 ```
 
 ## 🎨 设计特点
@@ -35,6 +42,8 @@ trae-pro/
 4. **产品介绍** - 详细的产品功能展示
 5. **联系表单** - 带验证的交互式表单
 6. **滚动动画** - 元素进入视口时的动画效果
+7. **社交媒体集成** - 微信公众号、抖音、小红书等社交平台链接
+8. **二维码模态框** - 微信公众号关注二维码弹窗
 
 ## 🛠️ 技术栈
 
@@ -77,8 +86,9 @@ trae-pro/
 - 地址、电话、邮箱
 
 ### 7. 页脚
-- 版权信息
-- 社交媒体链接
+- 备案信息（苏公网安备、苏ICP备）
+- 社交媒体链接（微信公众号、抖音、小红书、B站、GitHub、YouTube、知乎、Twitter）
+- 微信公众号二维码模态框
 
 ## 🎯 交互功能
 
@@ -104,24 +114,43 @@ trae-pro/
 
 ## 🚀 快速开始
 
-1. **直接打开**
+### 开发环境
+
+1. **安装依赖**
+   ```bash
+   npm install
+   ```
+
+2. **启动开发服务器**
+   ```bash
+   npm run dev
+   ```
+   访问 `http://localhost:8000` 查看网站
+
+3. **直接打开**
    ```bash
    # 在浏览器中打开 index.html
    open index.html
    ```
 
-2. **本地服务器运行**
-   ```bash
-   # 使用Python启动本地服务器
-   python -m http.server 8000
-   
-   # 或使用Node.js
-   npx http-server
-   ```
+### 生产构建
 
-3. **访问网站**
-   - 直接打开: 双击 `index.html` 文件
-   - 本地服务器: 访问 `http://localhost:8000`
+1. **构建项目**
+   ```bash
+   npm run build
+   ```
+   构建后的文件将生成在 `dist/` 目录
+
+2. **预览构建结果**
+   ```bash
+   npm run preview
+   ```
+   访问 `http://localhost:8080` 预览生产版本
+
+### 部署
+
+- **快速部署**: 将 `dist/` 目录上传到服务器
+- **详细说明**: 查看 `部署指南.md` 文件
 
 ## 📱 响应式设计
 
@@ -155,12 +184,46 @@ trae-pro/
 2. 在 `styles.css` 中添加对应样式
 3. 在 `index.html` 中添加HTML结构
 
+## 🔧 构建优化
+
+项目支持自动化构建和优化：
+
+- **CSS压缩** - 使用 clean-css-cli 压缩样式文件
+- **JavaScript压缩** - 使用 terser 压缩脚本文件
+- **HTML优化** - 自动更新资源引用路径
+- **资源整理** - 自动复制必要的静态资源
+
+构建后的文件大小：
+- `styles.min.css`: ~8.88 KB
+- `script.min.js`: ~8.24 KB
+- `index.html`: ~31.52 KB
+
+## 🌐 部署选项
+
+### 推荐平台
+- **Vercel** (免费，推荐)
+- **Netlify** (免费，推荐)
+- **GitHub Pages** (免费)
+- **阿里云OSS** (国内CDN)
+- **腾讯云COS** (国内CDN)
+
+### 服务器要求
+- 支持静态文件托管
+- 建议启用HTTPS
+- 推荐配置Gzip压缩
+
 ## 🔧 浏览器兼容性
 
 - Chrome 60+
 - Firefox 55+
 - Safari 12+
 - Edge 79+
+
+## 📞 技术支持
+
+- **微信公众号**: wukongnotnull
+- **项目作者**: 悟空非空也
+- **技术栈**: HTML5 + CSS3 + JavaScript + Bootstrap 5
 
 ## 📄 许可证
 
@@ -172,4 +235,5 @@ trae-pro/
 
 ---
 
-**AI之道** - 引领人工智能未来 🚀
+**AI之道** - 引领人工智能未来 🚀  
+**悟空非空也出品** - 力争成为全网最强科普AI知识的专享网站
