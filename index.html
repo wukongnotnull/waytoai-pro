@@ -159,46 +159,8 @@
     }
     </script>
     
-    <!-- 百度推送代码 -->
-    <script>
-    (function(){
-        var bp = document.createElement('script');
-        var curProtocol = window.location.protocol.split(':')[0];
-        if (curProtocol === 'https') {
-            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
-        }
-        else {
-            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
-        }
-        var s = document.getElementsByTagName("script")[0];
-        s.parentNode.insertBefore(bp, s);
-    })();
-     </script>
-     
-     <!-- Google Analytics -->
-     <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
-     <script>
-       window.dataLayer = window.dataLayer || [];
-       function gtag(){dataLayer.push(arguments);}
-       gtag('js', new Date());
-       gtag('config', 'GA_MEASUREMENT_ID');
-     </script>
-     
-     <!-- Google Tag Manager -->
-     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-     })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
-     
-     <!-- Microsoft Clarity -->
-     <script type="text/javascript">
-         (function(c,l,a,r,i,t,y){
-             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-             t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-         })(window, document, "clarity", "script", "CLARITY_PROJECT_ID");
-     </script>
+    
+    
      
      <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZGllbnQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgo8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojNjY2NmZmO3N0b3Atb3BhY2l0eToxIiAvPgo8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM5OTMzZmY7c3RvcC1vcGFjaXR5OjEiIC8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTUiIGZpbGw9InVybCgjZ3JhZGllbnQpIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMSIvPgo8cGF0aCBkPSJNMTAgMTJjMC0xLjEuOS0yIDItMmg4YzEuMSAwIDIgLjkgMiAydjhjMCAxLjEtLjkgMi0yIDJoLThjLTEuMSAwLTItLjktMi0ydi04eiIgZmlsbD0iI2ZmZiIvPgo8Y2lyY2xlIGN4PSIxNCIgY3k9IjE2IiByPSIyIiBmaWxsPSIjNjY2NmZmIi8+CjxjaXJjbGUgY3g9IjIwIiBjeT0iMTYiIHI9IjIiIGZpbGw9IiM5OTMzZmYiLz4KPHBhdGggZD0iTTE0IDE4aDZjMCAxLjEtLjkgMi0yIDJoLTJjLTEuMSAwLTItLjktMi0yeiIgZmlsbD0iIzMzMzMzMyIvPgo8L3N2Zz4K">
@@ -484,10 +446,11 @@
                                 <h4 class="step-title">第 2 步</h4>
                             </div>
                             <div class="step-content">
-                                <p>添加悟空非空也的微信 <strong class="wechat-id">vme99520</strong>，备注：<strong>付费入会</strong>。</p>
-                                <div class="wechat-info">
-                                    <i class="fab fa-weixin fa-2x"></i>
-                                    <span class="wechat-text">微信号：vme99520</span>
+                                <div class="wechat-qrcode">
+                                    <h5 class="qrcode-title">扫描下方二维码，立即添加好友</h5>
+                                    <p class="qrcode-desc">微信号：vme99520</p>
+                                    <img src="image/wx.png" alt="微信二维码" class="img-fluid">
+                                    <p class="qrcode-tip">添加时请备注：<strong>付费入会</strong></p>
                                 </div>
                             </div>
                         </div>
@@ -499,7 +462,7 @@
                                 <h4 class="step-title">第 3 步</h4>
                             </div>
                             <div class="step-content">
-                                <p>成为 <strong>悟空非空也</strong> 好友后，主动邀请你加入 <strong>AI之道会员群（企微端和飞书端2个群）</strong>，进群成功后，自动开通 <strong>会员所有权限</strong>。</p>
+                                <p>成为 <strong>悟空非空也</strong> 好友后，主动邀请你加入 <strong>飞书端会员群和企微端广播群</strong>，进群成功后，自动开通 <strong>会员所有权限</strong>。</p>
                             </div>
                         </div>
                         
