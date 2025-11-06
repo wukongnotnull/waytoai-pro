@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initFloatingElements();
     initTypingEffect();
     initParticleEffect();
+    initImageLazyLoad(); // 初始化图片懒加载
 });
 
 /**
@@ -546,3 +547,52 @@ style.textContent = `
     }
 `;
 document.head.appendChild(style);
+
+/**
+ * 初始化图片懒加载
+ * 对于不支持原生 loading="lazy" 的浏览器，使用 IntersectionObserver 实现懒加载
+ */
+function initImageLazyLoad() {
+    // 检查浏览器是否支持原生懒加载
+    if ('loading' in HTMLImageElement.prototype) {
+        // 浏览器支持原生懒加载，不需要额外处理
+        return;
+    }
+    
+    // 对于不支持原生懒加载的浏览器，使用 IntersectionObserver
+    const images = document.querySelectorAll('img[loading="lazy"]');
+    
+    if (images.length === 0) return;
+    
+    // 创建 IntersectionObserver
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                
+                // 如果图片还没有加载，添加 data-src 属性或直接加载
+                if (img.dataset.src) {
+                    img.src = img.dataset.src;
+                    img.removeAttribute('data-src');
+                }
+                
+                // 添加加载完成类
+                img.classList.add('loaded');
+                
+                // 停止观察已加载的图片
+                observer.unobserve(img);
+            }
+        });
+    }, {
+        // 提前开始加载（在图片进入视口前 200px）
+        rootMargin: '200px'
+    });
+    
+    // 观察所有带有 loading="lazy" 的图片
+    images.forEach(img => {
+        // 如果图片还没有 src，可以设置一个占位符或延迟加载
+        if (img.src) {
+            imageObserver.observe(img);
+        }
+    });
+}
