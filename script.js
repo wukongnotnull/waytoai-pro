@@ -91,24 +91,14 @@ function initParticleEffect() {
 
 /**
  * 初始化导航栏功能
- * 包含滚动时的样式变化和平滑滚动
+ * 包含平滑滚动功能（背景色保持固定不变）
  */
 function initNavbar() {
     const navbar = document.querySelector('.navbar');
     const navLinks = document.querySelectorAll('.nav-link');
     
-    // 监听滚动事件，改变导航栏样式
-    window.addEventListener('scroll', function() {
-        if (window.scrollY > 50) {
-            navbar.style.background = 'rgba(102, 126, 234, 0.95)';
-            navbar.style.backdropFilter = 'blur(15px)';
-            navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
-        } else {
-            navbar.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
-            navbar.style.backdropFilter = 'blur(10px)';
-            navbar.style.boxShadow = 'none';
-        }
-    });
+    // 确保导航栏背景色保持固定（不随滚动变化）
+    // 背景色已在CSS中设置，这里不再修改
     
     // 为导航链接添加平滑滚动效果
     navLinks.forEach(link => {
@@ -392,10 +382,32 @@ function initBackToTop() {
     // 创建返回顶部按钮
     const backToTopBtn = document.createElement('button');
     backToTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+    backToTopBtn.className = 'back-to-top-btn';
+    
+    // 动态计算footer高度，确保按钮不覆盖footer
+    function updateButtonPosition() {
+        const footer = document.querySelector('footer');
+        const footerHeight = footer ? footer.offsetHeight : 120;
+        const bottomOffset = footerHeight + 20; // footer高度 + 20px间距
+        
+        // 根据屏幕宽度调整位置
+        if (window.innerWidth <= 576) {
+            // 移动端：右侧居中，距离底部更远
+            backToTopBtn.style.bottom = (footerHeight + 15) + 'px';
+            backToTopBtn.style.right = '15px';
+        } else if (window.innerWidth <= 768) {
+            // 平板：右侧居中
+            backToTopBtn.style.bottom = (footerHeight + 20) + 'px';
+            backToTopBtn.style.right = '20px';
+        } else {
+            // 桌面端：默认位置
+            backToTopBtn.style.bottom = (footerHeight + 30) + 'px';
+            backToTopBtn.style.right = '30px';
+        }
+    }
+    
     backToTopBtn.style.cssText = `
         position: fixed;
-        bottom: 30px;
-        right: 30px;
         width: 50px;
         height: 50px;
         background: linear-gradient(45deg, #667eea, #764ba2);
@@ -408,12 +420,28 @@ function initBackToTop() {
         transition: all 0.3s ease;
         z-index: 1000;
         box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
     `;
     
     document.body.appendChild(backToTopBtn);
     
+    // 等待DOM完全加载后再初始化位置
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', updateButtonPosition);
+    } else {
+        // DOM已加载完成，立即计算
+        setTimeout(updateButtonPosition, 100);
+    }
+    
+    // 窗口大小变化时重新计算位置
+    window.addEventListener('resize', updateButtonPosition);
+    
     // 监听滚动事件
+    let resizeTimer;
     window.addEventListener('scroll', () => {
+        // 控制按钮显示/隐藏
         if (window.pageYOffset > 300) {
             backToTopBtn.style.opacity = '1';
             backToTopBtn.style.visibility = 'visible';
@@ -421,6 +449,10 @@ function initBackToTop() {
             backToTopBtn.style.opacity = '0';
             backToTopBtn.style.visibility = 'hidden';
         }
+        
+        // 页面滚动时也重新计算位置（防止footer内容变化）
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(updateButtonPosition, 100);
     });
     
     // 点击返回顶部
