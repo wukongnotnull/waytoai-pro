@@ -187,6 +187,7 @@ h1, h2, h3, h4, h5, h6,
     opacity: 0;
     transform: translateY(30px);
     animation: fadeInUp 0.8s var(--ease-out-expo) 0.1s forwards;
+    text-wrap: nowrap;
 }
 
 .hero-title .text-gradient {
@@ -215,6 +216,7 @@ h1, h2, h3, h4, h5, h6,
     opacity: 0;
     transform: translateY(30px);
     animation: fadeInUp 0.8s var(--ease-out-expo) 0.35s forwards;
+    white-space: nowrap;
 }
 
 .hero-buttons {
@@ -933,6 +935,7 @@ footer a:hover {
 
     .hero-description {
         font-size: 16px;
+        white-space: normal;
     }
 
     .hero-buttons {
@@ -986,7 +989,9 @@ footer a:hover {
     }
 
     .hero-title {
-        font-size: 36px;
+        font-size: 32px;
+        text-wrap: balance;
+        word-break: break-word;
     }
 
     .hero-subtitle {
