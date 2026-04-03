@@ -1,0 +1,113 @@
+/* ============================================
+   CSS 变量 - 设计系统
+   ============================================ */
+
+:root {
+    /* 字体族 */
+    --font-display: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+    --font-body: 'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', Monaco, 'Fira Code', monospace;
+
+    /* 字体粗细 */
+    --fw-light: 300;
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+
+    /* 字号梯度 */
+    --fs-xs: 0.75rem;
+    --fs-sm: 0.875rem;
+    --fs-base: 1rem;
+    --fs-md: 1.125rem;
+    --fs-lg: 1.25rem;
+    --fs-xl: 1.5rem;
+    --fs-2xl: 2rem;
+    --fs-3xl: 2.5rem;
+    --fs-4xl: 3.5rem;
+    --fs-5xl: clamp(3.25rem, 7vw, 5.5rem);
+
+    /* 行高 */
+    --lh-tight: 1.15;
+    --lh-snug: 1.3;
+    --lh-normal: 1.7;
+    --lh-relaxed: 1.8;
+
+    /* 字间距 */
+    --ls-tight: -0.02em;
+    --ls-normal: 0;
+    --ls-wide: 0.01em;
+    --ls-wider: 0.05em;
+    --ls-caps: 0.1em;
+
+    /* 背景色 */
+    --bg-primary: #FAF8F5;
+    --bg-secondary: #F0EBE3;
+    --bg-tertiary: #E5DFD7;
+    --bg-inverse: #1C1917;
+
+    /* 表面色 */
+    --surface-raised: #FAF8F5;
+    --surface-overlay: rgba(250, 248, 245, 0.95);
+    --surface-inverse: rgba(255, 255, 255, 0.05);
+    --surface-inverse-hover: rgba(255, 255, 255, 0.08);
+
+    /* 强调色 */
+    --accent: #C9A87C;
+    --accent-hover: #B8976A;
+    --accent-light: #DFC9A8;
+    --accent-dark: #A68B5B;
+    --accent-muted: rgba(201, 168, 124, 0.15);
+
+    /* 文字色 */
+    --text-primary: #2D2A26;
+    --text-secondary: #5A5650;
+    --text-muted: #8A8580;
+    --text-inverse: #FAF8F5;
+    --text-inverse-secondary: rgba(250, 248, 245, 0.7);
+    --text-inverse-muted: rgba(250, 248, 245, 0.5);
+    --text-inverse-subtle: rgba(250, 248, 245, 0.6);
+
+    /* 边框色 */
+    --border-default: rgba(45, 42, 38, 0.08);
+    --border-accent: rgba(201, 168, 124, 0.2);
+    --border-inverse: rgba(250, 248, 245, 0.1);
+
+    /* 阴影系统 */
+    --shadow-color: rgba(45, 42, 38, 0.06);
+    --shadow-xs: 0 1px 2px var(--shadow-color);
+    --shadow-sm: 0 2px 8px var(--shadow-color);
+    --shadow-md: 0 4px 16px rgba(45, 42, 38, 0.08);
+    --shadow-lg: 0 8px 32px rgba(45, 42, 38, 0.10);
+    --shadow-xl: 0 16px 48px rgba(45, 42, 38, 0.12);
+    --shadow-accent: 0 8px 32px rgba(201, 168, 124, 0.25);
+    --shadow-accent-sm: 0 4px 16px rgba(201, 168, 124, 0.3);
+    --shadow-accent-lg: 0 8px 24px rgba(201, 168, 124, 0.4);
+
+    /* 特效色 */
+    --glow-warm: rgba(240, 235, 227, 0.6);
+    --glow-white: rgba(255, 255, 255, 0.1);
+    --glow-accent: rgba(201, 168, 124, 0.3);
+    --noise-opacity: 0.03;
+
+    /* 圆角系统 */
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --radius-full: 9999px;
+
+    /* 间距系统 */
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 24px;
+    --space-lg: 48px;
+    --space-xl: 80px;
+    --space-2xl: 120px;
+
+    /* 缓动函数 */
+    --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

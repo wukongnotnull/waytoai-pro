@@ -86,8 +86,8 @@
     <meta property="twitter:description" content="Professional AI learning platform by WuKongNotNull. Comprehensive ChatGPT tutorials, AI art generation, machine learning courses, and deep learning training. Master AI technology today!">
     <meta property="twitter:image" content="https://waytoai.cn/logo-large.svg">
     <meta property="twitter:image:alt" content="AI之道 - Professional AI Learning Platform">
-    <meta property="twitter:creator" content="@wkngfikngy1">
-    <meta property="twitter:site" content="@wkngfikngy1">
+    <meta property="twitter:creator" content="@wukongnotnull">
+    <meta property="twitter:site" content="@wukongnotnull">
     
     <!-- 国际化和多语言支持 -->
     <link rel="alternate" hreflang="zh-CN" href="https://waytoai.cn/">
@@ -154,7 +154,7 @@
         "https://github.com/WuKongNotNull",
         "https://www.youtube.com/channel/UCpk8HowTL4QKVq6K9vWUpnA",
         "https://www.zhihu.com/people/wukongnotnull",
-        "https://x.com/wkngfikngy1"
+        "https://x.com/wukongnotnull"
       ]
     }
     </script>
@@ -167,19 +167,23 @@
     <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDE4MCAxODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50IiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzY2NjZmZjtzdG9wLW9wYWNpdHk6MSIgLz4KPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojOTkzM2ZmO3N0b3Atb3BhY2l0eToxIiAvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiByeD0iMzAiIGZpbGw9InVybCgjZ3JhZGllbnQpIi8+CjxwYXRoIGQ9Ik01MCA2MGMwLTUuNSA0LjUtMTAgMTAtMTBoNjBjNS41IDAgMTAgNC41IDEwIDEwdjYwYzAgNS41LTQuNSAxMC0xMCAxMEg2MGMtNS41IDAtMTAtNC41LTEwLTEwVjYweiIgZmlsbD0iI2ZmZiIvPgo8Y2lyY2xlIGN4PSI3NSIgY3k9IjkwIiByPSIxMCIgZmlsbD0iIzY2NjZmZiIvPgo8Y2lyY2xlIGN4PSIxMDUiIGN5PSI5MCIgcj0iMTAiIGZpbGw9IiM5OTMzZmYiLz4KPHBhdGggZD0iTTc1IDEwMGgzMGMwIDUuNS00LjUgMTAtMTAgMTBIODVjLTUuNSAwLTEwLTQuNS0xMC0xMHoiIGZpbGw9IiMzMzMzMzMiLz4KPC9zdmc+Cg==">
     <meta name="theme-color" content="#6666ff">
     
-    <!-- Google Fonts: Playfair Display + Source Serif 4 + JetBrains Mono -->
+    <!-- Google Fonts: Playfair Display + Source Serif 4 + JetBrains Mono + Noto Serif SC -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Noto+Serif+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
     <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <!-- 自定义样式 -->
-    <link href="styles.css" rel="stylesheet">
+    <link href="styles/styles.css" rel="stylesheet">
 </head>
 <body>
+    <!-- 滚动进度指示器 -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
     <!-- 导航栏 -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
@@ -214,8 +218,18 @@
 
     <!-- 主页横幅 -->
     <section id="home" class="hero-section">
-        <div class="hero-overlay"></div>
-        <div class="particles-container" id="particles-container"></div>
+        <!-- 装饰性几何图形 -->
+        <div class="hero-decoration-circle"></div>
+        <div class="hero-decoration-triangle"></div>
+        <div class="hero-decoration-dots">
+            <span class="hero-dot"></span>
+            <span class="hero-dot"></span>
+            <span class="hero-dot"></span>
+            <span class="hero-dot"></span>
+            <span class="hero-dot"></span>
+            <span class="hero-dot"></span>
+        </div>
+        <div class="hero-decoration-line"></div>
         <div class="container">
             <div class="row align-items-center justify-content-center" style="min-height: 90vh;">
                 <div class="col-lg-8 col-xl-7">
@@ -282,12 +296,16 @@
     </section>
 
     <!-- 服务 -->
-    <section id="services" class="py-5 bg-dark">
+    <section id="services">
+        <div class="services-glow"></div>
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-12 text-center mb-5">
-                    <h2 class="section-title text-white">我们的服务</h2>
-                    <p class="section-subtitle text-light">全方位AI解决方案</p>
+                    <h2 class="section-title">我们的服务</h2>
+                    <div class="section-divider">
+                        <i class="section-divider-icon fas fa-diamond"></i>
+                    </div>
+                    <p class="section-subtitle">全方位AI解决方案</p>
                 </div>
             </div>
             <div class="row">
@@ -355,6 +373,9 @@
             <div class="row align-items-center">
                 <div class="col-lg-12 text-center mb-5">
                     <h2 class="section-title">核心产品</h2>
+                    <div class="section-divider">
+                        <i class="section-divider-icon fas fa-diamond"></i>
+                    </div>
                     <p class="section-subtitle">创新AI产品矩阵</p>
                 </div>
             </div>
@@ -412,12 +433,16 @@
     </section>
 
     <!-- 成为会员 -->
-    <section id="contact" class="py-5 bg-primary">
+    <section id="contact">
+        <div class="contact-glow"></div>
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-12 text-center mb-5">
-                    <h2 class="section-title text-white">成为会员</h2>
-                    <p class="section-subtitle text-light">如何成为官网会员</p>
+                    <h2 class="section-title">成为会员</h2>
+                    <div class="section-divider">
+                        <i class="section-divider-icon fas fa-diamond"></i>
+                    </div>
+                    <p class="section-subtitle">如何成为官网会员</p>
                 </div>
             </div>
             <div class="row">
@@ -426,18 +451,16 @@
                         <!-- 第1步 -->
                         <div class="step-card mb-4">
                             <div class="step-header">
-                                <div class="step-number">1</div>
                                 <h4 class="step-title">第 1 步</h4>
                             </div>
                             <div class="step-content">
                                 <p>点击<a href="https://codecity.feishu.cn/wiki/HYjHwRBg2ibgt1kmpEOcscWYnLb" target="_blank" style="color: #0071e3; text-decoration: none;">购买链接</a>，阅读 <strong>官网会员</strong> 享受的所有权益和须知。</p>
                             </div>
                         </div>
-                        
+
                         <!-- 第2步 -->
                         <div class="step-card mb-4">
                             <div class="step-header">
-                                <div class="step-number">2</div>
                                 <h4 class="step-title">第 2 步</h4>
                             </div>
                             <div class="step-content">
@@ -449,22 +472,20 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <!-- 第3步 -->
                         <div class="step-card mb-4">
                             <div class="step-header">
-                                <div class="step-number">3</div>
                                 <h4 class="step-title">第 3 步</h4>
                             </div>
                             <div class="step-content">
-                                <p>成为 <strong>悟空非空也</strong> 好友后，主动邀请你加入 <strong>飞书端会员群和企微端广播群</strong>，进群成功后，自动开通 <strong>会员所有权限</strong>。</p>
+                                <p>成为 <strong>悟空非空也</strong> 好友后，主动邀请你加入 <strong>飞书端会员群</strong>，进群成功后，自动开通 <strong>会员所有权限</strong>。</p>
                             </div>
                         </div>
-                        
+
                         <!-- 第4步 -->
                         <div class="step-card mb-4">
                             <div class="step-header">
-                                <div class="step-number">4</div>
                                 <h4 class="step-title">第 4 步</h4>
                             </div>
                             <div class="step-content">
@@ -481,17 +502,17 @@
             
             <!-- 联系信息 -->
             <div class="row mt-5">
-                <div class="col-lg-4 text-center text-white">
+                <div class="col-lg-4 text-center">
                     <i class="fab fa-weixin fa-2x mb-3"></i>
                     <h5>微信联系</h5>
                     <p>悟空非空也<br>vme99520</p>
                 </div>
-                <div class="col-lg-4 text-center text-white">
+                <div class="col-lg-4 text-center">
                     <i class="fas fa-users fa-2x mb-3"></i>
                     <h5>会员群</h5>
-                    <p>企微端群 + 飞书端群<br>双群服务</p>
+                    <p>飞书端精英群<br>群友交流</p>
                 </div>
-                <div class="col-lg-4 text-center text-white">
+                <div class="col-lg-4 text-center">
                     <i class="fas fa-crown fa-2x mb-3"></i>
                     <h5>会员权益</h5>
                     <p>全站内容访问<br>专属服务支持</p>
@@ -501,25 +522,25 @@
     </section>
 
     <!-- 页脚 -->
-    <footer class="bg-dark text-white py-4">
+    <footer class="py-4">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6">
                     <p style="margin-top: 12px;">
-                        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=32011302321693" target="_blank" class="text-white text-decoration-none me-3">苏公网安备32011302321693</a>
-                        <a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank" class="text-white text-decoration-none">苏ICP备2021034291号-5</a>
+                        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=32011302321693" target="_blank" class="text-muted text-decoration-none me-3">苏公网安备32011302321693</a>
+                        <a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank" class="text-muted text-decoration-none">苏ICP备2021034291号-5</a>
                     </p>
                 </div>
                 <div class="col-lg-6 text-end">
                     <div class="social-links">
-                        <a href="#" class="text-white" title="微信公众号" data-bs-toggle="modal" data-bs-target="#wechatModal"><i class="fab fa-weixin"></i></a>
-                        <a href="https://www.douyin.com/user/MS4wLjABAAAATbCILLWrC9Z4A58HfH9ErC8VnnAovp8zRnf_BdltpaE" target="_blank" class="text-white" title="抖音"><i class="fab fa-tiktok"></i></a>
-                        <a href="https://www.xiaohongshu.com/user/profile/5ca89c2f000000001100952b" target="_blank" class="text-white" title="小红书"><i class="fas fa-book"></i></a>
-                        <a href="https://space.bilibili.com/456634391" target="_blank" class="text-white" title="B站"><i class="fab fa-bilibili"></i></a>
-                        <a href="https://github.com/WuKongNotNull" target="_blank" class="text-white" title="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://www.youtube.com/channel/UCpk8HowTL4QKVq6K9vWUpnA" target="_blank" class="text-white" title="YouTube"><i class="fab fa-youtube"></i></a>
-                        <a href="https://www.zhihu.com/people/wukongnotnull" target="_blank" class="text-white" title="知乎"><i class="fab fa-zhihu"></i></a>
-                        <a href="https://x.com/wkngfikngy1" target="_blank" class="text-white" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-muted" title="微信公众号" data-bs-toggle="modal" data-bs-target="#wechatModal"><i class="fab fa-weixin"></i></a>
+                        <a href="https://www.douyin.com/user/MS4wLjABAAAATbCILLWrC9Z4A58HfH9ErC8VnnAovp8zRnf_BdltpaE" target="_blank" class="text-muted" title="抖音"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.xiaohongshu.com/user/profile/5ca89c2f000000001100952b" target="_blank" class="text-muted" title="小红书"><i class="fas fa-book"></i></a>
+                        <a href="https://space.bilibili.com/456634391" target="_blank" class="text-muted" title="B站"><i class="fab fa-bilibili"></i></a>
+                        <a href="https://github.com/WuKongNotNull" target="_blank" class="text-muted" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.youtube.com/channel/UCpk8HowTL4QKVq6K9vWUpnA" target="_blank" class="text-muted" title="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.zhihu.com/people/wukongnotnull" target="_blank" class="text-muted" title="知乎"><i class="fab fa-zhihu"></i></a>
+                        <a href="https://x.com/wukongnotnull" target="_blank" class="text-muted" title="Twitter"><i class="fab fa-twitter"></i></a>
                     </div>
                 </div>
             </div>

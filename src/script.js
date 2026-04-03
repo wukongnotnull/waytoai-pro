@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initNavbar();
     initScrollAnimations();
     initBackToTop();
+    initScrollProgress();
 });
 
 /**
@@ -97,16 +98,16 @@ function initBackToTop() {
         right: 30px;
         width: 48px;
         height: 48px;
-        background: linear-gradient(135deg, #C9A87C 0%, #A68B5B 100%);
+        background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
         color: white;
         border: none;
         border-radius: 50%;
         cursor: pointer;
         opacity: 0;
         visibility: hidden;
-        transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        transition: all 0.3s var(--ease-out);
         z-index: 999;
-        box-shadow: 0 4px 16px rgba(201, 168, 124, 0.3);
+        box-shadow: var(--shadow-accent-sm);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -137,11 +138,27 @@ function initBackToTop() {
     // 悬停效果
     btn.addEventListener('mouseenter', () => {
         btn.style.transform = 'translateY(-3px)';
-        btn.style.boxShadow = '0 8px 24px rgba(201, 168, 124, 0.4)';
+        btn.style.boxShadow = 'var(--shadow-accent-lg)';
     });
 
     btn.addEventListener('mouseleave', () => {
         btn.style.transform = 'translateY(0)';
-        btn.style.boxShadow = '0 4px 16px rgba(201, 168, 124, 0.3)';
+        btn.style.boxShadow = 'var(--shadow-accent-sm)';
+    });
+}
+
+/**
+ * 滚动进度指示器
+ */
+function initScrollProgress() {
+    const progressBar = document.getElementById('scrollProgress');
+
+    if (!progressBar) return;
+
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.pageYOffset;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        progressBar.style.width = `${scrollPercent}%`;
     });
 }
