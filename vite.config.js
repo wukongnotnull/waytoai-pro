@@ -13,11 +13,5 @@ export default defineConfig({
   server: {
     port: 5173,
     open: true
-  },
-  test: {
-    globals: true,
-    environment: 'jsdom',
-    include: ['lib/**/*.test.js', 'components/**/*.test.js', 'test/**/*.test.js'],
-    setupFiles: ['test/setup.js']
   }
 })

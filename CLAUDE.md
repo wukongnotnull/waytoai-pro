@@ -38,6 +38,8 @@ dist/                   # Build output
 ## Design System
 
 Warm minimalist aesthetic with amber/gold accent:
+
 - Primary background: `#FAF8F5` (warm white)
 - Accent: `#C9A87C` (amber gold)
 - Typography: Playfair Display + Source Serif 4 + JetBrains Mono via Google Fonts
+
