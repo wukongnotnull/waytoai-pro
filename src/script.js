@@ -86,6 +86,8 @@ function initScrollAnimations() {
  * 返回顶部按钮
  */
 function initBackToTop() {
+    if (document.querySelector('.back-to-top')) return;
+
     const btn = document.createElement('button');
     btn.innerHTML = '<i class="fas fa-arrow-up"></i>';
     btn.className = 'back-to-top';
@@ -150,15 +152,23 @@ function initBackToTop() {
 /**
  * 滚动进度指示器
  */
+let scrollProgressHandler = null;
+
 function initScrollProgress() {
     const progressBar = document.getElementById('scrollProgress');
 
     if (!progressBar) return;
 
-    window.addEventListener('scroll', () => {
+    if (scrollProgressHandler) {
+        window.removeEventListener('scroll', scrollProgressHandler);
+    }
+
+    scrollProgressHandler = () => {
         const scrollTop = window.pageYOffset;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const scrollPercent = (scrollTop / docHeight) * 100;
         progressBar.style.width = `${scrollPercent}%`;
-    });
+    };
+
+    window.addEventListener('scroll', scrollProgressHandler);
 }
