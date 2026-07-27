@@ -120,7 +120,9 @@ npm run preview
 
 ## 🌐 部署
 
-将 `dist/` 目录上传到服务器即可。支持任意静态文件托管服务。
+生产构建输出在 `dist/`。正式环境使用 GitHub Actions：push / merge 到 `main` 后自动测试、构建，并 `rsync` 到服务器。
+
+详见 **[docs/deploy.md](docs/deploy.md)**（服务器初始化、部署密钥、Nginx、Secrets）。
 
 ## 📞 技术支持
 
