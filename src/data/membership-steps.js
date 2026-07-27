@@ -2,7 +2,7 @@ export const membershipSteps = [
   {
     step: 1,
     title: '第 1 步',
-    contentHtml: `<p>点击<a href="https://codecity.feishu.cn/wiki/HYjHwRBg2ibgt1kmpEOcscWYnLb" target="_blank" style="color: #0071e3; text-decoration: none;">购买链接</a>，阅读 <strong>官网会员</strong> 享受的所有权益和须知。</p>`,
+    contentHtml: `<p>点击<a href="https://codecity.feishu.cn/wiki/HYjHwRBg2ibgt1kmpEOcscWYnLb" target="_blank" style="color: #0071e3; text-decoration: none;">链接</a>，阅读 <strong>官网会员</strong> 享受的所有权益和须知。</p>`,
   },
   {
     step: 2,
