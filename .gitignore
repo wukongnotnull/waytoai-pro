@@ -14,6 +14,9 @@ yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
 
+# Git worktrees
+.worktrees/
+
 # 构建产物
 dist/
 build/
