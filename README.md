@@ -120,9 +120,11 @@ npm run preview
 
 ## 🌐 部署
 
-生产构建输出在 `dist/`。正式环境使用 GitHub Actions：push / merge 到 `main` 后自动测试、构建，并 `rsync` 到服务器。
+生产站：**https://waytoai.cn**（`www` 同步，HTTP 跳转 HTTPS）。
 
-详见 **[docs/deploy.md](docs/deploy.md)**（服务器初始化、部署密钥、Nginx、Secrets）。
+GitHub Actions：push / merge 到 `main` 后自动测试、构建，并 `rsync` 到服务器。
+
+详见 **[docs/deploy.md](docs/deploy.md)**（服务器、Nginx、Let’s Encrypt、Secrets）。
 
 ## 📞 技术支持
 
