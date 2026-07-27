@@ -3,12 +3,12 @@
  * 导航栏交互、动画效果
  */
 
-document.addEventListener('DOMContentLoaded', function() {
+export function initSite() {
     initNavbar();
     initScrollAnimations();
     initBackToTop();
     initScrollProgress();
-});
+}
 
 /**
  * 导航栏功能

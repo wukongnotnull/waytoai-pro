@@ -218,11 +218,19 @@
 
 .hero-buttons {
     display: flex;
+    flex-direction: column;
+    align-items: stretch;
     gap: var(--space-sm);
-    flex-wrap: wrap;
+    width: min(300px, 100%);
     opacity: 0;
     transform: translateY(30px);
     animation: fadeInUp 0.8s var(--ease-out-expo) 0.5s forwards;
+}
+
+.hero-buttons .btn {
+    width: 100%;
+    margin: 10px 0 0;
+    text-align: center;
 }
 
 /* ---- 服务区域 ---- */

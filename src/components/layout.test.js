@@ -1,0 +1,53 @@
+import { describe, expect, it } from 'vitest'
+import { renderNavbar } from './navbar.js'
+import { renderHero } from './hero.js'
+import { renderSectionShell } from './section-shell.js'
+import { renderFooter } from './footer.js'
+
+describe('layout factories', () => {
+  it('renderNavbar', () => {
+    const html = renderNavbar({
+      brand: 'AI之道官网',
+      links: [{ href: '#home', label: '首页' }],
+    })
+    expect(html).toContain('navbar')
+    expect(html).toContain('AI之道官网')
+    expect(html).toContain('href="#home"')
+    expect(html).toContain('首页')
+    expect(html).toContain('navbarNav')
+  })
+
+  it('renderHero uses buttons', () => {
+    const html = renderHero({
+      titleHtml: '探索<span class="text-gradient">AI之道</span>',
+      subtitle: '副标题',
+      descriptionHtml: '<strong>悟空非空也</strong>的粉丝专享网站',
+      actions: [
+        { variant: 'primary', href: 'https://example.com', label: '飞书端知识库', size: 'lg', target: '_blank' },
+        { variant: 'outline', href: '#contact', label: '成为会员', size: 'lg' },
+      ],
+    })
+    expect(html).toContain('hero-section')
+    expect(html).toContain('text-gradient')
+    expect(html).toContain('btn-primary')
+    expect(html).toContain('成为会员')
+  })
+
+  it('renderSectionShell', () => {
+    const html = renderSectionShell({ id: 'services', className: 'py-5', innerHtml: '<p>x</p>' })
+    expect(html).toContain('id="services"')
+    expect(html).toContain('class="py-5"')
+    expect(html).toContain('<p>x</p>')
+  })
+
+  it('renderFooter', () => {
+    const html = renderFooter({
+      icpHtml: '<a href="https://beian.miit.gov.cn/#/Integrated/index">苏ICP备2021034291号-5</a>',
+      socialLinks: [{ href: '#', icon: 'fab fa-weixin', title: '微信公众号', modalTarget: '#wechatModal' }],
+    })
+    expect(html).toContain('<footer')
+    expect(html).toContain('苏ICP备')
+    expect(html).toContain('fab fa-weixin')
+    expect(html).toContain('data-bs-target="#wechatModal"')
+  })
+})

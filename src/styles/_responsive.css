@@ -19,8 +19,7 @@
     .hero-title { font-size: var(--fs-4xl); text-wrap: balance; }
     .hero-subtitle { font-size: var(--fs-lg); }
     .hero-description { font-size: var(--fs-base); white-space: normal; }
-    .hero-buttons { flex-direction: column; align-items: stretch; max-width: 300px; }
-    .hero-buttons .btn { text-align: center; }
+    .hero-buttons { width: min(300px, 100%); }
     .about-content { padding: var(--space-lg); }
     .about-content h3 { font-size: var(--fs-xl); }
     .stats-row { grid-template-columns: 1fr; gap: var(--space-md); }
