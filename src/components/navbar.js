@@ -1,8 +1,10 @@
+import { escapeAttr, escapeHtml } from './html.js'
+
 export function renderNavbar({ brand, links = [] }) {
   const items = links
     .map(
       (link) => `<li class="nav-item">
-                    <a class="nav-link" href="${link.href}">${link.label}</a>
+                    <a class="nav-link" href="${escapeAttr(link.href)}">${escapeHtml(link.label)}</a>
                 </li>`
     )
     .join('\n')
@@ -10,7 +12,7 @@ export function renderNavbar({ brand, links = [] }) {
   return `<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
             <a class="navbar-brand" href="#">
-                ${brand}
+                ${escapeHtml(brand)}
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>

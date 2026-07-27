@@ -1,9 +1,13 @@
+import { escapeAttr } from './html.js'
+
 function renderSocialLink(link) {
   if (link.modalTarget) {
-    return `<a href="#" class="text-muted" title="${link.title}" data-bs-toggle="modal" data-bs-target="${link.modalTarget}"><i class="${link.icon}"></i></a>`
+    return `<a href="#" class="text-muted" title="${escapeAttr(link.title)}" data-bs-toggle="modal" data-bs-target="${escapeAttr(link.modalTarget)}"><i class="${escapeAttr(link.icon)}"></i></a>`
   }
-  const target = link.href.startsWith('http') ? ' target="_blank"' : ''
-  return `<a href="${link.href}"${target} class="text-muted" title="${link.title}"><i class="${link.icon}"></i></a>`
+  const targetAttrs = link.href.startsWith('http')
+    ? ' target="_blank" rel="noopener noreferrer"'
+    : ''
+  return `<a href="${escapeAttr(link.href)}"${targetAttrs} class="text-muted" title="${escapeAttr(link.title)}"><i class="${escapeAttr(link.icon)}"></i></a>`
 }
 
 export function renderFooter({ icpHtml, socialLinks = [] }) {
