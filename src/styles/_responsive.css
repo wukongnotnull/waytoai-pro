@@ -6,8 +6,6 @@
 @media (max-width: 1024px) {
     section { padding: var(--space-xl) 0; }
     .hero-section { padding-top: 100px; }
-    .stats-row { grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
-    .stat-item h4 { font-size: var(--fs-3xl); }
 }
 
 /* ---- 小平板 / 大手机 (768px) ---- */
@@ -20,9 +18,7 @@
     .hero-subtitle { font-size: var(--fs-lg); }
     .hero-description { font-size: var(--fs-base); white-space: normal; }
     .hero-buttons { width: min(300px, 100%); }
-    .about-content { padding: var(--space-lg); }
     .about-content h3 { font-size: var(--fs-xl); }
-    .stats-row { grid-template-columns: 1fr; gap: var(--space-md); }
     .tech-grid { grid-template-columns: repeat(2, 1fr); }
     .service-card { padding: var(--space-lg); }
     .step-card { padding: var(--space-sm); }

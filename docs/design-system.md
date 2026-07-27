@@ -266,9 +266,11 @@
 
 | 断点 | 行为摘要 |
 |------|----------|
-| ≤1024px | section padding → `--space-xl`；统计字号略收 |
-| ≤768px | section → `--space-lg`；标题缩小；stats 单列；tech 两列 |
+| ≤1024px | section padding → `--space-xl` |
+| ≤768px | section → `--space-lg`；标题缩小；tech 两列 |
 | ≤576px | Hero 非全高；标题 `--fs-2xl` + `balance`；卡片内边距收紧 |
+
+About 统计：`.about-content` 为容器查询根；`.stat-item` 字号/间距用 `cqi` 随卡片宽度缩放，保持三列不溢出。
 
 ## 6. 动效
 
