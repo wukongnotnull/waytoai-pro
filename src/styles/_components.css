@@ -310,6 +310,16 @@ section:nth-child(even) { background: var(--bg-secondary); }
 }
 
 /* ---- About 卡片 ---- */
+.about-image {
+    margin-top: var(--space-md);
+}
+
+@media (min-width: 992px) {
+    .about-image {
+        margin-top: 0;
+    }
+}
+
 .about-content {
     background: var(--bg-primary);
     padding: clamp(var(--space-md), 10%, var(--space-xl));
