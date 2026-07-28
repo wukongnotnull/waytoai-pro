@@ -171,6 +171,8 @@
     position: relative;
     z-index: 2;
     max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
 }
 
 .hero-title {
@@ -210,6 +212,7 @@
     color: var(--text-secondary);
     margin-bottom: var(--space-lg);
     max-width: 580px;
+    margin-inline: auto;
     opacity: 0;
     transform: translateY(30px);
     animation: fadeInUp 0.8s var(--ease-out-expo) 0.35s forwards;
@@ -222,6 +225,7 @@
     align-items: stretch;
     gap: var(--space-sm);
     width: min(300px, 100%);
+    margin-inline: auto;
     opacity: 0;
     transform: translateY(30px);
     animation: fadeInUp 0.8s var(--ease-out-expo) 0.5s forwards;
