@@ -133,14 +133,14 @@ export function buildHomeHtml() {
       descriptionHtml:
         '<strong>悟空非空也</strong>的粉丝专享网站，帮助粉丝快速高效地学习和应用 AI 技术。',
       actions: [
+        { variant: 'primary', href: '#contact', label: '成为会员', size: 'lg' },
         {
-          variant: 'primary',
+          variant: 'outline',
           href: 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
           label: '飞书端知识库',
           size: 'lg',
           target: '_blank',
         },
-        { variant: 'outline', href: '#contact', label: '成为会员', size: 'lg' },
       ],
     })}
     ${renderSectionShell({ id: 'about', className: 'py-5', innerHtml: aboutInner })}
