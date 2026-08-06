@@ -91,6 +91,36 @@ a:focus-visible {
   gap: 1rem;
 }
 
+.doc-topbar .lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-wide);
+}
+
+.doc-topbar .lang-switcher-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.doc-topbar .lang-switcher-link:hover {
+  color: var(--accent);
+}
+
+.doc-topbar .lang-switcher-link[aria-current="true"] {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.doc-topbar .lang-switcher-sep {
+  color: var(--text-secondary);
+  opacity: 0.5;
+  user-select: none;
+}
+
 .doc-brand-group {
   display: flex;
   align-items: baseline;

@@ -49,6 +49,45 @@
 .navbar-toggler { border: none; padding: 8px; }
 .navbar-toggler:focus { box-shadow: none; }
 
+.lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: var(--space-sm);
+    padding: var(--space-xs) 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-wide);
+}
+
+.lang-switcher-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s var(--ease-out);
+}
+
+.lang-switcher-link:hover {
+    color: var(--accent);
+}
+
+.lang-switcher-link[aria-current="true"] {
+    color: var(--text-primary);
+    font-weight: var(--fw-semibold);
+}
+
+.lang-switcher-sep {
+    color: var(--text-muted, var(--text-secondary));
+    opacity: 0.5;
+    user-select: none;
+}
+
+@media (max-width: 991.98px) {
+    .lang-switcher {
+        margin-left: 0;
+        padding: var(--space-sm) var(--space-sm) var(--space-md);
+    }
+}
+
 .navbar .dropdown-menu {
     margin-top: 0.35rem;
     padding: 0.4rem;

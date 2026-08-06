@@ -1,37 +1,16 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chrono Bee 技术支持</title>
-  <meta name="description" content="Chrono Bee 技术支持：常见问题、排查步骤与联系方式。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Noto+Serif+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link href="/css/chronobee-doc.css" rel="stylesheet">
-</head>
-<body class="cb-page">
-  <header class="doc-topbar">
-    <div class="doc-topbar-inner">
-      <div class="doc-brand-group">
-        <a class="doc-brand" href="/">AI之道官网</a>
-        <a class="doc-product" href="/chronobee/">Chrono Bee</a>
-      </div>
-    </div>
-  </header>
-
-  <main class="doc-shell">
-    <header class="doc-header">
-      <p class="doc-eyebrow">Support</p>
-      <h1>Chrono Bee 技术支持</h1>
-      <ul class="doc-meta">
-        <li><strong>更新</strong> 2026-08-06</li>
-      </ul>
-      <p class="doc-lead">感谢使用 Chrono Bee。这里汇总常见问题与联系方式，帮助你更快解决问题。</p>
-    </header>
-
-    <article class="doc-content">
-      <h2>关于 Chrono Bee</h2>
+export const chronobeeSupport = {
+  meta: {"title":"Chrono Bee 技术支持","description":"Chrono Bee 技术支持：常见问题、排查步骤与联系方式。"},
+  brandHomeLabel: "AI之道官网",
+  productLabel: "Chrono Bee",
+  eyebrow: "Support",
+  h1: "Chrono Bee 技术支持",
+  updatedLabel: "更新",
+  updatedDate: "2026-08-06",
+  leadHtml: "感谢使用 Chrono Bee。这里汇总常见问题与联系方式，帮助你更快解决问题。",
+  footer: {"navAria":"相关页面","product":"产品页","support":"技术支持","privacy":"隐私政策","backHome":"返回官网"},
+  footerTag: "CHRONO BEE · SUPPORT",
+  articleHtml: `
+<h2>关于 Chrono Bee</h2>
       <p>Chrono Bee 是一款时间记录与复盘工具，支持在 iPhone / iPad 与 Mac 上记录活动、浏览足迹、查看统计，并可选用 AI 助手基于本机记录做总结。Pro 订阅可解锁全部功能与 AI 能力，以及可选的 iCloud 同步。</p>
 
       <h2>常见问题</h2>
@@ -121,18 +100,5 @@
         </ul>
         <p>我们会在合理时间内回复。非工作高峰期可能稍有延迟，感谢理解。</p>
       </div>
-    </article>
-
-    <footer class="doc-footer">
-      <nav aria-label="相关页面">
-        <a href="/chronobee/">产品页</a>
-        <a href="/chronobee/support/">技术支持</a>
-        <a href="/chronobee/privacy/">隐私政策</a>
-        <a href="mailto:1390128154@qq.com">1390128154@qq.com</a>
-        <a href="/">返回官网</a>
-      </nav>
-      <p>CHRONO BEE · SUPPORT</p>
-    </footer>
-  </main>
-</body>
-</html>
+`,
+}

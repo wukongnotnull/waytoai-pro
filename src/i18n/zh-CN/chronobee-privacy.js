@@ -1,39 +1,19 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chrono Bee 隐私政策</title>
-  <meta name="description" content="Chrono Bee 隐私政策：说明本应用如何收集、使用、存储与保护你的信息。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Noto+Serif+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link href="/css/chronobee-doc.css" rel="stylesheet">
-</head>
-<body class="cb-page">
-  <header class="doc-topbar">
-    <div class="doc-topbar-inner">
-      <div class="doc-brand-group">
-        <a class="doc-brand" href="/">AI之道官网</a>
-        <a class="doc-product" href="/chronobee/">Chrono Bee</a>
-      </div>
-    </div>
-  </header>
-
-  <main class="doc-shell">
-    <header class="doc-header">
-      <p class="doc-eyebrow">Privacy Policy</p>
-      <h1>Chrono Bee 隐私政策</h1>
-      <ul class="doc-meta">
-        <li><strong>生效</strong> 2026-08-06</li>
-        <li><strong>更新</strong> 2026-08-06</li>
-      </ul>
-      <p class="doc-lead">本隐私政策说明 Chrono Bee（以下简称「本应用」）如何收集、使用、存储与保护你的信息。请在使用本应用前仔细阅读。继续使用即表示你理解并同意本政策所述做法。</p>
-      <p class="doc-lead"><strong>运营方：</strong>[运营方名称]（以下简称「我们」） · <strong>联系邮箱：</strong><a href="mailto:1390128154@qq.com">1390128154@qq.com</a></p>
-    </header>
-
-    <article class="doc-content">
-      <h2>1. 我们遵循的原则</h2>
+export const chronobeePrivacy = {
+  meta: {"title":"Chrono Bee 隐私政策","description":"Chrono Bee 隐私政策：说明本应用如何收集、使用、存储与保护你的信息。"},
+  brandHomeLabel: "AI之道官网",
+  productLabel: "Chrono Bee",
+  eyebrow: "Privacy Policy",
+  h1: "Chrono Bee 隐私政策",
+  effectiveLabel: "生效",
+  updatedLabel: "更新",
+  effectiveDate: "2026-08-06",
+  updatedDate: "2026-08-06",
+  leadHtml: "本隐私政策说明 Chrono Bee（以下简称「本应用」）如何收集、使用、存储与保护你的信息。请在使用本应用前仔细阅读。继续使用即表示你理解并同意本政策所述做法。",
+  operatorHtml: "<strong>运营方：</strong>[运营方名称]（以下简称「我们」） · <strong>联系邮箱：</strong><a href=\"mailto:1390128154@qq.com\">1390128154@qq.com</a>",
+  footer: {"navAria":"相关页面","product":"产品页","support":"技术支持","privacy":"隐私政策","backHome":"返回官网"},
+  footerTag: "CHRONO BEE · PRIVACY",
+  articleHtml: `
+<h2>1. 我们遵循的原则</h2>
       <ul>
         <li><strong>本地优先</strong>：活动记录与媒体附件默认保存在你的设备上。</li>
         <li><strong>你控制可选功能</strong>：iCloud 同步、AI 助手、通知等需你主动配置或开启。</li>
@@ -158,18 +138,5 @@
         <li><strong>运营方：</strong>[运营方名称]</li>
         <li><strong>邮箱：</strong><a href="mailto:1390128154@qq.com">1390128154@qq.com</a></li>
       </ul>
-    </article>
-
-    <footer class="doc-footer">
-      <nav aria-label="相关页面">
-        <a href="/chronobee/">产品页</a>
-        <a href="/chronobee/support/">技术支持</a>
-        <a href="/chronobee/privacy/">隐私政策</a>
-        <a href="mailto:1390128154@qq.com">1390128154@qq.com</a>
-        <a href="/">返回官网</a>
-      </nav>
-      <p>CHRONO BEE · PRIVACY</p>
-    </footer>
-  </main>
-</body>
-</html>
+`,
+}

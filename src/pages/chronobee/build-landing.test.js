@@ -1,0 +1,19 @@
+import { describe, expect, it } from 'vitest'
+import { buildChronoBeeLanding } from './build-landing.js'
+
+describe('buildChronoBeeLanding', () => {
+  it('EN landing uses English headline and prefixed links', () => {
+    const html = buildChronoBeeLanding('en')
+    expect(html).toContain('lang="en"')
+    expect(html).toContain('Don&#39;t let the day end as just “that was fast.”')
+    expect(html).toContain('href="/en/chronobee/support/"')
+    expect(html).toContain('href="/en/"')
+  })
+
+  it('zh-CN landing keeps unprefixed chronobee paths', () => {
+    const html = buildChronoBeeLanding('zh-CN')
+    expect(html).toContain('lang="zh-CN"')
+    expect(html).toContain('一天过完，别只剩「好快啊」。')
+    expect(html).toContain('href="/chronobee/privacy/"')
+  })
+})

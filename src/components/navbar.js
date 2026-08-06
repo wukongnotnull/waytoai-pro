@@ -21,12 +21,12 @@ function renderNavItem(link) {
                 </li>`
 }
 
-export function renderNavbar({ brand, links = [] }) {
+export function renderNavbar({ brand, brandHref = '#', links = [], langSwitcherHtml = '' }) {
   const items = links.map(renderNavItem).join('\n')
 
   return `<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="#">
+            <a class="navbar-brand" href="${escapeAttr(brandHref)}">
                 ${escapeHtml(brand)}
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -36,6 +36,7 @@ export function renderNavbar({ brand, links = [] }) {
                 <ul class="navbar-nav ms-auto">
                     ${items}
                 </ul>
+                ${langSwitcherHtml}
             </div>
         </div>
     </nav>`
