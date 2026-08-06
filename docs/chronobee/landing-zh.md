@@ -123,7 +123,7 @@ Chrono Bee — 记录你的时间去向，复盘你的每一天。
 
 **[ 立即下载 ]**
 
-[技术支持](https://waytoai.cn/chronobee/support) · [隐私政策](https://waytoai.cn/chronobee/privacy) · support@chronobee.app
+[技术支持](https://waytoai.cn/chronobee/support) · [隐私政策](https://waytoai.cn/chronobee/privacy) · 1390128154@qq.com
 
 ---
 
