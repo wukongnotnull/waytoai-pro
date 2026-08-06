@@ -1,10 +1,11 @@
 import { escapeAttr, escapeHtml } from '../../components/html.js'
-import { getMessages } from '../../i18n/get-messages.js'
+import { getChronoBeeMessages } from '../../i18n/get-chronobee-messages.js'
 import { DEFAULT_LOCALE, htmlLang } from '../../i18n/locales.js'
 import { renderChronoBeeTopbar, renderDocFooter } from './chrome.js'
 
+/** articleHtml comes from locale catalogs (trusted); structural parity is asserted in tests. */
 export function buildChronoBeeSupport(locale = DEFAULT_LOCALE) {
-  const { chronobeeSupport: t, common } = getMessages(locale)
+  const { chronobeeSupport: t, common } = getChronoBeeMessages(locale)
   const lang = htmlLang(locale)
   const topbar = renderChronoBeeTopbar({
     locale,

@@ -2,11 +2,11 @@ import { mount } from '../components/mount.js'
 import { initSite } from '../script.js'
 import { buildHomeHtml } from './build-home.js'
 import { detectLocaleFromPath } from '../i18n/paths.js'
-import { getMessages } from '../i18n/get-messages.js'
+import { getHomeMessages } from '../i18n/get-home-messages.js'
 import { htmlLang } from '../i18n/locales.js'
 
 const locale = detectLocaleFromPath(window.location.pathname)
-const { home, common } = getMessages(locale)
+const { home, common } = getHomeMessages(locale)
 
 mount('#app', buildHomeHtml(locale))
 document.documentElement.lang = htmlLang(locale)

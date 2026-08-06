@@ -1,5 +1,5 @@
 import { escapeAttr, escapeHtml } from '../../components/html.js'
-import { getMessages } from '../../i18n/get-messages.js'
+import { getChronoBeeMessages } from '../../i18n/get-chronobee-messages.js'
 import { htmlLang } from '../../i18n/locales.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderChronoBeeFooter, renderChronoBeeTopbar } from './chrome.js'
@@ -7,7 +7,7 @@ import { renderChronoBeeFooter, renderChronoBeeTopbar } from './chrome.js'
 const SEG_CLASSES = ['cb-seg-a', 'cb-seg-b', 'cb-seg-c', 'cb-seg-d', 'cb-seg-b', 'cb-seg-e', 'cb-seg-c']
 
 export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
-  const { chronobeeLanding: t, common } = getMessages(locale)
+  const { chronobeeLanding: t, common } = getChronoBeeMessages(locale)
   const lang = htmlLang(locale)
 
   const segs = t.daytapeSegs

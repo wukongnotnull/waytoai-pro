@@ -9,7 +9,7 @@ import { renderStatItem } from '../components/stat-item.js'
 import { renderTechItem } from '../components/tech-item.js'
 import { renderFooter } from '../components/footer.js'
 import { escapeAttr, escapeHtml } from '../components/html.js'
-import { getMessages } from '../i18n/get-messages.js'
+import { getHomeMessages } from '../i18n/get-home-messages.js'
 import { localePath } from '../i18n/paths.js'
 import { renderLangSwitcher } from '../i18n/lang-switcher.js'
 import { DEFAULT_LOCALE } from '../i18n/locales.js'
@@ -39,7 +39,7 @@ function buildSocialLinks(home) {
 
 /** Pure HTML assembler for home — used by client mount and Vite prerender. */
 export function buildHomeHtml(locale = DEFAULT_LOCALE) {
-  const { home, common } = getMessages(locale)
+  const { home, common } = getHomeMessages(locale)
   const navLinks = buildNavLinks(home, locale)
   const socialLinks = buildSocialLinks(home)
   const spotlightHref = localePath(locale, home.products.spotlight.path)
