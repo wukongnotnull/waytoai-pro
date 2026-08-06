@@ -17,6 +17,23 @@ describe('layout factories', () => {
     expect(html).toContain('navbarNav')
   })
 
+  it('renderNavbar dropdown', () => {
+    const html = renderNavbar({
+      brand: 'AI之道官网',
+      links: [
+        {
+          label: '产品',
+          children: [{ href: '/chronobee/', label: 'Chrono Bee' }],
+        },
+      ],
+    })
+    expect(html).toContain('dropdown')
+    expect(html).toContain('dropdown-toggle')
+    expect(html).toContain('产品')
+    expect(html).toContain('href="/chronobee/"')
+    expect(html).toContain('Chrono Bee')
+  })
+
   it('renderHero uses buttons', () => {
     const html = renderHero({
       titleHtml: '探索<span class="text-gradient">AI之道</span>',

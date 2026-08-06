@@ -195,6 +195,98 @@ section:nth-child(even) { background: var(--bg-secondary); }
     color: var(--text-secondary);
 }
 
+/* ---- Chrono Bee 产品焦点条（与落地页 Day Tape 统一） ---- */
+.chronobee-spotlight {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+    gap: var(--space-md);
+    align-items: center;
+    margin: 0 0 var(--space-lg);
+    padding: var(--space-md) var(--space-lg);
+    text-decoration: none;
+    color: inherit;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-xl);
+    transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+}
+
+.chronobee-spotlight:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lg), 0 0 32px var(--accent-muted);
+    color: inherit;
+}
+
+.chronobee-spotlight-tape {
+    display: grid;
+    grid-template-columns: 1.2fr 2fr 1fr 0.8fr 1.6fr 1.1fr;
+    gap: 3px;
+    min-height: 3.25rem;
+}
+
+.chronobee-spotlight-tape span {
+    border-radius: 0.25rem;
+    min-height: 3.25rem;
+}
+
+.chronobee-spotlight-tape .cb-seg-a { background: var(--accent-light); }
+.chronobee-spotlight-tape .cb-seg-b { background: var(--bg-inverse); }
+.chronobee-spotlight-tape .cb-seg-c { background: var(--accent); }
+.chronobee-spotlight-tape .cb-seg-d { background: var(--bg-tertiary); }
+.chronobee-spotlight-tape .cb-seg-e { background: var(--accent-dark); }
+
+.chronobee-spotlight-kicker {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-caps);
+    text-transform: uppercase;
+    color: var(--accent-dark);
+}
+
+.chronobee-spotlight-copy h3 {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-display);
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-semibold);
+    color: var(--text-primary);
+}
+
+.chronobee-spotlight-copy p {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    color: var(--text-secondary);
+    line-height: var(--lh-normal);
+}
+
+.chronobee-spotlight-cta {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--accent-dark);
+}
+
+.chronobee-spotlight:hover .chronobee-spotlight-cta {
+    color: var(--accent-hover);
+}
+
+@media (max-width: 767.98px) {
+    .chronobee-spotlight {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+    }
+
+    .chronobee-spotlight-tape {
+        min-height: 2.4rem;
+    }
+
+    .chronobee-spotlight-tape span {
+        min-height: 2.4rem;
+    }
+}
+
 /* ---- 产品卡片 ---- */
 .product-card {
     background: var(--bg-primary);

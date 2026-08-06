@@ -1,0 +1,426 @@
+/* Chrono Bee legal / support pages — aligned with AI之道 tokens */
+
+:root {
+  --font-display: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+  --font-body: 'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Monaco, monospace;
+
+  --bg-primary: #faf8f5;
+  --bg-secondary: #f0ebe3;
+  --bg-tertiary: #e5dfd7;
+  --bg-inverse: #1c1917;
+  --accent: #c9a87c;
+  --accent-hover: #b8976a;
+  --accent-light: #dfc9a8;
+  --accent-dark: #a68b5b;
+  --accent-muted: rgba(201, 168, 124, 0.15);
+  --text-primary: #2d2a26;
+  --text-secondary: #5a5650;
+  --text-muted: #8a8580;
+  --text-inverse: #faf8f5;
+  --border-default: rgba(45, 42, 38, 0.08);
+  --border-accent: rgba(201, 168, 124, 0.2);
+  --surface-overlay: rgba(250, 248, 245, 0.95);
+  --fs-xl: 1.5rem;
+
+  --rail: 1.35rem;
+  --shell: 42rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  background-color: var(--bg-primary);
+  background-image:
+    linear-gradient(180deg, var(--bg-secondary) 0, transparent 12rem),
+    radial-gradient(ellipse 70% 40% at 100% 0%, rgba(201, 168, 124, 0.12), transparent 55%);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--accent-hover);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--text-primary);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* —— Top bar (site-aligned) —— */
+
+.doc-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background: var(--surface-overlay);
+  border-bottom: 1px solid var(--border-accent);
+}
+
+.doc-topbar-inner {
+  max-width: calc(var(--shell) + 2.5rem);
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.doc-brand-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.doc-brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-xl);
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.doc-brand:hover {
+  color: var(--accent-hover);
+}
+
+.doc-product {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.doc-product::before {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 0.85em;
+  margin-right: 0.65rem;
+  vertical-align: -0.05em;
+  background: var(--border-default);
+}
+
+.doc-top-nav {
+  display: flex;
+  gap: 0.15rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.doc-top-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.doc-top-nav a:hover {
+  color: var(--text-primary);
+  background: var(--accent-muted);
+}
+
+.doc-top-nav a[aria-current='page'] {
+  color: var(--text-primary);
+  background: var(--accent-muted);
+  font-weight: 600;
+}
+
+/* —— Shell —— */
+
+.doc-shell {
+  max-width: calc(var(--shell) + 2.5rem);
+  margin: 0 auto;
+  padding: 2.75rem 1.25rem 4.5rem;
+  animation: doc-enter 0.55s ease both;
+}
+
+@keyframes doc-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .doc-shell {
+    animation: none;
+  }
+}
+
+/* —— Page header —— */
+
+.doc-header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.doc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-hover);
+}
+
+.doc-eyebrow::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-muted);
+}
+
+.doc-header h1 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.2vw, 2.45rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+.doc-meta li {
+  display: flex;
+  gap: 0.35rem;
+  align-items: baseline;
+}
+
+.doc-meta strong {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.doc-lead {
+  margin: 0 0 0.85rem;
+  max-width: 38rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+}
+
+.doc-lead:last-child {
+  margin-bottom: 0;
+}
+
+.doc-lead strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* —— Content + timeline rail (signature) —— */
+
+.doc-content {
+  position: relative;
+  padding-left: calc(var(--rail) + 0.85rem);
+}
+
+.doc-content::before {
+  content: '';
+  position: absolute;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  left: calc(var(--rail) / 2 - 0.5px);
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    var(--accent) 0,
+    var(--border-accent) 2.5rem,
+    var(--border-default) 40%,
+    transparent 100%
+  );
+}
+
+.doc-content h2 {
+  position: relative;
+  margin: 2.35rem 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.doc-content h2:first-child {
+  margin-top: 0;
+}
+
+.doc-content h2::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * (var(--rail) + 0.85rem) + var(--rail) / 2 - 4px);
+  top: 0.45em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 3px var(--bg-primary);
+}
+
+.doc-content h3 {
+  margin: 1.55rem 0 0.55rem;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.doc-content p,
+.doc-content ul,
+.doc-content ol {
+  margin: 0 0 1rem;
+  color: var(--text-secondary);
+}
+
+.doc-content ul,
+.doc-content ol {
+  padding-left: 1.2rem;
+}
+
+.doc-content li {
+  margin-bottom: 0.4rem;
+  padding-left: 0.15rem;
+}
+
+.doc-content li::marker {
+  color: var(--accent);
+}
+
+.doc-content strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.doc-content a {
+  font-weight: 500;
+}
+
+/* —— Footer —— */
+
+.doc-footer {
+  margin-top: 3rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border-default);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.doc-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin-bottom: 0.65rem;
+}
+
+.doc-footer nav a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.doc-footer nav a:hover {
+  color: var(--accent-hover);
+}
+
+.doc-footer p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+/* —— Responsive —— */
+
+@media (max-width: 576px) {
+  .doc-topbar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .doc-top-nav {
+    width: 100%;
+  }
+
+  .doc-top-nav a {
+    flex: 1;
+    text-align: center;
+  }
+
+  .doc-shell {
+    padding-top: 1.85rem;
+  }
+
+  .doc-content {
+    padding-left: calc(var(--rail) + 0.55rem);
+  }
+
+  .doc-content h2::before {
+    left: calc(-1 * (var(--rail) + 0.55rem) + var(--rail) / 2 - 4px);
+  }
+}
