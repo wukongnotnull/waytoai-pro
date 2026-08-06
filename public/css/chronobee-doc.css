@@ -24,7 +24,7 @@
   --fs-xl: 1.5rem;
 
   --rail: 1.35rem;
-  --shell: 42rem;
+  --shell: 52rem;
 }
 
 *,
@@ -365,38 +365,116 @@ a:focus-visible {
   font-weight: 500;
 }
 
-/* —— Footer —— */
+/* —— Footer (shared across landing / privacy / support) —— */
 
-.doc-footer {
+.doc-footer,
+.cb-page-footer {
   margin-top: 3rem;
-  padding-top: 1.35rem;
+  padding: 1.5rem 0 0.5rem;
   border-top: 1px solid var(--border-default);
+  text-align: center;
   color: var(--text-muted);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
 }
 
-.doc-footer nav {
+.doc-footer nav,
+.cb-page-footer nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.1rem;
-  margin-bottom: 0.65rem;
+  justify-content: center;
+  gap: 0.75rem 1.15rem;
+  margin-bottom: 0.75rem;
 }
 
-.doc-footer nav a {
+.doc-footer nav a,
+.cb-page-footer nav a {
   text-decoration: none;
   color: var(--text-secondary);
   font-weight: 500;
 }
 
-.doc-footer nav a:hover {
+.doc-footer nav a:hover,
+.cb-page-footer nav a:hover {
   color: var(--accent-hover);
 }
 
-.doc-footer p {
+.doc-footer p,
+.cb-page-footer p {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+
+/* Support FAQ accordion — match landing FAQ */
+.doc-faq details {
+  border-bottom: 1px solid var(--border-default);
+  padding: 0.95rem 0;
+}
+
+.doc-faq details:first-of-type {
+  border-top: 1px solid var(--border-default);
+  margin-top: 0.5rem;
+}
+
+.doc-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-primary);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  font-family: var(--font-body);
+}
+
+.doc-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.doc-faq summary::after {
+  content: '+';
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--accent-dark);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.doc-faq details[open] summary::after {
+  content: '−';
+}
+
+.doc-faq details > *:not(summary) {
+  margin-top: 0.65rem;
+}
+
+.doc-faq details p,
+.doc-faq details ul,
+.doc-faq details ol {
+  color: var(--text-secondary);
+  max-width: 38rem;
+}
+
+.doc-contact {
+  margin-top: 0.5rem;
+  padding: 1.35rem 1.25rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-accent);
+  border-radius: 0.75rem;
+}
+
+.doc-contact a.cb-mail {
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-accent);
+}
+
+.doc-contact a.cb-mail:hover {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent);
 }
 
 /* —— Responsive —— */
