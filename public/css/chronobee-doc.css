@@ -122,6 +122,11 @@ a:focus-visible {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  text-decoration: none;
+}
+
+.doc-product:hover {
+  color: var(--accent-hover);
 }
 
 .doc-product::before {
