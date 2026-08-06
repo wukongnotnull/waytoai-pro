@@ -1,0 +1,187 @@
+import { escapeAttr, escapeHtml } from '../../components/html.js'
+import { getMessages } from '../../i18n/get-messages.js'
+import { htmlLang } from '../../i18n/locales.js'
+import { DEFAULT_LOCALE } from '../../i18n/locales.js'
+import { renderChronoBeeFooter, renderChronoBeeTopbar } from './chrome.js'
+
+const SEG_CLASSES = ['cb-seg-a', 'cb-seg-b', 'cb-seg-c', 'cb-seg-d', 'cb-seg-b', 'cb-seg-e', 'cb-seg-c']
+
+export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
+  const { chronobeeLanding: t, common } = getMessages(locale)
+  const lang = htmlLang(locale)
+
+  const segs = t.daytapeSegs
+    .map(
+      (label, i) =>
+        `<div class="cb-seg ${SEG_CLASSES[i] || 'cb-seg-a'}"><span>${escapeHtml(label)}</span></div>`
+    )
+    .join('\n          ')
+
+  const features = t.features.items
+    .map(
+      (item) => `<li>
+            <time>${escapeHtml(item.time)}</time>
+            <div>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.body)}</p>
+            </div>
+          </li>`
+    )
+    .join('\n          ')
+
+  const howtoSteps = t.howto.steps
+    .map(
+      (step) =>
+        `<li><strong>${escapeHtml(step.strong)}</strong> — ${escapeHtml(step.text)}</li>`
+    )
+    .join('\n          ')
+
+  const proItems = t.pro.items
+    .map(
+      (item) =>
+        `<li><strong>${escapeHtml(item.strong)}</strong> — ${escapeHtml(item.text)}</li>`
+    )
+    .join('\n          ')
+
+  const privacyParas = t.privacy.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n        ')
+  const privacyBullets = t.privacy.bullets
+    .map((b) => `<li>${escapeHtml(b)}</li>`)
+    .join('\n          ')
+
+  const faqItems = t.faq.items
+    .map(
+      (item) => `<details>
+          <summary>${escapeHtml(item.q)}</summary>
+          <p>${escapeHtml(item.a)}</p>
+        </details>`
+    )
+    .join('\n        ')
+
+  const topbar = renderChronoBeeTopbar({
+    locale,
+    page: '/chronobee/',
+    brandHomeLabel: t.brandHomeLabel,
+    productLabel: t.productLabel,
+    langSwitcher: common.langSwitcher,
+  })
+
+  const footer = renderChronoBeeFooter({
+    locale,
+    labels: t.footer,
+    tagline: t.footer.tagline,
+  })
+
+  return `<!DOCTYPE html>
+<html lang="${escapeAttr(lang)}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtml(t.meta.title)}</title>
+  <meta name="description" content="${escapeAttr(t.meta.description)}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Noto+Serif+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="/css/chronobee-doc.css" rel="stylesheet">
+  <link href="/css/chronobee-landing.css" rel="stylesheet">
+</head>
+<body class="cb-landing">
+  ${topbar}
+
+  <main>
+    <section class="cb-hero" id="top" aria-labelledby="cb-brand">
+      <div class="cb-shell cb-hero-copy">
+        <p class="cb-hero-brand" id="cb-brand">Chrono <span class="text-gradient">Bee</span></p>
+      </div>
+
+      <div class="cb-daytape" aria-label="${escapeAttr(t.daytapeAria)}">
+        <div class="cb-daytape-meta cb-shell">
+          <span>${escapeHtml(t.daytapeMeta[0])}</span>
+          <span>${escapeHtml(t.daytapeMeta[1])}</span>
+        </div>
+        <div class="cb-daytape-track" role="presentation">
+          ${segs}
+        </div>
+        <div class="cb-daytape-ticks cb-shell" aria-hidden="true">
+          <span>8</span><span>12</span><span>16</span><span>20</span>
+        </div>
+      </div>
+
+      <div class="cb-shell cb-hero-body">
+        <h1>${escapeHtml(t.heroH1)}</h1>
+        <p class="cb-hero-lead">${escapeHtml(t.heroLead)}</p>
+        <div class="cb-actions">
+          <a class="cb-btn cb-btn-primary" href="#download">${escapeHtml(t.actions.download)}</a>
+          <a class="cb-btn cb-btn-ghost" href="#pro">${escapeHtml(t.actions.pro)}</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="cb-shell">
+      <section class="cb-section" id="features" aria-labelledby="features-title">
+        <p class="cb-kicker">${escapeHtml(t.features.kicker)}</p>
+        <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
+        <p class="cb-lede">${escapeHtml(t.features.lede)}</p>
+        <ol class="cb-footprint">
+          ${features}
+        </ol>
+      </section>
+
+      <section class="cb-section" id="howto" aria-labelledby="howto-title">
+        <p class="cb-kicker">${escapeHtml(t.howto.kicker)}</p>
+        <h2 id="howto-title">${escapeHtml(t.howto.title)}</h2>
+        <ol class="cb-steps">
+          ${howtoSteps}
+        </ol>
+        <p>${escapeHtml(t.howto.note)}</p>
+      </section>
+    </div>
+
+    <section class="cb-pro" id="pro" aria-labelledby="pro-title">
+      <div class="cb-shell">
+        <p class="cb-kicker">${escapeHtml(t.pro.kicker)}</p>
+        <h2 id="pro-title">${escapeHtml(t.pro.title)}</h2>
+        <p class="cb-lead-strong">${escapeHtml(t.pro.lead)}</p>
+        <ul class="cb-checklist">
+          ${proItems}
+        </ul>
+        <div class="cb-actions">
+          <a class="cb-btn cb-btn-primary" href="#download">${escapeHtml(t.actions.upgradePro)}</a>
+        </div>
+        <p class="cb-note">${escapeHtml(t.pro.note)}</p>
+      </div>
+    </section>
+
+    <div class="cb-shell">
+      <section class="cb-section" id="privacy" aria-labelledby="privacy-title">
+        <p class="cb-kicker">${escapeHtml(t.privacy.kicker)}</p>
+        <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
+        ${privacyParas}
+        <ul class="cb-privacy-list">
+          ${privacyBullets}
+        </ul>
+      </section>
+
+      <section class="cb-section cb-faq" id="faq" aria-labelledby="faq-title">
+        <p class="cb-kicker">${escapeHtml(t.faq.kicker)}</p>
+        <h2 id="faq-title">${escapeHtml(t.faq.title)}</h2>
+        ${faqItems}
+      </section>
+
+      <section class="cb-close" id="download" aria-labelledby="close-title">
+        <div class="cb-close-tape" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <h2 id="close-title">${escapeHtml(t.close.title)}</h2>
+        <p>${escapeHtml(t.close.lead)}</p>
+        <div class="cb-actions">
+          <a class="cb-btn cb-btn-primary" href="#download">${escapeHtml(t.actions.downloadNow)}</a>
+        </div>
+      </section>
+
+      ${footer}
+    </div>
+  </main>
+</body>
+</html>
+`
+}

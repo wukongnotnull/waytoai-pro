@@ -1,6 +1,75 @@
 import { defineConfig } from 'vite'
 import { resolve } from 'path'
+import { mkdirSync, writeFileSync } from 'fs'
 import { buildHomeHtml } from './src/pages/build-home.js'
+import { detectLocaleFromPath } from './src/i18n/paths.js'
+import { LOCALES } from './src/i18n/locales.js'
+import { localePath } from './src/i18n/paths.js'
+import { buildChronoBeeLanding } from './src/pages/chronobee/build-landing.js'
+import { buildChronoBeePrivacy } from './src/pages/chronobee/build-privacy.js'
+import { buildChronoBeeSupport } from './src/pages/chronobee/build-support.js'
+
+function localeFromHtmlContext(ctx) {
+  const file = ctx.filename?.replace(/\\/g, '/') ?? ''
+  if (file.includes('/zh-TW/')) return 'zh-TW'
+  if (file.includes('/en/')) return 'en'
+  const path = ctx.path || ''
+  if (path.includes('/zh-TW')) return 'zh-TW'
+  if (path.includes('/en')) return 'en'
+  return detectLocaleFromPath(path || '/')
+}
+
+function chronobeePagesForLocale(locale) {
+  return [
+    { path: localePath(locale, '/chronobee/'), html: buildChronoBeeLanding(locale) },
+    { path: localePath(locale, '/chronobee/privacy/'), html: buildChronoBeePrivacy(locale) },
+    { path: localePath(locale, '/chronobee/support/'), html: buildChronoBeeSupport(locale) },
+  ]
+}
+
+function allChronoBeePages() {
+  return LOCALES.flatMap(chronobeePagesForLocale)
+}
+
+function matchChronoBeeRequest(urlPath) {
+  const bare = urlPath.split('?')[0].split('#')[0]
+  const normalized = bare.endsWith('/') || bare.endsWith('.html') ? bare : `${bare}/`
+  const pages = allChronoBeePages()
+  for (const page of pages) {
+    if (
+      normalized === page.path ||
+      normalized === `${page.path}index.html` ||
+      bare === page.path.slice(0, -1)
+    ) {
+      return page.html
+    }
+  }
+  return null
+}
+
+function emitChronoBeeI18nPlugin() {
+  return {
+    name: 'emit-chronobee-i18n',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const html = matchChronoBeeRequest(req.url || '/')
+        if (!html) return next()
+        res.statusCode = 200
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        res.end(html)
+      })
+    },
+    closeBundle() {
+      const outDir = resolve(__dirname, 'dist')
+      for (const page of allChronoBeePages()) {
+        const rel = page.path.replace(/^\//, '') + 'index.html'
+        const full = resolve(outDir, rel)
+        mkdirSync(resolve(full, '..'), { recursive: true })
+        writeFileSync(full, page.html, 'utf8')
+      }
+    },
+  }
+}
 
 function prerenderHomePlugin() {
   return {
@@ -11,11 +80,17 @@ function prerenderHomePlugin() {
         file.endsWith('/index.html') ||
         ctx.path === '/' ||
         ctx.path === '/index.html' ||
-        ctx.path === './index.html'
+        ctx.path === './index.html' ||
+        ctx.path === '/en/' ||
+        ctx.path === '/en/index.html' ||
+        ctx.path === '/zh-TW/' ||
+        ctx.path === '/zh-TW/index.html'
       if (!isHome || !html.includes('id="app"')) return html
+      if (file.includes('design-system')) return html
+      const locale = localeFromHtmlContext(ctx)
       return html.replace(
         /<div id="app"><\/div>/,
-        `<div id="app">${buildHomeHtml()}</div>`
+        `<div id="app">${buildHomeHtml(locale)}</div>`
       )
     },
   }
@@ -23,9 +98,9 @@ function prerenderHomePlugin() {
 
 export default defineConfig({
   root: 'src',
-  base: './',
+  base: '/',
   publicDir: resolve(__dirname, 'public'),
-  plugins: [prerenderHomePlugin()],
+  plugins: [prerenderHomePlugin(), emitChronoBeeI18nPlugin()],
   build: {
     outDir: resolve(__dirname, 'dist'),
     assetsDir: 'assets',
@@ -33,6 +108,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'src/index.html'),
+        en: resolve(__dirname, 'src/en/index.html'),
+        zhTW: resolve(__dirname, 'src/zh-TW/index.html'),
         designSystem: resolve(__dirname, 'src/design-system.html'),
       },
     },

@@ -34,6 +34,16 @@ describe('layout factories', () => {
     expect(html).toContain('Chrono Bee')
   })
 
+  it('renderNavbar includes language switcher', () => {
+    const html = renderNavbar({
+      brand: 'WayToAI',
+      links: [],
+      langSwitcherHtml: `<div class="lang-switcher"><a href="/en/" aria-current="true">EN</a></div>`,
+    })
+    expect(html).toContain('lang-switcher')
+    expect(html).toContain('href="/en/"')
+  })
+
   it('renderHero uses buttons', () => {
     const html = renderHero({
       titleHtml: '探索<span class="text-gradient">AI之道</span>',

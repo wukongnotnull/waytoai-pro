@@ -2,6 +2,14 @@
 
 静态站由 Vite 构建为 `dist/`，通过 GitHub Actions 同步到服务器。
 
+多语言静态路径（`try_files` 无需改动即可服务）：
+
+| 语言 | 首页 | Chrono Bee |
+|------|------|------------|
+| 简体中文（默认） | `/` | `/chronobee/` |
+| 繁体中文 | `/zh-TW/` | `/zh-TW/chronobee/` |
+| English | `/en/` | `/en/chronobee/` |
+
 | 项 | 值 |
 |----|-----|
 | 域名 | `https://waytoai.cn`（`www.waytoai.cn` 同步） |

@@ -3,10 +3,10 @@
  * 导航栏交互、动画效果
  */
 
-export function initSite() {
+export function initSite(options = {}) {
     initNavbar();
     initScrollAnimations();
-    initBackToTop();
+    initBackToTop(options.backToTopLabel || '返回顶部');
     initScrollProgress();
 }
 
@@ -89,11 +89,11 @@ function initScrollAnimations() {
 /**
  * 返回顶部按钮
  */
-function initBackToTop() {
+function initBackToTop(ariaLabel) {
     const btn = document.createElement('button');
     btn.innerHTML = '<i class="fas fa-arrow-up"></i>';
     btn.className = 'back-to-top';
-    btn.setAttribute('aria-label', '返回顶部');
+    btn.setAttribute('aria-label', ariaLabel);
 
     // 样式
     btn.style.cssText = `
