@@ -1,13 +1,28 @@
 import { escapeAttr, escapeHtml } from './html.js'
 
-export function renderNavbar({ brand, links = [] }) {
-  const items = links
-    .map(
-      (link) => `<li class="nav-item">
+function renderNavItem(link) {
+  if (Array.isArray(link.children) && link.children.length > 0) {
+    const items = link.children
+      .map(
+        (child) => `<li><a class="dropdown-item" href="${escapeAttr(child.href)}">${escapeHtml(child.label)}</a></li>`
+      )
+      .join('\n')
+
+    return `<li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">${escapeHtml(link.label)}</a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        ${items}
+                    </ul>
+                </li>`
+  }
+
+  return `<li class="nav-item">
                     <a class="nav-link" href="${escapeAttr(link.href)}">${escapeHtml(link.label)}</a>
                 </li>`
-    )
-    .join('\n')
+}
+
+export function renderNavbar({ brand, links = [] }) {
+  const items = links.map(renderNavItem).join('\n')
 
   return `<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">

@@ -81,7 +81,7 @@ jspm_packages/
 
 # Gatsby文件
 .cache/
-public
+# Vite 的 public/ 需要纳入版本库（静态页与图片）
 
 # Storybook构建输出
 .out

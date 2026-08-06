@@ -78,6 +78,22 @@ export function buildHomeHtml() {
                   showDivider: true,
                 })}
             </div>
+            <a class="chronobee-spotlight" href="/chronobee/">
+                <div class="chronobee-spotlight-tape" aria-hidden="true">
+                    <span class="cb-seg-a"></span>
+                    <span class="cb-seg-b"></span>
+                    <span class="cb-seg-c"></span>
+                    <span class="cb-seg-d"></span>
+                    <span class="cb-seg-b"></span>
+                    <span class="cb-seg-e"></span>
+                </div>
+                <div class="chronobee-spotlight-copy">
+                    <p class="chronobee-spotlight-kicker">新品</p>
+                    <h3>Chrono Bee</h3>
+                    <p>记录时间去向，复盘每一天。本地优先的跨端时间记录工具。</p>
+                    <span class="chronobee-spotlight-cta">了解 Chrono Bee →</span>
+                </div>
+            </a>
             <div class="row">
                 ${products
                   .map(

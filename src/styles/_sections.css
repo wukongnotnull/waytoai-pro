@@ -49,6 +49,45 @@
 .navbar-toggler { border: none; padding: 8px; }
 .navbar-toggler:focus { box-shadow: none; }
 
+.navbar .dropdown-menu {
+    margin-top: 0.35rem;
+    padding: 0.4rem;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-default);
+    border-radius: 0.65rem;
+    box-shadow: var(--shadow-md);
+    min-width: 10.5rem;
+}
+
+.navbar .dropdown-item {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    border-radius: 0.45rem;
+    padding: 0.45rem 0.75rem;
+}
+
+.navbar .dropdown-item:hover,
+.navbar .dropdown-item:focus {
+    background: var(--accent-muted);
+    color: var(--text-primary);
+}
+
+@media (max-width: 991.98px) {
+    .navbar .dropdown-menu {
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        padding: 0 0 0 0.75rem;
+        margin: 0;
+    }
+
+    .navbar .dropdown-item {
+        color: var(--text-secondary);
+        padding-left: 0.25rem;
+    }
+}
+
 /* ---- Hero 区域 ---- */
 .hero-section {
     min-height: 100vh;

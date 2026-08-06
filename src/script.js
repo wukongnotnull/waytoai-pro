@@ -18,21 +18,25 @@ function initNavbar() {
 
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
+            // 下拉开关交给 Bootstrap；外链/落地页正常跳转
+            if (this.classList.contains('dropdown-toggle')) return;
 
-            if (targetSection) {
-                const offsetTop = targetSection.offsetTop - 70;
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-            }
+            const targetId = this.getAttribute('href');
+            if (!targetId || !targetId.startsWith('#') || targetId === '#') return;
+
+            const targetSection = document.querySelector(targetId);
+            if (!targetSection) return;
+
+            e.preventDefault();
+            const offsetTop = targetSection.offsetTop - 70;
+            window.scrollTo({
+                top: offsetTop,
+                behavior: 'smooth'
+            });
 
             // 移动端关闭菜单
             const navbarCollapse = document.querySelector('.navbar-collapse');
-            if (navbarCollapse.classList.contains('show')) {
+            if (navbarCollapse?.classList.contains('show')) {
                 const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
                 if (bsCollapse) {
                     bsCollapse.hide();
