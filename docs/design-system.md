@@ -414,7 +414,7 @@ html[lang="zh-TW"] {
 | `--measure-body` | `70ch`（中文 `36em`） | 正文最佳阅读宽度 |
 | `--measure-hero` | `40ch`（中文 `36em`） | Hero 描述测字宽 |
 
-`section` 默认 `padding: var(--section-main) 0`，背景取 `var(--background)`，`:nth-child(even)` 取 `var(--surface)`。
+`section` 默认 `padding: var(--section-md) 0`，背景取 `var(--background)`，`:nth-child(even)` 取 `var(--surface)`。区块标题用扁平的 `.section-header`（不再套 Bootstrap `col`/`mb-5`）。
 
 断点（沿用 Bootstrap 语义）：
 

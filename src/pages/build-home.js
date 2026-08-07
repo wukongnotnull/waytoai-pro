@@ -46,12 +46,10 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
 
   const aboutInner = `
         <div class="container">
-            <div class="row align-items-center">
-                ${renderSectionHeader({
-                  title: home.about.title,
-                  subtitle: home.about.subtitle,
-                })}
-            </div>
+            ${renderSectionHeader({
+              title: home.about.title,
+              subtitle: home.about.subtitle,
+            })}
             <div class="row align-items-center">
                 <div class="col-lg-6">
                     <div class="about-content">
@@ -65,25 +63,20 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
                     </div>
                 </div>
                 <div class="col-lg-6">
-                    <div class="about-image">
-                        <div class="tech-grid">
-                            ${home.techItems.map((label) => renderTechItem({ label })).join('\n')}
-                        </div>
+                    <div class="tech-grid">
+                        ${home.techItems.map((label) => renderTechItem({ label })).join('\n')}
                     </div>
                 </div>
             </div>
         </div>`
 
   const servicesInner = `
-        <div class="services-glow"></div>
         <div class="container">
-            <div class="row align-items-center">
-                ${renderSectionHeader({
-                  title: home.services.title,
-                  subtitle: home.services.subtitle,
-                  showDivider: true,
-                })}
-            </div>
+            ${renderSectionHeader({
+              title: home.services.title,
+              subtitle: home.services.subtitle,
+              showDivider: true,
+            })}
             <div class="row">
                 ${home.services.items
                   .map(
@@ -97,13 +90,11 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
 
   const productsInner = `
         <div class="container">
-            <div class="row align-items-center">
-                ${renderSectionHeader({
-                  title: home.products.title,
-                  subtitle: home.products.subtitle,
-                  showDivider: true,
-                })}
-            </div>
+            ${renderSectionHeader({
+              title: home.products.title,
+              subtitle: home.products.subtitle,
+              showDivider: true,
+            })}
             <a class="chronobee-spotlight" href="${escapeAttr(spotlightHref)}">
                 <div class="chronobee-spotlight-tape" aria-hidden="true">
                     <span class="cb-seg-a"></span>
@@ -132,27 +123,20 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
         </div>`
 
   const contactInner = `
-        <div class="contact-glow"></div>
         <div class="container">
-            <div class="row align-items-center">
-                ${renderSectionHeader({
-                  title: home.membership.title,
-                  subtitle: home.membership.subtitle,
-                  showDivider: true,
-                })}
+            ${renderSectionHeader({
+              title: home.membership.title,
+              subtitle: home.membership.subtitle,
+              showDivider: true,
+            })}
+            <div class="membership-steps">
+                ${home.membership.steps.map(renderStepCard).join('\n')}
             </div>
-            <div class="row">
-                <div class="col-lg-10 mx-auto">
-                    <div class="membership-steps">
-                        ${home.membership.steps.map(renderStepCard).join('\n')}
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-5">
+            <div class="membership-contacts">
                 ${home.membership.contacts
                   .map(
-                    (c) => `<div class="col-lg-4 text-center">
-                    <i class="${c.icon} fa-2x mb-3"></i>
+                    (c) => `<div class="membership-contact">
+                    <i class="${c.icon} fa-2x" aria-hidden="true"></i>
                     <h5>${c.title}</h5>
                     <p>${c.lines.join('<br>')}</p>
                 </div>`
@@ -173,9 +157,9 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
       }),
     })}
     ${renderHero(home.hero)}
-    ${renderSectionShell({ id: 'about', className: 'py-5', innerHtml: aboutInner })}
+    ${renderSectionShell({ id: 'about', innerHtml: aboutInner })}
     ${renderSectionShell({ id: 'services', innerHtml: servicesInner })}
-    ${renderSectionShell({ id: 'products', className: 'py-5', innerHtml: productsInner })}
+    ${renderSectionShell({ id: 'products', innerHtml: productsInner })}
     ${renderSectionShell({ id: 'contact', innerHtml: contactInner })}
     ${renderFooter({
       icpHtml,

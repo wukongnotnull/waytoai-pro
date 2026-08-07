@@ -2,16 +2,19 @@ import { describe, expect, it } from 'vitest'
 import { renderSectionHeader } from './section-header.js'
 
 describe('renderSectionHeader', () => {
-  it('renders title and subtitle without divider by default', () => {
+  it('renders a flat section-header without Bootstrap col/mb wrappers', () => {
     const html = renderSectionHeader({
       title: '关于AI之道',
       subtitle: '专注人工智能技术学习与应用',
     })
+    expect(html).toContain('class="section-header"')
     expect(html).toContain('section-title')
     expect(html).toContain('关于AI之道')
     expect(html).toContain('section-subtitle')
     expect(html).toContain('专注人工智能技术学习与应用')
     expect(html).not.toContain('section-divider')
+    expect(html).not.toContain('col-lg-12')
+    expect(html).not.toContain('mb-5')
   })
 
   it('includes a plain decorative rule when showDivider is true', () => {

@@ -110,13 +110,19 @@
    通用区块
    ============================================ */
 section {
-    padding: var(--section-main) 0;
+    padding: var(--section-md) 0;
     background: var(--background);
     color: var(--text);
 }
 
 section:nth-child(even) {
     background: var(--surface);
+}
+
+/* 区块标题自成一块，不再套 Bootstrap col + mb-5 双重外边距 */
+.section-header {
+    text-align: center;
+    margin-bottom: var(--space-8);
 }
 
 .section-title {
@@ -126,7 +132,7 @@ section:nth-child(even) {
     line-height: var(--lh-tight);
     letter-spacing: var(--ls-tighter);
     color: var(--text);
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-4);
     text-wrap: balance;
 }
 
@@ -137,8 +143,7 @@ section:nth-child(even) {
     line-height: var(--lh-normal);
     color: var(--text-muted);
     max-width: var(--measure-body);
-    margin-inline: auto;
-    margin-bottom: var(--space-10);
+    margin: 0 auto;
     text-wrap: pretty;
 }
 
@@ -147,7 +152,7 @@ section:nth-child(even) {
     width: var(--space-11);
     height: var(--border-w);
     background: var(--border-hover);
-    margin: 0 auto var(--space-6);
+    margin: 0 auto var(--space-4);
 }
 
 /* ============================================
@@ -320,18 +325,18 @@ section:nth-child(even) {
 }
 
 /* ---- 关于区 ---- */
-.about-image {
+#about .tech-grid {
     margin-top: var(--space-5);
 }
 
 @media (min-width: 992px) {
-    .about-image {
+    #about .tech-grid {
         margin-top: 0;
     }
 }
 
 .about-content {
-    padding: var(--space-9);
+    padding: var(--space-8);
     text-align: center;
     container-type: inline-size;
     container-name: about;

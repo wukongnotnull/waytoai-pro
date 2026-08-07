@@ -2,9 +2,9 @@ import { escapeHtml } from './html.js'
 
 export function renderSectionHeader({ title, subtitle, showDivider = false }) {
   const divider = showDivider ? `<div class="section-divider" aria-hidden="true"></div>` : ''
-  return `<div class="col-lg-12 text-center mb-5">
+  return `<header class="section-header">
     <h2 class="section-title">${escapeHtml(title)}</h2>
     ${divider}
     <p class="section-subtitle">${escapeHtml(subtitle)}</p>
-  </div>`
+  </header>`
 }
