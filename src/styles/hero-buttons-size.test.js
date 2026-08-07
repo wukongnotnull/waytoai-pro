@@ -78,6 +78,7 @@ describe('buildHomeHtml smoke', () => {
     const html = buildHomeHtml()
     expect(html).toContain('id="home"')
     expect(html).toContain('id="about"')
+    expect(html).toMatch(/id="about"[^>]*class="[^"]*\btheme-dark\b/)
     expect(html).toContain('id="services"')
     expect(html).toContain('id="products"')
     expect(html).toContain('id="contact"')

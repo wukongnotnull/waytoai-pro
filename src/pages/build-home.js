@@ -157,7 +157,7 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
       }),
     })}
     ${renderHero(home.hero)}
-    ${renderSectionShell({ id: 'about', innerHtml: aboutInner })}
+    ${renderSectionShell({ id: 'about', className: 'theme-dark', innerHtml: aboutInner })}
     ${renderSectionShell({ id: 'services', innerHtml: servicesInner })}
     ${renderSectionShell({ id: 'products', innerHtml: productsInner })}
     ${renderSectionShell({ id: 'contact', innerHtml: contactInner })}
