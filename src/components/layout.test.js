@@ -14,6 +14,8 @@ describe('layout factories', () => {
     expect(html).toContain('navbar-light')
     expect(html).not.toContain('navbar-dark')
     expect(html).toContain('AI之道官网')
+    expect(html).toContain('src="/favicon.svg"')
+    expect(html).toContain('navbar-brand-mark')
     expect(html).toContain('href="#home"')
     expect(html).toContain('首页')
     expect(html).toContain('navbarNav')

@@ -17,6 +17,9 @@ lerna-debug.log*
 # Git worktrees
 .worktrees/
 
+# Local brainstorm / companion sessions
+.wukong-code/
+
 # 构建产物
 dist/
 build/

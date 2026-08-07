@@ -27,6 +27,7 @@ export function renderNavbar({ brand, brandHref = '#', links = [], langSwitcherH
   return `<nav class="navbar navbar-expand-lg navbar-light fixed-top">
         <div class="container">
             <a class="navbar-brand" href="${escapeAttr(brandHref)}">
+                <img class="navbar-brand-mark" src="/favicon.svg" width="28" height="28" alt="" aria-hidden="true">
                 ${escapeHtml(brand)}
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
