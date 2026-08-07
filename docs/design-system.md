@@ -514,7 +514,7 @@ html[lang="zh-TW"] {
 |---|---|
 | `.service-card` | 居中对齐；`.service-icon` 为 `--radius-round` 实色块（原渐变圆已改扁平） |
 | `.product-card` | `.product-image` 为 `--surface` 实底（原琥珀渐变已删），`overflow: hidden` |
-| `.step-card` | 左侧 `--border-w` 竖线代替原渐变强调条；hover 竖线转 `--swatch-clay` |
+| `.step-card` | 会员四步从左到右横排（4 → 2 → 1 列）；卡顶 Mono 序号 `01`… |
 | `.about-content` | 容器查询根（`container-type: inline-size`），统计数字用 `cqi` 缩放 |
 | `.tech-item` | `--radius-md`、`--font-mono`、hover 换 `--surface-hover` |
 

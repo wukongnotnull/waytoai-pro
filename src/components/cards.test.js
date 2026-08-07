@@ -30,14 +30,16 @@ describe('card factories', () => {
     expect(html).toContain('<li>会员专区</li>')
   })
 
-  it('renderStepCard injects trusted contentHtml', () => {
+  it('renderStepCard uses mono index + trusted contentHtml', () => {
     const html = renderStepCard({
       step: 1,
-      title: '第 1 步',
       contentHtml: '<p>点击<a href="#">购买链接</a></p>',
     })
     expect(html).toContain('step-card')
-    expect(html).toContain('第 1 步')
+    expect(html).toContain('step-index')
+    expect(html).toContain('>01<')
+    expect(html).not.toContain('step-rail')
+    expect(html).not.toContain('step-title')
     expect(html).toContain('购买链接')
   })
 

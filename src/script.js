@@ -51,7 +51,7 @@ function initNavbar() {
  */
 function initScrollAnimations() {
     const animatedElements = document.querySelectorAll(
-        '.about-content, .tech-grid, .service-card, .product-card, .step-card, .wechat-qrcode'
+        '.about-content, .tech-grid, .service-card, .product-card, .step-card'
     );
 
     // 添加初始样式

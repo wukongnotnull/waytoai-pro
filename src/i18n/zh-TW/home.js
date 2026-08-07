@@ -119,32 +119,20 @@ export const home = {
     steps: [
       {
         step: 1,
-        title: '第1步',
         contentHtml: `<p>點擊<a href="https://codecity.feishu.cn/wiki/HYjHwRBg2ibgt1kmpEOcscWYnLb" target="_blank" style="color: #0071e3; text-decoration: none;">連結</a>，閱讀 <strong>官網會員</strong> 享受的所有權益和須知。</p>`,
       },
       {
         step: 2,
-        title: '第2步',
-        contentHtml: `<div class="wechat-qrcode">
-                                    <h5 class="qrcode-title">掃描下方二維碼，立即添加好友</h5>
-                                    <p class="qrcode-desc">微信號：vme99520</p>
-                                    <img src="/image/qywx.png" alt="微信二維碼" class="img-fluid">
-                                    <p class="qrcode-tip">添加時請備註：<strong>付費入會</strong></p>
-                                </div>`,
+        contentHtml: `<p class="qrcode-copy">微信號：<span class="qrcode-id">vme99520</span>，掃碼添加好友，備註：<strong>付費入會</strong></p>
+                                    <img src="/image/qywx.png" alt="微信二維碼" width="104" height="104">`,
       },
       {
         step: 3,
-        title: '第3步',
         contentHtml: `<p>成為 <strong>悟空非空也</strong> 好友後，主動邀請你加入 <strong>飛書端會員群</strong>，進群成功後，自動開通 <strong>會員所有權限</strong>。</p>`,
       },
       {
         step: 4,
-        title: '第4步',
-        contentHtml: `<p>恭喜成為官網會員，享受官網所有內容和服務，現在開始你的<strong>AI學習之旅</strong>吧。</p>
-                                <div class="celebration">
-                                    <i class="fas fa-hands-clapping fa-2x"></i>
-                                    <span>歡迎加入AI之道大家庭！</span>
-                                </div>`,
+        contentHtml: `<p>恭喜成為官網會員，享受官網所有內容和服務，現在開始你的<strong>AI學習之旅</strong>吧。</p>`,
       },
     ],
     contacts: [

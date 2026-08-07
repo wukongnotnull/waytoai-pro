@@ -205,29 +205,37 @@ section.hero-section {
 }
 
 /* ============================================
-   会员区 — 步骤卡
+   会员区 — 四步卡从左到右（桌面 4 → 平板 2 → 手机 1）
+
+   签名：等高会在短文卡下留大块空白（尤其被「加微信」二维码撑高），
+   故改为内容贴齐（align-items: start），让第 2 步作为流程里唯一带介质的一步自然更高。
    ============================================ */
 .membership-steps {
-    max-width: 50rem;
-    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap-s);
+    max-width: none;
+    margin: 0;
+    align-items: start;
 }
 
 .membership-contacts {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--gap-m);
-    margin-top: var(--space-8);
+    margin-top: var(--space-6);
     text-align: center;
 }
 
 .membership-contact i {
     color: var(--accent-strong);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
+    font-size: var(--fs-detail-xl);
 }
 
 .membership-contact h5 {
     font-family: var(--font-sans);
-    font-size: var(--fs-detail-l);
+    font-size: var(--fs-detail-m);
     font-weight: var(--fw-semibold);
     color: var(--text);
     margin-bottom: var(--space-1);
@@ -240,56 +248,41 @@ section.hero-section {
     color: var(--text-muted);
 }
 
-@media (max-width: 767.98px) {
-    .membership-contacts {
-        grid-template-columns: 1fr;
-    }
-}
-
 .step-card {
-    padding: var(--space-6);
-    margin-bottom: var(--space-5);
-    overflow: hidden;
-}
-
-/* 左侧标记线：静态为描边色，hover 转强调色 */
-.step-card::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: var(--space-1);
-    background: var(--border);
-    transition: background-color var(--dur-base) var(--ease);
-}
-
-.step-card:hover::before {
-    background: var(--accent);
-}
-
-.step-header {
     display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    margin-bottom: var(--space-4);
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    margin: 0;
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    color: var(--text);
+    overflow: hidden;
+    transition: border-color var(--dur-base) var(--ease);
 }
 
-.step-title {
-    font-family: var(--font-sans);
-    font-size: var(--fs-display-s);
+.step-card:hover {
+    border-color: var(--border-hover);
+}
+
+.step-index {
+    font-family: var(--font-mono);
+    font-size: var(--fs-display-xs);
     font-weight: var(--fw-semibold);
-    color: var(--text);
-    margin: 0;
+    font-variant-numeric: tabular-nums;
+    line-height: var(--lh-flat);
+    letter-spacing: var(--ls-caps);
+    color: var(--accent-strong);
 }
 
 .step-content,
 .step-content p {
     font-family: var(--font-serif);
-    font-size: var(--fs-para-s);
+    font-size: var(--fs-para-xs);
     line-height: var(--lh-loose);
     color: var(--text-muted);
-    margin-bottom: 0;
+    margin: 0;
 }
 
 .step-content strong {
@@ -307,72 +300,63 @@ section.hero-section {
     color: var(--link-hover);
 }
 
-/* ---- 二维码 ---- */
-.wechat-qrcode {
-    margin-top: var(--space-5);
-    text-align: center;
-    background: var(--card-faded);
-    border: var(--border-w) solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: var(--space-6);
+/* ---- 步骤二维码：文案 + 居中图，直接落在 .step-content ---- */
+.step-content:has(.qrcode-copy) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
 }
 
-.wechat-qrcode img {
-    width: 100%;
-    max-width: 10rem;
-    border-radius: var(--radius-md);
-    border: var(--border-w) solid var(--border);
-    margin: 0 auto;
-    display: block;
-}
-
-.qrcode-title {
-    font-family: var(--font-sans);
-    font-size: var(--fs-detail-m);
-    font-weight: var(--fw-semibold);
-    color: var(--text);
-    margin-bottom: var(--space-1);
-}
-
-.qrcode-desc {
-    font-family: var(--font-mono);
-    font-size: var(--fs-detail-xs);
-    color: var(--text-muted);
-    margin-bottom: var(--space-5);
-}
-
-.qrcode-tip {
+.qrcode-copy {
+    margin: 0;
     font-family: var(--font-serif);
     font-size: var(--fs-para-xs);
+    line-height: var(--lh-loose);
     color: var(--text-muted);
-    margin-top: var(--space-5);
 }
 
-.qrcode-tip strong {
+.qrcode-id {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     color: var(--text);
 }
 
-.celebration {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-2);
-    margin-top: var(--space-4);
-    padding: var(--space-4);
-    background: var(--card-faded);
-    border-radius: var(--radius-md);
-}
-
-.celebration i {
-    color: var(--accent-strong);
-    font-size: var(--fs-detail-m);
-}
-
-.celebration span {
-    font-family: var(--font-sans);
-    font-size: var(--fs-detail-s);
-    font-weight: var(--fw-medium);
+.qrcode-copy strong {
     color: var(--text);
+    font-weight: var(--fw-semibold);
+}
+
+.step-content:has(.qrcode-copy) > img {
+    display: block;
+    width: 6.5rem;
+    height: 6.5rem;
+    margin: 0 auto;
+    padding: var(--space-1);
+    object-fit: contain;
+    background: var(--card);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+@media (max-width: 991.98px) {
+    .membership-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--gap-m);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .membership-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .membership-contacts {
+        grid-template-columns: 1fr;
+    }
+
+    .qrcode-copy {
+        text-align: center;
+    }
 }
 
 /* ============================================

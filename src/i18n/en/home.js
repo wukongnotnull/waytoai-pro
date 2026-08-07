@@ -126,32 +126,20 @@ export const home = {
     steps: [
       {
         step: 1,
-        title: 'Step 1',
         contentHtml: `<p>Open this <a href="https://codecity.feishu.cn/wiki/HYjHwRBg2ibgt1kmpEOcscWYnLb" target="_blank" style="color: #0071e3; text-decoration: none;">link</a> and read the <strong>site membership</strong> benefits and terms.</p>`,
       },
       {
         step: 2,
-        title: 'Step 2',
-        contentHtml: `<div class="wechat-qrcode">
-                                    <h5 class="qrcode-title">Scan the QR code to add as a friend</h5>
-                                    <p class="qrcode-desc">WeChat ID: vme99520</p>
-                                    <img src="/image/qywx.png" alt="WeChat QR code" class="img-fluid">
-                                    <p class="qrcode-tip">Please note: <strong>paid membership</strong></p>
-                                </div>`,
+        contentHtml: `<p class="qrcode-copy">WeChat ID: <span class="qrcode-id">vme99520</span>, scan to add, remark: <strong>paid membership</strong></p>
+                                    <img src="/image/qywx.png" alt="WeChat QR code" width="104" height="104">`,
       },
       {
         step: 3,
-        title: 'Step 3',
         contentHtml: `<p>After becoming friends with <strong>WuKongNotNull</strong>, you’ll be invited to the <strong>Feishu member group</strong>. Once you’re in, <strong>full member access</strong> is enabled automatically.</p>`,
       },
       {
         step: 4,
-        title: 'Step 4',
-        contentHtml: `<p>Welcome aboard — enjoy full site content and services, and start your <strong>AI learning journey</strong>.</p>
-                                <div class="celebration">
-                                    <i class="fas fa-hands-clapping fa-2x"></i>
-                                    <span>Welcome to the WayToAI family!</span>
-                                </div>`,
+        contentHtml: `<p>Welcome aboard — enjoy full site content and services, and start your <strong>AI learning journey</strong>.</p>`,
       },
     ],
     contacts: [

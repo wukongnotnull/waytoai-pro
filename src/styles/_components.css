@@ -162,8 +162,7 @@ section:nth-child(even) {
    ============================================ */
 .service-card,
 .product-card,
-.about-content,
-.step-card {
+.about-content {
     border: var(--border-w) solid var(--border);
     border-radius: var(--radius-lg);
     background: var(--card);
@@ -181,8 +180,7 @@ section:nth-child(even) {
 
 .service-card:hover,
 .product-card:hover,
-.about-content:hover,
-.step-card:hover {
+.about-content:hover {
     border-color: var(--border-hover);
 }
 

@@ -1,8 +1,10 @@
 import { escapeAttr, escapeHtml } from './html.js'
 
-export function renderStepCard({ step, title, contentHtml }) {
-  return `<div class="step-card mb-4" data-step="${escapeAttr(step)}">
-    <div class="step-header"><h4 class="step-title">${escapeHtml(title)}</h4></div>
+/** @param {{ step: number|string, contentHtml: string }} opts */
+export function renderStepCard({ step, contentHtml }) {
+  const index = String(step).padStart(2, '0')
+  return `<article class="step-card" data-step="${escapeAttr(step)}" aria-label="${escapeAttr(index)}">
+    <span class="step-index">${escapeHtml(index)}</span>
     <div class="step-content">${contentHtml}</div>
-  </div>`
+  </article>`
 }
