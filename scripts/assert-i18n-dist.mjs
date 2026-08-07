@@ -16,13 +16,38 @@ const required = [
   'zh-TW/chronobee/index.html',
   'zh-TW/chronobee/privacy/index.html',
   'zh-TW/chronobee/support/index.html',
+  'robots.txt',
+  'sitemap.xml',
+]
+
+const sitemapLocs = [
+  'https://waytoai.cn/',
+  'https://waytoai.cn/chronobee/',
+  'https://waytoai.cn/chronobee/privacy/',
+  'https://waytoai.cn/chronobee/support/',
+  'https://waytoai.cn/zh-TW/',
+  'https://waytoai.cn/zh-TW/chronobee/',
+  'https://waytoai.cn/zh-TW/chronobee/privacy/',
+  'https://waytoai.cn/zh-TW/chronobee/support/',
+  'https://waytoai.cn/en/',
+  'https://waytoai.cn/en/chronobee/',
+  'https://waytoai.cn/en/chronobee/privacy/',
+  'https://waytoai.cn/en/chronobee/support/',
 ]
 
 const checks = [
+  {
+    file: 'index.html',
+    include: ['粉丝专享', 'og:url" content="https://waytoai.cn/"', 'name="twitter:card"'],
+  },
   { file: 'en/index.html', include: ['Become a Member', 'og:url" content="https://waytoai.cn/en/"'] },
   { file: 'zh-TW/index.html', include: ['成為會員', 'og:url" content="https://waytoai.cn/zh-TW/"'] },
   { file: 'en/chronobee/privacy/index.html', include: ['Principles we follow', 'href="/en/chronobee/support/"'] },
   { file: 'zh-TW/chronobee/index.html', include: ['href="/zh-TW/chronobee/privacy/"'] },
+  {
+    file: 'robots.txt',
+    include: ['Disallow: /design-system.html', 'Sitemap: https://waytoai.cn/sitemap.xml'],
+  },
 ]
 
 let failed = false
@@ -47,7 +72,30 @@ for (const { file, include } of checks) {
   }
 }
 
-// Home bundle should not embed Chrono Bee privacy body
+const homeHtml = resolve(dist, 'index.html')
+if (existsSync(homeHtml)) {
+  const html = readFileSync(homeHtml, 'utf8')
+  if (/content="[^"]*placeholder/.test(html)) {
+    console.error('dist/index.html still contains placeholder verification meta')
+    failed = true
+  }
+}
+
+const sitemapPath = resolve(dist, 'sitemap.xml')
+if (existsSync(sitemapPath)) {
+  const xml = readFileSync(sitemapPath, 'utf8')
+  for (const loc of sitemapLocs) {
+    if (!xml.includes(`<loc>${loc}</loc>`)) {
+      console.error(`dist/sitemap.xml missing loc: ${loc}`)
+      failed = true
+    }
+  }
+  if (xml.includes('design-system')) {
+    console.error('dist/sitemap.xml must not include design-system')
+    failed = true
+  }
+}
+
 const assetsDir = resolve(dist, 'assets')
 if (existsSync(assetsDir)) {
   const { readdirSync } = await import('fs')

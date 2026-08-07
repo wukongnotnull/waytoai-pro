@@ -2,6 +2,9 @@ import { escapeAttr, escapeHtml } from '../../components/html.js'
 import { getChronoBeeMessages } from '../../i18n/get-chronobee-messages.js'
 import { htmlLang } from '../../i18n/locales.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
+import { renderSeoHead } from '../../seo/head.js'
+import { buildSoftwareApplicationLd } from '../../seo/json-ld.js'
+import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderChronoBeeFooter, renderChronoBeeTopbar } from './chrome.js'
 
 const SEG_CLASSES = ['cb-seg-a', 'cb-seg-b', 'cb-seg-c', 'cb-seg-d', 'cb-seg-b', 'cb-seg-e', 'cb-seg-c']
@@ -71,13 +74,26 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
     tagline: t.footer.tagline,
   })
 
+  const path = '/chronobee/'
+  const seo = renderSeoHead({
+    locale,
+    path,
+    title: t.meta.title,
+    description: t.meta.description,
+    jsonLd: buildSoftwareApplicationLd({
+      locale,
+      path,
+      description: t.meta.description,
+    }),
+    extraHead: SEO_VERIFICATION_COMMENT,
+  })
+
   return `<!DOCTYPE html>
 <html lang="${escapeAttr(lang)}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${escapeHtml(t.meta.title)}</title>
-  <meta name="description" content="${escapeAttr(t.meta.description)}">
+  ${seo}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Noto+Serif+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">

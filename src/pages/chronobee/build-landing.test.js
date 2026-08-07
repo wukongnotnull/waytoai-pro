@@ -16,4 +16,12 @@ describe('buildChronoBeeLanding', () => {
     expect(html).toContain('一天过完，别只剩「好快啊」。')
     expect(html).toContain('href="/chronobee/privacy/"')
   })
+
+  it('includes canonical, hreflang, and SoftwareApplication', () => {
+    const html = buildChronoBeeLanding('en')
+    expect(html).toContain('rel="canonical" href="https://waytoai.cn/en/chronobee/"')
+    expect(html).toContain('hreflang="x-default" href="https://waytoai.cn/chronobee/"')
+    expect(html).toContain('LifestyleApplication')
+    expect(html).toContain('name="twitter:card" content="summary"')
+  })
 })

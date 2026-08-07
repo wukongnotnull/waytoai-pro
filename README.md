@@ -65,7 +65,7 @@ waytoai-pro/
 
 **官网首页：** 导航（含产品下拉与语言切换）→ Hero → 关于 → 服务 → 产品（含 Chrono Bee 入口）→ 会员 → 页脚
 
-**Chrono Bee：** `/chronobee/` 落地页，以及 `/privacy/`、`/support/`（各 locale 前缀同理）
+**Chrono Bee：** `/chronobee/` 落地页，以及 `/chronobee/privacy/`、`/chronobee/support/`（各 locale 前缀同理）
 
 **Showcase：** `/design-system.html`（`noindex`，不入主导航）
 

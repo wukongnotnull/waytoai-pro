@@ -1,8 +1,8 @@
 export const home = {
   meta: {
-    title: 'WayToAI — Premium AI learning for fans | by WuKongNotNull',
+    title: 'WayToAI — AI learning for fans | by WuKongNotNull',
     description:
-      'WayToAI is WuKongNotNull’s AI learning platform: courses, tools, and practical guides to master AI.',
+      'Fan-focused AI learning and membership from WuKongNotNull, plus Chrono Bee for time tracking.',
   },
   brand: 'WayToAI',
   nav: [

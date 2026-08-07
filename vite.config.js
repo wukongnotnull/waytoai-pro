@@ -8,6 +8,8 @@ import { localePath } from './src/i18n/paths.js'
 import { buildChronoBeeLanding } from './src/pages/chronobee/build-landing.js'
 import { buildChronoBeePrivacy } from './src/pages/chronobee/build-privacy.js'
 import { buildChronoBeeSupport } from './src/pages/chronobee/build-support.js'
+import { buildHomeSeo } from './src/seo/home-seo.js'
+import { toSitemapXml } from './src/seo/sitemap.js'
 
 function localeFromHtmlContext(ctx) {
   const file = ctx.filename?.replace(/\\/g, '/') ?? ''
@@ -67,6 +69,7 @@ function emitChronoBeeI18nPlugin() {
         mkdirSync(resolve(full, '..'), { recursive: true })
         writeFileSync(full, page.html, 'utf8')
       }
+      writeFileSync(resolve(outDir, 'sitemap.xml'), toSitemapXml(), 'utf8')
     },
   }
 }
@@ -88,7 +91,11 @@ function prerenderHomePlugin() {
       if (!isHome || !html.includes('id="app"')) return html
       if (file.includes('design-system')) return html
       const locale = localeFromHtmlContext(ctx)
-      return html.replace(
+      let next = html.replace(
+        /<!--seo:start-->[\s\S]*?<!--seo:end-->/,
+        `<!--seo:start-->\n${buildHomeSeo(locale)}\n<!--seo:end-->`
+      )
+      return next.replace(
         /<div id="app"><\/div>/,
         `<div id="app">${buildHomeHtml(locale)}</div>`
       )

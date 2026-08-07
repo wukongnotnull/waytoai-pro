@@ -1,8 +1,8 @@
 export const home = {
   meta: {
-    title: 'AI之道 - 全网最强科普AI知识的专享网站 | 悟空非空也出品',
+    title: 'AI之道｜悟空非空也粉丝专享的 AI 学习平台',
     description:
-      'AI之道-悟空非空也出品的专业AI学习平台，提供人工智能技术课程、AI工具推荐、机器学习课程、深度学习实战、ChatGPT使用技巧、AI绘画课程等。',
+      '悟空非空也出品：AI 学习与会员服务，以及时间记录应用 Chrono Bee。',
   },
   brand: 'AI之道官网',
   nav: [
