@@ -313,6 +313,7 @@ section.hero-section {
     font-size: var(--fs-para-xs);
     line-height: var(--lh-loose);
     color: var(--text-muted);
+    text-align: left;
 }
 
 .qrcode-id {
@@ -352,10 +353,6 @@ section.hero-section {
 
     .membership-contacts {
         grid-template-columns: 1fr;
-    }
-
-    .qrcode-copy {
-        text-align: center;
     }
 }
 

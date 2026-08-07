@@ -123,7 +123,7 @@ export const home = {
       },
       {
         step: 2,
-        contentHtml: `<p class="qrcode-copy">微信号：<span class="qrcode-id">vme99520</span>，扫码添加好友，备注：<strong>付费入会</strong></p>
+        contentHtml: `<p class="qrcode-copy">微信号：<span class="qrcode-id">vme99520</span>，扫码添加好友，备注：<strong>付费入会</strong>。</p>
                                     <img src="/image/qywx.png" alt="微信二维码" width="104" height="104">`,
       },
       {

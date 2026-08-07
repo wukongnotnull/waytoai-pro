@@ -130,7 +130,7 @@ export const home = {
       },
       {
         step: 2,
-        contentHtml: `<p class="qrcode-copy">WeChat ID: <span class="qrcode-id">vme99520</span>, scan to add, remark: <strong>paid membership</strong></p>
+        contentHtml: `<p class="qrcode-copy">WeChat ID: <span class="qrcode-id">vme99520</span>, scan to add, remark: <strong>paid membership</strong>.</p>
                                     <img src="/image/qywx.png" alt="WeChat QR code" width="104" height="104">`,
       },
       {
