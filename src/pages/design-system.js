@@ -27,6 +27,8 @@ const navLinks = home.nav.map((link) => {
       children: link.children.map((child) => ({
         label: child.label,
         href: localePath('zh-CN', child.path),
+        description: child.description,
+        tone: child.tone,
       })),
     }
   }

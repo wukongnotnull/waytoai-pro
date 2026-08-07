@@ -23,6 +23,8 @@ function buildNavLinks(home, locale) {
         children: link.children.map((child) => ({
           label: child.label,
           href: localePath(locale, child.path),
+          description: child.description,
+          tone: child.tone,
         })),
       }
     }

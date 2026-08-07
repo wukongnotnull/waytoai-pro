@@ -12,8 +12,18 @@ export const home = {
     {
       label: 'Products',
       children: [
-        { path: '/chronobee/', label: 'Chrono Bee' },
-        { path: '/vole/', label: 'Vole' },
+        {
+          path: '/chronobee/',
+          label: 'Chrono Bee',
+          description: 'Time tracking & review',
+          tone: 'chrono',
+        },
+        {
+          path: '/vole/',
+          label: 'Vole',
+          description: 'macOS cleanup CLI',
+          tone: 'vole',
+        },
       ],
     },
     { href: '#contact', label: 'Membership' },

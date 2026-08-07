@@ -28,15 +28,27 @@ describe('layout factories', () => {
       links: [
         {
           label: '产品',
-          children: [{ href: '/chronobee/', label: 'Chrono Bee' }],
+          children: [
+            {
+              href: '/chronobee/',
+              label: 'Chrono Bee',
+              description: '时间记录与复盘',
+              tone: 'chrono',
+            },
+          ],
         },
       ],
     })
     expect(html).toContain('dropdown')
     expect(html).toContain('dropdown-toggle')
+    expect(html).toContain('nav-products-menu')
+    expect(html).toContain('nav-product-item')
+    expect(html).toContain('data-tone="chrono"')
     expect(html).toContain('产品')
     expect(html).toContain('href="/chronobee/"')
     expect(html).toContain('Chrono Bee')
+    expect(html).toContain('时间记录与复盘')
+    expect(html).toContain('nav-product-desc')
   })
 
   it('renderNavbar includes language switcher', () => {

@@ -12,8 +12,18 @@ export const home = {
     {
       label: '產品',
       children: [
-        { path: '/chronobee/', label: 'Chrono Bee' },
-        { path: '/vole/', label: 'Vole' },
+        {
+          path: '/chronobee/',
+          label: 'Chrono Bee',
+          description: '時間記錄與複盤',
+          tone: 'chrono',
+        },
+        {
+          path: '/vole/',
+          label: 'Vole',
+          description: 'macOS 清理 CLI',
+          tone: 'vole',
+        },
       ],
     },
     { href: '#contact', label: '會員' },
