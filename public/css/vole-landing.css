@@ -1,0 +1,772 @@
+/* Vole 产品落地页 — 对齐 AI之道设计系统
+   标志性结构：Plan Tape（plan → apply 清理流）
+   Token 层来自 chronobee-doc.css，本文件只消费 L2 / L3。 */
+
+body.vl-landing {
+  color: var(--text);
+  background-color: var(--background);
+}
+
+.vl-shell {
+  max-width: var(--shell);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
+}
+
+.doc-topbar-inner.vl-shell {
+  max-width: calc(var(--shell) + 2.5rem);
+}
+
+body.vl-landing .doc-brand {
+  font-size: var(--fs-display-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-tight);
+  color: var(--text);
+}
+
+body.vl-landing .doc-product {
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Hero
+   ============================================ */
+.vl-hero {
+  padding: var(--space-9) 0 0;
+}
+
+.vl-hero-copy {
+  padding-bottom: var(--space-4);
+}
+
+.vl-hero-brand {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-display-xxl);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tighter);
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.vl-hero-body {
+  padding: var(--space-6) 0 var(--space-9);
+}
+
+.vl-hero h1 {
+  margin: 0 0 var(--space-4);
+  max-width: 22ch;
+  font-family: var(--font-sans);
+  font-size: var(--fs-display-m);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.vl-hero-lead {
+  margin: 0 0 var(--space-4);
+  max-width: 42ch;
+  font-family: var(--font-serif);
+  font-size: var(--fs-para-l);
+  line-height: var(--lh-normal);
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+.vl-hero-note {
+  margin: 0 0 var(--space-6);
+  max-width: 44ch;
+  font-family: var(--font-serif);
+  font-size: var(--fs-para-xs);
+  line-height: var(--lh-loose);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.vl-trust {
+  margin: var(--space-5) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.vl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+/* ============================================
+   CTA buttons
+   ============================================ */
+.vl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 3rem;
+  padding: var(--space-3) var(--space-6);
+
+  border: var(--border-w) solid var(--btn-border);
+  border-radius: var(--radius-md);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+
+  font-family: var(--font-sans);
+  font-size: var(--fs-detail-l);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-flat);
+  letter-spacing: var(--ls-tight);
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: background-color var(--dur-base) var(--ease),
+              border-color var(--dur-base) var(--ease),
+              color var(--dur-base) var(--ease);
+
+  --btn-bg: var(--button-primary-bg);
+  --btn-border: var(--button-primary-border);
+  --btn-text: var(--button-primary-text);
+  --btn-bg-hover: var(--button-primary-bg-hover);
+  --btn-border-hover: var(--button-primary-border-hover);
+  --btn-text-hover: var(--button-primary-text-hover);
+}
+
+.vl-btn:hover,
+.vl-btn:focus-visible {
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
+  color: var(--btn-text-hover);
+}
+
+.vl-btn-primary {
+  --btn-bg: var(--button-primary-bg);
+  --btn-border: var(--button-primary-border);
+  --btn-text: var(--button-primary-text);
+  --btn-bg-hover: var(--button-primary-bg-hover);
+  --btn-border-hover: var(--button-primary-border-hover);
+  --btn-text-hover: var(--button-primary-text-hover);
+}
+
+.vl-btn-ghost {
+  --btn-bg: var(--button-secondary-bg);
+  --btn-border: var(--button-secondary-border);
+  --btn-text: var(--button-secondary-text);
+  --btn-bg-hover: var(--button-secondary-bg-hover);
+  --btn-border-hover: var(--button-secondary-border-hover);
+  --btn-text-hover: var(--button-secondary-text-hover);
+}
+
+/* ============================================
+   Plan Tape — plan → apply 流
+   ============================================ */
+.vl-plantape {
+  padding: var(--space-4) 0 var(--space-5);
+  background: var(--surface);
+  border-top: var(--border-w) solid var(--border);
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.vl-plantape-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.vl-plantape-track {
+  display: grid;
+  grid-template-columns: 1.2fr 1.6fr 1.2fr 1.4fr 1.2fr;
+  gap: var(--space-1);
+  width: 100%;
+  max-width: calc(var(--shell) + 2.5rem);
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+  min-height: 3.5rem;
+}
+
+.vl-seg {
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-2);
+  min-width: 0;
+  border-radius: var(--radius-sm);
+  transform-origin: left center;
+}
+
+.vl-seg span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.vl-seg-a { background: var(--swatch-kraft); color: var(--swatch-slate-dark); }
+.vl-seg-b { background: var(--swatch-slate-dark); color: var(--swatch-ivory-light); }
+.vl-seg-c { background: var(--swatch-clay); color: var(--swatch-slate-dark); }
+.vl-seg-d { background: var(--swatch-oat); color: var(--swatch-slate-dark); }
+.vl-seg-e { background: var(--swatch-accent); color: var(--swatch-ivory-light); }
+
+.vl-plantape-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Sections
+   ============================================ */
+.vl-section {
+  padding: var(--section-md) 0;
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.vl-kicker {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.vl-section h2,
+.vl-install h2 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-display-m);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.vl-lede,
+.vl-section > p {
+  margin: 0 0 var(--space-4);
+  max-width: 44ch;
+  font-family: var(--font-serif);
+  font-size: var(--fs-para-s);
+  line-height: var(--lh-loose);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.vl-pain-list,
+.vl-value-list {
+  list-style: none;
+  margin: var(--space-6) 0 var(--space-4);
+  padding: 0;
+  display: grid;
+  gap: var(--space-5);
+}
+
+.vl-pain-list li,
+.vl-value-list li {
+  padding-top: var(--space-4);
+  border-top: var(--border-w) solid var(--border);
+}
+
+.vl-pain-list h3,
+.vl-value-list h3 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-detail-l);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+
+.vl-pain-list p,
+.vl-value-list p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-para-xs);
+  line-height: var(--lh-loose);
+  color: var(--text-muted);
+  max-width: 44ch;
+}
+
+/* ---- Feature commands ---- */
+.vl-cmds {
+  list-style: none;
+  margin: var(--space-7) 0 0;
+  padding: 0;
+}
+
+.vl-cmds li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: var(--space-4);
+  padding: var(--space-5) 0;
+  border-top: var(--border-w) solid var(--border);
+}
+
+.vl-cmds li:last-child {
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.vl-cmds code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  color: var(--accent-strong);
+  padding-top: 0.3rem;
+}
+
+.vl-cmds h3 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-detail-l);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+
+.vl-cmds p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-para-xs);
+  line-height: var(--lh-loose);
+  color: var(--text-muted);
+}
+
+.vl-tip {
+  margin-top: var(--space-2) !important;
+  font-family: var(--font-mono) !important;
+  font-size: var(--fs-detail-xs) !important;
+  color: var(--text) !important;
+}
+
+/* ---- Safety / howto ---- */
+.vl-checklist {
+  margin: 0 0 var(--space-5);
+  padding-left: var(--space-5);
+  font-family: var(--font-serif);
+  font-size: var(--fs-para-xs);
+  line-height: var(--lh-loose);
+  color: var(--text-muted);
+}
+
+.vl-checklist li {
+  margin-bottom: var(--space-2);
+}
+
+.vl-checklist li::marker {
+  color: var(--accent);
+}
+
+.vl-checklist strong {
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+}
+
+.vl-steps {
+  list-style: none;
+  margin: var(--space-6) 0 var(--space-4);
+  padding: 0;
+  counter-reset: vl-step;
+}
+
+.vl-steps li {
+  position: relative;
+  padding: var(--space-3) 0 var(--space-3) var(--space-8);
+  border-left: var(--border-w) solid var(--border);
+  margin-left: var(--space-3);
+  font-family: var(--font-serif);
+  font-size: var(--fs-para-xs);
+  line-height: var(--lh-loose);
+  color: var(--text-muted);
+}
+
+.vl-steps li:last-child {
+  padding-bottom: 0;
+}
+
+.vl-steps li::before {
+  counter-increment: vl-step;
+  content: counter(vl-step);
+  position: absolute;
+  left: -0.75rem;
+  top: var(--space-4);
+  width: 1.5rem;
+  height: 1.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-round);
+  background: var(--background);
+  border: var(--border-w) solid var(--border-hover);
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  color: var(--text);
+}
+
+.vl-steps strong {
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+}
+
+/* ============================================
+   Install — dark band
+   ============================================ */
+.vl-install {
+  padding: var(--section-md) 0;
+
+  --background: var(--swatch-slate-dark);
+  --surface: var(--swatch-slate-medium);
+  --text: var(--swatch-ivory-light);
+  --text-muted: var(--swatch-cloud-light);
+  --border: var(--swatch-ivory-a10);
+  --border-hover: var(--swatch-ivory-a20);
+  --accent: var(--swatch-clay);
+  --accent-strong: var(--swatch-kraft);
+
+  --button-primary-bg: var(--swatch-ivory-light);
+  --button-primary-border: var(--swatch-ivory-light);
+  --button-primary-text: var(--swatch-slate-dark);
+  --button-primary-bg-hover: var(--swatch-ivory-medium);
+  --button-primary-border-hover: var(--swatch-ivory-medium);
+  --button-primary-text-hover: var(--swatch-slate-dark);
+
+  --button-secondary-bg: var(--swatch-transparent);
+  --button-secondary-border: var(--swatch-ivory-light);
+  --button-secondary-text: var(--swatch-ivory-light);
+  --button-secondary-bg-hover: var(--swatch-ivory-light);
+  --button-secondary-border-hover: var(--swatch-ivory-light);
+  --button-secondary-text-hover: var(--swatch-slate-dark);
+
+  background: var(--background);
+  color: var(--text-muted);
+  border-top: var(--border-w) solid var(--border);
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.vl-path-label {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-s);
+  color: var(--text);
+}
+
+.vl-code {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  overflow-x: auto;
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.28);
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-m);
+  line-height: var(--lh-loose);
+  color: var(--text);
+}
+
+.vl-code code {
+  font-family: inherit;
+  white-space: pre;
+}
+
+.vl-alt {
+  margin: var(--space-5) 0 var(--space-6);
+  font-family: var(--font-serif);
+  font-size: var(--fs-para-xs);
+  line-height: var(--lh-loose);
+  color: var(--text-muted);
+}
+
+.vl-note {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-detail-s);
+  color: var(--text-muted);
+}
+
+.vl-note a {
+  color: inherit;
+}
+
+/* ---- Compare ---- */
+.vl-compare {
+  margin-top: var(--space-4);
+  border-top: var(--border-w) solid var(--border);
+  border-bottom: var(--border-w) solid var(--border);
+  padding: var(--space-4) 0;
+}
+
+.vl-compare > summary {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--fs-detail-l);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  list-style: none;
+}
+
+.vl-compare > summary::-webkit-details-marker {
+  display: none;
+}
+
+.vl-table-wrap {
+  margin: var(--space-4) 0;
+  overflow-x: auto;
+}
+
+.vl-compare table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  font-family: var(--font-serif);
+  font-size: var(--fs-para-xs);
+  line-height: var(--lh-loose);
+  color: var(--text-muted);
+}
+
+.vl-compare th,
+.vl-compare td {
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  border-bottom: var(--border-w) solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.vl-compare thead th {
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.vl-compare tbody th {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  width: 6rem;
+}
+
+/* ---- FAQ ---- */
+.vl-faq details {
+  border-bottom: var(--border-w) solid var(--border);
+  padding: var(--space-4) 0;
+}
+
+.vl-faq details:first-of-type {
+  border-top: var(--border-w) solid var(--border);
+  margin-top: var(--space-5);
+}
+
+.vl-faq summary {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--fs-detail-l);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.vl-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.vl-faq summary::after {
+  content: '+';
+  font-family: var(--font-mono);
+  font-weight: var(--fw-regular);
+  color: var(--text-muted);
+  font-size: var(--fs-detail-l);
+  flex-shrink: 0;
+}
+
+.vl-faq details[open] summary::after {
+  content: '−';
+}
+
+.vl-faq details p {
+  margin: var(--space-3) 0 var(--space-1);
+  font-family: var(--font-serif);
+  font-size: var(--fs-para-xs);
+  line-height: var(--lh-loose);
+  color: var(--text-muted);
+  max-width: 44ch;
+}
+
+/* ============================================
+   Close
+   ============================================ */
+.vl-close {
+  text-align: center;
+  padding: var(--section-md) 0 var(--space-5);
+}
+
+.vl-close-tape {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-1);
+  margin: 0 auto var(--space-6);
+  max-width: 14rem;
+}
+
+.vl-close-tape span {
+  height: 0.45rem;
+  border-radius: var(--radius-sm);
+  flex: 1;
+}
+
+.vl-close-tape span:nth-child(1) { background: var(--swatch-kraft); }
+.vl-close-tape span:nth-child(2) { background: var(--swatch-slate-dark); flex: 1.4; }
+.vl-close-tape span:nth-child(3) { background: var(--swatch-clay); }
+.vl-close-tape span:nth-child(4) { background: var(--swatch-accent); flex: 0.8; }
+.vl-close-tape span:nth-child(5) { background: var(--swatch-oat); }
+
+.vl-close h2 {
+  margin: 0 auto var(--space-3);
+  max-width: 24ch;
+  font-family: var(--font-sans);
+  font-size: var(--fs-display-m);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.vl-close p {
+  margin: 0 auto var(--space-6);
+  max-width: 40ch;
+  font-family: var(--font-serif);
+  font-size: var(--fs-para-s);
+  line-height: var(--lh-loose);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.vl-close .vl-actions {
+  justify-content: center;
+}
+
+.vl-page-footer {
+  margin-top: var(--space-7);
+  padding: var(--space-5) 0 var(--space-10);
+}
+
+.vl-page-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.vl-page-footer a {
+  color: var(--link);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: var(--fs-detail-s);
+}
+
+.vl-page-footer a:hover,
+.vl-page-footer a:focus-visible {
+  color: var(--link-hover);
+}
+
+.vl-page-footer p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Motion
+   ============================================ */
+@keyframes vl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes vl-seg-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.35);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vl-hero-copy {
+    animation: vl-rise var(--dur-reveal) var(--ease-out-expo) both;
+  }
+
+  .vl-hero-body {
+    animation: vl-rise var(--dur-reveal) var(--ease-out-expo) 0.1s both;
+  }
+
+  .vl-seg {
+    animation: vl-seg-in 0.75s var(--ease-out-expo) both;
+  }
+
+  .vl-seg:nth-child(1) { animation-delay: 0.05s; }
+  .vl-seg:nth-child(2) { animation-delay: 0.12s; }
+  .vl-seg:nth-child(3) { animation-delay: 0.19s; }
+  .vl-seg:nth-child(4) { animation-delay: 0.26s; }
+  .vl-seg:nth-child(5) { animation-delay: 0.33s; }
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 639.98px) {
+  .vl-cmds li {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .vl-plantape-track {
+    overflow-x: auto;
+    grid-template-columns: repeat(5, minmax(4.5rem, 1fr));
+  }
+
+  .vl-actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 20rem;
+  }
+
+  .vl-close .vl-actions {
+    margin-inline: auto;
+  }
+}

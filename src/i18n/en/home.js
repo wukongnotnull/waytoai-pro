@@ -11,7 +11,10 @@ export const home = {
     { href: '#services', label: 'Services' },
     {
       label: 'Products',
-      children: [{ path: '/chronobee/', label: 'Chrono Bee' }],
+      children: [
+        { path: '/chronobee/', label: 'Chrono Bee' },
+        { path: '/vole/', label: 'Vole' },
+      ],
     },
     { href: '#contact', label: 'Membership' },
   ],

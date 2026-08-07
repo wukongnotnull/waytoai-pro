@@ -11,7 +11,10 @@ export const home = {
     { href: '#services', label: '服务' },
     {
       label: '产品',
-      children: [{ path: '/chronobee/', label: 'Chrono Bee' }],
+      children: [
+        { path: '/chronobee/', label: 'Chrono Bee' },
+        { path: '/vole/', label: 'Vole' },
+      ],
     },
     { href: '#contact', label: '会员' },
   ],
