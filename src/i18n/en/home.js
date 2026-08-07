@@ -45,7 +45,7 @@ export const home = {
     { value: '50+', label: 'Partners' },
     { value: '15+ yrs', label: 'Experience' },
   ],
-  techItems: ['AGI', 'LLM', 'Agents', 'AI Coding', 'Coze', 'RAG'],
+  techItems: ['AGI', 'LLM', 'Agents', 'AI Coding', 'AI Education', 'Custom AI'],
   services: {
     title: 'Our Services',
     subtitle: 'End-to-end AI solutions',

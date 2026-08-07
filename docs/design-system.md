@@ -316,7 +316,8 @@ html[lang="zh-TW"] {
 
 ### 4.7 Hero / 关于区引文
 
-`.hero-subtitle`、`.hero-description`、`.about-content p`（使命 / 愿景）统一为 `--font-serif` + `--fs-para-m`，归属 Serif 角色，不另开字库。
+`.hero-subtitle`、`.hero-description` 用 `--font-serif` + `--fs-para-m`。  
+`.about-content p`（使命 / 愿景）与卡片描述（`.service-card p`、`.product-content p`）用 `--font-serif` + `--fs-para-xs`。
 
 ---
 

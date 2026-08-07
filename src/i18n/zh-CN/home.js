@@ -44,7 +44,7 @@ export const home = {
     { value: '50+', label: '合作伙伴' },
     { value: '15+年', label: '行业经验' },
   ],
-  techItems: ['AGI', 'LLM', '智能体', 'AI编程', 'Coze', 'RAG'],
+  techItems: ['AGI', 'LLM', '智能体', 'AI编程', 'AI教学', 'AI定制'],
   services: {
     title: '我们的服务',
     subtitle: '全方位AI解决方案',

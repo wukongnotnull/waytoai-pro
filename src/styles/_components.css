@@ -218,7 +218,7 @@ section:nth-child(even) {
 
 .service-card p {
     font-family: var(--font-serif);
-    font-size: var(--fs-para-s);
+    font-size: var(--fs-para-xs);
     line-height: var(--lh-loose);
     color: var(--text-muted);
     margin: 0;
@@ -260,7 +260,7 @@ section:nth-child(even) {
 
 .product-content p {
     font-family: var(--font-serif);
-    font-size: var(--fs-para-s);
+    font-size: var(--fs-para-xs);
     line-height: var(--lh-loose);
     color: var(--text-muted);
     margin-bottom: var(--space-5);
@@ -349,7 +349,7 @@ section:nth-child(even) {
 
 .about-content p {
     font-family: var(--font-serif);
-    font-size: var(--fs-para-m);
+    font-size: var(--fs-para-xs);
     line-height: var(--lh-loose);
     color: var(--text-muted);
     margin-bottom: var(--space-4);
@@ -450,7 +450,7 @@ section:nth-child(even) {
 .chronobee-spotlight-copy p {
     margin: 0 0 var(--space-3);
     font-family: var(--font-serif);
-    font-size: var(--fs-para-s);
+    font-size: var(--fs-para-xs);
     line-height: var(--lh-loose);
     color: var(--text-muted);
 }

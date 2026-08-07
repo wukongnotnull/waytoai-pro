@@ -44,7 +44,7 @@ export const home = {
     { value: '50+', label: '合作夥伴' },
     { value: '15+年', label: '行業經驗' },
   ],
-  techItems: ['AGI', 'LLM', '智慧體', 'AI程式設計', 'Coze', 'RAG'],
+  techItems: ['AGI', 'LLM', '智慧體', 'AI程式設計', 'AI教學', 'AI定製'],
   services: {
     title: '我們的服務',
     subtitle: '全方位AI解決方案',
