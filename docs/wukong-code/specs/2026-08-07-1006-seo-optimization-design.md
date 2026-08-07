@@ -59,7 +59,7 @@ dist/ (build)
 **`renderSeoHead` inputs (conceptual):**
 
 - `locale`, `path` (locale-prefixed canonical path)
-- `title`, `description`, optional `ogTitle` / `ogDescription` / `ogImage`
+- `title`, `description`, optional `ogTitle` / `ogDescription` / `ogImage`（缺省则不写 image 相关 meta）
 - `robots` (default `index,follow`; design-system `noindex`)
 - `jsonLd` (object or array → script tags)
 - `hreflang` map for sibling locale URLs of the same logical page
@@ -133,7 +133,7 @@ Sitemap: https://waytoai.cn/sitemap.xml
 - 向 Search Console / 站长平台实际提交或填入真实验证码  
 - 新建博客、额外营销落地页  
 - 性能全面改版（Lighthouse 专项）  
-- 自动绘制专用 1200×630 OG PNG（除非已有素材可挂）  
+- 制作专用 1200×630 OG PNG（仅预留配置位）  
 - RSS feed
 
 ## Implementation sequence (for writing-plans)
