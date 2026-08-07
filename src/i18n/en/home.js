@@ -94,14 +94,26 @@ export const home = {
   products: {
     title: 'Core Products',
     subtitle: 'An innovative AI product lineup',
-    spotlight: {
-      kicker: 'New',
-      title: 'Chrono Bee',
-      description:
-        'See where your time goes. Review every day. A local-first, cross-device time tracker.',
-      cta: 'Learn about Chrono Bee →',
-      path: '/chronobee/',
-    },
+    spotlights: [
+      {
+        kicker: 'New',
+        title: 'Chrono Bee',
+        description:
+          'See where your time goes. Review every day. A local-first, cross-device time tracker.',
+        cta: 'Learn about Chrono Bee →',
+        path: '/chronobee/',
+        visual: 'tape',
+      },
+      {
+        kicker: 'New',
+        title: 'Vole',
+        description:
+          'See what would be removed before you act. macOS cleanup, recoverable by default.',
+        cta: 'Learn about Vole →',
+        path: '/vole/',
+        visual: 'plan-apply',
+      },
+    ],
     items: [
       {
         icon: 'fas fa-database fa-3x',

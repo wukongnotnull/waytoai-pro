@@ -88,13 +88,24 @@ export const home = {
   products: {
     title: '核心产品',
     subtitle: '创新AI产品矩阵',
-    spotlight: {
-      kicker: '新品',
-      title: 'Chrono Bee',
-      description: '记录时间去向，复盘每一天。本地优先的跨端时间记录工具。',
-      cta: '了解Chrono Bee →',
-      path: '/chronobee/',
-    },
+    spotlights: [
+      {
+        kicker: '新品',
+        title: 'Chrono Bee',
+        description: '记录时间去向，复盘每一天。本地优先的跨端时间记录工具。',
+        cta: '了解Chrono Bee →',
+        path: '/chronobee/',
+        visual: 'tape',
+      },
+      {
+        kicker: '新品',
+        title: 'Vole',
+        description: '先看清会删什么，再动手。macOS清理，默认可恢复。',
+        cta: '了解Vole →',
+        path: '/vole/',
+        visual: 'plan-apply',
+      },
+    ],
     items: [
       {
         icon: 'fas fa-database fa-3x',

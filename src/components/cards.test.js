@@ -18,7 +18,7 @@ describe('card factories', () => {
     expect(html).toContain('一对一交流')
   })
 
-  it('renderProductCard lists features', () => {
+  it('renderProductCard lists features as editorial folio', () => {
     const html = renderProductCard({
       icon: 'fas fa-database fa-3x',
       title: 'AI之道知识库',
@@ -26,8 +26,12 @@ describe('card factories', () => {
       features: ['游客专区', '会员专区'],
     })
     expect(html).toContain('product-card')
-    expect(html).toContain('<li>游客专区</li>')
-    expect(html).toContain('<li>会员专区</li>')
+    expect(html).toContain('product-spine')
+    expect(html).toContain('product-folio')
+    expect(html).toContain('product-folio-label')
+    expect(html).toContain('游客专区')
+    expect(html).toContain('会员专区')
+    expect(html).not.toContain('product-image')
   })
 
   it('renderStepCard uses mono index + trusted contentHtml', () => {

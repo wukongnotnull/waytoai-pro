@@ -55,7 +55,7 @@ describe('CJK hygiene: Hero / 关于区引文统一衬线', () => {
     const sub = sections.match(/\.hero-subtitle\s*\{([^}]+)\}/)?.[1] ?? ''
     const desc = sections.match(/\.hero-description\s*\{([^}]+)\}/)?.[1] ?? ''
     const about = components.match(/\.about-content p\s*\{([^}]+)\}/)?.[1] ?? ''
-    const product = components.match(/\.product-content p\s*\{([^}]+)\}/)?.[1] ?? ''
+    const product = components.match(/\.product-lede\s*\{([^}]+)\}/)?.[1] ?? ''
     for (const [name, block] of [
       ['hero-subtitle', sub],
       ['hero-description', desc],
@@ -66,6 +66,7 @@ describe('CJK hygiene: Hero / 关于区引文统一衬线', () => {
     expect(about).toMatch(/font-family:\s*var\(--font-serif\)/)
     expect(about).toMatch(/font-size:\s*var\(--fs-para-xs\)/)
     expect(about).toMatch(/color:\s*var\(--text\)/)
+    expect(product).toMatch(/font-family:\s*var\(--font-serif\)/)
     expect(product).toMatch(/font-size:\s*var\(--fs-para-xs\)/)
   })
 })

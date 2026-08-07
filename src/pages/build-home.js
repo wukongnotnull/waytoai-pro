@@ -4,11 +4,11 @@ import { renderSectionHeader } from '../components/section-header.js'
 import { renderSectionShell } from '../components/section-shell.js'
 import { renderServiceCard } from '../components/service-card.js'
 import { renderProductCard } from '../components/product-card.js'
+import { renderProductSpotlight } from '../components/product-spotlight.js'
 import { renderStepCard } from '../components/step-card.js'
 import { renderStatItem } from '../components/stat-item.js'
 import { renderTechItem } from '../components/tech-item.js'
 import { renderFooter } from '../components/footer.js'
-import { escapeAttr, escapeHtml } from '../components/html.js'
 import { getHomeMessages } from '../i18n/get-home-messages.js'
 import { localePath } from '../i18n/paths.js'
 import { renderLangSwitcher } from '../i18n/lang-switcher.js'
@@ -42,8 +42,6 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
   const { home, common } = getHomeMessages(locale)
   const navLinks = buildNavLinks(home, locale)
   const socialLinks = buildSocialLinks(home)
-  const spotlightHref = localePath(locale, home.products.spotlight.path)
-
   const aboutInner = `
         <div class="container">
             ${renderSectionHeader({
@@ -95,22 +93,14 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
               subtitle: home.products.subtitle,
               showDivider: true,
             })}
-            <a class="chronobee-spotlight" href="${escapeAttr(spotlightHref)}">
-                <div class="chronobee-spotlight-tape" aria-hidden="true">
-                    <span class="cb-seg-a"></span>
-                    <span class="cb-seg-b"></span>
-                    <span class="cb-seg-c"></span>
-                    <span class="cb-seg-d"></span>
-                    <span class="cb-seg-b"></span>
-                    <span class="cb-seg-e"></span>
-                </div>
-                <div class="chronobee-spotlight-copy">
-                    <p class="chronobee-spotlight-kicker">${escapeHtml(home.products.spotlight.kicker)}</p>
-                    <h3>${escapeHtml(home.products.spotlight.title)}</h3>
-                    <p>${escapeHtml(home.products.spotlight.description)}</p>
-                    <span class="chronobee-spotlight-cta">${escapeHtml(home.products.spotlight.cta)}</span>
-                </div>
-            </a>
+            ${home.products.spotlights
+              .map((spotlight) =>
+                renderProductSpotlight({
+                  ...spotlight,
+                  href: localePath(locale, spotlight.path),
+                })
+              )
+              .join('\n')}
             <div class="row g-3">
                 ${home.products.items
                   .map(

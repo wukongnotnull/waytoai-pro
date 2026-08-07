@@ -4,6 +4,7 @@ import { renderButton } from '../components/button.js'
 import { renderSectionHeader } from '../components/section-header.js'
 import { renderServiceCard } from '../components/service-card.js'
 import { renderProductCard } from '../components/product-card.js'
+import { renderProductSpotlight } from '../components/product-spotlight.js'
 import { renderStepCard } from '../components/step-card.js'
 import { renderStatItem } from '../components/stat-item.js'
 import { renderTechItem } from '../components/tech-item.js'
@@ -43,8 +44,7 @@ const langSwitcherHtml = renderLangSwitcher({
   labels: common.langSwitcher,
 })
 
-const spotlight = home.products.spotlight
-const spotlightHref = localePath('zh-CN', spotlight.path)
+const spotlights = home.products.spotlights
 
 /* L1 原语色板 */
 const palette = [
@@ -172,7 +172,7 @@ const html = `
 
 <section class="ds-section" id="cards">
   <h2>Cards</h2>
-  <p>服务 / 产品卡统一紧凑纸卡片：内容区内边距 <code>--space-5</code>，字号不变，只收间距。会员步骤卡顶是 Mono 序号；关于区卡片挂在 <code>theme-dark</code> 上演示。</p>
+  <p>服务卡仍为紧凑纸卡片；产品卡改为编辑部封面（书脊 + 刊头双线 + 目录 folio）。会员步骤卡顶是 Mono 序号；关于区卡片挂在 <code>theme-dark</code> 上演示。</p>
   <div class="ds-card-grid">
     ${renderServiceCard(home.services.items[0])}
     ${renderProductCard(home.products.items[0])}
@@ -190,23 +190,15 @@ const html = `
       </div>
     </div>
   </div>
-  <p class="u-detail-m" style="margin:var(--space-8) 0 var(--space-4)">Chrono Bee Spotlight（产品区入口）</p>
-  <a class="chronobee-spotlight" href="${escapeAttr(spotlightHref)}">
-    <div class="chronobee-spotlight-tape" aria-hidden="true">
-      <span class="cb-seg-a"></span>
-      <span class="cb-seg-b"></span>
-      <span class="cb-seg-c"></span>
-      <span class="cb-seg-d"></span>
-      <span class="cb-seg-b"></span>
-      <span class="cb-seg-e"></span>
-    </div>
-    <div class="chronobee-spotlight-copy">
-      <p class="chronobee-spotlight-kicker">${escapeHtml(spotlight.kicker)}</p>
-      <h3>${escapeHtml(spotlight.title)}</h3>
-      <p>${escapeHtml(spotlight.description)}</p>
-      <span class="chronobee-spotlight-cta">${escapeHtml(spotlight.cta)}</span>
-    </div>
-  </a>
+  <p class="u-detail-m" style="margin:var(--space-8) 0 var(--space-4)">Product Spotlights（产品区入口）</p>
+  ${spotlights
+    .map((spotlight) =>
+      renderProductSpotlight({
+        ...spotlight,
+        href: localePath('zh-CN', spotlight.path),
+      })
+    )
+    .join('\n')}
 </section>
 
 <section class="ds-section" id="layout">
