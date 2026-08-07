@@ -9,25 +9,6 @@
    ============================================ */
 
 /* ============================================
-   自托管楷体子集 — 仅使命/愿景用字（见 scripts/subset-wenkai-quote.sh）
-   ============================================ */
-@font-face {
-    font-family: 'LXGW WenKai';
-    src: url('/fonts/lxgw-wenkai-sc-quote.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'LXGW WenKai TC';
-    src: url('/fonts/lxgw-wenkai-tc-quote.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-/* ============================================
    L1 · 原语色板
    ============================================ */
 :root {
@@ -112,8 +93,6 @@
     --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
     --font-serif: 'Source Serif 4', 'Noto Serif SC', 'Songti SC', Georgia, serif;
     --font-mono: 'JetBrains Mono', 'SF Mono', Monaco, 'Fira Code', monospace;
-    /* 引文/使命愿景：默认跟衬线；中文由语言选择器换文楷子集 */
-    --font-quote: var(--font-serif);
 
     --fw-regular: 400;
     --fw-medium: 500;
@@ -182,8 +161,6 @@
     --measure-body: 36em;
     --measure-hero: 36em;
 
-    --font-quote: 'LXGW WenKai', 'Noto Serif SC', 'Songti SC', Georgia, serif;
-
     /* 压缩全角标点空白；中西文边界自动窄空格；避免不良断行 */
     text-spacing-trim: trim-start;
     text-autospace: normal;
@@ -200,7 +177,6 @@
 html[lang="zh-TW"] {
     --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     --font-serif: 'Source Serif 4', 'Noto Serif TC', 'Songti TC', Georgia, serif;
-    --font-quote: 'LXGW WenKai TC', 'Noto Serif TC', 'Songti TC', Georgia, serif;
 }
 
 /* ============================================

@@ -13,7 +13,7 @@
 四条决策定义了整套视觉：
 
 1. **纸感底色 + 墨黑文字**。主背景 `#faf9f5`（暖白），文字 `#141413`（非纯黑）。所有中性色都带暖偏移（R > G > B），没有一个真正的冷灰——这是纸质观感的来源。
-2. **无衬线做标题，衬线做正文**。标题 Inter，正文 Source Serif 4。正文用衬线体是刻意的：它让页面读起来像出版物而不是 SaaS 控制台。
+2. **无衬线做标题，衬线做正文**。标题 Inter，正文 Source Serif 4。正文用衬线体是刻意的：它让页面读起来像出版物而不是 SaaS 控制台。中文排印只认这三套角色（Sans / Serif / Mono），详见 §4.1。
 3. **等宽体只做元数据**。JetBrains Mono 仅用于标签、日期、技术关键词，常配 `uppercase`。
 4. **零阴影**。层级完全由「暖中性背景色差 + 1px 半透明描边」表达，不使用 `box-shadow`、不使用渐变填充。
 
@@ -143,19 +143,31 @@ L1 原语              L2 语义（主题作用域）        L3 组件契约
 
 ## 4. 排印
 
-### 4.1 字体栈
+中文排印**只保留三套字体角色**（Sans / Serif / Mono）。系统中文字体仅作栈内兜底；不允许再为中文引入第四套网字或自托管展示体（楷体、书法体、额外黑体/宋体角色等）。拉丁文沿用同一三栈，不另立角色。
 
-Anthropic Sans / Serif / Mono 是自研商用字体，不可用。这里用最接近的可获取替代，并且**每个栈都补了 CJK 兜底**（站点是三语，中文占主体）：
+### 4.1 字体栈（中文唯一许可）
 
-| Token | 栈 | 对应 Anthropic |
-|---|---|---|
-| `--font-sans` | `Inter, 'Noto Sans SC', -apple-system, 'PingFang SC', sans-serif` | Anthropic Sans |
-| `--font-serif` | `'Source Serif 4', 'Noto Serif SC', 'Songti SC', Georgia, serif` | Anthropic Serif |
-| `--font-mono` | `'JetBrains Mono', 'SF Mono', Monaco, monospace` | Anthropic Mono |
+| 角色 | Token | 主字体 | CJK 伴生 | 典型用途 |
+|---|---|---|---|---|
+| **Sans** | `--font-sans` | Inter | Noto Sans SC / TC | 顶栏品牌、语言切换、区块标题、按钮、导航、统计数字 |
+| **Serif** | `--font-serif` | Source Serif 4 | Noto Serif SC / TC | 正文、说明段落、Hero 副标/描述、使命愿景（默认 body） |
+| **Mono** | `--font-mono` | JetBrains Mono | （拉丁为主） | 「CHRONO BEE」、时间轴与元数据标签、FAQ 眉标、技术词条 |
 
-选型依据：Inter 与 Anthropic Sans 同属中性 grotesque，字面宽度与开口形态接近；Source Serif 4 与 Anthropic Serif 同属过渡期衬线，都以 Georgia 为兜底；JetBrains Mono 是 Anthropic 站点自己也在加载的等宽体。
+栈定义（简中 / `en`）：
 
-**Playfair Display 已移除**——高对比度 Didone 展示衬线与这套语言方向相反。
+```css
+--font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+--font-serif: 'Source Serif 4', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+--font-mono: 'JetBrains Mono', 'SF Mono', Monaco, 'Fira Code', monospace;
+```
+
+对应 Anthropic 自研 Sans / Serif / Mono 的可获取替代：Inter 为中性 grotesque；Source Serif 4 为过渡期衬线；JetBrains Mono 即参照站所用等宽体。系统中文字体（PingFang / Songti / Microsoft YaHei 等）**仅作栈内兜底**，不算第四角色。
+
+**中文硬约束**
+
+- 中文页面只通过上述三个 token 声明字体，禁止为中文组件写死其它 `font-family`。
+- 已移除：Playfair Display、LXGW WenKai（霞鹜文楷）、`--font-quote`。
+- 新增中文字库必须先改本文件 §4.1，再改 `src/i18n/fonts.js` 与 CSS — 不得绕过文档新增。
 
 字重：`--fw-regular` 400 / `--fw-medium` 500 / `--fw-semibold` 600 / `--fw-bold` 700。
 
@@ -261,8 +273,6 @@ Anthropic Sans / Serif / Mono 是自研商用字体，不可用。这里用最�
   --measure-body: 36em;    /* ← 70ch */
   --measure-hero: 36em;    /* ← 40ch */
 
-  --font-quote: 'LXGW WenKai', …;
-
   text-spacing-trim: trim-start; /* 压全角标点空白 */
   text-autospace: normal;        /* 中西文边界自动窄空格 */
   line-break: strict;
@@ -289,7 +299,6 @@ Anthropic Sans / Serif / Mono 是自研商用字体，不可用。这里用最�
 html[lang="zh-TW"] {
   --font-sans: 'Inter', 'Noto Sans TC', …, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   --font-serif: 'Source Serif 4', 'Noto Serif TC', 'Songti TC', Georgia, serif;
-  --font-quote: 'LXGW WenKai TC', …;
 }
 ```
 
@@ -305,28 +314,9 @@ html[lang="zh-TW"] {
 
 > Google Fonts 按 `unicode-range` 把 CJK 切成上百个分包，未用到的分块不会下载——这是 CJK 网络字体可用的**唯一前提**。四个静态 HTML 是手写的（进不了 JS 管道），与 `fontsHref()` 的一致性由 `src/i18n/fonts.test.js` 守护。
 
-### 4.7 使命/愿景楷体（已落地）
+### 4.7 Hero / 关于区引文
 
-`--font-quote` 默认等于 `--font-serif`；中文首页关于我们使命/愿景段落（`.about-content p`）换用霞鹜文楷子集：
-
-| Locale | 文件 | 大约体积 |
-|---|---|---|
-| `zh-CN` | `/fonts/lxgw-wenkai-sc-quote.woff2` | ~7KB |
-| `zh-TW` | `/fonts/lxgw-wenkai-tc-quote.woff2` | ~11KB |
-
-子集只含当前使命/愿景用字。改文案后跑 `scripts/subset-wenkai-quote.sh`（需本机 `pyftsubset` + `woff2_compress`）。
-
-### 4.8 中文字体的后续选项
-
-若要替换**全站** CJK 字族，绕不开两个约束：**免费商用授权** + **必须自己分包**（CJK 字体动辄 5–20MB，不分包会拖死首屏；推荐 `cn-font-split`）。
-
-| 候选 | 定位 | 交付 |
-|---|---|---|
-| **MiSans**（小米） | 最值得替换思源黑体：字面更开阔、屏显 hinting 更好，拉丁部分气质接近 Inter | 免费商用，需自托管 + 分包 |
-| **HarmonyOS Sans**（华为） | 更收紧克制 | 免费商用，需自托管 + 分包 |
-| **阿里巴巴普惠体 3.0** | 偏几何现代，有可变字重 | 免费商用，需自托管 + 分包 |
-
-**衬线不建议换。** 思源宋体（Noto Serif SC）的拉丁部分就取自 Source Serif —— 两者同属 Adobe 的 Source 字体计划，本就是为彼此和谐而设计的。换成商用宋体付了授权费，视觉收益也未必更好。
+`.hero-subtitle`、`.hero-description`、`.about-content p`（使命 / 愿景）统一为 `--font-serif` + `--fs-para-m`，归属 Serif 角色，不另开字库。
 
 ---
 
@@ -548,7 +538,7 @@ html[lang="zh-TW"] {
 | 结构 | `.hero-section` > `.hero-content` > 标题 / 副标题 / 描述 / 按钮组 |
 | 标题 | `.hero-title` 用 `--fs-display-xxl`、`--font-sans`、700、`--ls-tighter` |
 | 强调词 | `.text-gradient` **类名保留**（i18n 文案与测试引用），但已改为扁平 `--swatch-clay` 实色，不再是渐变裁切 |
-| 描述 | `--font-serif`、`--fs-para-l`、左侧缩进呼应 Anthropic 首屏的段落缩进 |
+| 副标 / 描述 | `--font-serif`、`--fs-para-m`（见 §4.7） |
 | 已删除 | 浮动几何装饰（圆 / 三角 / 点阵 / 斜线）、径向 glow、SVG 噪点层 |
 
 ### LangSwitcher / Footer / Modal / ChronoBeeSpotlight
@@ -648,6 +638,7 @@ html[lang="zh-TW"] {
 5. **媒体查询里不写 `font-size`**。字号缩放交给 `clamp()`；断点只做布局重排。
 6. **不给中文加负字距**。语言相关的排印差异统一走 `:lang()` 覆写 token（见 §4.5），不在组件里写 `letter-spacing`。
 7. **新增页面不要手写 Google Fonts 链接**，用 `fontLinksHtml(locale)`。
+8. **中文不引入第四套字体。** 中文字体角色只有 Sans / Serif / Mono（§4.1）；CJK 伴生与系统兜底跟栈走，不算新角色。
 8. 可复用界面通过 `src/components` 的 `render*` 工厂输出，主站与 Showcase 共用。
 9. 内容与结构分离：文案进 `src/i18n/`；`src/data/*` 仅保留非文案结构。
 10. Showcase 页（`/design-system.html`）为视觉规范展柜，不进主导航，不做 locale 路由。

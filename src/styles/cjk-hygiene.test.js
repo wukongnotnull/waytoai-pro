@@ -43,32 +43,25 @@ describe('CJK hygiene: spacing & measure', () => {
   })
 })
 
-describe('CJK hygiene: 使命/愿景文楷', () => {
-  it('声明 --font-quote 与自托管 @font-face', () => {
-    expect(variables).toMatch(/--font-quote:/)
-    expect(variables).toMatch(/@font-face/)
-    expect(variables).toMatch(/lxgw-wenkai-sc-quote\.woff2/)
-    expect(variables).toMatch(/lxgw-wenkai-tc-quote\.woff2/)
+describe('CJK hygiene: Hero / 关于区引文统一衬线', () => {
+  it('不再加载霞鹜文楷', () => {
+    expect(variables).not.toMatch(/LXGW WenKai/)
+    expect(variables).not.toMatch(/lxgw-wenkai/)
+    expect(variables).not.toMatch(/--font-quote/)
+    expect(variables).not.toMatch(/@font-face/)
   })
 
-  it('about 段落走 quote 栈（中文由 :lang(zh) 换文楷）', () => {
-    const block = components.match(/\.about-content p\s*\{([^}]+)\}/)?.[1] ?? ''
-    expect(block).toMatch(/font-family:\s*var\(--font-quote\)/)
-    expect(variables).toMatch(/:lang\(zh\)[\s\S]*?--font-quote:\s*'LXGW WenKai'/)
-    expect(variables).toMatch(
-      /html\[lang="zh-TW"\][\s\S]*?--font-quote:\s*'LXGW WenKai TC'/
-    )
-  })
-
-  it('公共目录有文楷子集文件', () => {
-    const root = resolve(here, '../..')
-    for (const file of [
-      'public/fonts/lxgw-wenkai-sc-quote.woff2',
-      'public/fonts/lxgw-wenkai-tc-quote.woff2',
+  it('hero 副标、描述与 about 段落同用衬线栈与同一字号', () => {
+    const sub = sections.match(/\.hero-subtitle\s*\{([^}]+)\}/)?.[1] ?? ''
+    const desc = sections.match(/\.hero-description\s*\{([^}]+)\}/)?.[1] ?? ''
+    const about = components.match(/\.about-content p\s*\{([^}]+)\}/)?.[1] ?? ''
+    for (const [name, block] of [
+      ['hero-subtitle', sub],
+      ['hero-description', desc],
+      ['about-content p', about],
     ]) {
-      const buf = readFileSync(resolve(root, file))
-      expect(buf.byteLength, file).toBeGreaterThan(1024)
-      expect(buf.byteLength, `${file} stays subset-sized`).toBeLessThan(80_000)
+      expect(block, name).toMatch(/font-family:\s*var\(--font-serif\)/)
+      expect(block, name).toMatch(/font-size:\s*var\(--fs-para-m\)/)
     }
   })
 })

@@ -177,17 +177,17 @@ section.hero-section {
 }
 
 .hero-subtitle {
-    font-family: var(--font-sans);
-    font-size: var(--fs-display-xs);
-    font-weight: var(--fw-medium);
-    line-height: var(--lh-snug);
+    font-family: var(--font-serif);
+    font-size: var(--fs-para-m);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-normal);
     color: var(--text-muted);
     margin-bottom: var(--space-5);
 }
 
 .hero-description {
     font-family: var(--font-serif);
-    font-size: var(--fs-para-l);
+    font-size: var(--fs-para-m);
     line-height: var(--lh-normal);
     color: var(--text);
     max-width: var(--measure-hero);

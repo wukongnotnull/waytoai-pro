@@ -348,8 +348,8 @@ section:nth-child(even) {
 }
 
 .about-content p {
-    font-family: var(--font-quote);
-    font-size: var(--fs-para-s);
+    font-family: var(--font-serif);
+    font-size: var(--fs-para-m);
     line-height: var(--lh-loose);
     color: var(--text-muted);
     margin-bottom: var(--space-4);
