@@ -21,7 +21,6 @@ export function renderChronoBeeTopbar({ locale, page, brandHomeLabel, productLab
 
 export function renderChronoBeeFooter({ locale, labels, tagline, email = '1390128154@qq.com' }) {
   const links = [
-    { path: '/chronobee/', label: labels.product },
     { path: '/chronobee/support/', label: labels.support },
     { path: '/chronobee/privacy/', label: labels.privacy },
   ]
@@ -45,7 +44,6 @@ export function renderChronoBeeFooter({ locale, labels, tagline, email = '139012
 
 export function renderDocFooter({ locale, labels, tagline, email = '1390128154@qq.com' }) {
   const links = [
-    { path: '/chronobee/', label: labels.product },
     { path: '/chronobee/support/', label: labels.support },
     { path: '/chronobee/privacy/', label: labels.privacy },
   ]
