@@ -76,8 +76,8 @@ const semantic = [
 ]
 
 const themes = [
-  ['theme-light', '浅色（默认）', 'ivory 底 + slate 文字 · 17.5:1'],
-  ['theme-dark', '深色反转', 'slate 底 + ivory 文字 · 17.5:1'],
+  ['theme-light', '浅色（默认）', 'ivory-medium 底 + slate 文字 · surface 为 ivory-dark'],
+  ['theme-dark', '深色反转', 'slate 底 + ivory 文字 · 官网 #about 已挂'],
   ['theme-tinted', '暖色调', 'oat 底 + slate 文字 · 13.3:1'],
   ['theme-clay', '品牌色带', 'clay 底 + slate 文字 · 5.9:1（仅短文案）'],
 ]
@@ -172,13 +172,23 @@ const html = `
 
 <section class="ds-section" id="cards">
   <h2>Cards</h2>
-  <p>所有卡片共享盒模型与 hover 行为（背景色差 + 描边加深），差异只在内部排布。</p>
+  <p>服务 / 产品卡统一紧凑纸卡片：内容区内边距 <code>--space-5</code>，字号不变，只收间距。会员步骤卡顶是 Mono 序号；关于区卡片挂在 <code>theme-dark</code> 上演示。</p>
   <div class="ds-card-grid">
     ${renderServiceCard(home.services.items[0])}
     ${renderProductCard(home.products.items[0])}
     ${renderStepCard(home.membership.steps[0])}
     ${renderStatItem(home.stats[0])}
     ${renderTechItem({ label: home.techItems[5] })}
+  </div>
+  <div class="theme-dark" style="margin-top:var(--space-8);padding:var(--space-6);border-radius:var(--radius-lg)">
+    <p class="u-detail-s" style="margin:0 0 var(--space-4);opacity:.8">#about · theme-dark</p>
+    <div class="about-content" style="max-width:28rem;margin:0 auto">
+      <h3>${escapeHtml(home.about.missionTitle)}</h3>
+      <p>${home.about.missionHtml}</p>
+      <div class="tech-grid" style="margin-top:var(--space-5)">
+        ${home.techItems.slice(0, 3).map((label) => renderTechItem({ label })).join('')}
+      </div>
+    </div>
   </div>
   <p class="u-detail-m" style="margin:var(--space-8) 0 var(--space-4)">Chrono Bee Spotlight（产品区入口）</p>
   <a class="chronobee-spotlight" href="${escapeAttr(spotlightHref)}">

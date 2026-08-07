@@ -122,8 +122,8 @@ L1 原语              L2 语义（主题作用域）        L3 组件契约
 
 | 类名 | background | text | card | 用途 |
 |---|---|---|---|---|
-| `.theme-light` | ivory-medium | slate-dark | white | 默认 |
-| `.theme-dark` | slate-dark | ivory-light | slate-medium | 反转深色区块 |
+| `.theme-light` | ivory-medium | slate-dark | white | 默认（`--surface` → ivory-dark；`--surface-hover` → cloud-light） |
+| `.theme-dark` | slate-dark | ivory-light | slate-medium | 反转深色区块；官网 `#about` 已挂 |
 | `.theme-tinted` | oat | slate-dark | ivory-light | 暖色调区块（次级表面用半透明黑） |
 | `.theme-clay` | clay | ivory-light | ivory-a10 | 品牌色强调区块 |
 
@@ -317,7 +317,9 @@ html[lang="zh-TW"] {
 ### 4.7 Hero / 关于区引文
 
 `.hero-subtitle`、`.hero-description` 用 `--font-serif` + `--fs-para-m`。  
-`.about-content p`（使命 / 愿景）与卡片描述（`.service-card p`、`.product-content p`）用 `--font-serif` + `--fs-para-xs`。
+`.about-content p`（使命 / 愿景）用 `--font-serif` + `--fs-para-xs` + `--text`（字重 `--fw-medium`，在 `#about.theme-dark` 上提高对比，不放大字号）。  
+卡片描述（`.service-card p`、`.product-content p`）用 `--font-serif` + `--fs-para-xs` + `--text-muted`。  
+`.tech-item` 保持 `--fs-detail-s`，字重 `--fw-semibold`。
 
 ---
 
@@ -496,7 +498,7 @@ html[lang="zh-TW"] {
 
 ```css
 .card-base {
-  padding: var(--space-6);
+  padding: var(--space-5); /* 服务 / 产品内容区；about 仍用 --space-8 */
   border: var(--border-w) solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--card);
@@ -505,18 +507,17 @@ html[lang="zh-TW"] {
               border-color var(--dur-base) var(--ease);
 }
 .card-base:hover {
-  background: var(--surface-hover);
   border-color: var(--border-hover);
 }
 ```
 
 | 组件 | 差异 |
 |---|---|
-| `.service-card` | 居中对齐；`.service-icon` 为 `--radius-round` 实色块（原渐变圆已改扁平） |
-| `.product-card` | `.product-image` 为 `--surface` 实底（原琥珀渐变已删），`overflow: hidden` |
-| `.step-card` | 会员四步从左到右横排（4 → 2 → 1 列）；卡顶 Mono 序号 `01`… |
-| `.about-content` | 容器查询根（`container-type: inline-size`），统计数字用 `cqi` 缩放 |
-| `.tech-item` | `--radius-md`、`--font-mono`、hover 换 `--surface-hover` |
+| `.service-card` | 居中；内边距 `--space-5`；图标 / 标题间距收紧；网格 `row g-3`；图标为 `--radius-round` 实色块 |
+| `.product-card` | 图区 `--surface` 实底、`min-height: 7rem`、内外边距 `--space-5`；列表行更紧；网格 `row g-3` |
+| `.step-card` | 会员四步从左到右横排（4 → 2 → 1 列）；卡顶 Mono 序号 `01`…（`--fs-display-xs` + `--accent-strong`）；无「第 N 步」标题；二维码步骤文案与图直接落在 `.step-content` |
+| `.about-content` | 容器查询根（`container-type: inline-size`），统计数字用 `cqi` 缩放；官网挂在 `#about.theme-dark` |
+| `.tech-item` | `--radius-md`、`--font-mono`、`--fw-semibold`；hover 换 `--card-faded-hover` |
 
 ### SectionHeader
 
