@@ -77,10 +77,10 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
               subtitle: home.services.subtitle,
               showDivider: true,
             })}
-            <div class="row">
+            <div class="row g-3">
                 ${home.services.items
                   .map(
-                    (service) => `<div class="col-lg-4 col-md-6 mb-4">
+                    (service) => `<div class="col-lg-4 col-md-6">
                     ${renderServiceCard(service)}
                 </div>`
                   )

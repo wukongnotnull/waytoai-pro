@@ -184,9 +184,9 @@ section:nth-child(even) {
     border-color: var(--border-hover);
 }
 
-/* ---- 服务卡 ---- */
+/* ---- 服务卡：紧凑纸卡片，字号不变 ---- */
 .service-card {
-    padding: var(--space-8);
+    padding: var(--space-5);
     text-align: center;
     overflow: hidden;
 }
@@ -200,7 +200,7 @@ section:nth-child(even) {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto var(--space-5);
+    margin: 0 auto var(--space-3);
     font-size: var(--fs-display-xs);
     transition: background-color var(--dur-base) var(--ease);
 }
@@ -211,7 +211,7 @@ section:nth-child(even) {
 
 .service-card h4 {
     font-size: var(--fs-display-s);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-2);
 }
 
 .service-card p {
