@@ -1,135 +1,94 @@
-# AI之道 - 企业官网
+# AI之道（WayToAI）官网
 
-一个现代化的企业官网，专为"AI之道"公司设计，展示人工智能技术服务和产品。
+悟空非空也出品的 AI 学习平台官网：公司介绍、服务与产品、会员入会，以及 Chrono Bee 产品页与法律文档。
 
-## 🚀 项目特色
+生产站：https://waytoai.cn
 
-- **精致极简 + 暖色人文风格** - 琥珀金强调色
-- **响应式布局** - 完美适配桌面端、平板和移动设备
-- **Vite 构建** - 快速开发与优化打包
-- **Bootstrap 5框架** - 确保兼容性和可维护性
-- **丰富的交互效果** - 包含动画、悬停效果和滚动触发动画
-- **完整的企业展示** - 涵盖公司介绍、服务、产品和联系方式
+## 特色
 
-## 📁 项目结构
+- 精致极简 + 暖色人文（琥珀金强调色）
+- Vite 静态构建，Bootstrap 5 + Font Awesome（CDN）
+- 路径式三语：简体中文 / 繁体中文 / English
+- 组件化渲染 + Vitest；主站与 Design System Showcase 共用 `render*` 工厂
+- Chrono Bee 落地页、隐私政策、技术支持
 
-```
-waytoai-pro/
-├── src/                   # 源代码 (Vite root)
-│   ├── index.html        # 主页面文件
-│   ├── styles.css        # 样式文件
-│   └── script.js         # JavaScript功能文件
-├── public/               # 静态资源 (构建时复制到 dist)
-│   └── image/            # 图片资源
-├── dist/                 # 构建输出目录 (生产版本)
-├── vite.config.js        # Vite 配置
-└── package.json          # 项目配置和依赖
-```
-
-## 🎨 设计特点
-
-### 色彩方案
-- **主色调**: 暖白背景 (#FAF8F5)
-- **强调色**: 琥珀金 (#C9A87C)
-- **辅助色**: 暖灰卡片 (#F0EBE3)
-
-### 核心功能
-1. **响应式导航栏** - 滚动时透明度变化
-2. **动态主页横幅** - 渐变标题和浮动动画
-3. **服务展示区** - 卡片式布局展示核心服务
-4. **产品介绍** - 详细的产品功能展示
-5. **会员加入** - 微信公众号二维码和入会步骤
-6. **滚动动画** - 元素进入视口时的动画效果
-7. **社交媒体集成** - 微信公众号、抖音、小红书等社交平台链接
-
-## 🛠️ 技术栈
-
-- **HTML5** - 语义化标记
-- **CSS3** - 现代样式和动画
-- **JavaScript (ES6+)** - 交互功能
-- **Bootstrap 5** - 响应式框架 (CDN)
-- **Font Awesome** - 图标库 (CDN)
-- **Vite** - 构建工具
-
-## 🚀 快速开始
-
-### 安装依赖
+## 命令
 
 ```bash
 npm install
+npm run dev          # http://localhost:5173
+npm test             # Vitest
+npm run build        # 输出到 dist/
+npm run test:i18n-dist  # 构建并断言多语言 HTML 产出
+npm run preview      # http://localhost:4173
 ```
 
-### 开发环境
+## 项目结构
 
-```bash
-npm run dev
+```
+waytoai-pro/
+├── src/                      # Vite root
+│   ├── index.html            # 简中首页入口
+│   ├── en/index.html         # 英文首页
+│   ├── zh-TW/index.html      # 繁中首页
+│   ├── design-system.html    # Design System Showcase（简中，无 locale 路由）
+│   ├── components/           # render* 组件工厂
+│   ├── i18n/                 # 文案目录与路径工具
+│   ├── pages/                # 首页 / Chrono Bee / Showcase 组装
+│   ├── styles/               # Token 与分区样式（styles.css 聚合）
+│   ├── data/                 # 非文案结构（如社交链接、ICP）
+│   └── script.js             # 导航滚动、入场动画等
+├── public/                   # 原样复制到 dist（图片、Chrono Bee CSS）
+├── scripts/assert-i18n-dist.mjs
+├── docs/
+│   ├── deploy.md
+│   ├── design-system.md
+│   └── chronobee/
+├── vite.config.js
+└── package.json
 ```
 
-访问 `http://localhost:5173` 查看网站，支持热更新。
+## 本地化
 
-### 生产构建
+| Locale | 首页 | Chrono Bee |
+|--------|------|------------|
+| `zh-CN`（默认） | `/` | `/chronobee/` |
+| `zh-TW` | `/zh-TW/` | `/zh-TW/chronobee/` |
+| `en` | `/en/` | `/en/chronobee/` |
 
-```bash
-npm run build
-```
+- 不做浏览器语言自动跳转；语言切换保留当前页面路径
+- 文案在 `src/i18n/{zh-CN,zh-TW,en}/`；首页与 Chrono Bee 消息分拆加载
+- ICP / 备案号保持中文原文
+- 规范详见 [docs/design-system.md](docs/design-system.md) §8
 
-构建后的文件生成在 `dist/` 目录。
+## 页面
 
-### 预览构建结果
+**官网首页：** 导航（含产品下拉与语言切换）→ Hero → 关于 → 服务 → 产品（含 Chrono Bee 入口）→ 会员 → 页脚
 
-```bash
-npm run preview
-```
+**Chrono Bee：** `/chronobee/` 落地页，以及 `/privacy/`、`/support/`（各 locale 前缀同理）
 
-访问 `http://localhost:4173` 预览生产版本。
+**Showcase：** `/design-system.html`（`noindex`，不入主导航）
 
-## 📱 页面结构
+## 技术栈
 
-1. **导航栏** - 品牌名称和响应式菜单
-2. **主页横幅** - Hero 标题和行动号召按钮
-3. **关于我们** - 公司使命、愿景和统计数据
-4. **服务展示** - 6个核心服务卡片
-5. **产品展示** - 3个主要产品介绍
-6. **成为会员** - 入会步骤和联系方式
-7. **页脚** - 备案信息和社交媒体链接
+- HTML / CSS / ES modules（Vanilla）
+- Vite 6、Vitest、jsdom
+- Bootstrap 5、Font Awesome（CDN）
+- 字体：Playfair Display、Source Serif 4、Noto Serif SC、JetBrains Mono
 
-## 🎯 交互功能
+设计 Token 与组件约定见 [docs/design-system.md](docs/design-system.md)。
 
-### JavaScript功能
-- 导航栏平滑滚动和移动端菜单
-- 滚动触发的元素动画 (Intersection Observer)
-- 返回顶部按钮
-- 微信公众号二维码模态框
+## 部署
 
-## 📱 响应式设计
+GitHub Actions：push / merge 到 `main` 后测试、构建，并 `rsync` 到服务器。
 
-网站完全响应式，支持以下设备：
+详见 [docs/deploy.md](docs/deploy.md)。
 
-- **桌面端** (1200px+)
-- **平板端** (768px-1199px)
-- **移动端** (576px-767px)
-- **小屏设备** (<576px)
+## 联系
 
-## 🔧 浏览器兼容性
+- 微信公众号：wukongnotnull
+- 作者：悟空非空也
 
-- Chrome 60+
-- Firefox 55+
-- Safari 12+
-- Edge 79+
-
-## 🌐 部署
-
-生产站：**https://waytoai.cn**（`www` 同步，HTTP 跳转 HTTPS）。
-
-GitHub Actions：push / merge 到 `main` 后自动测试、构建，并 `rsync` 到服务器。
-
-详见 **[docs/deploy.md](docs/deploy.md)**（服务器、Nginx、Let’s Encrypt、Secrets）。
-
-## 📞 技术支持
-
-- **微信公众号**: wukongnotnull
-- **项目作者**: 悟空非空也
-
-## 📄 许可证
+## 许可证
 
 本项目仅供学习和演示使用。
