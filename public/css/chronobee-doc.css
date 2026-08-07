@@ -329,12 +329,15 @@ a:hover {
 
 .doc-brand-group {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-3);
   min-width: 0;
 }
 
 .doc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   font-family: var(--font-sans);
   font-weight: var(--fw-bold);
   font-size: var(--fs-display-xs);
@@ -342,6 +345,14 @@ a:hover {
   color: var(--text);
   text-decoration: none;
   flex-shrink: 0;
+}
+
+.doc-brand-mark {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
 }
 
 .doc-brand:hover {

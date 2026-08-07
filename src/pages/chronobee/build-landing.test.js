@@ -15,6 +15,8 @@ describe('buildChronoBeeLanding', () => {
     expect(html).toContain('lang="zh-CN"')
     expect(html).toContain('一天过完，别只剩「好快啊」。')
     expect(html).toContain('href="/chronobee/privacy/"')
+    expect(html).toContain('src="/favicon.svg"')
+    expect(html).toContain('doc-brand-mark')
   })
 
   it('includes canonical, hreflang, and SoftwareApplication', () => {

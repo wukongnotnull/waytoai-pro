@@ -11,7 +11,10 @@ export function renderChronoBeeTopbar({ locale, page, brandHomeLabel, productLab
   return `<header class="doc-topbar">
     <div class="${shellClass}">
       <div class="doc-brand-group">
-        <a class="doc-brand" href="${escapeAttr(homeHref)}">${escapeHtml(brandHomeLabel)}</a>
+        <a class="doc-brand" href="${escapeAttr(homeHref)}">
+          <img class="doc-brand-mark" src="/favicon.svg" width="28" height="28" alt="" aria-hidden="true">
+          ${escapeHtml(brandHomeLabel)}
+        </a>
         <a class="doc-product" href="${escapeAttr(productHref)}">${escapeHtml(productLabel)}</a>
       </div>
       ${renderLangSwitcher({ locale, pathname, labels: langSwitcher })}
