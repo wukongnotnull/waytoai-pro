@@ -26,10 +26,21 @@ describe('buildVoleLanding', () => {
     expect(html).toContain('href="/en/"')
   })
 
-  it('includes canonical, hreflang, and SoftwareApplication', () => {
+  it('includes canonical, hreflang, and Vole SoftwareApplication', () => {
     const html = buildVoleLanding('en')
     expect(html).toContain('rel="canonical" href="https://waytoai.cn/en/vole/"')
     expect(html).toContain('hreflang="x-default" href="https://waytoai.cn/vole/"')
-    expect(html).toContain('LifestyleApplication')
+    expect(html).toContain('"name":"Vole"')
+    expect(html).toContain('"operatingSystem":"macOS"')
+    expect(html).toContain('UtilitiesApplication')
+    expect(html).not.toContain('"name":"Chrono Bee"')
+  })
+
+  it('install block exposes brew copy payload', () => {
+    const html = buildVoleLanding('zh-CN')
+    expect(html).toContain('id="install"')
+    expect(html).toContain('data-copy=')
+    expect(html).toContain('brew tap wukongnotnull/vole')
+    expect(html).toContain('brew install vole')
   })
 })

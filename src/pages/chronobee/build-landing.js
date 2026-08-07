@@ -85,6 +85,9 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
       locale,
       path,
       description: t.meta.description,
+      name: 'Chrono Bee',
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'iOS, iPadOS, macOS',
     }),
     extraHead: SEO_VERIFICATION_COMMENT,
   })

@@ -158,6 +158,7 @@ brew install vole`,
   compare: {
     kicker: '对比',
     title: '和 Mole 同源安全基因，不同产品侧重。',
+    summary: '查看对比表',
     lede: '共享保护路径、白名单、操作日志等安全语义；实现与交付形态不同。',
     headers: { dim: '维度', vole: 'Vole', mole: 'Mole' },
     rows: [
@@ -175,8 +176,9 @@ brew install vole`,
       },
     ],
     close: '要可控、可脚本、现代化单一二进制 → 选 Vole。要最全成熟流水线 → 用 Mole。两者可以并存。',
-    attribution:
-      '清理规则知识、路径保护与安全校验语义源自 tw93/Mole。Vole 是独立衍生项目，不隶属于 Mole。',
+    attributionBefore: '清理规则知识、路径保护与安全校验语义源自 ',
+    attributionLink: 'tw93/Mole',
+    attributionAfter: '。Vole 是独立衍生项目，不隶属于 Mole。',
   },
   faq: {
     kicker: 'FAQ',

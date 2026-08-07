@@ -110,6 +110,9 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
       locale,
       path,
       description: t.meta.description,
+      name: 'Vole',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'macOS',
     }),
     extraHead: SEO_VERIFICATION_COMMENT,
   })
@@ -242,7 +245,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
         <h2 id="compare-title">${escapeHtml(t.compare.title)}</h2>
         <p class="vl-lede">${escapeHtml(t.compare.lede)}</p>
         <details class="vl-compare">
-          <summary>${escapeHtml(t.compare.title)}</summary>
+          <summary>${escapeHtml(t.compare.summary)}</summary>
           <div class="vl-table-wrap">
             <table>
               <thead>
@@ -258,7 +261,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
             </table>
           </div>
           <p>${escapeHtml(t.compare.close)}</p>
-          <p class="vl-note"><a href="${escapeAttr(t.links.mole)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.compare.attribution)}</a></p>
+          <p class="vl-note">${escapeHtml(t.compare.attributionBefore)}<a href="${escapeAttr(t.links.mole)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.compare.attributionLink)}</a>${escapeHtml(t.compare.attributionAfter)}</p>
         </details>
       </section>
 
@@ -288,12 +291,13 @@ document.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-copy]');
   if (!btn) return;
   const text = btn.getAttribute('data-copy');
+  if (!navigator.clipboard?.writeText) return;
   navigator.clipboard.writeText(text).then(() => {
     const done = btn.getAttribute('data-copied-label') || 'Copied';
     const prev = btn.textContent;
     btn.textContent = done;
     setTimeout(() => { btn.textContent = prev; }, 1600);
-  });
+  }).catch(() => {});
 });
   </script>
 </body>
