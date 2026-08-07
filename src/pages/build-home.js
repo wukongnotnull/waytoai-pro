@@ -111,10 +111,10 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
                     <span class="chronobee-spotlight-cta">${escapeHtml(home.products.spotlight.cta)}</span>
                 </div>
             </a>
-            <div class="row">
+            <div class="row g-3">
                 ${home.products.items
                   .map(
-                    (product) => `<div class="col-lg-4 mb-4">
+                    (product) => `<div class="col-lg-4">
                     ${renderProductCard(product)}
                 </div>`
                   )

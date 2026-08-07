@@ -222,7 +222,7 @@ section:nth-child(even) {
     margin: 0;
 }
 
-/* ---- 产品卡 ---- */
+/* ---- 产品卡：紧凑纸卡片，字号不变 ---- */
 .product-card {
     overflow: hidden;
 }
@@ -230,8 +230,8 @@ section:nth-child(even) {
 .product-image {
     background: var(--surface);
     color: var(--text);
-    padding: var(--space-8);
-    min-height: 10rem;
+    padding: var(--space-5);
+    min-height: 7rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -248,12 +248,12 @@ section:nth-child(even) {
 }
 
 .product-content {
-    padding: var(--space-8);
+    padding: var(--space-5);
 }
 
 .product-content h4 {
     font-size: var(--fs-display-s);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-2);
 }
 
 .product-content p {
@@ -261,7 +261,7 @@ section:nth-child(even) {
     font-size: var(--fs-para-xs);
     line-height: var(--lh-loose);
     color: var(--text-muted);
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-3);
 }
 
 .product-content ul {
@@ -272,7 +272,7 @@ section:nth-child(even) {
 
 .product-content li {
     position: relative;
-    padding: var(--space-3) 0 var(--space-3) var(--space-6);
+    padding: var(--space-2) 0 var(--space-2) var(--space-6);
     border-bottom: var(--border-w) solid var(--border);
     font-family: var(--font-sans);
     font-size: var(--fs-detail-s);
