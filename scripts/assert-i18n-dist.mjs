@@ -16,6 +16,9 @@ const required = [
   'zh-TW/chronobee/index.html',
   'zh-TW/chronobee/privacy/index.html',
   'zh-TW/chronobee/support/index.html',
+  'vole/index.html',
+  'en/vole/index.html',
+  'zh-TW/vole/index.html',
   'robots.txt',
   'sitemap.xml',
 ]
@@ -25,14 +28,17 @@ const sitemapLocs = [
   'https://waytoai.cn/chronobee/',
   'https://waytoai.cn/chronobee/privacy/',
   'https://waytoai.cn/chronobee/support/',
+  'https://waytoai.cn/vole/',
   'https://waytoai.cn/zh-TW/',
   'https://waytoai.cn/zh-TW/chronobee/',
   'https://waytoai.cn/zh-TW/chronobee/privacy/',
   'https://waytoai.cn/zh-TW/chronobee/support/',
+  'https://waytoai.cn/zh-TW/vole/',
   'https://waytoai.cn/en/',
   'https://waytoai.cn/en/chronobee/',
   'https://waytoai.cn/en/chronobee/privacy/',
   'https://waytoai.cn/en/chronobee/support/',
+  'https://waytoai.cn/en/vole/',
 ]
 
 const checks = [

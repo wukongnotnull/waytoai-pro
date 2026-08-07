@@ -31,13 +31,20 @@ export function buildHomeJsonLd(locale) {
   }
 }
 
-export function buildSoftwareApplicationLd({ locale, path, description }) {
+export function buildSoftwareApplicationLd({
+  locale,
+  path,
+  description,
+  name,
+  applicationCategory = 'LifestyleApplication',
+  operatingSystem = 'iOS, iPadOS, macOS',
+}) {
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'Chrono Bee',
-    applicationCategory: 'LifestyleApplication',
-    operatingSystem: 'iOS, iPadOS, macOS',
+    name,
+    applicationCategory,
+    operatingSystem,
     description,
     url: absoluteUrl(locale, path),
   }

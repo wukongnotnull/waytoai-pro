@@ -15,18 +15,35 @@ describe('json-ld', () => {
     expect(org.sameAs.every((u) => u.startsWith('http'))).toBe(true)
   })
 
-  it('SoftwareApplication has locked fields', () => {
-    const app = buildSoftwareApplicationLd({
+  it('SoftwareApplication accepts product-specific name and OS', () => {
+    const chrono = buildSoftwareApplicationLd({
       locale: 'en',
       path: '/chronobee/',
       description: 'Time tracking',
+      name: 'Chrono Bee',
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'iOS, iPadOS, macOS',
     })
-    expect(app['@type']).toBe('SoftwareApplication')
-    expect(app.applicationCategory).toBe('LifestyleApplication')
-    expect(app.operatingSystem).toBe('iOS, iPadOS, macOS')
-    expect(app.url).toBe('https://waytoai.cn/en/chronobee/')
-    expect(app.aggregateRating).toBeUndefined()
-    expect(app.offers).toBeUndefined()
+    expect(chrono['@type']).toBe('SoftwareApplication')
+    expect(chrono.name).toBe('Chrono Bee')
+    expect(chrono.applicationCategory).toBe('LifestyleApplication')
+    expect(chrono.operatingSystem).toBe('iOS, iPadOS, macOS')
+    expect(chrono.url).toBe('https://waytoai.cn/en/chronobee/')
+    expect(chrono.aggregateRating).toBeUndefined()
+    expect(chrono.offers).toBeUndefined()
+
+    const vole = buildSoftwareApplicationLd({
+      locale: 'zh-CN',
+      path: '/vole/',
+      description: 'macOS cleanup CLI',
+      name: 'Vole',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'macOS',
+    })
+    expect(vole.name).toBe('Vole')
+    expect(vole.applicationCategory).toBe('UtilitiesApplication')
+    expect(vole.operatingSystem).toBe('macOS')
+    expect(vole.url).toBe('https://waytoai.cn/vole/')
   })
 
   it('WebPage links to site', () => {

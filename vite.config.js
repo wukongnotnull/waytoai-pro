@@ -8,6 +8,7 @@ import { localePath } from './src/i18n/paths.js'
 import { buildChronoBeeLanding } from './src/pages/chronobee/build-landing.js'
 import { buildChronoBeePrivacy } from './src/pages/chronobee/build-privacy.js'
 import { buildChronoBeeSupport } from './src/pages/chronobee/build-support.js'
+import { buildVoleLanding } from './src/pages/vole/build-landing.js'
 import { buildHomeSeo } from './src/seo/home-seo.js'
 import { toSitemapXml } from './src/seo/sitemap.js'
 
@@ -74,6 +75,54 @@ function emitChronoBeeI18nPlugin() {
   }
 }
 
+function volePagesForLocale(locale) {
+  return [{ path: localePath(locale, '/vole/'), html: buildVoleLanding(locale) }]
+}
+
+function allVolePages() {
+  return LOCALES.flatMap(volePagesForLocale)
+}
+
+function matchVoleRequest(urlPath) {
+  const bare = urlPath.split('?')[0].split('#')[0]
+  const normalized = bare.endsWith('/') || bare.endsWith('.html') ? bare : `${bare}/`
+  const pages = allVolePages()
+  for (const page of pages) {
+    if (
+      normalized === page.path ||
+      normalized === `${page.path}index.html` ||
+      bare === page.path.slice(0, -1)
+    ) {
+      return page.html
+    }
+  }
+  return null
+}
+
+function emitVoleI18nPlugin() {
+  return {
+    name: 'emit-vole-i18n',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const html = matchVoleRequest(req.url || '/')
+        if (!html) return next()
+        res.statusCode = 200
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        res.end(html)
+      })
+    },
+    closeBundle() {
+      const outDir = resolve(__dirname, 'dist')
+      for (const page of allVolePages()) {
+        const rel = page.path.replace(/^\//, '') + 'index.html'
+        const full = resolve(outDir, rel)
+        mkdirSync(resolve(full, '..'), { recursive: true })
+        writeFileSync(full, page.html, 'utf8')
+      }
+    },
+  }
+}
+
 function prerenderHomePlugin() {
   return {
     name: 'prerender-home',
@@ -107,7 +156,7 @@ export default defineConfig({
   root: 'src',
   base: '/',
   publicDir: resolve(__dirname, 'public'),
-  plugins: [prerenderHomePlugin(), emitChronoBeeI18nPlugin()],
+  plugins: [prerenderHomePlugin(), emitChronoBeeI18nPlugin(), emitVoleI18nPlugin()],
   build: {
     outDir: resolve(__dirname, 'dist'),
     assetsDir: 'assets',

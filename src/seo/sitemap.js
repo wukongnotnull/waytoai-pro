@@ -6,6 +6,7 @@ export const INDEXABLE_PATHS = [
   '/chronobee/',
   '/chronobee/privacy/',
   '/chronobee/support/',
+  '/vole/',
 ]
 
 export function listIndexableEntries() {
