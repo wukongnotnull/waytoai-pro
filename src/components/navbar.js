@@ -24,7 +24,7 @@ function renderNavItem(link) {
 export function renderNavbar({ brand, brandHref = '#', links = [], langSwitcherHtml = '' }) {
   const items = links.map(renderNavItem).join('\n')
 
-  return `<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  return `<nav class="navbar navbar-expand-lg navbar-light fixed-top">
         <div class="container">
             <a class="navbar-brand" href="${escapeAttr(brandHref)}">
                 ${escapeHtml(brand)}

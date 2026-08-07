@@ -48,6 +48,11 @@
 .navbar-nav .nav-link:hover { color: var(--accent) !important; }
 .navbar-toggler { border: none; padding: 8px; }
 .navbar-toggler:focus { box-shadow: none; }
+/* Bootstrap 浅色主题图标约 55%–75% 透明，在 cream 背景上偏淡；用品牌字色不透明描边 */
+.navbar-toggler-icon {
+    --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%232D2A26' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    background-image: var(--bs-navbar-toggler-icon-bg);
+}
 
 .lang-switcher {
     display: flex;

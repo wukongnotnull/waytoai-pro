@@ -11,10 +11,13 @@ describe('layout factories', () => {
       links: [{ href: '#home', label: '首页' }],
     })
     expect(html).toContain('navbar')
+    expect(html).toContain('navbar-light')
+    expect(html).not.toContain('navbar-dark')
     expect(html).toContain('AI之道官网')
     expect(html).toContain('href="#home"')
     expect(html).toContain('首页')
     expect(html).toContain('navbarNav')
+    expect(html).toContain('navbar-toggler-icon')
   })
 
   it('renderNavbar dropdown', () => {
