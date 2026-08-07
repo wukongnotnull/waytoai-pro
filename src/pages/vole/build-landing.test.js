@@ -22,10 +22,22 @@ describe('buildVoleLanding', () => {
     expect(html).toContain('vole.plan.v1')
   })
 
-  it('EN landing uses locale-prefixed product home link', () => {
+  it('EN landing uses localized copy and locale-prefixed links', () => {
     const html = buildVoleLanding('en')
+    expect(html).toContain('lang="en"')
+    expect(html).toContain('Preview first, then clean')
     expect(html).toContain('href="/en/vole/"')
     expect(html).toContain('href="/en/"')
+    expect(html).not.toContain('先预览，再清理')
+  })
+
+  it('zh-TW landing uses Traditional copy and locale-prefixed links', () => {
+    const html = buildVoleLanding('zh-TW')
+    expect(html).toContain('lang="zh-TW"')
+    expect(html).toContain('先預覽，再清理')
+    expect(html).toContain('href="/zh-TW/vole/"')
+    expect(html).toContain('href="/zh-TW/"')
+    expect(html).not.toContain('先预览，再清理')
   })
 
   it('includes canonical, hreflang, and Vole SoftwareApplication', () => {

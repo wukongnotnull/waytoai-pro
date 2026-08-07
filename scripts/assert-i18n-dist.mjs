@@ -50,6 +50,9 @@ const checks = [
   { file: 'zh-TW/index.html', include: ['成為會員', 'og:url" content="https://waytoai.cn/zh-TW/"'] },
   { file: 'en/chronobee/privacy/index.html', include: ['Principles we follow', 'href="/en/chronobee/support/"'] },
   { file: 'zh-TW/chronobee/index.html', include: ['href="/zh-TW/chronobee/privacy/"'] },
+  { file: 'en/vole/index.html', include: ['Preview first, then clean', 'og:url" content="https://waytoai.cn/en/vole/"'] },
+  { file: 'zh-TW/vole/index.html', include: ['先預覽，再清理', 'og:url" content="https://waytoai.cn/zh-TW/vole/"'] },
+  { file: 'vole/index.html', include: ['先预览，再清理', 'og:url" content="https://waytoai.cn/vole/"'] },
   {
     file: 'robots.txt',
     include: ['Disallow: /design-system.html', 'Sitemap: https://waytoai.cn/sitemap.xml'],
