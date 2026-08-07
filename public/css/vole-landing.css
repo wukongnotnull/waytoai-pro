@@ -3,6 +3,7 @@
    本文件只消费 L2 / L3；布局保留 plan 预览与多样区块。 */
 
 body.vl-landing {
+  --shell: 60rem;
   color: var(--text);
   background-color: var(--background);
 }
@@ -31,34 +32,41 @@ body.vl-landing .doc-product {
 }
 
 /* ============================================
-   Hero — 左文案 + plan 预览
+   Hero — 左文案 + plan 预览（单屏一构图）
    ============================================ */
 .vl-hero {
-  padding: var(--space-9) 0 var(--space-9);
+  padding: var(--space-8) 0 var(--space-9);
   border-bottom: var(--border-w) solid var(--border);
 }
 
 .vl-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: var(--space-7);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.92fr);
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.vl-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
 .vl-hero-brand {
-  margin: 0 0 var(--space-4);
+  margin: 0;
   font-family: var(--font-sans);
-  font-size: var(--fs-display-xxl);
+  font-size: var(--fs-display-xl);
   font-weight: var(--fw-bold);
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-tighter);
   color: var(--text);
-  text-wrap: balance;
 }
 
 .vl-hero h1 {
-  margin: 0 0 var(--space-4);
-  max-width: 18ch;
+  margin: 0;
+  max-width: none;
   font-family: var(--font-sans);
   font-size: var(--fs-display-m);
   font-weight: var(--fw-semibold);
@@ -69,18 +77,18 @@ body.vl-landing .doc-product {
 }
 
 .vl-hero-lead {
-  margin: 0 0 var(--space-3);
-  max-width: 40ch;
+  margin: 0;
+  max-width: 36em;
   font-family: var(--font-serif);
-  font-size: var(--fs-para-l);
+  font-size: var(--fs-para-s);
   line-height: var(--lh-normal);
   color: var(--text);
   text-wrap: pretty;
 }
 
 .vl-hero-note {
-  margin: 0 0 var(--space-5);
-  max-width: 42ch;
+  margin: calc(var(--space-2) * -1) 0 0;
+  max-width: 36em;
   font-family: var(--font-serif);
   font-size: var(--fs-para-xs);
   line-height: var(--lh-loose);
@@ -88,12 +96,28 @@ body.vl-landing .doc-product {
   text-wrap: pretty;
 }
 
+.vl-hero-copy .vl-actions {
+  margin-top: var(--space-2);
+  flex-wrap: nowrap;
+  gap: var(--space-3);
+}
+
+.vl-hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: var(--border-w) solid var(--border);
+  width: 100%;
+}
+
 .vl-badge-row {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
   list-style: none;
-  margin: 0 0 var(--space-5);
+  margin: 0;
   padding: 0;
 }
 
@@ -111,7 +135,7 @@ body.vl-landing .doc-product {
 }
 
 .vl-trust {
-  margin: var(--space-5) 0 0;
+  margin: 0;
   font-family: var(--font-mono);
   font-size: var(--fs-detail-xs);
   letter-spacing: var(--ls-caps);
@@ -206,14 +230,16 @@ a.vl-btn:focus-visible {
   border-radius: var(--radius-md);
   background: var(--surface);
   overflow: hidden;
+  min-width: 0;
 }
 
 .vl-plan-chrome,
 .vl-term-chrome {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  min-height: 1.75rem;
   border-bottom: var(--border-w) solid var(--border);
   font-family: var(--font-mono);
   font-size: var(--fs-detail-xs);
@@ -258,18 +284,19 @@ a.vl-btn:focus-visible {
 .vl-plan-body {
   position: relative;
   margin: 0;
-  padding: var(--space-5);
-  overflow-x: auto;
+  padding: var(--space-3) var(--space-4);
+  overflow: hidden;
   background: var(--background);
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: var(--fs-detail-s);
-  line-height: var(--lh-loose);
+  font-size: var(--fs-detail-xs);
+  line-height: var(--lh-normal);
 }
 
 .vl-plan-body code {
   font-family: inherit;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .vl-cursor {
@@ -283,10 +310,11 @@ a.vl-btn:focus-visible {
 
 .vl-plan-hint {
   margin: 0;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-1) var(--space-3);
   border-top: var(--border-w) solid var(--border);
   font-family: var(--font-mono);
   font-size: var(--fs-detail-xs);
+  line-height: var(--lh-flat);
   color: var(--text-muted);
 }
 
@@ -325,12 +353,12 @@ a.vl-btn:focus-visible {
   letter-spacing: var(--ls-tight);
   color: var(--text);
   text-wrap: balance;
-  max-width: 20ch;
+  max-width: none;
 }
 
 .vl-lede {
   margin: 0 0 var(--space-6);
-  max-width: 44ch;
+  max-width: none;
   font-family: var(--font-serif);
   font-size: var(--fs-para-s);
   line-height: var(--lh-loose);
@@ -340,7 +368,7 @@ a.vl-btn:focus-visible {
 
 .vl-close-line {
   margin: var(--space-5) 0 0;
-  max-width: 48ch;
+  max-width: none;
   font-family: var(--font-serif);
   font-size: var(--fs-para-xs);
   line-height: var(--lh-loose);
@@ -649,29 +677,96 @@ a.vl-btn:focus-visible {
 /* Desktop */
 .vl-desktop-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  gap: var(--space-6);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.95fr);
+  gap: var(--space-7);
+  align-items: start;
 }
 
-.vl-desktop-chip {
-  display: grid;
+.vl-desktop-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-3);
-  place-items: start;
+  min-width: 0;
+}
+
+.vl-desktop-copy .vl-kicker,
+.vl-desktop-copy h2,
+.vl-desktop-copy .vl-lede,
+.vl-desktop-copy .vl-close-line {
+  margin: 0;
+}
+
+.vl-desktop-copy .vl-lede {
+  max-width: 36em;
+}
+
+.vl-desktop-copy .vl-close-line {
+  margin-top: calc(var(--space-1) * -1);
+}
+
+.vl-desktop-copy .vl-actions {
+  margin-top: var(--space-2);
+}
+
+.vl-desktop-window {
+  margin-top: calc(1.375rem + var(--space-3));
   border: var(--border-w) solid var(--border);
   border-radius: var(--radius-md);
-  padding: var(--space-6);
-  background: var(--card);
+  background: var(--surface);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.vl-desktop-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.vl-desktop-stage-label {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-detail-l);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+
+.vl-desktop-panel {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  color: var(--text);
   font-family: var(--font-mono);
 }
 
-.vl-desktop-chip code {
+.vl-desktop-metric {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-detail-s);
   color: var(--accent-strong);
-  font-size: var(--fs-detail-m);
 }
 
-.vl-desktop-chip span {
+.vl-desktop-status {
+  margin: 0;
+  font-size: var(--fs-detail-xs);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
   color: var(--text-muted);
+}
+
+.vl-desktop-action {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  font-family: var(--font-mono);
   font-size: var(--fs-detail-xs);
   letter-spacing: var(--ls-caps);
   text-transform: uppercase;
@@ -775,7 +870,7 @@ a.vl-btn:focus-visible {
 
 .vl-faq-list details p {
   margin: var(--space-3) 0 0;
-  max-width: 44ch;
+  max-width: none;
   font-family: var(--font-serif);
   font-size: var(--fs-para-xs);
   line-height: var(--lh-loose);
@@ -784,8 +879,7 @@ a.vl-btn:focus-visible {
 
 /* Close + footer */
 .vl-close {
-  padding: var(--section-md) 0 var(--space-5);
-  border-bottom: var(--border-w) solid var(--border);
+  padding: var(--section-md) 0 var(--section-md);
 }
 
 .vl-close .vl-actions {
@@ -793,38 +887,39 @@ a.vl-btn:focus-visible {
 }
 
 .vl-page-footer {
-  margin-top: var(--space-7);
-  padding: var(--space-5) 0 var(--space-10);
-}
-
-.vl-page-footer nav {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
-  margin-bottom: var(--space-3);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-top: 0;
+  padding: var(--space-4) 0 var(--space-6);
+  border-top: var(--border-w) solid var(--border);
 }
 
-.vl-page-footer a {
-  color: var(--link);
+.vl-page-footer-home {
+  color: var(--text-muted);
   text-decoration: none;
   font-family: var(--font-sans);
   font-size: var(--fs-detail-s);
+  font-weight: var(--fw-medium);
 }
 
-.vl-page-footer a:hover,
-.vl-page-footer a:focus-visible {
-  color: var(--link-hover);
+.vl-page-footer-home:hover,
+.vl-page-footer-home:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-.vl-page-footer p {
+.vl-page-footer-meta {
   margin: 0;
   font-family: var(--font-mono);
   font-size: var(--fs-detail-xs);
   letter-spacing: var(--ls-caps);
   text-transform: uppercase;
   color: var(--text-muted);
-  max-width: 60ch;
-  line-height: var(--lh-loose);
+  line-height: var(--lh-flat);
 }
 
 /* Motion */
@@ -863,6 +958,19 @@ a.vl-btn:focus-visible {
   .vl-safety-layout,
   .vl-desktop-split {
     grid-template-columns: 1fr;
+  }
+
+  .vl-hero-grid {
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .vl-hero-copy .vl-actions {
+    flex-wrap: wrap;
+  }
+
+  .vl-desktop-window {
+    margin-top: 0;
   }
 
   .vl-pain-grid,
@@ -906,7 +1014,18 @@ a.vl-btn:focus-visible {
     max-width: 20rem;
   }
 
+  .vl-hero-copy .vl-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .vl-hero h1 {
     max-width: none;
+  }
+
+  .vl-page-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
   }
 }

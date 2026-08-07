@@ -96,7 +96,6 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
     locale,
     labels: t.footer,
     tagline: t.footer.tagline,
-    githubUrl: t.links.github,
   })
 
   const path = '/vole/'
@@ -141,15 +140,16 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
           <h1>${escapeHtml(t.heroH1)}</h1>
           <p class="vl-hero-lead">${escapeHtml(t.heroLead)}</p>
           <p class="vl-hero-note">${escapeHtml(t.heroNote)}</p>
-          <ul class="vl-badge-row" aria-label="product traits">
-            ${badges}
-          </ul>
           <div class="vl-actions">
             <a class="vl-btn vl-btn-lg vl-btn-primary" href="#install">${escapeHtml(t.actions.install)}</a>
-            <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.protocol)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.docs)}</a>
-            <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.star)}</a>
+            <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
           </div>
-          <p class="vl-trust">${escapeHtml(t.trustBar)}</p>
+          <div class="vl-hero-meta">
+            <ul class="vl-badge-row" aria-label="product traits">
+              ${badges}
+            </ul>
+            <p class="vl-trust">${escapeHtml(t.trustBar)}</p>
+          </div>
         </div>
 
         <aside class="vl-plan-pane" aria-label="${escapeAttr(plan.aria)}">
@@ -251,7 +251,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
 
     <section class="vl-section" id="desktop" aria-labelledby="desktop-title">
       <div class="vl-shell vl-desktop-split">
-        <div>
+        <div class="vl-desktop-copy">
           <p class="vl-kicker">${escapeHtml(t.desktop.kicker)}</p>
           <h2 id="desktop-title">${escapeHtml(t.desktop.title)}</h2>
           <p class="vl-lede">${escapeHtml(t.desktop.body)}</p>
@@ -260,10 +260,21 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
             <a class="vl-btn vl-btn-secondary" href="${escapeAttr(t.links.voleMacos)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.voleMacos)}</a>
           </div>
         </div>
-        <div class="vl-desktop-chip" aria-hidden="true">
-          <code>sidecar · plan → apply</code>
-          <span>SwiftUI · FDA</span>
-        </div>
+        <aside class="vl-desktop-window" aria-label="${escapeAttr(t.desktop.window.aria)}">
+          <div class="vl-plan-chrome">
+            <span class="vl-plan-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <code class="vl-plan-file">${escapeHtml(t.desktop.window.title)}</code>
+            <span class="vl-plan-badge">${escapeHtml(t.desktop.window.badge)}</span>
+          </div>
+          <div class="vl-desktop-stage">
+            <p class="vl-desktop-stage-label">${escapeHtml(t.desktop.window.stage)}</p>
+            <div class="vl-desktop-panel theme-dark">
+              <p class="vl-desktop-metric">${escapeHtml(t.desktop.window.metric)}</p>
+              <p class="vl-desktop-status">${escapeHtml(t.desktop.window.status)}</p>
+            </div>
+            <span class="vl-desktop-action" aria-hidden="true">${escapeHtml(t.desktop.window.action)}</span>
+          </div>
+        </aside>
       </div>
     </section>
 

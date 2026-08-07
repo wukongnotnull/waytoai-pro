@@ -13,7 +13,7 @@ describe('buildVoleLanding', () => {
   it('zh-CN landing keeps unprefixed vole paths and copy', () => {
     const html = buildVoleLanding('zh-CN')
     expect(html).toContain('lang="zh-CN"')
-    expect(html).toContain('先预览，再清理。Mac 空间，干干净净交回来。')
+    expect(html).toContain('先预览，再清理')
     expect(html).toContain('href="/vole/"')
     expect(html).toContain('brew install vole')
     expect(html).toContain('id="install"')

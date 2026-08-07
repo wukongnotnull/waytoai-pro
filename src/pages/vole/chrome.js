@@ -26,15 +26,9 @@ export function renderVoleFooter({
   locale,
   labels,
   tagline,
-  githubUrl,
-  email = '1390128154@qq.com',
 }) {
   return `<footer class="vl-page-footer">
-        <nav aria-label="${escapeAttr(labels.navAria)}">
-          <a href="${escapeAttr(githubUrl)}" rel="noopener noreferrer" target="_blank">${escapeHtml(labels.github)}</a>
-          <a href="mailto:${escapeAttr(email)}">${escapeHtml(email)}</a>
-          <a href="${escapeAttr(localePath(locale, '/'))}">${escapeHtml(labels.backHome)}</a>
-        </nav>
-        <p>${escapeHtml(tagline)}</p>
+        <a class="vl-page-footer-home" href="${escapeAttr(localePath(locale, '/'))}">${escapeHtml(labels.backHome)}</a>
+        <p class="vl-page-footer-meta">${escapeHtml(tagline)}</p>
       </footer>`
 }
