@@ -6,10 +6,25 @@ export const voleLanding = {
   },
   brandHomeLabel: 'AI之道官网',
   productLabel: 'Vole',
-  plantapeAria: '示例：plan → apply 清理流程',
-  plantapeMeta: ['清理流 · 示例', 'plan → apply'],
-  plantapeSegs: ['扫描', '候选', '确认', '废纸篓', '报告'],
+  planPreview: {
+    aria: '示例：冻结清理计划预览',
+    filename: 'clean.plan.json',
+    badge: 'read-only · ttl 15m',
+    hint: '先看候选，再决定是否 apply',
+    code: `{
+  "schema": "vole.plan.v1",
+  "action": "clean",
+  "destination": "trash",
+  "candidates": [
+    { "path": "~/Library/Caches/…", "bytes": 4283910120 },
+    { "path": "~/Library/Logs/…", "bytes": 812044288 },
+    { "path": "…/orphan.app support", "bytes": 190521344 }
+  ],
+  "totals": { "candidates": 47, "bytes": 5316474752 }
+}`,
+  },
   heroH1: '先预览，再清理。Mac 空间，干干净净交回来。',
+  heroBadges: ['默认可恢复', '纯 Rust', '531 条规则', '冻结 NDJSON'],
   heroLead:
     '用 Rust 实现的 macOS 清理与监控 CLI。单一二进制 · 类型安全 · 默认可恢复 · 协议可编排。',
   heroNote:

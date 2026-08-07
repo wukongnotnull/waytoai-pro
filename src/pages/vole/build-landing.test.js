@@ -17,7 +17,9 @@ describe('buildVoleLanding', () => {
     expect(html).toContain('href="/vole/"')
     expect(html).toContain('brew install vole')
     expect(html).toContain('id="install"')
-    expect(html).toContain('vl-plantape')
+    expect(html).toContain('vl-plan-pane')
+    expect(html).toContain('clean.plan.json')
+    expect(html).toContain('vole.plan.v1')
   })
 
   it('EN landing uses locale-prefixed product home link', () => {
