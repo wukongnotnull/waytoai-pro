@@ -23,8 +23,7 @@ waytoai-pro/
 │   └── image/            # 图片资源
 ├── dist/                 # 构建输出目录 (生产版本)
 ├── vite.config.js        # Vite 配置
-├── package.json          # 项目配置和依赖
-└── CLAUDE.md             # Claude Code 开发指南
+└── package.json          # 项目配置和依赖
 ```
 
 ## 🎨 设计特点
