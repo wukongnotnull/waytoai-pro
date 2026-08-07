@@ -131,9 +131,9 @@
    ============================================ */
 :root,
 .theme-light {
-  --background: var(--swatch-ivory-light);
-  --surface: var(--swatch-ivory-medium);
-  --surface-hover: var(--swatch-ivory-dark);
+  --background: var(--swatch-ivory-medium);
+  --surface: var(--swatch-ivory-dark);
+  --surface-hover: var(--swatch-cloud-light);
 
   --card: var(--swatch-white);
   --card-faded: var(--swatch-slate-a10);

@@ -48,15 +48,15 @@ const spotlightHref = localePath('zh-CN', spotlight.path)
 
 /* L1 原语色板 */
 const palette = [
-  ['--swatch-ivory-light', '页面底'],
-  ['--swatch-ivory-medium', '次级表面'],
-  ['--swatch-ivory-dark', '次级 hover'],
+  ['--swatch-ivory-light', '浅阶 / 深色字'],
+  ['--swatch-ivory-medium', '页面底'],
+  ['--swatch-ivory-dark', '次级表面'],
   ['--swatch-oat', '暖色调底'],
   ['--swatch-manilla', '马尼拉黄'],
   ['--swatch-kraft', '牛皮纸棕'],
   ['--swatch-clay', '品牌主色'],
   ['--swatch-accent', '强调色'],
-  ['--swatch-cloud-light', '分隔线'],
+  ['--swatch-cloud-light', '表面 hover'],
   ['--swatch-cloud-medium', '弱化（深底）'],
   ['--swatch-slate-light', '弱化文字'],
   ['--swatch-slate-medium', '深色次表面'],

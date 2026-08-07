@@ -261,9 +261,9 @@ html[lang="zh-TW"] {
 
 /* 浅色（默认） */
 .theme-light {
-    --background: var(--swatch-ivory-light);
-    --surface: var(--swatch-ivory-medium);
-    --surface-hover: var(--swatch-ivory-dark);
+    --background: var(--swatch-ivory-medium);
+    --surface: var(--swatch-ivory-dark);
+    --surface-hover: var(--swatch-cloud-light);
 
     --card: var(--swatch-white);
     --card-faded: var(--swatch-slate-a10);
@@ -439,9 +439,9 @@ html[lang="zh-TW"] {
 
 /* 根作用域取浅色主题，保证未挂 class 的页面也有完整语义层 */
 :root {
-    --background: var(--swatch-ivory-light);
-    --surface: var(--swatch-ivory-medium);
-    --surface-hover: var(--swatch-ivory-dark);
+    --background: var(--swatch-ivory-medium);
+    --surface: var(--swatch-ivory-dark);
+    --surface-hover: var(--swatch-cloud-light);
     --card: var(--swatch-white);
     --card-faded: var(--swatch-slate-a10);
     --card-faded-hover: var(--swatch-slate-a20);

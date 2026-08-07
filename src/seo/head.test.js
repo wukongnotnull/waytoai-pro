@@ -16,7 +16,7 @@ describe('renderSeoHead', () => {
     expect(html).toContain('rel="canonical" href="https://waytoai.cn/en/chronobee/"')
     expect(html).toContain('property="og:locale" content="en_US"')
     expect(html).toContain('name="twitter:card" content="summary"')
-    expect(html).toContain('name="theme-color" content="#faf9f5"')
+    expect(html).toContain('name="theme-color" content="#f0eee6"')
     expect(html).not.toContain('og:image')
     expect(html).not.toContain('property="twitter:')
     expect(html).toContain('application/ld+json')
