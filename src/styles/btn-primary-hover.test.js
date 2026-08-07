@@ -23,8 +23,13 @@ describe('btn hover text visibility', () => {
 })
 
 describe('zero-shadow, zero-gradient invariants', () => {
-  it('uses no box-shadow or gradient anywhere in the component layer', () => {
-    expect(componentsCss).not.toMatch(/box-shadow/)
+  it('uses no decorative box-shadow or gradient anywhere in the component layer', () => {
+    // `box-shadow: none` is allowed — it enforces zero-shadow against Bootstrap
+    // defaults (e.g. .btn-close focus ring). Decorative values are not.
+    const shadowValues = [...componentsCss.matchAll(/box-shadow\s*:\s*([^;]+)/g)].map(
+      (m) => m[1].trim()
+    )
+    expect(shadowValues.every((v) => v === 'none')).toBe(true)
     expect(componentsCss).not.toMatch(/(linear|radial)-gradient/)
   })
 
