@@ -7,7 +7,7 @@ export const home = {
   brand: 'AI之道官網',
   nav: [
     { href: '#home', label: '首頁' },
-    { href: '#about', label: '關於我們' },
+    { href: '#about', label: '關於' },
     { href: '#services', label: '服務' },
     {
       label: '產品',
