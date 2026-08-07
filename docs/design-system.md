@@ -549,7 +549,7 @@ html[lang="zh-TW"] {
 |---|---|
 | `.lang-switcher` | 保持 `\|` 分隔的文本式切换；字体转 `--font-sans` |
 | `footer` | 背景 `--surface`；社交图标改 `--border` 描边圆 + hover 换 `--surface-hover`，删除渐变填充与旋转 |
-| `.modal-content` | `--radius-lg` + `--border`，删除 `--shadow-xl` |
+| `.modal-content` | 纸卡片：`--radius-lg` + `--border`；无底栏关闭，仅右上 `btn-close`；二维码框与步骤卡同语汇 |
 | `.chronobee-spotlight` | 色带段落改用 `--swatch-*` 实色；hover 只换背景与描边，删除位移与 glow |
 
 ---

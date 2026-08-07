@@ -96,7 +96,7 @@
     font-size: var(--fs-detail-s);
 }
 
-/* Bootstrap 次级按钮（模态框关闭）纳入 tertiary 语义 */
+/* Bootstrap .btn-secondary 兜底映射到 tertiary（若仍有遗留用法） */
 .btn-secondary {
     --btn-bg: var(--button-tertiary-bg);
     --btn-border: var(--button-tertiary-border);
@@ -479,8 +479,12 @@ section:nth-child(even) {
 }
 
 /* ============================================
-   模态框
+   模态框（微信公众号）：纸卡片语汇，右上关闭
    ============================================ */
+.modal-dialog {
+    max-width: 18rem;
+}
+
 .modal-content {
     background: var(--card);
     color: var(--text);
@@ -489,34 +493,64 @@ section:nth-child(even) {
 }
 
 .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
     border-bottom: var(--border-w) solid var(--border);
-    padding: var(--space-6);
+    padding: var(--space-3) var(--space-4);
 }
 
 .modal-title {
+    margin: 0;
     font-family: var(--font-sans);
-    font-size: var(--fs-display-s);
+    font-size: var(--fs-display-xs);
     font-weight: var(--fw-semibold);
+    line-height: var(--lh-snug);
     color: var(--text);
 }
 
-.modal-body {
-    font-family: var(--font-serif);
-    font-size: var(--fs-para-s);
-    line-height: var(--lh-loose);
-    padding: var(--space-6);
+.modal .btn-close {
+    margin: 0;
+    padding: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    opacity: 0.45;
+    background-size: 0.75rem;
+    box-shadow: none;
+    filter: none;
 }
 
-.modal-footer {
-    border-top: var(--border-w) solid var(--border);
-    padding: var(--space-5) var(--space-6);
+.modal .btn-close:hover,
+.modal .btn-close:focus-visible {
+    opacity: 1;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    text-align: center;
+}
+
+.modal-body p {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--fs-para-xs);
+    line-height: var(--lh-loose);
+    color: var(--text-muted);
 }
 
 .modal-body img {
-    width: 100%;
-    max-width: 17.5rem;
-    border-radius: var(--radius-md);
-    border: var(--border-w) solid var(--border);
     display: block;
-    margin: 0 auto;
+    width: 9rem;
+    height: 9rem;
+    margin: 0;
+    padding: var(--space-1);
+    object-fit: contain;
+    background: var(--card);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-sm);
 }

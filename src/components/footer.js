@@ -45,12 +45,9 @@ export function renderFooter({
                     <h5 class="modal-title" id="wechatModalLabel">${escapeHtml(modal.title)}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="${escapeAttr(modal.close)}"></button>
                 </div>
-                <div class="modal-body text-center">
-                     <p class="mb-3">${escapeHtml(modal.body)}</p>
-                     <img src="/image/gzh.png" alt="${escapeAttr(modal.qrAlt)}" class="img-fluid">
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${escapeHtml(modal.close)}</button>
+                <div class="modal-body">
+                     <p>${escapeHtml(modal.body)}</p>
+                     <img src="/image/gzh.png" alt="${escapeAttr(modal.qrAlt)}" width="144" height="144">
                 </div>
             </div>
         </div>
