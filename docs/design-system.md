@@ -231,8 +231,27 @@
 | 项 | 内容 |
 |----|------|
 | 用途 | 固定顶栏 |
-| 关键 class | `.navbar`、`.navbar-brand`、`.nav-link` |
-| 状态 | 毛玻璃 overlay；链接 hover 变强调色；Bootstrap collapse 移动端 |
+| 关键 class | `.navbar`、`.navbar-brand`、`.nav-link`、`.dropdown` / `.dropdown-menu` |
+| API | `renderNavbar({ brand, brandHref, links, langSwitcherHtml })`；`links` 可含 `children` 下拉 |
+| 状态 | 毛玻璃 overlay；链接 hover 变强调色；产品等项用 Bootstrap dropdown；右侧可挂语言切换器 |
+
+### LangSwitcher
+
+| 项 | 内容 |
+|----|------|
+| 用途 | 简 / 繁 / EN 路径式语言切换 |
+| 关键 class | `.lang-switcher`、`.lang-switcher-link`、`.lang-switcher-sep` |
+| API | `renderLangSwitcher({ locale, pathname, labels })`（`src/i18n/lang-switcher.js`） |
+| 状态 | 当前语言 `aria-current="true"` 加粗；hover 强调色；分隔为 `|`，非胶囊群 |
+| 规范 | Showcase / design-system 页**不**做多语言路由，仅展样式；真实跳转在主站与 Chrono Bee |
+
+### ChronoBeeSpotlight
+
+| 项 | 内容 |
+|----|------|
+| 用途 | 产品区新品入口条（链到 `/chronobee/` 或对应 locale 路径） |
+| 关键 class | `.chronobee-spotlight`、`.chronobee-spotlight-tape`、`.chronobee-spotlight-copy`、`.chronobee-spotlight-cta` |
+| 状态 | hover：轻微抬升；CTA 强调色 |
 
 ### Hero
 
@@ -290,11 +309,36 @@ About 统计：`.about-content` 为容器查询根；`.stat-item` 字号/间距�
 - 图标社交链接保留 `title`；模态关闭按钮保留 `aria-label`。
 - 外链使用 `target="_blank"`（知识库、备案、社交等）。
 - 装饰性几何与背景 glow 不承载信息，不依赖其传达内容。
+- 语言切换器使用 `role="navigation"` + `aria-label`；当前项 `aria-current="true"`。
 
-## 8. 使用约定
+## 8. 本地化（i18n）
+
+路径式三语，**不做**浏览器语言自动跳转。Design System Showcase 固定简中，不参与 locale 路由。
+
+| Locale | 首页 | Chrono Bee |
+|--------|------|------------|
+| `zh-CN`（默认） | `/` | `/chronobee/` |
+| `zh-TW` | `/zh-TW/` | `/zh-TW/chronobee/` |
+| `en` | `/en/` | `/en/chronobee/` |
+
+| 模块 | 职责 |
+|------|------|
+| `src/i18n/locales.js` / `paths.js` | locale 常量、`localePath` / `switchLocalePath` / `detectLocaleFromPath` |
+| `src/i18n/{zh-CN,zh-TW,en}/` | 文案目录（`home`、`common`、Chrono Bee 页） |
+| `getHomeMessages` / `getChronoBeeMessages` | 首页与 Chrono Bee **分拆**加载，避免首页 bundle 带入法律页全文 |
+| `buildHomeHtml(locale)` / Chrono Bee builders | 按 locale 拼 HTML；构建时 emit 静态多语言页 |
+
+约定：
+
+- 用户可见文案进 locale catalogs，不在多个 HTML 副本里复制。
+- ICP / 备案号保持中文监管原文，不随 EN 翻译。
+- 切换语言时保留当前页面路径（仅改 locale 前缀）。
+- 验证：`npm test`；构建冒烟 `npm run test:i18n-dist`。
+
+## 9. 使用约定
 
 1. 新 UI 必须使用本文件 Token（CSS 变量），禁止新增硬编码色值。
 2. 可复用界面通过 `src/components` 的 `render*` 工厂输出，主站与 Design System Showcase 共用。
-3. 内容与结构分离：文案进 `src/data/*`，不在多个 HTML 副本中复制。
-4. Showcase 页（`/design-system.html`）为视觉规范展柜，不进入主导航。
+3. 内容与结构分离：主站/Chrono Bee 文案进 `src/i18n/`；`src/data/*` 仅保留非文案结构（如社交链接定义、ICP HTML）。Showcase 可用简中样例数据。
+4. Showcase 页（`/design-system.html`）为视觉规范展柜，不进入主导航，**不**做 `/en/design-system` 一类路由。
 5. 历史内联色仅允许存在于受信任的 HTML 片段迁移完成前；新代码不得新增。
