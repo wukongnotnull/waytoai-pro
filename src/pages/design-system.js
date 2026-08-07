@@ -46,27 +46,83 @@ const langSwitcherHtml = renderLangSwitcher({
 const spotlight = home.products.spotlight
 const spotlightHref = localePath('zh-CN', spotlight.path)
 
-const swatches = [
-  ['--bg-primary', '主背景'],
-  ['--bg-secondary', '次背景'],
-  ['--accent', '强调'],
-  ['--accent-dark', '强调深'],
-  ['--text-primary', '主文字'],
-  ['--text-secondary', '次文字'],
-  ['--text-muted', '弱化'],
-  ['--text-inverse', '反色文字'],
+/* L1 原语色板 */
+const palette = [
+  ['--swatch-ivory-light', '页面底'],
+  ['--swatch-ivory-medium', '次级表面'],
+  ['--swatch-ivory-dark', '次级 hover'],
+  ['--swatch-oat', '暖色调底'],
+  ['--swatch-manilla', '马尼拉黄'],
+  ['--swatch-kraft', '牛皮纸棕'],
+  ['--swatch-clay', '品牌主色'],
+  ['--swatch-accent', '强调色'],
+  ['--swatch-cloud-light', '分隔线'],
+  ['--swatch-cloud-medium', '弱化（深底）'],
+  ['--swatch-slate-light', '弱化文字'],
+  ['--swatch-slate-medium', '深色次表面'],
+  ['--swatch-slate-dark', '主文字 / 深底'],
 ]
 
-const html = `
-<section class="ds-section" id="tokens">
-  <h2>Tokens</h2>
-  <p>来自 <code>_variables.css</code> 的核心色板。</p>
-  <div class="ds-swatch-grid">
-    ${swatches
+/* L2 语义层（随主题变化） */
+const semantic = [
+  ['--background', '区块底'],
+  ['--surface', '次级表面'],
+  ['--card', '卡片实底'],
+  ['--text', '主文字'],
+  ['--text-muted', '弱化文字'],
+  ['--border', '描边'],
+  ['--accent', '装饰强调'],
+  ['--accent-strong', '文字可用强调'],
+]
+
+const themes = [
+  ['theme-light', '浅色（默认）', 'ivory 底 + slate 文字 · 17.5:1'],
+  ['theme-dark', '深色反转', 'slate 底 + ivory 文字 · 17.5:1'],
+  ['theme-tinted', '暖色调', 'oat 底 + slate 文字 · 13.3:1'],
+  ['theme-clay', '品牌色带', 'clay 底 + slate 文字 · 5.9:1（仅短文案）'],
+]
+
+const swatchGrid = (tokens) => `<div class="ds-swatch-grid">
+    ${tokens
       .map(
         ([token, label]) => `<div class="ds-swatch">
       <div class="ds-swatch-color" style="background: var(${token})"></div>
       <div class="ds-swatch-meta">${token}<br>${label}</div>
+    </div>`
+      )
+      .join('')}
+  </div>`
+
+const html = `
+<section class="ds-section" id="tokens">
+  <h2>Tokens</h2>
+  <p>三层架构：L1 原语 → L2 语义（主题作用域）→ L3 组件契约。组件 CSS 只允许消费 L2 / L3。规格见 <code>docs/design-system.md</code> §2。</p>
+
+  <h3 class="u-display-xs" style="margin-bottom:var(--space-4)">L1 · 原语色板 <code>--swatch-*</code></h3>
+  ${swatchGrid(palette)}
+
+  <h3 class="u-display-xs" style="margin:var(--space-8) 0 var(--space-4)">L2 · 语义层（当前浅色主题）</h3>
+  ${swatchGrid(semantic)}
+</section>
+
+<section class="ds-section" id="themes">
+  <h2>Themes</h2>
+  <p>四个主题类，挂在任意容器上即可整段换肤。每块下方色带是该主题作用域内的 <code>--surface</code> / <code>--border</code> / <code>--accent</code>。</p>
+  <div class="ds-theme-grid">
+    ${themes
+      .map(
+        ([cls, name, note]) => `<div class="ds-theme-tile ${cls}">
+      <h3>${escapeHtml(name)}</h3>
+      <p>${escapeHtml(note)}</p>
+      <div style="display:flex;gap:var(--space-2);margin-bottom:var(--space-4)">
+        <span style="flex:1;height:1.5rem;border-radius:var(--radius-sm);background:var(--surface)"></span>
+        <span style="flex:1;height:1.5rem;border-radius:var(--radius-sm);background:var(--border)"></span>
+        <span style="flex:1;height:1.5rem;border-radius:var(--radius-sm);background:var(--accent)"></span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:var(--space-2)">
+        ${renderButton({ variant: 'primary', href: '#themes', label: 'Primary' })}
+        ${renderButton({ variant: 'outline', href: '#themes', label: 'Secondary' })}
+      </div>
     </div>`
       )
       .join('')}
@@ -75,24 +131,36 @@ const html = `
 
 <section class="ds-section" id="type">
   <h2>Typography</h2>
-  <div class="ds-type-sample"><h1 class="hero-title" style="opacity:1;transform:none;animation:none">探索<span class="text-gradient">AI之道</span></h1></div>
-  <div class="ds-type-sample"><h2 class="section-title">区块标题 Section Title</h2></div>
-  <div class="ds-type-sample"><p class="section-subtitle" style="margin-bottom:0">区块副标题 Section Subtitle</p></div>
-  <div class="ds-type-sample"><p>正文使用 Source Serif 4 / Noto Serif SC，颜色为 <code>--text-secondary</code>。</p></div>
-  <div class="ds-type-sample"><code class="mono">等宽：JetBrains Mono</code></div>
+  <p>无衬线做标题（Inter），衬线做正文（Source Serif 4），等宽只做元数据（JetBrains Mono）。字号按角色分三族，不用通用尺码。</p>
+  <div class="ds-type-sample"><div class="u-display-xxl">Display XXL · 44→72px</div></div>
+  <div class="ds-type-sample"><div class="u-display-xl">Display XL · 40→64px</div></div>
+  <div class="ds-type-sample"><div class="u-display-l">Display L · 36→48px</div></div>
+  <div class="ds-type-sample"><div class="u-display-m">Display M · 28→32px</div></div>
+  <div class="ds-type-sample"><div class="u-display-s">Display S · 24px</div></div>
+  <div class="ds-type-sample"><p class="u-para-l u-measure-body">Paragraph L · 24px — 正文使用衬线体是刻意的选择，它让页面读起来像出版物而不是控制台。</p></div>
+  <div class="ds-type-sample"><p class="u-para-m u-measure-body">Paragraph M · 20px（body 默认）— The quick brown fox jumps over the lazy dog。</p></div>
+  <div class="ds-type-sample"><div class="u-detail-m">Detail M · 16px — UI 文字与按钮标签</div></div>
+  <div class="ds-type-sample"><div class="u-detail-s u-muted">Detail S · 14px — 弱化说明文字</div></div>
+  <div class="ds-type-sample"><div class="u-mono u-caps">Mono · uppercase 元数据</div></div>
 </section>
 
 <section class="ds-section" id="buttons">
   <h2>Buttons</h2>
-  <p>真实 hover 可交互。Primary 遮罩不得盖住文字。</p>
-  <div class="ds-specimen-row">
-    ${renderButton({ variant: 'primary', href: '#', label: '飞书端知识库', size: 'lg' })}
-    ${renderButton({ variant: 'outline', href: '#', label: '成为会员', size: 'lg' })}
+  <p>一个 <code>.btn</code> 基础类 + 变体只重指 6 个 <code>--btn-*</code> 变量。变体不写任何视觉属性，所以并排必然等高。hover 只换颜色，无位移无阴影。</p>
+  <div class="ds-specimen-row" style="align-items:center">
+    ${renderButton({ variant: 'primary', href: '#buttons', label: '飞书端知识库', size: 'lg' })}
+    ${renderButton({ variant: 'outline', href: '#buttons', label: '成为会员', size: 'lg' })}
+  </div>
+  <div class="ds-specimen-row" style="align-items:center">
+    ${renderButton({ variant: 'primary', href: '#buttons', label: 'Primary' })}
+    ${renderButton({ variant: 'outline', href: '#buttons', label: 'Secondary' })}
+    ${renderButton({ variant: 'tertiary', href: '#buttons', label: 'Tertiary' })}
   </div>
 </section>
 
 <section class="ds-section" id="section-header">
   <h2>Section Header</h2>
+  <p>分割装饰已从「渐变线 + 钻石图标」改为单条 <code>--border-hover</code> 细线。</p>
   <div class="row">
     ${renderSectionHeader({
       title: home.services.title,
@@ -104,6 +172,7 @@ const html = `
 
 <section class="ds-section" id="cards">
   <h2>Cards</h2>
+  <p>所有卡片共享盒模型与 hover 行为（背景色差 + 描边加深），差异只在内部排布。</p>
   <div class="ds-card-grid">
     ${renderServiceCard(home.services.items[0])}
     ${renderProductCard(home.products.items[0])}
@@ -111,7 +180,7 @@ const html = `
     ${renderStatItem(home.stats[0])}
     ${renderTechItem({ label: home.techItems[5] })}
   </div>
-  <p class="mt-4 mb-2">Chrono Bee Spotlight（产品区入口）</p>
+  <p class="u-detail-m" style="margin:var(--space-8) 0 var(--space-4)">Chrono Bee Spotlight（产品区入口）</p>
   <a class="chronobee-spotlight" href="${escapeAttr(spotlightHref)}">
     <div class="chronobee-spotlight-tape" aria-hidden="true">
       <span class="cb-seg-a"></span>
@@ -132,7 +201,7 @@ const html = `
 
 <section class="ds-section" id="layout">
   <h2>Layout</h2>
-  <p>Navbar 含产品下拉与语言切换器样例（Showcase 固定 <code>zh-CN</code>）。</p>
+  <p>栅格沿用 Bootstrap。导航已改为实底 + 底部细线（原毛玻璃移除）；Hero 已移除浮动几何装饰与径向光晕。Showcase 固定 <code>zh-CN</code>。</p>
   <div class="ds-layout-demo">
     ${renderNavbar({
       brand: home.brand,
@@ -148,7 +217,7 @@ const html = `
     ${renderSectionShell({
       id: 'ds-demo-section',
       className: 'py-3',
-      innerHtml: '<div class="container"><p class="mb-0">SectionShell 示例内容</p></div>',
+      innerHtml: '<div class="container"><p class="u-para-s mb-0">SectionShell 示例内容</p></div>',
     })}
   </div>
   <div class="ds-layout-demo">
@@ -167,14 +236,14 @@ const html = `
 
 <section class="ds-section" id="i18n">
   <h2>i18n</h2>
-  <p>路径式三语：<code>/</code>、<code>/zh-TW/</code>、<code>/en/</code>。本页不参与 locale 路由，仅展示切换器样式与文案目录约定。详见 <code>docs/design-system.md</code> §8。</p>
-  <div class="ds-specimen-row" style="align-items:center;gap:1.5rem;flex-wrap:wrap">
+  <p>路径式三语：<code>/</code>、<code>/zh-TW/</code>、<code>/en/</code>。本页不参与 locale 路由，仅展示切换器样式与文案目录约定。详见 <code>docs/design-system.md</code> §11。</p>
+  <div class="ds-specimen-row" style="align-items:center;gap:var(--space-8)">
     <div>
-      <p class="mb-2" style="color:var(--text-muted);font-size:var(--fs-sm)">LangSwitcher（当前简）</p>
+      <p class="u-detail-xs u-muted mb-2">LangSwitcher（当前简）</p>
       ${langSwitcherHtml}
     </div>
     <div>
-      <p class="mb-2" style="color:var(--text-muted);font-size:var(--fs-sm)">LangSwitcher（当前 EN 样例）</p>
+      <p class="u-detail-xs u-muted mb-2">LangSwitcher（当前 EN 样例）</p>
       ${renderLangSwitcher({
         locale: 'en',
         pathname: '/en/',
@@ -182,7 +251,7 @@ const html = `
       })}
     </div>
   </div>
-  <ul class="mt-3" style="color:var(--text-secondary);font-size:var(--fs-sm)">
+  <ul class="u-detail-s u-muted mt-3">
     <li>文案：<code>src/i18n/{zh-CN,zh-TW,en}/</code></li>
     <li>首页消息：<code>getHomeMessages(locale)</code>（不含 Chrono Bee 法律页）</li>
     <li>路径工具：<code>localePath</code> / <code>switchLocalePath</code></li>
@@ -191,7 +260,8 @@ const html = `
 
 <section class="ds-section" id="motion">
   <h2>Motion</h2>
-  <p>Hero 使用 <code>fadeInUp</code> + <code>--ease-out-expo</code>。卡片进入视口时由 IntersectionObserver 添加 <code>.is-visible</code>。按钮 hover 使用轻位移与强调阴影；primary 的 <code>::before</code> 必须 <code>z-index: -1</code>。</p>
+  <p class="u-para-s u-measure-body">只动 <code>opacity</code> 与 <code>transform</code>。Hero 逐层 <code>fadeInUp</code> + <code>--ease-out-expo</code>；卡片进入视口时由 IntersectionObserver 添加 <code>.is-visible</code>。</p>
+  <p class="u-para-s u-measure-body">进场动画默认<strong>不生效</strong>，只在 <code>prefers-reduced-motion: no-preference</code> 下才隐藏元素并播放——这样 <code>reduce</code> 用户看到的是静态可见内容，而不是被 <code>opacity: 0</code> 卡住的空白页。</p>
 </section>
 `
 

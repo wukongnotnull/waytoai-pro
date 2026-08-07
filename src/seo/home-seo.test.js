@@ -4,7 +4,7 @@ import { buildHomeSeo } from './home-seo.js'
 describe('buildHomeSeo', () => {
   it('injects locale home meta without placeholders', () => {
     const html = buildHomeSeo('zh-CN')
-    expect(html).toContain('AI之道｜悟空非空也粉丝专享的 AI 学习平台')
+    expect(html).toContain('AI之道｜悟空非空也粉丝专享的AI学习平台')
     expect(html).toContain('"@type":"Organization"')
     expect(html).toContain('name="twitter:card" content="summary"')
     expect(html).not.toMatch(/content="[^"]*placeholder/)

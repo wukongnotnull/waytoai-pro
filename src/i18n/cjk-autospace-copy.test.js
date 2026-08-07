@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest'
+import { home as zh } from './zh-CN/home.js'
+import { home as tw } from './zh-TW/home.js'
+
+/**
+ * text-autospace: normal 会在汉字与拉丁/数字边界插入窄空格。
+ * 文案里的半角空格会叠成过宽缝隙，所以中文目录禁止这类手工空格。
+ * 不匹配英文词组内部空格（如 Chrono Bee）——那是拉丁内部，autospace 不管。
+ */
+const CJK_LATIN_GAP =
+  /(?:[\u4e00-\u9fff\u3400-\u4dbf])\s+(?=[A-Za-z0-9])|(?:[A-Za-z0-9])\s+(?=[\u4e00-\u9fff\u3400-\u4dbf])/
+
+function collectStrings(value, path = '') {
+  if (typeof value === 'string') return [[path, value]]
+  if (Array.isArray(value)) {
+    return value.flatMap((v, i) => collectStrings(v, `${path}[${i}]`))
+  }
+  if (value && typeof value === 'object') {
+    return Object.entries(value).flatMap(([k, v]) =>
+      collectStrings(v, path ? `${path}.${k}` : k)
+    )
+  }
+  return []
+}
+
+describe('中文首页文案：去 CJK–Latin 手工空格', () => {
+  for (const [locale, catalog] of [
+    ['zh-CN', zh],
+    ['zh-TW', tw],
+  ]) {
+    it(`${locale} 没有汉字与拉丁之间的半角空格`, () => {
+      const offenders = collectStrings(catalog).filter(([, s]) => CJK_LATIN_GAP.test(s))
+      expect(offenders, JSON.stringify(offenders, null, 2)).toEqual([])
+    })
+  }
+
+  it('使命句修掉标点前空格与尾空格', () => {
+    expect(zh.about.missionHtml).toBe(
+      '畅学AI，<strong>AI之道</strong>致力于为职场赋能。'
+    )
+    expect(tw.about.missionHtml).toBe(
+      '暢學AI，<strong>AI之道</strong>致力於為職場賦能。'
+    )
+    expect(zh.about.visionHtml).toBe(
+      '成为职场精英的智能伙伴，掌控未来，从<strong>AI之道</strong>开始。'
+    )
+    expect(tw.about.visionHtml).toBe(
+      '成為職場精英的智慧夥伴，掌控未來，從<strong>AI之道</strong>開始。'
+    )
+  })
+})

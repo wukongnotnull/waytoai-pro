@@ -1,4 +1,4 @@
-/* Design System Showcase — specimen layout only */
+/* Design System Showcase — 仅样张页布局壳，不定义任何设计 token */
 
 .ds-body {
     padding-top: 0;
@@ -8,120 +8,126 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: var(--surface-overlay);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-accent);
+    background: var(--background);
+    border-bottom: var(--border-w) solid var(--border);
 }
 
 .ds-topbar-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 56px;
-    font-family: var(--font-body);
+    min-height: 3.5rem;
+    font-family: var(--font-sans);
+    font-size: var(--fs-detail-m);
 }
 
 .ds-topbar a {
-    color: var(--accent-dark);
+    color: var(--text);
     text-decoration: none;
 }
 
 .ds-topbar a:hover {
-    color: var(--accent);
+    color: var(--link-hover);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 
 .ds-layout {
     display: grid;
-    grid-template-columns: 180px 1fr;
-    gap: var(--space-lg);
-    padding-top: var(--space-lg);
-    padding-bottom: var(--space-2xl);
+    grid-template-columns: 11rem 1fr;
+    gap: var(--gap-l);
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-12);
 }
 
 .ds-toc {
     position: sticky;
-    top: 72px;
+    top: 4.5rem;
     align-self: start;
     display: flex;
     flex-direction: column;
-    gap: var(--space-xs);
-    font-size: var(--fs-sm);
+    gap: var(--space-2);
+    font-family: var(--font-sans);
+    font-size: var(--fs-detail-s);
 }
 
 .ds-toc a {
-    color: var(--text-secondary);
+    color: var(--text-muted);
     text-decoration: none;
 }
 
 .ds-toc a:hover {
-    color: var(--accent);
+    color: var(--text);
 }
 
 .ds-section {
-    margin-bottom: var(--space-xl);
-    padding-bottom: var(--space-lg);
-    border-bottom: 1px solid var(--border-default);
+    margin-bottom: var(--space-11);
+    padding-bottom: var(--space-8);
+    border-bottom: var(--border-w) solid var(--border);
 }
 
 .ds-section h2 {
-    font-family: var(--font-display);
-    font-size: var(--fs-2xl);
-    margin-bottom: var(--space-sm);
+    font-size: var(--fs-display-m);
+    margin-bottom: var(--space-4);
 }
 
 .ds-section > p {
+    font-family: var(--font-serif);
+    font-size: var(--fs-para-s);
     color: var(--text-muted);
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--space-5);
 }
 
 .ds-swatch-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: var(--space-sm);
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: var(--gap-s);
 }
 
 .ds-swatch {
-    border: 1px solid var(--border-default);
+    border: var(--border-w) solid var(--border);
     border-radius: var(--radius-md);
     overflow: hidden;
-    background: var(--surface-raised);
+    background: var(--card);
 }
 
 .ds-swatch-color {
-    height: 72px;
+    height: 4.5rem;
+    border-bottom: var(--border-w) solid var(--border);
 }
 
 .ds-swatch-meta {
-    padding: var(--space-xs);
+    padding: var(--space-2);
     font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    color: var(--text-secondary);
+    font-size: var(--fs-detail-xs);
+    line-height: var(--lh-snug);
+    color: var(--text-muted);
 }
 
 .ds-type-sample {
-    margin-bottom: var(--space-sm);
+    margin-bottom: var(--space-4);
 }
 
 .ds-specimen-row {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-sm);
+    gap: var(--gap-s);
     align-items: flex-start;
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--space-5);
 }
 
 .ds-card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: var(--space-md);
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--gap-m);
 }
 
 .ds-layout-demo {
-    border: 1px dashed var(--border-accent);
+    border: var(--border-w) dashed var(--border-hover);
     border-radius: var(--radius-lg);
-    padding: var(--space-md);
-    margin-bottom: var(--space-md);
-    background: var(--bg-secondary);
+    padding: var(--space-5);
+    margin-bottom: var(--space-5);
+    background: var(--surface);
 }
 
 .ds-layout-demo .navbar {
@@ -130,10 +136,38 @@
 
 .ds-layout-demo .hero-section {
     min-height: auto;
-    padding: var(--space-lg) 0;
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
 }
 
-@media (max-width: 768px) {
+/* 主题对照：让每块 demo 自带主题作用域 */
+.ds-theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: var(--gap-s);
+}
+
+.ds-theme-tile {
+    padding: var(--space-5);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--background);
+    color: var(--text);
+}
+
+.ds-theme-tile h3 {
+    font-size: var(--fs-display-xs);
+    margin-bottom: var(--space-2);
+}
+
+.ds-theme-tile p {
+    font-family: var(--font-sans);
+    font-size: var(--fs-detail-xs);
+    color: var(--text-muted);
+    margin-bottom: var(--space-4);
+}
+
+@media (max-width: 767.98px) {
     .ds-layout {
         grid-template-columns: 1fr;
     }
@@ -142,5 +176,6 @@
         position: static;
         flex-direction: row;
         flex-wrap: wrap;
+        gap: var(--space-4);
     }
 }

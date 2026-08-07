@@ -95,27 +95,28 @@ function initBackToTop(ariaLabel) {
     btn.className = 'back-to-top';
     btn.setAttribute('aria-label', ariaLabel);
 
-    // 样式
+    // 样式（零阴影零渐变，见 docs/design-system.md §7）
     btn.style.cssText = `
         position: fixed;
-        bottom: 30px;
-        right: 30px;
-        width: 48px;
-        height: 48px;
-        background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
-        color: white;
-        border: none;
-        border-radius: 50%;
+        bottom: var(--space-6);
+        right: var(--space-6);
+        width: 3rem;
+        height: 3rem;
+        background: var(--button-primary-bg);
+        color: var(--button-primary-text);
+        border: var(--border-w) solid var(--button-primary-border);
+        border-radius: var(--radius-round);
         cursor: pointer;
         opacity: 0;
         visibility: hidden;
-        transition: all 0.3s var(--ease-out);
+        transition: opacity var(--dur-base) var(--ease),
+                    background-color var(--dur-base) var(--ease),
+                    border-color var(--dur-base) var(--ease);
         z-index: 999;
-        box-shadow: var(--shadow-accent-sm);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 18px;
+        font-size: var(--fs-detail-l);
     `;
 
     document.body.appendChild(btn);
@@ -139,15 +140,15 @@ function initBackToTop(ariaLabel) {
         });
     });
 
-    // 悬停效果
+    // 悬停：只换颜色，不位移不加阴影
     btn.addEventListener('mouseenter', () => {
-        btn.style.transform = 'translateY(-3px)';
-        btn.style.boxShadow = 'var(--shadow-accent-lg)';
+        btn.style.background = 'var(--button-primary-bg-hover)';
+        btn.style.borderColor = 'var(--button-primary-border-hover)';
     });
 
     btn.addEventListener('mouseleave', () => {
-        btn.style.transform = 'translateY(0)';
-        btn.style.boxShadow = 'var(--shadow-accent-sm)';
+        btn.style.background = 'var(--button-primary-bg)';
+        btn.style.borderColor = 'var(--button-primary-border)';
     });
 }
 

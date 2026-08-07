@@ -1,329 +1,631 @@
 # AI之道 Design System
 
-从官网现有 CSS（`src/styles/`）提炼的设计规范。视觉语言以线上实现为准，不另造色板。
+设计语言对齐 [Anthropic 设计系统](./anthropic-design-system.md)：**暖白纸感底色 + 无衬线标题 + 衬线正文 + 零阴影层级**。
+
+本文件是规格书，`src/styles/` 是它的实现。两者不一致时以本文件为准。
+
+---
 
 ## 1. 品牌与气质
 
-精致极简 + 暖色人文。强调色为琥珀金。关键词：**优雅、温暖、专业**。
+关键词：**克制、温暖、可读**。
 
-页面以暖白背景承载衬线标题与正文，交互反馈克制（轻位移、柔和阴影），避免高饱和霓虹与厚重卡片堆叠。
+四条决策定义了整套视觉：
 
-## 2. 设计 Token
+1. **纸感底色 + 墨黑文字**。主背景 `#faf9f5`（暖白），文字 `#141413`（非纯黑）。所有中性色都带暖偏移（R > G > B），没有一个真正的冷灰——这是纸质观感的来源。
+2. **无衬线做标题，衬线做正文**。标题 Inter，正文 Source Serif 4。正文用衬线体是刻意的：它让页面读起来像出版物而不是 SaaS 控制台。
+3. **等宽体只做元数据**。JetBrains Mono 仅用于标签、日期、技术关键词，常配 `uppercase`。
+4. **零阴影**。层级完全由「暖中性背景色差 + 1px 半透明描边」表达，不使用 `box-shadow`、不使用渐变填充。
 
-来源：`src/styles/_variables.css`。
+---
 
-### 色板 · 背景
+## 2. Token 架构
 
-| Token | 值 | 用途 |
-|-------|-----|------|
-| `--bg-primary` | `#FAF8F5` | 主背景 |
-| `--bg-secondary` | `#F0EBE3` | 次背景 / 交替区块 |
-| `--bg-tertiary` | `#E5DFD7` | 三级背景 |
-| `--bg-inverse` | `#1C1917` | 反色背景 |
+三层，**组件只允许消费第二层和第三层**：
 
-### 色板 · 表面
+```
+L1 原语              L2 语义（主题作用域）        L3 组件契约
+--swatch-*      →    --background / --text   →   --btn-bg / --btn-text
+                     --border / --card
+--size-*        →    --space-* / --gap-*
+                     --section-*
+                     --fs-* / --lh-* / --ls-*
+```
 
-| Token | 值 | 用途 |
-|-------|-----|------|
-| `--surface-raised` | `#FAF8F5` | 抬升表面 |
-| `--surface-overlay` | `rgba(250, 248, 245, 0.95)` | 导航毛玻璃等 |
-| `--surface-inverse` | `rgba(255, 255, 255, 0.05)` | 深色表面 |
-| `--surface-inverse-hover` | `rgba(255, 255, 255, 0.08)` | 深色表面悬停 |
+规则：
 
-### 色板 · 强调
+- **组件 CSS 不得直接引用 `--swatch-*`**。要换肤，改的是 L2 而不是组件。
+- **L2 颜色 token 全部定义在主题类里**，`:root` 只放与主题无关的量（字体栈、字号、间距、圆角、缓动）。
+- **组件变体只重指 L3 变量**，不重写视觉属性。
 
-| Token | 值 | 用途 |
-|-------|-----|------|
-| `--accent` | `#C9A87C` | 主强调（琥珀金） |
-| `--accent-hover` | `#B8976A` | 强调悬停 |
-| `--accent-light` | `#DFC9A8` | 浅强调 / 分割线 |
-| `--accent-dark` | `#A68B5B` | 深强调 / outline 文字 |
-| `--accent-muted` | `rgba(201, 168, 124, 0.15)` | 弱强调底 |
+---
 
-### 色板 · 文字
+## 3. 色彩
 
-| Token | 值 | 用途 |
-|-------|-----|------|
-| `--text-primary` | `#2D2A26` | 标题 / 主文字 |
-| `--text-secondary` | `#5A5650` | 正文 |
-| `--text-muted` | `#8A8580` | 弱化说明 |
-| `--text-inverse` | `#FAF8F5` | 深底 / 主按钮文字 |
-| `--text-inverse-secondary` | `rgba(250, 248, 245, 0.7)` | 反色次文字 |
-| `--text-inverse-muted` | `rgba(250, 248, 245, 0.5)` | 反色弱文字 |
-| `--text-inverse-subtle` | `rgba(250, 248, 245, 0.6)` | 反色微妙文字 |
+### 3.1 L1 原语色板（`--swatch-*`）
 
-### 色板 · 边框 / 特效
+**Slate（深中性）**
 
 | Token | 值 | 用途 |
-|-------|-----|------|
-| `--border-default` | `rgba(45, 42, 38, 0.08)` | 默认边框 |
-| `--border-accent` | `rgba(201, 168, 124, 0.2)` | 强调边框 |
-| `--border-inverse` | `rgba(250, 248, 245, 0.1)` | 反色边框 |
-| `--glow-warm` | `rgba(240, 235, 227, 0.6)` | 暖光 |
-| `--glow-white` | `rgba(255, 255, 255, 0.1)` | 白光 |
-| `--glow-accent` | `rgba(201, 168, 124, 0.3)` | 强调光晕 |
-| `--noise-opacity` | `0.03` | 噪点层透明度 |
+|---|---|---|
+| `--swatch-slate-dark` | `#141413` | 深色底、浅色主题文字 |
+| `--swatch-slate-medium` | `#3d3d3a` | 深色主题次级表面 |
+| `--swatch-slate-light` | `#5e5d59` | 深色主题次级表面 hover |
+| `--swatch-slate-a10` | `rgba(20,20,19,.10)` | 浅色主题描边 |
+| `--swatch-slate-a20` | `rgba(20,20,19,.20)` | 浅色主题描边 hover |
 
-### 阴影
-
-| Token | 值 |
-|-------|-----|
-| `--shadow-color` | `rgba(45, 42, 38, 0.06)` |
-| `--shadow-xs` | `0 1px 2px var(--shadow-color)` |
-| `--shadow-sm` | `0 2px 8px var(--shadow-color)` |
-| `--shadow-md` | `0 4px 16px rgba(45, 42, 38, 0.08)` |
-| `--shadow-lg` | `0 8px 32px rgba(45, 42, 38, 0.10)` |
-| `--shadow-xl` | `0 16px 48px rgba(45, 42, 38, 0.12)` |
-| `--shadow-accent` | `0 8px 32px rgba(201, 168, 124, 0.25)` |
-| `--shadow-accent-sm` | `0 4px 16px rgba(201, 168, 124, 0.3)` |
-| `--shadow-accent-lg` | `0 8px 24px rgba(201, 168, 124, 0.4)` |
-
-### 字体
-
-| Token | 栈 | 用途 |
-|-------|-----|------|
-| `--font-display` | Playfair Display, Noto Serif SC, Georgia, serif | 标题、品牌 |
-| `--font-body` | Source Serif 4, Noto Serif SC, Songti SC, serif | 正文、按钮 |
-| `--font-mono` | JetBrains Mono, SF Mono, Monaco, Fira Code, monospace | 技术标签、代码感文案 |
-
-### 字重
-
-| Token | 值 |
-|-------|-----|
-| `--fw-light` | 300 |
-| `--fw-regular` | 400 |
-| `--fw-medium` | 500 |
-| `--fw-semibold` | 600 |
-| `--fw-bold` | 700 |
-
-### 字号
-
-| Token | 值 |
-|-------|-----|
-| `--fs-xs` | `0.75rem` |
-| `--fs-sm` | `0.875rem` |
-| `--fs-base` | `1rem` |
-| `--fs-md` | `1.125rem` |
-| `--fs-lg` | `1.25rem` |
-| `--fs-xl` | `1.5rem` |
-| `--fs-2xl` | `2rem` |
-| `--fs-3xl` | `2.5rem` |
-| `--fs-4xl` | `3.5rem` |
-| `--fs-5xl` | `clamp(3.25rem, 7vw, 5.5rem)` |
-
-### 行高 / 字距
-
-| Token | 值 | Token | 值 |
-|-------|-----|-------|-----|
-| `--lh-tight` | 1.15 | `--ls-tight` | `-0.02em` |
-| `--lh-snug` | 1.3 | `--ls-normal` | 0 |
-| `--lh-normal` | 1.7 | `--ls-wide` | `0.01em` |
-| `--lh-relaxed` | 1.8 | `--ls-wider` | `0.05em` |
-| | | `--ls-caps` | `0.1em` |
-
-### 圆角
-
-| Token | 值 |
-|-------|-----|
-| `--radius-xs` | 4px |
-| `--radius-sm` | 8px |
-| `--radius-md` | 12px |
-| `--radius-lg` | 20px |
-| `--radius-xl` | 28px |
-| `--radius-full` | 9999px（胶囊按钮） |
-
-### 间距
-
-| Token | 值 |
-|-------|-----|
-| `--space-xs` | 8px |
-| `--space-sm` | 16px |
-| `--space-md` | 24px |
-| `--space-lg` | 48px |
-| `--space-xl` | 80px |
-| `--space-2xl` | 120px |
-
-### 缓动
+**Ivory（浅中性）**
 
 | Token | 值 | 用途 |
-|-------|-----|------|
-| `--ease-out` | `cubic-bezier(0.25, 0.46, 0.45, 0.94)` | 常规过渡 |
-| `--ease-out-expo` | `cubic-bezier(0.16, 1, 0.3, 1)` | Hero / 入场 |
-| `--ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | 弹性反馈 |
+|---|---|---|
+| `--swatch-ivory-light` | `#faf9f5` | 页面底、深色主题文字 |
+| `--swatch-ivory-medium` | `#f0eee6` | 次级表面 |
+| `--swatch-ivory-dark` | `#e8e6dc` | 次级表面 hover |
+| `--swatch-ivory-a10` | `rgba(250,249,245,.10)` | 深色主题描边 |
+| `--swatch-ivory-a20` | `rgba(250,249,245,.20)` | 深色主题描边 hover |
 
-## 3. 排版规范
+**Cloud（灰中性）**
 
-| 角色 | 选择器 / 约定 | 说明 |
-|------|---------------|------|
-| Hero 主标题 | `.hero-title` | Display；桌面 `nowrap`，小屏 `balance` |
-| Hero 渐变词 | `.text-gradient` | 琥珀金渐变裁切文字 |
-| Hero 副标题 | `.hero-subtitle` | muted 色 |
-| Hero 描述 | `.hero-description` | 次文字，可含 `<strong>` |
-| 区块标题 | `.section-title` | Display，`clamp(2.25rem, 5vw, 3.5rem)` |
-| 区块副标题 | `.section-subtitle` | muted |
-| 分割装饰 | `.section-divider` + `.section-divider-icon` | 两侧渐变线 + 钻石图标 |
-| 正文 | `body` | `--font-body`，`--text-secondary`，`--fs-md` |
-| 等宽标签 | `.tech-item` / `.mono` | `--font-mono` |
+| Token | 值 | 用途 |
+|---|---|---|
+| `--swatch-cloud-light` | `#d1cfc5` | 分隔线 |
+| `--swatch-cloud-medium` | `#b0aea5` | 弱化文字 |
+| `--swatch-cloud-dark` | `#87867f` | 弱化文字（深底） |
 
-## 4. 组件清单
+**强调与暖色**
+
+| Token | 值 | 用途 |
+|---|---|---|
+| `--swatch-clay` | `#d97757` | 品牌主色（陶土橙） |
+| `--swatch-accent` | `#c6613f` | 强调色，clay 的深调 |
+| `--swatch-kraft` | `#d4a27f` | 牛皮纸棕 |
+| `--swatch-oat` | `#e3dacc` | 燕麦（tinted 主题底） |
+| `--swatch-manilla` | `#ebdbbc` | 马尼拉黄 |
+
+**辅助色（分类标识用，不承载 UI 语义）**
+
+`--swatch-cactus` `#bcd1ca` · `--swatch-olive` `#788c5d` · `--swatch-sky` `#6a9bcc` · `--swatch-coral` `#ebcece` · `--swatch-fig` `#c46686` · `--swatch-heather` `#cbcadb`
+
+### 3.2 L2 语义层
+
+每个主题类必须定义全部 12 个表面/文字 token + 18 个按钮 token：
+
+```css
+/* 表面 */
+--background            /* 区块底 */
+--surface               /* 次级表面、交替区块 */
+--surface-hover
+--card                  /* 卡片实底 */
+--card-faded            /* 卡片半透明底 */
+--card-faded-hover
+
+/* 文字 */
+--text
+--text-muted
+
+/* 描边 */
+--border
+--border-hover
+
+/* 链接 */
+--link
+--link-hover
+
+/* 按钮 3 级 × (bg/border/text) × (默认/hover) */
+--button-{primary|secondary|tertiary}-{bg|border|text}
+--button-{primary|secondary|tertiary}-{bg|border|text}-hover
+```
+
+### 3.3 四个主题类
+
+挂在 `<body>` 或任意容器上即可整段换肤。
+
+| 类名 | background | text | card | 用途 |
+|---|---|---|---|---|
+| `.theme-light` | ivory-light | slate-dark | white | 默认 |
+| `.theme-dark` | slate-dark | ivory-light | slate-medium | 反转深色区块 |
+| `.theme-tinted` | oat | slate-dark | ivory-light | 暖色调区块（次级表面用半透明黑） |
+| `.theme-clay` | clay | ivory-light | ivory-a10 | 品牌色强调区块 |
+
+按钮语义在浅色主题下：
+
+| 层级 | bg | border | text | hover |
+|---|---|---|---|---|
+| primary | slate-dark | slate-dark | ivory-light | bg / border → slate-medium |
+| secondary | transparent | slate-dark | slate-dark | 反转填充 slate-dark / ivory-light |
+| tertiary | transparent | `--border` | `--text` | 仅 border → `--text` |
+
+深色主题镜像互换（primary 变 ivory 底 + slate 文字）。
+
+> **修正 Anthropic 的一处缺陷**：参考站点 4 个主题的 `link--text` 都硬写成 `slate-dark`，深色主题下裸链接对比度不足。本系统的 `--link` 一律跟随 `--text`，`--link-hover` 用 `--swatch-clay`（浅底）/ `--swatch-kraft`（深底）。
+
+---
+
+## 4. 排印
+
+### 4.1 字体栈
+
+Anthropic Sans / Serif / Mono 是自研商用字体，不可用。这里用最接近的可获取替代，并且**每个栈都补了 CJK 兜底**（站点是三语，中文占主体）：
+
+| Token | 栈 | 对应 Anthropic |
+|---|---|---|
+| `--font-sans` | `Inter, 'Noto Sans SC', -apple-system, 'PingFang SC', sans-serif` | Anthropic Sans |
+| `--font-serif` | `'Source Serif 4', 'Noto Serif SC', 'Songti SC', Georgia, serif` | Anthropic Serif |
+| `--font-mono` | `'JetBrains Mono', 'SF Mono', Monaco, monospace` | Anthropic Mono |
+
+选型依据：Inter 与 Anthropic Sans 同属中性 grotesque，字面宽度与开口形态接近；Source Serif 4 与 Anthropic Serif 同属过渡期衬线，都以 Georgia 为兜底；JetBrains Mono 是 Anthropic 站点自己也在加载的等宽体。
+
+**Playfair Display 已移除**——高对比度 Didone 展示衬线与这套语言方向相反。
+
+字重：`--fw-regular` 400 / `--fw-medium` 500 / `--fw-semibold` 600 / `--fw-bold` 700。
+
+### 4.2 三族字号
+
+字号按**角色**分族，不用通用 t-shirt 尺码。小字号固定，大字号 `clamp()` 流式。
+
+**Display（标题，`--font-sans`）**
+
+| Token | 映射 | 实际范围 |
+|---|---|---|
+| `--fs-display-xxl` | `--size-4-5` | 44 → 72px |
+| `--fs-display-xl` | `--size-4` | 40 → 64px |
+| `--fs-display-l` | `--size-3` | 36 → 48px |
+| `--fs-display-m` | `--size-2` | 28 → 32px |
+| `--fs-display-s` | `1.5rem` | 24px |
+| `--fs-display-xs` | `1.25rem` | 20px |
+
+**Paragraph（正文，`--font-serif`）**
+
+| Token | 值 | px |
+|---|---|---|
+| `--fs-para-l` | `1.5rem` | 24 |
+| `--fs-para-m` | `1.25rem` | 20 ← body 默认 |
+| `--fs-para-s` | `1.125rem` | 18 |
+| `--fs-para-xs` | `1rem` | 16 |
+
+**Detail（UI 文字，`--font-sans`）**
+
+| Token | 值 | px |
+|---|---|---|
+| `--fs-detail-xl` / `-l` / `-m` / `-s` / `-xs` | 1.25 / 1.125 / 1 / .875 / .75 rem | 20 / 18 / 16 / 14 / 12 |
+
+**Mono**：`--fs-mono` = `1.125rem`（18px）；小号元数据用 `--fs-detail-xs`。
+
+### 4.3 行高与字距
+
+| Token | 值 | 用于 |
+|---|---|---|
+| `--lh-flat` | 1 | 按钮 |
+| `--lh-tight` | 1.1 | display xxl / xl / l / m |
+| `--lh-snug` | 1.3 | display s / xs、detail s / xs |
+| `--lh-normal` | 1.4 | paragraph、detail m 以上 |
+| `--lh-loose` | 1.5 | mono、长正文 |
+
+| Token | 值 | 用于 |
+|---|---|---|
+| `--ls-none` | 0 | 默认 |
+| `--ls-tight` | `-.005em` | 按钮 |
+| `--ls-tighter` | `-.02em` | 特大标题 |
+| `--ls-caps` | `.08em` | uppercase 元数据 |
+
+### 4.4 排印工具类
+
+工具类**先声明 `--text-style-*` 契约再消费**，父级可以只覆写单项而不破坏其余规则：
+
+```css
+.u-display-l {
+  --text-style-font: var(--font-sans);
+  --text-style-size: var(--fs-display-l);
+  --text-style-weight: var(--fw-bold);
+  --text-style-lh: var(--lh-tight);
+  --text-style-ls: var(--ls-none);
+
+  font-family: var(--text-style-font);
+  font-size: var(--text-style-size);
+  font-weight: var(--text-style-weight);
+  line-height: var(--text-style-lh);
+  letter-spacing: var(--text-style-ls);
+  text-wrap: balance;
+}
+```
+
+| 类名 | 字体 | 字重 | 行高 | 断行 |
+|---|---|---|---|---|
+| `.u-display-xxl` / `-xl` / `-l` | sans | 700 | 1.1 | balance |
+| `.u-display-m` / `-s` | sans | 600 | 1.1 / 1.3 | balance |
+| `.u-display-xs` | sans | 700 | 1.3 | balance |
+| `.u-para-l` / `-m` / `-s` / `-xs` | serif | 400 | 1.4 | pretty |
+| `.u-detail-l` / `-m` | sans | 400 | 1.4 | pretty |
+| `.u-detail-s` / `-xs` | sans | 400 | 1.3 | pretty |
+| `.u-mono` | mono | 400 | 1.5 | — |
+
+修饰类：`.u-font-{sans,serif,mono}`、`.u-caps`（uppercase + `--ls-caps`）、`.u-balance` / `.u-pretty`、`.u-muted`。
+
+**硬约定**：标题一律 `text-wrap: balance`，正文一律 `text-wrap: pretty`。
+
+### 4.5 中文排印修正
+
+§4.3 那组行高与字距是**拉丁文的度量**，直接套在汉字上有两处不对。修正挂在 `:lang(zh)` 上（同时匹配 `zh-CN` 与 `zh-TW`），只覆写 token、不碰任何组件 CSS：
+
+```css
+:lang(zh) {
+  --lh-tight: 1.25;   /* ← 1.1  */
+  --lh-snug: 1.45;    /* ← 1.3  */
+  --lh-normal: 1.65;  /* ← 1.4  */
+  --lh-loose: 1.8;    /* ← 1.5  */
+
+  --ls-tight: 0;      /* ← -.005em */
+  --ls-tighter: 0;    /* ← -.02em  */
+
+  --measure-title: 14em;   /* ← 24ch；ch≈半角，汉字测字宽用 em */
+  --measure-body: 36em;    /* ← 70ch */
+  --measure-hero: 36em;    /* ← 40ch */
+
+  --font-quote: 'LXGW WenKai', …;
+
+  text-spacing-trim: trim-start; /* 压全角标点空白 */
+  text-autospace: normal;        /* 中西文边界自动窄空格 */
+  line-break: strict;
+}
+```
+
+理由：
+
+1. **负字距会让汉字相撞。** 拉丁字母之间有可观的侧边距，收紧 2% 是收益；汉字在 em 方框里已是满格排布，侧边距极小，再收就是笔画重叠，遇到 `、。「」` 这类标点尤其明显。
+2. **中文需要更松的行高。** 小写拉丁字母只占 x-height，行间视觉留白远大于行高数值；汉字撑满字身，同样的 1.4 看起来密得多。中文正文舒适区在 1.6–1.8。
+3. **手工半角空格与 `text-autospace` 叠宽。** 中文文案禁止在汉字与拉丁/数字之间手插空格；由浏览器插入窄空格。断言见 `src/i18n/cjk-autospace-copy.test.js`。
+
+> `--ls-caps`（`.08em`，用于 uppercase 元数据）**不覆写**。正字距用在中文上是合法的疏排手法，不会造成重叠。
+
+**实现约束**：`:lang(zh)` 与 `:root` 特异性相同（都是 `0,1,0`），所以**必须声明在定义 `--lh-*` 的 `:root` 之后**，否则会被覆盖。`token-parity.test.js` 断言了这个源码顺序。
+
+### 4.6 繁体字形
+
+`Noto Sans/Serif SC` 覆盖繁体字的码位，但字形采用简体地区规范（`骨`、`次`、`肉` 等字 SC/TC 写法不同），用在繁体内容上台港读者能看出来。
+
+`zh-TW` 页面单独加载 TC 字族并覆写字体栈：
+
+```css
+html[lang="zh-TW"] {
+  --font-sans: 'Inter', 'Noto Sans TC', …, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-serif: 'Source Serif 4', 'Noto Serif TC', 'Songti TC', Georgia, serif;
+  --font-quote: 'LXGW WenKai TC', …;
+}
+```
+
+字族的选择由 `src/i18n/fonts.js` 统一收口（原先 7 处硬编码的 Google Fonts 链接）：
+
+| Locale | CJK 字族 | 说明 |
+|---|---|---|
+| `zh-CN` | Noto Sans SC + Noto Serif SC | |
+| `zh-TW` | Noto Sans TC + Noto Serif TC | 不加载 SC |
+| `en` | Noto Sans SC + Noto Serif SC | 页脚 ICP 备案号是中文监管原文，需要 CJK 兜底 |
+
+拉丁与等宽部分（Inter / Source Serif 4 / JetBrains Mono）三语共用。
+
+> Google Fonts 按 `unicode-range` 把 CJK 切成上百个分包，未用到的分块不会下载——这是 CJK 网络字体可用的**唯一前提**。四个静态 HTML 是手写的（进不了 JS 管道），与 `fontsHref()` 的一致性由 `src/i18n/fonts.test.js` 守护。
+
+### 4.7 使命/愿景楷体（已落地）
+
+`--font-quote` 默认等于 `--font-serif`；中文首页关于我们使命/愿景段落（`.about-content p`）换用霞鹜文楷子集：
+
+| Locale | 文件 | 大约体积 |
+|---|---|---|
+| `zh-CN` | `/fonts/lxgw-wenkai-sc-quote.woff2` | ~7KB |
+| `zh-TW` | `/fonts/lxgw-wenkai-tc-quote.woff2` | ~11KB |
+
+子集只含当前使命/愿景用字。改文案后跑 `scripts/subset-wenkai-quote.sh`（需本机 `pyftsubset` + `woff2_compress`）。
+
+### 4.8 中文字体的后续选项
+
+若要替换**全站** CJK 字族，绕不开两个约束：**免费商用授权** + **必须自己分包**（CJK 字体动辄 5–20MB，不分包会拖死首屏；推荐 `cn-font-split`）。
+
+| 候选 | 定位 | 交付 |
+|---|---|---|
+| **MiSans**（小米） | 最值得替换思源黑体：字面更开阔、屏显 hinting 更好，拉丁部分气质接近 Inter | 免费商用，需自托管 + 分包 |
+| **HarmonyOS Sans**（华为） | 更收紧克制 | 免费商用，需自托管 + 分包 |
+| **阿里巴巴普惠体 3.0** | 偏几何现代，有可变字重 | 免费商用，需自托管 + 分包 |
+
+**衬线不建议换。** 思源宋体（Noto Serif SC）的拉丁部分就取自 Source Serif —— 两者同属 Adobe 的 Source 字体计划，本就是为彼此和谐而设计的。换成商用宋体付了授权费，视觉收益也未必更好。
+
+---
+
+## 5. 尺寸与间距
+
+### 5.1 流式插值区间
+
+**所有 `clamp()` 统一在视口 375px → 1600px 之间插值。** 这条约定让字号与间距同步缩放，版式比例在任意宽度都成立，也是能砍掉大部分媒体查询的原因。
+
+公式：
+
+```
+--size-N: clamp(MIN, (MIN − 375/16 × R)rem + (R × 100)vw, N rem)
+其中 R = (N − MIN) / (1600 − 375) × 16
+```
+
+### 5.2 尺寸原语
+
+固定档（≤ 1.5rem 不缩放）：`--size-0`、`--size-0-125`、`--size-0-25`、`--size-0-5`、`--size-0-75`、`--size-1`、`--size-1-25`、`--size-1-5`
+
+流式档：
+
+| Token | 最小 → 最大 |
+|---|---|
+| `--size-2` | 28 → 32px |
+| `--size-2-5` | 32 → 40px |
+| `--size-3` | 36 → 48px |
+| `--size-4` | 40 → 64px |
+| `--size-4-5` | 44 → 72px |
+| `--size-5` | 48 → 80px |
+| `--size-6` | 56 → 96px |
+| `--size-8` | 72 → 128px |
+| `--size-10` | 88 → 160px |
+| `--size-12` | 96 → 192px |
+| `--size-14` | 112 → 224px |
+
+### 5.3 间距阶梯
+
+| Token | 映射 | 实际 |
+|---|---|---|
+| `--space-1` | `.25rem` | 4px |
+| `--space-2` | `.5rem` | 8px |
+| `--space-3` | `.75rem` | 12px |
+| `--space-4` | `1rem` | 16px |
+| `--space-5` | `1.5rem` | 24px |
+| `--space-6` | `--size-2` | 28→32px |
+| `--space-7` | `--size-2-5` | 32→40px |
+| `--space-8` | `--size-3` | 36→48px |
+| `--space-9` | `--size-4` | 40→64px |
+| `--space-10` | `--size-5` | 48→80px |
+| `--space-11` | `--size-6` | 56→96px |
+| `--space-12` | `--size-10` | 88→160px |
+
+**Gap 语义**（组件内间距只允许用这 5 档）：
+
+| Token | 映射 | 实际 |
+|---|---|---|
+| `--gap-xs` | `--space-2` | 8px |
+| `--gap-s` | `--space-4` | 16px |
+| `--gap-m` | `--space-5` | 24px |
+| `--gap-l` | `--space-8` | 36→48px |
+| `--gap-xl` | `--space-9` | 40→64px |
+
+**Section 节奏**（区块垂直留白）：
+
+| Token | 映射 | 实际 |
+|---|---|---|
+| `--section-xs` | `--size-2` | 28→32px |
+| `--section-sm` | `--size-4` | 40→64px |
+| `--section-md` | `--size-6` | 56→96px |
+| `--section-main` | `--size-10` | 88→160px ← 默认 |
+| `--section-lg` | `--size-14` | 112→224px |
+| `--section-top` | `--size-12` | 96→192px（首屏顶部避让） |
+
+---
+
+## 6. 布局与断点
+
+栅格沿用 Bootstrap 5 的 `container` / `row` / `col-*`，不自造 12 列系统。设计系统只约定容器边距与内容宽度：
+
+| Token | 值 | 说明 |
+|---|---|---|
+| `--site-margin` | `clamp(2rem, …, 5rem)` | 32 → 80px，与 size 同区间 |
+| `--measure-title` | `24ch`（中文 `14em`） | 标题最佳阅读宽度 |
+| `--measure-body` | `70ch`（中文 `36em`） | 正文最佳阅读宽度 |
+| `--measure-hero` | `40ch`（中文 `36em`） | Hero 描述测字宽 |
+
+`section` 默认 `padding: var(--section-main) 0`，背景取 `var(--background)`，`:nth-child(even)` 取 `var(--surface)`。
+
+断点（沿用 Bootstrap 语义）：
+
+| 断点 | 保留的用途 |
+|---|---|
+| ≤991.98px | 导航折叠、语言切换器换位 |
+| ≤767.98px | 多列网格降列、Hero 按钮转纵向、Spotlight 单列 |
+| ≤575.98px | Hero 取消全高、技术标签两列 |
+
+> 流式尺寸接管了字号与间距缩放，**媒体查询里不再出现 `font-size` 覆写**。断点只负责真正的布局重排。
+
+---
+
+## 7. 形状、描边、焦点
+
+| Token | 值 | 用途 |
+|---|---|---|
+| `--border-w` | `1px` | 全站唯一描边宽度 |
+| `--radius-sm` | `.25rem` | 小色块、标签 |
+| `--radius-md` | `.5rem` | 按钮、输入框、技术标签 |
+| `--radius-lg` | `1rem` | 卡片、媒体容器、模态框 |
+| `--radius-round` | `100vw` | 圆形 / 胶囊 |
+| `--focus-w` | `.125rem` | 焦点环宽度 |
+| `--focus-offset` | `.25rem` | 焦点环外偏移 |
+
+**阴影 token 已全部删除。** 需要表达「浮起」时用 `--card` → `--surface` 的背景色差，或 `--border` → `--border-hover` 的描边加深。
+
+---
+
+## 8. 组件
 
 ### Button
 
+一个基础类 + 变体只重指变量。这是整套系统里最重要的模式。
+
+```css
+.btn {
+  display: inline-flex;
+  min-height: 2.25rem;                       /* 36px */
+  padding: var(--space-2) var(--space-4);     /* 8px 16px */
+  gap: var(--gap-xs);
+  border: var(--border-w) solid var(--btn-border);
+  border-radius: var(--radius-md);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-detail-m);
+  line-height: var(--lh-flat);
+  letter-spacing: var(--ls-tight);
+  transition: background-color var(--dur-base) var(--ease),
+              border-color var(--dur-base) var(--ease),
+              color var(--dur-base) var(--ease);
+
+  /* 默认取 primary */
+  --btn-bg: var(--button-primary-bg);
+  --btn-border: var(--button-primary-border);
+  --btn-text: var(--button-primary-text);
+  --btn-bg-hover: var(--button-primary-bg-hover);
+  --btn-border-hover: var(--button-primary-border-hover);
+  --btn-text-hover: var(--button-primary-text-hover);
+}
+
+.btn:hover {
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
+  color: var(--btn-text-hover);
+}
+
+/* 变体：只有 6 行变量重指，零视觉属性 */
+.btn-outline-light {
+  --btn-bg: var(--button-secondary-bg);
+  --btn-border: var(--button-secondary-border);
+  /* …其余 4 行 */
+}
+```
+
 | 项 | 内容 |
-|----|------|
-| 用途 | 主 CTA / 次 CTA |
-| 变体 | `primary`（实心渐变）、`outline`（描边） |
-| 关键 class | `.btn.btn-primary` / `.btn.btn-outline-light`；尺寸常加 `.btn-lg` |
-| 状态 | default；hover：上移 `translateY(-3px) scale(1.02)`、阴影增强；primary 的 `::before` 必须在文字下方（`isolation` + `z-index: -1`） |
-| 规范 | 两变体同用 `1.5px` 边框盒模型，保证并排等高 |
+|---|---|
+| 变体 | `.btn-primary`（实心）、`.btn-outline-light`（描边）、`.btn-tertiary`（弱描边） |
+| 尺寸 | `.btn-lg` 加大内距与字号，**不改**圆角与描边宽度 |
+| 状态 | hover 只换颜色，**无位移、无缩放、无阴影** |
+| 等高保证 | 所有变体的 `border-width` 与 `padding` 都来自 `.btn` 基础类，并排必然等高 |
+| 类名兼容 | 保留 Bootstrap 的 `.btn-primary` / `.btn-outline-light` 类名，`renderButton` 无需改动 |
+
+> 旧实现里 primary 用 `::before` 渐变遮罩做 hover，需要 `isolation` + `z-index: -1` 才不盖住文字。新实现直接换 `background-color`，**遮罩层已删除，这个坑从结构上消失**。
+
+### Card（service / product / step / about 共用底座）
+
+```css
+.card-base {
+  padding: var(--space-6);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  color: var(--text);
+  transition: background-color var(--dur-base) var(--ease),
+              border-color var(--dur-base) var(--ease);
+}
+.card-base:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
+}
+```
+
+| 组件 | 差异 |
+|---|---|
+| `.service-card` | 居中对齐；`.service-icon` 为 `--radius-round` 实色块（原渐变圆已改扁平） |
+| `.product-card` | `.product-image` 为 `--surface` 实底（原琥珀渐变已删），`overflow: hidden` |
+| `.step-card` | 左侧 `--border-w` 竖线代替原渐变强调条；hover 竖线转 `--swatch-clay` |
+| `.about-content` | 容器查询根（`container-type: inline-size`），统计数字用 `cqi` 缩放 |
+| `.tech-item` | `--radius-md`、`--font-mono`、hover 换 `--surface-hover` |
 
 ### SectionHeader
 
-| 项 | 内容 |
-|----|------|
-| 用途 | 各区块标题组 |
-| 变体 | 有/无 `.section-divider` |
-| 关键 class | `.section-title`、`.section-subtitle`、可选 `.section-divider` |
-| 状态 | 静态 |
-
-### ServiceCard
-
-| 项 | 内容 |
-|----|------|
-| 用途 | 服务能力展示 |
-| 关键 class | `.service-card`、`.service-icon` |
-| 状态 | hover：描边强调、轻微抬升、底部/侧向装饰线展开、图标略放大 |
-
-### ProductCard
-
-| 项 | 内容 |
-|----|------|
-| 用途 | 产品矩阵 |
-| 关键 class | `.product-card`、`.product-image`、`.product-content` |
-| 状态 | hover：抬升与光斑位移 |
-
-### StepCard
-
-| 项 | 内容 |
-|----|------|
-| 用途 | 会员入会步骤 |
-| 关键 class | `.step-card`、`.step-header`、`.step-title`、`.step-content` |
-| 状态 | hover：左边强调条展开、右移抬升 |
-
-### StatItem
-
-| 项 | 内容 |
-|----|------|
-| 用途 | 关于区数据 |
-| 关键 class | `.stat-item` |
-| 状态 | 静态（数字 `h4` + 标签 `p`） |
-
-### TechItem
-
-| 项 | 内容 |
-|----|------|
-| 用途 | 技术关键词网格 |
-| 关键 class | `.tech-item`（等宽） |
-| 状态 | hover：边框/背景强调 |
+`.section-title`（`.u-display-l` 语义）+ 可选 `.section-divider`（改为单条 `--border` 细线，删除原渐变 + 钻石图标）+ `.section-subtitle`（`.u-para-m` + `--text-muted`）。
 
 ### Navbar
 
 | 项 | 内容 |
-|----|------|
-| 用途 | 固定顶栏 |
-| 关键 class | `.navbar`、`.navbar-brand`、`.nav-link`、`.dropdown` / `.dropdown-menu` |
-| API | `renderNavbar({ brand, brandHref, links, langSwitcherHtml })`；`links` 可含 `children` 下拉 |
-| 状态 | 毛玻璃 overlay；链接 hover 变强调色；产品等项用 Bootstrap dropdown；右侧可挂语言切换器 |
-
-### LangSwitcher
-
-| 项 | 内容 |
-|----|------|
-| 用途 | 简 / 繁 / EN 路径式语言切换 |
-| 关键 class | `.lang-switcher`、`.lang-switcher-link`、`.lang-switcher-sep` |
-| API | `renderLangSwitcher({ locale, pathname, labels })`（`src/i18n/lang-switcher.js`） |
-| 状态 | 当前语言 `aria-current="true"` 加粗；hover 强调色；分隔为 `|`，非胶囊群 |
-| 规范 | Showcase / design-system 页**不**做多语言路由，仅展样式；真实跳转在主站与 Chrono Bee |
-
-### ChronoBeeSpotlight
-
-| 项 | 内容 |
-|----|------|
-| 用途 | 产品区新品入口条（链到 `/chronobee/` 或对应 locale 路径） |
-| 关键 class | `.chronobee-spotlight`、`.chronobee-spotlight-tape`、`.chronobee-spotlight-copy`、`.chronobee-spotlight-cta` |
-| 状态 | hover：轻微抬升；CTA 强调色 |
+|---|---|
+| 高度 | `--nav-height` `4.25rem` |
+| 背景 | `var(--background)` **实底**，底部 `--border` 细线。原毛玻璃 `backdrop-filter` 已删除 |
+| 品牌 | `--font-sans`、`--fw-bold`、`--fs-display-xs` |
+| 链接 | `--font-sans`、`--fs-detail-m`、hover 换 `--link-hover` 并加下划线 |
+| API | `renderNavbar({ brand, brandHref, links, langSwitcherHtml })`，`links` 可含 `children` 下拉 |
 
 ### Hero
 
 | 项 | 内容 |
-|----|------|
-| 用途 | 首屏 |
-| 关键 class | `.hero-section`、装饰层、`.hero-content`、`.hero-buttons` |
-| 状态 | 入场动画 stagger；按钮组列向对齐、等宽（约 300px） |
+|---|---|
+| 结构 | `.hero-section` > `.hero-content` > 标题 / 副标题 / 描述 / 按钮组 |
+| 标题 | `.hero-title` 用 `--fs-display-xxl`、`--font-sans`、700、`--ls-tighter` |
+| 强调词 | `.text-gradient` **类名保留**（i18n 文案与测试引用），但已改为扁平 `--swatch-clay` 实色，不再是渐变裁切 |
+| 描述 | `--font-serif`、`--fs-para-l`、左侧缩进呼应 Anthropic 首屏的段落缩进 |
+| 已删除 | 浮动几何装饰（圆 / 三角 / 点阵 / 斜线）、径向 glow、SVG 噪点层 |
 
-### SectionShell
+### LangSwitcher / Footer / Modal / ChronoBeeSpotlight
 
-| 项 | 内容 |
-|----|------|
-| 用途 | 带 `id` 的 `<section>` 壳 |
-| 关键 class | `section` + 可选 `py-5` / 区块特有 glow |
-| 状态 | 奇偶背景交替（`:nth-child(even)` → secondary） |
+| 组件 | 关键变化 |
+|---|---|
+| `.lang-switcher` | 保持 `\|` 分隔的文本式切换；字体转 `--font-sans` |
+| `footer` | 背景 `--surface`；社交图标改 `--border` 描边圆 + hover 换 `--surface-hover`，删除渐变填充与旋转 |
+| `.modal-content` | `--radius-lg` + `--border`，删除 `--shadow-xl` |
+| `.chronobee-spotlight` | 色带段落改用 `--swatch-*` 实色；hover 只换背景与描边，删除位移与 glow |
 
-### Footer
+---
 
-| 项 | 内容 |
-|----|------|
-| 用途 | 备案与社交 |
-| 关键 class | `footer`、`.social-links` |
-| 状态 | 社交图标 hover：渐变填充、旋转抬升 |
+## 9. 动效
 
-## 5. 布局与断点
+| Token | 值 | 用途 |
+|---|---|---|
+| `--dur-fast` | `.1s` | 微反馈 |
+| `--dur-base` | `.2s` | 颜色 / 描边（默认） |
+| `--dur-slow` | `.3s` | 复合过渡 |
+| `--dur-nav` | `.4s` | 导航开合 |
+| `--dur-reveal` | `.8s` | 滚动进场 |
+| `--ease` | `ease` | 颜色类过渡 |
+| `--ease-out-expo` | `cubic-bezier(.16, 1, .3, 1)` | 进场（opacity + transform） |
+| `--ease-out-quart` | `cubic-bezier(.165, .84, .44, 1)` | 复合过渡 |
+| `--ease-in-out-quart` | `cubic-bezier(.77, 0, .175, 1)` | 导航菜单 |
 
-- 栅格：Bootstrap `container` + `row` / `col-*`。
-- Section 默认垂直 padding：`--space-2xl`（见 `_components.css` 中 `section`）。
-- Hero 按钮组：列布局，`width: min(300px, 100%)`，子项 `width: 100%`。
+**只动 `opacity` 与 `transform`**，不动 `width` / `height` / `top`。
 
-| 断点 | 行为摘要 |
-|------|----------|
-| ≤1024px | section padding → `--space-xl` |
-| ≤768px | section → `--space-lg`；标题缩小；tech 两列 |
-| ≤576px | Hero 非全高；标题 `--fs-2xl` + `balance`；卡片内边距收紧 |
+保留的动画：`fadeInUp`（Hero stagger）、`fadeIn`（导航链接 stagger）、`.animate-on-scroll` → `.is-visible`（IntersectionObserver）。
 
-About 统计：`.about-content` 为容器查询根；`.stat-item` 字号/间距用 `cqi` 随卡片宽度缩放，保持三列不溢出。
+**已删除**：`float` / `floatReverse` / `pulse`（浮动装饰的关键帧）、按钮 hover 位移、卡片 hover 位移与缩放。
 
-## 6. 动效
+**降级**：全部进场动画包在 `@media (prefers-reduced-motion: no-preference)` 内；`reduce` 下动画时长归零。
 
-| 名称 | 说明 |
-|------|------|
-| `fadeInUp` | Hero 与区块入场；配合 `--ease-out-expo` |
-| `fadeIn` | 导航链接 stagger |
-| `float` / `floatReverse` / `pulse` | Hero 装饰 |
-| `.animate-on-scroll` → `.is-visible` | IntersectionObserver 滚动显现（服务/产品/步骤卡等） |
-| 按钮 hover | 位移 + 阴影；primary 遮罩 opacity；outline 横向填充 |
+---
 
-过渡时长常见 `0.3s` / `0.4s`，缓动优先 token。
+## 10. 无障碍
 
-## 7. 无障碍与内容
+- 焦点可见：交互元素 `:focus-visible` 用 `outline: var(--focus-w) solid var(--text)` + `--focus-offset`，不得 `outline: none`。
+- `--link` 跟随 `--text`，禁止在深色主题下沿用浅色主题的链接色。
 
-- 主按钮文字使用 `--text-inverse`，hover 保持可读（遮罩不得盖住文字）。
+**实测对比度**（WCAG 2.1 相对亮度，非估算）：
+
+| 主题 | `--text` / `--background` | `--text-muted` / `--background` |
+|---|---|---|
+| `.theme-light` | 17.5:1 | 6.3:1 |
+| `.theme-dark` | 17.5:1 | 11.8:1 |
+| `.theme-tinted` | 13.3:1 | 4.8:1 |
+| `.theme-clay` | 5.9:1 | 同 `--text` |
+
+两条由实测推出的硬约束：
+
+- **`.theme-clay` 只有 AA（5.9:1），不得承载长正文**，且饱和底上不设弱化文字层级（`slate-medium` 在 clay 上仅 3.5:1）。链接 hover 靠下划线而非换色。
+- **`--swatch-cloud-dark` / `cloud-medium` 不得用于小字号文字**。`cloud-dark` 在 ivory 底上只有 3.5:1。它们只用于分隔线与装饰。参照系统把 `cloud-medium` 用作 `text-agate`，直接照搬会不可读。
+- `--accent-strong`（`#c6613f`）在 ivory 底上为 3.8:1，**仅可用于大字号**（≥ 24px 或 ≥ 19px 粗体），如 Hero 的 `.text-gradient` 强调词。`--accent`（clay）为 2.96:1，**只做装饰，绝不承载文字**。
 - 图标社交链接保留 `title`；模态关闭按钮保留 `aria-label`。
-- 外链使用 `target="_blank"`（知识库、备案、社交等）。
-- 装饰性几何与背景 glow 不承载信息，不依赖其传达内容。
-- 语言切换器使用 `role="navigation"` + `aria-label`；当前项 `aria-current="true"`。
+- 装饰性元素一律 `aria-hidden="true"` 且不承载信息。
+- 语言切换器 `role="navigation"` + `aria-label`，当前项 `aria-current="true"`。
+- 外链使用 `target="_blank"` + `rel="noopener noreferrer"`。
 
-## 8. 本地化（i18n）
+---
+
+## 11. 本地化（i18n）
 
 路径式三语，**不做**浏览器语言自动跳转。Design System Showcase 固定简中，不参与 locale 路由。
 
 | Locale | 首页 | Chrono Bee |
-|--------|------|------------|
+|---|---|---|
 | `zh-CN`（默认） | `/` | `/chronobee/` |
 | `zh-TW` | `/zh-TW/` | `/zh-TW/chronobee/` |
 | `en` | `/en/` | `/en/chronobee/` |
 
 | 模块 | 职责 |
-|------|------|
+|---|---|
 | `src/i18n/locales.js` / `paths.js` | locale 常量、`localePath` / `switchLocalePath` / `detectLocaleFromPath` |
+| `src/i18n/fonts.js` | `fontFamilies` / `fontsHref` / `fontLinksHtml`：按 locale 分流 CJK 字形（见 §4.6） |
 | `src/i18n/{zh-CN,zh-TW,en}/` | 文案目录（`home`、`common`、Chrono Bee 页） |
 | `getHomeMessages` / `getChronoBeeMessages` | 首页与 Chrono Bee **分拆**加载，避免首页 bundle 带入法律页全文 |
 | `buildHomeHtml(locale)` / Chrono Bee builders | 按 locale 拼 HTML；构建时 emit 静态多语言页 |
@@ -335,10 +637,30 @@ About 统计：`.about-content` 为容器查询根；`.stat-item` 字号/间距�
 - 切换语言时保留当前页面路径（仅改 locale 前缀）。
 - 验证：`npm test`；构建冒烟 `npm run test:i18n-dist`。
 
-## 9. 使用约定
+---
 
-1. 新 UI 必须使用本文件 Token（CSS 变量），禁止新增硬编码色值。
-2. 可复用界面通过 `src/components` 的 `render*` 工厂输出，主站与 Design System Showcase 共用。
-3. 内容与结构分离：主站/Chrono Bee 文案进 `src/i18n/`；`src/data/*` 仅保留非文案结构（如社交链接定义、ICP HTML）。Showcase 可用简中样例数据。
-4. Showcase 页（`/design-system.html`）为视觉规范展柜，不进入主导航，**不**做 `/en/design-system` 一类路由。
-5. 历史内联色仅允许存在于受信任的 HTML 片段迁移完成前；新代码不得新增。
+## 12. 使用约定
+
+1. **组件 CSS 只消费 L2 / L3 token**。直接写 `var(--swatch-*)` 或硬编码色值等同于破坏主题能力。
+2. **新增视觉属性前先问能不能靠重指变量解决**。按钮、卡片的变体一律走变量重指。
+3. **不引入 `box-shadow`**。需要层级就用背景色差 + 描边。
+4. **不引入渐变填充**。需要强调就用 `--swatch-clay` 实色。
+5. **媒体查询里不写 `font-size`**。字号缩放交给 `clamp()`；断点只做布局重排。
+6. **不给中文加负字距**。语言相关的排印差异统一走 `:lang()` 覆写 token（见 §4.5），不在组件里写 `letter-spacing`。
+7. **新增页面不要手写 Google Fonts 链接**，用 `fontLinksHtml(locale)`。
+8. 可复用界面通过 `src/components` 的 `render*` 工厂输出，主站与 Showcase 共用。
+9. 内容与结构分离：文案进 `src/i18n/`；`src/data/*` 仅保留非文案结构。
+10. Showcase 页（`/design-system.html`）为视觉规范展柜，不进主导航，不做 locale 路由。
+
+---
+
+## 附：与 Anthropic 原系统的取舍
+
+| Anthropic 做法 | 本项目 | 原因 |
+|---|---|---|
+| Anthropic Sans / Serif / Mono 自研字体 | Inter / Source Serif 4 / JetBrains Mono | 原字体商用授权不可得，选同类替代并补 CJK 兜底 |
+| 自造 12 列 breakout 栅格 | 沿用 Bootstrap 栅格 | 项目已深度依赖 Bootstrap，重造收益低于迁移成本 |
+| `--_group---name` 三连字符命名 | 常规单连字符 | 那是 Webflow Variables 的产物，脱离 Webflow 后没有意义 |
+| 主题 `link--text` 硬写为 slate-dark | `--link` 跟随 `--text` | 原实现在深色主题下对比度不足，是缺陷不是设计 |
+| 光学裁边 `trim-top` / `trim-bottom` token | 未引入 | 需要配套的 `flow-root` + 负 margin 机制，当前排版密度下收益不明显 |
+| 保留了两套并行字号 token 与 Webflow 默认 `.button` | 只有一套 | 那是未清理的历史残留 |

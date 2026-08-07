@@ -1,50 +1,36 @@
 /* ============================================
-   响应式设计 - 媒体查询
+   响应式 — 只做布局重排
+   规格：docs/design-system.md §6
+
+   字号与间距缩放由 clamp() 接管（视口 375 → 1600px），
+   所以这里不出现任何 font-size / padding 覆写。
+   断点沿用 Bootstrap 语义。
    ============================================ */
 
-/* ---- 平板 (768px - 1024px) ---- */
-@media (max-width: 1024px) {
-    section { padding: var(--space-xl) 0; }
-    .hero-section { padding-top: 100px; }
+/* ---- ≤767.98px：多列降列、Hero 按钮转纵向 ---- */
+@media (max-width: 767.98px) {
+    .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
 }
 
-/* ---- 小平板 / 大手机 (768px) ---- */
-@media (max-width: 768px) {
-    body { font-size: var(--fs-base); }
-    section { padding: var(--space-lg) 0; }
-    .section-title { font-size: var(--fs-2xl); }
-    .section-subtitle { font-size: var(--fs-md); margin-bottom: var(--space-lg); }
-    .hero-title { font-size: var(--fs-4xl); text-wrap: balance; }
-    .hero-subtitle { font-size: var(--fs-lg); }
-    .hero-description { font-size: var(--fs-base); white-space: normal; }
-    .hero-buttons { width: min(300px, 100%); }
-    .about-content h3 { font-size: var(--fs-xl); }
-    .tech-grid { grid-template-columns: repeat(2, 1fr); }
-    .service-card { padding: var(--space-lg); }
-    .step-card { padding: var(--space-sm); }
-    .step-title { font-size: var(--fs-base); }
-    .social-links { justify-content: center; }
-}
+/* ---- ≤575.98px：首屏取消全高 ---- */
+@media (max-width: 575.98px) {
+    /* 与 _sections.css 的 section.hero-section 保持同特异性 */
+    section.hero-section {
+        min-height: auto;
+    }
 
-/* ---- 手机 (576px) ---- */
-@media (max-width: 576px) {
-    .hero-section { min-height: auto; padding: 120px 0 var(--space-xl); }
-    .hero-title { font-size: var(--fs-2xl); text-wrap: balance; word-break: break-word; }
-    .hero-subtitle { font-size: var(--fs-md); }
-    .section-title { font-size: var(--fs-xl); }
-    .tech-grid { grid-template-columns: 1fr 1fr; gap: var(--space-xs); }
-    .tech-item { padding: var(--space-sm); font-size: var(--fs-xs); }
-    .service-card { padding: var(--space-md); }
-    .service-card h4 { font-size: var(--fs-lg); }
-    .service-card p { font-size: var(--fs-sm); }
-    .product-image { min-height: 140px; padding: var(--space-lg); }
-    .product-image i { font-size: var(--fs-3xl); }
-    .product-content { padding: var(--space-md); }
-    .product-content h4 { font-size: var(--fs-lg); }
-    .step-card { padding: var(--space-sm); }
-    .step-title { font-size: var(--fs-base); }
-    .step-content p { font-size: var(--fs-xs); }
-    .wechat-qrcode { padding: var(--space-sm); }
-    .wechat-qrcode img { max-width: 120px; }
-    .social-links a { width: 34px; height: 34px; }
+    .stats-row {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }

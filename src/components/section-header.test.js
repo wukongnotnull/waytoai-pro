@@ -14,13 +14,15 @@ describe('renderSectionHeader', () => {
     expect(html).not.toContain('section-divider')
   })
 
-  it('includes diamond divider when showDivider is true', () => {
+  it('includes a plain decorative rule when showDivider is true', () => {
     const html = renderSectionHeader({
       title: '我们的服务',
       subtitle: '全方位AI解决方案',
       showDivider: true,
     })
     expect(html).toContain('section-divider')
-    expect(html).toContain('fa-diamond')
+    expect(html).toContain('aria-hidden="true"')
+    // 分割装饰已从「渐变线 + 钻石图标」改为单条细线
+    expect(html).not.toContain('fa-diamond')
   })
 })

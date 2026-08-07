@@ -1,8 +1,11 @@
 /* ============================================
-   基础样式 - 重置与排版
+   基础层 — 重置、排版、排印工具类
+   规格：docs/design-system.md §4
    ============================================ */
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -13,40 +16,305 @@ html {
 }
 
 body {
-    font-family: var(--font-body);
-    font-size: var(--fs-md);
+    font-family: var(--font-serif);
+    font-size: var(--fs-para-m);
+    font-weight: var(--fw-regular);
     line-height: var(--lh-normal);
-    color: var(--text-secondary);
-    background: var(--bg-primary);
+    color: var(--text);
+    background: var(--background);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3, h4, h5, h6, .hero-title, .section-title {
-    font-family: var(--font-display);
-    color: var(--text-primary);
+/* ---- 标题：无衬线 ---- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-sans);
+    color: var(--text);
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: var(--fs-display-xl);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--ls-tighter);
+}
+
+h2 {
+    font-size: var(--fs-display-l);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--ls-tighter);
+}
+
+h3 {
+    font-size: var(--fs-display-m);
     font-weight: var(--fw-semibold);
     line-height: var(--lh-tight);
     letter-spacing: var(--ls-tight);
 }
 
-em, .italic { font-style: italic; }
-strong, .bold { font-weight: var(--fw-semibold); }
-
-.mono, code, .tech-item {
-    font-family: var(--font-mono);
-    font-size: var(--fs-sm);
+h4 {
+    font-size: var(--fs-display-s);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-snug);
 }
 
-/* 滚动进度指示器 */
+h5 {
+    font-size: var(--fs-display-xs);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-snug);
+}
+
+h6 {
+    font-size: var(--fs-detail-l);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-snug);
+}
+
+/* ---- 正文：衬线 ---- */
+p {
+    text-wrap: pretty;
+}
+
+a {
+    color: var(--link);
+    transition: color var(--dur-base) var(--ease);
+}
+
+a:hover {
+    color: var(--link-hover);
+}
+
+em,
+.italic {
+    font-style: italic;
+}
+
+strong,
+.bold {
+    font-weight: var(--fw-semibold);
+}
+
+/* ---- 等宽：元数据 ---- */
+.mono,
+code,
+kbd,
+samp {
+    font-family: var(--font-mono);
+    font-size: var(--fs-detail-s);
+    line-height: var(--lh-loose);
+}
+
+/* ---- 焦点可见 ---- */
+:focus-visible {
+    outline: var(--focus-w) solid var(--text);
+    outline-offset: var(--focus-offset);
+}
+
+/* ============================================
+   排印工具类
+
+   每个类先声明 --text-style-* 契约再消费，
+   父级可只覆写单项而不破坏其余规则。
+   ============================================ */
+
+.u-display-xxl,
+.u-display-xl,
+.u-display-l,
+.u-display-m,
+.u-display-s,
+.u-display-xs,
+.u-para-l,
+.u-para-m,
+.u-para-s,
+.u-para-xs,
+.u-detail-l,
+.u-detail-m,
+.u-detail-s,
+.u-detail-xs,
+.u-mono {
+    font-family: var(--text-style-font);
+    font-size: var(--text-style-size);
+    font-weight: var(--text-style-weight);
+    line-height: var(--text-style-lh);
+    letter-spacing: var(--text-style-ls);
+}
+
+/* Display — 无衬线标题 */
+.u-display-xxl {
+    --text-style-font: var(--font-sans);
+    --text-style-size: var(--fs-display-xxl);
+    --text-style-weight: var(--fw-bold);
+    --text-style-lh: var(--lh-tight);
+    --text-style-ls: var(--ls-tighter);
+    text-wrap: balance;
+}
+
+.u-display-xl {
+    --text-style-font: var(--font-sans);
+    --text-style-size: var(--fs-display-xl);
+    --text-style-weight: var(--fw-bold);
+    --text-style-lh: var(--lh-tight);
+    --text-style-ls: var(--ls-tighter);
+    text-wrap: balance;
+}
+
+.u-display-l {
+    --text-style-font: var(--font-sans);
+    --text-style-size: var(--fs-display-l);
+    --text-style-weight: var(--fw-bold);
+    --text-style-lh: var(--lh-tight);
+    --text-style-ls: var(--ls-tighter);
+    text-wrap: balance;
+}
+
+.u-display-m {
+    --text-style-font: var(--font-sans);
+    --text-style-size: var(--fs-display-m);
+    --text-style-weight: var(--fw-semibold);
+    --text-style-lh: var(--lh-tight);
+    --text-style-ls: var(--ls-tight);
+    text-wrap: balance;
+}
+
+.u-display-s {
+    --text-style-font: var(--font-sans);
+    --text-style-size: var(--fs-display-s);
+    --text-style-weight: var(--fw-semibold);
+    --text-style-lh: var(--lh-snug);
+    --text-style-ls: var(--ls-none);
+    text-wrap: balance;
+}
+
+.u-display-xs {
+    --text-style-font: var(--font-sans);
+    --text-style-size: var(--fs-display-xs);
+    --text-style-weight: var(--fw-bold);
+    --text-style-lh: var(--lh-snug);
+    --text-style-ls: var(--ls-none);
+    text-wrap: balance;
+}
+
+/* Paragraph — 衬线正文 */
+.u-para-l {
+    --text-style-font: var(--font-serif);
+    --text-style-size: var(--fs-para-l);
+    --text-style-weight: var(--fw-regular);
+    --text-style-lh: var(--lh-normal);
+    --text-style-ls: var(--ls-none);
+    text-wrap: pretty;
+}
+
+.u-para-m {
+    --text-style-font: var(--font-serif);
+    --text-style-size: var(--fs-para-m);
+    --text-style-weight: var(--fw-regular);
+    --text-style-lh: var(--lh-normal);
+    --text-style-ls: var(--ls-none);
+    text-wrap: pretty;
+}
+
+.u-para-s {
+    --text-style-font: var(--font-serif);
+    --text-style-size: var(--fs-para-s);
+    --text-style-weight: var(--fw-regular);
+    --text-style-lh: var(--lh-loose);
+    --text-style-ls: var(--ls-none);
+    text-wrap: pretty;
+}
+
+.u-para-xs {
+    --text-style-font: var(--font-serif);
+    --text-style-size: var(--fs-para-xs);
+    --text-style-weight: var(--fw-regular);
+    --text-style-lh: var(--lh-loose);
+    --text-style-ls: var(--ls-none);
+    text-wrap: pretty;
+}
+
+/* Detail — 无衬线 UI 文字 */
+.u-detail-l {
+    --text-style-font: var(--font-sans);
+    --text-style-size: var(--fs-detail-l);
+    --text-style-weight: var(--fw-regular);
+    --text-style-lh: var(--lh-normal);
+    --text-style-ls: var(--ls-none);
+    text-wrap: pretty;
+}
+
+.u-detail-m {
+    --text-style-font: var(--font-sans);
+    --text-style-size: var(--fs-detail-m);
+    --text-style-weight: var(--fw-regular);
+    --text-style-lh: var(--lh-normal);
+    --text-style-ls: var(--ls-none);
+    text-wrap: pretty;
+}
+
+.u-detail-s {
+    --text-style-font: var(--font-sans);
+    --text-style-size: var(--fs-detail-s);
+    --text-style-weight: var(--fw-regular);
+    --text-style-lh: var(--lh-snug);
+    --text-style-ls: var(--ls-none);
+    text-wrap: pretty;
+}
+
+.u-detail-xs {
+    --text-style-font: var(--font-sans);
+    --text-style-size: var(--fs-detail-xs);
+    --text-style-weight: var(--fw-regular);
+    --text-style-lh: var(--lh-snug);
+    --text-style-ls: var(--ls-none);
+    text-wrap: pretty;
+}
+
+/* Mono — 元数据 */
+.u-mono {
+    --text-style-font: var(--font-mono);
+    --text-style-size: var(--fs-mono);
+    --text-style-weight: var(--fw-regular);
+    --text-style-lh: var(--lh-loose);
+    --text-style-ls: var(--ls-none);
+}
+
+/* ---- 修饰类 ---- */
+.u-font-sans { font-family: var(--font-sans); }
+.u-font-serif { font-family: var(--font-serif); }
+.u-font-mono { font-family: var(--font-mono); }
+
+.u-weight-medium { font-weight: var(--fw-medium); }
+.u-weight-semibold { font-weight: var(--fw-semibold); }
+
+.u-caps {
+    text-transform: uppercase;
+    letter-spacing: var(--ls-caps);
+}
+
+.u-balance { text-wrap: balance; }
+.u-pretty { text-wrap: pretty; }
+
+.u-muted { color: var(--text-muted); }
+.u-accent { color: var(--accent-strong); }
+
+.u-measure-title { max-width: var(--measure-title); }
+.u-measure-body { max-width: var(--measure-body); }
+
+/* ---- 滚动进度指示器 ---- */
 .scroll-progress {
     position: fixed;
     top: 0;
     left: 0;
     width: 0%;
-    height: 3px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    height: var(--focus-w);
+    background: var(--accent);
     z-index: 9999;
-    transition: width 0.1s linear;
+    transition: width var(--dur-fast) linear;
 }

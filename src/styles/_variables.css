@@ -1,113 +1,501 @@
 /* ============================================
-   CSS 变量 - 设计系统
+   设计 Token — 三层架构
+   L1 原语 (--swatch-* / --size-*)
+   L2 语义 (主题作用域颜色 + 排印 + 间距 + 形状 + 动效)
+   L3 组件契约见 _components.css
+
+   规格：docs/design-system.md
+   组件 CSS 禁止直接引用 --swatch-*
    ============================================ */
 
-:root {
-    /* 字体族 */
-    --font-display: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
-    --font-body: 'Source Serif 4', 'Noto Serif SC', 'Songti SC', serif;
-    --font-mono: 'JetBrains Mono', 'SF Mono', Monaco, 'Fira Code', monospace;
+/* ============================================
+   自托管楷体子集 — 仅使命/愿景用字（见 scripts/subset-wenkai-quote.sh）
+   ============================================ */
+@font-face {
+    font-family: 'LXGW WenKai';
+    src: url('/fonts/lxgw-wenkai-sc-quote.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
 
-    /* 字体粗细 */
-    --fw-light: 300;
+@font-face {
+    font-family: 'LXGW WenKai TC';
+    src: url('/fonts/lxgw-wenkai-tc-quote.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ============================================
+   L1 · 原语色板
+   ============================================ */
+:root {
+    /* Slate — 深中性 */
+    --swatch-slate-dark: #141413;
+    --swatch-slate-medium: #3d3d3a;
+    --swatch-slate-light: #5e5d59;
+    --swatch-slate-a10: rgba(20, 20, 19, 0.1);
+    --swatch-slate-a20: rgba(20, 20, 19, 0.2);
+
+    /* Ivory — 浅中性 */
+    --swatch-ivory-light: #faf9f5;
+    --swatch-ivory-medium: #f0eee6;
+    --swatch-ivory-dark: #e8e6dc;
+    --swatch-ivory-a10: rgba(250, 249, 245, 0.1);
+    --swatch-ivory-a20: rgba(250, 249, 245, 0.2);
+
+    /* Cloud — 灰中性（分隔线与深底弱化文字） */
+    --swatch-cloud-light: #d1cfc5;
+    --swatch-cloud-medium: #b0aea5;
+    --swatch-cloud-dark: #87867f;
+
+    /* 强调与暖色 */
+    --swatch-clay: #d97757;
+    --swatch-accent: #c6613f;
+    --swatch-kraft: #d4a27f;
+    --swatch-oat: #e3dacc;
+    --swatch-manilla: #ebdbbc;
+
+    /* 辅助色 — 分类标识用，不承载 UI 语义 */
+    --swatch-cactus: #bcd1ca;
+    --swatch-olive: #788c5d;
+    --swatch-sky: #6a9bcc;
+    --swatch-coral: #ebcece;
+    --swatch-fig: #c46686;
+    --swatch-heather: #cbcadb;
+
+    --swatch-white: #fff;
+    --swatch-transparent: transparent;
+}
+
+/* ============================================
+   L1 · 尺寸原语
+
+   固定档 ≤ 1.5rem 不缩放；流式档统一在视口 375px → 1600px 之间插值。
+   公式：clamp(MIN, (MIN − 23.4375 × S)rem + (S × 100)vw, MAX)
+         S = 16 × (MAX − MIN) / 1225
+   ============================================ */
+:root {
+    --size-0: 0rem;
+    --size-0-125: 0.125rem;
+    --size-0-25: 0.25rem;
+    --size-0-375: 0.375rem;
+    --size-0-5: 0.5rem;
+    --size-0-75: 0.75rem;
+    --size-0-875: 0.875rem;
+    --size-1: 1rem;
+    --size-1-125: 1.125rem;
+    --size-1-25: 1.25rem;
+    --size-1-5: 1.5rem;
+
+    --size-2: clamp(1.75rem, 1.6734693878rem + 0.3265306122vw, 2rem);          /* 28 → 32 */
+    --size-2-5: clamp(2rem, 1.8469387755rem + 0.6530612245vw, 2.5rem);         /* 32 → 40 */
+    --size-3: clamp(2.25rem, 2.0204081633rem + 0.9795918367vw, 3rem);          /* 36 → 48 */
+    --size-3-5: clamp(2.375rem, 2.0306122449rem + 1.4693877551vw, 3.5rem);     /* 38 → 56 */
+    --size-4: clamp(2.5rem, 2.0408163265rem + 1.9591836735vw, 4rem);           /* 40 → 64 */
+    --size-4-5: clamp(2.75rem, 2.2142857143rem + 2.2857142857vw, 4.5rem);      /* 44 → 72 */
+    --size-5: clamp(3rem, 2.387755102rem + 2.612244898vw, 5rem);               /* 48 → 80 */
+    --size-6: clamp(3.5rem, 2.7346938776rem + 3.2653061224vw, 6rem);           /* 56 → 96 */
+    --size-7: clamp(4rem, 3.0816326531rem + 3.9183673469vw, 7rem);             /* 64 → 112 */
+    --size-8: clamp(4.5rem, 3.4285714286rem + 4.5714285714vw, 8rem);           /* 72 → 128 */
+    --size-10: clamp(5.5rem, 4.1224489796rem + 5.8775510204vw, 10rem);         /* 88 → 160 */
+    --size-12: clamp(6rem, 4.1632653061rem + 7.8367346939vw, 12rem);           /* 96 → 192 */
+    --size-14: clamp(7rem, 4.8571428571rem + 9.1428571429vw, 14rem);           /* 112 → 224 */
+}
+
+/* ============================================
+   L2 · 排印
+   ============================================ */
+:root {
+    /* 字体栈 — Anthropic Sans/Serif/Mono 的可获取替代，各含 CJK 兜底 */
+    --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-serif: 'Source Serif 4', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', Monaco, 'Fira Code', monospace;
+    /* 引文/使命愿景：默认跟衬线；中文由语言选择器换文楷子集 */
+    --font-quote: var(--font-serif);
+
     --fw-regular: 400;
     --fw-medium: 500;
     --fw-semibold: 600;
     --fw-bold: 700;
 
-    /* 字号梯度 */
-    --fs-xs: 0.75rem;
-    --fs-sm: 0.875rem;
-    --fs-base: 1rem;
-    --fs-md: 1.125rem;
-    --fs-lg: 1.25rem;
-    --fs-xl: 1.5rem;
-    --fs-2xl: 2rem;
-    --fs-3xl: 2.5rem;
-    --fs-4xl: 3.5rem;
-    --fs-5xl: clamp(3.25rem, 7vw, 5.5rem);
+    /* Display — 标题，--font-sans */
+    --fs-display-xxl: var(--size-4-5);
+    --fs-display-xl: var(--size-4);
+    --fs-display-l: var(--size-3);
+    --fs-display-m: var(--size-2);
+    --fs-display-s: var(--size-1-5);
+    --fs-display-xs: var(--size-1-25);
 
-    /* 行高 */
-    --lh-tight: 1.15;
+    /* Paragraph — 正文，--font-serif */
+    --fs-para-l: var(--size-1-5);
+    --fs-para-m: var(--size-1-25);
+    --fs-para-s: var(--size-1-125);
+    --fs-para-xs: var(--size-1);
+
+    /* Detail — UI 文字，--font-sans */
+    --fs-detail-xl: var(--size-1-25);
+    --fs-detail-l: var(--size-1-125);
+    --fs-detail-m: var(--size-1);
+    --fs-detail-s: var(--size-0-875);
+    --fs-detail-xs: var(--size-0-75);
+
+    --fs-mono: var(--size-1-125);
+
+    --lh-flat: 1;
+    --lh-tight: 1.1;
     --lh-snug: 1.3;
-    --lh-normal: 1.7;
-    --lh-relaxed: 1.8;
+    --lh-normal: 1.4;
+    --lh-loose: 1.5;
 
-    /* 字间距 */
-    --ls-tight: -0.02em;
-    --ls-normal: 0;
-    --ls-wide: 0.01em;
-    --ls-wider: 0.05em;
-    --ls-caps: 0.1em;
+    --ls-none: 0;
+    --ls-tight: -0.005em;
+    --ls-tighter: -0.02em;
+    --ls-caps: 0.08em;
+}
 
-    /* 背景色 */
-    --bg-primary: #FAF8F5;
-    --bg-secondary: #F0EBE3;
-    --bg-tertiary: #E5DFD7;
-    --bg-inverse: #1C1917;
+/* ============================================
+   L2 · 中文排印修正
 
-    /* 表面色 */
-    --surface-raised: #FAF8F5;
-    --surface-overlay: rgba(250, 248, 245, 0.95);
-    --surface-inverse: rgba(255, 255, 255, 0.05);
-    --surface-inverse-hover: rgba(255, 255, 255, 0.08);
+   上面那组行高/字距是拉丁文的度量，直接用在汉字上有两处不对：
 
-    /* 强调色 */
-    --accent: #C9A87C;
-    --accent-hover: #B8976A;
-    --accent-light: #DFC9A8;
-    --accent-dark: #A68B5B;
-    --accent-muted: rgba(201, 168, 124, 0.15);
+   1. 负字距会让汉字相撞。拉丁字母之间有可观侧边距，收紧 2% 是收益；
+      汉字在 em 方框里已是满格排布，侧边距极小，再收就是笔画重叠，
+      遇到 、。「」 这类标点尤其明显。中文一律归零。
+   2. 中文需要更松的行高。小写拉丁字母只占 x-height，行间视觉留白
+      远大于数值；汉字撑满字身，同样的 1.4 看起来密得多。
 
-    /* 文字色 */
-    --text-primary: #2D2A26;
-    --text-secondary: #5A5650;
-    --text-muted: #8A8580;
-    --text-inverse: #FAF8F5;
-    --text-inverse-secondary: rgba(250, 248, 245, 0.7);
-    --text-inverse-muted: rgba(250, 248, 245, 0.5);
-    --text-inverse-subtle: rgba(250, 248, 245, 0.6);
+   :lang(zh) 同时匹配 zh-CN 与 zh-TW；因与 :root 同特异性，必须后置。
+   ============================================ */
+:lang(zh) {
+    --lh-tight: 1.25;
+    --lh-snug: 1.45;
+    --lh-normal: 1.65;
+    --lh-loose: 1.8;
 
-    /* 边框色 */
-    --border-default: rgba(45, 42, 38, 0.08);
-    --border-accent: rgba(201, 168, 124, 0.2);
-    --border-inverse: rgba(250, 248, 245, 0.1);
+    --ls-tight: 0;
+    --ls-tighter: 0;
 
-    /* 阴影系统 */
-    --shadow-color: rgba(45, 42, 38, 0.06);
-    --shadow-xs: 0 1px 2px var(--shadow-color);
-    --shadow-sm: 0 2px 8px var(--shadow-color);
-    --shadow-md: 0 4px 16px rgba(45, 42, 38, 0.08);
-    --shadow-lg: 0 8px 32px rgba(45, 42, 38, 0.10);
-    --shadow-xl: 0 16px 48px rgba(45, 42, 38, 0.12);
-    --shadow-accent: 0 8px 32px rgba(201, 168, 124, 0.25);
-    --shadow-accent-sm: 0 4px 16px rgba(201, 168, 124, 0.3);
-    --shadow-accent-lg: 0 8px 24px rgba(201, 168, 124, 0.4);
+    /* ch ≈ 半角；汉字测字宽改用 em（约等于汉字个数） */
+    --measure-title: 14em;
+    --measure-body: 36em;
+    --measure-hero: 36em;
 
-    /* 特效色 */
-    --glow-warm: rgba(240, 235, 227, 0.6);
-    --glow-white: rgba(255, 255, 255, 0.1);
-    --glow-accent: rgba(201, 168, 124, 0.3);
-    --noise-opacity: 0.03;
+    --font-quote: 'LXGW WenKai', 'Noto Serif SC', 'Songti SC', Georgia, serif;
 
-    /* 圆角系统 */
-    --radius-xs: 4px;
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 20px;
-    --radius-xl: 28px;
-    --radius-full: 9999px;
+    /* 压缩全角标点空白；中西文边界自动窄空格；避免不良断行 */
+    text-spacing-trim: trim-start;
+    text-autospace: normal;
+    line-break: strict;
+}
 
-    /* 间距系统 */
-    --space-xs: 8px;
-    --space-sm: 16px;
-    --space-md: 24px;
-    --space-lg: 48px;
-    --space-xl: 80px;
-    --space-2xl: 120px;
+/* ============================================
+   L2 · 繁体字形
 
-    /* 缓动函数 */
-    --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+   Noto Sans/Serif SC 覆盖繁体字的码位，但字形采用简体地区规范
+   （骨、次、肉 等字的写法 SC/TC 不同），用在繁体内容上台港读者能看出来。
+   zh-TW 页面单独加载 TC 字族，见 src/i18n/fonts.js。
+   ============================================ */
+html[lang="zh-TW"] {
+    --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    --font-serif: 'Source Serif 4', 'Noto Serif TC', 'Songti TC', Georgia, serif;
+    --font-quote: 'LXGW WenKai TC', 'Noto Serif TC', 'Songti TC', Georgia, serif;
+}
+
+/* ============================================
+   L2 · 间距与节奏
+   ============================================ */
+:root {
+    --space-1: var(--size-0-25);
+    --space-2: var(--size-0-5);
+    --space-3: var(--size-0-75);
+    --space-4: var(--size-1);
+    --space-5: var(--size-1-5);
+    --space-6: var(--size-2);
+    --space-7: var(--size-2-5);
+    --space-8: var(--size-3);
+    --space-9: var(--size-4);
+    --space-10: var(--size-5);
+    --space-11: var(--size-6);
+    --space-12: var(--size-10);
+
+    /* 组件内间距只允许用这 5 档 */
+    --gap-xs: var(--space-2);
+    --gap-s: var(--space-4);
+    --gap-m: var(--space-5);
+    --gap-l: var(--space-8);
+    --gap-xl: var(--space-9);
+
+    /* 区块垂直留白 */
+    --section-none: var(--size-0);
+    --section-xs: var(--size-2);
+    --section-sm: var(--size-4);
+    --section-md: var(--size-6);
+    --section-main: var(--size-10);
+    --section-lg: var(--size-14);
+    --section-top: var(--size-12);
+
+    /* 布局 */
+    --site-margin: clamp(2rem, 1.0816326531rem + 3.9183673469vw, 5rem);
+    --measure-title: 24ch;
+    --measure-body: 70ch;
+    --measure-hero: 40ch;
+    --nav-height: 4.25rem;
+}
+
+/* ============================================
+   L2 · 形状、描边、焦点
+   ============================================ */
+:root {
+    --border-w: 1px;
+
+    --radius-sm: var(--size-0-25);
+    --radius-md: var(--size-0-5);
+    --radius-lg: var(--size-1);
+    --radius-round: 100vw;
+
+    --focus-w: 0.125rem;
+    --focus-offset: 0.25rem;
+}
+
+/* ============================================
+   L2 · 动效
+   ============================================ */
+:root {
+    --dur-fast: 0.1s;
+    --dur-base: 0.2s;
+    --dur-slow: 0.3s;
+    --dur-nav: 0.4s;
+    --dur-reveal: 0.8s;
+
+    --ease: ease;
+    --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* ============================================
+   L2 · 主题 — 颜色语义
+
+   颜色 token 只在主题类里定义，:root 不放颜色。
+   挂在 <body> 或任意容器上即可整段换肤。
+   括号内为实测对比度（WCAG 2.1 相对亮度）。
+   ============================================ */
+
+/* 浅色（默认） */
+.theme-light {
+    --background: var(--swatch-ivory-light);
+    --surface: var(--swatch-ivory-medium);
+    --surface-hover: var(--swatch-ivory-dark);
+
+    --card: var(--swatch-white);
+    --card-faded: var(--swatch-slate-a10);
+    --card-faded-hover: var(--swatch-slate-a20);
+
+    --text: var(--swatch-slate-dark);          /* 17.5:1 */
+    --text-muted: var(--swatch-slate-light);   /*  6.3:1 */
+
+    --border: var(--swatch-slate-a10);
+    --border-hover: var(--swatch-slate-a20);
+
+    --link: var(--swatch-slate-dark);
+    --link-hover: var(--swatch-slate-light);
+
+    --accent: var(--swatch-clay);              /* 装饰性，不承载文字 */
+    --accent-strong: var(--swatch-accent);     /*  3.8:1 — 仅大字号 */
+
+    --button-primary-bg: var(--swatch-slate-dark);
+    --button-primary-border: var(--swatch-slate-dark);
+    --button-primary-text: var(--swatch-ivory-light);
+    --button-primary-bg-hover: var(--swatch-slate-medium);
+    --button-primary-border-hover: var(--swatch-slate-medium);
+    --button-primary-text-hover: var(--swatch-ivory-light);
+
+    --button-secondary-bg: var(--swatch-transparent);
+    --button-secondary-border: var(--swatch-slate-dark);
+    --button-secondary-text: var(--swatch-slate-dark);
+    --button-secondary-bg-hover: var(--swatch-slate-dark);
+    --button-secondary-border-hover: var(--swatch-slate-dark);
+    --button-secondary-text-hover: var(--swatch-ivory-light);
+
+    --button-tertiary-bg: var(--swatch-transparent);
+    --button-tertiary-border: var(--border);
+    --button-tertiary-text: var(--text);
+    --button-tertiary-bg-hover: var(--swatch-transparent);
+    --button-tertiary-border-hover: var(--text);
+    --button-tertiary-text-hover: var(--text);
+}
+
+/* 深色反转 */
+.theme-dark {
+    --background: var(--swatch-slate-dark);
+    --surface: var(--swatch-slate-medium);
+    --surface-hover: var(--swatch-slate-light);
+
+    --card: var(--swatch-slate-medium);
+    --card-faded: var(--swatch-ivory-a10);
+    --card-faded-hover: var(--swatch-ivory-a20);
+
+    --text: var(--swatch-ivory-light);          /* 17.5:1 */
+    --text-muted: var(--swatch-cloud-light);    /* 11.8:1 */
+
+    --border: var(--swatch-ivory-a10);
+    --border-hover: var(--swatch-ivory-a20);
+
+    /* 参照系统在深色主题下把 link 硬写为 slate-dark，对比度不足；此处跟随 --text */
+    --link: var(--swatch-ivory-light);
+    --link-hover: var(--swatch-kraft);          /*  8.1:1 */
+
+    --accent: var(--swatch-clay);
+    --accent-strong: var(--swatch-kraft);
+
+    --button-primary-bg: var(--swatch-ivory-light);
+    --button-primary-border: var(--swatch-ivory-light);
+    --button-primary-text: var(--swatch-slate-dark);
+    --button-primary-bg-hover: var(--swatch-ivory-medium);
+    --button-primary-border-hover: var(--swatch-ivory-medium);
+    --button-primary-text-hover: var(--swatch-slate-dark);
+
+    --button-secondary-bg: var(--swatch-transparent);
+    --button-secondary-border: var(--swatch-ivory-light);
+    --button-secondary-text: var(--swatch-ivory-light);
+    --button-secondary-bg-hover: var(--swatch-ivory-light);
+    --button-secondary-border-hover: var(--swatch-ivory-light);
+    --button-secondary-text-hover: var(--swatch-slate-dark);
+
+    --button-tertiary-bg: var(--swatch-transparent);
+    --button-tertiary-border: var(--border);
+    --button-tertiary-text: var(--text);
+    --button-tertiary-bg-hover: var(--swatch-transparent);
+    --button-tertiary-border-hover: var(--text);
+    --button-tertiary-text-hover: var(--text);
+}
+
+/* 暖色调区块 */
+.theme-tinted {
+    --background: var(--swatch-oat);
+    --surface: var(--swatch-slate-a10);
+    --surface-hover: var(--swatch-slate-a20);
+
+    --card: var(--swatch-ivory-light);
+    --card-faded: var(--swatch-slate-a10);
+    --card-faded-hover: var(--swatch-slate-a20);
+
+    --text: var(--swatch-slate-dark);          /* 13.3:1 */
+    --text-muted: var(--swatch-slate-light);   /*  4.8:1 */
+
+    --border: var(--swatch-slate-a20);
+    --border-hover: var(--swatch-slate-light);
+
+    --link: var(--swatch-slate-dark);
+    --link-hover: var(--swatch-slate-light);
+
+    --accent: var(--swatch-accent);
+    --accent-strong: var(--swatch-accent);
+
+    --button-primary-bg: var(--swatch-slate-dark);
+    --button-primary-border: var(--swatch-slate-dark);
+    --button-primary-text: var(--swatch-ivory-light);
+    --button-primary-bg-hover: var(--swatch-slate-medium);
+    --button-primary-border-hover: var(--swatch-slate-medium);
+    --button-primary-text-hover: var(--swatch-ivory-light);
+
+    --button-secondary-bg: var(--swatch-transparent);
+    --button-secondary-border: var(--swatch-slate-dark);
+    --button-secondary-text: var(--swatch-slate-dark);
+    --button-secondary-bg-hover: var(--swatch-slate-dark);
+    --button-secondary-border-hover: var(--swatch-slate-dark);
+    --button-secondary-text-hover: var(--swatch-ivory-light);
+
+    --button-tertiary-bg: var(--swatch-transparent);
+    --button-tertiary-border: var(--border);
+    --button-tertiary-text: var(--text);
+    --button-tertiary-bg-hover: var(--swatch-transparent);
+    --button-tertiary-border-hover: var(--text);
+    --button-tertiary-text-hover: var(--text);
+}
+
+/* 品牌色带 — 仅用于短文案 + CTA，不承载长正文与弱化文字层级 */
+.theme-clay {
+    --background: var(--swatch-clay);
+    --surface: var(--swatch-slate-a10);
+    --surface-hover: var(--swatch-slate-a20);
+
+    --card: var(--swatch-ivory-light);
+    --card-faded: var(--swatch-slate-a10);
+    --card-faded-hover: var(--swatch-slate-a20);
+
+    --text: var(--swatch-slate-dark);          /* 5.9:1 — AA，不用于长正文 */
+    --text-muted: var(--swatch-slate-dark);    /* 饱和底上不设弱化层级 */
+
+    --border: var(--swatch-slate-a20);
+    --border-hover: var(--swatch-slate-dark);
+
+    /* 饱和底上换色无法保证对比度，链接 hover 靠下划线表达 */
+    --link: var(--swatch-slate-dark);
+    --link-hover: var(--swatch-slate-dark);
+
+    --accent: var(--swatch-slate-dark);
+    --accent-strong: var(--swatch-slate-dark);
+
+    --button-primary-bg: var(--swatch-slate-dark);
+    --button-primary-border: var(--swatch-slate-dark);
+    --button-primary-text: var(--swatch-ivory-light);
+    --button-primary-bg-hover: var(--swatch-slate-medium);
+    --button-primary-border-hover: var(--swatch-slate-medium);
+    --button-primary-text-hover: var(--swatch-ivory-light);
+
+    --button-secondary-bg: var(--swatch-transparent);
+    --button-secondary-border: var(--swatch-slate-dark);
+    --button-secondary-text: var(--swatch-slate-dark);
+    --button-secondary-bg-hover: var(--swatch-slate-dark);
+    --button-secondary-border-hover: var(--swatch-slate-dark);
+    --button-secondary-text-hover: var(--swatch-ivory-light);
+
+    --button-tertiary-bg: var(--swatch-transparent);
+    --button-tertiary-border: var(--border);
+    --button-tertiary-text: var(--text);
+    --button-tertiary-bg-hover: var(--swatch-transparent);
+    --button-tertiary-border-hover: var(--text);
+    --button-tertiary-text-hover: var(--text);
+}
+
+/* 根作用域取浅色主题，保证未挂 class 的页面也有完整语义层 */
+:root {
+    --background: var(--swatch-ivory-light);
+    --surface: var(--swatch-ivory-medium);
+    --surface-hover: var(--swatch-ivory-dark);
+    --card: var(--swatch-white);
+    --card-faded: var(--swatch-slate-a10);
+    --card-faded-hover: var(--swatch-slate-a20);
+    --text: var(--swatch-slate-dark);
+    --text-muted: var(--swatch-slate-light);
+    --border: var(--swatch-slate-a10);
+    --border-hover: var(--swatch-slate-a20);
+    --link: var(--swatch-slate-dark);
+    --link-hover: var(--swatch-slate-light);
+    --accent: var(--swatch-clay);
+    --accent-strong: var(--swatch-accent);
+
+    --button-primary-bg: var(--swatch-slate-dark);
+    --button-primary-border: var(--swatch-slate-dark);
+    --button-primary-text: var(--swatch-ivory-light);
+    --button-primary-bg-hover: var(--swatch-slate-medium);
+    --button-primary-border-hover: var(--swatch-slate-medium);
+    --button-primary-text-hover: var(--swatch-ivory-light);
+
+    --button-secondary-bg: var(--swatch-transparent);
+    --button-secondary-border: var(--swatch-slate-dark);
+    --button-secondary-text: var(--swatch-slate-dark);
+    --button-secondary-bg-hover: var(--swatch-slate-dark);
+    --button-secondary-border-hover: var(--swatch-slate-dark);
+    --button-secondary-text-hover: var(--swatch-ivory-light);
+
+    --button-tertiary-bg: var(--swatch-transparent);
+    --button-tertiary-border: var(--border);
+    --button-tertiary-text: var(--text);
+    --button-tertiary-bg-hover: var(--swatch-transparent);
+    --button-tertiary-border-hover: var(--text);
+    --button-tertiary-text-hover: var(--text);
 }

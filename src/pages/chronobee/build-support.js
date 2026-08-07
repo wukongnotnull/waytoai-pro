@@ -1,4 +1,5 @@
 import { escapeAttr, escapeHtml } from '../../components/html.js'
+import { fontLinksHtml } from '../../i18n/fonts.js'
 import { getChronoBeeMessages } from '../../i18n/get-chronobee-messages.js'
 import { DEFAULT_LOCALE, htmlLang } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
@@ -43,9 +44,7 @@ export function buildChronoBeeSupport(locale = DEFAULT_LOCALE) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   ${seo}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Noto+Serif+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  ${fontLinksHtml(locale)}
   <link href="/css/chronobee-doc.css" rel="stylesheet">
 </head>
 <body class="cb-page">

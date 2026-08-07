@@ -1,8 +1,8 @@
 export const home = {
   meta: {
-    title: 'AI之道｜悟空非空也粉丝专享的 AI 学习平台',
+    title: 'AI之道｜悟空非空也粉丝专享的AI学习平台',
     description:
-      '悟空非空也出品：AI 学习与会员服务，以及时间记录应用 Chrono Bee。',
+      '悟空非空也出品：AI学习与会员服务，以及时间记录应用Chrono Bee。',
   },
   brand: 'AI之道官网',
   nav: [
@@ -19,7 +19,7 @@ export const home = {
     titleHtml: '探索<span class="text-gradient">AI之道</span>',
     subtitle: '全网最强科普AI知识的专享网站',
     descriptionHtml:
-      '<strong>悟空非空也</strong>的粉丝专享网站，帮助粉丝快速高效地学习和应用 AI 技术。',
+      '<strong>悟空非空也</strong>的粉丝专享网站，帮助粉丝快速高效地学习和应用AI技术。',
     actions: [
       { variant: 'primary', href: '#contact', label: '成为会员', size: 'lg' },
       {
@@ -35,23 +35,23 @@ export const home = {
     title: '关于AI之道',
     subtitle: '专注人工智能技术学习与应用',
     missionTitle: '我们的使命',
-    missionHtml: '畅学 AI ， <strong>AI之道</strong> 致力于为职场赋能。 ',
+    missionHtml: '畅学AI，<strong>AI之道</strong>致力于为职场赋能。',
     visionTitle: '我们的愿景',
-    visionHtml: '成为职场精英的智能伙伴，掌控未来，从 <strong>AI之道</strong> 开始。',
+    visionHtml: '成为职场精英的智能伙伴，掌控未来，从<strong>AI之道</strong>开始。',
   },
   stats: [
     { value: '100+', label: '成功项目' },
     { value: '50+', label: '合作伙伴' },
     { value: '15+年', label: '行业经验' },
   ],
-  techItems: ['AGI', 'LLM', '智能体', 'AI 编程', 'Coze', 'RAG'],
+  techItems: ['AGI', 'LLM', '智能体', 'AI编程', 'Coze', 'RAG'],
   services: {
     title: '我们的服务',
     subtitle: '全方位AI解决方案',
     items: [
       {
         icon: 'fas fa-comments',
-        title: '1v1 咨询答疑服务',
+        title: '1v1咨询答疑服务',
         description: '你可以和专家一对一地交流，解决你在学习或应用人工智能时遇到的问题。',
       },
       {
@@ -67,18 +67,18 @@ export const home = {
       },
       {
         icon: 'fas fa-newspaper',
-        title: 'AI 最新资讯',
+        title: 'AI最新资讯',
         description: '我们会定期更新人工智能领域的最新动态和资讯，让你随时了解最新的技术趋势和行业动向。',
       },
       {
         icon: 'fas fa-graduation-cap',
-        title: 'AI 通识课程',
+        title: 'AI通识课程',
         description: '我们提供了简单易懂的AI基础课程，适合初学者入门，让你了解人工智能的基本概念和应用。',
       },
       {
         icon: 'fas fa-chalkboard-teacher',
         title: '面向职业的教学和分享',
-        description: '邀请行业内的专家和从业者分享 AI 使用经验，帮助你更好地规划和发展自己的职业生涯。',
+        description: '邀请行业内的专家和从业者分享AI使用经验，帮助你更好地规划和发展自己的职业生涯。',
       },
     ],
   },
@@ -89,14 +89,14 @@ export const home = {
       kicker: '新品',
       title: 'Chrono Bee',
       description: '记录时间去向，复盘每一天。本地优先的跨端时间记录工具。',
-      cta: '了解 Chrono Bee →',
+      cta: '了解Chrono Bee →',
       path: '/chronobee/',
     },
     items: [
       {
         icon: 'fas fa-database fa-3x',
         title: 'AI之道知识库',
-        description: '全网最牛科普 AI / AGI 的粉丝专享知识库。',
+        description: '全网最牛科普AI / AGI的粉丝专享知识库。',
         features: ['游客专区', '会员专区', '其他专区'],
       },
       {
@@ -119,12 +119,12 @@ export const home = {
     steps: [
       {
         step: 1,
-        title: '第 1 步',
+        title: '第1步',
         contentHtml: `<p>点击<a href="https://codecity.feishu.cn/wiki/HYjHwRBg2ibgt1kmpEOcscWYnLb" target="_blank" style="color: #0071e3; text-decoration: none;">链接</a>，阅读 <strong>官网会员</strong> 享受的所有权益和须知。</p>`,
       },
       {
         step: 2,
-        title: '第 2 步',
+        title: '第2步',
         contentHtml: `<div class="wechat-qrcode">
                                     <h5 class="qrcode-title">扫描下方二维码，立即添加好友</h5>
                                     <p class="qrcode-desc">微信号：vme99520</p>
@@ -134,13 +134,13 @@ export const home = {
       },
       {
         step: 3,
-        title: '第 3 步',
+        title: '第3步',
         contentHtml: `<p>成为 <strong>悟空非空也</strong> 好友后，主动邀请你加入 <strong>飞书端会员群</strong>，进群成功后，自动开通 <strong>会员所有权限</strong>。</p>`,
       },
       {
         step: 4,
-        title: '第 4 步',
-        contentHtml: `<p>恭喜成为官网会员，享受官网所有内容和服务，现在开始你的 <strong>AI 学习之旅</strong>吧。</p>
+        title: '第4步',
+        contentHtml: `<p>恭喜成为官网会员，享受官网所有内容和服务，现在开始你的<strong>AI学习之旅</strong>吧。</p>
                                 <div class="celebration">
                                     <i class="fas fa-hands-clapping fa-2x"></i>
                                     <span>欢迎加入AI之道大家庭！</span>

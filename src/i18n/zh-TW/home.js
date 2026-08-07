@@ -1,8 +1,8 @@
 export const home = {
   meta: {
-    title: 'AI之道｜悟空非空也粉絲專享的 AI 學習平臺',
+    title: 'AI之道｜悟空非空也粉絲專享的AI學習平臺',
     description:
-      '悟空非空也出品：AI 學習與會員服務，以及時間記錄應用 Chrono Bee。',
+      '悟空非空也出品：AI學習與會員服務，以及時間記錄應用Chrono Bee。',
   },
   brand: 'AI之道官網',
   nav: [
@@ -19,7 +19,7 @@ export const home = {
     titleHtml: '探索<span class="text-gradient">AI之道</span>',
     subtitle: '全網最強科普AI知識的專享網站',
     descriptionHtml:
-      '<strong>悟空非空也</strong>的粉絲專享網站，幫助粉絲快速高效地學習和應用 AI 技術。',
+      '<strong>悟空非空也</strong>的粉絲專享網站，幫助粉絲快速高效地學習和應用AI技術。',
     actions: [
       { variant: 'primary', href: '#contact', label: '成為會員', size: 'lg' },
       {
@@ -35,23 +35,23 @@ export const home = {
     title: '關於AI之道',
     subtitle: '專注人工智慧技術學習與應用',
     missionTitle: '我們的使命',
-    missionHtml: '暢學 AI ， <strong>AI之道</strong> 致力於為職場賦能。 ',
+    missionHtml: '暢學AI，<strong>AI之道</strong>致力於為職場賦能。',
     visionTitle: '我們的願景',
-    visionHtml: '成為職場精英的智慧夥伴，掌控未來，從 <strong>AI之道</strong> 開始。',
+    visionHtml: '成為職場精英的智慧夥伴，掌控未來，從<strong>AI之道</strong>開始。',
   },
   stats: [
     { value: '100+', label: '成功專案' },
     { value: '50+', label: '合作夥伴' },
     { value: '15+年', label: '行業經驗' },
   ],
-  techItems: ['AGI', 'LLM', '智慧體', 'AI 程式設計', 'Coze', 'RAG'],
+  techItems: ['AGI', 'LLM', '智慧體', 'AI程式設計', 'Coze', 'RAG'],
   services: {
     title: '我們的服務',
     subtitle: '全方位AI解決方案',
     items: [
       {
         icon: 'fas fa-comments',
-        title: '1v1 諮詢答疑服務',
+        title: '1v1諮詢答疑服務',
         description: '你可以和專家一對一地交流，解決你在學習或應用人工智慧時遇到的問題。',
       },
       {
@@ -63,22 +63,22 @@ export const home = {
         icon: 'fas fa-user-shield',
         title: '遊客專區和會員專區',
         description:
-          '這是一個有關人工智慧的學習資料庫，裡面有各種各樣免費或者收費的課程、文件和案例，幫助你更系統地學習AI知識。',
+          '這是一個有關人工智慧的學習資料庫，裡面有各種各樣免費或者收費的課程、文檔和案例，幫助你更系統地學習AI知識。',
       },
       {
         icon: 'fas fa-newspaper',
-        title: 'AI 最新資訊',
+        title: 'AI最新資訊',
         description: '我們會定期更新人工智慧領域的最新動態和資訊，讓你隨時了解最新的技術趨勢和行業動向。',
       },
       {
         icon: 'fas fa-graduation-cap',
-        title: 'AI 通識課程',
+        title: 'AI通識課程',
         description: '我們提供了簡單易懂的AI基礎課程，適合初學者入門，讓你了解人工智慧的基本概念和應用。',
       },
       {
         icon: 'fas fa-chalkboard-teacher',
         title: '面向職業的教學和分享',
-        description: '邀請行業內的專家和從業者分享 AI 使用經驗，幫助你更好地規劃和發展自己的職業生涯。',
+        description: '邀請行業內的專家和從業者分享AI使用經驗，幫助你更好地規劃和發展自己的職業生涯。',
       },
     ],
   },
@@ -89,14 +89,14 @@ export const home = {
       kicker: '新品',
       title: 'Chrono Bee',
       description: '記錄時間去向，複盤每一天。本地優先的跨端時間記錄工具。',
-      cta: '了解 Chrono Bee →',
+      cta: '了解Chrono Bee →',
       path: '/chronobee/',
     },
     items: [
       {
         icon: 'fas fa-database fa-3x',
         title: 'AI之道知識庫',
-        description: '全網最牛科普 AI / AGI 的粉絲專享知識庫。',
+        description: '全網最牛科普AI / AGI的粉絲專享知識庫。',
         features: ['遊客專區', '會員專區', '其他專區'],
       },
       {
@@ -119,12 +119,12 @@ export const home = {
     steps: [
       {
         step: 1,
-        title: '第 1 步',
+        title: '第1步',
         contentHtml: `<p>點擊<a href="https://codecity.feishu.cn/wiki/HYjHwRBg2ibgt1kmpEOcscWYnLb" target="_blank" style="color: #0071e3; text-decoration: none;">連結</a>，閱讀 <strong>官網會員</strong> 享受的所有權益和須知。</p>`,
       },
       {
         step: 2,
-        title: '第 2 步',
+        title: '第2步',
         contentHtml: `<div class="wechat-qrcode">
                                     <h5 class="qrcode-title">掃描下方二維碼，立即添加好友</h5>
                                     <p class="qrcode-desc">微信號：vme99520</p>
@@ -134,13 +134,13 @@ export const home = {
       },
       {
         step: 3,
-        title: '第 3 步',
+        title: '第3步',
         contentHtml: `<p>成為 <strong>悟空非空也</strong> 好友後，主動邀請你加入 <strong>飛書端會員群</strong>，進群成功後，自動開通 <strong>會員所有權限</strong>。</p>`,
       },
       {
         step: 4,
-        title: '第 4 步',
-        contentHtml: `<p>恭喜成為官網會員，享受官網所有內容和服務，現在開始你的 <strong>AI 學習之旅</strong>吧。</p>
+        title: '第4步',
+        contentHtml: `<p>恭喜成為官網會員，享受官網所有內容和服務，現在開始你的<strong>AI學習之旅</strong>吧。</p>
                                 <div class="celebration">
                                     <i class="fas fa-hands-clapping fa-2x"></i>
                                     <span>歡迎加入AI之道大家庭！</span>

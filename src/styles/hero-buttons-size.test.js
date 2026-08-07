@@ -7,16 +7,48 @@ import { buildHomeHtml } from '../pages/build-home.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const componentsCss = readFileSync(resolve(root, 'styles/_components.css'), 'utf8')
-const sectionsCss = readFileSync(resolve(root, 'styles/_sections.css'), 'utf8')
+const responsiveCss = readFileSync(resolve(root, 'styles/_responsive.css'), 'utf8')
 
-describe('hero buttons equal size', () => {
-  it('gives primary the same border width as outline so heights match', () => {
-    const primaryBlock = componentsCss.match(/\.btn-primary\s*\{[^}]+\}/)?.[0] ?? ''
-    expect(primaryBlock).toMatch(/border:\s*1\.5px\s+solid\s+transparent/)
+const BUTTON_VARIANTS = ['.btn-primary', '.btn-outline-light', '.btn-tertiary']
+const BOX_MODEL_PROPS = /(padding|border-width|border-radius|min-height|font-size)\s*:/
+
+describe('button variants share one box model', () => {
+  it('declares padding, border and radius only on the .btn base class', () => {
+    const base = componentsCss.match(/^\.btn\s*\{[^}]+\}/m)?.[0] ?? ''
+    expect(base).toMatch(/padding:\s*var\(--space-2\)\s+var\(--space-4\)/)
+    expect(base).toMatch(/border:\s*var\(--border-w\)\s+solid\s+var\(--btn-border\)/)
+    expect(base).toMatch(/border-radius:\s*var\(--radius-md\)/)
   })
 
-  it('stretches hero buttons equally without asymmetric Bootstrap margin', () => {
-    expect(sectionsCss).toMatch(/\.hero-buttons\s+\.btn\s*\{[^}]*width:\s*100%/s)
+  it('lets variants only repoint --btn-* variables, never restyle the box', () => {
+    for (const selector of BUTTON_VARIANTS) {
+      const escaped = selector.replace('.', '\\.')
+      const block = componentsCss.match(new RegExp(`${escaped}\\s*\\{[^}]+\\}`))?.[0] ?? ''
+      expect(block, `${selector} should exist`).not.toBe('')
+      expect(block, `${selector} must not restyle the box model`).not.toMatch(BOX_MODEL_PROPS)
+      // 6 个契约变量必须全部重指，否则会继承上一个变体的 hover 颜色
+      expect(block).toMatch(/--btn-bg:/)
+      expect(block).toMatch(/--btn-border:/)
+      expect(block).toMatch(/--btn-text:/)
+      expect(block).toMatch(/--btn-bg-hover:/)
+      expect(block).toMatch(/--btn-border-hover:/)
+      expect(block).toMatch(/--btn-text-hover:/)
+    }
+  })
+})
+
+describe('responsive layer does not override typography', () => {
+  it('contains no font-size declarations (clamp handles scaling)', () => {
+    expect(responsiveCss).not.toMatch(/font-size\s*:/)
+  })
+
+  it('stacks hero buttons on narrow viewports', () => {
+    expect(responsiveCss).toMatch(/\.hero-buttons\s*\{[^}]*flex-direction:\s*column/s)
+  })
+})
+
+describe('hero renders without decorative geometry', () => {
+  it('emits only content, no floating decoration layers', () => {
     const hero = renderHero({
       titleHtml: '探索<span class="text-gradient">AI之道</span>',
       subtitle: '副标题',
@@ -32,9 +64,12 @@ describe('hero buttons equal size', () => {
         { variant: 'outline', href: '#contact', label: '成为会员', size: 'lg' },
       ],
     })
-    expect(hero).not.toMatch(/class="[^"]*\bme-3\b/)
+    expect(hero).toContain('hero-content')
     expect(hero).toContain('btn-primary')
     expect(hero).toContain('btn-outline-light')
+    expect(hero).not.toMatch(/hero-decoration/)
+    expect(hero).not.toMatch(/hero-dot/)
+    expect(hero).not.toMatch(/class="[^"]*\bme-3\b/)
   })
 })
 

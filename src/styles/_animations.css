@@ -1,10 +1,23 @@
 /* ============================================
-   动画 - 关键帧与过渡效果
+   动效层
+   规格：docs/design-system.md §9
+
+   只动 opacity 与 transform。
+   进场动画默认「不生效」，仅在 prefers-reduced-motion: no-preference
+   下才隐藏元素并播放——这样 reduce 用户看到的是静态可见内容，
+   而不是被 opacity: 0 卡住的空白页。
    ============================================ */
 
 @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(1.5rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes fadeIn {
@@ -12,57 +25,81 @@
     to { opacity: 1; }
 }
 
-@keyframes float {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-20px) rotate(5deg); }
+@media (prefers-reduced-motion: no-preference) {
+    /* Hero 逐层进场 */
+    .hero-title,
+    .hero-subtitle,
+    .hero-description,
+    .hero-buttons {
+        opacity: 0;
+        animation: fadeInUp var(--dur-reveal) var(--ease-out-expo) forwards;
+    }
+
+    .hero-title { animation-delay: 0.1s; }
+    .hero-subtitle { animation-delay: 0.2s; }
+    .hero-description { animation-delay: 0.3s; }
+    .hero-buttons { animation-delay: 0.4s; }
+
+    /* 导航链接 stagger */
+    .navbar-nav .nav-link {
+        opacity: 0;
+        animation: fadeIn 0.5s var(--ease-out-quart) forwards;
+    }
+
+    .navbar-nav .nav-item:nth-child(1) .nav-link { animation-delay: 0.1s; }
+    .navbar-nav .nav-item:nth-child(2) .nav-link { animation-delay: 0.15s; }
+    .navbar-nav .nav-item:nth-child(3) .nav-link { animation-delay: 0.2s; }
+    .navbar-nav .nav-item:nth-child(4) .nav-link { animation-delay: 0.25s; }
+    .navbar-nav .nav-item:nth-child(5) .nav-link { animation-delay: 0.3s; }
+
+    /* 滚动进场（.is-visible 由 IntersectionObserver 添加） */
+    .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(1.5rem);
+        transition: opacity 0.6s var(--ease-out-expo),
+                    transform 0.6s var(--ease-out-expo);
+    }
+
+    .animate-on-scroll.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-@keyframes floatReverse {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(20px) rotate(-5deg); }
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 0.6; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.05); }
-}
-
-@keyframes rotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-@keyframes scaleIn {
-    from { opacity: 0; transform: scale(0.8); }
-    to { opacity: 1; transform: scale(1); }
-}
-
-/* 交错动画延迟 */
+/* 交错延迟工具类 */
 .stagger-1 { animation-delay: 0.1s !important; }
 .stagger-2 { animation-delay: 0.2s !important; }
 .stagger-3 { animation-delay: 0.3s !important; }
 .stagger-4 { animation-delay: 0.4s !important; }
 .stagger-5 { animation-delay: 0.5s !important; }
 
-/* 滚动触发动画 */
-.animate-on-scroll {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+/* ---- 滚动条 ---- */
+::-webkit-scrollbar {
+    width: 0.625rem;
 }
 
-.animate-on-scroll.is-visible {
-    opacity: 1;
-    transform: translateY(0);
+::-webkit-scrollbar-track {
+    background: var(--surface);
 }
 
-/* 滚动条 */
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: var(--bg-secondary); }
 ::-webkit-scrollbar-thumb {
-    background: var(--accent-light);
-    border-radius: 5px;
-    border: 2px solid var(--bg-secondary);
+    background: var(--border-hover);
+    border-radius: var(--radius-round);
+    border: var(--space-1) solid var(--surface);
 }
 
-::-webkit-scrollbar-thumb:hover { background: var(--accent-hover); }
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ---- 全局降级：reduce 下关闭所有过渡与动画 ---- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
