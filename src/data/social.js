@@ -36,7 +36,7 @@ export const socialLinkDefs = [
   },
   {
     href: 'https://x.com/wukongnotnull',
-    icon: 'fab fa-twitter',
+    icon: 'fab fa-x-twitter',
     titleKey: 'twitter',
   },
 ]
@@ -54,7 +54,7 @@ export const socialLinks = socialLinkDefs.map((def) => ({
       github: 'GitHub',
       youtube: 'YouTube',
       zhihu: '知乎',
-      twitter: 'Twitter',
+      twitter: 'X',
     }[def.titleKey],
   ...(def.modalTarget ? { modalTarget: def.modalTarget } : {}),
 }))

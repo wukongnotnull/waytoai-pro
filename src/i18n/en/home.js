@@ -156,6 +156,6 @@ export const home = {
     github: 'GitHub',
     youtube: 'YouTube',
     zhihu: 'Zhihu',
-    twitter: 'Twitter',
+    twitter: 'X',
   },
 }

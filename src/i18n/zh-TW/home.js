@@ -149,6 +149,6 @@ export const home = {
     github: 'GitHub',
     youtube: 'YouTube',
     zhihu: '知乎',
-    twitter: 'Twitter',
+    twitter: 'X',
   },
 }
