@@ -6,15 +6,16 @@ export function renderVoleTopbar({ locale, page, brandHomeLabel, productLabel, l
   const homeHref = localePath(locale, '/')
   const productHref = localePath(locale, '/vole/')
   const pathname = localePath(locale, page)
+  const shellClass = page === '/vole/' ? 'doc-topbar-inner vl-shell' : 'doc-topbar-inner'
 
-  return `<header class="vl-topbar">
-    <div class="vl-shell vl-topbar-inner">
-      <div class="vl-brand-group">
-        <a class="vl-brand" href="${escapeAttr(homeHref)}">
-          <img class="vl-brand-mark" src="/favicon.svg" width="28" height="28" alt="" aria-hidden="true">
+  return `<header class="doc-topbar">
+    <div class="${shellClass}">
+      <div class="doc-brand-group">
+        <a class="doc-brand" href="${escapeAttr(homeHref)}">
+          <img class="doc-brand-mark" src="/favicon.svg" width="28" height="28" alt="" aria-hidden="true">
           ${escapeHtml(brandHomeLabel)}
         </a>
-        <a class="vl-product" href="${escapeAttr(productHref)}">${escapeHtml(productLabel)}</a>
+        <a class="doc-product" href="${escapeAttr(productHref)}">${escapeHtml(productLabel)}</a>
       </div>
       ${renderLangSwitcher({ locale, pathname, labels: langSwitcher })}
     </div>

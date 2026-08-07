@@ -1,4 +1,5 @@
 import { escapeAttr, escapeHtml } from '../../components/html.js'
+import { fontLinksHtml } from '../../i18n/fonts.js'
 import { getVoleMessages } from '../../i18n/get-vole-messages.js'
 import { htmlLang } from '../../i18n/locales.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
@@ -6,18 +7,6 @@ import { renderSeoHead } from '../../seo/head.js'
 import { buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderVoleFooter, renderVoleTopbar } from './chrome.js'
-
-/** IBM Plex + CJK for Vole's terminal-audit look (not Inter/Chrono Bee stack). */
-function voleFontLinksHtml(locale) {
-  const cjk =
-    locale === 'zh-TW'
-      ? 'Noto+Sans+TC:wght@400;500;700'
-      : 'Noto+Sans+SC:wght@400;500;700'
-  const href = `https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=${cjk}&display=swap`
-  return `<link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="${href}" rel="stylesheet">`
-}
 
 export function buildVoleLanding(locale = DEFAULT_LOCALE) {
   const { voleLanding: t, common } = getVoleMessages(locale)
@@ -137,10 +126,11 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
   ${seo}
-  ${voleFontLinksHtml(locale)}
+  ${fontLinksHtml(locale)}
+  <link href="/css/chronobee-doc.css" rel="stylesheet">
   <link href="/css/vole-landing.css" rel="stylesheet">
 </head>
-<body class="vl-landing">
+<body class="vl-landing theme-light">
   ${topbar}
 
   <main>
@@ -155,9 +145,9 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
             ${badges}
           </ul>
           <div class="vl-actions">
-            <a class="vl-btn vl-btn-primary" href="#install">${escapeHtml(t.actions.install)}</a>
-            <a class="vl-btn vl-btn-ghost" href="${escapeAttr(t.links.protocol)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.docs)}</a>
-            <a class="vl-btn vl-btn-ghost" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.star)}</a>
+            <a class="vl-btn vl-btn-lg vl-btn-primary" href="#install">${escapeHtml(t.actions.install)}</a>
+            <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.protocol)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.docs)}</a>
+            <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.star)}</a>
           </div>
           <p class="vl-trust">${escapeHtml(t.trustBar)}</p>
         </div>
@@ -168,7 +158,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
             <code class="vl-plan-file">${escapeHtml(plan.filename)}</code>
             <span class="vl-plan-badge">${escapeHtml(plan.badge)}</span>
           </div>
-          <pre class="vl-plan-body"><code>${escapeHtml(plan.code)}</code><span class="vl-cursor" aria-hidden="true"></span></pre>
+          <pre class="vl-plan-body theme-dark"><code>${escapeHtml(plan.code)}</code><span class="vl-cursor" aria-hidden="true"></span></pre>
           <p class="vl-plan-hint">${escapeHtml(plan.hint)}</p>
         </aside>
       </div>
@@ -237,7 +227,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
       </div>
     </section>
 
-    <section class="vl-install" id="install" aria-labelledby="install-title">
+    <section class="vl-install theme-dark" id="install" aria-labelledby="install-title">
       <div class="vl-shell">
         <p class="vl-kicker">${escapeHtml(t.install.kicker)}</p>
         <h2 id="install-title">${escapeHtml(t.install.title)}</h2>
@@ -249,9 +239,9 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
           <pre class="vl-code" id="install-commands"><code>${escapeHtml(t.installCommands)}</code></pre>
         </div>
         <div class="vl-actions">
-          <button type="button" class="vl-btn vl-btn-primary" data-copy="${escapeAttr(t.installCommands)}" data-copied-label="${escapeAttr(t.actions.copied)}">${escapeHtml(t.actions.copyInstall)}</button>
-          <a class="vl-btn vl-btn-ghost" href="${escapeAttr(t.links.releases)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.openReleases)}</a>
-          <a class="vl-btn vl-btn-ghost" href="${escapeAttr(t.links.protocol)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.readProtocol)}</a>
+          <button type="button" class="vl-btn vl-btn-lg vl-btn-primary" data-copy="${escapeAttr(t.installCommands)}" data-copied-label="${escapeAttr(t.actions.copied)}">${escapeHtml(t.actions.copyInstall)}</button>
+          <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.releases)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.openReleases)}</a>
+          <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.protocol)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.readProtocol)}</a>
         </div>
         <p class="vl-alt">${escapeHtml(t.install.alt)}</p>
         <p class="vl-path-label">${escapeHtml(t.install.afterLabel)}</p>
@@ -267,7 +257,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
           <p class="vl-lede">${escapeHtml(t.desktop.body)}</p>
           <p class="vl-close-line">${escapeHtml(t.desktop.note)}</p>
           <div class="vl-actions">
-            <a class="vl-btn vl-btn-ghost" href="${escapeAttr(t.links.voleMacos)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.voleMacos)}</a>
+            <a class="vl-btn vl-btn-secondary" href="${escapeAttr(t.links.voleMacos)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.voleMacos)}</a>
           </div>
         </div>
         <div class="vl-desktop-chip" aria-hidden="true">
@@ -320,8 +310,8 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
         <h2 id="close-title">${escapeHtml(t.close.title)}</h2>
         <p>${escapeHtml(t.close.lead)}</p>
         <div class="vl-actions">
-          <a class="vl-btn vl-btn-primary" href="#install">${escapeHtml(t.actions.installNow)}</a>
-          <a class="vl-btn vl-btn-ghost" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.browseSource)}</a>
+          <a class="vl-btn vl-btn-lg vl-btn-primary" href="#install">${escapeHtml(t.actions.installNow)}</a>
+          <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.browseSource)}</a>
         </div>
       </div>
     </section>
