@@ -47,7 +47,7 @@ export function renderFooter({
                 </div>
                 <div class="modal-body">
                      <p>${escapeHtml(modal.body)}</p>
-                     <img src="/image/gzh.png" alt="${escapeAttr(modal.qrAlt)}" width="144" height="144">
+                     <img src="/image/gzh.webp" alt="${escapeAttr(modal.qrAlt)}" width="144" height="144">
                 </div>
             </div>
         </div>

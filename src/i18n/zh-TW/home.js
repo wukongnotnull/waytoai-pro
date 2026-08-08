@@ -148,7 +148,7 @@ export const home = {
       {
         step: 2,
         contentHtml: `<p class="qrcode-copy">微信號：<span class="qrcode-id">vme99520</span>，掃碼添加好友，備註：<strong>付費入會</strong>。</p>
-                                    <img src="/image/qywx.png" alt="微信二維碼" width="104" height="104">`,
+                                    <img src="/image/qywx.webp" alt="微信二維碼" width="104" height="104">`,
       },
       {
         step: 3,

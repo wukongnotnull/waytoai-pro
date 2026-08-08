@@ -798,8 +798,8 @@ With `npm run dev` on `/`:
 - [ ] About stats + tech grid  
 - [ ] 6 service cards  
 - [ ] 3 product cards  
-- [ ] 4 membership steps + QR image loads (`/image/qywx.png`)  
-- [ ] Footer beian + social; WeChat modal opens with `/image/gzh.png`  
+- [ ] 4 membership steps + QR image loads (`/image/qywx.webp`)  
+- [ ] Footer beian + social; WeChat modal opens with `/image/gzh.webp`  
 - [ ] Scroll progress + back-to-top  
 
 - [ ] **Step 5: Run all tests**
