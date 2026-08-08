@@ -21,7 +21,7 @@ export const home = {
         {
           path: '/vole/',
           label: 'Vole',
-          description: 'macOS 清理 CLI',
+          description: 'macOS清理CLI',
           tone: 'vole',
         },
       ],
