@@ -10,6 +10,7 @@ import { buildChronoBeePrivacy } from './src/pages/chronobee/build-privacy.js'
 import { buildChronoBeeSupport } from './src/pages/chronobee/build-support.js'
 import { buildVoleLanding } from './src/pages/vole/build-landing.js'
 import { buildVoleMacosLanding } from './src/pages/vole-macos/build-landing.js'
+import { buildWukongCodeLanding } from './src/pages/wukong-code/build-landing.js'
 import { buildHomeSeo } from './src/seo/home-seo.js'
 import { toSitemapXml } from './src/seo/sitemap.js'
 
@@ -172,6 +173,57 @@ function emitVoleMacosI18nPlugin() {
   }
 }
 
+function wukongCodePagesForLocale(locale) {
+  return [
+    {
+      path: localePath(locale, '/wukong-code/'),
+      html: buildWukongCodeLanding(locale),
+    },
+  ]
+}
+
+function allWukongCodePages() {
+  return LOCALES.flatMap(wukongCodePagesForLocale)
+}
+
+function matchWukongCodeRequest(urlPath) {
+  const bare = urlPath.split('?')[0].split('#')[0]
+  const normalized =
+    bare.endsWith('/') || bare.endsWith('.html') ? bare : `${bare}/`
+  return (
+    allWukongCodePages().find(
+      (page) =>
+        normalized === page.path ||
+        normalized === `${page.path}index.html` ||
+        bare === page.path.slice(0, -1)
+    )?.html ?? null
+  )
+}
+
+function emitWukongCodeI18nPlugin() {
+  return {
+    name: 'emit-wukong-code-i18n',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const html = matchWukongCodeRequest(req.url || '/')
+        if (!html) return next()
+        res.statusCode = 200
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        res.end(html)
+      })
+    },
+    closeBundle() {
+      const outDir = resolve(__dirname, 'dist')
+      for (const page of allWukongCodePages()) {
+        const rel = page.path.replace(/^\//, '') + 'index.html'
+        const full = resolve(outDir, rel)
+        mkdirSync(resolve(full, '..'), { recursive: true })
+        writeFileSync(full, page.html, 'utf8')
+      }
+    },
+  }
+}
+
 function prerenderHomePlugin() {
   return {
     name: 'prerender-home',
@@ -210,6 +262,7 @@ export default defineConfig({
     emitChronoBeeI18nPlugin(),
     emitVoleI18nPlugin(),
     emitVoleMacosI18nPlugin(),
+    emitWukongCodeI18nPlugin(),
   ],
   build: {
     outDir: resolve(__dirname, 'dist'),
