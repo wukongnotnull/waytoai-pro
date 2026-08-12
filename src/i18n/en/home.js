@@ -129,6 +129,14 @@ export const home = {
         path: '/vole/',
         visual: 'plan-apply',
       },
+      {
+        kicker: 'New',
+        title: 'Vole for macOS',
+        description: 'Preview, select, Trash by default. Cleanup you can see.',
+        cta: 'Learn about Vole for macOS →',
+        path: '/vole-macos/',
+        visual: 'preview-select',
+      },
     ],
     items: [
       {

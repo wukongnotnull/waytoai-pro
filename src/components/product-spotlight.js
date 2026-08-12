@@ -27,8 +27,24 @@ function renderPlanApplyVisual() {
                 </div>`
 }
 
+/** Decorative preview → select → trash strip for Vole for macOS GUI. */
+function renderPreviewSelectVisual() {
+  return `<div class="product-spotlight-preview" aria-hidden="true">
+                    <div class="psv-stage">
+                        <span class="psv-label">preview</span>
+                        <span class="psv-rows"><i class="is-on"></i><i class="is-on"></i><i></i></span>
+                    </div>
+                    <span class="psv-arrow">→</span>
+                    <div class="psv-stage psv-stage-trash">
+                        <span class="psv-label">select</span>
+                        <span class="psv-dest">trash</span>
+                    </div>
+                </div>`
+}
+
 function renderSpotlightVisual(visual = 'tape') {
   if (visual === 'plan-apply') return renderPlanApplyVisual()
+  if (visual === 'preview-select') return renderPreviewSelectVisual()
   return renderTapeVisual()
 }
 

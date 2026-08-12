@@ -121,6 +121,14 @@ export const home = {
         path: '/vole/',
         visual: 'plan-apply',
       },
+      {
+        kicker: '新品',
+        title: 'Vole for macOS',
+        description: '先预览、再勾选，默认进废纸篓。看得见的 Mac 清理。',
+        cta: '了解 Vole for macOS →',
+        path: '/vole-macos/',
+        visual: 'preview-select',
+      },
     ],
     items: [
       {
