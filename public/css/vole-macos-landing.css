@@ -89,6 +89,13 @@ body.vm-landing .doc-product {
   white-space: nowrap;
 }
 
+@media (max-width: 640px) {
+  .vm-hero-line,
+  .vm-break-line {
+    white-space: normal;
+  }
+}
+
 .vm-hero-lead {
   margin: 0;
   max-width: 28em;
@@ -723,6 +730,7 @@ a.vm-btn:focus-visible {
 
   .vm-close-center .vm-trust {
     font-size: clamp(0.55rem, 2.4vw, var(--fs-detail-xs));
+    white-space: normal;
   }
 }
 

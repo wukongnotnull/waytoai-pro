@@ -27,6 +27,8 @@ describe('buildVoleMacosLanding', () => {
     expect(html).toContain('id="download"')
     expect(html).toContain('github.com/wukongnotnull/vole-macos')
     expect(html).not.toContain('vm-gui-pane')
+    expect(html).toContain('下一步')
+    expect(html).not.toContain('>next<')
   })
 
   it('EN/zh-TW use locale-prefixed product links and localized copy', () => {
@@ -35,6 +37,8 @@ describe('buildVoleMacosLanding', () => {
     expect(en).toContain('href="/en/vole-macos/"')
     expect(en).toContain('Lighten your Mac')
     expect(en).toContain('Download free')
+    expect(en).toContain('>next<')
+    expect(en).toMatch(/junk\. Preview/)
     expect(en).not.toContain('让 Mac 轻一点')
     expect(en).not.toContain('讓 Mac 輕一點')
 
@@ -43,6 +47,7 @@ describe('buildVoleMacosLanding', () => {
     expect(tw).toContain('href="/zh-TW/vole-macos/"')
     expect(tw).toContain('讓 Mac 輕一點')
     expect(tw).toContain('免費下載')
+    expect(tw).toContain('下一步')
     expect(tw).not.toContain('让 Mac 轻一点')
     expect(tw).not.toContain('废纸篓')
   })

@@ -88,6 +88,7 @@ export const voleMacosLanding = {
     title: '你的檔案，不需要離開你的 Mac',
     body: '日常掃描與清理在本地完成，Vole 不靠上傳你的檔案來判斷什麼該刪，專案程式碼公開可查，清理邏輯與安全邊界不必藏在黑盒裡',
     badges: ['本地執行', '開源透明', '無背景偷偷上傳'],
+    badgesAria: '隱私特性',
   },
   audience: {
     kicker: '適用族群',
@@ -142,6 +143,7 @@ export const voleMacosLanding = {
     ],
   },
   close: {
+    kicker: '下一步',
     title: '該輕裝上陣了',
     lead: '不用再猜空間去了哪裡，也不用在「磁碟已滿」和「不敢亂刪」之間反覆糾結，打開 Vole，看清楚，選明白，放心清',
     note: '適用於 macOS · Universal 版本同時支援 Apple Silicon 與 Intel',

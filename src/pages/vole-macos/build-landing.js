@@ -26,7 +26,7 @@ export function buildVoleMacosLanding(locale = DEFAULT_LOCALE) {
 
   const featureItems = t.features.items
     .map(
-      (item, i) => `<li class="vm-feature-tile vm-feature-tile-${i + 1}">
+      (item) => `<li class="vm-feature-tile">
             <h3>${escapeHtml(item.title)}</h3>
             <p>${escapeHtml(item.body)}</p>
           </li>`
@@ -189,7 +189,7 @@ export function buildVoleMacosLanding(locale = DEFAULT_LOCALE) {
         <p class="vm-kicker">${escapeHtml(t.privacy.kicker)}</p>
         <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
         <p class="vm-lede">${escapeHtml(t.privacy.body)}</p>
-        <ul class="vm-badge-row" aria-label="privacy traits">
+        <ul class="vm-badge-row" aria-label="${escapeAttr(t.privacy.badgesAria)}">
             ${privacyBadges}
         </ul>
       </div>
@@ -229,7 +229,7 @@ export function buildVoleMacosLanding(locale = DEFAULT_LOCALE) {
     <section class="vm-close" id="download" aria-labelledby="close-title">
       <div class="vm-shell vm-close-center">
         <img class="vm-mascot vm-mascot-lg" src="/images/vole-macos/mascot.png" width="88" height="88" alt="" aria-hidden="true">
-        <p class="vm-kicker">next</p>
+        <p class="vm-kicker">${escapeHtml(t.close.kicker)}</p>
         <h2 id="close-title">${escapeHtml(t.close.title)}</h2>
         <p>${escapeHtml(t.close.lead)}</p>
         <div class="vm-actions">
