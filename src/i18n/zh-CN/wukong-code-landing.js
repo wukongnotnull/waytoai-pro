@@ -27,6 +27,7 @@ export const wukongCodeLanding = {
   },
   pipeline: {
     aria: '从需求探索到可靠交付的工程流水线',
+    tddStatesAria: 'TDD状态',
     fallback: '未通过则回到对应阶段补充证据',
     stages: [
       {
@@ -119,6 +120,7 @@ export const wukongCodeLanding = {
   },
   evidence: {
     kicker: '交付证据',
+    checksAria: '验证清单',
     title: '从想法到可靠交付',
     lead: '简单任务保持简单，复杂任务获得足够的工程约束。',
     command: '$ wukong run --task feature',
@@ -151,6 +153,17 @@ export const wukongCodeLanding = {
     mockLabel: '视觉稿',
     renderLabel: '真实渲染',
     toggleLabel: '切换对比视图',
+    preview: {
+      title: '项目看板',
+      metric: '交付流程',
+      value: '设计 → 实现',
+      delta: 'Design QA',
+      items: [
+        { label: '需求审查', mock: '待整理', render: '已验证' },
+        { label: '交互状态', mock: '未标注', render: '已覆盖' },
+        { label: '设计检查', mock: '待核对', render: '通过' },
+      ],
+    },
   },
   compare: {
     kicker: '方法对比',

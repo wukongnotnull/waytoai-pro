@@ -8,12 +8,12 @@ import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderWukongCodeFooter, renderWukongCodeTopbar } from './chrome.js'
 import { renderWukongCodeInteractionScript } from './interactions.js'
 
-function renderPipeline(stages) {
+function renderPipeline(stages, tddStatesAria) {
   return stages
     .map((stage, index) => {
       const detailId = `wc-stage-${stage.key}`
       const states = stage.states
-        ? `<ul class="wc-tdd-states" aria-label="TDD states">${stage.states
+        ? `<ul class="wc-tdd-states" aria-label="${escapeAttr(tddStatesAria)}">${stage.states
             .map((state) => `<li>${escapeHtml(state)}</li>`)
             .join('')}</ul>`
         : ''
@@ -21,9 +21,9 @@ function renderPipeline(stages) {
         ? `<span class="wc-stage-status">${escapeHtml(stage.status)}</span>`
         : ''
 
-      return `<li class="wc-stage" data-stage="${escapeAttr(stage.key)}" data-expanded="false">
+      return `<li class="wc-stage" data-stage="${escapeAttr(stage.key)}" data-expanded="true">
         <span class="wc-stage-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
-        <button class="wc-stage-trigger" type="button" aria-expanded="false" aria-controls="${escapeAttr(detailId)}">
+        <button class="wc-stage-trigger" type="button" aria-expanded="true" disabled aria-controls="${escapeAttr(detailId)}">
           <span class="wc-stage-title">${escapeHtml(stage.title)}</span>
           <span class="wc-stage-output">${escapeHtml(stage.output)}</span>
         </button>
@@ -49,25 +49,34 @@ function renderCapabilities(items) {
     .join('\n')
 }
 
-function renderCompareRows(rows) {
+function renderCompareRows(rows, headers) {
   return rows
     .map(
       (row) => `<tr>
         <th scope="row">${escapeHtml(row.dimension)}</th>
-        <td data-label="prompt">${escapeHtml(row.prompt)}</td>
-        <td data-label="wukong">${escapeHtml(row.wukong)}</td>
+        <td data-label="prompt" data-header="${escapeAttr(headers.prompt)}">${escapeHtml(row.prompt)}</td>
+        <td data-label="wukong" data-header="${escapeAttr(headers.wukong)}">${escapeHtml(row.wukong)}</td>
       </tr>`
     )
     .join('\n')
 }
 
-function renderDesignRows(accent = false) {
-  return [0, 1, 2, 3]
+function renderDesignPreview(preview, state) {
+  const items = preview.items
     .map(
-      (index) =>
-        `<span class="wc-design-row${accent && index === 2 ? ' wc-design-row-accent' : ''}" aria-hidden="true"></span>`
+      (item) => `<li>
+        <span>${escapeHtml(item.label)}</span>
+        <strong>${escapeHtml(item[state])}</strong>
+      </li>`
     )
-    .join('')
+    .join('\n')
+
+  return `<div class="wc-design-metric">
+    <span>${escapeHtml(preview.metric)}</span>
+    <div><strong>${escapeHtml(preview.value)}</strong><small>${escapeHtml(preview.delta)}</small></div>
+  </div>
+  <h3 class="wc-design-preview-title">${escapeHtml(preview.title)}</h3>
+  <ul class="wc-design-activity">${items}</ul>`
 }
 
 export function buildWukongCodeLanding(locale = DEFAULT_LOCALE) {
@@ -156,7 +165,7 @@ export function buildWukongCodeLanding(locale = DEFAULT_LOCALE) {
         </div>
         <div class="wc-pipeline-wrap">
           <ol class="wc-pipeline" aria-label="${escapeAttr(t.pipeline.aria)}">
-            ${renderPipeline(t.pipeline.stages)}
+            ${renderPipeline(t.pipeline.stages, t.pipeline.tddStatesAria)}
           </ol>
           <p class="wc-pipeline-fallback">${escapeHtml(t.pipeline.fallback)}</p>
         </div>
@@ -193,7 +202,7 @@ export function buildWukongCodeLanding(locale = DEFAULT_LOCALE) {
           <p class="wc-terminal-head"><code>${escapeHtml(t.evidence.command)}</code></p>
           <ol>${evidenceLines}</ol>
         </div>
-        <aside class="wc-verification" aria-label="verification checklist">
+        <aside class="wc-verification" aria-label="${escapeAttr(t.evidence.checksAria)}">
           <ul>${evidenceChecks}</ul>
         </aside>
       </div>
@@ -208,14 +217,14 @@ export function buildWukongCodeLanding(locale = DEFAULT_LOCALE) {
           <ol class="wc-design-stages">${designStages}</ol>
         </div>
         <div class="wc-design-compare" data-compare-state="split">
-          <button type="button" class="wc-compare-toggle" aria-pressed="false">${escapeHtml(t.productDesign.toggleLabel)}</button>
+          <button type="button" class="wc-compare-toggle" aria-pressed="false" disabled>${escapeHtml(t.productDesign.toggleLabel)}</button>
           <div class="wc-design-panel" data-view="mock">
             <span class="wc-design-panel-label">${escapeHtml(t.productDesign.mockLabel)}</span>
-            ${renderDesignRows(false)}
+            ${renderDesignPreview(t.productDesign.preview, 'mock')}
           </div>
           <div class="wc-design-panel" data-view="render">
             <span class="wc-design-panel-label">${escapeHtml(t.productDesign.renderLabel)}</span>
-            ${renderDesignRows(true)}
+            ${renderDesignPreview(t.productDesign.preview, 'render')}
           </div>
         </div>
       </div>
@@ -233,7 +242,7 @@ export function buildWukongCodeLanding(locale = DEFAULT_LOCALE) {
               <th scope="col">${escapeHtml(t.compare.headers.prompt)}</th>
               <th scope="col">${escapeHtml(t.compare.headers.wukong)}</th>
             </tr></thead>
-            <tbody>${renderCompareRows(t.compare.rows)}</tbody>
+            <tbody>${renderCompareRows(t.compare.rows, t.compare.headers)}</tbody>
           </table>
         </div>
       </div>

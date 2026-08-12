@@ -2,6 +2,20 @@ export function initWukongCodeInteractions(root = document) {
   const cleanupKey = '__wukongCodeInteractionCleanup'
   if (typeof root[cleanupKey] === 'function') root[cleanupKey]()
 
+  for (const stageButton of root.querySelectorAll?.('.wc-stage-trigger') ?? []) {
+    stageButton.disabled = false
+    stageButton.setAttribute('aria-expanded', 'false')
+    const stage = stageButton.closest('.wc-stage')
+    if (stage) stage.dataset.expanded = 'false'
+    const detail = stage?.querySelector('.wc-stage-detail')
+    if (detail) detail.setAttribute('aria-hidden', 'true')
+  }
+
+  for (const toggle of root.querySelectorAll?.('.wc-compare-toggle') ?? []) {
+    toggle.disabled = false
+    toggle.setAttribute('aria-pressed', 'false')
+  }
+
   const onClick = (event) => {
     const stageButton = event.target.closest?.('.wc-stage-trigger')
     if (stageButton && root.contains(stageButton)) {
@@ -9,6 +23,8 @@ export function initWukongCodeInteractions(root = document) {
       const expanded = stageButton.getAttribute('aria-expanded') === 'true'
       stageButton.setAttribute('aria-expanded', String(!expanded))
       if (stage) stage.dataset.expanded = String(!expanded)
+      const detail = stage?.querySelector('.wc-stage-detail')
+      if (detail) detail.setAttribute('aria-hidden', String(expanded))
       return
     }
 
@@ -31,7 +47,7 @@ export function initWukongCodeInteractions(root = document) {
 }
 
 export function renderWukongCodeInteractionScript() {
-  return `document.documentElement.classList.add('wc-js');(${initWukongCodeInteractions.toString()})(document);`.replace(
+  return `((${initWukongCodeInteractions.toString()})(document));document.documentElement.classList.add('wc-js');`.replace(
     /</g,
     '\\x3c'
   )

@@ -21,6 +21,8 @@ describe('Wukong Code landing CSS', () => {
     expect(css).toMatch(/@media\s*\(max-width:\s*760px\)/)
     expect(css).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)/)
     expect(css).toMatch(/\.wc-stage\[data-expanded="true"\]/)
+    expect(css).toContain('content: attr(data-header);')
+    expect(css).not.toContain("content: 'Prompt';")
   })
 
   it('uses the three approved font roles', () => {
@@ -31,5 +33,19 @@ describe('Wukong Code landing CSS', () => {
       (match) => match[1].trim()
     )
     expect(declarations.every((value) => /^var\(--font-(sans|serif|mono)\)$/.test(value))).toBe(true)
+  })
+
+  it('keeps editorial sections compact and uses semantic preview content', () => {
+    expect(css).toContain('body.wc-landing .doc-topbar')
+    expect(css).toContain('position: static;')
+    expect(css).toContain('padding: var(--space-8) 0;')
+    expect(css).toContain('.wc-design-metric')
+    expect(css).toContain('.wc-design-activity')
+    expect(css).not.toContain('.wc-design-row')
+  })
+
+  it('gives the product name a clear display-level hierarchy', () => {
+    expect(css).toMatch(/\.wc-hero-eyebrow\s*\{[^}]*font-family:\s*var\(--font-sans\)/s)
+    expect(css).toMatch(/\.wc-hero-eyebrow\s*\{[^}]*font-size:\s*var\(--fs-display-m\)/s)
   })
 })

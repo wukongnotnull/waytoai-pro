@@ -27,6 +27,7 @@ export const wukongCodeLanding = {
   },
   pipeline: {
     aria: 'Engineering pipeline from discovery to reliable delivery',
+    tddStatesAria: 'TDD states',
     fallback: 'A failed check returns work to the stage that needs evidence',
     stages: [
       {
@@ -119,6 +120,7 @@ export const wukongCodeLanding = {
   },
   evidence: {
     kicker: 'Delivery evidence',
+    checksAria: 'Verification checklist',
     title: 'From idea to reliable delivery',
     lead: 'Simple tasks stay simple. Complex tasks get the engineering constraints they need.',
     command: '$ wukong run --task feature',
@@ -151,6 +153,17 @@ export const wukongCodeLanding = {
     mockLabel: 'Visual target',
     renderLabel: 'Rendered result',
     toggleLabel: 'Toggle comparison view',
+    preview: {
+      title: 'Project dashboard',
+      metric: 'Delivery workflow',
+      value: 'Design → Build',
+      delta: 'Design QA',
+      items: [
+        { label: 'Requirements review', mock: 'To organize', render: 'Verified' },
+        { label: 'Interaction states', mock: 'Unspecified', render: 'Covered' },
+        { label: 'Design checks', mock: 'To review', render: 'Passed' },
+      ],
+    },
   },
   compare: {
     kicker: 'Method comparison',
