@@ -24,6 +24,12 @@ export const home = {
           description: 'macOS清理CLI',
           tone: 'vole',
         },
+        {
+          path: '/vole-macos/',
+          label: 'Vole for macOS',
+          description: '看得见的 Mac 清理',
+          tone: 'vole',
+        },
       ],
     },
     { href: '#contact', label: '会员' },
@@ -114,6 +120,14 @@ export const home = {
         cta: '了解Vole →',
         path: '/vole/',
         visual: 'plan-apply',
+      },
+      {
+        kicker: '新品',
+        title: 'Vole for macOS',
+        description: '先预览、再勾选，默认进废纸篓。看得见的 Mac 清理。',
+        cta: '了解 Vole for macOS →',
+        path: '/vole-macos/',
+        visual: 'preview-select',
       },
     ],
     items: [

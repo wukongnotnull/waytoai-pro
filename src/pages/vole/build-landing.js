@@ -3,6 +3,7 @@ import { fontLinksHtml } from '../../i18n/fonts.js'
 import { getVoleMessages } from '../../i18n/get-vole-messages.js'
 import { htmlLang } from '../../i18n/locales.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
+import { localePath } from '../../i18n/paths.js'
 import { renderSeoHead } from '../../seo/head.js'
 import { buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
@@ -257,7 +258,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
           <p class="vl-lede">${escapeHtml(t.desktop.body)}</p>
           <p class="vl-close-line">${escapeHtml(t.desktop.note)}</p>
           <div class="vl-actions">
-            <a class="vl-btn vl-btn-secondary" href="${escapeAttr(t.links.voleMacos)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.voleMacos)}</a>
+            <a class="vl-btn vl-btn-secondary" href="${escapeAttr(localePath(locale, t.links.voleMacos))}">${escapeHtml(t.actions.voleMacos)}</a>
           </div>
         </div>
         <aside class="vl-desktop-window" aria-label="${escapeAttr(t.desktop.window.aria)}">

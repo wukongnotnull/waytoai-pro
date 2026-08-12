@@ -8,6 +8,7 @@ describe('buildHomeHtml i18n', () => {
     expect(html).toContain('关于')
     expect(html).toContain('href="/chronobee/"')
     expect(html).toContain('href="/vole/"')
+    expect(html).toContain('href="/vole-macos/"')
   })
 
   it('renders English', () => {
@@ -16,6 +17,7 @@ describe('buildHomeHtml i18n', () => {
     expect(html).toContain('About')
     expect(html).toContain('href="/en/chronobee/"')
     expect(html).toContain('href="/en/vole/"')
+    expect(html).toContain('href="/en/vole-macos/"')
     expect(html).not.toContain('成为会员')
   })
 
@@ -24,5 +26,6 @@ describe('buildHomeHtml i18n', () => {
     expect(html).toContain('成為會員')
     expect(html).toContain('href="/zh-TW/chronobee/"')
     expect(html).toContain('href="/zh-TW/vole/"')
+    expect(html).toContain('href="/zh-TW/vole-macos/"')
   })
 })
