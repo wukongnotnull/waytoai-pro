@@ -1,0 +1,269 @@
+import { escapeAttr, escapeHtml } from '../../components/html.js'
+import { fontLinksHtml } from '../../i18n/fonts.js'
+import { getWukongCodeMessages } from '../../i18n/get-wukong-code-messages.js'
+import { DEFAULT_LOCALE, htmlLang } from '../../i18n/locales.js'
+import { renderSeoHead } from '../../seo/head.js'
+import { buildSoftwareApplicationLd } from '../../seo/json-ld.js'
+import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
+import { renderWukongCodeFooter, renderWukongCodeTopbar } from './chrome.js'
+
+function renderPipeline(stages) {
+  return stages
+    .map((stage, index) => {
+      const detailId = `wc-stage-${stage.key}`
+      const states = stage.states
+        ? `<ul class="wc-tdd-states" aria-label="TDD states">${stage.states
+            .map((state) => `<li>${escapeHtml(state)}</li>`)
+            .join('')}</ul>`
+        : ''
+      const status = stage.status
+        ? `<span class="wc-stage-status">${escapeHtml(stage.status)}</span>`
+        : ''
+
+      return `<li class="wc-stage" data-stage="${escapeAttr(stage.key)}" data-expanded="false">
+        <span class="wc-stage-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+        <button class="wc-stage-trigger" type="button" aria-expanded="false" aria-controls="${escapeAttr(detailId)}">
+          <span class="wc-stage-title">${escapeHtml(stage.title)}</span>
+          <span class="wc-stage-output">${escapeHtml(stage.output)}</span>
+        </button>
+        <div class="wc-stage-detail" id="${escapeAttr(detailId)}">
+          <div><p>${escapeHtml(stage.detail)}</p>${states}${status}</div>
+        </div>
+      </li>`
+    })
+    .join('\n')
+}
+
+function renderCapabilities(items) {
+  return items
+    .map(
+      (item, index) => `<li>
+        <span class="wc-capability-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+        <div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.body)}</p>
+        </div>
+      </li>`
+    )
+    .join('\n')
+}
+
+function renderCompareRows(rows) {
+  return rows
+    .map(
+      (row) => `<tr>
+        <th scope="row">${escapeHtml(row.dimension)}</th>
+        <td data-label="prompt">${escapeHtml(row.prompt)}</td>
+        <td data-label="wukong">${escapeHtml(row.wukong)}</td>
+      </tr>`
+    )
+    .join('\n')
+}
+
+function renderDesignRows(accent = false) {
+  return [0, 1, 2, 3]
+    .map(
+      (index) =>
+        `<span class="wc-design-row${accent && index === 2 ? ' wc-design-row-accent' : ''}" aria-hidden="true"></span>`
+    )
+    .join('')
+}
+
+export function buildWukongCodeLanding(locale = DEFAULT_LOCALE) {
+  const { wukongCodeLanding: t, common } = getWukongCodeMessages(locale)
+  const path = '/wukong-code/'
+  const seo = renderSeoHead({
+    locale,
+    path,
+    title: t.meta.title,
+    description: t.meta.description,
+    jsonLd: buildSoftwareApplicationLd({
+      locale,
+      path,
+      name: 'Wukong Code',
+      description: t.meta.description,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Cross-platform',
+    }),
+    extraHead: SEO_VERIFICATION_COMMENT,
+  })
+  const topbar = renderWukongCodeTopbar({
+    locale,
+    brandHomeLabel: t.brandHomeLabel,
+    productLabel: t.productLabel,
+    langSwitcher: common.langSwitcher,
+  })
+  const footer = renderWukongCodeFooter({ locale, labels: t.footer })
+
+  const painItems = t.pain.items
+    .map(
+      (item, index) =>
+        `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><p>${escapeHtml(item)}</p></li>`
+    )
+    .join('\n')
+  const evidenceLines = t.evidence.lines
+    .map((line) => `<li><code>${escapeHtml(line)}</code></li>`)
+    .join('\n')
+  const evidenceChecks = t.evidence.checks
+    .map(
+      (check) =>
+        `<li><span>${escapeHtml(check.label)}</span><strong>${escapeHtml(check.value)}</strong></li>`
+    )
+    .join('\n')
+  const designStages = t.productDesign.stages
+    .map(
+      (stage, index) => `<li class="wc-design-stage">
+        <span class="wc-design-stage-label">${String(index + 1).padStart(2, '0')} · ${escapeHtml(stage.label)}</span>
+        <strong>${escapeHtml(stage.title)}</strong>
+      </li>`
+    )
+    .join('\n')
+  const environmentItems = t.environments.items
+    .map(
+      (item, index) =>
+        `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${escapeHtml(item)}</li>`
+    )
+    .join('\n')
+
+  return `<!DOCTYPE html>
+<html lang="${escapeAttr(htmlLang(locale))}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
+  ${seo}
+  ${fontLinksHtml(locale)}
+  <link href="/css/chronobee-doc.css" rel="stylesheet">
+  <link href="/css/wukong-code-landing.css" rel="stylesheet">
+</head>
+<body class="wc-landing theme-light">
+  ${topbar}
+  <main>
+    <section class="wc-hero" id="top" aria-label="${escapeAttr(t.productLabel)}">
+      <div class="wc-shell">
+        <div class="wc-hero-copy">
+          <p class="wc-hero-eyebrow">${escapeHtml(t.hero.eyebrow)}</p>
+          <h1>${escapeHtml(t.hero.title)}</h1>
+          <p class="wc-hero-lead">${escapeHtml(t.hero.lead)}</p>
+          <p class="wc-hero-detail">${escapeHtml(t.hero.detail)}</p>
+          <div class="wc-actions">
+            <a class="wc-button wc-button-primary" href="${escapeAttr(t.links.install)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.install)}</a>
+            <a class="wc-button wc-button-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+          </div>
+          <p class="wc-hero-trust">${escapeHtml(t.hero.trust)}</p>
+        </div>
+        <div class="wc-pipeline-wrap">
+          <ol class="wc-pipeline" aria-label="${escapeAttr(t.pipeline.aria)}">
+            ${renderPipeline(t.pipeline.stages)}
+          </ol>
+          <p class="wc-pipeline-fallback">${escapeHtml(t.pipeline.fallback)}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wc-section wc-pain" id="pain" aria-labelledby="wc-pain-title">
+      <div class="wc-shell wc-editorial">
+        <p class="wc-kicker">${escapeHtml(t.pain.kicker)}</p>
+        <h2 id="wc-pain-title">${escapeHtml(t.pain.title)}</h2>
+        <ol class="wc-pain-list">${painItems}</ol>
+        <p class="wc-section-close">${escapeHtml(t.pain.close)}</p>
+      </div>
+    </section>
+
+    <section class="wc-section" id="capabilities" aria-labelledby="wc-capabilities-title">
+      <div class="wc-shell wc-capability-layout">
+        <div class="wc-capability-head">
+          <p class="wc-kicker">${escapeHtml(t.capabilities.kicker)}</p>
+          <h2 id="wc-capabilities-title">${escapeHtml(t.capabilities.title)}</h2>
+        </div>
+        <ol class="wc-capability-list">${renderCapabilities(t.capabilities.items)}</ol>
+      </div>
+    </section>
+
+    <section class="wc-evidence theme-dark" id="delivery" aria-labelledby="wc-delivery-title">
+      <div class="wc-shell wc-evidence-grid">
+        <div class="wc-evidence-copy">
+          <p class="wc-kicker">${escapeHtml(t.evidence.kicker)}</p>
+          <h2 id="wc-delivery-title">${escapeHtml(t.evidence.title)}</h2>
+          <p class="wc-section-lead">${escapeHtml(t.evidence.lead)}</p>
+        </div>
+        <div class="wc-terminal" aria-label="${escapeAttr(t.evidence.title)}">
+          <p class="wc-terminal-head"><code>${escapeHtml(t.evidence.command)}</code></p>
+          <ol>${evidenceLines}</ol>
+        </div>
+        <aside class="wc-verification" aria-label="verification checklist">
+          <ul>${evidenceChecks}</ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wc-section" id="product-design" aria-labelledby="wc-product-design-title">
+      <div class="wc-shell wc-design-layout">
+        <div>
+          <p class="wc-kicker">${escapeHtml(t.productDesign.kicker)}</p>
+          <h2 id="wc-product-design-title">${escapeHtml(t.productDesign.title)}</h2>
+          <p class="wc-section-lead">${escapeHtml(t.productDesign.lead)}</p>
+          <ol class="wc-design-stages">${designStages}</ol>
+        </div>
+        <div class="wc-design-compare" data-compare-state="split">
+          <button type="button" class="wc-compare-toggle" aria-pressed="false">${escapeHtml(t.productDesign.toggleLabel)}</button>
+          <div class="wc-design-panel" data-view="mock">
+            <span class="wc-design-panel-label">${escapeHtml(t.productDesign.mockLabel)}</span>
+            ${renderDesignRows(false)}
+          </div>
+          <div class="wc-design-panel" data-view="render">
+            <span class="wc-design-panel-label">${escapeHtml(t.productDesign.renderLabel)}</span>
+            ${renderDesignRows(true)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wc-section" id="compare" aria-labelledby="wc-compare-title">
+      <div class="wc-shell">
+        <p class="wc-kicker">${escapeHtml(t.compare.kicker)}</p>
+        <h2 id="wc-compare-title">${escapeHtml(t.compare.title)}</h2>
+        <div class="wc-table-wrap">
+          <table class="wc-compare-table">
+            <caption>${escapeHtml(t.compare.caption)}</caption>
+            <thead><tr>
+              <th scope="col">${escapeHtml(t.compare.headers.dimension)}</th>
+              <th scope="col">${escapeHtml(t.compare.headers.prompt)}</th>
+              <th scope="col">${escapeHtml(t.compare.headers.wukong)}</th>
+            </tr></thead>
+            <tbody>${renderCompareRows(t.compare.rows)}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="wc-section wc-environments" id="environments" aria-labelledby="wc-environments-title">
+      <div class="wc-shell">
+        <p class="wc-kicker">${escapeHtml(t.environments.kicker)}</p>
+        <h2 id="wc-environments-title">${escapeHtml(t.environments.title)}</h2>
+        <p class="wc-section-lead">${escapeHtml(t.environments.lead)}</p>
+        <ol class="wc-environment-list">${environmentItems}</ol>
+      </div>
+    </section>
+
+    <section class="wc-close theme-dark" id="cta" aria-labelledby="wc-close-title">
+      <div class="wc-shell wc-close-grid">
+        <div>
+          <p class="wc-kicker">${escapeHtml(t.close.kicker)}</p>
+          <h2 id="wc-close-title">${escapeHtml(t.close.title)}</h2>
+          <p class="wc-section-lead">${escapeHtml(t.close.lead)}</p>
+          <div class="wc-actions wc-actions-start">
+            <a class="wc-button wc-button-primary" href="${escapeAttr(t.links.install)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.installFull)}</a>
+            <a class="wc-button wc-button-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+          </div>
+        </div>
+        <p class="wc-close-statement">${escapeHtml(t.close.statement)}</p>
+      </div>
+    </section>
+    <div class="wc-shell">${footer}</div>
+  </main>
+  <script type="module" src="/pages/wukong-code/interactions.js"></script>
+</body>
+</html>`
+}

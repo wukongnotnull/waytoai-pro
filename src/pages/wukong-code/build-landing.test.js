@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { getWukongCodeMessages } from '../../i18n/get-wukong-code-messages.js'
+import { buildWukongCodeLanding } from './build-landing.js'
 
 describe('getWukongCodeMessages', () => {
   it('returns complete localized Wukong Code catalogs', () => {
@@ -20,5 +21,49 @@ describe('getWukongCodeMessages', () => {
   it('falls back to zh-CN for an unknown locale', () => {
     const { wukongCodeLanding } = getWukongCodeMessages('fr')
     expect(wukongCodeLanding.hero.title).toBe('让编程智能体像工程师一样工作')
+  })
+})
+
+describe('buildWukongCodeLanding', () => {
+  it('renders semantic zh-CN content and external CTAs', () => {
+    const html = buildWukongCodeLanding('zh-CN')
+    expect(html).toContain('lang="zh-CN"')
+    expect(html).toContain('<h1>让编程智能体像工程师一样工作</h1>')
+    expect(html).toContain('<ol class="wc-pipeline"')
+    expect(html).toContain('data-stage="tdd"')
+    expect(html).toContain('aria-expanded="false"')
+    expect(html).toContain('<table class="wc-compare-table">')
+    expect(html).toContain('github.com/wukongnotnull/wukong-code')
+    expect(html).toContain('rel="noopener noreferrer"')
+  })
+
+  it('renders locale-prefixed product links and localized copy', () => {
+    const en = buildWukongCodeLanding('en')
+    const tw = buildWukongCodeLanding('zh-TW')
+    expect(en).toContain('href="/en/wukong-code/"')
+    expect(en).toContain('Make coding agents work like engineers')
+    expect(tw).toContain('href="/zh-TW/wukong-code/"')
+    expect(tw).toContain('讓程式設計智能體像工程師一樣工作')
+  })
+
+  it('includes canonical, hreflang and DeveloperApplication JSON-LD', () => {
+    const html = buildWukongCodeLanding('en')
+    expect(html).toContain(
+      'rel="canonical" href="https://waytoai.cn/en/wukong-code/"'
+    )
+    expect(html).toContain(
+      'hreflang="x-default" href="https://waytoai.cn/wukong-code/"'
+    )
+    expect(html).toContain('"name":"Wukong Code"')
+    expect(html).toContain('"applicationCategory":"DeveloperApplication"')
+    expect(html).toContain('"operatingSystem":"Cross-platform"')
+  })
+
+  it('keeps all core information readable before JavaScript runs', () => {
+    const html = buildWukongCodeLanding('zh-CN')
+    expect(html).toContain('需求探索')
+    expect(html).toContain('RED → GREEN → REFACTOR')
+    expect(html).toContain('视觉稿')
+    expect(html).toContain('真实渲染')
   })
 })
