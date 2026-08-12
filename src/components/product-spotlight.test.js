@@ -45,4 +45,24 @@ describe('renderProductSpotlight', () => {
     expect(html).not.toContain('product-spotlight-plan')
     expect(html).not.toContain('chronobee-spotlight-tape')
   })
+
+  it('renders an engineering pipeline visual for Wukong Code', () => {
+    const html = renderProductSpotlight({
+      href: '/wukong-code/',
+      kicker: '新品',
+      title: 'Wukong Code',
+      description: '工程工作流',
+      cta: '了解Wukong Code →',
+      visual: 'engineering-pipeline',
+    })
+    expect(html).toContain('product-spotlight-pipeline')
+    expect(html).toContain('DISCOVER')
+    expect(html).toContain('TDD')
+    expect(html).toContain('REVIEW')
+    expect(html).toContain('PASS')
+    expect(html).toContain('href="/wukong-code/"')
+    expect(html).not.toContain('chronobee-spotlight-tape')
+    expect(html).not.toContain('product-spotlight-plan')
+    expect(html).not.toContain('product-spotlight-preview')
+  })
 })

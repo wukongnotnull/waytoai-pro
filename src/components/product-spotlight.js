@@ -42,9 +42,23 @@ function renderPreviewSelectVisual() {
                 </div>`
 }
 
+/** Decorative discover → TDD → review → pass engineering workflow. */
+function renderEngineeringPipelineVisual() {
+  return `<div class="product-spotlight-pipeline" aria-hidden="true">
+                    <span class="psw-stage">DISCOVER</span>
+                    <span class="psw-arrow">→</span>
+                    <span class="psw-stage">TDD</span>
+                    <span class="psw-arrow">→</span>
+                    <span class="psw-stage">REVIEW</span>
+                    <span class="psw-arrow">→</span>
+                    <span class="psw-stage psw-stage-pass">PASS</span>
+                </div>`
+}
+
 function renderSpotlightVisual(visual = 'tape') {
   if (visual === 'plan-apply') return renderPlanApplyVisual()
   if (visual === 'preview-select') return renderPreviewSelectVisual()
+  if (visual === 'engineering-pipeline') return renderEngineeringPipelineVisual()
   return renderTapeVisual()
 }
 
