@@ -9,6 +9,7 @@ describe('buildHomeHtml i18n', () => {
     expect(html).toContain('href="/chronobee/"')
     expect(html).toContain('href="/vole/"')
     expect(html).toContain('href="/vole-macos/"')
+    expect(html).toContain('href="/wukong-code/"')
   })
 
   it('renders English', () => {
@@ -18,6 +19,7 @@ describe('buildHomeHtml i18n', () => {
     expect(html).toContain('href="/en/chronobee/"')
     expect(html).toContain('href="/en/vole/"')
     expect(html).toContain('href="/en/vole-macos/"')
+    expect(html).toContain('href="/en/wukong-code/"')
     expect(html).not.toContain('成为会员')
   })
 
@@ -27,5 +29,6 @@ describe('buildHomeHtml i18n', () => {
     expect(html).toContain('href="/zh-TW/chronobee/"')
     expect(html).toContain('href="/zh-TW/vole/"')
     expect(html).toContain('href="/zh-TW/vole-macos/"')
+    expect(html).toContain('href="/zh-TW/wukong-code/"')
   })
 })

@@ -30,6 +30,12 @@ export const home = {
           description: '看得见的Mac清理',
           tone: 'vole',
         },
+        {
+          path: '/wukong-code/',
+          label: 'Wukong Code',
+          description: '编程智能体工程工作流',
+          tone: 'wukong',
+        },
       ],
     },
     { href: '#contact', label: '会员' },
@@ -128,6 +134,14 @@ export const home = {
         cta: '了解Vole for macOS →',
         path: '/vole-macos/',
         visual: 'preview-select',
+      },
+      {
+        kicker: '新品',
+        title: 'Wukong Code',
+        description: '让编程智能体遵循设计、TDD、评审与验证，完成可靠的软件工程交付。',
+        cta: '了解Wukong Code →',
+        path: '/wukong-code/',
+        visual: 'engineering-pipeline',
       },
     ],
     items: [

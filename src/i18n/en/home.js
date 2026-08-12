@@ -30,6 +30,12 @@ export const home = {
           description: 'Cleanup you can see',
           tone: 'vole',
         },
+        {
+          path: '/wukong-code/',
+          label: 'Wukong Code',
+          description: 'Engineering workflow for coding agents',
+          tone: 'wukong',
+        },
       ],
     },
     { href: '#contact', label: 'Membership' },
@@ -136,6 +142,15 @@ export const home = {
         cta: 'Learn about Vole for macOS →',
         path: '/vole-macos/',
         visual: 'preview-select',
+      },
+      {
+        kicker: 'New',
+        title: 'Wukong Code',
+        description:
+          'Guide coding agents through design, TDD, review, and verification for reliable software delivery.',
+        cta: 'Learn about Wukong Code →',
+        path: '/wukong-code/',
+        visual: 'engineering-pipeline',
       },
     ],
     items: [
