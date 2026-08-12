@@ -57,4 +57,10 @@ describe('buildVoleLanding', () => {
     expect(html).toContain('brew tap wukongnotnull/vole')
     expect(html).toContain('brew install vole')
   })
+
+  it('desktop CTA links to in-site vole-macos landing', () => {
+    expect(buildVoleLanding('zh-CN')).toContain('href="/vole-macos/"')
+    expect(buildVoleLanding('en')).toContain('href="/en/vole-macos/"')
+    expect(buildVoleLanding('zh-TW')).toContain('href="/zh-TW/vole-macos/"')
+  })
 })

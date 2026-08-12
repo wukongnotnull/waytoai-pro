@@ -24,6 +24,12 @@ export const home = {
           description: 'macOS cleanup CLI',
           tone: 'vole',
         },
+        {
+          path: '/vole-macos/',
+          label: 'Vole for macOS',
+          description: 'Cleanup you can see',
+          tone: 'vole',
+        },
       ],
     },
     { href: '#contact', label: 'Membership' },

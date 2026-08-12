@@ -36,7 +36,7 @@ export const voleLanding = {
     copied: '已复制安装命令',
     openReleases: '打开 Releases',
     readProtocol: '阅读协议文档',
-    voleMacos: '了解 vole-macos',
+    voleMacos: '了解 Vole for macOS',
     installNow: '安装 Vole',
     browseSource: '浏览源码',
   },
@@ -44,7 +44,7 @@ export const voleLanding = {
     github: 'https://github.com/wukongnotnull/vole',
     releases: 'https://github.com/wukongnotnull/vole/releases',
     protocol: 'https://github.com/wukongnotnull/vole/blob/main/docs/protocol.md',
-    voleMacos: 'https://github.com/wukongnotnull/vole-macos',
+    voleMacos: '/vole-macos/',
     mole: 'https://github.com/tw93/Mole',
   },
   installCommands: `brew tap wukongnotnull/vole https://github.com/wukongnotnull/vole
