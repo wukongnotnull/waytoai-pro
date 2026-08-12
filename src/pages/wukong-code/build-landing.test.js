@@ -65,5 +65,7 @@ describe('buildWukongCodeLanding', () => {
     expect(html).toContain('RED → GREEN → REFACTOR')
     expect(html).toContain('视觉稿')
     expect(html).toContain('真实渲染')
+    expect(html).toContain("document.documentElement.classList.add('wc-js')")
+    expect(html).not.toContain('src="/pages/wukong-code/interactions.js"')
   })
 })

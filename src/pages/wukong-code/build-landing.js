@@ -6,6 +6,7 @@ import { renderSeoHead } from '../../seo/head.js'
 import { buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderWukongCodeFooter, renderWukongCodeTopbar } from './chrome.js'
+import { renderWukongCodeInteractionScript } from './interactions.js'
 
 function renderPipeline(stages) {
   return stages
@@ -263,7 +264,7 @@ export function buildWukongCodeLanding(locale = DEFAULT_LOCALE) {
     </section>
     <div class="wc-shell">${footer}</div>
   </main>
-  <script type="module" src="/pages/wukong-code/interactions.js"></script>
+  <script>${renderWukongCodeInteractionScript()}</script>
 </body>
 </html>`
 }
