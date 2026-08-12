@@ -3,7 +3,6 @@ import { fontLinksHtml } from '../../i18n/fonts.js'
 import { getVoleMacosMessages } from '../../i18n/get-vole-macos-messages.js'
 import { htmlLang } from '../../i18n/locales.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
-import { localePath } from '../../i18n/paths.js'
 import { renderSeoHead } from '../../seo/head.js'
 import { buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
@@ -12,44 +11,24 @@ import { renderVoleMacosFooter, renderVoleMacosTopbar } from './chrome.js'
 export function buildVoleMacosLanding(locale = DEFAULT_LOCALE) {
   const { voleMacosLanding: t, common } = getVoleMacosMessages(locale)
   const lang = htmlLang(locale)
-  const cliHref = localePath(locale, t.links.cli)
-
-  const guiRows = t.guiPreview.rows
-    .map((row) => {
-      const checkedClass = row.checked ? ' is-checked' : ''
-      const mark = row.checked ? '✓' : ''
-      return `<li class="vm-gui-row${checkedClass}">
-              <span class="vm-gui-check" aria-hidden="true">${mark}</span>
-              <code class="vm-gui-path">${escapeHtml(row.path)}</code>
-              <span class="vm-gui-size">${escapeHtml(row.size)}</span>
-            </li>`
-    })
-    .join('\n            ')
 
   const valueItems = t.value.items
     .map(
-      (item) => `<li>
-            <h3>${escapeHtml(item.title)}</h3>
-            <p>${escapeHtml(item.body)}</p>
+      (item, i) => `<li>
+            <span class="vm-value-idx" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.body)}</p>
+            </div>
           </li>`
     )
     .join('\n          ')
 
   const featureItems = t.features.items
     .map(
-      (item) => `<li>
+      (item, i) => `<li class="vm-feature-tile vm-feature-tile-${i + 1}">
             <h3>${escapeHtml(item.title)}</h3>
             <p>${escapeHtml(item.body)}</p>
-          </li>`
-    )
-    .join('\n          ')
-
-  const howtoSteps = t.howto.steps
-    .map(
-      (step, i) => `<li>
-            <span class="vm-pipe-num" aria-hidden="true">${i + 1}</span>
-            <strong>${escapeHtml(step.strong)}</strong>
-            <p>${escapeHtml(step.text)}</p>
           </li>`
     )
     .join('\n          ')
@@ -118,7 +97,7 @@ export function buildVoleMacosLanding(locale = DEFAULT_LOCALE) {
     extraHead: SEO_VERIFICATION_COMMENT,
   })
 
-  const gui = t.guiPreview
+  const heroShot = t.screenshots.hero
 
   return `<!DOCTYPE html>
 <html lang="${escapeAttr(lang)}">
@@ -137,59 +116,46 @@ export function buildVoleMacosLanding(locale = DEFAULT_LOCALE) {
 
   <main>
     <section class="vm-hero" id="top" aria-labelledby="vm-brand">
-      <div class="vm-shell vm-hero-grid">
-        <div class="vm-hero-copy">
-          <div class="vm-hero-brand-row">
-            <img class="vm-mascot" src="/images/vole-macos/mascot.png" width="72" height="72" alt="${escapeAttr(t.mascotAlt)}">
-            <p class="vm-hero-brand" id="vm-brand">${escapeHtml(t.productLabel)}</p>
-          </div>
-          <h1>${escapeHtml(t.heroH1)}</h1>
-          <p class="vm-hero-lead">${escapeHtml(t.heroLead)}</p>
-          <p class="vm-hero-note">${escapeHtml(t.heroNote)}</p>
-          <div class="vm-actions">
-            <a class="vm-btn vm-btn-lg vm-btn-primary" href="${escapeAttr(t.links.releases)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.download)}</a>
-            <a class="vm-btn vm-btn-lg vm-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
-          </div>
-          <p class="vm-trust">${escapeHtml(t.trustBar)}</p>
+      <div class="vm-shell vm-hero-intro">
+        <img class="vm-mascot" src="/images/vole-macos/mascot.png" width="96" height="96" alt="${escapeAttr(t.mascotAlt)}">
+        <p class="vm-hero-brand" id="vm-brand">${escapeHtml(t.productLabel)}</p>
+        <h1>${t.heroH1
+          .map((line) => `<span class="vm-hero-line">${escapeHtml(line)}</span>`)
+          .join('<br>')}</h1>
+        <p class="vm-hero-lead">${escapeHtml(t.heroLead)}</p>
+        <div class="vm-actions">
+          <a class="vm-btn vm-btn-lg vm-btn-primary" href="${escapeAttr(t.links.releases)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.download)}</a>
+          <a class="vm-btn vm-btn-lg vm-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
         </div>
-
-        <aside class="vm-gui-pane" aria-label="${escapeAttr(gui.aria)}">
-          <div class="vm-gui-chrome">
-            <span class="vm-gui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <code class="vm-gui-title">${escapeHtml(gui.title)}</code>
-            <span class="vm-gui-badge">${escapeHtml(gui.badge)}</span>
-          </div>
-          <div class="vm-gui-body">
-            <div class="vm-gui-meta">
-              <p class="vm-gui-stage">${escapeHtml(gui.stage)}</p>
-              <p class="vm-gui-metric">${escapeHtml(gui.metric)}</p>
-            </div>
-            <ul class="vm-gui-list" aria-hidden="true">
-            ${guiRows}
-            </ul>
-            <p class="vm-gui-status">${escapeHtml(gui.status)}</p>
-            <span class="vm-gui-action" aria-hidden="true">${escapeHtml(gui.action)}</span>
-          </div>
-          <p class="vm-gui-hint">${escapeHtml(gui.hint)}</p>
-        </aside>
+        <p class="vm-trust">${escapeHtml(t.trustBar)}</p>
+      </div>
+      <div class="vm-shell vm-hero-visual">
+        <figure class="vm-hero-shot">
+          <img src="${escapeAttr(heroShot.src)}" alt="${escapeAttr(heroShot.alt)}" width="1576" height="1160" fetchpriority="high">
+          <figcaption>${escapeHtml(heroShot.caption)}</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="vm-band" id="pain" aria-labelledby="pain-title">
-      <div class="vm-shell">
+    <section class="vm-band vm-pain" id="pain" aria-labelledby="pain-title">
+      <div class="vm-shell vm-editorial">
         <p class="vm-kicker">${escapeHtml(t.pain.kicker)}</p>
         <h2 id="pain-title">${escapeHtml(t.pain.title)}</h2>
         <p class="vm-lede">${escapeHtml(t.pain.lede)}</p>
         <p class="vm-body">${escapeHtml(t.pain.body)}</p>
-        <p class="vm-close-line">${escapeHtml(t.pain.close)}</p>
+        <p class="vm-pull">${escapeHtml(t.pain.close)}</p>
       </div>
     </section>
 
     <section class="vm-section" id="value" aria-labelledby="value-title">
-      <div class="vm-shell">
-        <p class="vm-kicker">${escapeHtml(t.value.kicker)}</p>
-        <h2 id="value-title">${escapeHtml(t.value.title)}</h2>
-        <ul class="vm-value-grid">
+      <div class="vm-shell vm-value-split">
+        <header class="vm-value-head">
+          <p class="vm-kicker">${escapeHtml(t.value.kicker)}</p>
+          <h2 id="value-title">${t.value.title
+            .map((line) => `<span class="vm-break-line">${escapeHtml(line)}</span>`)
+            .join('<br>')}</h2>
+        </header>
+        <ul class="vm-value-rail">
           ${valueItems}
         </ul>
       </div>
@@ -199,43 +165,27 @@ export function buildVoleMacosLanding(locale = DEFAULT_LOCALE) {
       <div class="vm-shell">
         <p class="vm-kicker">${escapeHtml(t.features.kicker)}</p>
         <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
-        <ul class="vm-feature-grid">
+        <ul class="vm-bento">
           ${featureItems}
         </ul>
       </div>
     </section>
 
-    <section class="vm-section" id="howto" aria-labelledby="howto-title">
+    <section class="vm-band" id="safety" aria-labelledby="safety-title">
       <div class="vm-shell">
-        <p class="vm-kicker">${escapeHtml(t.howto.kicker)}</p>
-        <h2 id="howto-title">${escapeHtml(t.howto.title)}</h2>
-        <ol class="vm-pipeline">
-          ${howtoSteps}
-        </ol>
-        <p class="vm-close-line">${escapeHtml(t.howto.note)}</p>
-      </div>
-    </section>
-
-    <section class="vm-section vm-safety" id="safety" aria-labelledby="safety-title">
-      <div class="vm-shell vm-safety-layout">
-        <div class="vm-safety-stamp" aria-hidden="true">
-          <span>DEFAULT</span>
-          <strong>TRASH</strong>
-          <em>not permanent</em>
-        </div>
-        <div>
+        <div class="vm-safety-head">
           <p class="vm-kicker">${escapeHtml(t.safety.kicker)}</p>
           <h2 id="safety-title">${escapeHtml(t.safety.title)}</h2>
-          <ul class="vm-audit-list">
-            ${safetyItems}
-          </ul>
-          <p class="vm-close-line">${escapeHtml(t.safety.close)}</p>
         </div>
+        <ul class="vm-safety-grid">
+          ${safetyItems}
+        </ul>
+        <p class="vm-close-line">${escapeHtml(t.safety.close)}</p>
       </div>
     </section>
 
-    <section class="vm-band" id="privacy" aria-labelledby="privacy-title">
-      <div class="vm-shell">
+    <section class="vm-section vm-privacy" id="privacy" aria-labelledby="privacy-title">
+      <div class="vm-shell vm-privacy-center">
         <p class="vm-kicker">${escapeHtml(t.privacy.kicker)}</p>
         <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
         <p class="vm-lede">${escapeHtml(t.privacy.body)}</p>
@@ -245,7 +195,7 @@ export function buildVoleMacosLanding(locale = DEFAULT_LOCALE) {
       </div>
     </section>
 
-    <section class="vm-section" id="audience" aria-labelledby="audience-title">
+    <section class="vm-band" id="audience" aria-labelledby="audience-title">
       <div class="vm-shell">
         <p class="vm-kicker">${escapeHtml(t.audience.kicker)}</p>
         <h2 id="audience-title">${escapeHtml(t.audience.title)}</h2>
@@ -255,19 +205,19 @@ export function buildVoleMacosLanding(locale = DEFAULT_LOCALE) {
       </div>
     </section>
 
-    <section class="vm-band" id="compare" aria-labelledby="compare-title">
+    <section class="vm-section" id="compare" aria-labelledby="compare-title">
       <div class="vm-shell">
         <p class="vm-kicker">${escapeHtml(t.compare.kicker)}</p>
         <h2 id="compare-title">${escapeHtml(t.compare.title)}</h2>
         <ul class="vm-compare-list">
           ${compareItems}
         </ul>
-        <p class="vm-close-line">${escapeHtml(t.compare.close)}</p>
+        <p class="vm-pull">${escapeHtml(t.compare.close)}</p>
       </div>
     </section>
 
-    <section class="vm-section vm-faq" id="faq" aria-labelledby="faq-title">
-      <div class="vm-shell">
+    <section class="vm-band vm-faq" id="faq" aria-labelledby="faq-title">
+      <div class="vm-shell vm-faq-narrow">
         <p class="vm-kicker">${escapeHtml(t.faq.kicker)}</p>
         <h2 id="faq-title">${escapeHtml(t.faq.title)}</h2>
         <div class="vm-faq-list">
@@ -277,14 +227,14 @@ export function buildVoleMacosLanding(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="vm-close" id="download" aria-labelledby="close-title">
-      <div class="vm-shell">
+      <div class="vm-shell vm-close-center">
+        <img class="vm-mascot vm-mascot-lg" src="/images/vole-macos/mascot.png" width="88" height="88" alt="" aria-hidden="true">
         <p class="vm-kicker">next</p>
         <h2 id="close-title">${escapeHtml(t.close.title)}</h2>
         <p>${escapeHtml(t.close.lead)}</p>
         <div class="vm-actions">
           <a class="vm-btn vm-btn-lg vm-btn-primary" href="${escapeAttr(t.links.releases)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.downloadFull)}</a>
           <a class="vm-btn vm-btn-lg vm-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.browseSource)}</a>
-          <a class="vm-btn vm-btn-lg vm-btn-secondary" href="${escapeAttr(cliHref)}">${escapeHtml(t.actions.meetCli)}</a>
         </div>
         <p class="vm-trust">${escapeHtml(t.close.note)}</p>
       </div>
