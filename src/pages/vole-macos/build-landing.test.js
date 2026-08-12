@@ -29,9 +29,22 @@ describe('buildVoleMacosLanding', () => {
     expect(html).not.toContain('vm-gui-pane')
   })
 
-  it('EN/zh-TW use locale-prefixed product links', () => {
-    expect(buildVoleMacosLanding('en')).toContain('href="/en/vole-macos/"')
-    expect(buildVoleMacosLanding('zh-TW')).toContain('href="/zh-TW/vole-macos/"')
+  it('EN/zh-TW use locale-prefixed product links and localized copy', () => {
+    const en = buildVoleMacosLanding('en')
+    expect(en).toContain('lang="en"')
+    expect(en).toContain('href="/en/vole-macos/"')
+    expect(en).toContain('Lighten your Mac')
+    expect(en).toContain('Download free')
+    expect(en).not.toContain('让 Mac 轻一点')
+    expect(en).not.toContain('讓 Mac 輕一點')
+
+    const tw = buildVoleMacosLanding('zh-TW')
+    expect(tw).toContain('lang="zh-TW"')
+    expect(tw).toContain('href="/zh-TW/vole-macos/"')
+    expect(tw).toContain('讓 Mac 輕一點')
+    expect(tw).toContain('免費下載')
+    expect(tw).not.toContain('让 Mac 轻一点')
+    expect(tw).not.toContain('废纸篓')
   })
 
   it('includes canonical, hreflang, and SoftwareApplication', () => {
