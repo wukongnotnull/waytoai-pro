@@ -27,7 +27,7 @@ export const home = {
         {
           path: '/vole-macos/',
           label: 'Vole for macOS',
-          description: '看得見的 Mac 清理',
+          description: '看得見的Mac清理',
           tone: 'vole',
         },
       ],
@@ -124,8 +124,8 @@ export const home = {
       {
         kicker: '新品',
         title: 'Vole for macOS',
-        description: '先預覽、再勾選，預設進廢紙簍。看得見的 Mac 清理。',
-        cta: '了解 Vole for macOS →',
+        description: '先預覽、再勾選，預設進廢紙簍。看得見的Mac清理。',
+        cta: '了解Vole for macOS →',
         path: '/vole-macos/',
         visual: 'preview-select',
       },
