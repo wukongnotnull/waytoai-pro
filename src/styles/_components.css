@@ -634,9 +634,57 @@ section:nth-child(even) {
     transform: translateX(0.15rem);
 }
 
+/* Wukong Code: discover → TDD → review → pass engineering pipeline */
+.product-spotlight-pipeline {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.2fr) auto minmax(0, 0.7fr) auto
+        minmax(0, 0.9fr) auto minmax(0, 0.7fr);
+    gap: var(--gap-xs);
+    align-items: stretch;
+    min-height: 3.25rem;
+    font-family: var(--font-mono);
+}
+
+.psw-stage {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    padding: var(--space-3) var(--space-2);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: var(--fs-detail-xs);
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--ls-caps);
+}
+
+.psw-stage-pass {
+    border-color: var(--accent-strong);
+    background: var(--card);
+    color: var(--accent-strong);
+}
+
+.psw-arrow {
+    align-self: center;
+    color: var(--accent-strong);
+    font-size: var(--fs-detail-m);
+    line-height: 1;
+}
+
+.chronobee-spotlight:hover .psw-stage-pass {
+    background: var(--card-faded-hover);
+}
+
+.chronobee-spotlight:hover .psw-arrow {
+    transform: translateX(0.15rem);
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .psp-arrow,
-    .psv-arrow {
+    .psv-arrow,
+    .psw-arrow {
         transition: transform var(--dur-base) var(--ease);
     }
 }
@@ -688,6 +736,15 @@ section:nth-child(even) {
     .product-spotlight-plan,
     .product-spotlight-preview {
         min-height: 0;
+    }
+
+    .product-spotlight-pipeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        min-height: 0;
+    }
+
+    .product-spotlight-pipeline .psw-arrow {
+        display: none;
     }
 }
 

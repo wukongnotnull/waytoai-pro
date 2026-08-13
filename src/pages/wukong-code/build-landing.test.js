@@ -1,0 +1,99 @@
+import { describe, expect, it } from 'vitest'
+import { getWukongCodeMessages } from '../../i18n/get-wukong-code-messages.js'
+import { buildWukongCodeLanding } from './build-landing.js'
+
+describe('getWukongCodeMessages', () => {
+  it('returns complete localized Wukong Code catalogs', () => {
+    const zh = getWukongCodeMessages('zh-CN').wukongCodeLanding
+    const tw = getWukongCodeMessages('zh-TW').wukongCodeLanding
+    const en = getWukongCodeMessages('en').wukongCodeLanding
+
+    expect(zh.hero.title).toBe('让编程智能体像工程师一样工作')
+    expect(tw.hero.title).toBe('讓程式設計智能體像工程師一樣工作')
+    expect(en.hero.title).toBe('Make coding agents work like engineers')
+    expect(zh.pipeline.stages).toHaveLength(7)
+    expect(tw.pipeline.stages).toHaveLength(7)
+    expect(en.pipeline.stages).toHaveLength(7)
+    expect(zh.capabilities.items).toHaveLength(6)
+    expect(zh.environments.items).toHaveLength(10)
+    expect(zh.links.install).toBe(
+      'https://github.com/wukongnotnull/wukong-code/blob/main/README.zh-CN.md#支持的智能体与安装方法'
+    )
+    expect(tw.links.install).toBe(
+      'https://github.com/wukongnotnull/wukong-code/blob/main/README.zh-TW.md#支援的智慧體與安裝方式'
+    )
+    expect(en.links.install).toBe(
+      'https://github.com/wukongnotnull/wukong-code#supported-agents--installation'
+    )
+  })
+
+  it('falls back to zh-CN for an unknown locale', () => {
+    const { wukongCodeLanding } = getWukongCodeMessages('fr')
+    expect(wukongCodeLanding.hero.title).toBe('让编程智能体像工程师一样工作')
+  })
+})
+
+describe('buildWukongCodeLanding', () => {
+  it('renders semantic zh-CN content and external CTAs', () => {
+    const html = buildWukongCodeLanding('zh-CN')
+    expect(html).toContain('lang="zh-CN"')
+    expect(html).toContain('<h1>让编程智能体像工程师一样工作</h1>')
+    expect(html).toContain('<ol class="wc-pipeline"')
+    expect(html).toContain('data-stage="tdd"')
+    expect(html).toContain('aria-expanded="false"')
+    expect(html).toContain('data-expanded="false"')
+    expect(html).not.toContain('data-expanded="true"')
+    expect(html).toContain('disabled aria-controls=')
+    expect(html).toContain('aria-label="TDD状态"')
+    expect(html).toContain('aria-label="验证清单"')
+    expect(html).not.toContain('aria-label="verification checklist"')
+    expect(html).toContain('<table class="wc-compare-table">')
+    expect(html).toContain('data-header="普通提示词"')
+    expect(html).toContain('data-header="Wukong Code"')
+    expect(html).toContain('项目看板')
+    expect(html).toContain('需求审查')
+    expect(html).toContain('已验证')
+    expect(html).not.toContain('9,204')
+    expect(html).not.toContain('+12.6%')
+    expect(html).not.toContain('class="wc-design-row')
+    expect(html).toContain('github.com/wukongnotnull/wukong-code')
+    expect(html).toContain('rel="noopener noreferrer"')
+  })
+
+  it('renders locale-prefixed product links and localized copy', () => {
+    const en = buildWukongCodeLanding('en')
+    const tw = buildWukongCodeLanding('zh-TW')
+    expect(en).toContain('href="/en/wukong-code/"')
+    expect(en).toContain('Make coding agents work like engineers')
+    expect(en).toContain('Back to WayToAI')
+    expect(en).not.toContain('AI Way')
+    expect(en).toContain('data-header="Ordinary prompt"')
+    expect(tw).toContain('href="/zh-TW/wukong-code/"')
+    expect(tw).toContain('讓程式設計智能體像工程師一樣工作')
+  })
+
+  it('includes canonical, hreflang and DeveloperApplication JSON-LD', () => {
+    const html = buildWukongCodeLanding('en')
+    expect(html).toContain(
+      'rel="canonical" href="https://waytoai.cn/en/wukong-code/"'
+    )
+    expect(html).toContain(
+      'hreflang="x-default" href="https://waytoai.cn/wukong-code/"'
+    )
+    expect(html).toContain('"name":"Wukong Code"')
+    expect(html).toContain('"applicationCategory":"DeveloperApplication"')
+    expect(html).toContain('"operatingSystem":"Cross-platform"')
+  })
+
+  it('keeps all core information readable before JavaScript runs', () => {
+    const html = buildWukongCodeLanding('zh-CN')
+    const head = html.slice(0, html.indexOf('</head>'))
+    expect(html).toContain('需求探索')
+    expect(html).toContain('RED → GREEN → REFACTOR')
+    expect(html).toContain('视觉稿')
+    expect(html).toContain('真实渲染')
+    expect(html).toContain('class="wc-compare-toggle" aria-pressed="false" disabled')
+    expect(head).toContain("document.documentElement.classList.add('wc-js')")
+    expect(html).not.toContain('src="/pages/wukong-code/interactions.js"')
+  })
+})

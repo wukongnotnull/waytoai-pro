@@ -8,6 +8,7 @@ export const INDEXABLE_PATHS = [
   '/chronobee/support/',
   '/vole/',
   '/vole-macos/',
+  '/wukong-code/',
 ]
 
 export function listIndexableEntries() {

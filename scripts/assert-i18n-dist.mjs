@@ -19,6 +19,9 @@ const required = [
   'vole/index.html',
   'en/vole/index.html',
   'zh-TW/vole/index.html',
+  'wukong-code/index.html',
+  'en/wukong-code/index.html',
+  'zh-TW/wukong-code/index.html',
   'robots.txt',
   'sitemap.xml',
 ]
@@ -39,6 +42,9 @@ const sitemapLocs = [
   'https://waytoai.cn/en/chronobee/privacy/',
   'https://waytoai.cn/en/chronobee/support/',
   'https://waytoai.cn/en/vole/',
+  'https://waytoai.cn/wukong-code/',
+  'https://waytoai.cn/zh-TW/wukong-code/',
+  'https://waytoai.cn/en/wukong-code/',
 ]
 
 const checks = [
@@ -53,6 +59,27 @@ const checks = [
   { file: 'en/vole/index.html', include: ['Preview first, then clean', 'og:url" content="https://waytoai.cn/en/vole/"'] },
   { file: 'zh-TW/vole/index.html', include: ['先預覽，再清理', 'og:url" content="https://waytoai.cn/zh-TW/vole/"'] },
   { file: 'vole/index.html', include: ['先预览，再清理', 'og:url" content="https://waytoai.cn/vole/"'] },
+  {
+    file: 'wukong-code/index.html',
+    include: [
+      '让编程智能体像工程师一样工作',
+      'og:url" content="https://waytoai.cn/wukong-code/"',
+    ],
+  },
+  {
+    file: 'en/wukong-code/index.html',
+    include: [
+      'Make coding agents work like engineers',
+      'og:url" content="https://waytoai.cn/en/wukong-code/"',
+    ],
+  },
+  {
+    file: 'zh-TW/wukong-code/index.html',
+    include: [
+      '讓程式設計智能體像工程師一樣工作',
+      'og:url" content="https://waytoai.cn/zh-TW/wukong-code/"',
+    ],
+  },
   {
     file: 'robots.txt',
     include: ['Disallow: /design-system.html', 'Sitemap: https://waytoai.cn/sitemap.xml'],
