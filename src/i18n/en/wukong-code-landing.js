@@ -4,7 +4,7 @@ export const wukongCodeLanding = {
     description:
       'A software development methodology for coding agents, from discovery and design through TDD, code review, and final verification.',
   },
-  brandHomeLabel: 'AI Way',
+  brandHomeLabel: 'WayToAI',
   productLabel: 'Wukong Code',
   actions: {
     install: 'Install now',
@@ -13,7 +13,7 @@ export const wukongCodeLanding = {
   },
   links: {
     install:
-      'https://github.com/wukongnotnull/wukong-code#支持的智能体与安装方法',
+      'https://github.com/wukongnotnull/wukong-code#supported-agents--installation',
     github: 'https://github.com/wukongnotnull/wukong-code',
     docs: 'https://github.com/wukongnotnull/wukong-code/blob/main/README.zh-CN.md',
   },
@@ -223,7 +223,7 @@ export const wukongCodeLanding = {
       'Wukong Code helps AI produce more than code—it produces delivery you can trust.',
   },
   footer: {
-    backHome: 'Back to AI Way',
+    backHome: 'Back to WayToAI',
     tagline: 'WUKONG CODE · MIT · © Wukong NotNull',
   },
 }

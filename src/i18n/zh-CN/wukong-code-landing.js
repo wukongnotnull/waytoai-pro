@@ -13,7 +13,7 @@ export const wukongCodeLanding = {
   },
   links: {
     install:
-      'https://github.com/wukongnotnull/wukong-code#支持的智能体与安装方法',
+      'https://github.com/wukongnotnull/wukong-code/blob/main/README.zh-CN.md#支持的智能体与安装方法',
     github: 'https://github.com/wukongnotnull/wukong-code',
     docs: 'https://github.com/wukongnotnull/wukong-code/blob/main/README.zh-CN.md',
   },

@@ -16,6 +16,15 @@ describe('getWukongCodeMessages', () => {
     expect(en.pipeline.stages).toHaveLength(7)
     expect(zh.capabilities.items).toHaveLength(6)
     expect(zh.environments.items).toHaveLength(10)
+    expect(zh.links.install).toBe(
+      'https://github.com/wukongnotnull/wukong-code/blob/main/README.zh-CN.md#支持的智能体与安装方法'
+    )
+    expect(tw.links.install).toBe(
+      'https://github.com/wukongnotnull/wukong-code/blob/main/README.zh-TW.md#支援的智慧體與安裝方式'
+    )
+    expect(en.links.install).toBe(
+      'https://github.com/wukongnotnull/wukong-code#supported-agents--installation'
+    )
   })
 
   it('falls back to zh-CN for an unknown locale', () => {
@@ -31,8 +40,9 @@ describe('buildWukongCodeLanding', () => {
     expect(html).toContain('<h1>让编程智能体像工程师一样工作</h1>')
     expect(html).toContain('<ol class="wc-pipeline"')
     expect(html).toContain('data-stage="tdd"')
-    expect(html).toContain('aria-expanded="true"')
-    expect(html).toContain('data-expanded="true"')
+    expect(html).toContain('aria-expanded="false"')
+    expect(html).toContain('data-expanded="false"')
+    expect(html).not.toContain('data-expanded="true"')
     expect(html).toContain('disabled aria-controls=')
     expect(html).toContain('aria-label="TDD状态"')
     expect(html).toContain('aria-label="验证清单"')
@@ -55,6 +65,8 @@ describe('buildWukongCodeLanding', () => {
     const tw = buildWukongCodeLanding('zh-TW')
     expect(en).toContain('href="/en/wukong-code/"')
     expect(en).toContain('Make coding agents work like engineers')
+    expect(en).toContain('Back to WayToAI')
+    expect(en).not.toContain('AI Way')
     expect(en).toContain('data-header="Ordinary prompt"')
     expect(tw).toContain('href="/zh-TW/wukong-code/"')
     expect(tw).toContain('讓程式設計智能體像工程師一樣工作')
@@ -75,12 +87,13 @@ describe('buildWukongCodeLanding', () => {
 
   it('keeps all core information readable before JavaScript runs', () => {
     const html = buildWukongCodeLanding('zh-CN')
+    const head = html.slice(0, html.indexOf('</head>'))
     expect(html).toContain('需求探索')
     expect(html).toContain('RED → GREEN → REFACTOR')
     expect(html).toContain('视觉稿')
     expect(html).toContain('真实渲染')
     expect(html).toContain('class="wc-compare-toggle" aria-pressed="false" disabled')
-    expect(html).toContain("document.documentElement.classList.add('wc-js')")
+    expect(head).toContain("document.documentElement.classList.add('wc-js')")
     expect(html).not.toContain('src="/pages/wukong-code/interactions.js"')
   })
 })

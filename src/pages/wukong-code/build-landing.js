@@ -21,9 +21,9 @@ function renderPipeline(stages, tddStatesAria) {
         ? `<span class="wc-stage-status">${escapeHtml(stage.status)}</span>`
         : ''
 
-      return `<li class="wc-stage" data-stage="${escapeAttr(stage.key)}" data-expanded="true">
+      return `<li class="wc-stage" data-stage="${escapeAttr(stage.key)}" data-expanded="false">
         <span class="wc-stage-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
-        <button class="wc-stage-trigger" type="button" aria-expanded="true" disabled aria-controls="${escapeAttr(detailId)}">
+        <button class="wc-stage-trigger" type="button" aria-expanded="false" disabled aria-controls="${escapeAttr(detailId)}">
           <span class="wc-stage-title">${escapeHtml(stage.title)}</span>
           <span class="wc-stage-output">${escapeHtml(stage.output)}</span>
         </button>
@@ -140,6 +140,7 @@ export function buildWukongCodeLanding(locale = DEFAULT_LOCALE) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.add('wc-js')</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
   ${seo}
