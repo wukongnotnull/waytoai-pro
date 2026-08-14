@@ -3,7 +3,6 @@ import { fontLinksHtml } from '../../i18n/fonts.js'
 import { getVoleMessages } from '../../i18n/get-vole-messages.js'
 import { htmlLang } from '../../i18n/locales.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
-import { localePath } from '../../i18n/paths.js'
 import { renderSeoHead } from '../../seo/head.js'
 import { buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
@@ -76,6 +75,23 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
     )
     .join('\n            ')
 
+  const privacyBadges = (t.privacy?.badges || [])
+    .map((b) => `<li>${escapeHtml(b)}</li>`)
+    .join('\n            ')
+
+  const audienceItems = (t.audience?.items || [])
+    .map((item) => `<li>${escapeHtml(item)}</li>`)
+    .join('\n          ')
+
+  const appItems = (t.app?.items || [])
+    .map(
+      (item) => `<li>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.body)}</p>
+          </li>`
+    )
+    .join('\n          ')
+
   const faqItems = t.faq.items
     .map(
       (item) => `<details>
@@ -143,8 +159,8 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
           <p class="vl-hero-lead">${escapeHtml(t.heroLead)}</p>
           <p class="vl-hero-note">${escapeHtml(t.heroNote)}</p>
           <div class="vl-actions">
-            <a class="vl-btn vl-btn-lg vl-btn-primary" href="#install">${escapeHtml(t.actions.install)}</a>
-            <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+            <a class="vl-btn vl-btn-lg vl-btn-primary" href="#cli">${escapeHtml(t.actions.installCli)}</a>
+            <a class="vl-btn vl-btn-lg vl-btn-secondary" href="#app">${escapeHtml(t.actions.downloadApp)}</a>
           </div>
           <div class="vl-hero-meta">
             <ul class="vl-badge-row" aria-label="product traits">
@@ -188,7 +204,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
       </div>
     </section>
 
-    <section class="vl-band vl-features" id="features" aria-labelledby="features-title">
+    <section class="vl-band vl-features" id="cli" aria-labelledby="features-title">
       <div class="vl-shell">
         <p class="vl-kicker">${escapeHtml(t.features.kicker)}</p>
         <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
@@ -215,6 +231,27 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
           </ul>
           <p class="vl-close-line">${escapeHtml(t.safety.close)}</p>
         </div>
+      </div>
+    </section>
+
+    <section class="vl-section" id="privacy" aria-labelledby="privacy-title">
+      <div class="vl-shell">
+        <p class="vl-kicker">${escapeHtml(t.privacy.kicker)}</p>
+        <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
+        <p class="vl-lede">${escapeHtml(t.privacy.body)}</p>
+        <ul class="vl-badge-row" aria-label="${escapeAttr(t.privacy.badgesAria)}">
+            ${privacyBadges}
+        </ul>
+      </div>
+    </section>
+
+    <section class="vl-band" id="audience" aria-labelledby="audience-title">
+      <div class="vl-shell">
+        <p class="vl-kicker">${escapeHtml(t.audience.kicker)}</p>
+        <h2 id="audience-title">${escapeHtml(t.audience.title)}</h2>
+        <ul class="vl-audience-list">
+          ${audienceItems}
+        </ul>
       </div>
     </section>
 
@@ -251,35 +288,6 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
       </div>
     </section>
 
-    <section class="vl-section" id="desktop" aria-labelledby="desktop-title">
-      <div class="vl-shell vl-desktop-split">
-        <div class="vl-desktop-copy">
-          <p class="vl-kicker">${escapeHtml(t.desktop.kicker)}</p>
-          <h2 id="desktop-title">${escapeHtml(t.desktop.title)}</h2>
-          <p class="vl-lede">${escapeHtml(t.desktop.body)}</p>
-          <p class="vl-close-line">${escapeHtml(t.desktop.note)}</p>
-          <div class="vl-actions">
-            <a class="vl-btn vl-btn-secondary" href="${escapeAttr(localePath(locale, t.links.voleMacos))}">${escapeHtml(t.actions.voleMacos)}</a>
-          </div>
-        </div>
-        <aside class="vl-desktop-window" aria-label="${escapeAttr(t.desktop.window.aria)}">
-          <div class="vl-plan-chrome">
-            <span class="vl-plan-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <code class="vl-plan-file">${escapeHtml(t.desktop.window.title)}</code>
-            <span class="vl-plan-badge">${escapeHtml(t.desktop.window.badge)}</span>
-          </div>
-          <div class="vl-desktop-stage">
-            <p class="vl-desktop-stage-label">${escapeHtml(t.desktop.window.stage)}</p>
-            <div class="vl-desktop-panel theme-dark">
-              <p class="vl-desktop-metric">${escapeHtml(t.desktop.window.metric)}</p>
-              <p class="vl-desktop-status">${escapeHtml(t.desktop.window.status)}</p>
-            </div>
-            <span class="vl-desktop-action" aria-hidden="true">${escapeHtml(t.desktop.window.action)}</span>
-          </div>
-        </aside>
-      </div>
-    </section>
-
     <section class="vl-section" id="compare" aria-labelledby="compare-title">
       <div class="vl-shell">
         <p class="vl-kicker">${escapeHtml(t.compare.kicker)}</p>
@@ -303,7 +311,33 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
           </div>
           <p>${escapeHtml(t.compare.close)}</p>
           <p class="vl-note">${escapeHtml(t.compare.attributionBefore)}<a href="${escapeAttr(t.links.mole)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.compare.attributionLink)}</a>${escapeHtml(t.compare.attributionAfter)}</p>
+          <div class="vl-actions">
+            <a class="vl-btn vl-btn-secondary" href="#app">${escapeHtml(t.actions.viewApp)}</a>
+          </div>
         </details>
+      </div>
+    </section>
+
+    <section class="vl-section" id="app" aria-labelledby="app-title">
+      <div class="vl-shell vl-app-split">
+        <div>
+          <p class="vl-kicker">${escapeHtml(t.app.kicker)}</p>
+          <h2 id="app-title">${escapeHtml(t.app.title)}</h2>
+          <p class="vl-lede">${escapeHtml(t.app.body)}</p>
+          <ul class="vl-app-grid">
+            ${appItems}
+          </ul>
+          <div class="vl-actions">
+            <a class="vl-btn vl-btn-lg vl-btn-primary" href="${escapeAttr(t.links.appReleases)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.app.download)}</a>
+            <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.appGithub)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.app.browseSource)}</a>
+          </div>
+          <p class="vl-trust">${escapeHtml(t.app.trust)}</p>
+        </div>
+        <figure class="vl-app-shot">
+          <img class="vl-app-mascot" src="/images/vole-macos/mascot.png" width="72" height="72" alt="${escapeAttr(t.app.mascotAlt)}">
+          <img src="${escapeAttr(t.app.screenshot.src)}" alt="${escapeAttr(t.app.screenshot.alt)}" width="1576" height="1160">
+          <figcaption>${escapeHtml(t.app.screenshot.caption)}</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -323,8 +357,8 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
         <h2 id="close-title">${escapeHtml(t.close.title)}</h2>
         <p>${escapeHtml(t.close.lead)}</p>
         <div class="vl-actions">
-          <a class="vl-btn vl-btn-lg vl-btn-primary" href="#install">${escapeHtml(t.actions.installNow)}</a>
-          <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.browseSource)}</a>
+          <a class="vl-btn vl-btn-lg vl-btn-primary" href="#cli">${escapeHtml(t.actions.installNow)}</a>
+          <a class="vl-btn vl-btn-lg vl-btn-secondary" href="#app">${escapeHtml(t.actions.downloadNow)}</a>
         </div>
       </div>
     </section>
