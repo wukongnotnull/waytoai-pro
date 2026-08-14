@@ -61,7 +61,18 @@ const checks = [
   { file: 'zh-TW/chronobee/index.html', include: ['href="/zh-TW/chronobee/privacy/"'] },
   { file: 'en/vole/index.html', include: ['Preview first, then clean', 'og:url" content="https://waytoai.cn/en/vole/"'] },
   { file: 'zh-TW/vole/index.html', include: ['先預覽，再清理', 'og:url" content="https://waytoai.cn/zh-TW/vole/"'] },
-  { file: 'vole/index.html', include: ['先预览，再清理', 'id="cli"', 'id="app"', 'og:url" content="https://waytoai.cn/vole/"'] },
+  {
+    file: 'vole/index.html',
+    include: [
+      '先预览，再清理',
+      'id="cli"',
+      'id="app"',
+      '/images/vole/tui-home.png',
+      '/images/vole-macos/clean-idle.png',
+      '/images/vole-macos/candidates.png',
+      'og:url" content="https://waytoai.cn/vole/"',
+    ],
+  },
   { file: 'vole-macos/index.html', include: ['http-equiv="refresh"', 'url=/vole/'] },
   { file: 'en/vole-macos/index.html', include: ['http-equiv="refresh"', 'url=/en/vole/'] },
   { file: 'zh-TW/vole-macos/index.html', include: ['http-equiv="refresh"', 'url=/zh-TW/vole/'] },
@@ -139,6 +150,23 @@ if (existsSync(sitemapPath)) {
   if (xml.includes('vole-macos')) {
     console.error('dist/sitemap.xml must not include vole-macos')
     failed = true
+  }
+}
+
+const voleHtml = resolve(dist, 'vole/index.html')
+if (existsSync(voleHtml)) {
+  const html = readFileSync(voleHtml, 'utf8')
+  if (html.includes('clean.plan.json')) {
+    console.error('dist/vole/index.html must not include clean.plan.json')
+    failed = true
+  }
+  const once = ['/images/vole/tui-home.png', '/images/vole-macos/clean-idle.png', '/images/vole-macos/candidates.png', '/images/vole-macos/mascot.png']
+  for (const src of once) {
+    const n = html.split(src).length - 1
+    if (n !== 1) {
+      console.error(`dist/vole/index.html src count for ${src}: ${n}`)
+      failed = true
+    }
   }
 }
 

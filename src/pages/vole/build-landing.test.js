@@ -111,6 +111,12 @@ describe('buildVoleLanding', () => {
     expect(html).not.toContain('macOS 12+ · GPL-3.0 · Developer ID 公证 · Homebrew')
   })
 
+  it('hero uses the dual-shot frame instead of the plan pane', () => {
+    const html = buildVoleLanding('zh-CN')
+    expect(html).toContain('class="vl-hero-shots"')
+    expect(html).not.toContain('class="vl-plan-pane"')
+  })
+
   it('install block exposes brew copy payload', () => {
     const html = buildVoleLanding('zh-CN')
     expect(html).toContain('id="install"')

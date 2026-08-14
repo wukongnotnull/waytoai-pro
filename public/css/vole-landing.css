@@ -35,7 +35,7 @@ body.vl-landing .doc-product {
    Hero — 左文案 + plan 预览（单屏一构图）
    ============================================ */
 .vl-hero {
-  padding: var(--space-8) 0 var(--space-9);
+  padding: var(--space-7) 0 var(--space-8);
   border-bottom: var(--border-w) solid var(--border);
 }
 
@@ -44,6 +44,26 @@ body.vl-landing .doc-product {
   grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.92fr);
   gap: var(--space-8);
   align-items: center;
+}
+
+.vl-hero-shots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  min-width: 0;
+}
+
+.vl-hero-shots figure {
+  margin: 0;
+}
+
+.vl-hero-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--border-w) solid var(--border);
+  background: var(--surface);
 }
 
 .vl-hero-copy {
@@ -323,7 +343,7 @@ a.vl-btn:focus-visible {
    ============================================ */
 .vl-section,
 .vl-band {
-  padding: var(--section-md) 0;
+  padding: var(--section-sm) 0;
   border-bottom: var(--border-w) solid var(--border);
 }
 
@@ -1075,6 +1095,10 @@ a.vl-btn:focus-visible {
 }
 
 @media (max-width: 800px) {
+  .vl-hero-shots {
+    grid-template-columns: 1fr;
+  }
+
   .vl-app-split,
   .vl-app-grid {
     grid-template-columns: 1fr;
