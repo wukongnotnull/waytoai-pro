@@ -3,21 +3,25 @@ import { getVoleMessages } from '../../i18n/get-vole-messages.js'
 import { buildVoleLanding } from './build-landing.js'
 
 describe('getVoleMessages', () => {
-  it('zh-CN exposes combined Vole catalog shape', () => {
+  it('zh-CN exposes tightened Vole catalog shape', () => {
     const { voleLanding } = getVoleMessages('zh-CN')
-    expect(voleLanding.productLabel).toBe('Vole')
-    expect(voleLanding.meta.title).toBe('Vole — macOS 清理 CLI 与 App')
-    expect(voleLanding.actions.installCli).toBe('安装 CLI')
-    expect(voleLanding.actions.downloadApp).toBe('下载 App')
-    expect(voleLanding.privacy.badges).toEqual(['本地运行', '开源透明', '无后台偷偷上传'])
-    expect(voleLanding.audience.items).toHaveLength(6)
-    expect(voleLanding.app.screenshot.src).toBe('/images/vole-macos/candidates.png')
-    expect(voleLanding.links.appReleases).toBe(
-      'https://github.com/wukongnotnull/vole-macos/releases'
-    )
-    expect(voleLanding.desktop).toBeUndefined()
-    expect(voleLanding.actions.voleMacos).toBeUndefined()
-    expect(voleLanding.faq.items).toHaveLength(9)
+    expect(voleLanding.heroShots.cli.src).toBe('/images/vole/tui-home.png')
+    expect(voleLanding.heroShots.app.src).toBe('/images/vole-macos/clean-idle.png')
+    expect(voleLanding.app.items.map((i) => i.title)).toEqual(['清理', '卸载', '分析', '历史'])
+    expect(voleLanding.safety.items).toHaveLength(9)
+    expect(voleLanding.safety.items.map((i) => i.strong)).toEqual([
+      '路径校验',
+      'plan → apply',
+      '默认可恢复',
+      '口径诚实',
+      '操作日志',
+      '先展示再删',
+      '勾选后执行',
+      '单一 Rust 二进制',
+      '协议可编排',
+    ])
+    expect(voleLanding.faq.items).toHaveLength(13)
+    expect(voleLanding.faq.items.at(-4).q).toBe('App 的「优化」做什么？')
   })
 })
 
