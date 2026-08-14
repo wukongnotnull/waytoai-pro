@@ -20,14 +20,8 @@ export const home = {
         },
         {
           path: '/vole/',
-          label: 'Vole CLI',
-          description: 'macOS cleanup CLI',
-          tone: 'vole',
-        },
-        {
-          path: '/vole-macos/',
-          label: 'Vole macOS App',
-          description: 'Cleanup you can see',
+          label: 'Vole',
+          description: 'macOS cleanup: CLI and App',
           tone: 'vole',
         },
         {
@@ -128,20 +122,11 @@ export const home = {
       },
       {
         kicker: 'New',
-        title: 'Vole CLI',
-        description:
-          'See what would be removed before you act. macOS cleanup, recoverable by default.',
-        cta: 'Learn about Vole CLI →',
+        title: 'Vole',
+        description: 'See first, then clean. CLI and app, recoverable by default.',
+        cta: 'Learn about Vole →',
         path: '/vole/',
         visual: 'plan-apply',
-      },
-      {
-        kicker: 'New',
-        title: 'Vole macOS App',
-        description: 'Preview, select, Trash by default. Cleanup you can see.',
-        cta: 'Learn about Vole macOS App →',
-        path: '/vole-macos/',
-        visual: 'preview-select',
       },
       {
         kicker: 'New',

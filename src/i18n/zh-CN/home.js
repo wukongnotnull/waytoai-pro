@@ -20,14 +20,8 @@ export const home = {
         },
         {
           path: '/vole/',
-          label: 'Vole CLI',
-          description: 'macOS清理CLI',
-          tone: 'vole',
-        },
-        {
-          path: '/vole-macos/',
-          label: 'Vole macOS App',
-          description: '看得见的Mac清理',
+          label: 'Vole',
+          description: 'macOS清理：CLI与App',
           tone: 'vole',
         },
         {
@@ -121,19 +115,11 @@ export const home = {
       },
       {
         kicker: '新品',
-        title: 'Vole CLI',
-        description: '先看清会删什么，再动手。macOS清理，默认可恢复。',
-        cta: '了解Vole CLI →',
+        title: 'Vole',
+        description: '先看清再清理。命令行与图形界面，默认可恢复。',
+        cta: '了解Vole →',
         path: '/vole/',
         visual: 'plan-apply',
-      },
-      {
-        kicker: '新品',
-        title: 'Vole macOS App',
-        description: '先预览、再勾选，默认进废纸篓。看得见的Mac清理。',
-        cta: '了解Vole macOS App →',
-        path: '/vole-macos/',
-        visual: 'preview-select',
       },
       {
         kicker: '新品',
