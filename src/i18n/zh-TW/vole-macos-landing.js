@@ -1,11 +1,11 @@
 export const voleMacosLanding = {
   meta: {
-    title: 'Vole for macOS｜先看再清，放心釋放 Mac 空間',
+    title: 'Vole macOS App｜先看再清，放心釋放 Mac 空間',
     description:
       'Vole 幫你找出快取、日誌、解除安裝殘留、安裝包和建置垃圾，清理前先預覽，勾選後再執行，預設移入廢紙簍，安全、透明、開源',
   },
   brandHomeLabel: 'AI之道官網',
-  productLabel: 'Vole for macOS',
+  productLabel: 'Vole macOS App',
   mascotAlt: 'Vole 品牌吉祥物',
   screenshots: {
     hero: {

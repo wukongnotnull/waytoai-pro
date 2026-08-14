@@ -36,7 +36,7 @@ export const voleLanding = {
     copied: '已复制安装命令',
     openReleases: '打开 Releases',
     readProtocol: '阅读协议文档',
-    voleMacos: '了解 Vole for macOS',
+    voleMacos: '了解 Vole macOS App',
     installNow: '安装 Vole',
     browseSource: '浏览源码',
   },

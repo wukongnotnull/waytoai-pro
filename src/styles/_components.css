@@ -562,7 +562,7 @@ section:nth-child(even) {
     transform: translateX(0.15rem);
 }
 
-/* Vole for macOS: preview → select → trash strip */
+/* Vole macOS App: preview → select → trash strip */
 .product-spotlight-preview {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.72fr);

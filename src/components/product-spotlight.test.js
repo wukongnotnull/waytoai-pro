@@ -30,11 +30,11 @@ describe('renderProductSpotlight', () => {
     expect(html).not.toContain('chronobee-spotlight-tape')
   })
 
-  it('renders preview → select visual for Vole for macOS', () => {
+  it('renders preview → select visual for Vole macOS App', () => {
     const html = renderProductSpotlight({
       href: '/vole-macos/',
       kicker: '新品',
-      title: 'Vole for macOS',
+      title: 'Vole macOS App',
       description: 'gui',
       cta: '→',
       visual: 'preview-select',

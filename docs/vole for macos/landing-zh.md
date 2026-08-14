@@ -1,4 +1,4 @@
-# Vole for macOS 产品站宣传文案
+# Vole macOS App 产品站宣传文案
 
 > 推荐定位：一款让你看得见、选得清、删得放心的 Mac 清理工具。
 
@@ -8,7 +8,7 @@
 
 **页面标题**
 
-Vole for macOS｜先看再清，放心释放 Mac 空间
+Vole macOS App｜先看再清，放心释放 Mac 空间
 
 **页面描述**
 

@@ -90,7 +90,7 @@ export function buildVoleMacosLanding(locale = DEFAULT_LOCALE) {
       locale,
       path,
       description: t.meta.description,
-      name: 'Vole for macOS',
+      name: 'Vole macOS App',
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'macOS',
     }),

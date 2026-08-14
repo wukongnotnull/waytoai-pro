@@ -95,7 +95,7 @@ describe('buildHomeHtml smoke', () => {
     expect(html).toContain('href="/wukong-code/"')
     expect(html).toContain('Chrono Bee')
     expect(html).toContain('Vole')
-    expect(html).toContain('Vole for macOS')
+    expect(html).toContain('Vole macOS App')
     expect(html).toContain('Wukong Code')
     expect((html.match(/step-card/g) ?? []).length).toBe(4)
     expect(html).not.toMatch(/class="btn btn-primary[^"]*\bme-3\b/)

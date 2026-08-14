@@ -26,7 +26,7 @@ export const home = {
         },
         {
           path: '/vole-macos/',
-          label: 'Vole for macOS',
+          label: 'Vole macOS App',
           description: '看得见的Mac清理',
           tone: 'vole',
         },
@@ -129,9 +129,9 @@ export const home = {
       },
       {
         kicker: '新品',
-        title: 'Vole for macOS',
+        title: 'Vole macOS App',
         description: '先预览、再勾选，默认进废纸篓。看得见的Mac清理。',
-        cta: '了解Vole for macOS →',
+        cta: '了解Vole macOS App →',
         path: '/vole-macos/',
         visual: 'preview-select',
       },

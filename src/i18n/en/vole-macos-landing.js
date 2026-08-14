@@ -1,11 +1,11 @@
 export const voleMacosLanding = {
   meta: {
-    title: 'Vole for macOS｜Preview first, free space with confidence',
+    title: 'Vole macOS App｜Preview first, free space with confidence',
     description:
       'Vole finds caches, logs, leftovers, installers, and build junk. Preview before you clean, select what to remove, Trash by default. Safe, transparent, open source.',
   },
   brandHomeLabel: 'WayToAI',
-  productLabel: 'Vole for macOS',
+  productLabel: 'Vole macOS App',
   mascotAlt: 'Vole brand mascot',
   screenshots: {
     hero: {

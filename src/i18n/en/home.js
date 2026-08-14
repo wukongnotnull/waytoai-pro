@@ -26,7 +26,7 @@ export const home = {
         },
         {
           path: '/vole-macos/',
-          label: 'Vole for macOS',
+          label: 'Vole macOS App',
           description: 'Cleanup you can see',
           tone: 'vole',
         },
@@ -137,9 +137,9 @@ export const home = {
       },
       {
         kicker: 'New',
-        title: 'Vole for macOS',
+        title: 'Vole macOS App',
         description: 'Preview, select, Trash by default. Cleanup you can see.',
-        cta: 'Learn about Vole for macOS →',
+        cta: 'Learn about Vole macOS App →',
         path: '/vole-macos/',
         visual: 'preview-select',
       },

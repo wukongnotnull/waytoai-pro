@@ -21,7 +21,7 @@ const TABLE = {
   },
 }
 
-/** Vole for macOS page catalogs — imported only by vole-macos builders / emit plugin. */
+/** Vole macOS App page catalogs — imported only by vole-macos builders / emit plugin. */
 export function getVoleMacosMessages(locale) {
   return TABLE[locale] ?? TABLE[DEFAULT_LOCALE]
 }
