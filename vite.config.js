@@ -9,7 +9,6 @@ import { buildChronoBeeLanding } from './src/pages/chronobee/build-landing.js'
 import { buildChronoBeePrivacy } from './src/pages/chronobee/build-privacy.js'
 import { buildChronoBeeSupport } from './src/pages/chronobee/build-support.js'
 import { buildVoleLanding } from './src/pages/vole/build-landing.js'
-import { buildVoleMacosLanding } from './src/pages/vole-macos/build-landing.js'
 import { buildWukongCodeLanding } from './src/pages/wukong-code/build-landing.js'
 import { buildHomeSeo } from './src/seo/home-seo.js'
 import { toSitemapXml } from './src/seo/sitemap.js'
@@ -125,49 +124,49 @@ function emitVoleI18nPlugin() {
   }
 }
 
-function voleMacosPagesForLocale(locale) {
-  return [{ path: localePath(locale, '/vole-macos/'), html: buildVoleMacosLanding(locale) }]
-}
-
-function allVoleMacosPages() {
-  return LOCALES.flatMap(voleMacosPagesForLocale)
-}
-
-function matchVoleMacosRequest(urlPath) {
+function matchesEmittedPath(urlPath, pagePath) {
   const bare = urlPath.split('?')[0].split('#')[0]
   const normalized = bare.endsWith('/') || bare.endsWith('.html') ? bare : `${bare}/`
-  const pages = allVoleMacosPages()
-  for (const page of pages) {
-    if (
-      normalized === page.path ||
-      normalized === `${page.path}index.html` ||
-      bare === page.path.slice(0, -1)
-    ) {
-      return page.html
+  return (
+    normalized === pagePath ||
+    normalized === `${pagePath}index.html` ||
+    bare === pagePath.slice(0, -1)
+  )
+}
+
+function matchVoleMacosRedirect(urlPath) {
+  for (const locale of LOCALES) {
+    if (matchesEmittedPath(urlPath, localePath(locale, '/vole-macos/'))) {
+      return localePath(locale, '/vole/')
     }
   }
   return null
 }
 
-function emitVoleMacosI18nPlugin() {
+function voleMacosRedirectHtml(to) {
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=${to}"><link rel="canonical" href="https://waytoai.cn${to}"><title>Redirecting</title></head><body><p><a href="${to}">Vole</a></p></body></html>`
+}
+
+function emitVoleMacosRedirectPlugin() {
   return {
-    name: 'emit-vole-macos-i18n',
+    name: 'emit-vole-macos-redirect',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const html = matchVoleMacosRequest(req.url || '/')
-        if (!html) return next()
-        res.statusCode = 200
-        res.setHeader('Content-Type', 'text/html; charset=utf-8')
-        res.end(html)
+        const redirect = matchVoleMacosRedirect(req.url || '/')
+        if (!redirect) return next()
+        res.statusCode = 302
+        res.setHeader('Location', redirect)
+        res.end()
       })
     },
     closeBundle() {
       const outDir = resolve(__dirname, 'dist')
-      for (const page of allVoleMacosPages()) {
-        const rel = page.path.replace(/^\//, '') + 'index.html'
-        const full = resolve(outDir, rel)
+      for (const locale of LOCALES) {
+        const from = localePath(locale, '/vole-macos/')
+        const to = localePath(locale, '/vole/')
+        const full = resolve(outDir, from.replace(/^\//, '') + 'index.html')
         mkdirSync(resolve(full, '..'), { recursive: true })
-        writeFileSync(full, page.html, 'utf8')
+        writeFileSync(full, voleMacosRedirectHtml(to), 'utf8')
       }
     },
   }
@@ -261,7 +260,7 @@ export default defineConfig({
     prerenderHomePlugin(),
     emitChronoBeeI18nPlugin(),
     emitVoleI18nPlugin(),
-    emitVoleMacosI18nPlugin(),
+    emitVoleMacosRedirectPlugin(),
     emitWukongCodeI18nPlugin(),
   ],
   build: {

@@ -32,7 +32,7 @@ describe('renderProductSpotlight', () => {
 
   it('renders preview → select visual for Vole macOS App', () => {
     const html = renderProductSpotlight({
-      href: '/vole-macos/',
+      href: '/vole/#app',
       kicker: '新品',
       title: 'Vole macOS App',
       description: 'gui',
@@ -41,7 +41,7 @@ describe('renderProductSpotlight', () => {
     })
     expect(html).toContain('product-spotlight-preview')
     expect(html).toContain('psv-stage-trash')
-    expect(html).toContain('href="/vole-macos/"')
+    expect(html).toContain('href="/vole/#app"')
     expect(html).not.toContain('product-spotlight-plan')
     expect(html).not.toContain('chronobee-spotlight-tape')
   })

@@ -19,6 +19,9 @@ const required = [
   'vole/index.html',
   'en/vole/index.html',
   'zh-TW/vole/index.html',
+  'vole-macos/index.html',
+  'en/vole-macos/index.html',
+  'zh-TW/vole-macos/index.html',
   'wukong-code/index.html',
   'en/wukong-code/index.html',
   'zh-TW/wukong-code/index.html',
@@ -58,7 +61,10 @@ const checks = [
   { file: 'zh-TW/chronobee/index.html', include: ['href="/zh-TW/chronobee/privacy/"'] },
   { file: 'en/vole/index.html', include: ['Preview first, then clean', 'og:url" content="https://waytoai.cn/en/vole/"'] },
   { file: 'zh-TW/vole/index.html', include: ['先預覽，再清理', 'og:url" content="https://waytoai.cn/zh-TW/vole/"'] },
-  { file: 'vole/index.html', include: ['先预览，再清理', 'og:url" content="https://waytoai.cn/vole/"'] },
+  { file: 'vole/index.html', include: ['先预览，再清理', 'id="cli"', 'id="app"', 'og:url" content="https://waytoai.cn/vole/"'] },
+  { file: 'vole-macos/index.html', include: ['http-equiv="refresh"', 'url=/vole/'] },
+  { file: 'en/vole-macos/index.html', include: ['http-equiv="refresh"', 'url=/en/vole/'] },
+  { file: 'zh-TW/vole-macos/index.html', include: ['http-equiv="refresh"', 'url=/zh-TW/vole/'] },
   {
     file: 'wukong-code/index.html',
     include: [
@@ -128,6 +134,10 @@ if (existsSync(sitemapPath)) {
   }
   if (xml.includes('design-system')) {
     console.error('dist/sitemap.xml must not include design-system')
+    failed = true
+  }
+  if (xml.includes('vole-macos')) {
+    console.error('dist/sitemap.xml must not include vole-macos')
     failed = true
   }
 }
