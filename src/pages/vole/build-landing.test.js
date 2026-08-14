@@ -69,7 +69,7 @@ describe('buildVoleLanding', () => {
   it('exposes equal CLI and App entry points', () => {
     const html = buildVoleLanding('zh-CN')
     expect(html).toContain('id="vl-brand">Vole<')
-    expect(html).toContain('href="#cli"')
+    expect(html).toContain('href="#install"')
     expect(html).toContain('href="#app"')
     expect(html).toContain('id="cli"')
     expect(html).toContain('id="app"')
@@ -148,6 +148,19 @@ describe('buildVoleLanding', () => {
     expect(hero).toContain('/images/vole-macos/mascot.png')
     expect(app).not.toContain('/images/vole-macos/mascot.png')
     expect(html).not.toContain('class="vl-app-mascot"')
+  })
+
+  it('install CLI actions jump to the install block', () => {
+    const html = buildVoleLanding('zh-CN')
+    const hero = html.match(/<section class="vl-hero"[\s\S]*?<\/section>/)?.[0] ?? ''
+    const close = html.match(/<section[^>]*id="cta"[\s\S]*?<\/section>/)?.[0]
+      ?? html.match(/<section class="vl-close[\s\S]*?<\/section>/)?.[0]
+      ?? ''
+    expect(hero).toContain('href="#install"')
+    expect(hero).toContain('安装 CLI')
+    expect(hero).not.toContain('href="#cli"')
+    expect(close).toContain('href="#install"')
+    expect(close).not.toContain('href="#cli"')
   })
 
   it('compare details omit close line and view-app action', () => {

@@ -141,7 +141,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
           <h1>${escapeHtml(t.heroH1)}</h1>
           <p class="vl-hero-lead">${escapeHtml(t.heroLead)}</p>
           <div class="vl-actions">
-            <a class="vl-btn vl-btn-lg vl-btn-primary" href="#cli">${escapeHtml(t.actions.installCli)}</a>
+            <a class="vl-btn vl-btn-lg vl-btn-primary" href="#install">${escapeHtml(t.actions.installCli)}</a>
             <a class="vl-btn vl-btn-lg vl-btn-secondary" href="#app">${escapeHtml(t.actions.downloadApp)}</a>
           </div>
         </div>
@@ -320,7 +320,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
         <h2 id="close-title">${escapeHtml(t.close.title)}</h2>
         <p>${escapeHtml(t.close.lead)}</p>
         <div class="vl-actions">
-          <a class="vl-btn vl-btn-lg vl-btn-primary" href="#cli">${escapeHtml(t.actions.installNow)}</a>
+          <a class="vl-btn vl-btn-lg vl-btn-primary" href="#install">${escapeHtml(t.actions.installNow)}</a>
           <a class="vl-btn vl-btn-lg vl-btn-secondary" href="#app">${escapeHtml(t.actions.downloadNow)}</a>
         </div>
       </div>
