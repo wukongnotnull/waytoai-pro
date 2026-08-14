@@ -8,7 +8,6 @@ export const home = {
   nav: [
     { href: '#home', label: '首頁' },
     { href: '#about', label: '關於' },
-    { href: '#services', label: '服務' },
     {
       label: '產品',
       children: [
@@ -32,6 +31,7 @@ export const home = {
         },
       ],
     },
+    { href: '#services', label: '服務' },
     { href: '#contact', label: '會員' },
   ],
   hero: {

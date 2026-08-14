@@ -42,4 +42,16 @@ describe('buildHomeHtml i18n', () => {
     expect(html).not.toContain('Vole macOS App')
     expect(html).toContain('href="/zh-TW/wukong-code/"')
   })
+
+  it('places products before services in nav and page', () => {
+    const html = buildHomeHtml('zh-CN')
+    const navProducts = html.indexOf('dropdown-toggle')
+    const navServices = html.indexOf('href="#services"')
+    expect(navProducts).toBeGreaterThan(-1)
+    expect(navServices).toBeGreaterThan(-1)
+    expect(navProducts).toBeLessThan(navServices)
+    expect(html.indexOf('id="about"')).toBeLessThan(html.indexOf('id="products"'))
+    expect(html.indexOf('id="products"')).toBeLessThan(html.indexOf('id="services"'))
+    expect(html.indexOf('id="services"')).toBeLessThan(html.indexOf('id="contact"'))
+  })
 })

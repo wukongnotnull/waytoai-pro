@@ -8,7 +8,6 @@ export const home = {
   nav: [
     { href: '#home', label: 'Home' },
     { href: '#about', label: 'About' },
-    { href: '#services', label: 'Services' },
     {
       label: 'Products',
       children: [
@@ -32,6 +31,7 @@ export const home = {
         },
       ],
     },
+    { href: '#services', label: 'Services' },
     { href: '#contact', label: 'Membership' },
   ],
   hero: {
