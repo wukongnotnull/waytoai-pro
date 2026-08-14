@@ -6,22 +6,6 @@ export const voleLanding = {
   },
   brandHomeLabel: 'AI之道官网',
   productLabel: 'Vole',
-  planPreview: {
-    aria: '示例：冻结清理计划预览',
-    filename: 'clean.plan.json',
-    badge: 'read-only · ttl 15m',
-    hint: '先看候选，再决定是否 apply',
-    code: `{
-  "schema": "vole.plan.v1",
-  "action": "clean",
-  "destination": "trash",
-  "candidates": [
-    { "path": "~/Library/Caches/…", "bytes": 4.28e9 },
-    { "path": "~/Library/Logs/…", "bytes": 812e6 }
-  ],
-  "totals": { "candidates": 47, "bytes": 5.32e9 }
-}`,
-  },
   heroH1: '先预览，再清理',
   heroShots: {
     cli: {
@@ -73,28 +57,6 @@ brew install vole`,
       { title: '难编排', body: '脚本和 CI 接不上交互式全家桶' },
     ],
     close: 'Vole：先出候选，你确认再执行 · 默认进废纸篓',
-  },
-  value: {
-    kicker: '卖点',
-    title: '为可控性而设计',
-    items: [
-      {
-        title: '先 plan，再 apply',
-        body: '默认只出候选 · apply 会重验路径后再动手',
-      },
-      {
-        title: '默认可恢复',
-        body: '进废纸篓，不灌水 · 永久删除须显式 --permanent',
-      },
-      {
-        title: '单一 Rust 二进制',
-        body: '无 bash 运行时依赖，装上就能跑',
-      },
-      {
-        title: '协议可编排',
-        body: '冻结 Plan / Report · CLI 与桌面共用',
-      },
-    ],
   },
   features: {
     kicker: '功能',

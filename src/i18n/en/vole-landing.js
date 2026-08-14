@@ -6,22 +6,6 @@ export const voleLanding = {
   },
   brandHomeLabel: 'WayToAI',
   productLabel: 'Vole',
-  planPreview: {
-    aria: 'Example: frozen cleanup plan preview',
-    filename: 'clean.plan.json',
-    badge: 'read-only · ttl 15m',
-    hint: 'Review candidates, then decide whether to apply',
-    code: `{
-  "schema": "vole.plan.v1",
-  "action": "clean",
-  "destination": "trash",
-  "candidates": [
-    { "path": "~/Library/Caches/…", "bytes": 4.28e9 },
-    { "path": "~/Library/Logs/…", "bytes": 812e6 }
-  ],
-  "totals": { "candidates": 47, "bytes": 5.32e9 }
-}`,
-  },
   heroH1: 'Preview first, then clean',
   heroShots: {
     cli: {
@@ -73,28 +57,6 @@ brew install vole`,
       { title: 'Hard to automate', body: 'Scripts and CI do not fit interactive kitchen-sink tools' },
     ],
     close: 'Vole: candidates first, you confirm, then apply · Trash by default',
-  },
-  value: {
-    kicker: 'Why Vole',
-    title: 'Built for control',
-    items: [
-      {
-        title: 'Plan, then apply',
-        body: 'Defaults produce candidates only · apply re-checks paths before acting',
-      },
-      {
-        title: 'Recoverable by default',
-        body: 'Trash, not permanent delete · use --permanent only when you mean it',
-      },
-      {
-        title: 'One Rust binary',
-        body: 'No bash runtime dependency — install and run',
-      },
-      {
-        title: 'Protocol-ready',
-        body: 'Frozen Plan / Report · shared by CLI and desktop',
-      },
-    ],
   },
   features: {
     kicker: 'Features',

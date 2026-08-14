@@ -6,22 +6,6 @@ export const voleLanding = {
   },
   brandHomeLabel: 'AI之道官網',
   productLabel: 'Vole',
-  planPreview: {
-    aria: '示例：凍結清理計畫預覽',
-    filename: 'clean.plan.json',
-    badge: 'read-only · ttl 15m',
-    hint: '先看候選，再決定是否 apply',
-    code: `{
-  "schema": "vole.plan.v1",
-  "action": "clean",
-  "destination": "trash",
-  "candidates": [
-    { "path": "~/Library/Caches/…", "bytes": 4.28e9 },
-    { "path": "~/Library/Logs/…", "bytes": 812e6 }
-  ],
-  "totals": { "candidates": 47, "bytes": 5.32e9 }
-}`,
-  },
   heroH1: '先預覽，再清理',
   heroShots: {
     cli: {
@@ -73,28 +57,6 @@ brew install vole`,
       { title: '難編排', body: '腳本和 CI 接不上互動式全家桶' },
     ],
     close: 'Vole：先出候選，你確認再執行 · 預設進廢紙簍',
-  },
-  value: {
-    kicker: '賣點',
-    title: '為可控性而設計',
-    items: [
-      {
-        title: '先 plan，再 apply',
-        body: '預設只出候選 · apply 會重驗路徑後再動手',
-      },
-      {
-        title: '預設可復原',
-        body: '進廢紙簍，不灌水 · 永久刪除須顯式 --permanent',
-      },
-      {
-        title: '單一 Rust 二進位',
-        body: '無 bash 執行時依賴，裝上就能跑',
-      },
-      {
-        title: '協定可編排',
-        body: '凍結 Plan / Report · CLI 與桌面共用',
-      },
-    ],
   },
   features: {
     kicker: '功能',

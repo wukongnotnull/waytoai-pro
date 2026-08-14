@@ -33,9 +33,8 @@ describe('buildVoleLanding', () => {
     expect(html).toContain('href="/vole/"')
     expect(html).toContain('brew install vole')
     expect(html).toContain('id="install"')
-    expect(html).toContain('vl-plan-pane')
-    expect(html).toContain('clean.plan.json')
-    expect(html).toContain('vole.plan.v1')
+    expect(html).not.toContain('vl-plan-pane')
+    expect(html).not.toContain('clean.plan.json')
   })
 
   it('EN landing uses localized copy and locale-prefixed links', () => {
@@ -88,6 +87,28 @@ describe('buildVoleLanding', () => {
     expect(html).toContain('property="og:image" content="https://waytoai.cn/og/vole.png"')
     expect(html).toContain('name="twitter:image" content="https://waytoai.cn/og/vole.png"')
     expect(html).toContain('name="twitter:card" content="summary_large_image"')
+  })
+
+  it('orders shared story before CLI and App with unique shots', () => {
+    const html = buildVoleLanding('zh-CN')
+    const idx = (id) => html.indexOf(`id="${id}"`)
+    expect(idx('pain')).toBeGreaterThan(-1)
+    expect(idx('pain')).toBeLessThan(idx('safety'))
+    expect(idx('safety')).toBeLessThan(idx('privacy'))
+    expect(idx('privacy')).toBeLessThan(idx('audience'))
+    expect(idx('audience')).toBeLessThan(idx('cli'))
+    expect(idx('cli')).toBeLessThan(idx('install'))
+    expect(idx('install')).toBeLessThan(idx('app'))
+    expect(html).not.toContain('id="value"')
+    expect(html).not.toContain('单一 Rust 二进制</h3>')
+
+    const countSrc = (src) => html.split(`src="${src}"`).length - 1
+    expect(countSrc('/images/vole/tui-home.png')).toBe(1)
+    expect(countSrc('/images/vole-macos/clean-idle.png')).toBe(1)
+    expect(countSrc('/images/vole-macos/candidates.png')).toBe(1)
+    expect(countSrc('/images/vole-macos/mascot.png')).toBe(1)
+    expect(html).not.toContain('aria-label="product traits"')
+    expect(html).not.toContain('macOS 12+ · GPL-3.0 · Developer ID 公证 · Homebrew')
   })
 
   it('install block exposes brew copy payload', () => {

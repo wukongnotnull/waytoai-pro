@@ -12,23 +12,10 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
   const { voleLanding: t, common } = getVoleMessages(locale)
   const lang = htmlLang(locale)
 
-  const badges = (t.heroBadges || [])
-    .map((b) => `<li>${escapeHtml(b)}</li>`)
-    .join('\n            ')
-
   const painItems = t.pain.items
     .map(
       (item, i) => `<li class="vl-pain-card vl-pain-card-${i + 1}">
             <span class="vl-pain-idx" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-            <h3>${escapeHtml(item.title)}</h3>
-            <p>${escapeHtml(item.body)}</p>
-          </li>`
-    )
-    .join('\n          ')
-
-  const valueItems = t.value.items
-    .map(
-      (item) => `<li>
             <h3>${escapeHtml(item.title)}</h3>
             <p>${escapeHtml(item.body)}</p>
           </li>`
@@ -133,8 +120,6 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
     extraHead: SEO_VERIFICATION_COMMENT,
   })
 
-  const plan = t.planPreview
-
   return `<!DOCTYPE html>
 <html lang="${escapeAttr(lang)}">
 <head>
@@ -157,27 +142,18 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
           <p class="vl-hero-brand" id="vl-brand">${escapeHtml(t.productLabel)}</p>
           <h1>${escapeHtml(t.heroH1)}</h1>
           <p class="vl-hero-lead">${escapeHtml(t.heroLead)}</p>
-          <p class="vl-hero-note">${escapeHtml(t.heroNote)}</p>
           <div class="vl-actions">
             <a class="vl-btn vl-btn-lg vl-btn-primary" href="#cli">${escapeHtml(t.actions.installCli)}</a>
             <a class="vl-btn vl-btn-lg vl-btn-secondary" href="#app">${escapeHtml(t.actions.downloadApp)}</a>
           </div>
-          <div class="vl-hero-meta">
-            <ul class="vl-badge-row" aria-label="product traits">
-              ${badges}
-            </ul>
-            <p class="vl-trust">${escapeHtml(t.trustBar)}</p>
-          </div>
         </div>
-
-        <aside class="vl-plan-pane" aria-label="${escapeAttr(plan.aria)}">
-          <div class="vl-plan-chrome">
-            <span class="vl-plan-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <code class="vl-plan-file">${escapeHtml(plan.filename)}</code>
-            <span class="vl-plan-badge">${escapeHtml(plan.badge)}</span>
-          </div>
-          <pre class="vl-plan-body theme-dark"><code>${escapeHtml(plan.code)}</code><span class="vl-cursor" aria-hidden="true"></span></pre>
-          <p class="vl-plan-hint">${escapeHtml(plan.hint)}</p>
+        <aside class="vl-hero-shots" aria-label="${escapeAttr(t.heroH1)}">
+          <figure>
+            <img src="${escapeAttr(t.heroShots.cli.src)}" alt="${escapeAttr(t.heroShots.cli.alt)}" width="1280" height="800">
+          </figure>
+          <figure>
+            <img src="${escapeAttr(t.heroShots.app.src)}" alt="${escapeAttr(t.heroShots.app.alt)}" width="1280" height="800">
+          </figure>
         </aside>
       </div>
     </section>
@@ -191,27 +167,6 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
           ${painItems}
         </ul>
         <p class="vl-close-line">${escapeHtml(t.pain.close)}</p>
-      </div>
-    </section>
-
-    <section class="vl-section" id="value" aria-labelledby="value-title">
-      <div class="vl-shell">
-        <p class="vl-kicker">${escapeHtml(t.value.kicker)}</p>
-        <h2 id="value-title">${escapeHtml(t.value.title)}</h2>
-        <ul class="vl-value-grid">
-          ${valueItems}
-        </ul>
-      </div>
-    </section>
-
-    <section class="vl-band vl-features" id="cli" aria-labelledby="features-title">
-      <div class="vl-shell">
-        <p class="vl-kicker">${escapeHtml(t.features.kicker)}</p>
-        <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
-        <p class="vl-lede">${escapeHtml(t.features.lede)}</p>
-        <ul class="vl-cmd-grid">
-          ${featureItems}
-        </ul>
       </div>
     </section>
 
@@ -251,6 +206,17 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
         <h2 id="audience-title">${escapeHtml(t.audience.title)}</h2>
         <ul class="vl-audience-list">
           ${audienceItems}
+        </ul>
+      </div>
+    </section>
+
+    <section class="vl-band vl-features" id="cli" aria-labelledby="features-title">
+      <div class="vl-shell">
+        <p class="vl-kicker">${escapeHtml(t.features.kicker)}</p>
+        <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
+        <p class="vl-lede">${escapeHtml(t.features.lede)}</p>
+        <ul class="vl-cmd-grid">
+          ${featureItems}
         </ul>
       </div>
     </section>
