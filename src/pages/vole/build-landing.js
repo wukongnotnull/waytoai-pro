@@ -56,7 +56,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
     .map(
       (row) => `<tr>
               <th scope="row">${escapeHtml(row.dim)}</th>
-              <td>${escapeHtml(row.vole)}</td>
+              <td class="vl-compare-win">${escapeHtml(row.vole)}</td>
               <td>${escapeHtml(row.mole)}</td>
             </tr>`
     )
@@ -262,14 +262,14 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
         <p class="vl-kicker">${escapeHtml(t.compare.kicker)}</p>
         <h2 id="compare-title">${escapeHtml(t.compare.title)}</h2>
         <p class="vl-lede">${escapeHtml(t.compare.lede)}</p>
-        <details class="vl-compare">
+        <details class="vl-compare" open>
           <summary>${escapeHtml(t.compare.summary)}</summary>
           <div class="vl-table-wrap">
             <table>
               <thead>
                 <tr>
                   <th scope="col">${escapeHtml(t.compare.headers.dim)}</th>
-                  <th scope="col">${escapeHtml(t.compare.headers.vole)}</th>
+                  <th scope="col" class="vl-compare-win">${escapeHtml(t.compare.headers.vole)}</th>
                   <th scope="col">${escapeHtml(t.compare.headers.mole)}</th>
                 </tr>
               </thead>

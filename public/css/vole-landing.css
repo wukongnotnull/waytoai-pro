@@ -899,6 +899,12 @@ a.vl-btn:focus-visible {
   text-transform: uppercase;
 }
 
+.vl-compare thead th.vl-compare-win,
+.vl-compare td.vl-compare-win {
+  color: var(--accent-strong);
+  font-weight: var(--fw-semibold);
+}
+
 .vl-note {
   margin: 0 0 var(--space-4);
   font-family: var(--font-sans);

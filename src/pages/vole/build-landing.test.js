@@ -158,6 +158,21 @@ describe('buildVoleLanding', () => {
     expect(compare).not.toContain('class="vl-actions"')
   })
 
+  it('compare table opens on Vole advantages', () => {
+    const html = buildVoleLanding('zh-CN')
+    const compare = html.match(/<section[^>]*id="compare"[\s\S]*?<\/section>/)?.[0] ?? ''
+    expect(compare).toContain('同源安全基因，Vole 更克制')
+    expect(compare).toContain('Vole 更适合先看再删')
+    expect(compare).toContain('<details class="vl-compare" open>')
+    expect(compare).toMatch(/<th scope="col"[^>]*>Vole<\/th>/)
+    expect(compare).not.toContain('>Vole CLI<')
+    expect(compare).not.toContain('不同侧重')
+    expect(compare).not.toContain('成熟全家桶更全')
+    expect(compare).toContain('class="vl-compare-win"')
+    expect(compare).toContain('CLI / App / 脚本同一套')
+    expect(compare).toContain('交互式全家桶，脚本更重')
+  })
+
   it('install block exposes brew copy payload', () => {
     const html = buildVoleLanding('zh-CN')
     expect(html).toContain('id="install"')
