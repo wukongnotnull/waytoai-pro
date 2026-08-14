@@ -225,7 +225,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
         </div>
         <div class="vl-actions">
           <button type="button" class="vl-btn vl-btn-lg vl-btn-primary" data-copy="${escapeAttr(t.installCommands)}" data-copied-label="${escapeAttr(t.actions.copied)}">${escapeHtml(t.actions.copyInstall)}</button>
-          <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.releases)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.openReleases)}</a>
+          <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.openReleases)}</a>
         </div>
         <p class="vl-alt">${escapeHtml(t.install.alt)}</p>
         <p class="vl-path-label">${escapeHtml(t.install.afterLabel)}</p>

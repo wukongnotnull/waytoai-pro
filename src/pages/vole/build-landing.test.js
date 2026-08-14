@@ -140,6 +140,14 @@ describe('buildVoleLanding', () => {
     expect(app).not.toContain('<h3>')
   })
 
+  it('app secondary action opens the App repo as GitHub source', () => {
+    const html = buildVoleLanding('zh-CN')
+    const app = html.match(/<section[^>]*id="app"[\s\S]*?<\/section>/)?.[0] ?? ''
+    expect(app).toContain('GitHub 源码')
+    expect(app).toContain('href="https://github.com/wukongnotnull/vole-macos"')
+    expect(app).not.toContain('查看 App 源码')
+  })
+
   it('places the brand mascot in the hero, not the app shot', () => {
     const html = buildVoleLanding('zh-CN')
     const hero = html.match(/<section class="vl-hero"[\s\S]*?<\/section>/)?.[0] ?? ''
@@ -192,6 +200,15 @@ describe('buildVoleLanding', () => {
     expect(html).toContain('data-copy=')
     expect(html).toContain('brew tap wukongnotnull/vole')
     expect(html).toContain('brew install vole')
+  })
+
+  it('install secondary action opens the CLI repo', () => {
+    const html = buildVoleLanding('zh-CN')
+    const install = html.match(/<section[^>]*id="install"[\s\S]*?<\/section>/)?.[0] ?? ''
+    expect(install).toContain('GitHub 源码')
+    expect(install).toContain('href="https://github.com/wukongnotnull/vole"')
+    expect(install).not.toContain('打开 Releases')
+    expect(install).not.toContain('/vole/releases')
   })
 
   it('omits pain close, safety close, howto note, and install protocol action', () => {
