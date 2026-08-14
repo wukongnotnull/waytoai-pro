@@ -20,7 +20,7 @@ export const home = {
         },
         {
           path: '/vole/',
-          label: 'Vole',
+          label: 'Vole CLI',
           description: 'macOS清理CLI',
           tone: 'vole',
         },
@@ -121,9 +121,9 @@ export const home = {
       },
       {
         kicker: '新品',
-        title: 'Vole',
+        title: 'Vole CLI',
         description: '先看清会删什么，再动手。macOS清理，默认可恢复。',
-        cta: '了解Vole →',
+        cta: '了解Vole CLI →',
         path: '/vole/',
         visual: 'plan-apply',
       },

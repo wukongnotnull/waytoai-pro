@@ -44,10 +44,17 @@ describe('buildVoleLanding', () => {
     const html = buildVoleLanding('en')
     expect(html).toContain('rel="canonical" href="https://waytoai.cn/en/vole/"')
     expect(html).toContain('hreflang="x-default" href="https://waytoai.cn/vole/"')
-    expect(html).toContain('"name":"Vole"')
+    expect(html).toContain('"name":"Vole CLI"')
     expect(html).toContain('"operatingSystem":"macOS"')
     expect(html).toContain('UtilitiesApplication')
     expect(html).not.toContain('"name":"Chrono Bee"')
+  })
+
+  it('includes Vole Open Graph image for social cards', () => {
+    const html = buildVoleLanding('zh-CN')
+    expect(html).toContain('property="og:image" content="https://waytoai.cn/og/vole.png"')
+    expect(html).toContain('name="twitter:image" content="https://waytoai.cn/og/vole.png"')
+    expect(html).toContain('name="twitter:card" content="summary_large_image"')
   })
 
   it('install block exposes brew copy payload', () => {

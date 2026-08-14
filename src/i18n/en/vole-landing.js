@@ -1,11 +1,11 @@
 export const voleLanding = {
   meta: {
-    title: 'Vole — a Rust macOS cleanup & monitoring CLI',
+    title: 'Vole CLI — a Rust macOS cleanup & monitoring CLI',
     description:
       'One Rust binary · plan → apply · Trash by default · clean, uninstall, optimize, analyze, and monitor',
   },
   brandHomeLabel: 'WayToAI',
-  productLabel: 'Vole',
+  productLabel: 'Vole CLI',
   planPreview: {
     aria: 'Example: frozen cleanup plan preview',
     filename: 'clean.plan.json',
@@ -38,7 +38,7 @@ export const voleLanding = {
     openReleases: 'Open Releases',
     readProtocol: 'Read the protocol docs',
     voleMacos: 'About Vole macOS App',
-    installNow: 'Install Vole',
+    installNow: 'Install Vole CLI',
     browseSource: 'Browse the source',
   },
   links: {
@@ -60,10 +60,10 @@ brew install vole`,
       { title: 'Afraid to act', body: 'What got deleted — and can you roll it back?' },
       { title: 'Hard to automate', body: 'Scripts and CI do not fit interactive kitchen-sink tools' },
     ],
-    close: 'Vole: candidates first, you confirm, then apply · Trash by default',
+    close: 'Vole CLI: candidates first, you confirm, then apply · Trash by default',
   },
   value: {
-    kicker: 'Why Vole',
+    kicker: 'Why Vole CLI',
     title: 'Built for control',
     items: [
       {
@@ -177,17 +177,17 @@ brew install vole`,
     title: 'Shared safety DNA, different focus',
     summary: 'View comparison',
     lede: 'Shared protected paths and safety semantics · different implementation and delivery',
-    headers: { dim: 'Dimension', vole: 'Vole', mole: 'Mole' },
+    headers: { dim: 'Dimension', vole: 'Vole CLI', mole: 'Mole' },
     rows: [
       { dim: 'Impl', vole: 'Pure Rust single binary', mole: 'Bash + Go' },
       { dim: 'Clean model', vole: 'plan / apply + Trash', mole: 'dry-run + deep pipeline' },
       { dim: 'Deps', vole: 'No third-party CLIs', mole: 'Some flows need extra tools' },
       { dim: 'Orchestration', vole: 'Frozen protocol / desktop sidecar', mole: 'Mature kitchen-sink suite' },
     ],
-    close: 'Want control + scripts → Vole · Want the fullest pipeline → Mole · Both can coexist',
+    close: 'Want control + scripts → Vole CLI · Want the fullest pipeline → Mole · Both can coexist',
     attributionBefore: 'Rules and safety semantics derived from ',
     attributionLink: 'tw93/Mole',
-    attributionAfter: ' · Vole is an independent fork, not part of Mole',
+    attributionAfter: ' · Vole CLI is an independent fork, not part of Mole',
   },
   faq: {
     kicker: 'FAQ',

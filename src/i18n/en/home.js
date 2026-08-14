@@ -20,7 +20,7 @@ export const home = {
         },
         {
           path: '/vole/',
-          label: 'Vole',
+          label: 'Vole CLI',
           description: 'macOS cleanup CLI',
           tone: 'vole',
         },
@@ -128,10 +128,10 @@ export const home = {
       },
       {
         kicker: 'New',
-        title: 'Vole',
+        title: 'Vole CLI',
         description:
           'See what would be removed before you act. macOS cleanup, recoverable by default.',
-        cta: 'Learn about Vole →',
+        cta: 'Learn about Vole CLI →',
         path: '/vole/',
         visual: 'plan-apply',
       },

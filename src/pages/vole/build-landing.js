@@ -105,11 +105,12 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
     path,
     title: t.meta.title,
     description: t.meta.description,
+    ogImage: 'https://waytoai.cn/og/vole.png',
     jsonLd: buildSoftwareApplicationLd({
       locale,
       path,
       description: t.meta.description,
-      name: 'Vole',
+      name: t.productLabel,
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'macOS',
     }),
@@ -137,7 +138,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
     <section class="vl-hero" id="top" aria-labelledby="vl-brand">
       <div class="vl-shell vl-hero-grid">
         <div class="vl-hero-copy">
-          <p class="vl-hero-brand" id="vl-brand">Vole</p>
+          <p class="vl-hero-brand" id="vl-brand">${escapeHtml(t.productLabel)}</p>
           <h1>${escapeHtml(t.heroH1)}</h1>
           <p class="vl-hero-lead">${escapeHtml(t.heroLead)}</p>
           <p class="vl-hero-note">${escapeHtml(t.heroNote)}</p>

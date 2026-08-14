@@ -1,11 +1,11 @@
 export const voleLanding = {
   meta: {
-    title: 'Vole — 用 Rust 写的 macOS 清理与监控 CLI',
+    title: 'Vole CLI — 用 Rust 写的 macOS 清理与监控 CLI',
     description:
       '单一 Rust 二进制 · plan → apply · 默认废纸篓 · 清理、卸载、优化、洞察与监控',
   },
   brandHomeLabel: 'AI之道官网',
-  productLabel: 'Vole',
+  productLabel: 'Vole CLI',
   planPreview: {
     aria: '示例：冻结清理计划预览',
     filename: 'clean.plan.json',
@@ -37,7 +37,7 @@ export const voleLanding = {
     openReleases: '打开 Releases',
     readProtocol: '阅读协议文档',
     voleMacos: '了解 Vole macOS App',
-    installNow: '安装 Vole',
+    installNow: '安装 Vole CLI',
     browseSource: '浏览源码',
   },
   links: {
@@ -59,7 +59,7 @@ brew install vole`,
       { title: '不敢动', body: '删了什么、能不能回滚，心里没底' },
       { title: '难编排', body: '脚本和 CI 接不上交互式全家桶' },
     ],
-    close: 'Vole：先出候选，你确认再执行 · 默认进废纸篓',
+    close: 'Vole CLI：先出候选，你确认再执行 · 默认进废纸篓',
   },
   value: {
     kicker: '卖点',
@@ -176,17 +176,17 @@ brew install vole`,
     title: '同源安全基因，不同侧重',
     summary: '查看对比表',
     lede: '共享保护路径与安全语义 · 实现与交付形态不同',
-    headers: { dim: '维度', vole: 'Vole', mole: 'Mole' },
+    headers: { dim: '维度', vole: 'Vole CLI', mole: 'Mole' },
     rows: [
       { dim: '实现', vole: '纯 Rust 单一二进制', mole: 'Bash + Go' },
       { dim: '清理模型', vole: 'plan / apply + 废纸篓', mole: 'dry-run + 深度流水线' },
       { dim: '依赖', vole: '无第三方 CLI', mole: '部分场景需额外工具' },
       { dim: '编排', vole: '冻结协议 / 桌面 sidecar', mole: '成熟全家桶更全' },
     ],
-    close: '要可控可脚本 → Vole · 要最全流水线 → Mole · 可并存',
+    close: '要可控可脚本 → Vole CLI · 要最全流水线 → Mole · 可并存',
     attributionBefore: '规则与安全语义源自 ',
     attributionLink: 'tw93/Mole',
-    attributionAfter: ' · Vole 独立衍生，不隶属 Mole',
+    attributionAfter: ' · Vole CLI 独立衍生，不隶属 Mole',
   },
   faq: {
     kicker: 'FAQ',
