@@ -116,7 +116,7 @@ export const home = {
       {
         kicker: '新品',
         title: 'Vole',
-        description: '先看清，再动手。macOS CLI 与 App 哪里都能用。',
+        description: '先看清，再动手。macOS CLI与App哪里都能用。',
         cta: '了解Vole →',
         path: '/vole/',
         visual: 'plan-apply',
