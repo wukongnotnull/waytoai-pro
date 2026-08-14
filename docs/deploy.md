@@ -2,13 +2,13 @@
 
 静态站由 Vite 构建为 `dist/`，通过 GitHub Actions 同步到服务器。
 
-多语言静态路径（`try_files` 无需改动即可服务）：
+多语言静态路径（目录页不要尾斜杠；Nginx 把 `/vole/` 301 到 `/vole`，再用 `$uri/index.html` 出页）：
 
 | 语言 | 首页 | Chrono Bee |
 |------|------|------------|
-| 简体中文（默认） | `/` | `/chronobee/` |
-| 繁体中文 | `/zh-TW/` | `/zh-TW/chronobee/` |
-| English | `/en/` | `/en/chronobee/` |
+| 简体中文（默认） | `/` | `/chronobee` |
+| 繁体中文 | `/zh-TW` | `/zh-TW/chronobee` |
+| English | `/en` | `/en/chronobee` |
 
 | 项 | 值 |
 |----|-----|
@@ -44,8 +44,13 @@ server {
     root /var/www/waytoai-pro;
     index index.html;
 
+    # Directory pages live at …/index.html. Keep /vole, not /vole/.
+    location ~ ^(.+)/$ {
+        return 301 $1$is_args$args;
+    }
+
     location / {
-        try_files $uri $uri/ =404;
+        try_files $uri $uri/index.html =404;
     }
 
     # 可选：较长缓存静态资源

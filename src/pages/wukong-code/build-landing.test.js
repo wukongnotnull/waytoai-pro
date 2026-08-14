@@ -63,22 +63,22 @@ describe('buildWukongCodeLanding', () => {
   it('renders locale-prefixed product links and localized copy', () => {
     const en = buildWukongCodeLanding('en')
     const tw = buildWukongCodeLanding('zh-TW')
-    expect(en).toContain('href="/en/wukong-code/"')
+    expect(en).toContain('href="/en/wukong-code"')
     expect(en).toContain('Make coding agents work like engineers')
     expect(en).toContain('Back to WayToAI')
     expect(en).not.toContain('AI Way')
     expect(en).toContain('data-header="Ordinary prompt"')
-    expect(tw).toContain('href="/zh-TW/wukong-code/"')
+    expect(tw).toContain('href="/zh-TW/wukong-code"')
     expect(tw).toContain('讓程式設計智能體像工程師一樣工作')
   })
 
   it('includes canonical, hreflang and DeveloperApplication JSON-LD', () => {
     const html = buildWukongCodeLanding('en')
     expect(html).toContain(
-      'rel="canonical" href="https://waytoai.cn/en/wukong-code/"'
+      'rel="canonical" href="https://waytoai.cn/en/wukong-code"'
     )
     expect(html).toContain(
-      'hreflang="x-default" href="https://waytoai.cn/wukong-code/"'
+      'hreflang="x-default" href="https://waytoai.cn/wukong-code"'
     )
     expect(html).toContain('"name":"Wukong Code"')
     expect(html).toContain('"applicationCategory":"DeveloperApplication"')

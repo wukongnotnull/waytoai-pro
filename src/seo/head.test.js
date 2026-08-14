@@ -13,7 +13,7 @@ describe('renderSeoHead', () => {
     })
     expect(html).toContain('<title>Chrono Bee</title>')
     expect(html).toContain('name="description" content="Track time"')
-    expect(html).toContain('rel="canonical" href="https://waytoai.cn/en/chronobee/"')
+    expect(html).toContain('rel="canonical" href="https://waytoai.cn/en/chronobee"')
     expect(html).toContain('property="og:locale" content="en_US"')
     expect(html).toContain('name="twitter:card" content="summary"')
     expect(html).toContain('name="theme-color" content="#f0eee6"')

@@ -16,7 +16,7 @@ describe('renderProductSpotlight', () => {
 
   it('renders plan → apply visual for Vole', () => {
     const html = renderProductSpotlight({
-      href: '/vole/',
+      href: '/vole',
       kicker: '新品',
       title: 'Vole',
       description: 'clean',
@@ -26,7 +26,7 @@ describe('renderProductSpotlight', () => {
     expect(html).toContain('product-spotlight-plan')
     expect(html).toContain('clean.plan.json')
     expect(html).toContain('psp-stage-apply')
-    expect(html).toContain('href="/vole/"')
+    expect(html).toContain('href="/vole"')
     expect(html).not.toContain('chronobee-spotlight-tape')
   })
 
@@ -48,7 +48,7 @@ describe('renderProductSpotlight', () => {
 
   it('renders an engineering pipeline visual for Wukong Code', () => {
     const html = renderProductSpotlight({
-      href: '/wukong-code/',
+      href: '/wukong-code',
       kicker: '新品',
       title: 'Wukong Code',
       description: '工程工作流',
@@ -60,7 +60,7 @@ describe('renderProductSpotlight', () => {
     expect(html).toContain('TDD')
     expect(html).toContain('REVIEW')
     expect(html).toContain('PASS')
-    expect(html).toContain('href="/wukong-code/"')
+    expect(html).toContain('href="/wukong-code"')
     expect(html).not.toContain('chronobee-spotlight-tape')
     expect(html).not.toContain('product-spotlight-plan')
     expect(html).not.toContain('product-spotlight-preview')

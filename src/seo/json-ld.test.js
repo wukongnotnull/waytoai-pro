@@ -28,7 +28,7 @@ describe('json-ld', () => {
     expect(chrono.name).toBe('Chrono Bee')
     expect(chrono.applicationCategory).toBe('LifestyleApplication')
     expect(chrono.operatingSystem).toBe('iOS, iPadOS, macOS')
-    expect(chrono.url).toBe('https://waytoai.cn/en/chronobee/')
+    expect(chrono.url).toBe('https://waytoai.cn/en/chronobee')
     expect(chrono.aggregateRating).toBeUndefined()
     expect(chrono.offers).toBeUndefined()
 
@@ -43,7 +43,7 @@ describe('json-ld', () => {
     expect(vole.name).toBe('Vole')
     expect(vole.applicationCategory).toBe('UtilitiesApplication')
     expect(vole.operatingSystem).toBe('macOS')
-    expect(vole.url).toBe('https://waytoai.cn/vole/')
+    expect(vole.url).toBe('https://waytoai.cn/vole')
   })
 
   it('WebPage links to site', () => {

@@ -35,20 +35,21 @@ function allChronoBeePages() {
   return LOCALES.flatMap(chronobeePagesForLocale)
 }
 
+function normalizeRequestPath(urlPath) {
+  let bare = (urlPath || '/').split('?')[0].split('#')[0] || '/'
+  if (bare.endsWith('/index.html')) bare = bare.slice(0, -'/index.html'.length) || '/'
+  else if (bare.endsWith('.html')) bare = bare.slice(0, -5)
+  if (!bare.startsWith('/')) bare = `/${bare}`
+  return bare === '/' ? '/' : bare.replace(/\/+$/, '')
+}
+
+function distIndexRel(pagePath) {
+  const rel = pagePath.replace(/^\//, '').replace(/\/+$/, '')
+  return rel ? `${rel}/index.html` : 'index.html'
+}
+
 function matchChronoBeeRequest(urlPath) {
-  const bare = urlPath.split('?')[0].split('#')[0]
-  const normalized = bare.endsWith('/') || bare.endsWith('.html') ? bare : `${bare}/`
-  const pages = allChronoBeePages()
-  for (const page of pages) {
-    if (
-      normalized === page.path ||
-      normalized === `${page.path}index.html` ||
-      bare === page.path.slice(0, -1)
-    ) {
-      return page.html
-    }
-  }
-  return null
+  return allChronoBeePages().find((page) => matchesEmittedPath(urlPath, page.path))?.html ?? null
 }
 
 function emitChronoBeeI18nPlugin() {
@@ -66,8 +67,7 @@ function emitChronoBeeI18nPlugin() {
     closeBundle() {
       const outDir = resolve(__dirname, 'dist')
       for (const page of allChronoBeePages()) {
-        const rel = page.path.replace(/^\//, '') + 'index.html'
-        const full = resolve(outDir, rel)
+        const full = resolve(outDir, distIndexRel(page.path))
         mkdirSync(resolve(full, '..'), { recursive: true })
         writeFileSync(full, page.html, 'utf8')
       }
@@ -85,19 +85,7 @@ function allVolePages() {
 }
 
 function matchVoleRequest(urlPath) {
-  const bare = urlPath.split('?')[0].split('#')[0]
-  const normalized = bare.endsWith('/') || bare.endsWith('.html') ? bare : `${bare}/`
-  const pages = allVolePages()
-  for (const page of pages) {
-    if (
-      normalized === page.path ||
-      normalized === `${page.path}index.html` ||
-      bare === page.path.slice(0, -1)
-    ) {
-      return page.html
-    }
-  }
-  return null
+  return allVolePages().find((page) => matchesEmittedPath(urlPath, page.path))?.html ?? null
 }
 
 function emitVoleI18nPlugin() {
@@ -115,8 +103,7 @@ function emitVoleI18nPlugin() {
     closeBundle() {
       const outDir = resolve(__dirname, 'dist')
       for (const page of allVolePages()) {
-        const rel = page.path.replace(/^\//, '') + 'index.html'
-        const full = resolve(outDir, rel)
+        const full = resolve(outDir, distIndexRel(page.path))
         mkdirSync(resolve(full, '..'), { recursive: true })
         writeFileSync(full, page.html, 'utf8')
       }
@@ -125,13 +112,7 @@ function emitVoleI18nPlugin() {
 }
 
 function matchesEmittedPath(urlPath, pagePath) {
-  const bare = urlPath.split('?')[0].split('#')[0]
-  const normalized = bare.endsWith('/') || bare.endsWith('.html') ? bare : `${bare}/`
-  return (
-    normalized === pagePath ||
-    normalized === `${pagePath}index.html` ||
-    bare === pagePath.slice(0, -1)
-  )
+  return normalizeRequestPath(urlPath) === normalizeRequestPath(pagePath)
 }
 
 function matchVoleMacosRedirect(urlPath) {
@@ -164,7 +145,7 @@ function emitVoleMacosRedirectPlugin() {
       for (const locale of LOCALES) {
         const from = localePath(locale, '/vole-macos/')
         const to = localePath(locale, '/vole/')
-        const full = resolve(outDir, from.replace(/^\//, '') + 'index.html')
+        const full = resolve(outDir, distIndexRel(from))
         mkdirSync(resolve(full, '..'), { recursive: true })
         writeFileSync(full, voleMacosRedirectHtml(to), 'utf8')
       }
@@ -186,17 +167,7 @@ function allWukongCodePages() {
 }
 
 function matchWukongCodeRequest(urlPath) {
-  const bare = urlPath.split('?')[0].split('#')[0]
-  const normalized =
-    bare.endsWith('/') || bare.endsWith('.html') ? bare : `${bare}/`
-  return (
-    allWukongCodePages().find(
-      (page) =>
-        normalized === page.path ||
-        normalized === `${page.path}index.html` ||
-        bare === page.path.slice(0, -1)
-    )?.html ?? null
-  )
+  return allWukongCodePages().find((page) => matchesEmittedPath(urlPath, page.path))?.html ?? null
 }
 
 function emitWukongCodeI18nPlugin() {
@@ -214,8 +185,7 @@ function emitWukongCodeI18nPlugin() {
     closeBundle() {
       const outDir = resolve(__dirname, 'dist')
       for (const page of allWukongCodePages()) {
-        const rel = page.path.replace(/^\//, '') + 'index.html'
-        const full = resolve(outDir, rel)
+        const full = resolve(outDir, distIndexRel(page.path))
         mkdirSync(resolve(full, '..'), { recursive: true })
         writeFileSync(full, page.html, 'utf8')
       }
@@ -234,8 +204,10 @@ function prerenderHomePlugin() {
         ctx.path === '/index.html' ||
         ctx.path === './index.html' ||
         ctx.path === '/en/' ||
+        ctx.path === '/en' ||
         ctx.path === '/en/index.html' ||
         ctx.path === '/zh-TW/' ||
+        ctx.path === '/zh-TW' ||
         ctx.path === '/zh-TW/index.html'
       if (!isHome || !html.includes('id="app"')) return html
       if (file.includes('design-system')) return html
