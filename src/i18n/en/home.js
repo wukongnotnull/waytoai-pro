@@ -123,7 +123,7 @@ export const home = {
       {
         kicker: 'New',
         title: 'Vole',
-        description: 'See first, then clean. CLI and app, recoverable by default.',
+        description: 'See first, then act. macOS CLI and App, wherever you work.',
         cta: 'Learn about Vole →',
         path: '/vole/',
         visual: 'plan-apply',

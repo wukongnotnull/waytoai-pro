@@ -71,13 +71,8 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
     .join('\n          ')
 
   const appItems = (t.app?.items || [])
-    .map(
-      (item) => `<li>
-            <h3>${escapeHtml(item.title)}</h3>
-            <p>${escapeHtml(item.body)}</p>
-          </li>`
-    )
-    .join('\n          ')
+    .map((item) => `<li>${escapeHtml(item.title)}</li>`)
+    .join('\n            ')
 
   const faqItems = t.faq.items
     .map(
@@ -139,7 +134,10 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
     <section class="vl-hero" id="top" aria-labelledby="vl-brand">
       <div class="vl-shell vl-hero-grid">
         <div class="vl-hero-copy">
-          <p class="vl-hero-brand" id="vl-brand">${escapeHtml(t.productLabel)}</p>
+          <div class="vl-hero-brand-row">
+            <img class="vl-hero-mascot" src="/images/vole-macos/mascot.png" width="96" height="96" alt="${escapeAttr(t.app.mascotAlt)}">
+            <p class="vl-hero-brand" id="vl-brand">${escapeHtml(t.productLabel)}</p>
+          </div>
           <h1>${escapeHtml(t.heroH1)}</h1>
           <p class="vl-hero-lead">${escapeHtml(t.heroLead)}</p>
           <div class="vl-actions">
@@ -147,13 +145,19 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
             <a class="vl-btn vl-btn-lg vl-btn-secondary" href="#app">${escapeHtml(t.actions.downloadApp)}</a>
           </div>
         </div>
-        <aside class="vl-hero-shots" aria-label="${escapeAttr(t.heroH1)}">
-          <figure>
-            <img src="${escapeAttr(t.heroShots.cli.src)}" alt="${escapeAttr(t.heroShots.cli.alt)}" width="1280" height="800">
-          </figure>
-          <figure>
-            <img src="${escapeAttr(t.heroShots.app.src)}" alt="${escapeAttr(t.heroShots.app.alt)}" width="1280" height="800">
-          </figure>
+        <aside class="vl-hero-shots" aria-label="${escapeAttr(t.heroH1)}" data-hero-carousel>
+          <div class="vl-hero-track">
+            <figure class="is-active" data-hero-slide>
+              <img src="${escapeAttr(t.heroShots.cli.src)}" alt="${escapeAttr(t.heroShots.cli.alt)}" width="1024" height="768">
+            </figure>
+            <figure data-hero-slide>
+              <img src="${escapeAttr(t.heroShots.app.src)}" alt="${escapeAttr(t.heroShots.app.alt)}" width="1024" height="768">
+            </figure>
+          </div>
+          <div class="vl-hero-dots" role="tablist" aria-label="${escapeAttr(t.heroShots.switcher)}">
+            <button type="button" class="is-active" role="tab" aria-selected="true" data-hero-dot aria-label="${escapeAttr(t.heroShots.cli.label)}"></button>
+            <button type="button" role="tab" aria-selected="false" data-hero-dot aria-label="${escapeAttr(t.heroShots.app.label)}"></button>
+          </div>
         </aside>
       </div>
     </section>
@@ -166,7 +170,6 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
         <ul class="vl-pain-grid">
           ${painItems}
         </ul>
-        <p class="vl-close-line">${escapeHtml(t.pain.close)}</p>
       </div>
     </section>
 
@@ -184,29 +187,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
           <ul class="vl-audit-list">
             ${safetyItems}
           </ul>
-          <p class="vl-close-line">${escapeHtml(t.safety.close)}</p>
         </div>
-      </div>
-    </section>
-
-    <section class="vl-section" id="privacy" aria-labelledby="privacy-title">
-      <div class="vl-shell">
-        <p class="vl-kicker">${escapeHtml(t.privacy.kicker)}</p>
-        <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
-        <p class="vl-lede">${escapeHtml(t.privacy.body)}</p>
-        <ul class="vl-badge-row" aria-label="${escapeAttr(t.privacy.badgesAria)}">
-            ${privacyBadges}
-        </ul>
-      </div>
-    </section>
-
-    <section class="vl-band" id="audience" aria-labelledby="audience-title">
-      <div class="vl-shell">
-        <p class="vl-kicker">${escapeHtml(t.audience.kicker)}</p>
-        <h2 id="audience-title">${escapeHtml(t.audience.title)}</h2>
-        <ul class="vl-audience-list">
-          ${audienceItems}
-        </ul>
       </div>
     </section>
 
@@ -228,7 +209,6 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
         <ol class="vl-pipeline">
           ${howtoSteps}
         </ol>
-        <p class="vl-close-line">${escapeHtml(t.howto.note)}</p>
       </div>
     </section>
 
@@ -246,11 +226,34 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
         <div class="vl-actions">
           <button type="button" class="vl-btn vl-btn-lg vl-btn-primary" data-copy="${escapeAttr(t.installCommands)}" data-copied-label="${escapeAttr(t.actions.copied)}">${escapeHtml(t.actions.copyInstall)}</button>
           <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.releases)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.openReleases)}</a>
-          <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.protocol)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.readProtocol)}</a>
         </div>
         <p class="vl-alt">${escapeHtml(t.install.alt)}</p>
         <p class="vl-path-label">${escapeHtml(t.install.afterLabel)}</p>
         <pre class="vl-code vl-code-inline"><code>${escapeHtml(t.firstCommand)}</code></pre>
+      </div>
+    </section>
+
+    <section class="vl-section" id="app" aria-labelledby="app-title">
+      <div class="vl-shell vl-app-split">
+        <div class="vl-app-copy">
+          <p class="vl-kicker">${escapeHtml(t.app.kicker)}</p>
+          <h2 id="app-title">${escapeHtml(t.app.title)}</h2>
+          <p class="vl-lede">${escapeHtml(t.app.body)}</p>
+          <ul class="vl-app-nav">
+            ${appItems}
+          </ul>
+          <div class="vl-app-cta">
+            <div class="vl-actions">
+              <a class="vl-btn vl-btn-lg vl-btn-primary" href="${escapeAttr(t.links.appReleases)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.app.download)}</a>
+              <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.appGithub)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.app.browseSource)}</a>
+            </div>
+            <p class="vl-trust">${escapeHtml(t.app.trust)}</p>
+          </div>
+        </div>
+        <figure class="vl-app-shot">
+          <img src="${escapeAttr(t.app.screenshot.src)}" alt="${escapeAttr(t.app.screenshot.alt)}" width="1576" height="1160">
+          <figcaption>${escapeHtml(t.app.screenshot.caption)}</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -275,35 +278,29 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
               </tbody>
             </table>
           </div>
-          <p>${escapeHtml(t.compare.close)}</p>
           <p class="vl-note">${escapeHtml(t.compare.attributionBefore)}<a href="${escapeAttr(t.links.mole)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.compare.attributionLink)}</a>${escapeHtml(t.compare.attributionAfter)}</p>
-          <div class="vl-actions">
-            <a class="vl-btn vl-btn-secondary" href="#app">${escapeHtml(t.actions.viewApp)}</a>
-          </div>
         </details>
       </div>
     </section>
 
-    <section class="vl-section" id="app" aria-labelledby="app-title">
-      <div class="vl-shell vl-app-split">
-        <div>
-          <p class="vl-kicker">${escapeHtml(t.app.kicker)}</p>
-          <h2 id="app-title">${escapeHtml(t.app.title)}</h2>
-          <p class="vl-lede">${escapeHtml(t.app.body)}</p>
-          <ul class="vl-app-grid">
-            ${appItems}
-          </ul>
-          <div class="vl-actions">
-            <a class="vl-btn vl-btn-lg vl-btn-primary" href="${escapeAttr(t.links.appReleases)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.app.download)}</a>
-            <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.appGithub)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.app.browseSource)}</a>
-          </div>
-          <p class="vl-trust">${escapeHtml(t.app.trust)}</p>
-        </div>
-        <figure class="vl-app-shot">
-          <img class="vl-app-mascot" src="/images/vole-macos/mascot.png" width="72" height="72" alt="${escapeAttr(t.app.mascotAlt)}">
-          <img src="${escapeAttr(t.app.screenshot.src)}" alt="${escapeAttr(t.app.screenshot.alt)}" width="1576" height="1160">
-          <figcaption>${escapeHtml(t.app.screenshot.caption)}</figcaption>
-        </figure>
+    <section class="vl-section" id="privacy" aria-labelledby="privacy-title">
+      <div class="vl-shell">
+        <p class="vl-kicker">${escapeHtml(t.privacy.kicker)}</p>
+        <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
+        <p class="vl-lede">${escapeHtml(t.privacy.body)}</p>
+        <ul class="vl-badge-row" aria-label="${escapeAttr(t.privacy.badgesAria)}">
+            ${privacyBadges}
+        </ul>
+      </div>
+    </section>
+
+    <section class="vl-band" id="audience" aria-labelledby="audience-title">
+      <div class="vl-shell">
+        <p class="vl-kicker">${escapeHtml(t.audience.kicker)}</p>
+        <h2 id="audience-title">${escapeHtml(t.audience.title)}</h2>
+        <ul class="vl-audience-list">
+          ${audienceItems}
+        </ul>
       </div>
     </section>
 
@@ -346,6 +343,45 @@ document.addEventListener('click', (e) => {
     setTimeout(() => { btn.textContent = prev; }, 1600);
   }).catch(() => {});
 });
+(function () {
+  const root = document.querySelector('[data-hero-carousel]');
+  if (!root) return;
+  const slides = [...root.querySelectorAll('[data-hero-slide]')];
+  const dots = [...root.querySelectorAll('[data-hero-dot]')];
+  if (slides.length < 2) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0;
+  let timer = 0;
+  function show(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((el, idx) => el.classList.toggle('is-active', idx === i));
+    dots.forEach((el, idx) => {
+      const on = idx === i;
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = 0;
+  }
+  function play() {
+    if (reduce) return;
+    stop();
+    timer = setInterval(() => show(i + 1), 4000);
+  }
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      show(idx);
+      play();
+    });
+  });
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', play);
+  root.addEventListener('focusin', stop);
+  root.addEventListener('focusout', play);
+  play();
+})();
   </script>
 </body>
 </html>

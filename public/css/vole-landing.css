@@ -32,52 +32,119 @@ body.vl-landing .doc-product {
 }
 
 /* ============================================
-   Hero — 左文案 + plan 预览（单屏一构图）
+   Hero — 上文案 + 下产品预览
    ============================================ */
 .vl-hero {
-  padding: var(--space-7) 0 var(--space-8);
+  box-sizing: border-box;
+  padding: var(--space-9) 0 var(--space-10);
   border-bottom: var(--border-w) solid var(--border);
 }
 
 .vl-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.92fr);
+  width: 100%;
+  max-width: 56rem;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
-  align-items: center;
+  align-items: start;
+  justify-items: start;
 }
 
 .vl-hero-shots {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-4);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+}
+
+.vl-hero-track {
+  position: relative;
+  aspect-ratio: 1024 / 768;
   min-width: 0;
 }
 
 .vl-hero-shots figure {
+  position: absolute;
+  inset: 0;
   margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--text) 16%, transparent);
+}
+
+.vl-hero-shots figure.is-active {
+  opacity: 1;
+  z-index: 1;
+  pointer-events: auto;
 }
 
 .vl-hero-shots img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.vl-hero-dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.vl-hero-dots button {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
   border: var(--border-w) solid var(--border);
-  background: var(--surface);
+  border-radius: var(--radius-round);
+  background: transparent;
+  cursor: pointer;
+}
+
+.vl-hero-dots button.is-active {
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.vl-hero-dots button:focus-visible {
+  outline: var(--focus-w) solid var(--text);
+  outline-offset: var(--focus-offset);
 }
 
 .vl-hero-copy {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-3);
+  align-items: center;
+  gap: var(--space-5);
+  width: 100%;
   min-width: 0;
+  text-align: center;
+}
+
+.vl-hero-brand-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.vl-hero-mascot {
+  display: block;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
 }
 
 .vl-hero-brand {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: var(--fs-display-xl);
+  font-size: var(--fs-display-xxl);
   font-weight: var(--fw-bold);
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-tighter);
@@ -88,7 +155,7 @@ body.vl-landing .doc-product {
   margin: 0;
   max-width: none;
   font-family: var(--font-sans);
-  font-size: var(--fs-display-m);
+  font-size: var(--fs-display-l);
   font-weight: var(--fw-semibold);
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-tight);
@@ -100,7 +167,7 @@ body.vl-landing .doc-product {
   margin: 0;
   max-width: 36em;
   font-family: var(--font-serif);
-  font-size: var(--fs-para-s);
+  font-size: var(--fs-para-m);
   line-height: var(--lh-normal);
   color: var(--text);
   text-wrap: pretty;
@@ -117,7 +184,7 @@ body.vl-landing .doc-product {
 }
 
 .vl-hero-copy .vl-actions {
-  margin-top: var(--space-2);
+  margin-top: var(--space-1);
   flex-wrap: nowrap;
   gap: var(--space-3);
 }
@@ -384,15 +451,6 @@ a.vl-btn:focus-visible {
   line-height: var(--lh-loose);
   color: var(--text-muted);
   text-wrap: pretty;
-}
-
-.vl-close-line {
-  margin: var(--space-5) 0 0;
-  max-width: none;
-  font-family: var(--font-serif);
-  font-size: var(--fs-para-xs);
-  line-height: var(--lh-loose);
-  color: var(--text-muted);
 }
 
 /* Pain cards */
@@ -712,17 +770,12 @@ a.vl-btn:focus-visible {
 
 .vl-desktop-copy .vl-kicker,
 .vl-desktop-copy h2,
-.vl-desktop-copy .vl-lede,
-.vl-desktop-copy .vl-close-line {
+.vl-desktop-copy .vl-lede {
   margin: 0;
 }
 
 .vl-desktop-copy .vl-lede {
   max-width: 36em;
-}
-
-.vl-desktop-copy .vl-close-line {
-  margin-top: calc(var(--space-1) * -1);
 }
 
 .vl-desktop-copy .vl-actions {
@@ -959,6 +1012,10 @@ a.vl-btn:focus-visible {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .vl-hero-shots figure {
+    transition: opacity var(--dur-reveal) var(--ease-out-expo);
+  }
+
   .vl-hero-copy {
     animation: vl-rise var(--dur-reveal) var(--ease-out-expo) both;
   }
@@ -974,6 +1031,10 @@ a.vl-btn:focus-visible {
 
 /* Responsive */
 @media (max-width: 759.98px) {
+  .vl-hero {
+    padding: var(--space-8) 0 var(--space-9);
+  }
+
   .vl-hero-grid,
   .vl-safety-layout,
   .vl-desktop-split {
@@ -982,7 +1043,6 @@ a.vl-btn:focus-visible {
 
   .vl-hero-grid {
     gap: var(--space-6);
-    align-items: start;
   }
 
   .vl-hero-copy .vl-actions {
@@ -1027,6 +1087,12 @@ a.vl-btn:focus-visible {
   }
 }
 
+@media (max-height: 699.98px) and (min-width: 760px) {
+  .vl-hero {
+    padding: var(--space-7) 0 var(--space-8);
+  }
+}
+
 @media (max-width: 639.98px) {
   .vl-actions {
     flex-direction: column;
@@ -1065,42 +1131,90 @@ a.vl-btn:focus-visible {
 
 .vl-app-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.9fr);
+  grid-template-columns: minmax(13.5rem, 16.5rem) minmax(0, 1fr);
   gap: var(--space-7);
-  align-items: start;
+  align-items: stretch;
 }
 
-.vl-app-grid {
-  margin: var(--space-5) 0;
+.vl-app-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.vl-app-copy .vl-kicker,
+.vl-app-copy h2,
+.vl-app-copy .vl-lede {
+  margin: 0;
+}
+
+.vl-app-copy h2 {
+  font-size: var(--fs-display-s);
+}
+
+.vl-app-nav {
+  margin: 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
+  width: 100%;
+  border-top: var(--border-w) solid var(--border);
+}
+
+.vl-app-nav li {
+  padding: var(--space-2) 0;
+  border-bottom: var(--border-w) solid var(--border);
+  font-family: var(--font-sans);
+  font-size: var(--fs-detail-l);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-flat);
+  letter-spacing: var(--ls-tight);
+  color: var(--text);
+}
+
+.vl-app-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+  width: 100%;
+  margin-top: auto;
+}
+
+.vl-app-copy .vl-actions {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+  width: 100%;
 }
 
 .vl-app-shot {
   margin: 0;
 }
 
-.vl-app-shot img:not(.vl-app-mascot) {
+.vl-app-shot img {
+  display: block;
   width: 100%;
   height: auto;
   border: var(--border-w) solid var(--border);
 }
 
-.vl-app-mascot {
-  display: block;
-  margin-bottom: var(--space-3);
+.vl-app-shot figcaption {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 @media (max-width: 800px) {
-  .vl-hero-shots {
+  .vl-app-split {
     grid-template-columns: 1fr;
   }
 
-  .vl-app-split,
-  .vl-app-grid {
-    grid-template-columns: 1fr;
+  .vl-app-cta {
+    margin-top: 0;
   }
 }

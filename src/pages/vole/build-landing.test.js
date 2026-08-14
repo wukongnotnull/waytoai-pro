@@ -94,11 +94,13 @@ describe('buildVoleLanding', () => {
     const idx = (id) => html.indexOf(`id="${id}"`)
     expect(idx('pain')).toBeGreaterThan(-1)
     expect(idx('pain')).toBeLessThan(idx('safety'))
-    expect(idx('safety')).toBeLessThan(idx('privacy'))
-    expect(idx('privacy')).toBeLessThan(idx('audience'))
-    expect(idx('audience')).toBeLessThan(idx('cli'))
+    expect(idx('safety')).toBeLessThan(idx('cli'))
     expect(idx('cli')).toBeLessThan(idx('install'))
     expect(idx('install')).toBeLessThan(idx('app'))
+    expect(idx('app')).toBeLessThan(idx('compare'))
+    expect(idx('compare')).toBeLessThan(idx('privacy'))
+    expect(idx('privacy')).toBeLessThan(idx('audience'))
+    expect(idx('audience')).toBeLessThan(idx('faq'))
     expect(html).not.toContain('id="value"')
     expect(html).not.toContain('单一 Rust 二进制</h3>')
 
@@ -111,10 +113,49 @@ describe('buildVoleLanding', () => {
     expect(html).not.toContain('macOS 12+ · GPL-3.0 · Developer ID 公证 · Homebrew')
   })
 
-  it('hero uses the dual-shot frame instead of the plan pane', () => {
+  it('hero shots are a timed carousel of the two product frames', () => {
     const html = buildVoleLanding('zh-CN')
-    expect(html).toContain('class="vl-hero-shots"')
+    const hero = html.match(/<section class="vl-hero"[\s\S]*?<\/section>/)?.[0] ?? ''
+    expect(hero).toContain('class="vl-hero-shots"')
+    expect(hero).toContain('data-hero-carousel')
+    expect((hero.match(/data-hero-slide/g) || []).length).toBe(2)
+    expect((hero.match(/data-hero-dot/g) || []).length).toBe(2)
+    expect(hero).toContain('/images/vole/tui-home.png')
+    expect(hero).toContain('/images/vole-macos/clean-idle.png')
+    expect((hero.match(/width="1024" height="768"/g) || []).length).toBe(2)
+    expect(html).toContain('4000')
+    expect(html).toContain('prefers-reduced-motion')
     expect(html).not.toContain('class="vl-plan-pane"')
+  })
+
+  it('keeps the App column as a short index beside the screenshot', () => {
+    const html = buildVoleLanding('zh-CN')
+    const app = html.match(/<section[^>]*id="app"[\s\S]*?<\/section>/)?.[0] ?? ''
+    expect(app).toContain('class="vl-app-copy"')
+    expect(app).toContain('class="vl-app-nav"')
+    expect(app).toContain('先预览、再勾选、再清理')
+    expect(app).not.toContain('class="vl-app-grid"')
+    expect(app).not.toContain('找出缓存、日志与常见残留')
+    expect(app).not.toContain('截图里的候选列表')
+    expect(app).not.toContain('<h3>')
+  })
+
+  it('places the brand mascot in the hero, not the app shot', () => {
+    const html = buildVoleLanding('zh-CN')
+    const hero = html.match(/<section class="vl-hero"[\s\S]*?<\/section>/)?.[0] ?? ''
+    const app = html.match(/<section[^>]*id="app"[\s\S]*?<\/section>/)?.[0] ?? ''
+    expect(hero).toContain('class="vl-hero-mascot"')
+    expect(hero).toContain('/images/vole-macos/mascot.png')
+    expect(app).not.toContain('/images/vole-macos/mascot.png')
+    expect(html).not.toContain('class="vl-app-mascot"')
+  })
+
+  it('compare details omit close line and view-app action', () => {
+    const html = buildVoleLanding('zh-CN')
+    const compare = html.match(/<section[^>]*id="compare"[\s\S]*?<\/section>/)?.[0] ?? ''
+    expect(compare).not.toContain('要可控可脚本')
+    expect(compare).not.toContain('查看 App')
+    expect(compare).not.toContain('class="vl-actions"')
   })
 
   it('install block exposes brew copy payload', () => {
@@ -123,6 +164,23 @@ describe('buildVoleLanding', () => {
     expect(html).toContain('data-copy=')
     expect(html).toContain('brew tap wukongnotnull/vole')
     expect(html).toContain('brew install vole')
+  })
+
+  it('omits pain close, safety close, howto note, and install protocol action', () => {
+    const html = buildVoleLanding('zh-CN')
+    const pain = html.match(/<section[^>]*id="pain"[\s\S]*?<\/section>/)?.[0] ?? ''
+    const safety = html.match(/<section[^>]*id="safety"[\s\S]*?<\/section>/)?.[0] ?? ''
+    const howto = html.match(/<section[^>]*id="howto"[\s\S]*?<\/section>/)?.[0] ?? ''
+    const install = html.match(/<section[^>]*id="install"[\s\S]*?<\/section>/)?.[0] ?? ''
+    expect(pain).not.toContain('先出候选，你确认再执行')
+    expect(pain).not.toContain('class="vl-close-line"')
+    expect(safety).not.toContain('不确定时宁可不删，也不扩大范围')
+    expect(safety).not.toContain('class="vl-close-line"')
+    expect(howto).not.toContain('也可以直接运行 vole，进交互菜单')
+    expect(howto).not.toContain('class="vl-close-line"')
+    expect(install).not.toContain('docs/protocol.md')
+    expect(install).not.toContain('阅读协议文档')
+    expect(html).not.toContain('class="vl-close-line"')
   })
 
 })
