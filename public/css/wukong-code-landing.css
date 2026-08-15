@@ -755,6 +755,10 @@ body.wc-landing .doc-product {
   font-size: var(--fs-detail-xs);
 }
 
+.wc-footer a {
+  text-decoration: none;
+}
+
 .wc-footer p {
   margin: 0;
   color: var(--text-muted);

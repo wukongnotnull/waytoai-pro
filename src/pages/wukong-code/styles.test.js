@@ -44,6 +44,10 @@ describe('Wukong Code landing CSS', () => {
     expect(css).not.toContain('.wc-design-row')
   })
 
+  it('removes the default underline from the footer home link', () => {
+    expect(css).toMatch(/\.wc-footer a\s*\{[^}]*text-decoration:\s*none/s)
+  })
+
   it('gives the product name a clear display-level hierarchy', () => {
     expect(css).toMatch(/\.wc-hero-eyebrow\s*\{[^}]*font-family:\s*var\(--font-sans\)/s)
     expect(css).toMatch(/\.wc-hero-eyebrow\s*\{[^}]*font-size:\s*var\(--fs-display-m\)/s)
