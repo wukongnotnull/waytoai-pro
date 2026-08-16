@@ -9,7 +9,7 @@ export const chronobeePrivacy = {
   effectiveDate: "2026-08-06",
   updatedDate: "2026-08-06",
   leadHtml: "This Privacy Policy explains how Chrono Bee (“the App”) collects, uses, stores, and protects your information. Please read it carefully before use. Continued use means you understand and agree to these practices.",
-  operatorHtml: "<strong>Operator:</strong> [Operator Name] (“we”) · <strong>Email:</strong> <a href=\"mailto:1390128154@qq.com\">1390128154@qq.com</a>",
+  operatorHtml: "<strong>Operator:</strong> wukongnotnull (“we”) · <strong>Email:</strong> <a href=\"mailto:1390128154@qq.com\">1390128154@qq.com</a>",
   footer: {"navAria":"Related pages","product":"Product","support":"Support","privacy":"Privacy Policy","backHome":"Back to WayToAI"},
   footerTag: "CHRONO BEE · PRIVACY",
   articleHtml: `
@@ -135,7 +135,7 @@ export const chronobeePrivacy = {
       <p>For questions, feedback, or rights requests about this policy or personal information processing, contact:</p>
       <ul>
         <li><strong>App name:</strong> Chrono Bee</li>
-        <li><strong>Operator:</strong> [Operator Name]</li>
+        <li><strong>Operator:</strong> wukongnotnull</li>
         <li><strong>Email:</strong> <a href="mailto:1390128154@qq.com">1390128154@qq.com</a></li>
       </ul>
 `,

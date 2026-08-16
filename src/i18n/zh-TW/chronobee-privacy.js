@@ -9,7 +9,7 @@ export const chronobeePrivacy = {
   effectiveDate: "2026-08-06",
   updatedDate: "2026-08-06",
   leadHtml: "本隱私政策說明 Chrono Bee（以下簡稱「本應用」）如何收集、使用、儲存與保護你的資訊。請在使用本應用前仔細閱讀。繼續使用即表示你理解並同意本政策所述做法。",
-  operatorHtml: "<strong>營運方：</strong>[營運方名稱]（以下簡稱「我們」） · <strong>聯繫信箱：</strong><a href=\"mailto:1390128154@qq.com\">1390128154@qq.com</a>",
+  operatorHtml: "<strong>營運方：</strong>悟空非空也（以下簡稱「我們」） · <strong>聯繫信箱：</strong><a href=\"mailto:1390128154@qq.com\">1390128154@qq.com</a>",
   footer: {"navAria":"相關頁面","product":"產品頁","support":"技術支援","privacy":"隱私政策","backHome":"返回官網"},
   footerTag: "CHRONO BEE · PRIVACY",
   articleHtml: `
@@ -135,7 +135,7 @@ export const chronobeePrivacy = {
       <p>如對本隱私政策或個人資訊處理有任何疑問、意見或權利請求，請聯繫：</p>
       <ul>
         <li><strong>應用名稱：</strong>Chrono Bee</li>
-        <li><strong>運營方：</strong>[運營方名稱]</li>
+        <li><strong>運營方：</strong>悟空非空也</li>
         <li><strong>郵箱：</strong><a href="mailto:1390128154@qq.com">1390128154@qq.com</a></li>
       </ul>
 `,
