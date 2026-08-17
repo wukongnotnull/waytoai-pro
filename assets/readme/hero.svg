@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">AI之道官网</title>
+  <desc id="desc">悟空非空也出品的品牌官网：会员学习站，以及 Chrono Bee、Vole、Wukong Code 三款产品页。生产站 waytoai.cn，支持简体、繁体与英语。</desc>
+
+  <rect width="1200" height="400" rx="26" fill="#faf9f5"/>
+  <rect x="1" y="1" width="1198" height="398" rx="25" fill="none" stroke="#e8e6dc"/>
+  <rect x="56" y="196" width="72" height="4" rx="2" fill="#d97757"/>
+
+  <g id="seal" transform="translate(56 44)">
+    <rect width="56" height="56" rx="14" fill="#141413"/>
+    <text x="28" y="38" text-anchor="middle" font-family="Georgia, 'Songti SC', serif" font-size="26" font-weight="700" fill="#d97757">ai</text>
+  </g>
+
+  <g id="title-block" transform="translate(128 44)">
+    <text x="0" y="22" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', sans-serif" font-size="18" font-weight="500" fill="#87867f">悟空非空也出品 · 品牌官网</text>
+    <text x="0" y="100" font-family="Georgia, 'Songti SC', serif" font-size="64" font-weight="700" fill="#141413">AI之道</text>
+    <text x="0" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', sans-serif" font-size="22" fill="#3d3d3a">会员学习站，以及三款产品的三语落地页</text>
+    <text x="0" y="204" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#87867f">waytoai.cn · 简 / 繁 / EN</text>
+  </g>
+
+  <g id="project-proof" transform="translate(700 40)">
+    <rect width="444" height="320" rx="18" fill="#f0eee6"/>
+    <text x="28" y="42" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', sans-serif" font-size="18" fill="#87867f">线上页面</text>
+    <g transform="translate(28 64)">
+      <rect width="6" height="56" rx="3" fill="#d97757"/>
+      <text x="22" y="24" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', sans-serif" font-size="22" font-weight="600" fill="#141413">Chrono Bee</text>
+      <text x="22" y="50" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#5e5d59">时间记录 · /chronobee</text>
+    </g>
+    <g transform="translate(28 144)">
+      <rect width="6" height="56" rx="3" fill="#d4a27f"/>
+      <text x="22" y="24" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', sans-serif" font-size="22" font-weight="600" fill="#141413">Vole</text>
+      <text x="22" y="50" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#5e5d59">macOS 清理 · /vole</text>
+    </g>
+    <g transform="translate(28 224)">
+      <rect width="6" height="56" rx="3" fill="#c6613f"/>
+      <text x="22" y="24" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', sans-serif" font-size="22" font-weight="600" fill="#141413">Wukong Code</text>
+      <text x="22" y="50" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#5e5d59">智能体工程 · /wukong-code</text>
+    </g>
+  </g>
+</svg>

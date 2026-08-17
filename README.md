@@ -1,82 +1,74 @@
-# AI之道（WayToAI）官网
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="AI之道官网：悟空非空也出品的会员学习站，以及 Chrono Bee、Vole、Wukong Code 三款产品页">
+</p>
 
-悟空非空也出品的 AI 学习平台官网：公司介绍、服务与产品、会员入会，以及 Chrono Bee 产品页与法律文档。
+<p align="center">
+  <a href="https://waytoai.cn">https://waytoai.cn</a>
+</p>
 
-生产站：https://waytoai.cn
+<p align="center">
+  <img src="./assets/readme/showcase.png" width="100%" alt="官网首页，以及 Chrono Bee、Vole、Wukong Code 三款产品页截图">
+</p>
 
-## 特色
+## 这是什么
 
-- 精致极简 + 暖色人文（琥珀金强调色）
-- Vite 静态构建，Bootstrap 5 + Font Awesome（CDN）
-- 路径式三语：简体中文 / 繁体中文 / English
-- 组件化渲染 + Vitest；主站与 Design System Showcase 共用 `render*` 工厂
-- Chrono Bee 落地页、隐私政策、技术支持
+悟空非空也的 **AI之道** 官网源码。生产站 [waytoai.cn](https://waytoai.cn) 是粉丝会员的学习入口，也是 Chrono Bee、Vole、Wukong Code 的产品页。
 
-## 命令
+Vite 静态站，路径式三语（简 / 繁 / EN），不会按浏览器语言自动跳转。
+
+## 产品
+
+- **[Chrono Bee](https://waytoai.cn/chronobee)** — 跨 iPhone、iPad 与 Mac 的时间记录与复盘，本地优先。另有 [隐私政策](https://waytoai.cn/chronobee/privacy) 与 [技术支持](https://waytoai.cn/chronobee/support)。
+- **[Vole](https://waytoai.cn/vole)** — macOS 清理：CLI 与 App，先预览再清理。
+- **[Wukong Code](https://waytoai.cn/wukong-code)** — 让编程智能体按设计、TDD、评审与验证完成交付。
+
+官网首页还有知识库、社群与会员入会说明。
+
+## 本地开发
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173
-npm test             # Vitest
-npm run build        # 输出到 dist/
-npm run test:i18n-dist  # 构建并断言多语言 HTML 产出
-npm run preview      # http://localhost:4173
+npm run dev
 ```
 
-## 项目结构
+打开 http://localhost:5173 ，改完刷新即可。
 
-```
-waytoai-pro/
-├── src/                      # Vite root
-│   ├── index.html            # 简中首页入口
-│   ├── en/index.html         # 英文首页
-│   ├── zh-TW/index.html      # 繁中首页
-│   ├── design-system.html    # Design System Showcase（简中，无 locale 路由）
-│   ├── components/           # render* 组件工厂
-│   ├── i18n/                 # 文案目录与路径工具
-│   ├── pages/                # 首页 / Chrono Bee / Showcase 组装
-│   ├── styles/               # Token 与分区样式（styles.css 聚合）
-│   ├── data/                 # 非文案结构（如社交链接、ICP）
-│   └── script.js             # 导航滚动、入场动画等
-├── public/                   # 原样复制到 dist（图片、Chrono Bee CSS）
-├── scripts/assert-i18n-dist.mjs
-├── docs/
-│   ├── deploy.md
-│   ├── design-system.md
-│   └── chronobee/
-├── vite.config.js
-└── package.json
+```bash
+npm test              # Vitest
+npm run build         # 输出到 dist/
+npm run test:i18n-dist  # 构建并断言多语言 HTML
+npm run preview       # http://localhost:4173
 ```
 
-## 本地化
+## 它怎么工作
 
-| Locale | 首页 | Chrono Bee |
-|--------|------|------------|
-| `zh-CN`（默认） | `/` | `/chronobee/` |
-| `zh-TW` | `/zh-TW/` | `/zh-TW/chronobee/` |
-| `en` | `/en/` | `/en/chronobee/` |
+<p align="center">
+  <img src="./assets/readme/workflow.svg" width="100%" alt="改文案只动 src/i18n，经组件工厂和页面组装，由 Vite 预渲染到 dist">
+</p>
 
-- 不做浏览器语言自动跳转；语言切换保留当前页面路径
-- 文案在 `src/i18n/{zh-CN,zh-TW,en}/`；首页与 Chrono Bee 消息分拆加载
+改文案只动 `src/i18n/{zh-CN,zh-TW,en}/`，不要直接改拼出来的 HTML。首页与产品页分拆加载。
+
+| 目录 | 作用 |
+| --- | --- |
+| `src/` | 页面、组件、i18n、样式 |
+| `public/` | 原样复制到 `dist/` |
+| `docs/` | 部署、设计系统、产品文案 |
+
+Design System Showcase 在 `/design-system.html`（`noindex`，不进主导航）。Token 见 [docs/design-system.md](docs/design-system.md)。
+
+<details>
+<summary>路径与本地化</summary>
+
+| Locale | 首页 | Chrono Bee | Vole | Wukong Code |
+| --- | --- | --- | --- | --- |
+| `zh-CN`（默认） | `/` | `/chronobee` | `/vole` | `/wukong-code` |
+| `zh-TW` | `/zh-TW` | `/zh-TW/chronobee` | `/zh-TW/vole` | `/zh-TW/wukong-code` |
+| `en` | `/en` | `/en/chronobee` | `/en/vole` | `/en/wukong-code` |
+
+- 语言切换会留在当前页面路径
 - ICP / 备案号保持中文原文
-- 规范详见 [docs/design-system.md](docs/design-system.md) §8
 
-## 页面
-
-**官网首页：** 导航（含产品下拉与语言切换）→ Hero → 关于 → 服务 → 产品（含 Chrono Bee 入口）→ 会员 → 页脚
-
-**Chrono Bee：** `/chronobee/` 落地页，以及 `/chronobee/privacy/`、`/chronobee/support/`（各 locale 前缀同理）
-
-**Showcase：** `/design-system.html`（`noindex`，不入主导航）
-
-## 技术栈
-
-- HTML / CSS / ES modules（Vanilla）
-- Vite 6、Vitest、jsdom
-- Bootstrap 5、Font Awesome（CDN）
-- 字体：Playfair Display、Source Serif 4、Noto Serif SC、JetBrains Mono
-
-设计 Token 与组件约定见 [docs/design-system.md](docs/design-system.md)。
+</details>
 
 ## 部署
 

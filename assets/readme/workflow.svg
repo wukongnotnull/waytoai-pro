@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-labelledby="title desc">
+  <title id="title">站点如何从文案变成页面</title>
+  <desc id="desc">改文案只动 src/i18n。组件工厂拼出区块，页面组装后由 Vite 预渲染到 dist。</desc>
+
+  <rect width="1200" height="240" rx="26" fill="#faf9f5"/>
+  <rect x="1" y="1" width="1198" height="238" rx="25" fill="none" stroke="#e8e6dc"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', sans-serif">
+    <g transform="translate(36 40)">
+      <rect width="236" height="160" rx="16" fill="#f0eee6"/>
+      <text x="24" y="44" font-size="18" fill="#87867f">01</text>
+      <text x="24" y="86" font-size="24" font-weight="600" fill="#141413">文案</text>
+      <text x="24" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#5e5d59">src/i18n</text>
+    </g>
+    <path d="M284 120h28" stroke="#d97757" stroke-width="2"/>
+    <g transform="translate(328 40)">
+      <rect width="236" height="160" rx="16" fill="#f0eee6"/>
+      <text x="24" y="44" font-size="18" fill="#87867f">02</text>
+      <text x="24" y="86" font-size="24" font-weight="600" fill="#141413">组件工厂</text>
+      <text x="24" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#5e5d59">render*</text>
+    </g>
+    <path d="M576 120h28" stroke="#d97757" stroke-width="2"/>
+    <g transform="translate(620 40)">
+      <rect width="236" height="160" rx="16" fill="#f0eee6"/>
+      <text x="24" y="44" font-size="18" fill="#87867f">03</text>
+      <text x="24" y="86" font-size="24" font-weight="600" fill="#141413">页面组装</text>
+      <text x="24" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#5e5d59">src/pages</text>
+    </g>
+    <path d="M868 120h28" stroke="#d97757" stroke-width="2"/>
+    <g transform="translate(912 40)">
+      <rect width="252" height="160" rx="16" fill="#141413"/>
+      <text x="24" y="44" font-size="18" fill="#d4a27f">04</text>
+      <text x="24" y="86" font-size="24" font-weight="600" fill="#faf9f5">静态产出</text>
+      <text x="24" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#d1cfc5">Vite → dist</text>
+    </g>
+  </g>
+</svg>
