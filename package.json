@@ -11,7 +11,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:i18n-dist": "vite build && node scripts/assert-i18n-dist.mjs"
+    "test:i18n-dist": "npm run build && node scripts/assert-i18n-dist.mjs"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^4.1.3",
