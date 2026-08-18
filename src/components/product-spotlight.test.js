@@ -65,4 +65,21 @@ describe('renderProductSpotlight', () => {
     expect(html).not.toContain('product-spotlight-plan')
     expect(html).not.toContain('product-spotlight-preview')
   })
+
+  it('renders a notch-hover visual for Qnoto', () => {
+    const html = renderProductSpotlight({
+      href: '/qnoto',
+      kicker: '新品',
+      title: 'Qnoto',
+      description: '随手记，快速记',
+      cta: '了解 Qnoto →',
+      visual: 'notch-hover',
+    })
+    expect(html).toContain('product-spotlight-notch')
+    expect(html).toContain('Qnoto')
+    expect(html).toContain('href="/qnoto"')
+    expect(html).not.toContain('chronobee-spotlight-tape')
+    expect(html).not.toContain('product-spotlight-plan')
+    expect(html).not.toContain('product-spotlight-pipeline')
+  })
 })

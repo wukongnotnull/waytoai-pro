@@ -85,6 +85,8 @@ jspm_packages/
 # Gatsby文件
 .cache/
 # Vite 的 public/ 需要纳入版本库（静态页与图片）
+# Qnoto 安装包在构建时从上游 Releases 拉取，不入库
+public/downloads/*.dmg
 
 # Storybook构建输出
 .out

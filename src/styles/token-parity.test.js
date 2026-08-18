@@ -128,11 +128,16 @@ describe('Chrono Bee 遵守零阴影零渐变约定', () => {
     resolve(here, '../../public/css/chronobee-landing.css'),
     'utf8'
   )
+  const qnotoLandingCss = readFileSync(
+    resolve(here, '../../public/css/qnoto-landing.css'),
+    'utf8'
+  )
 
   it('两个文件都不含 box-shadow 与渐变', () => {
     for (const [name, css] of [
       ['chronobee-doc.css', mirrorCss],
       ['chronobee-landing.css', landingCss],
+      ['qnoto-landing.css', qnotoLandingCss],
     ]) {
       expect(css, `${name} has no box-shadow`).not.toMatch(/box-shadow\s*:/)
       expect(css, `${name} has no gradient`).not.toMatch(/(linear|radial)-gradient/)

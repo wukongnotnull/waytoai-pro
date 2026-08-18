@@ -42,6 +42,17 @@ function renderPreviewSelectVisual() {
                 </div>`
 }
 
+/** Decorative notch → panel strip for Qnoto. */
+function renderNotchHoverVisual() {
+  return `<div class="product-spotlight-notch" aria-hidden="true">
+                    <div class="psn-bar"><span class="psn-pill"></span></div>
+                    <div class="psn-panel">
+                        <span class="psn-dots"><i></i><i></i><i></i></span>
+                        <span class="psn-line"></span>
+                    </div>
+                </div>`
+}
+
 /** Decorative discover → TDD → review → pass engineering workflow. */
 function renderEngineeringPipelineVisual() {
   return `<div class="product-spotlight-pipeline" aria-hidden="true">
@@ -59,6 +70,7 @@ function renderSpotlightVisual(visual = 'tape') {
   if (visual === 'plan-apply') return renderPlanApplyVisual()
   if (visual === 'preview-select') return renderPreviewSelectVisual()
   if (visual === 'engineering-pipeline') return renderEngineeringPipelineVisual()
+  if (visual === 'notch-hover') return renderNotchHoverVisual()
   return renderTapeVisual()
 }
 

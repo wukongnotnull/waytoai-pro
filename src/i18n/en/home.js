@@ -12,6 +12,12 @@ export const home = {
       label: 'Products',
       children: [
         {
+          path: '/qnoto/',
+          label: 'Qnoto',
+          description: 'Jot it down. Fast.',
+          tone: 'qnoto',
+        },
+        {
           path: '/chronobee/',
           label: 'Chrono Bee',
           description: 'Time tracking & review',
@@ -111,6 +117,14 @@ export const home = {
     title: 'Core Products',
     subtitle: 'An innovative AI product lineup',
     spotlights: [
+      {
+        kicker: 'New',
+        title: 'Qnoto',
+        description: 'Hover the notch and the note drops in. Local Markdown capture.',
+        cta: 'Learn about Qnoto →',
+        path: '/qnoto/',
+        visual: 'notch-hover',
+      },
       {
         kicker: 'New',
         title: 'Chrono Bee',

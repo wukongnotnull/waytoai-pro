@@ -25,6 +25,10 @@ const required = [
   'wukong-code/index.html',
   'en/wukong-code/index.html',
   'zh-TW/wukong-code/index.html',
+  'qnoto/index.html',
+  'en/qnoto/index.html',
+  'zh-TW/qnoto/index.html',
+  'downloads/qnoto.dmg',
   'robots.txt',
   'sitemap.xml',
 ]
@@ -48,6 +52,9 @@ const sitemapLocs = [
   'https://waytoai.cn/wukong-code',
   'https://waytoai.cn/zh-TW/wukong-code',
   'https://waytoai.cn/en/wukong-code',
+  'https://waytoai.cn/qnoto',
+  'https://waytoai.cn/zh-TW/qnoto',
+  'https://waytoai.cn/en/qnoto',
 ]
 
 const checks = [
@@ -98,6 +105,31 @@ const checks = [
     ],
   },
   {
+    file: 'qnoto/index.html',
+    include: [
+      '随手记，快速记',
+      'Qnoto',
+      'og:url" content="https://waytoai.cn/qnoto"',
+      'href="/downloads/qnoto.dmg"',
+      'download="Qnoto.dmg"',
+    ],
+    exclude: ['qnote', 'Qnote', 'QNote'],
+  },
+  {
+    file: 'en/qnoto/index.html',
+    include: [
+      'Jot it down. Fast.',
+      'og:url" content="https://waytoai.cn/en/qnoto"',
+    ],
+  },
+  {
+    file: 'zh-TW/qnoto/index.html',
+    include: [
+      '隨手記，快速記',
+      'og:url" content="https://waytoai.cn/zh-TW/qnoto"',
+    ],
+  },
+  {
     file: 'robots.txt',
     include: ['Disallow: /design-system.html', 'Sitemap: https://waytoai.cn/sitemap.xml'],
   },
@@ -113,13 +145,19 @@ for (const rel of required) {
   }
 }
 
-for (const { file, include } of checks) {
+for (const { file, include, exclude = [] } of checks) {
   const full = resolve(dist, file)
   if (!existsSync(full)) continue
   const html = readFileSync(full, 'utf8')
   for (const needle of include) {
     if (!html.includes(needle)) {
       console.error(`dist/${file} missing: ${needle}`)
+      failed = true
+    }
+  }
+  for (const needle of exclude) {
+    if (html.includes(needle)) {
+      console.error(`dist/${file} must not contain: ${needle}`)
       failed = true
     }
   }

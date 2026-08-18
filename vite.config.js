@@ -10,6 +10,7 @@ import { buildChronoBeePrivacy } from './src/pages/chronobee/build-privacy.js'
 import { buildChronoBeeSupport } from './src/pages/chronobee/build-support.js'
 import { buildVoleLanding } from './src/pages/vole/build-landing.js'
 import { buildWukongCodeLanding } from './src/pages/wukong-code/build-landing.js'
+import { buildQnotoLanding } from './src/pages/qnoto/build-landing.js'
 import { buildHomeSeo } from './src/seo/home-seo.js'
 import { toSitemapXml } from './src/seo/sitemap.js'
 
@@ -153,6 +154,41 @@ function emitVoleMacosRedirectPlugin() {
   }
 }
 
+function qnotoPagesForLocale(locale) {
+  return [{ path: localePath(locale, '/qnoto/'), html: buildQnotoLanding(locale) }]
+}
+
+function allQnotoPages() {
+  return LOCALES.flatMap(qnotoPagesForLocale)
+}
+
+function matchQnotoRequest(urlPath) {
+  return allQnotoPages().find((page) => matchesEmittedPath(urlPath, page.path))?.html ?? null
+}
+
+function emitQnotoI18nPlugin() {
+  return {
+    name: 'emit-qnoto-i18n',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const html = matchQnotoRequest(req.url || '/')
+        if (!html) return next()
+        res.statusCode = 200
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        res.end(html)
+      })
+    },
+    closeBundle() {
+      const outDir = resolve(__dirname, 'dist')
+      for (const page of allQnotoPages()) {
+        const full = resolve(outDir, distIndexRel(page.path))
+        mkdirSync(resolve(full, '..'), { recursive: true })
+        writeFileSync(full, page.html, 'utf8')
+      }
+    },
+  }
+}
+
 function wukongCodePagesForLocale(locale) {
   return [
     {
@@ -234,6 +270,7 @@ export default defineConfig({
     emitVoleI18nPlugin(),
     emitVoleMacosRedirectPlugin(),
     emitWukongCodeI18nPlugin(),
+    emitQnotoI18nPlugin(),
   ],
   build: {
     outDir: resolve(__dirname, 'dist'),

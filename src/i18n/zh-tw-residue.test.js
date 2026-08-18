@@ -26,6 +26,7 @@ const FILES = [
   'zh-TW/chronobee-landing.js',
   'zh-TW/home.js',
   'zh-TW/vole-landing.js',
+  'zh-TW/qnoto-landing.js',
 ]
 
 describe('zh-TW catalogs avoid common Simplified residue', () => {

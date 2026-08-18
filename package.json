@@ -4,7 +4,10 @@
   "description": "AI之道企业官网 - 全网最强科普AI知识的专享网站",
   "private": true,
   "scripts": {
+    "sync:qnoto-dmg": "node scripts/sync-qnoto-dmg.mjs",
+    "predev": "node scripts/sync-qnoto-dmg.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/sync-qnoto-dmg.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",

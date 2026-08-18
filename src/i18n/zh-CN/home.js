@@ -12,6 +12,12 @@ export const home = {
       label: '产品',
       children: [
         {
+          path: '/qnoto/',
+          label: 'Qnoto',
+          description: '随手记，快速记',
+          tone: 'qnoto',
+        },
+        {
           path: '/chronobee/',
           label: 'Chrono Bee',
           description: '时间记录与复盘',
@@ -105,6 +111,14 @@ export const home = {
     title: '核心产品',
     subtitle: '创新AI产品矩阵',
     spotlights: [
+      {
+        kicker: '新品',
+        title: 'Qnoto',
+        description: '鼠标移到刘海，笔记立刻展开。本机Markdown速记。',
+        cta: '了解Qnoto →',
+        path: '/qnoto/',
+        visual: 'notch-hover',
+      },
       {
         kicker: '新品',
         title: 'Chrono Bee',

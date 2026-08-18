@@ -14,6 +14,9 @@ describe('buildHomeHtml i18n', () => {
     expect(html).not.toContain('href="/vole-macos"')
     expect(html).not.toContain('Vole macOS App')
     expect(html).toContain('href="/wukong-code"')
+    expect(html).toContain('href="/qnoto"')
+    expect(html).toContain('Qnoto')
+    expect(html).not.toMatch(/qnote/i)
   })
 
   it('renders English', () => {
@@ -28,6 +31,8 @@ describe('buildHomeHtml i18n', () => {
     expect(html).not.toContain('href="/en/vole-macos"')
     expect(html).not.toContain('Vole macOS App')
     expect(html).toContain('href="/en/wukong-code"')
+    expect(html).toContain('href="/en/qnoto"')
+    expect(html).toContain('Qnoto')
     expect(html).not.toContain('成为会员')
   })
 
@@ -41,6 +46,8 @@ describe('buildHomeHtml i18n', () => {
     expect(html).not.toContain('href="/zh-TW/vole-macos"')
     expect(html).not.toContain('Vole macOS App')
     expect(html).toContain('href="/zh-TW/wukong-code"')
+    expect(html).toContain('href="/zh-TW/qnoto"')
+    expect(html).toContain('Qnoto')
   })
 
   it('places products before services in nav and page', () => {

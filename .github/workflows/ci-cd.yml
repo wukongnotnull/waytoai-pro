@@ -37,6 +37,8 @@ jobs:
         run: npm test
 
       - name: Build and assert i18n dist
+        env:
+          GH_TOKEN: ${{ secrets.QNOTO_RELEASE_TOKEN || github.token }}
         run: npm run test:i18n-dist
 
       - name: Upload dist artifact

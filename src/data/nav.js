@@ -5,7 +5,10 @@ export const navLinks = [
   { href: '#about', label: '关于' },
   {
     label: '产品',
-    children: [{ href: '/chronobee/', label: 'Chrono Bee' }],
+    children: [
+      { href: '/qnoto/', label: 'Qnoto' },
+      { href: '/chronobee/', label: 'Chrono Bee' },
+    ],
   },
   { href: '#services', label: '服务' },
   { href: '#contact', label: '会员' },

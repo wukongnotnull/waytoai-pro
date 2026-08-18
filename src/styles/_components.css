@@ -681,6 +681,73 @@ section:nth-child(even) {
     transform: translateX(0.15rem);
 }
 
+/* Qnoto: notch → panel strip */
+.product-spotlight-notch {
+    display: flex;
+    flex-direction: column;
+    min-height: 3.25rem;
+}
+
+.psn-bar {
+    position: relative;
+    height: 1.1rem;
+    background: var(--swatch-slate-dark);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.psn-pill {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 3.4rem;
+    height: 0.7rem;
+    transform: translateX(-50%);
+    background: var(--swatch-slate-medium);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+.psn-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.15rem;
+    padding: var(--space-3);
+    background: var(--surface);
+    border: var(--border-w) solid var(--border);
+    border-top: 0;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+.psn-dots {
+    display: flex;
+    gap: var(--space-1);
+}
+
+.psn-dots i {
+    display: block;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: var(--radius-round);
+    background: var(--swatch-oat);
+}
+
+.psn-dots i:first-child {
+    background: var(--swatch-accent);
+}
+
+.psn-line {
+    display: block;
+    width: 70%;
+    height: 0.35rem;
+    border-radius: var(--radius-sm);
+    background: var(--swatch-clay);
+}
+
+.chronobee-spotlight:hover .psn-panel {
+    border-color: var(--border-hover);
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .psp-arrow,
     .psv-arrow,
@@ -738,9 +805,14 @@ section:nth-child(even) {
         min-height: 0;
     }
 
+    .product-spotlight-notch,
     .product-spotlight-pipeline {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         min-height: 0;
+    }
+
+    .product-spotlight-notch {
+        display: flex;
     }
 
     .product-spotlight-pipeline .psw-arrow {
