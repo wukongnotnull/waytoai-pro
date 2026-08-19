@@ -22,7 +22,7 @@ export function renderChronoBeeTopbar({ locale, page, brandHomeLabel, productLab
   </header>`
 }
 
-export function renderChronoBeeFooter({ locale, labels, tagline, email = '1390128154@qq.com' }) {
+export function renderChronoBeeFooter({ locale, labels, tagline }) {
   const links = [
     { path: '/chronobee/support/', label: labels.support },
     { path: '/chronobee/privacy/', label: labels.privacy },
@@ -38,7 +38,6 @@ export function renderChronoBeeFooter({ locale, labels, tagline, email = '139012
   return `<footer class="cb-page-footer">
         <nav aria-label="${escapeAttr(labels.navAria)}">
           ${nav}
-          <a href="mailto:${escapeAttr(email)}">${escapeHtml(email)}</a>
           <a href="${escapeAttr(localePath(locale, '/'))}">${escapeHtml(labels.backHome)}</a>
         </nav>
         <p>${escapeHtml(tagline)}</p>

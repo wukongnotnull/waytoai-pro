@@ -1,126 +1,88 @@
 export const chronobeeLanding = {
   meta: {
-    title: 'Chrono Bee — See where your time goes. Review every day.',
-    description:
-      'Chrono Bee is a local-first time tracker and review app for iPhone, iPad, and Mac, with optional AI summaries.',
+    title: 'Chrono Bee — Don’t let the day end as just “that was fast”',
+    description: 'See where the hours went — iPhone, iPad, and Mac · local-first, AI if you want it',
   },
   brandHomeLabel: 'WayToAI',
   productLabel: 'Chrono Bee',
   daytapeAria: 'Example: a day broken into activity segments',
   daytapeMeta: ['Today’s footprint · sample', '06:40 — 22:15'],
   daytapeSegs: ['Morning', 'Deep work', 'Meeting', 'Lunch', 'Writing', 'Walk', 'Review'],
-  heroH1: 'Don\'t let the day end as just “that was fast.”',
-  heroLead:
-    'Log activities, revisit your footprint, and check stats — on iPhone, iPad, and Mac, see clearly where time went. Local-first, optional AI summaries.',
+  heroH1: 'Don\'t let the day end as just “that was fast”',
+  heroShots: {
+    switcher: 'Switch preview',
+    record: {
+      src: '/images/chronobee/record-footprints.png',
+      alt: 'Chrono Bee Record and Footprints: a timer running, today listed on a timeline',
+      label: 'Record & Footprints',
+    },
+    ai: {
+      src: '/images/chronobee/ai-profile.png',
+      alt: 'Chrono Bee AI weekly report and Profile: category stats and Pro settings',
+      label: 'AI & Profile',
+    },
+  },
   actions: {
-    download: 'Download Chrono Bee',
+    download: 'Download on the App Store',
     pro: 'Learn about Pro',
     upgradePro: 'Upgrade to Pro',
-    downloadNow: 'Download now',
+    downloadNow: 'Get on the App Store',
   },
   features: {
-    kicker: 'Footprint',
-    title: 'Break a day into segments you can understand',
-    lede: 'Every activity carries context: when it started, how long it ran, what you were thinking, plus photos, videos, or audio you attach.',
+    kicker: 'See the day',
+    title: 'A day, taken apart',
+    lede: 'Every stretch of time keeps its story',
     items: [
-      {
-        time: '00:03',
-        title: 'Start in three seconds',
-        body: 'Tap a preset or create one on the fly — timing starts immediately. Add notes and attachments only if you want. Live Activity keeps the running timer in view.',
-      },
-      {
-        time: 'Trail',
-        title: 'Your footprint is your timeline',
-        body: 'Past activities unfold by time, with filters and search. “How many meetings last week?” “What did I do that afternoon?” — flip back instead of guessing.',
-      },
-      {
-        time: 'Stats',
-        title: 'Stats that clarify, not nag',
-        body: 'Scattered logs become shares and trends. Chrono Bee doesn’t judge whether your time was “well spent” — it helps you see, then you decide.',
-      },
-      {
-        time: 'AI',
-        title: 'AI review with your model, your records',
-        body: 'Bring your own key (BYOK) to a model you trust. AI summarizes today’s and this week’s time mix and chats through a review. Keys stay in the Keychain; requests go only to your provider.',
-      },
-      {
-        time: 'Mac',
-        title: 'Mac menu bar, logging while you work',
-        body: 'Coding, meetings, editing — start a timer from the menu bar without leaving your window. Phone for life, Mac for work, one timeline for both.',
-      },
+      { time: '00:03', title: 'Three seconds — go', body: 'Tap once, the clock is already running' },
+      { time: 'Trail', title: 'Flip back, you remember', body: 'Filter it, search it, stop guessing' },
+      { time: 'Stats', title: 'See first, decide later', body: 'Shares and trends, no lecture' },
+      { time: 'AI', title: 'Your model, your voice', body: 'Key stays on-device, review goes only where you send it' },
+      { time: 'Mac', title: 'Menu bar — don’t leave the window', body: 'Work and life, one timeline' },
+      { time: 'Attach', title: 'Photos and sound, pinned on', body: 'Keep the moment with the time' },
     ],
   },
   howto: {
-    kicker: 'How to',
-    title: 'Three steps to keep the day',
+    kicker: 'How',
+    title: 'Four steps, keep the day',
     steps: [
-      { strong: 'Start', text: 'Open Record, pick an activity, timing begins.' },
-      { strong: 'Add', text: 'When you finish, jot a note, attach a photo, or add nothing.' },
-      { strong: 'Review', text: 'Revisit Footprint, check Stats, let AI help you draw conclusions.' },
+      { strong: 'Start', text: 'Pick something, timing begins' },
+      { strong: 'Add', text: 'A note, a photo — or nothing' },
+      { strong: 'Review', text: 'Look back, let AI say it out loud' },
+      { strong: 'Keep', text: 'Export from Me → Export Data' },
     ],
-    note: 'You don’t need every minute logged. A little clarity beats none.',
   },
   pro: {
     kicker: 'Pro',
     title: 'Chrono Bee Pro',
-    lead: 'Full features, AI, and multi-device sync that follows you.',
+    lead: 'All features + AI, plus iCloud data sync',
     items: [
-      { strong: 'AI chat, summaries, and review', text: 'Turn logs into daily answers.' },
-      {
-        strong: 'Optional iCloud sync',
-        text: 'Activity text and time data flow across your devices; media stays on-device.',
-      },
-      {
-        strong: 'Cancel anytime',
-        text: 'Subscribe via the App Store, cancel in Settings, restore with the same Apple ID.',
-      },
+      { strong: 'AI review', text: 'Logs become the day’s answer' },
+      { strong: 'Optional iCloud', text: 'Words travel, photos stay put' },
+      { strong: 'Cancel anytime', text: 'App Store subscribe, settings to stop' },
+      { strong: 'Every device', text: 'Phone for life, Mac for work' },
     ],
-    note: 'Payments are handled by Apple — we never see your payment details.',
   },
   privacy: {
     kicker: 'Privacy',
-    title: 'Your time data stays on your devices by default',
-    paragraphs: [
-      'Activity records and media stay local. iCloud sync, AI assistant, notifications — each is optional and under your control.',
-      'We don’t sell personal information or host a default model service. With AI enabled, chat and needed activity summaries go only to the third-party service you configure — choose providers you trust.',
-    ],
-    bullets: [
-      'Local-first storage, works offline',
-      'Sync optional, AI optional',
-      'API keys in Keychain, not synced via iCloud',
-      'Media stays off the cloud; back up important attachments yourself',
-    ],
+    title: 'Your time stays on your devices',
+    lede: 'Sync and AI are optional — you turn them on',
+    bullets: ['Local-first, works offline', 'Sync optional, AI optional', 'Keys locked in Keychain', 'Media stays off the cloud'],
   },
   faq: {
     kicker: 'FAQ',
-    title: 'Frequently asked questions',
+    title: 'Questions',
     items: [
-      {
-        q: 'Who is Chrono Bee for?',
-        a: 'Anyone who wants to see where time went and is willing to review — work, study, or simply “where did the day go?”',
-      },
-      {
-        q: 'Do I need to be online?',
-        a: 'No. Recording, footprint, and stats are on-device. Network is only needed for AI calls, restore purchases, and iCloud status checks.',
-      },
-      {
-        q: 'Does AI take my data?',
-        a: 'Not through us. With AI on, content goes only to your configured third-party service; keys stay in Keychain.',
-      },
-      {
-        q: 'What does iCloud sync?',
-        a: 'Text and time data for active and timeline records, plus attachment path metadata. Photos, videos, and audio files are not uploaded.',
-      },
+      { q: 'Who is it for?', a: 'Anyone who wants to know where the day went — one honest look back is enough.' },
+      { q: 'Do I need the internet?', a: 'Not for logging or looking, only AI and restore purchases.' },
+      { q: 'Does AI take my data?', a: 'It only goes to the model provider you configure.' },
+      { q: 'What does iCloud sync?', a: 'Words and times, photos and video stay off the cloud.' },
       { q: 'Which devices?', a: 'iPhone, iPad, and Mac.' },
-      {
-        q: 'Can I export data?',
-        a: 'Yes. Me → Export Data creates a file you can save or share via the system sheet.',
-      },
+      { q: 'Can I export?', a: 'Yes — Me → Export Data.' },
     ],
   },
   close: {
-    title: 'Start with the next activity — leave a trace of your time.',
-    lead: 'Chrono Bee — see where your time goes, review every day.',
+    title: 'Start the next stretch now',
+    lead: 'Chrono Bee — let time leave a trace',
   },
   footer: {
     navAria: 'Related pages',
@@ -128,6 +90,6 @@ export const chronobeeLanding = {
     support: 'Support',
     privacy: 'Privacy Policy',
     backHome: 'Back to WayToAI',
-    tagline: 'CHRONO BEE · See where your time goes. Review every day.',
+    tagline: 'CHRONO BEE · See where your time goes, review every day',
   },
 }

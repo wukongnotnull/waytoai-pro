@@ -38,7 +38,29 @@ body.cb-landing .doc-product {
 }
 
 .cb-hero-copy {
-  padding-bottom: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  width: 100%;
+  min-width: 0;
+  padding-bottom: var(--space-6);
+  text-align: center;
+}
+
+.cb-hero-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.cb-hero-logo {
+  display: block;
+  width: 5rem;
+  height: 5rem;
+  flex-shrink: 0;
+  object-fit: contain;
 }
 
 .cb-hero-brand {
@@ -49,7 +71,7 @@ body.cb-landing .doc-product {
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-tighter);
   color: var(--text);
-  text-wrap: balance;
+  white-space: nowrap;
 }
 
 /* 类名沿用历史命名，实现已改为扁平实色 */
@@ -57,30 +79,84 @@ body.cb-landing .doc-product {
   color: var(--accent-strong);
 }
 
-.cb-hero-body {
-  padding: var(--space-6) 0 var(--space-9);
+.cb-hero-shots {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+  margin-top: var(--space-6);
+  padding-bottom: var(--space-9);
+}
+
+.cb-hero-track {
+  position: relative;
+  aspect-ratio: 1024 / 768;
+  min-width: 0;
+}
+
+.cb-hero-shots figure {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.cb-hero-shots figure.is-active {
+  opacity: 1;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.cb-hero-shots img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cb-hero-dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.cb-hero-dots button {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-round);
+  background: transparent;
+  cursor: pointer;
+}
+
+.cb-hero-dots button.is-active {
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.cb-hero-dots button:focus-visible {
+  outline: var(--focus-w) solid var(--text);
+  outline-offset: var(--focus-offset);
 }
 
 .cb-hero h1 {
-  margin: 0 0 var(--space-4);
-  max-width: 20ch;
+  margin: 0;
   font-family: var(--font-sans);
   font-size: var(--fs-display-m);
   font-weight: var(--fw-semibold);
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-tight);
   color: var(--text);
-  text-wrap: balance;
-}
-
-.cb-hero-lead {
-  margin: 0 0 var(--space-6);
-  max-width: 40ch;
-  font-family: var(--font-serif);
-  font-size: var(--fs-para-l);
-  line-height: var(--lh-normal);
-  color: var(--text);
-  text-wrap: pretty;
+  white-space: nowrap;
 }
 
 .cb-actions {
@@ -88,6 +164,11 @@ body.cb-landing .doc-product {
   flex-wrap: wrap;
   gap: var(--space-4);
   align-items: center;
+}
+
+.cb-hero-copy .cb-actions {
+  justify-content: center;
+  margin-top: var(--space-1);
 }
 
 /* ============================================
@@ -112,6 +193,7 @@ body.cb-landing .doc-product {
   line-height: var(--lh-flat);
   letter-spacing: var(--ls-tight);
   text-decoration: none;
+  white-space: nowrap;
 
   transition: background-color var(--dur-base) var(--ease),
               border-color var(--dur-base) var(--ease),
@@ -251,41 +333,47 @@ body.cb-landing .doc-product {
 .cb-lede,
 .cb-section > p {
   margin: 0 0 var(--space-4);
-  max-width: 40ch;
+  max-width: 28em;
   font-family: var(--font-serif);
   font-size: var(--fs-para-s);
   line-height: var(--lh-loose);
   color: var(--text-muted);
-  text-wrap: pretty;
 }
 
-/* ---- 足迹时间线 ---- */
-.cb-footprint {
+.cb-card-grid {
   list-style: none;
-  margin: var(--space-7) 0 0;
+  margin: var(--space-6) 0 0;
   padding: 0;
-}
-
-.cb-footprint li {
   display: grid;
-  grid-template-columns: 3.6rem 1fr;
   gap: var(--space-4);
-  padding: var(--space-5) 0;
-  border-top: var(--border-w) solid var(--border);
 }
 
-.cb-footprint li:last-child {
-  border-bottom: var(--border-w) solid var(--border);
+.cb-card-grid-features,
+.cb-card-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.cb-footprint time {
+.cb-card-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cb-card-grid > li {
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  padding: var(--space-5);
+}
+
+.cb-card-grid time,
+.cb-card-idx {
+  display: block;
+  margin-bottom: var(--space-3);
   font-family: var(--font-mono);
   font-size: var(--fs-detail-xs);
-  color: var(--text-muted);
-  padding-top: 0.3rem;
+  color: var(--accent-strong);
 }
 
-.cb-footprint h3 {
+.cb-card-grid h3 {
   margin: 0 0 var(--space-2);
   font-family: var(--font-sans);
   font-size: var(--fs-detail-l);
@@ -293,58 +381,12 @@ body.cb-landing .doc-product {
   color: var(--text);
 }
 
-.cb-footprint p {
+.cb-card-grid p {
   margin: 0;
   font-family: var(--font-serif);
   font-size: var(--fs-para-xs);
   line-height: var(--lh-loose);
   color: var(--text-muted);
-}
-
-/* ---- 步骤 ---- */
-.cb-steps {
-  list-style: none;
-  margin: var(--space-6) 0 var(--space-4);
-  padding: 0;
-  counter-reset: cb-step;
-}
-
-.cb-steps li {
-  position: relative;
-  padding: var(--space-3) 0 var(--space-3) var(--space-8);
-  border-left: var(--border-w) solid var(--border);
-  margin-left: var(--space-3);
-  font-family: var(--font-serif);
-  font-size: var(--fs-para-xs);
-  line-height: var(--lh-loose);
-  color: var(--text-muted);
-}
-
-.cb-steps li:last-child {
-  padding-bottom: 0;
-}
-
-.cb-steps li::before {
-  counter-increment: cb-step;
-  content: counter(cb-step);
-  position: absolute;
-  left: -0.75rem;
-  top: var(--space-4);
-  width: 1.5rem;
-  height: 1.5rem;
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius-round);
-  background: var(--background);
-  border: var(--border-w) solid var(--border-hover);
-  font-family: var(--font-mono);
-  font-size: var(--fs-detail-xs);
-  color: var(--text);
-}
-
-.cb-steps strong {
-  color: var(--text);
-  font-weight: var(--fw-semibold);
 }
 
 /* ============================================
@@ -356,6 +398,7 @@ body.cb-landing .doc-product {
   /* 深色主题语义（与 chronobee-doc.css 的 .theme-dark 一致） */
   --background: var(--swatch-slate-dark);
   --surface: var(--swatch-slate-medium);
+  --card: var(--swatch-slate-medium);
   --surface-hover: var(--swatch-slate-light);
   --text: var(--swatch-ivory-light);
   --text-muted: var(--swatch-cloud-light);
@@ -394,62 +437,12 @@ body.cb-landing .doc-product {
   color: var(--text);
 }
 
-.cb-checklist {
-  margin: 0 0 var(--space-6);
-  padding-left: var(--space-5);
-  font-family: var(--font-serif);
-  font-size: var(--fs-para-xs);
-  line-height: var(--lh-loose);
-  color: var(--text-muted);
+.cb-pro .cb-card-grid {
+  margin-bottom: var(--space-6);
 }
 
-.cb-checklist li {
-  margin-bottom: var(--space-2);
-}
-
-.cb-checklist li::marker {
-  color: var(--accent);
-}
-
-.cb-checklist strong {
-  color: var(--text);
-  font-weight: var(--fw-semibold);
-}
-
-.cb-note {
-  margin: var(--space-4) 0 0;
-  font-family: var(--font-sans);
-  font-size: var(--fs-detail-s);
-  color: var(--text-muted);
-}
-
-/* ---- 隐私要点 ---- */
-.cb-privacy-list {
-  display: grid;
-  gap: var(--space-2);
-  margin: var(--space-5) 0 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-serif);
-  font-size: var(--fs-para-xs);
-  line-height: var(--lh-loose);
-  color: var(--text-muted);
-}
-
-.cb-privacy-list li {
-  display: flex;
-  gap: var(--space-3);
-  align-items: flex-start;
-}
-
-.cb-privacy-list li::before {
-  content: '';
-  flex-shrink: 0;
-  width: 0.45rem;
-  height: 0.45rem;
-  margin-top: 0.6rem;
-  border-radius: var(--radius-round);
-  background: var(--accent);
+.cb-pro .cb-actions {
+  justify-content: center;
 }
 
 /* ---- FAQ ---- */
@@ -474,6 +467,7 @@ body.cb-landing .doc-product {
   justify-content: space-between;
   gap: var(--space-4);
   align-items: center;
+  white-space: nowrap;
 }
 
 .cb-faq summary::-webkit-details-marker {
@@ -499,7 +493,7 @@ body.cb-landing .doc-product {
   font-size: var(--fs-para-xs);
   line-height: var(--lh-loose);
   color: var(--text-muted);
-  max-width: 40ch;
+  white-space: nowrap;
 }
 
 /* ============================================
@@ -593,8 +587,8 @@ body.cb-landing .doc-product {
     animation: cb-rise var(--dur-reveal) var(--ease-out-expo) both;
   }
 
-  .cb-hero-body {
-    animation: cb-rise var(--dur-reveal) var(--ease-out-expo) 0.1s both;
+  .cb-hero-shots figure {
+    transition: opacity var(--dur-reveal) var(--ease-out-expo);
   }
 
   .cb-seg {
@@ -614,15 +608,25 @@ body.cb-landing .doc-product {
    响应式 — 只做布局重排
    ============================================ */
 @media (max-width: 639.98px) {
-  .cb-footprint li {
-    grid-template-columns: 2.8rem 1fr;
-    gap: var(--space-3);
+  .cb-hero h1 {
+    font-size: clamp(1.15rem, 5vw, var(--fs-display-m));
+  }
+
+  .cb-faq details p {
+    font-size: clamp(0.85rem, 3.2vw, var(--fs-para-xs));
+  }
+
+  .cb-card-grid-features,
+  .cb-card-grid-3,
+  .cb-card-grid-4 {
+    grid-template-columns: 1fr;
   }
 
   .cb-actions {
     flex-direction: column;
     align-items: stretch;
     max-width: 20rem;
+    margin-inline: auto;
   }
 
   .cb-close .cb-actions {

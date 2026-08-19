@@ -26,31 +26,33 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
     .map(
       (item) => `<li>
             <time>${escapeHtml(item.time)}</time>
-            <div>
-              <h3>${escapeHtml(item.title)}</h3>
-              <p>${escapeHtml(item.body)}</p>
-            </div>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.body)}</p>
           </li>`
     )
     .join('\n          ')
 
   const howtoSteps = t.howto.steps
     .map(
-      (step) =>
-        `<li><strong>${escapeHtml(step.strong)}</strong> — ${escapeHtml(step.text)}</li>`
+      (step, i) => `<li>
+            <span class="cb-card-idx" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+            <h3>${escapeHtml(step.strong)}</h3>
+            <p>${escapeHtml(step.text)}</p>
+          </li>`
     )
     .join('\n          ')
 
   const proItems = t.pro.items
     .map(
-      (item) =>
-        `<li><strong>${escapeHtml(item.strong)}</strong> — ${escapeHtml(item.text)}</li>`
+      (item) => `<li>
+            <h3>${escapeHtml(item.strong)}</h3>
+            <p>${escapeHtml(item.text)}</p>
+          </li>`
     )
     .join('\n          ')
 
-  const privacyParas = t.privacy.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n        ')
-  const privacyBullets = t.privacy.bullets
-    .map((b) => `<li>${escapeHtml(b)}</li>`)
+  const privacyCards = t.privacy.bullets
+    .map((b) => `<li><p>${escapeHtml(b)}</p></li>`)
     .join('\n          ')
 
   const faqItems = t.faq.items
@@ -111,7 +113,15 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
   <main>
     <section class="cb-hero" id="top" aria-labelledby="cb-brand">
       <div class="cb-shell cb-hero-copy">
-        <p class="cb-hero-brand" id="cb-brand">Chrono <span class="text-gradient">Bee</span></p>
+        <div class="cb-hero-brand-row">
+          <img class="cb-hero-logo" src="/images/chronobee/logo.png" width="80" height="80" alt="" aria-hidden="true">
+          <p class="cb-hero-brand" id="cb-brand">Chrono <span class="text-gradient">Bee</span></p>
+        </div>
+        <h1>${escapeHtml(t.heroH1)}</h1>
+        <div class="cb-actions">
+          <a class="cb-btn cb-btn-primary" href="${escapeAttr(CHRONOBEE_APP_STORE_HREF)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.download)}</a>
+          <a class="cb-btn cb-btn-ghost" href="#pro">${escapeHtml(t.actions.pro)}</a>
+        </div>
       </div>
 
       <div class="cb-daytape" aria-label="${escapeAttr(t.daytapeAria)}">
@@ -127,13 +137,21 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
         </div>
       </div>
 
-      <div class="cb-shell cb-hero-body">
-        <h1>${escapeHtml(t.heroH1)}</h1>
-        <p class="cb-hero-lead">${escapeHtml(t.heroLead)}</p>
-        <div class="cb-actions">
-          <a class="cb-btn cb-btn-primary" href="${escapeAttr(CHRONOBEE_APP_STORE_HREF)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.download)}</a>
-          <a class="cb-btn cb-btn-ghost" href="#pro">${escapeHtml(t.actions.pro)}</a>
-        </div>
+      <div class="cb-shell">
+        <aside class="cb-hero-shots" aria-label="${escapeAttr(t.heroH1)}" data-hero-carousel>
+          <div class="cb-hero-track">
+            <figure class="is-active" data-hero-slide>
+              <img src="${escapeAttr(t.heroShots.record.src)}" alt="${escapeAttr(t.heroShots.record.alt)}" width="1024" height="768">
+            </figure>
+            <figure data-hero-slide>
+              <img src="${escapeAttr(t.heroShots.ai.src)}" alt="${escapeAttr(t.heroShots.ai.alt)}" width="1024" height="768">
+            </figure>
+          </div>
+          <div class="cb-hero-dots" role="tablist" aria-label="${escapeAttr(t.heroShots.switcher)}">
+            <button type="button" class="is-active" role="tab" aria-selected="true" data-hero-dot aria-label="${escapeAttr(t.heroShots.record.label)}"></button>
+            <button type="button" role="tab" aria-selected="false" data-hero-dot aria-label="${escapeAttr(t.heroShots.ai.label)}"></button>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -142,7 +160,7 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
         <p class="cb-kicker">${escapeHtml(t.features.kicker)}</p>
         <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
         <p class="cb-lede">${escapeHtml(t.features.lede)}</p>
-        <ol class="cb-footprint">
+        <ol class="cb-card-grid cb-card-grid-features">
           ${features}
         </ol>
       </section>
@@ -150,10 +168,9 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
       <section class="cb-section" id="howto" aria-labelledby="howto-title">
         <p class="cb-kicker">${escapeHtml(t.howto.kicker)}</p>
         <h2 id="howto-title">${escapeHtml(t.howto.title)}</h2>
-        <ol class="cb-steps">
+        <ol class="cb-card-grid cb-card-grid-4">
           ${howtoSteps}
         </ol>
-        <p>${escapeHtml(t.howto.note)}</p>
       </section>
     </div>
 
@@ -162,13 +179,12 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
         <p class="cb-kicker">${escapeHtml(t.pro.kicker)}</p>
         <h2 id="pro-title">${escapeHtml(t.pro.title)}</h2>
         <p class="cb-lead-strong">${escapeHtml(t.pro.lead)}</p>
-        <ul class="cb-checklist">
+        <ul class="cb-card-grid cb-card-grid-4">
           ${proItems}
         </ul>
         <div class="cb-actions">
           <a class="cb-btn cb-btn-primary" href="#download">${escapeHtml(t.actions.upgradePro)}</a>
         </div>
-        <p class="cb-note">${escapeHtml(t.pro.note)}</p>
       </div>
     </section>
 
@@ -176,9 +192,9 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
       <section class="cb-section" id="privacy" aria-labelledby="privacy-title">
         <p class="cb-kicker">${escapeHtml(t.privacy.kicker)}</p>
         <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
-        ${privacyParas}
-        <ul class="cb-privacy-list">
-          ${privacyBullets}
+        <p class="cb-lede">${escapeHtml(t.privacy.lede)}</p>
+        <ul class="cb-card-grid cb-card-grid-4">
+          ${privacyCards}
         </ul>
       </section>
 
@@ -202,6 +218,47 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
       ${footer}
     </div>
   </main>
+  <script>
+(function () {
+  const root = document.querySelector('[data-hero-carousel]');
+  if (!root) return;
+  const slides = [...root.querySelectorAll('[data-hero-slide]')];
+  const dots = [...root.querySelectorAll('[data-hero-dot]')];
+  if (slides.length < 2) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0;
+  let timer = 0;
+  function show(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((el, idx) => el.classList.toggle('is-active', idx === i));
+    dots.forEach((el, idx) => {
+      const on = idx === i;
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = 0;
+  }
+  function play() {
+    if (reduce) return;
+    stop();
+    timer = setInterval(() => show(i + 1), 4000);
+  }
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      show(idx);
+      play();
+    });
+  });
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', play);
+  root.addEventListener('focusin', stop);
+  root.addEventListener('focusout', play);
+  play();
+})();
+  </script>
 </body>
 </html>
 `
