@@ -174,7 +174,7 @@ const html = `
 
 <section class="ds-section" id="cards">
   <h2>Cards</h2>
-  <p>服务卡仍为紧凑纸卡片；产品卡改为编辑部封面（书脊 + 刊头双线 + 目录 folio）。会员步骤卡顶是 Mono 序号；关于区卡片挂在 <code>theme-dark</code> 上演示。</p>
+  <p>服务卡仍为紧凑纸卡片；产品卡改为编辑部封面（刊头双线 + 目录 folio）。会员步骤卡顶是 Mono 序号；关于区卡片挂在 <code>theme-dark</code> 上演示。</p>
   <div class="ds-card-grid">
     ${renderServiceCard(home.services.items[0])}
     ${renderProductCard(home.products.items[0])}

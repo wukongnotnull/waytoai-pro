@@ -85,6 +85,7 @@ describe('buildHomeHtml smoke', () => {
     expect(html).toContain('id="wechatModal"')
     expect((html.match(/service-card/g) ?? []).length).toBe(6)
     expect((html.match(/product-card/g) ?? []).length).toBe(3)
+    expect(html).toContain('product-spotlight-grid')
     expect((html.match(/chronobee-spotlight"/g) ?? []).length).toBe(4)
     expect(html).toContain('href="/chronobee"')
     expect(html).toContain('product-spotlight-plan')

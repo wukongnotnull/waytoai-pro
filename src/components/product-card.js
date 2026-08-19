@@ -10,7 +10,6 @@ export function renderProductCard({ icon, title, description, features = [] }) {
     )
     .join('')
   return `<article class="product-card">
-    <div class="product-spine" aria-hidden="true"></div>
     <header class="product-masthead">
       <span class="product-mark" aria-hidden="true"><i class="${escapeAttr(icon)}"></i></span>
       <span class="product-rule" aria-hidden="true"></span>

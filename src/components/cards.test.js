@@ -26,7 +26,7 @@ describe('card factories', () => {
       features: ['游客专区', '会员专区'],
     })
     expect(html).toContain('product-card')
-    expect(html).toContain('product-spine')
+    expect(html).not.toContain('product-spine')
     expect(html).toContain('product-folio')
     expect(html).toContain('product-folio-label')
     expect(html).toContain('游客专区')

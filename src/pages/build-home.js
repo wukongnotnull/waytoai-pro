@@ -53,10 +53,16 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
             <div class="row align-items-center">
                 <div class="col-lg-6">
                     <div class="about-content">
-                        <h3>${home.about.missionTitle}</h3>
-                        <p>${home.about.missionHtml}</p>
-                        <h3>${home.about.visionTitle}</h3>
-                        <p>${home.about.visionHtml}</p>
+                        <div class="about-pillars">
+                            <div class="about-pillar">
+                                <h3>${home.about.missionTitle}</h3>
+                                <p>${home.about.missionHtml}</p>
+                            </div>
+                            <div class="about-pillar">
+                                <h3>${home.about.visionTitle}</h3>
+                                <p>${home.about.visionHtml}</p>
+                            </div>
+                        </div>
                         <div class="stats-row">
                             ${home.stats.map(renderStatItem).join('\n')}
                         </div>
@@ -95,6 +101,7 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
               subtitle: home.products.subtitle,
               showDivider: true,
             })}
+            <div class="product-spotlight-grid">
             ${home.products.spotlights
               .map((spotlight) =>
                 renderProductSpotlight({
@@ -103,6 +110,7 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
                 })
               )
               .join('\n')}
+            </div>
             <div class="row g-3">
                 ${home.products.items
                   .map(

@@ -34,18 +34,20 @@ describe('中文首页文案：去 CJK–Latin 手工空格', () => {
     })
   }
 
+  it('中文首页文案没有句号', () => {
+    for (const [locale, catalog] of [
+      ['zh-CN', zh],
+      ['zh-TW', tw],
+    ]) {
+      const offenders = collectStrings(catalog).filter(([, s]) => s.includes('。'))
+      expect(offenders, `${locale} ${JSON.stringify(offenders, null, 2)}`).toEqual([])
+    }
+  })
+
   it('使命句修掉标点前空格与尾空格', () => {
-    expect(zh.about.missionHtml).toBe(
-      '畅学AI，<strong>AI之道</strong>致力于为职场赋能。'
-    )
-    expect(tw.about.missionHtml).toBe(
-      '暢學AI，<strong>AI之道</strong>致力於為職場賦能。'
-    )
-    expect(zh.about.visionHtml).toBe(
-      '成为职场精英的智能伙伴，掌控未来，从<strong>AI之道</strong>开始。'
-    )
-    expect(tw.about.visionHtml).toBe(
-      '成為職場精英的智慧夥伴，掌控未來，從<strong>AI之道</strong>開始。'
-    )
+    expect(zh.about.missionHtml).toBe('畅学AI，为职场赋能')
+    expect(tw.about.missionHtml).toBe('暢學AI，為職場賦能')
+    expect(zh.about.visionHtml).toBe('掌控未来，从<strong>AI之道</strong>开始')
+    expect(tw.about.visionHtml).toBe('掌控未來，從<strong>AI之道</strong>開始')
   })
 })

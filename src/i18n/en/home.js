@@ -2,7 +2,7 @@ export const home = {
   meta: {
     title: 'WayToAI — AI learning for fans | by WuKongNotNull',
     description:
-      'Fan-focused AI learning and membership from WuKongNotNull, plus Chrono Bee for time tracking.',
+      'Fan-focused AI learning and membership from WuKongNotNull, plus Chrono Bee for time tracking',
   },
   brand: 'WayToAI',
   nav: [
@@ -14,7 +14,7 @@ export const home = {
         {
           path: '/qnoto/',
           label: 'Qnoto',
-          description: 'Jot it down. Fast.',
+          description: 'Jot it down, Fast',
           tone: 'qnoto',
         },
         {
@@ -44,7 +44,7 @@ export const home = {
     titleHtml: 'Explore <span class="text-gradient">WayToAI</span>',
     subtitle: 'A premium site for learning and applying AI',
     descriptionHtml:
-      '<strong>WuKongNotNull</strong>’s fan-exclusive site to learn and apply AI faster.',
+      '<strong>WuKongNotNull</strong>’s fan-exclusive site to learn and apply AI faster',
     actions: [
       { variant: 'primary', href: '#contact', label: 'Become a Member', size: 'lg' },
       {
@@ -59,11 +59,10 @@ export const home = {
   about: {
     title: 'About WayToAI',
     subtitle: 'Focused on learning and applying AI',
-    missionTitle: 'Our Mission',
-    missionHtml: 'Master AI — <strong>WayToAI</strong> empowers your career.',
-    visionTitle: 'Our Vision',
-    visionHtml:
-      'Be the intelligent partner for professionals — own the future, start with <strong>WayToAI</strong>.',
+    missionTitle: 'Mission',
+    missionHtml: 'Master AI, empower the workplace',
+    visionTitle: 'Vision',
+    visionHtml: 'Own the future, start with <strong>WayToAI</strong>',
   },
   stats: [
     { value: '100+', label: 'Projects' },
@@ -78,38 +77,32 @@ export const home = {
       {
         icon: 'fas fa-comments',
         title: '1-on-1 consulting',
-        description:
-          'Talk one-on-one with experts to solve problems you hit while learning or applying AI.',
+        description: 'Stuck learning or shipping? Ask an expert',
       },
       {
         icon: 'fas fa-users',
         title: 'Private Feishu community',
-        description:
-          'Join a group of AI enthusiasts to discuss, share experience, and learn together.',
+        description: 'Join the group and learn with peers',
       },
       {
         icon: 'fas fa-user-shield',
         title: 'Guest & member zones',
-        description:
-          'An AI learning library with free and paid courses, docs, and case studies for systematic learning.',
+        description: 'Courses, docs, and cases for guests and members',
       },
       {
         icon: 'fas fa-newspaper',
         title: 'Latest AI news',
-        description:
-          'We regularly update AI industry news so you stay on top of trends and developments.',
+        description: 'Regular updates on what’s new in AI',
       },
       {
         icon: 'fas fa-graduation-cap',
         title: 'AI foundations',
-        description:
-          'Clear beginner-friendly courses covering core AI concepts and practical applications.',
+        description: 'Beginner courses that make ideas and uses clear',
       },
       {
         icon: 'fas fa-chalkboard-teacher',
         title: 'Career-focused teaching',
-        description:
-          'Industry practitioners share real AI workflows to help you plan and grow your career.',
+        description: 'Practitioners share real work for your career',
       },
     ],
   },
@@ -120,7 +113,7 @@ export const home = {
       {
         kicker: 'New',
         title: 'Qnoto',
-        description: 'Hover the notch and the note drops in. Local Markdown capture.',
+        description: 'Hover the notch and the note drops in, local Markdown capture',
         cta: 'Learn about Qnoto →',
         path: '/qnoto/',
         visual: 'notch-hover',
@@ -129,7 +122,7 @@ export const home = {
         kicker: 'New',
         title: 'Chrono Bee',
         description:
-          'See where your time goes. Review every day. A local-first, cross-device time tracker.',
+          'See where your time goes, review every day, a local-first, cross-device time tracker',
         cta: 'Learn about Chrono Bee →',
         path: '/chronobee/',
         visual: 'tape',
@@ -137,7 +130,7 @@ export const home = {
       {
         kicker: 'New',
         title: 'Vole',
-        description: 'See first, then act. macOS CLI and App, wherever you work.',
+        description: 'See first, then act, macOS CLI and App, wherever you work',
         cta: 'Learn about Vole →',
         path: '/vole/',
         visual: 'plan-apply',
@@ -146,7 +139,7 @@ export const home = {
         kicker: 'New',
         title: 'Wukong Code',
         description:
-          'Guide coding agents through design, TDD, review, and verification for reliable software delivery.',
+          'Guide coding agents through design, TDD, review, and verification for reliable software delivery',
         cta: 'Learn about Wukong Code →',
         path: '/wukong-code/',
         visual: 'engineering-pipeline',
@@ -156,19 +149,19 @@ export const home = {
       {
         icon: 'fas fa-database fa-3x',
         title: 'WayToAI Knowledge Base',
-        description: 'A fan-exclusive knowledge base for AI / AGI literacy.',
+        description: 'A fan-exclusive knowledge base for AI / AGI literacy',
         features: ['Guest zone', 'Member zone', 'More zones'],
       },
       {
         icon: 'fas fa-robot fa-3x',
         title: 'WayToAI Assistant',
-        description: 'Companion assistant for smart search and AI explainers.',
+        description: 'Companion assistant for smart search and AI explainers',
         features: ['Latest AI news', 'Search knowledge base', 'Smart summaries'],
       },
       {
         icon: 'fas fa-users fa-3x',
         title: 'WayToAI Community',
-        description: 'Discuss frontier AI, industry use cases, and trends together.',
+        description: 'Discuss frontier AI, industry use cases, and trends together',
         features: ['Feishu group', '1-on-1 Q&A'],
       },
     ],
@@ -179,20 +172,20 @@ export const home = {
     steps: [
       {
         step: 1,
-        contentHtml: `<p>Open this <a href="https://codecity.feishu.cn/wiki/HYjHwRBg2ibgt1kmpEOcscWYnLb" target="_blank" style="color: #0071e3; text-decoration: none;">link</a> and read the <strong>site membership</strong> benefits and terms.</p>`,
+        contentHtml: `<p>Open this <a href="https://codecity.feishu.cn/wiki/HYjHwRBg2ibgt1kmpEOcscWYnLb" target="_blank" style="color: #0071e3; text-decoration: none;">link</a> and read the <strong>site membership</strong> benefits and terms</p>`,
       },
       {
         step: 2,
-        contentHtml: `<p class="qrcode-copy">WeChat ID: <span class="qrcode-id">vme99520</span>, scan to add, remark: <strong>paid membership</strong>.</p>
+        contentHtml: `<p class="qrcode-copy">WeChat ID: <span class="qrcode-id">vme99520</span>, scan to add, remark: <strong>paid membership</strong></p>
                                     <img src="/image/qywx.webp" alt="WeChat QR code" width="104" height="104">`,
       },
       {
         step: 3,
-        contentHtml: `<p>After becoming friends with <strong>WuKongNotNull</strong>, you’ll be invited to the <strong>Feishu member group</strong>. Once you’re in, <strong>full member access</strong> is enabled automatically.</p>`,
+        contentHtml: `<p>After becoming friends with <strong>WuKongNotNull</strong>, you’ll be invited to the <strong>Feishu member group</strong> — once you’re in, <strong>full member access</strong> is enabled automatically</p>`,
       },
       {
         step: 4,
-        contentHtml: `<p>Welcome aboard — enjoy full site content and services, and start your <strong>AI learning journey</strong>.</p>`,
+        contentHtml: `<p>Welcome aboard — enjoy full site content and services, and start your <strong>AI learning journey</strong></p>`,
       },
     ],
     contacts: [
