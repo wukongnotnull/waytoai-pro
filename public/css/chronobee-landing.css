@@ -85,8 +85,7 @@ body.cb-landing .doc-product {
   gap: var(--space-3);
   width: 100%;
   min-width: 0;
-  margin-top: var(--space-6);
-  padding-bottom: var(--space-9);
+  padding-bottom: var(--space-6);
 }
 
 .cb-hero-track {
@@ -236,7 +235,7 @@ body.cb-landing .doc-product {
    Day Tape — 一天拆成片段
    ============================================ */
 .cb-daytape {
-  padding: var(--space-4) 0 var(--space-5);
+  padding: var(--space-4) 0 var(--space-9);
   background: var(--surface);
   border-top: var(--border-w) solid var(--border);
   border-bottom: var(--border-w) solid var(--border);

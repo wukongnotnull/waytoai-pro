@@ -124,19 +124,6 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
         </div>
       </div>
 
-      <div class="cb-daytape" aria-label="${escapeAttr(t.daytapeAria)}">
-        <div class="cb-daytape-meta cb-shell">
-          <span>${escapeHtml(t.daytapeMeta[0])}</span>
-          <span>${escapeHtml(t.daytapeMeta[1])}</span>
-        </div>
-        <div class="cb-daytape-track" role="presentation">
-          ${segs}
-        </div>
-        <div class="cb-daytape-ticks cb-shell" aria-hidden="true">
-          <span>8</span><span>12</span><span>16</span><span>20</span>
-        </div>
-      </div>
-
       <div class="cb-shell">
         <aside class="cb-hero-shots" aria-label="${escapeAttr(t.heroH1)}" data-hero-carousel>
           <div class="cb-hero-track">
@@ -152,6 +139,19 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
             <button type="button" role="tab" aria-selected="false" data-hero-dot aria-label="${escapeAttr(t.heroShots.ai.label)}"></button>
           </div>
         </aside>
+      </div>
+
+      <div class="cb-daytape" aria-label="${escapeAttr(t.daytapeAria)}">
+        <div class="cb-daytape-meta cb-shell">
+          <span>${escapeHtml(t.daytapeMeta[0])}</span>
+          <span>${escapeHtml(t.daytapeMeta[1])}</span>
+        </div>
+        <div class="cb-daytape-track" role="presentation">
+          ${segs}
+        </div>
+        <div class="cb-daytape-ticks cb-shell" aria-hidden="true">
+          <span>8</span><span>12</span><span>16</span><span>20</span>
+        </div>
       </div>
     </section>
 
