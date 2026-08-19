@@ -19,6 +19,15 @@ describe('buildChronoBeeLanding', () => {
     expect(html).toContain('doc-brand-mark')
   })
 
+  it('download buttons open the Chrono Bee App Store listing', () => {
+    const html = buildChronoBeeLanding('zh-CN')
+    expect(html).toContain('href="https://apps.apple.com/us/app/chrono-bee/id6798507431"')
+    expect((html.match(/href="https:\/\/apps\.apple\.com\/us\/app\/chrono-bee\/id6798507431"/g) || []).length).toBe(2)
+    expect(html).toContain('升级 Pro')
+    expect(html).toContain('href="#download"')
+    expect(html).toContain('id="download"')
+  })
+
   it('includes canonical, hreflang, and SoftwareApplication', () => {
     const html = buildChronoBeeLanding('en')
     expect(html).toContain('rel="canonical" href="https://waytoai.cn/en/chronobee"')

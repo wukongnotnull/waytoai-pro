@@ -9,6 +9,7 @@ import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderChronoBeeFooter, renderChronoBeeTopbar } from './chrome.js'
 
 const SEG_CLASSES = ['cb-seg-a', 'cb-seg-b', 'cb-seg-c', 'cb-seg-d', 'cb-seg-b', 'cb-seg-e', 'cb-seg-c']
+const CHRONOBEE_APP_STORE_HREF = 'https://apps.apple.com/us/app/chrono-bee/id6798507431'
 
 export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
   const { chronobeeLanding: t, common } = getChronoBeeMessages(locale)
@@ -130,7 +131,7 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
         <h1>${escapeHtml(t.heroH1)}</h1>
         <p class="cb-hero-lead">${escapeHtml(t.heroLead)}</p>
         <div class="cb-actions">
-          <a class="cb-btn cb-btn-primary" href="#download">${escapeHtml(t.actions.download)}</a>
+          <a class="cb-btn cb-btn-primary" href="${escapeAttr(CHRONOBEE_APP_STORE_HREF)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.download)}</a>
           <a class="cb-btn cb-btn-ghost" href="#pro">${escapeHtml(t.actions.pro)}</a>
         </div>
       </div>
@@ -194,7 +195,7 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
         <h2 id="close-title">${escapeHtml(t.close.title)}</h2>
         <p>${escapeHtml(t.close.lead)}</p>
         <div class="cb-actions">
-          <a class="cb-btn cb-btn-primary" href="#download">${escapeHtml(t.actions.downloadNow)}</a>
+          <a class="cb-btn cb-btn-primary" href="${escapeAttr(CHRONOBEE_APP_STORE_HREF)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.downloadNow)}</a>
         </div>
       </section>
 
