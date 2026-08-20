@@ -9,38 +9,52 @@ import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { QNOTO_DOWNLOAD_FILENAME, QNOTO_PUBLIC_DMG_HREF } from '../../qnoto/latest-dmg.js'
 import { renderQnotoFooter, renderQnotoTopbar } from './chrome.js'
 
+function padTo(items, count, fill) {
+  const extra = Math.max(0, count - items.length)
+  return extra === 0 ? items : [...items, ...Array.from({ length: extra }, () => fill)]
+}
+
 export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
   const { qnotoLanding: t, common } = getQnotoMessages(locale)
   const lang = htmlLang(locale)
+  const slot = t.placeholder
 
-  const howtoSteps = t.howto.steps
-    .map(
-      (step) =>
-        `<li><strong>${escapeHtml(step.strong)}</strong> — ${escapeHtml(step.text)}</li>`
-    )
-    .join('\n          ')
-
-  const features = t.features.items
+  const features = padTo(t.features.items, 6, {
+    time: slot.time,
+    title: slot.title,
+    body: slot.body,
+  })
     .map(
       (item) => `<li>
+            <time>${escapeHtml(item.time)}</time>
             <h3>${escapeHtml(item.title)}</h3>
             <p>${escapeHtml(item.body)}</p>
           </li>`
     )
     .join('\n          ')
 
-  const dataBullets = t.data.bullets
-    .map((b) => `<li>${escapeHtml(b)}</li>`)
+  const howtoSteps = padTo(t.howto.steps, 4, { strong: slot.title, text: slot.body })
+    .map(
+      (step, i) => `<li>
+            <span class="cb-card-idx" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+            <h3>${escapeHtml(step.strong)}</h3>
+            <p>${escapeHtml(step.text)}</p>
+          </li>`
+    )
     .join('\n          ')
 
-  const requirementRows = t.requirements.rows
+  const proItems = t.pro.items
     .map(
-      (row) => `<tr>
-              <th scope="row">${escapeHtml(row.item)}</th>
-              <td>${escapeHtml(row.detail)}</td>
-            </tr>`
+      (item) => `<li>
+            <h3>${escapeHtml(item.strong)}</h3>
+            <p>${escapeHtml(item.text)}</p>
+          </li>`
     )
-    .join('\n            ')
+    .join('\n          ')
+
+  const privacyCards = padTo(t.privacy.bullets, 4, slot.body)
+    .map((b) => `<li><p>${escapeHtml(b)}</p></li>`)
+    .join('\n          ')
 
   const faqItems = t.faq.items
     .map(
@@ -92,20 +106,45 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
   ${seo}
   ${fontLinksHtml(locale)}
   <link href="/css/chronobee-doc.css" rel="stylesheet">
+  <link href="/css/chronobee-landing.css" rel="stylesheet">
   <link href="/css/qnoto-landing.css" rel="stylesheet">
 </head>
-<body class="qnoto-landing">
+<body class="cb-landing qnoto-landing">
   ${topbar}
 
   <main>
-    <section class="qnoto-hero" id="top" aria-labelledby="qnoto-brand">
-      <div class="qnoto-shell qnoto-hero-copy">
-        <p class="qnoto-hero-brand" id="qnoto-brand">${escapeHtml(t.productLabel)}</p>
-        <p class="qnoto-hero-eyebrow">${escapeHtml(t.heroEyebrow)}</p>
+    <section class="cb-hero" id="top" aria-labelledby="qnoto-brand">
+      <div class="cb-shell cb-hero-copy">
+        <div class="cb-hero-brand-row">
+          <span class="cb-hero-logo qn-logo-placeholder" aria-hidden="true">${escapeHtml(t.logoPlaceholder)}</span>
+          <p class="cb-hero-brand" id="qnoto-brand">Q<span class="text-gradient">noto</span></p>
+        </div>
+        <h1>${escapeHtml(t.heroH1)}</h1>
+        <div class="cb-actions">
+          <a class="cb-btn cb-btn-primary" href="${escapeAttr(QNOTO_PUBLIC_DMG_HREF)}" download="${escapeAttr(QNOTO_DOWNLOAD_FILENAME)}">${escapeHtml(t.actions.download)}</a>
+          <a class="cb-btn cb-btn-ghost" href="#pro">${escapeHtml(t.actions.pro)}</a>
+        </div>
+      </div>
+
+      <div class="cb-shell">
+        <aside class="cb-hero-shots" aria-label="${escapeAttr(t.heroH1)}" data-hero-carousel>
+          <div class="cb-hero-track">
+            <figure class="is-active" data-hero-slide>
+              <div class="qn-shot-placeholder" role="img" aria-label="${escapeAttr(t.heroShots.placeholder)}">${escapeHtml(t.heroShots.placeholder)}</div>
+            </figure>
+            <figure data-hero-slide>
+              <div class="qn-shot-placeholder" role="img" aria-label="${escapeAttr(t.heroShots.placeholder)}">${escapeHtml(t.heroShots.placeholder)}</div>
+            </figure>
+          </div>
+          <div class="cb-hero-dots" role="tablist" aria-label="${escapeAttr(t.heroShots.switcher)}">
+            <button type="button" class="is-active" role="tab" aria-selected="true" data-hero-dot aria-label="${escapeAttr(t.heroShots.panel.label)}"></button>
+            <button type="button" role="tab" aria-selected="false" data-hero-dot aria-label="${escapeAttr(t.heroShots.notes.label)}"></button>
+          </div>
+        </aside>
       </div>
 
       <div class="qnoto-notch" aria-label="${escapeAttr(t.notchAria)}">
-        <div class="qnoto-notch-meta qnoto-shell">
+        <div class="qnoto-notch-meta cb-shell">
           <span>${escapeHtml(t.notchMeta[0])}</span>
           <span>${escapeHtml(t.notchMeta[1])}</span>
         </div>
@@ -119,93 +158,112 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
           </div>
         </div>
       </div>
-
-      <div class="qnoto-shell qnoto-hero-body">
-        <h1>${escapeHtml(t.heroH1)}</h1>
-        <p class="qnoto-hero-lead">${escapeHtml(t.heroLead)}</p>
-        <div class="qnoto-actions">
-          <a class="qnoto-btn qnoto-btn-primary" href="${escapeAttr(QNOTO_PUBLIC_DMG_HREF)}" download="${escapeAttr(QNOTO_DOWNLOAD_FILENAME)}">${escapeHtml(t.actions.download)}</a>
-        </div>
-        <p class="qnoto-hero-trust">${escapeHtml(t.heroTrust)}</p>
-      </div>
     </section>
 
-    <div class="qnoto-shell">
-      <section class="qnoto-section" id="pain" aria-labelledby="pain-title">
-        <p class="qnoto-kicker">${escapeHtml(t.pain.kicker)}</p>
-        <h2 id="pain-title">${escapeHtml(t.pain.title)}</h2>
-        <p class="qnoto-lede">${escapeHtml(t.pain.lede)}</p>
-        <p>${escapeHtml(t.pain.close)}</p>
-      </section>
-
-      <section class="qnoto-section" id="howto" aria-labelledby="howto-title">
-        <p class="qnoto-kicker">${escapeHtml(t.howto.kicker)}</p>
-        <h2 id="howto-title">${escapeHtml(t.howto.title)}</h2>
-        <ol class="qnoto-steps">
-          ${howtoSteps}
+    <div class="cb-shell">
+      <section class="cb-section" id="features" aria-labelledby="features-title">
+        <p class="cb-kicker">${escapeHtml(t.features.kicker)}</p>
+        <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
+        <p class="cb-lede">${escapeHtml(t.features.lede)}</p>
+        <ol class="cb-card-grid cb-card-grid-features">
+          ${features}
         </ol>
       </section>
 
-      <section class="qnoto-section" id="features" aria-labelledby="features-title">
-        <p class="qnoto-kicker">${escapeHtml(t.features.kicker)}</p>
-        <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
-        <p class="qnoto-lede">${escapeHtml(t.features.lede)}</p>
-        <ul class="qnoto-feature-list">
-          ${features}
+      <section class="cb-section" id="howto" aria-labelledby="howto-title">
+        <p class="cb-kicker">${escapeHtml(t.howto.kicker)}</p>
+        <h2 id="howto-title">${escapeHtml(t.howto.title)}</h2>
+        <ol class="cb-card-grid cb-card-grid-4">
+          ${howtoSteps}
+        </ol>
+      </section>
+    </div>
+
+    <section class="cb-pro" id="pro" aria-labelledby="pro-title">
+      <div class="cb-shell">
+        <p class="cb-kicker">${escapeHtml(t.pro.kicker)}</p>
+        <h2 id="pro-title">${escapeHtml(t.pro.title)}</h2>
+        <p class="cb-lead-strong">${escapeHtml(t.pro.lead)}</p>
+        <ul class="cb-card-grid cb-card-grid-4">
+          ${proItems}
+        </ul>
+        <div class="cb-actions">
+          <a class="cb-btn cb-btn-primary" href="#download">${escapeHtml(t.actions.upgradePro)}</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="cb-shell">
+      <section class="cb-section" id="privacy" aria-labelledby="privacy-title">
+        <p class="cb-kicker">${escapeHtml(t.privacy.kicker)}</p>
+        <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
+        <p class="cb-lede">${escapeHtml(t.privacy.lede)}</p>
+        <ul class="cb-card-grid cb-card-grid-4">
+          ${privacyCards}
         </ul>
       </section>
 
-      <section class="qnoto-section" id="data" aria-labelledby="data-title">
-        <p class="qnoto-kicker">${escapeHtml(t.data.kicker)}</p>
-        <h2 id="data-title">${escapeHtml(t.data.title)}</h2>
-        <p class="qnoto-lede">${escapeHtml(t.data.lede)}</p>
-        <ul class="qnoto-privacy-list">
-          ${dataBullets}
-        </ul>
-      </section>
-
-      <section class="qnoto-section" id="personalize" aria-labelledby="personalize-title">
-        <p class="qnoto-kicker">${escapeHtml(t.personalize.kicker)}</p>
-        <h2 id="personalize-title">${escapeHtml(t.personalize.title)}</h2>
-        <p>${escapeHtml(t.personalize.body)}</p>
-      </section>
-
-      <section class="qnoto-section" id="requirements" aria-labelledby="requirements-title">
-        <p class="qnoto-kicker">${escapeHtml(t.requirements.kicker)}</p>
-        <h2 id="requirements-title">${escapeHtml(t.requirements.title)}</h2>
-        <table class="qnoto-table">
-          <thead>
-            <tr>
-              <th scope="col">${escapeHtml(t.requirements.headers.item)}</th>
-              <th scope="col">${escapeHtml(t.requirements.headers.detail)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${requirementRows}
-          </tbody>
-        </table>
-      </section>
-
-      <section class="qnoto-section qnoto-faq" id="faq" aria-labelledby="faq-title">
-        <p class="qnoto-kicker">${escapeHtml(t.faq.kicker)}</p>
+      <section class="cb-section cb-faq" id="faq" aria-labelledby="faq-title">
+        <p class="cb-kicker">${escapeHtml(t.faq.kicker)}</p>
         <h2 id="faq-title">${escapeHtml(t.faq.title)}</h2>
         ${faqItems}
       </section>
 
-      <section class="qnoto-close" id="download" aria-labelledby="close-title">
-        <div class="qnoto-close-notch" aria-hidden="true">
-          <span></span>
+      <section class="cb-close" id="download" aria-labelledby="close-title">
+        <div class="cb-close-tape" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
         </div>
         <h2 id="close-title">${escapeHtml(t.close.title)}</h2>
         <p>${escapeHtml(t.close.lead)}</p>
-        <div class="qnoto-actions">
-          <a class="qnoto-btn qnoto-btn-primary" href="${escapeAttr(QNOTO_PUBLIC_DMG_HREF)}" download="${escapeAttr(QNOTO_DOWNLOAD_FILENAME)}">${escapeHtml(t.actions.downloadNow)}</a>
+        <div class="cb-actions">
+          <a class="cb-btn cb-btn-primary" href="${escapeAttr(QNOTO_PUBLIC_DMG_HREF)}" download="${escapeAttr(QNOTO_DOWNLOAD_FILENAME)}">${escapeHtml(t.actions.downloadNow)}</a>
         </div>
       </section>
 
       ${footer}
     </div>
   </main>
+  <script>
+(function () {
+  const root = document.querySelector('[data-hero-carousel]');
+  if (!root) return;
+  const slides = [...root.querySelectorAll('[data-hero-slide]')];
+  const dots = [...root.querySelectorAll('[data-hero-dot]')];
+  if (slides.length < 2) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0;
+  let timer = 0;
+  function show(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((el, idx) => el.classList.toggle('is-active', idx === i));
+    dots.forEach((el, idx) => {
+      const on = idx === i;
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = 0;
+  }
+  function play() {
+    if (reduce) return;
+    stop();
+    timer = setInterval(() => show(i + 1), 4000);
+  }
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      show(idx);
+      play();
+    });
+  });
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', play);
+  root.addEventListener('focusin', stop);
+  root.addEventListener('focusout', play);
+  play();
+})();
+  </script>
 </body>
 </html>
 `

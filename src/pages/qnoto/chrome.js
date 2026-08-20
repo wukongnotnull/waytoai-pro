@@ -6,7 +6,7 @@ export function renderQnotoTopbar({ locale, page, brandHomeLabel, productLabel, 
   const homeHref = localePath(locale, '/')
   const productHref = localePath(locale, '/qnoto/')
   const pathname = localePath(locale, page)
-  const shellClass = page === '/qnoto/' ? 'doc-topbar-inner qnoto-shell' : 'doc-topbar-inner'
+  const shellClass = page === '/qnoto/' ? 'doc-topbar-inner cb-shell' : 'doc-topbar-inner'
 
   return `<header class="doc-topbar">
     <div class="${shellClass}">
@@ -23,8 +23,12 @@ export function renderQnotoTopbar({ locale, page, brandHomeLabel, productLabel, 
 }
 
 export function renderQnotoFooter({ locale, labels, tagline }) {
-  return `<footer class="qnoto-page-footer">
-        <a class="qnoto-page-footer-home" href="${escapeAttr(localePath(locale, '/'))}">${escapeHtml(labels.backHome)}</a>
-        <p class="qnoto-page-footer-meta">${escapeHtml(tagline)}</p>
+  return `<footer class="cb-page-footer">
+        <nav aria-label="${escapeAttr(labels.navAria)}">
+          <a href="#faq">${escapeHtml(labels.support)}</a>
+          <a href="#privacy">${escapeHtml(labels.privacy)}</a>
+          <a href="${escapeAttr(localePath(locale, '/'))}">${escapeHtml(labels.backHome)}</a>
+        </nav>
+        <p>${escapeHtml(tagline)}</p>
       </footer>`
 }

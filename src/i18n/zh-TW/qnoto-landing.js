@@ -6,6 +6,7 @@ export const qnotoLanding = {
   },
   brandHomeLabel: 'AI之道官網',
   productLabel: 'Qnoto',
+  logoPlaceholder: '標誌佔位',
   notchAria: '示意：滑鼠移到瀏海，速記面板展開',
   notchMeta: ['懸停瀏海', '⌥⌘N'],
   notchLine: '想到什麼，馬上寫下來。',
@@ -13,9 +14,22 @@ export const qnotoLanding = {
   heroH1: '隨手記，快速記。',
   heroLead: '滑鼠移到 MacBook 瀏海，筆記立刻展開。想到什麼，馬上寫下來。',
   heroTrust: '適用於 macOS 14 及以上，Apple Silicon 與 Intel 均支援',
+  heroShots: {
+    switcher: '切換預覽',
+    placeholder: '產品截圖佔位',
+    panel: { label: '速記面板' },
+    notes: { label: '多筆記' },
+  },
   actions: {
     download: '免費下載',
+    pro: '了解更多',
+    upgradePro: '了解 Pro',
     downloadNow: '免費下載 Qnoto',
+  },
+  placeholder: {
+    time: '佔位',
+    title: '佔位',
+    body: '待補充',
   },
   pain: {
     kicker: '痛點',
@@ -38,14 +52,17 @@ export const qnotoLanding = {
     lede: '懸停即開，全域快捷鍵隨處呼出。選單列一個 Q，不占 Dock，不搶注意力。',
     items: [
       {
+        time: '瀏海',
         title: '寫 Markdown，像寫普通文字',
         body: '標題、加粗、列表、待辦、引用，工具列一點即成。游標離開就自動渲染，回到那行又能改源碼。待辦方框點一下就打勾。',
       },
       {
+        time: '多筆記',
         title: '一次開多條，隨時切回',
         body: '頂部圓點切換筆記，游標和捲動位置都在原地。截圖可以直接貼進正文。',
       },
       {
+        time: '自動保存',
         title: '不用記得保存',
         body: '停筆即存，隱藏和退出前再存一遍。強制退出、覆蓋安裝，內容照樣在。',
       },
@@ -59,6 +76,27 @@ export const qnotoLanding = {
       '每條筆記就是一個 .md 檔，任何編輯器都能打開',
       '存放位置自己選，預設在「文件」資料夾',
       '不再需要的筆記先封存，確認後才真正刪除',
+    ],
+  },
+  privacy: {
+    kicker: '隱私',
+    title: '筆記在你的電腦裡，不在別人的伺服器上',
+    lede: '不必註冊帳號，不連網也能用。',
+    bullets: [
+      '每條筆記就是一個 .md 檔，任何編輯器都能打開',
+      '存放位置自己選，預設在「文件」資料夾',
+      '不再需要的筆記先封存，確認後才真正刪除',
+    ],
+  },
+  pro: {
+    kicker: 'Pro',
+    title: 'Qnoto Pro（佔位）',
+    lead: '這一段稍後補上。',
+    items: [
+      { strong: '佔位', text: '待補充' },
+      { strong: '佔位', text: '待補充' },
+      { strong: '佔位', text: '待補充' },
+      { strong: '佔位', text: '待補充' },
     ],
   },
   personalize: {
@@ -104,6 +142,9 @@ export const qnotoLanding = {
     lead: 'Quick Note. Quick Mind.',
   },
   footer: {
+    navAria: '相關頁面',
+    support: '技術支援',
+    privacy: '隱私政策',
     backHome: '返回官網',
     tagline: 'Qnoto · 隨手記，快速記',
   },
