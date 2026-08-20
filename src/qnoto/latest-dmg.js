@@ -1,6 +1,7 @@
 export const QNOTO_PUBLIC_DMG_HREF = '/downloads/qnoto.dmg'
 export const QNOTO_DOWNLOAD_FILENAME = 'Qnoto.dmg'
 export const QNOTO_PUBLIC_DMG_REL = 'downloads/qnoto.dmg'
+export const QNOTO_UPSTREAM_REPO = 'wukongnotnull/Qnoto'
 
 export function pickLatestDmgAsset(release) {
   const assets = Array.isArray(release?.assets) ? release.assets : []

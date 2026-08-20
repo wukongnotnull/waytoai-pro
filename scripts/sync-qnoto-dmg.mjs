@@ -2,9 +2,11 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { pickLatestDmgAsset, QNOTO_PUBLIC_DMG_REL } from '../src/qnoto/latest-dmg.js'
-
-const UPSTREAM_RELEASES_API = 'repos/wukongnotnull/Qnote/releases/latest'
+import {
+  pickLatestDmgAsset,
+  QNOTO_PUBLIC_DMG_REL,
+  QNOTO_UPSTREAM_REPO,
+} from '../src/qnoto/latest-dmg.js'
 
 const dest = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public', QNOTO_PUBLIC_DMG_REL)
 
@@ -16,11 +18,11 @@ function ghApi(args, encoding) {
   })
 }
 
-const release = JSON.parse(ghApi([UPSTREAM_RELEASES_API], 'utf8'))
+const release = JSON.parse(ghApi([`repos/${QNOTO_UPSTREAM_REPO}/releases/latest`], 'utf8'))
 const asset = pickLatestDmgAsset(release)
 mkdirSync(dirname(dest), { recursive: true })
 const bytes = ghApi(
-  ['-H', 'Accept: application/octet-stream', `repos/wukongnotnull/Qnote/releases/assets/${asset.id}`],
+  ['-H', 'Accept: application/octet-stream', `repos/${QNOTO_UPSTREAM_REPO}/releases/assets/${asset.id}`],
   undefined
 )
 writeFileSync(dest, bytes)
