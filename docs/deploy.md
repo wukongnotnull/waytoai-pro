@@ -55,6 +55,13 @@ sudo ufw enable   # 仅在尚未启用时执行
 `/etc/nginx/sites-available/waytoai-pro` 必须与它逐字一致；两者不一致就是 bug，
 以仓库为准。下面这套命令**幂等**，首次初始化和事后修复漂移都用它。
 
+> **当前有一批缓存策略改动尚未应用到服务器。** 三类内容各给一条策略：
+> `/assets/`（文件名带 Vite 内容哈希，URL 天然不可变）→
+> `public, max-age=31536000, immutable`；HTML（每次部署原地覆盖）→ `no-cache`，
+> 允许缓存但每次必须回源校验；图片图标（文件名手写，同样原地覆盖）→
+> `public, max-age=86400`。仓库改了不等于线上改了（§1.2 就是这么翻的车），
+> 跑完下面这套命令才生效。
+
 ```bash
 # ── 本机（仓库根目录）：把权威配置送到服务器临时目录 ────────────────────
 scp deploy/nginx/waytoai-pro.conf ubuntu@118.25.83.245:/tmp/waytoai-pro.conf
@@ -280,7 +287,7 @@ URL 清单直接从线上 `sitemap.xml` 读取（它由 `src/seo/sitemap.js` 在
 6. [x] 打开站点与 `/design-system.html` 确认页面
 7. [x] 域名 `waytoai.cn` / `www` 已绑 HTTPS
 8. [ ] GitHub Secret `SSH_KNOWN_HOSTS` 已配置（[§2.3](#23-服务器主机公钥放到-github-secretsssh_known_hosts)）——**未配置则 Deploy 必失败**
-9. [x] 线上 vhost 已与 `deploy/nginx/waytoai-pro.conf` 对齐（[§1.1](#11-安装--重装-nginx-配置)）
+9. [ ] 线上 vhost 已与 `deploy/nginx/waytoai-pro.conf` 对齐（[§1.1](#11-安装--重装-nginx-配置)）——**当前不一致**：`/assets/`、HTML、图片三类缓存策略已改，待重装配置
 10. [x] `npm run smoke:deploy` 全绿——**在完成第 9 项之前它一定是红的**
 
 ---

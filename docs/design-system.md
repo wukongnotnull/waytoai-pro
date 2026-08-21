@@ -287,7 +287,7 @@ L1 原语              L2 语义（主题作用域）        L3 组件契约
 
 > `--ls-caps`（`.08em`，用于 uppercase 元数据）**不覆写**。正字距用在中文上是合法的疏排手法，不会造成重叠。
 
-**实现约束**：`:lang(zh)` 与 `:root` 特异性相同（都是 `0,1,0`），所以**必须声明在定义 `--lh-*` 的 `:root` 之后**，否则会被覆盖。`token-parity.test.js` 断言了这个源码顺序。
+**实现约束**：`:lang(zh)` 与 `:root` 特异性相同（都是 `0,1,0`），所以**必须声明在定义 `--lh-*` 的 `:root` 之后**，否则会被覆盖。`src/styles/product-tokens.test.js` 守护这一点：它先把 `product-base.css` 的 `@import` 按声明位置展开，还原成浏览器实际收到的层叠顺序，再断言两件事——`:lang(zh)` 出现在设置 `--lh-tight` 的 `:root` 之后；且**其后不再有任何 `:root` 重新声明 `:lang(zh)` 覆写过的 token**。第二条是后补的：只锚一个 `--lh-*` 挡不住 `--measure-*`，它就被后面的 `:root` 重置回过 `24ch` / `70ch`。上面那组具体数值（`--ls-tight: 0`、`--lh-tight: 1.25`、`--measure-body: 36em` 等）同样由该文件断言。
 
 ### 4.6 繁体字形
 
@@ -608,11 +608,13 @@ html[lang="zh-TW"] {
 
 路径式三语，**不做**浏览器语言自动跳转。Design System Showcase 固定简中，不参与 locale 路由。
 
+目录页一律**无尾斜杠**——`localePath()` 用 `stripTrailingSlash` 收口，canonical、hreflang、`og:url`、`sitemap.xml` 全部指向这一版；带斜杠的形式由 nginx 301 回无斜杠（见 `docs/deploy.md` §1.2，那条 301 曾经反着来，把三语簇拆散了几个月）。
+
 | Locale | 首页 | Chrono Bee |
 |---|---|---|
-| `zh-CN`（默认） | `/` | `/chronobee/` |
-| `zh-TW` | `/zh-TW/` | `/zh-TW/chronobee/` |
-| `en` | `/en/` | `/en/chronobee/` |
+| `zh-CN`（默认） | `/` | `/chronobee` |
+| `zh-TW` | `/zh-TW` | `/zh-TW/chronobee` |
+| `en` | `/en` | `/en/chronobee` |
 
 | 模块 | 职责 |
 |---|---|
