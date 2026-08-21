@@ -132,6 +132,12 @@
     --ls-tight: -0.005em;
     --ls-tighter: -0.02em;
     --ls-caps: 0.08em;
+
+    /* 测字宽的拉丁默认值。必须写在 :lang(zh) 之前——:root 与 :lang(zh) 同特异性，
+       后写的赢。放在下面「间距与节奏」那组 :root 里会把中文覆写整个吃掉。 */
+    --measure-title: 24ch;
+    --measure-body: 70ch;
+    --measure-hero: 40ch;
 }
 
 /* ============================================
@@ -212,11 +218,8 @@ html[lang="zh-TW"] {
     --section-lg: var(--size-14);
     --section-top: var(--size-12);
 
-    /* 布局 */
+    /* 布局 —— --measure-* 在排印那组 :root 里，见那里的顺序说明 */
     --site-margin: clamp(2rem, 1.0816326531rem + 3.9183673469vw, 5rem);
-    --measure-title: 24ch;
-    --measure-body: 70ch;
-    --measure-hero: 40ch;
     --nav-height: 4.25rem;
 }
 

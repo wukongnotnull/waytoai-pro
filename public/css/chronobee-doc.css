@@ -76,6 +76,11 @@
   --ls-tighter: -0.02em;
   --ls-caps: 0.08em;
 
+  /* 测字宽的拉丁默认值；下面 :lang(zh) 换成 em 度量。必须在 :lang(zh) 之前。 */
+  --measure-title: 24ch;
+  --measure-body: 70ch;
+  --measure-hero: 40ch;
+
   /* ---- 间距 ---- */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -88,6 +93,13 @@
   --space-9: clamp(2.5rem, 2.0408163265rem + 1.9591836735vw, 4rem);
   --space-10: clamp(3rem, 2.387755102rem + 2.612244898vw, 5rem);
   --space-11: clamp(3.5rem, 2.7346938776rem + 3.2653061224vw, 6rem);
+
+  /* 组件内间距只允许用这 5 档；vole-landing.css 的按钮图标间距用 --gap-xs */
+  --gap-xs: var(--space-2);
+  --gap-s: var(--space-4);
+  --gap-m: var(--space-5);
+  --gap-l: var(--space-8);
+  --gap-xl: var(--space-9);
 
   --section-sm: clamp(2.5rem, 2.0408163265rem + 1.9591836735vw, 4rem);
   --section-md: clamp(3.5rem, 2.7346938776rem + 3.2653061224vw, 6rem);
@@ -117,7 +129,7 @@
   /* ---- 动效 ---- */
   --dur-base: 0.2s;
   --dur-slow: 0.3s;
-  --dur-reveal: 0.7s;
+  --dur-reveal: 0.8s;
   --ease: ease;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
