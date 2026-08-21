@@ -1,27 +1,13 @@
 import { escapeAttr, escapeHtml } from '../../components/html.js'
 import { localePath } from '../../i18n/paths.js'
-import { renderLangSwitcher } from '../../i18n/lang-switcher.js'
+import { renderProductTopbar } from '../product-topbar.js'
 
-export function renderWukongCodeTopbar({
-  locale,
-  brandHomeLabel,
-  productLabel,
-  langSwitcher,
-}) {
-  const pathname = localePath(locale, '/wukong-code/')
-
-  return `<header class="doc-topbar">
-    <div class="doc-topbar-inner wc-shell">
-      <div class="doc-brand-group">
-        <a class="doc-brand" href="${escapeAttr(localePath(locale, '/'))}">
-          <img class="doc-brand-mark" src="/favicon.svg" width="28" height="28" alt="" aria-hidden="true">
-          ${escapeHtml(brandHomeLabel)}
-        </a>
-        <a class="doc-product" href="${escapeAttr(pathname)}">${escapeHtml(productLabel)}</a>
-      </div>
-      ${renderLangSwitcher({ locale, pathname, labels: langSwitcher })}
-    </div>
-  </header>`
+export function renderWukongCodeTopbar(options) {
+  return renderProductTopbar({
+    ...options,
+    productPath: '/wukong-code/',
+    shellClass: 'wc-shell',
+  })
 }
 
 export function renderWukongCodeFooter({ locale, labels }) {
