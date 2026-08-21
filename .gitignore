@@ -20,6 +20,9 @@ lerna-debug.log*
 # Local brainstorm / companion sessions
 .wukong-code/
 
+# Local design audit captures
+.audit/
+
 # 构建产物
 dist/
 build/
