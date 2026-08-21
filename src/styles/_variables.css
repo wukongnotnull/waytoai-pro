@@ -259,7 +259,12 @@ html[lang="zh-TW"] {
 
    颜色 token 只在主题类里定义，:root 不放颜色。
    挂在 <body> 或任意容器上即可整段换肤。
-   括号内为实测对比度（WCAG 2.1 相对亮度）。
+
+   括号内为实测对比度（WCAG 2.1 相对亮度），一律以「该主题自己的 --background」
+   为底。之前浅色主题那三个数字（17.5 / 6.3 / 3.8）是拿 --swatch-ivory-light
+   #faf9f5 当底算的，但 .theme-light 的底是 --swatch-ivory-medium #f0eee6，
+   实测分别是 15.87 / 5.67 / 3.49。数字本身没造成 WCAG 失败，但把
+   --accent-strong 的余量说宽了 0.3——它离 3.0 的大字号门槛只剩 0.49。
    ============================================ */
 
 /* 浅色（默认） */
@@ -272,8 +277,8 @@ html[lang="zh-TW"] {
     --card-faded: var(--swatch-slate-a10);
     --card-faded-hover: var(--swatch-slate-a20);
 
-    --text: var(--swatch-slate-dark);          /* 17.5:1 */
-    --text-muted: var(--swatch-slate-light);   /*  6.3:1 */
+    --text: var(--swatch-slate-dark);          /* 15.87:1 */
+    --text-muted: var(--swatch-slate-light);   /*  5.67:1 */
 
     --border: var(--swatch-slate-a10);
     --border-hover: var(--swatch-slate-a20);
@@ -282,7 +287,7 @@ html[lang="zh-TW"] {
     --link-hover: var(--swatch-slate-light);
 
     --accent: var(--swatch-clay);              /* 装饰性，不承载文字 */
-    --accent-strong: var(--swatch-accent);     /*  3.8:1 — 仅大字号 */
+    --accent-strong: var(--swatch-accent);     /*  3.49:1 — 仅 ≥24px 或 ≥19px 粗体 */
 
     --button-primary-bg: var(--swatch-slate-dark);
     --button-primary-border: var(--swatch-slate-dark);
@@ -361,8 +366,8 @@ html[lang="zh-TW"] {
     --card-faded: var(--swatch-slate-a10);
     --card-faded-hover: var(--swatch-slate-a20);
 
-    --text: var(--swatch-slate-dark);          /* 13.3:1 */
-    --text-muted: var(--swatch-slate-light);   /*  4.8:1 */
+    --text: var(--swatch-slate-dark);          /* 13.31:1 */
+    --text-muted: var(--swatch-slate-light);   /*  4.76:1 */
 
     --border: var(--swatch-slate-a20);
     --border-hover: var(--swatch-slate-light);
@@ -370,8 +375,13 @@ html[lang="zh-TW"] {
     --link: var(--swatch-slate-dark);
     --link-hover: var(--swatch-slate-light);
 
-    --accent: var(--swatch-accent);
-    --accent-strong: var(--swatch-accent);
+    --accent: var(--swatch-accent);            /* 装饰性，不承载文字 */
+    /* --accent-strong 曾经也指 --swatch-accent，在 oat 底上实测 2.93:1，
+       连大字号的 3.0 门槛都过不去——它比浅色主题的底深，同一个橙撑不住。
+       .theme-clay 早就遇到过同样的问题并给了答案：饱和/深底上放弃换色，
+       强调交给字重与下划线。这里照办。想保留暖色强调就得引入一档更深的
+       原语（约 #9c4526，实测 4.61:1），那是新的品牌色，得由设计定。 */
+    --accent-strong: var(--swatch-slate-dark); /* 13.31:1 */
 
     --button-primary-bg: var(--swatch-slate-dark);
     --button-primary-border: var(--swatch-slate-dark);

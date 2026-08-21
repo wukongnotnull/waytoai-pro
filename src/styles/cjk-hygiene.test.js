@@ -9,7 +9,9 @@ const read = (p) => readFileSync(resolve(here, p), 'utf8')
 const variables = read('_variables.css')
 const components = read('_components.css')
 const sections = read('_sections.css')
-const chronobee = read('../../public/css/chronobee-doc.css')
+// product-base.css no longer restates the token layer; it imports it. The
+// `:lang(zh)` block the product pages get is the one below, inlined by Vite.
+const productBase = read('product/product-base.css')
 
 /**
  * 取出某个选择器名下的声明块内容（同名选择器可能有多个块，全部返回）。
@@ -18,7 +20,7 @@ const chronobee = read('../../public/css/chronobee-doc.css')
  * --measure-* 就是从这个缝里漏的：声明被挪到 :lang(zh) 之后的 :root 里，
  * 中文覆写整个失效，而「文件里有没有 --measure-hero:」这种断言照绿不误。
  *
- * token-parity.test.js 里有个更全的解析器（认 @media 嵌套、拆选择器列表）。
+ * product-tokens.test.js 里有个更全的解析器（认 @media 嵌套、拆选择器列表）。
  * 没有抽成公共模块：vitest 里跨 test 文件 import 会把对方的用例重复注册一遍，
  * 而本仓库也没有 test helper 模块的先例。这里只需要顶层块，够用。
  */
@@ -46,30 +48,32 @@ function declBlocks(css, selector) {
 }
 
 describe('CJK hygiene: spacing & measure', () => {
-  for (const [name, css] of [
-    ['_variables.css', variables],
-    ['chronobee-doc.css', chronobee],
-  ]) {
-    it(`${name} :lang(zh) sets text-spacing-trim / text-autospace / line-break`, () => {
-      const block = css.match(/:lang\(zh\)\s*\{([^}]+)\}/)?.[1] ?? ''
-      expect(block).toMatch(/text-spacing-trim:\s*trim-start/)
-      expect(block).toMatch(/text-autospace:\s*normal/)
-      expect(block).toMatch(/line-break:\s*strict/)
-    })
+  it('_variables.css :lang(zh) sets text-spacing-trim / text-autospace / line-break', () => {
+    const block = variables.match(/:lang\(zh\)\s*\{([^}]+)\}/)?.[1] ?? ''
+    expect(block).toMatch(/text-spacing-trim:\s*trim-start/)
+    expect(block).toMatch(/text-autospace:\s*normal/)
+    expect(block).toMatch(/line-break:\s*strict/)
+  })
 
-    it(`${name} :lang(zh) 用 em 重设测字宽`, () => {
-      const block = css.match(/:lang\(zh\)\s*\{([^}]+)\}/)?.[1] ?? ''
-      expect(block).toMatch(/--measure-title:\s*\d+em/)
-      expect(block).toMatch(/--measure-body:\s*\d+em/)
-      expect(block).toMatch(/--measure-hero:\s*\d+em/)
-    })
-  }
+  it('_variables.css :lang(zh) 用 em 重设测字宽', () => {
+    const block = variables.match(/:lang\(zh\)\s*\{([^}]+)\}/)?.[1] ?? ''
+    expect(block).toMatch(/--measure-title:\s*\d+em/)
+    expect(block).toMatch(/--measure-body:\s*\d+em/)
+    expect(block).toMatch(/--measure-hero:\s*\d+em/)
+  })
+
+  it('产品页也能拿到这些覆写——product-base.css 引入的正是同一份', () => {
+    // 以前这里对 chronobee-doc.css 重跑一遍同样的断言，因为那是手抄的第二份。
+    // 现在只需要证明它没有另起炉灶。
+    expect(productBase).toMatch(/@import\s+['"]\.\.\/_variables\.css['"]\s*;/)
+    expect(productBase, '不许再抄一份 :lang(zh)').not.toMatch(/:lang\(zh\)\s*\{/)
+  })
 
   it(':root 声明三个 --measure-* 的拉丁默认值，不再用硬编码 ch 当 hero 测字宽', () => {
     // 旧写法是 expect(variables).toMatch(/--measure-hero:\s*/)——整文件子串匹配，
     // 声明挪去 .theme-light、挪进 :lang(zh)、甚至只剩注释都照绿。
     // 上面那条查 :lang(zh) 里的 em 覆写，这条查 :root 里的 ch 默认值，两边成对。
-    // 「:root 的声明必须排在 :lang(zh) 之前」由 token-parity.test.js 的顺序断言守。
+    // 「:root 的声明必须排在 :lang(zh) 之前」由 product-tokens.test.js 的顺序断言守。
     const roots = declBlocks(variables, ':root')
     expect(roots.length, '_variables.css 应有 :root 块').toBeGreaterThan(0)
 
