@@ -2,11 +2,13 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { applyMarkdown, continueList, toggleTodo } from './markdown-format.js'
+import { renderMarkdownPreview } from './markdown-preview.js'
 import {
   activeNote,
   applyToActive,
   createNote,
   createNotebook,
+  hydrateNotebook,
   selectNote,
   tabs,
   updateActiveBody,
@@ -21,6 +23,15 @@ import {
 } from './overlay-policy.js'
 
 export const HOVER_EXIT_GRACE_MS = 180
+export const TOUR_START_MS = 1600
+export const TOUR_NOTCH_MS = 1500
+export const TOUR_TAB_MS = 1800
+export const TOUR_AIM_MS = 800
+export const TOUR_ADD_MS = 1300
+export const TOUR_TYPE_MS = 110
+export const TOUR_TYPE_HOLD_MS = 2200
+export const TOUR_LEAVE_MS = 1500
+export const TOUR_TYPE_TEXT = '# 悬停即开\n本地 Markdown，不用账号。'
 
 function toolIcon(d) {
   return `<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="${d}"></path></svg>`
@@ -68,13 +79,15 @@ export function initQnotoHeroDemo(root = document) {
   const hotzone = demo.querySelector('[data-qn-hotzone]')
   const panel = demo.querySelector('[data-qn-panel]')
   const editor = demo.querySelector('[data-qn-editor]')
+  const preview = demo.querySelector('[data-qn-preview]')
   const placeholder = demo.querySelector('[data-qn-placeholder]')
   const dotsHost = demo.querySelector('[data-qn-dots]')
   const seedNode = demo.querySelector('[data-qn-seed]')
+  const typeNode = demo.querySelector('[data-qn-type]')
   const media = root.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)')
   const reduce = Boolean(media?.matches)
   const policy = createOverlayPolicy({ trigger: demo.dataset.trigger || 'hover' })
-  const book = createNotebook((() => {
+  const seedNotes = (() => {
     try {
       const parsed = JSON.parse(seedNode?.textContent || '[]')
       if (Array.isArray(parsed) && parsed.length) return parsed
@@ -82,15 +95,37 @@ export function initQnotoHeroDemo(root = document) {
       /* seed stays empty */
     }
     return [{ body: '' }]
-  })())
-  const TOUR_START_MS = 900
+  })()
+  const typeText = (typeNode?.textContent || TOUR_TYPE_TEXT).replace(/^\n|\n$/g, '')
+  const book = createNotebook(seedNotes)
   const view = root.defaultView
   let exitTimer = 0
   let tourTimer = 0
-  let tourStep = 0
+  let tourPhase = 'notch-aim'
+  let tourTab = 0
+  let typeAt = 0
   let userTookOver = false
   let pageHidden = false
   let offScreen = false
+
+  function pinCursor(el) {
+    const layer = demo.querySelector('.qn-demo-cursor-layer')
+    const host = layer?.parentElement
+    if (!layer) return
+    layer.style.transform = ''
+    if (!el || !host) return
+    const er = el.getBoundingClientRect()
+    const hr = host.getBoundingClientRect()
+    if (!er.width || !hr.width || !hr.height) return
+    const x = ((er.left + er.width * 0.3 - hr.left) / hr.width) * 100 - 50
+    const y = ((er.top + er.height * 0.4 - hr.top) / hr.height) * 100 - 2
+    layer.style.transform = `translate3d(${x}%, ${y}%, 0)`
+  }
+
+  function setAim(aim, el) {
+    demo.dataset.qnAim = aim
+    pinCursor(el)
+  }
 
   function stopTour() {
     userTookOver = true
@@ -112,8 +147,14 @@ export function initQnotoHeroDemo(root = document) {
     }
     delete demo.dataset.qnIdle
     if (touring()) {
-      clearTimeout(tourTimer)
-      tourTimer = setTimeout(runTour, TOUR_START_MS)
+      hydrateNotebook(book, seedNotes)
+      mouseExitedPanelAndHotzone(policy)
+      tourPhase = 'notch-aim'
+      typeAt = 0
+      tourTab = 0
+      setAim('rest')
+      syncNotebook()
+      scheduleTour(TOUR_START_MS)
     }
   }
 
@@ -127,19 +168,100 @@ export function initQnotoHeroDemo(root = document) {
     syncIdle()
   }
 
+  function scheduleTour(ms) {
+    clearTimeout(tourTimer)
+    tourTimer = setTimeout(runTour, ms)
+  }
+
   function runTour() {
     if (!touring() || pageHidden || offScreen) return
-    tourStep = (tourStep + 1) % 4
-    if (tourStep === 1) {
+    if (tourPhase === 'notch-aim') {
+      setAim('notch', hotzone)
+      syncNotebook()
+      tourPhase = 'notch-open'
+      scheduleTour(TOUR_AIM_MS)
+      return
+    }
+    if (tourPhase === 'notch-open') {
       mouseEnteredHotzone(policy)
       if (book.notes[0]) selectNote(book, book.notes[0].id)
-    } else if (tourStep === 2) {
-      if (book.notes[1]) selectNote(book, book.notes[1].id)
-    } else if (tourStep === 3) {
-      mouseExitedPanelAndHotzone(policy)
+      syncNotebook()
+      tourPhase = 'tab-aim'
+      tourTab = 0
+      scheduleTour(TOUR_NOTCH_MS)
+      return
     }
+    if (tourPhase === 'tab-aim') {
+      setAim(`dot-${tourTab}`)
+      syncNotebook()
+      pinCursor(dotsHost?.children[tourTab])
+      tourPhase = 'tab-click'
+      scheduleTour(TOUR_AIM_MS)
+      return
+    }
+    if (tourPhase === 'tab-click') {
+      const note = book.notes[tourTab]
+      if (note) selectNote(book, note.id)
+      setAim('read')
+      syncNotebook()
+      pinCursor(preview || editor)
+      tourTab += 1
+      if (tourTab < seedNotes.length) {
+        tourPhase = 'tab-aim'
+        scheduleTour(TOUR_TAB_MS)
+        return
+      }
+      tourPhase = 'add-aim'
+      scheduleTour(TOUR_TAB_MS)
+      return
+    }
+    if (tourPhase === 'add-aim') {
+      const add = demo.querySelector('[data-qn-add]')
+      setAim('add', add)
+      syncNotebook()
+      pinCursor(add)
+      tourPhase = 'add-click'
+      scheduleTour(TOUR_AIM_MS)
+      return
+    }
+    if (tourPhase === 'add-click') {
+      createNote(book)
+      syncNotebook()
+      tourPhase = 'type'
+      typeAt = -1
+      scheduleTour(TOUR_ADD_MS)
+      return
+    }
+    if (tourPhase === 'type') {
+      setAim('type')
+      if (typeAt < 0) {
+        typeAt = 0
+        syncNotebook()
+        scheduleTour(TOUR_TYPE_MS)
+        return
+      }
+      if (typeAt < typeText.length) {
+        typeAt += 1
+        updateActiveBody(book, typeText.slice(0, typeAt))
+        syncNotebook()
+        scheduleTour(typeAt < typeText.length ? TOUR_TYPE_MS : TOUR_TYPE_HOLD_MS)
+        return
+      }
+      tourPhase = 'leave-aim'
+    }
+    if (tourPhase === 'leave-aim') {
+      setAim('leave')
+      syncNotebook()
+      tourPhase = 'leave-close'
+      scheduleTour(TOUR_AIM_MS)
+      return
+    }
+    setAim('leave')
+    mouseExitedPanelAndHotzone(policy)
+    hydrateNotebook(book, seedNotes)
     syncNotebook()
-    tourTimer = setTimeout(runTour, tourStep === 0 ? 1100 : 1600)
+    tourPhase = 'notch-aim'
+    scheduleTour(TOUR_LEAVE_MS)
   }
 
   function editorSelection() {
@@ -162,13 +284,20 @@ export function initQnotoHeroDemo(root = document) {
 
   function syncNotebook() {
     const note = activeNote(book)
+    const editing = demo.dataset.qnAim === 'type'
+    const previewing = touring() && !editing && Boolean(note?.body)
     if (editor && note) {
+      editor.hidden = previewing
       editor.value = note.body
       const caret = Math.min(Math.max(note.caret, 0), note.body.length)
       editor.selectionStart = caret
       editor.selectionEnd = caret
     }
-    if (placeholder) placeholder.hidden = Boolean(note && note.body)
+    if (preview) {
+      preview.hidden = !previewing
+      preview.innerHTML = previewing ? renderMarkdownPreview(note.body) : ''
+    }
+    if (placeholder) placeholder.hidden = Boolean(note && note.body) || previewing
     renderDots()
     syncOpen()
   }
@@ -286,9 +415,10 @@ export function initQnotoHeroDemo(root = document) {
   watcher?.observe(demo)
 
   if (reduce) requestExpand(policy)
+  setAim('rest')
   syncNotebook()
   if (touring()) {
-    tourTimer = setTimeout(runTour, TOUR_START_MS)
+    scheduleTour(TOUR_START_MS)
   }
 
   return () => {
@@ -327,8 +457,18 @@ export function renderQnotoHeroDemoScript() {
   const code = [
     browserSource('overlay-policy.js'),
     browserSource('markdown-format.js'),
+    browserSource('markdown-preview.js'),
     browserSource('notebook.js'),
     `const HOVER_EXIT_GRACE_MS = ${HOVER_EXIT_GRACE_MS}`,
+    `const TOUR_START_MS = ${TOUR_START_MS}`,
+    `const TOUR_NOTCH_MS = ${TOUR_NOTCH_MS}`,
+    `const TOUR_TAB_MS = ${TOUR_TAB_MS}`,
+    `const TOUR_AIM_MS = ${TOUR_AIM_MS}`,
+    `const TOUR_ADD_MS = ${TOUR_ADD_MS}`,
+    `const TOUR_TYPE_MS = ${TOUR_TYPE_MS}`,
+    `const TOUR_TYPE_HOLD_MS = ${TOUR_TYPE_HOLD_MS}`,
+    `const TOUR_LEAVE_MS = ${TOUR_LEAVE_MS}`,
+    `const TOUR_TYPE_TEXT = ${JSON.stringify(TOUR_TYPE_TEXT)}`,
     initQnotoHeroDemoSource(),
     'initQnotoHeroDemo(document);',
   ].join('\n')

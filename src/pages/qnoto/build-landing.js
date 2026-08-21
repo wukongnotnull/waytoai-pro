@@ -141,7 +141,7 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
       </div>
 
       <div class="cb-shell">
-        <aside class="qn-hero-demo" data-qn-demo data-qn-tour data-open="false" data-trigger="hover" aria-label="${escapeAttr(t.heroDemo.aria)}">
+        <aside class="qn-hero-demo" data-qn-demo data-qn-tour data-qn-aim="rest" data-open="false" data-trigger="hover" aria-label="${escapeAttr(t.heroDemo.aria)}">
           <div class="qn-demo-mac">
             <img class="qn-demo-photo" src="/images/qnoto/hero-macbook.jpg" width="1024" height="620" alt="">
             <div class="qn-demo-lcd">
@@ -169,6 +169,7 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
                     <button type="button" class="qn-demo-add" data-qn-add aria-label="${escapeAttr(t.heroDemo.addNote)}">+</button>
                   </div>
                   <label class="qn-demo-editor">
+                    <div class="qn-demo-preview" data-qn-preview hidden></div>
                     <textarea data-qn-editor spellcheck="false" rows="6"></textarea>
                     <span class="qn-demo-placeholder" data-qn-placeholder>${escapeHtml(t.heroDemo.startTyping)}</span>
                   </label>
@@ -186,6 +187,7 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
             </div>
           </div>
           <script type="application/json" data-qn-seed>${demoSeed}</script>
+          <script type="text/plain" data-qn-type>${escapeHtml(t.heroDemo.tourType)}</script>
         </aside>
       </div>
 

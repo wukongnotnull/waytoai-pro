@@ -1,6 +1,18 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { initQnotoHeroDemo, renderQnotoHeroDemoScript } from './hero-demo.js'
+import {
+  TOUR_ADD_MS,
+  TOUR_AIM_MS,
+  TOUR_LEAVE_MS,
+  TOUR_NOTCH_MS,
+  TOUR_START_MS,
+  TOUR_TAB_MS,
+  TOUR_TYPE_HOLD_MS,
+  TOUR_TYPE_MS,
+  TOUR_TYPE_TEXT,
+  initQnotoHeroDemo,
+  renderQnotoHeroDemoScript,
+} from './hero-demo.js'
 
 const DEMO_HTML = `<aside class="qn-hero-demo" data-qn-demo data-open="false" data-trigger="hover">
   <div class="qn-demo-mac">
@@ -10,6 +22,7 @@ const DEMO_HTML = `<aside class="qn-hero-demo" data-qn-demo data-open="false" da
       <div data-qn-panel aria-hidden="true">
         <div data-qn-dots></div>
         <button type="button" data-qn-add>+</button>
+        <div data-qn-preview></div>
         <textarea data-qn-editor></textarea>
         <span data-qn-placeholder>开始输入…</span>
         <button type="button" data-qn-md="heading1">H1</button>
@@ -100,7 +113,10 @@ describe('initQnotoHeroDemo', () => {
 
     setVisibility('visible')
     expect(demo.dataset.qnIdle).toBeUndefined()
-    vi.advanceTimersByTime(1000)
+    vi.advanceTimersByTime(TOUR_START_MS)
+    expect(demo.dataset.qnAim).toBe('notch')
+    expect(demo.dataset.open).toBe('false')
+    vi.advanceTimersByTime(TOUR_AIM_MS)
     expect(demo.dataset.open).toBe('true')
   })
 
@@ -115,6 +131,86 @@ describe('initQnotoHeroDemo', () => {
     expect(script).not.toMatch(/__vite_ssr/)
     expect(script).toContain('HOVER_EXIT_GRACE_MS')
     expect(() => new Function(script)).not.toThrow()
+  })
+
+  it('tour rests, opens the notch, previews rendered tabs, types a new note, then leaves', () => {
+    vi.useFakeTimers()
+    document.body.innerHTML = TOUR_HTML.replace(
+      '[{"body":"想到什么，马上写下来。"},{"body":"- [ ] 买咖啡"}]',
+      '[{"body":"# 随手记"},{"body":"- [ ] 买咖啡"},{"body":"**停笔即存**"}]'
+    )
+    const demo = document.querySelector('[data-qn-demo]')
+    const preview = document.querySelector('[data-qn-preview]')
+    const editor = document.querySelector('[data-qn-editor]')
+    initQnotoHeroDemo(document)
+
+    expect(demo.dataset.qnAim).toBe('rest')
+    expect(demo.dataset.open).toBe('false')
+
+    vi.advanceTimersByTime(TOUR_START_MS)
+    expect(demo.dataset.qnAim).toBe('notch')
+    expect(demo.dataset.open).toBe('false')
+
+    vi.advanceTimersByTime(TOUR_AIM_MS)
+    expect(demo.dataset.qnAim).toBe('notch')
+    expect(demo.dataset.open).toBe('true')
+
+    vi.advanceTimersByTime(TOUR_NOTCH_MS)
+    expect(demo.dataset.qnAim).toBe('dot-0')
+    expect(preview.hidden).toBe(false)
+    expect(preview.innerHTML).toContain('qn-md-h1')
+    expect(preview.textContent).toContain('随手记')
+    expect(preview.innerHTML).not.toContain('# 随手记')
+
+    vi.advanceTimersByTime(TOUR_AIM_MS)
+    vi.advanceTimersByTime(TOUR_TAB_MS)
+    expect(demo.dataset.qnAim).toBe('dot-1')
+    expect(preview.textContent).toContain('随手记')
+    expect(preview.textContent).not.toContain('买咖啡')
+
+    vi.advanceTimersByTime(TOUR_AIM_MS)
+    expect(preview.innerHTML).toContain('qn-md-todo')
+    expect(preview.textContent).toContain('买咖啡')
+    expect(preview.innerHTML).not.toContain('- [ ]')
+    expect(demo.dataset.qnAim).toBe('read')
+
+    vi.advanceTimersByTime(TOUR_TAB_MS)
+    expect(demo.dataset.qnAim).toBe('dot-2')
+    expect(preview.textContent).toContain('买咖啡')
+    expect(preview.innerHTML).not.toContain('停笔即存')
+
+    vi.advanceTimersByTime(TOUR_AIM_MS)
+    expect(preview.innerHTML).toContain('<strong>停笔即存</strong>')
+    expect(demo.dataset.qnAim).toBe('read')
+
+    vi.advanceTimersByTime(TOUR_TAB_MS)
+    expect(demo.dataset.qnAim).toBe('add')
+    expect(demo.querySelectorAll('[data-qn-dot]')).toHaveLength(3)
+
+    vi.advanceTimersByTime(TOUR_AIM_MS)
+    expect(demo.querySelectorAll('[data-qn-dot]')).toHaveLength(4)
+    expect(editor.hidden).toBe(false)
+    expect(editor.value).toBe('')
+
+    vi.advanceTimersByTime(TOUR_ADD_MS)
+    expect(demo.dataset.qnAim).toBe('type')
+    vi.advanceTimersByTime(TOUR_TYPE_MS * TOUR_TYPE_TEXT.length)
+    expect(editor.value).toBe(TOUR_TYPE_TEXT)
+    expect(editor.value).not.toMatch(/qnote/i)
+
+    vi.advanceTimersByTime(TOUR_TYPE_MS)
+    expect(demo.dataset.qnAim).toBe('type')
+    expect(demo.dataset.open).toBe('true')
+
+    vi.advanceTimersByTime(TOUR_TYPE_HOLD_MS)
+    expect(demo.dataset.qnAim).toBe('leave')
+    expect(demo.dataset.open).toBe('true')
+    expect(demo.querySelectorAll('[data-qn-dot]')).toHaveLength(4)
+
+    vi.advanceTimersByTime(TOUR_AIM_MS)
+    expect(demo.dataset.qnAim).toBe('leave')
+    expect(demo.dataset.open).toBe('false')
+    expect(demo.querySelectorAll('[data-qn-dot]')).toHaveLength(3)
   })
 
   it('evaluating the inline script expands on overlay mouseenter', () => {

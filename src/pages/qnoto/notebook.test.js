@@ -4,6 +4,7 @@ import {
   applyToActive,
   createNote,
   createNotebook,
+  hydrateNotebook,
   selectNote,
   tabs,
   updateActiveBody,
@@ -32,5 +33,14 @@ describe('notebook', () => {
     expect(book.notes[1].body).toBe('# - [ ] 买咖啡')
     updateActiveBody(book, '买咖啡', 3)
     expect(tabs(book)[1].title).toBe('买咖啡')
+  })
+
+  it('hydrates back to the seed so a tour loop does not keep extra tabs', () => {
+    const book = createNotebook([{ body: 'a' }, { body: 'b' }])
+    createNote(book)
+    hydrateNotebook(book, [{ body: 'a' }, { body: 'b' }])
+    expect(book.notes).toHaveLength(2)
+    expect(book.notes.map((note) => note.body)).toEqual(['a', 'b'])
+    expect(book.activeId).toBe(book.notes[0].id)
   })
 })

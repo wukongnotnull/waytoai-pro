@@ -101,6 +101,7 @@ describe('buildQnotoLanding', () => {
     expect(hero).toContain('qn-demo-panel')
     expect(hero).toContain('data-qn-add')
     expect(hero).toContain('data-qn-editor')
+    expect(hero).toContain('data-qn-preview')
     expect(hero).toContain('开始输入…')
     expect(hero).toContain('data-qn-md="heading1"')
     expect(hero).toContain('data-qn-md="todo"')
@@ -175,7 +176,29 @@ describe('buildQnotoLanding', () => {
       /\.qn-demo-cursor-layer\s*\{[^}]*transform:\s*translate3d/
     )
     expect(qnotoLandingCss).toMatch(
-      /\[data-open='true'\]\s+\.qn-demo-cursor-layer\s*\{[^}]*transform:\s*translate3d\(0/
+      /\[data-qn-aim='notch'\]\s+\.qn-demo-cursor-layer\s*\{[^}]*transform:\s*translate3d\(0/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\[data-qn-aim='dot-0'\]\s+\.qn-demo-cursor-layer\s*\{[^}]*transform:\s*translate3d/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\[data-qn-aim='dot-1'\]\s+\.qn-demo-cursor-layer\s*\{[^}]*transform:\s*translate3d/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\[data-qn-aim='dot-2'\]\s+\.qn-demo-cursor-layer\s*\{[^}]*transform:\s*translate3d/
+    )
+    const dotX = [...qnotoLandingCss.matchAll(
+      /\[data-qn-aim='dot-(\d)'\]\s+\.qn-demo-cursor-layer\s*\{[^}]*translate3d\(([^,]+)/g
+    )].map((match) => match[2].trim())
+    expect(new Set(dotX).size).toBe(3)
+    expect(qnotoLandingCss).toMatch(
+      /\[data-qn-aim='add'\]\s+\.qn-demo-cursor-layer\s*\{[^}]*transform:\s*translate3d/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\[data-qn-aim='leave'\]\s+\.qn-demo-cursor-layer\s*\{[^}]*transform:\s*translate3d/
+    )
+    expect(qnotoLandingCss).not.toMatch(
+      /\[data-qn-aim='leave'\][^,{]*\[data-qn-aim='rest'\]/
     )
   })
 
@@ -188,6 +211,22 @@ describe('buildQnotoLanding', () => {
     expect(qnotoLandingCss).toMatch(
       /\.qn-demo-editor textarea\s*\{[^}]*font-size:\s*12px/
     )
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-editor textarea\s*\{[^}]*font-family:\s*'PingFang SC',\s*Helvetica/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-preview\s*\{[^}]*font-family:\s*'PingFang SC',\s*Helvetica/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-preview\s*\{[^}]*font-size:\s*12px/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-placeholder\s*\{[^}]*font-size:\s*12px/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-preview\s+\S+\s*\{[^}]*font-family:\s*inherit/
+    )
+    expect(qnotoLandingCss).not.toMatch(/\.qn-md-h[123]\s*\{[^}]*font-size:\s*1[35]px/)
     expect(qnotoLandingCss).toMatch(/\.qn-demo-toolbar\s*\{[^}]*flex-wrap:\s*nowrap/)
     expect(qnotoLandingCss).toMatch(
       /\.qn-demo-toolbar\s*\{[^}]*font-family:\s*-apple-system/

@@ -30,10 +30,11 @@ export const qnotoLanding = {
     click: 'Click',
     osMenu: ['Finder', 'File', 'Edit', 'View', 'Go', 'Window', 'Help'],
     osTime: '23:27',
+    tourType: '# Hover to open\nMarkdown stays on this Mac. No account.',
     notes: [
-      { label: 'Spark', body: 'Think it. Write it.' },
+      { label: 'Spark', body: '# Think it. Write it.' },
       { label: 'To-do', body: '- [ ] Buy coffee\n- [ ] Save the link' },
-      { label: 'Meeting', body: 'It saves when you pause. Still there after quit.' },
+      { label: 'Meeting', body: '**It saves when you pause.** Still there after quit.' },
     ],
   },
   actions: {

@@ -29,10 +29,11 @@ export const qnotoLanding = {
     click: '點擊',
     osMenu: ['訪達', '檔案', '編輯', '顯示', '前往', '視窗', '說明'],
     osTime: '23:27',
+    tourType: '# 懸停即開\n本地 Markdown，不用帳號。',
     notes: [
-      { label: '閃念', body: '想到什麼，馬上寫下來。' },
+      { label: '閃念', body: '# 想到什麼，馬上寫下來。' },
       { label: '待辦', body: '- [ ] 買咖啡\n- [ ] 把連結存下來' },
-      { label: '會議', body: '停筆即存。退出也不丟。' },
+      { label: '會議', body: '**停筆即存。** 退出也不丟。' },
     ],
   },
   actions: {

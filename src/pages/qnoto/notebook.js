@@ -14,6 +14,14 @@ export function createNotebook(seed = []) {
   }
 }
 
+export function hydrateNotebook(book, seed = []) {
+  const next = createNotebook(seed)
+  book.notes = next.notes
+  book.activeId = next.activeId
+  book.nextId = next.nextId
+  return book
+}
+
 function active(book) {
   return book.notes.find((note) => note.id === book.activeId) ?? null
 }
