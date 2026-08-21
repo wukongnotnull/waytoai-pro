@@ -44,6 +44,7 @@
   width: 80.1%;
   height: 86%;
   overflow: hidden;
+  border-radius: 0.85rem 0.85rem 0.22rem 0.22rem;
 }
 
 .qn-demo-wallpaper {
@@ -62,27 +63,35 @@
   z-index: 3;
   display: flex;
   align-items: center;
-  gap: 0.65em;
+  gap: 0.55em;
   height: 4.2%;
   min-height: 1.1rem;
-  padding: 0 0.75em;
-  background: #1c1c1e;
+  padding: 0 0.85em;
+  background: rgb(8 28 48 / 0.28);
   font-family: -apple-system, 'PingFang SC', sans-serif;
   font-size: clamp(0.52rem, 1.3vw, 0.7rem);
   font-weight: 500;
-  color: rgb(255 255 255 / 0.92);
+  color: rgb(255 255 255 / 0.94);
 }
 
 .qn-demo-os-apple {
+  flex-shrink: 0;
   width: 0.72em;
-  height: 0.72em;
-  background: #fff;
-  border-radius: 40% 40% 45% 45%;
+  height: 0.86em;
 }
 
 .qn-demo-os-status {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
   margin-left: auto;
   font-variant-numeric: tabular-nums;
+}
+
+.qn-demo-os-wifi {
+  display: block;
+  width: 0.95em;
+  height: 0.95em;
 }
 
 .qn-demo-hw-notch {
@@ -90,22 +99,35 @@
   top: 0;
   left: 50%;
   z-index: 5;
-  width: 22%;
-  height: 4.2%;
-  min-height: 1.1rem;
+  width: 12%;
+  height: 3.6%;
+  min-height: 0.95rem;
   background: #050506;
-  border-radius: 0 0 0.65rem 0.65rem;
+  border-radius: 0 0 0.55rem 0.55rem;
   transform: translateX(-50%);
   pointer-events: none;
 }
 
-.qn-demo-hw-notch::after {
+.qn-demo-camera {
   position: absolute;
-  top: 42%;
+  top: 48%;
   left: 50%;
-  width: 0.28rem;
-  height: 0.28rem;
-  background: #2a2a2c;
+  z-index: 1;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: #121214;
+  border: 1px solid #5a5a60;
+  border-radius: var(--radius-round);
+  transform: translate(-50%, -50%);
+}
+
+.qn-demo-camera::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.22rem;
+  height: 0.22rem;
+  background: #0a0a0c;
   border-radius: var(--radius-round);
   transform: translate(-50%, -50%);
   content: '';
@@ -116,7 +138,7 @@
   top: 0;
   left: 50%;
   z-index: 4;
-  width: 22%;
+  width: 12%;
   height: 4.4%;
   min-height: 1.1rem;
   overflow: hidden;
@@ -291,63 +313,48 @@
   margin-left: auto;
 }
 
-.qn-demo-cursor {
+/* 假光标挂在一层铺满屏幕的容器上，位移按容器百分比走 transform，
+   这样巡演只在合成层动，不触发 layout。 */
+.qn-demo-cursor-layer {
   position: absolute;
-  top: 42%;
-  left: 64%;
+  inset: 0;
   z-index: 6;
-  width: 1.5rem;
-  height: 1.5rem;
-  overflow: visible;
   opacity: 0;
+  transform: translate3d(14%, 40%, 0);
   pointer-events: none;
 }
 
-.qn-hero-demo[data-qn-tour] .qn-demo-cursor {
+.qn-hero-demo[data-qn-tour] .qn-demo-cursor-layer {
   opacity: 1;
 }
 
-.qn-hero-demo[data-open='true'] .qn-demo-cursor {
-  top: 8%;
+.qn-hero-demo[data-open='true'] .qn-demo-cursor-layer {
+  transform: translate3d(0, 0, 0);
+}
+
+.qn-demo-cursor {
+  position: absolute;
+  top: 2%;
   left: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  overflow: visible;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .qn-demo-overlay,
   .qn-demo-notch,
-  .qn-demo-panel,
-  .qn-demo-cursor {
+  .qn-demo-panel {
     transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
       height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
       opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
       background-color 0.16s var(--ease),
       border-radius 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .qn-hero-demo[data-qn-tour] .qn-demo-cursor {
-    animation: qn-demo-cursor 6.4s var(--ease) infinite;
-  }
-}
-
-@keyframes qn-demo-cursor {
-  0%,
-  12% {
-    top: 42%;
-    left: 64%;
-  }
-
-  28%,
-  72% {
-    top: 2%;
-    left: 50%;
-  }
-
-  88%,
-  100% {
-    top: 42%;
-    left: 64%;
+  .qn-demo-cursor-layer {
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.28s var(--ease);
   }
 }
 

@@ -27,7 +27,7 @@ export const qnotoLanding = {
     startTyping: '开始输入…',
     hover: '悬停',
     click: '点击',
-    osMenu: ['访达', '文件', '编辑', '显示', '窗口', '帮助'],
+    osMenu: ['访达', '文件', '编辑', '显示', '前往', '窗口', '帮助'],
     osTime: '23:27',
     notes: [
       { label: '闪念', body: '想到什么，马上写下来。' },

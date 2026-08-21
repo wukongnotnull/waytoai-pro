@@ -141,6 +141,44 @@ describe('buildQnotoLanding', () => {
     )
   })
 
+  it('keeps a rounded laptop lid and a visible camera in the notch', () => {
+    const html = buildQnotoLanding('zh-CN')
+    const hero = html.match(/<section class="cb-hero"[\s\S]*?<\/section>/)?.[0] ?? ''
+    expect(hero).toContain('qn-demo-camera')
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-lcd\s*\{[^}]*border-radius:/)
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-camera\s*\{[^}]*border-radius:\s*var\(--radius-round\)/
+    )
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-camera\s*\{[^}]*width:\s*0\.[5-9]/)
+  })
+
+  it('menu bar is translucent with a compact notch, wifi and time only', () => {
+    const html = buildQnotoLanding('zh-CN')
+    const hero = html.match(/<section class="cb-hero"[\s\S]*?<\/section>/)?.[0] ?? ''
+    const osbar = hero.match(/<div class="qn-demo-osbar"[\s\S]*?<\/div>/)?.[0] ?? ''
+    const notchBlock = qnotoLandingCss.match(/\.qn-demo-hw-notch\s*\{([^}]+)\}/)?.[1] ?? ''
+    expect(hero).toContain('前往')
+    expect(osbar).toContain('qn-demo-os-wifi')
+    expect(osbar).toContain('qn-demo-os-time')
+    expect(osbar).not.toMatch(/80%/)
+    expect(osbar).not.toContain('qn-demo-os-battery')
+    expect(qnotoLandingCss).not.toMatch(/\.qn-demo-osbar\s*\{[^}]*background:\s*#1c1c1e/)
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-osbar\s*\{[^}]*background:\s*rgb\(/)
+    expect(notchBlock.match(/width:\s*([^;]+)/)?.[1]?.trim()).toBe('12%')
+  })
+
+  it('demo idles on the compositor: no endless keyframes, no layout transitions', () => {
+    expect(qnotoLandingCss).not.toMatch(/@keyframes qn-demo-cursor/)
+    expect(qnotoLandingCss).not.toMatch(/animation:[^;]*infinite/)
+    expect(qnotoLandingCss).not.toMatch(/transition:[^;]*\b(top|left)\s+0\.28s/)
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-cursor-layer\s*\{[^}]*transform:\s*translate3d/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\[data-open='true'\]\s+\.qn-demo-cursor-layer\s*\{[^}]*transform:\s*translate3d\(0/
+    )
+  })
+
   it('overlay type matches the Mac note: system face, 12px body, single-row toolbar', () => {
     const html = buildQnotoLanding('zh-CN')
     const hero = html.match(/<section class="cb-hero"[\s\S]*?<\/section>/)?.[0] ?? ''

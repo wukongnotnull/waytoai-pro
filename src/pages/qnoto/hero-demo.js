@@ -83,10 +83,14 @@ export function initQnotoHeroDemo(root = document) {
     }
     return [{ body: '' }]
   })())
+  const TOUR_START_MS = 900
+  const view = root.defaultView
   let exitTimer = 0
   let tourTimer = 0
   let tourStep = 0
   let userTookOver = false
+  let pageHidden = false
+  let offScreen = false
 
   function stopTour() {
     userTookOver = true
@@ -94,8 +98,37 @@ export function initQnotoHeroDemo(root = document) {
     demo.removeAttribute('data-qn-tour')
   }
 
+  function touring() {
+    return demo.hasAttribute('data-qn-tour') && !userTookOver && !reduce
+  }
+
+  // 巡演只在可见时烧 CPU：标签页切走或滚出视口就停表。
+  function syncIdle() {
+    const idle = pageHidden || offScreen
+    if (idle) {
+      demo.dataset.qnIdle = 'true'
+      clearTimeout(tourTimer)
+      return
+    }
+    delete demo.dataset.qnIdle
+    if (touring()) {
+      clearTimeout(tourTimer)
+      tourTimer = setTimeout(runTour, TOUR_START_MS)
+    }
+  }
+
+  function onVisibility() {
+    pageHidden = root.visibilityState === 'hidden'
+    syncIdle()
+  }
+
+  function onIntersect(entries) {
+    offScreen = !entries.some((entry) => entry.isIntersecting)
+    syncIdle()
+  }
+
   function runTour() {
-    if (userTookOver || reduce || !demo.hasAttribute('data-qn-tour')) return
+    if (!touring() || pageHidden || offScreen) return
     tourStep = (tourStep + 1) % 4
     if (tourStep === 1) {
       mouseEnteredHotzone(policy)
@@ -246,15 +279,23 @@ export function initQnotoHeroDemo(root = document) {
   editor?.addEventListener('keydown', onEditorKeydown)
   editor?.addEventListener('click', onEditorClick)
 
+  root.addEventListener('visibilitychange', onVisibility)
+  const watcher = view?.IntersectionObserver
+    ? new view.IntersectionObserver(onIntersect, { threshold: 0 })
+    : null
+  watcher?.observe(demo)
+
   if (reduce) requestExpand(policy)
   syncNotebook()
-  if (demo.hasAttribute('data-qn-tour') && !reduce) {
-    tourTimer = setTimeout(runTour, 900)
+  if (touring()) {
+    tourTimer = setTimeout(runTour, TOUR_START_MS)
   }
 
   return () => {
     stopTour()
     clearTimeout(exitTimer)
+    root.removeEventListener('visibilitychange', onVisibility)
+    watcher?.disconnect()
     overlay?.removeEventListener('mouseenter', onOverlayEnter)
     overlay?.removeEventListener('mouseleave', onOverlayLeave)
     demo.removeEventListener('click', onClick)

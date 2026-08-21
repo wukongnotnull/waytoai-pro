@@ -21,9 +21,20 @@ const DEMO_HTML = `<aside class="qn-hero-demo" data-qn-demo data-open="false" da
   <script type="application/json" data-qn-seed>[{"body":"想到什么，马上写下来。"},{"body":"- [ ] 买咖啡"}]</script>
 </aside>`
 
+const TOUR_HTML = DEMO_HTML.replace('data-qn-demo', 'data-qn-demo data-qn-tour')
+
+function setVisibility(state) {
+  Object.defineProperty(document, 'visibilityState', {
+    value: state,
+    configurable: true,
+  })
+  document.dispatchEvent(new Event('visibilitychange'))
+}
+
 afterEach(() => {
   vi.useRealTimers()
   document.body.innerHTML = ''
+  setVisibility('visible')
 })
 
 describe('initQnotoHeroDemo', () => {
@@ -74,6 +85,23 @@ describe('initQnotoHeroDemo', () => {
     expect(demo.dataset.open).toBe('true')
     document.querySelector('[data-qn-hotzone]').click()
     expect(demo.dataset.open).toBe('false')
+  })
+
+  it('parks the tour while the page is hidden and resumes when it comes back', () => {
+    vi.useFakeTimers()
+    document.body.innerHTML = TOUR_HTML
+    const demo = document.querySelector('[data-qn-demo]')
+    initQnotoHeroDemo(document)
+
+    setVisibility('hidden')
+    expect(demo.dataset.qnIdle).toBe('true')
+    vi.advanceTimersByTime(10000)
+    expect(demo.dataset.open).toBe('false')
+
+    setVisibility('visible')
+    expect(demo.dataset.qnIdle).toBeUndefined()
+    vi.advanceTimersByTime(1000)
+    expect(demo.dataset.open).toBe('true')
   })
 
   it('renders a self-contained inline script for static output', () => {

@@ -28,7 +28,7 @@ export const qnotoLanding = {
     startTyping: 'Start typing…',
     hover: 'Hover',
     click: 'Click',
-    osMenu: ['Finder', 'File', 'Edit', 'View', 'Window', 'Help'],
+    osMenu: ['Finder', 'File', 'Edit', 'View', 'Go', 'Window', 'Help'],
     osTime: '23:27',
     notes: [
       { label: 'Spark', body: 'Think it. Write it.' },
