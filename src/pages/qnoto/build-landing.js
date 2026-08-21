@@ -143,7 +143,7 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
       <div class="cb-shell">
         <aside class="qn-hero-demo" data-qn-demo data-qn-tour data-qn-aim="rest" data-open="false" data-trigger="hover" aria-label="${escapeAttr(t.heroDemo.aria)}">
           <div class="qn-demo-mac">
-            <img class="qn-demo-photo" src="/images/qnoto/hero-macbook.jpg" width="1024" height="620" alt="">
+            <img class="qn-demo-photo" src="/images/qnoto/hero-macbook.png" width="1024" height="620" alt="">
             <div class="qn-demo-lcd">
               <img class="qn-demo-wallpaper" src="/images/qnoto/hero-wallpaper.jpg" width="810" height="510" alt="">
               <div class="qn-demo-osbar" aria-hidden="true">

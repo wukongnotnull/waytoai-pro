@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
@@ -88,7 +88,8 @@ describe('buildQnotoLanding', () => {
     expect(hero).toContain('data-qn-demo')
     expect(hero).toContain('qn-demo-mac')
     expect(hero).toContain('qn-demo-photo')
-    expect(hero).toContain('/images/qnoto/hero-macbook.jpg')
+    expect(hero).toContain('/images/qnoto/hero-macbook.png')
+    expect(hero).not.toContain('/images/qnoto/hero-macbook.jpg')
     expect(hero).toContain('qn-demo-lcd')
     expect(hero).toContain('/images/qnoto/hero-wallpaper.jpg')
     expect(hero).toContain('qn-demo-osbar')
@@ -122,6 +123,17 @@ describe('buildQnotoLanding', () => {
     expect(hero).not.toContain('qnoto-hero-body')
     expect(html).toContain('initQnotoHeroDemo')
     expect(html).toContain('prefers-reduced-motion')
+  })
+
+  it('hero Mac photo is a cutout without a studio backdrop', () => {
+    const pngPath = resolve(
+      dirname(fileURLToPath(import.meta.url)),
+      '../../../public/images/qnoto/hero-macbook.png'
+    )
+    expect(existsSync(pngPath)).toBe(true)
+    const png = readFileSync(pngPath)
+    expect(png.subarray(1, 4).toString()).toBe('PNG')
+    expect(png[25]).toBe(6)
   })
 
   it('four demo notes each state a distinct Qnoto advantage', () => {
