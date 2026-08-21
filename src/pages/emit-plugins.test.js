@@ -3,7 +3,15 @@ import { tmpdir } from 'os'
 import { join, resolve } from 'path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { emitRegistryPagesPlugin, emitSitemapPlugin } from '../../vite.config.js'
+import { PRODUCT_CSS_NAMES } from '../styles/product-css.js'
 import { listEmittedPageInstances } from './registry.js'
+
+// Stands in for what productCssManifestPlugin collects from a real bundle.
+const productCss = new Map(
+  PRODUCT_CSS_NAMES.map((name) => [name, `/assets/${name}-deadbeef.css`])
+)
+
+const pagesPlugin = () => emitRegistryPagesPlugin({ productCss })
 
 /**
  * `closeBundle` fires on dev-server and Vitest teardown too, not just on a real
@@ -18,8 +26,9 @@ function fakeConfig(command, outDir) {
   return { command, root, build: { outDir } }
 }
 
-function runLifecycle(plugin, command, outDir) {
+function runLifecycle(plugin, command, outDir, buildError) {
   plugin.configResolved(fakeConfig(command, outDir))
+  plugin.buildEnd?.(buildError)
   plugin.closeBundle()
   return resolve(root, outDir)
 }
@@ -37,7 +46,7 @@ describe('emit gate', () => {
   // a throwaway directory so stray plugin writes are visible.
   for (const command of ['serve', 'preview', undefined]) {
     it(`writes nothing when command is ${command ?? 'unset'}`, () => {
-      const pagesOut = runLifecycle(emitRegistryPagesPlugin(), command, 'dummy-out')
+      const pagesOut = runLifecycle(pagesPlugin(), command, 'dummy-out')
       const sitemapOut = runLifecycle(emitSitemapPlugin(), command, 'dummy-out')
       expect(existsSync(pagesOut)).toBe(false)
       expect(existsSync(sitemapOut)).toBe(false)
@@ -45,8 +54,27 @@ describe('emit gate', () => {
     })
   }
 
+  it('writes nothing when the build itself failed', () => {
+    // closeBundle runs after a failed build too. Emitting then leaves a
+    // half-built dist, and anything this hook throws buries the real error.
+    const error = new Error('transform failed')
+    const pagesOut = runLifecycle(pagesPlugin(), 'build', 'dummy-out', error)
+    const sitemapOut = runLifecycle(emitSitemapPlugin(), 'build', 'dummy-out', error)
+    expect(existsSync(pagesOut)).toBe(false)
+    expect(existsSync(sitemapOut)).toBe(false)
+    expect(readdirSync(root)).toEqual([])
+  })
+
+  it('links the hashed stylesheet URLs the bundle actually produced', () => {
+    const out = runLifecycle(pagesPlugin(), 'build', 'out')
+    const html = readFileSync(join(out, 'qnoto/index.html'), 'utf8')
+    expect(html).toContain('href="/assets/product-base-deadbeef.css"')
+    expect(html).toContain('href="/assets/qnoto-landing-deadbeef.css"')
+    expect(html).not.toContain('/styles/product/')
+  })
+
   it('emits every registered page on a real build', () => {
-    const out = runLifecycle(emitRegistryPagesPlugin(), 'build', 'out')
+    const out = runLifecycle(pagesPlugin(), 'build', 'out')
     for (const entry of listEmittedPageInstances()) {
       expect(existsSync(join(out, entry.distFile)), entry.distFile).toBe(true)
     }
@@ -60,7 +88,7 @@ describe('emit gate', () => {
   })
 
   it('honours the resolved outDir rather than a hardcoded dist', () => {
-    const out = runLifecycle(emitRegistryPagesPlugin(), 'build', 'custom-dir')
+    const out = runLifecycle(pagesPlugin(), 'build', 'custom-dir')
     expect(out).toBe(resolve(root, 'custom-dir'))
     expect(existsSync(join(out, 'qnoto/index.html'))).toBe(true)
     expect(existsSync(resolve(root, 'dist'))).toBe(false)

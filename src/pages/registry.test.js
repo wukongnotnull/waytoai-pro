@@ -57,7 +57,7 @@ describe('registry and sitemap agree', () => {
 
   it('emits every locale of every indexable page', () => {
     const urls = new Set(listIndexableEntries().map((e) => e.url))
-    const xml = toSitemapXml({ buildDate: new Date('2026-08-07T12:00:00Z') })
+    const xml = toSitemapXml()
     for (const page of PAGES.filter((p) => p.indexable)) {
       for (const locale of pageLocales(page)) {
         const url = absoluteUrl(locale, page.path)

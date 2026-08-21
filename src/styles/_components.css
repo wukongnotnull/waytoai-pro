@@ -6,6 +6,21 @@
    ============================================ */
 
 /* ============================================
+   Icon
+
+   内联 SVG 图标（src/components/icon.js），替代原 Font Awesome 字体图标。
+   尺寸仍由容器的 font-size 决定：renderIcon 输出的 width/height 以 em 为
+   单位，所以下面各处的 font-size token 无需改动即可继续控制图标大小。
+   fill: currentColor 让图标沿用原字体图标的 color 继承行为。
+   ============================================ */
+.icon {
+    display: inline-block;
+    fill: currentColor;
+    flex-shrink: 0;
+    vertical-align: -0.125em;
+}
+
+/* ============================================
    Button
 
    L3 契约：--btn-* 由变体重指，基础类只消费。
@@ -256,7 +271,7 @@ section:nth-child(even) {
     background: var(--surface-hover);
 }
 
-.product-mark i {
+.product-mark .icon {
     font-size: var(--fs-detail-m);
     line-height: 1;
 }

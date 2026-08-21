@@ -1,6 +1,6 @@
 /* Chrono Bee 产品落地页 — 对齐 AI之道设计系统
    标志性结构：Day Tape（一天拆成片段）
-   Token 层来自 chronobee-doc.css，本文件只消费 L2 / L3。 */
+   Token 层来自 product-base.css，本文件只消费 L2 / L3。 */
 
 body.cb-landing {
   color: var(--text);
@@ -394,7 +394,7 @@ body.cb-landing .doc-product {
 .cb-pro {
   padding: var(--section-md) 0;
 
-  /* 深色主题语义（与 chronobee-doc.css 的 .theme-dark 一致） */
+  /* 深色主题语义（与 product-base.css 的 .theme-dark 一致） */
   --background: var(--swatch-slate-dark);
   --surface: var(--swatch-slate-medium);
   --card: var(--swatch-slate-medium);

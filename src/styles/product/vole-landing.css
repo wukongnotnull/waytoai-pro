@@ -1,5 +1,5 @@
 /* Vole 产品落地页 — 对齐 AI之道 / 主页设计系统
-   Token 层来自 chronobee-doc.css（与 _variables.css 镜像）
+   Token 层来自 product-base.css（它 @import 了 _variables.css）
    本文件只消费 L2 / L3；布局保留 plan 预览与多样区块。 */
 
 body.vl-landing {
