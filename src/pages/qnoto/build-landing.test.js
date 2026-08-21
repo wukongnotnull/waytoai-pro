@@ -441,4 +441,10 @@ describe('buildQnotoLanding', () => {
       expect(buildQnotoLanding(locale)).not.toMatch(/qnote/i)
     }
   })
+
+  it('never renders a literal undefined in any locale', () => {
+    for (const locale of LOCALES) {
+      expect(buildQnotoLanding(locale), locale).not.toContain('undefined')
+    }
+  })
 })

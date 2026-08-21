@@ -47,6 +47,12 @@ describe('card factories', () => {
     expect(html).toContain('购买链接')
   })
 
+  it('renderStepCard renders empty content when contentHtml is omitted', () => {
+    const html = renderStepCard({ step: 2 })
+    expect(html).not.toContain('undefined')
+    expect(html).toContain('<div class="step-content"></div>')
+  })
+
   it('renderStatItem and renderTechItem', () => {
     expect(renderStatItem({ value: '100+', label: '成功项目' })).toContain('stat-item')
     expect(renderTechItem({ label: 'RAG' })).toContain('tech-item')

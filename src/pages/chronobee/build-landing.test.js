@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { LOCALES } from '../../i18n/locales.js'
 import { buildChronoBeeLanding } from './build-landing.js'
 
 describe('buildChronoBeeLanding', () => {
@@ -74,5 +75,11 @@ describe('buildChronoBeeLanding', () => {
     expect((pro.match(/<li>/g) || []).length).toBe(4)
     expect(html).not.toContain('class="cb-footprint"')
     expect(html).not.toContain('class="cb-checklist"')
+  })
+
+  it('never renders a literal undefined in any locale', () => {
+    for (const locale of LOCALES) {
+      expect(buildChronoBeeLanding(locale), locale).not.toContain('undefined')
+    }
   })
 })

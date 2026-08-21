@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { getWukongCodeMessages } from '../../i18n/get-wukong-code-messages.js'
+import { LOCALES } from '../../i18n/locales.js'
 import { buildWukongCodeLanding } from './build-landing.js'
 
 describe('getWukongCodeMessages', () => {
@@ -103,5 +104,11 @@ describe('buildWukongCodeLanding', () => {
     expect(html).toContain('class="wc-compare-toggle" aria-pressed="false" disabled')
     expect(head).toContain("document.documentElement.classList.add('wc-js')")
     expect(html).not.toContain('src="/pages/wukong-code/interactions.js"')
+  })
+
+  it('never renders a literal undefined in any locale', () => {
+    for (const locale of LOCALES) {
+      expect(buildWukongCodeLanding(locale), locale).not.toContain('undefined')
+    }
   })
 })

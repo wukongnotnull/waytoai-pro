@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { LOCALES } from '../../i18n/locales.js'
 import { buildChronoBeePrivacy } from './build-privacy.js'
 import { buildChronoBeeSupport } from './build-support.js'
 
@@ -40,5 +41,17 @@ describe('Chrono Bee legal builders', () => {
     expect(html).toContain('"@type":"WebPage"')
     expect(html).toContain('返回首页')
     expect(html).not.toContain('返回官网')
+  })
+
+  it('privacy never renders a literal undefined in any locale', () => {
+    for (const locale of LOCALES) {
+      expect(buildChronoBeePrivacy(locale), locale).not.toContain('undefined')
+    }
+  })
+
+  it('support never renders a literal undefined in any locale', () => {
+    for (const locale of LOCALES) {
+      expect(buildChronoBeeSupport(locale), locale).not.toContain('undefined')
+    }
   })
 })

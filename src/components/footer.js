@@ -11,7 +11,7 @@ function renderSocialLink(link) {
 }
 
 export function renderFooter({
-  icpHtml,
+  icpHtml = '',
   socialLinks = [],
   modal = {
     title: '微信公众号',

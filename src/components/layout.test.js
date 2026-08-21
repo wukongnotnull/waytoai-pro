@@ -95,4 +95,20 @@ describe('layout factories', () => {
     expect(html).toContain('fab fa-weixin')
     expect(html).toContain('data-bs-target="#wechatModal"')
   })
+
+  it('omitted raw-HTML params render empty, never a literal undefined', () => {
+    const hero = renderHero({ subtitle: '副标题' })
+    expect(hero).not.toContain('undefined')
+    expect(hero).toContain('<h1 class="hero-title"></h1>')
+
+    const shell = renderSectionShell({ id: 'services' })
+    expect(shell).not.toContain('undefined')
+    expect(shell).toBe('<section id="services"></section>')
+
+    const footer = renderFooter({})
+    expect(footer).not.toContain('undefined')
+
+    const navbar = renderNavbar({ brand: 'AI之道' })
+    expect(navbar).not.toContain('undefined')
+  })
 })

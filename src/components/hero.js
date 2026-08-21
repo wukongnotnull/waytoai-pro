@@ -1,7 +1,7 @@
 import { renderButton } from './button.js'
 import { escapeHtml } from './html.js'
 
-export function renderHero({ titleHtml, subtitle, actions = [] }) {
+export function renderHero({ titleHtml = '', subtitle, actions = [] }) {
   const buttons = actions.map((action) => renderButton(action)).join('\n                            ')
   return `<section id="home" class="hero-section">
         <div class="container">

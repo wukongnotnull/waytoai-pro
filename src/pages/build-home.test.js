@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { LOCALES } from '../i18n/locales.js'
 import { buildHomeHtml } from './build-home.js'
 
 describe('buildHomeHtml i18n', () => {
@@ -66,5 +67,11 @@ describe('buildHomeHtml i18n', () => {
     expect(html.indexOf('id="about"')).toBeLessThan(html.indexOf('id="products"'))
     expect(html.indexOf('id="products"')).toBeLessThan(html.indexOf('id="services"'))
     expect(html.indexOf('id="services"')).toBeLessThan(html.indexOf('id="contact"'))
+  })
+
+  it('never renders a literal undefined in any locale', () => {
+    for (const locale of LOCALES) {
+      expect(buildHomeHtml(locale), locale).not.toContain('undefined')
+    }
   })
 })

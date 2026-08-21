@@ -39,4 +39,21 @@ describe('renderButton', () => {
     expect(html).toContain('成为会员')
     expect(html).not.toContain('target=')
   })
+
+  it('renders tertiary variant', () => {
+    const html = renderButton({ variant: 'tertiary', href: '#buttons', label: 'Tertiary' })
+    expect(html).toContain('btn btn-tertiary')
+    expect(html).not.toContain('btn-primary')
+    expect(html).toContain('Tertiary')
+  })
+
+  it('defaults to primary when no variant is given', () => {
+    expect(renderButton({ href: '#x', label: 'Primary' })).toContain('btn btn-primary')
+  })
+
+  it('throws on an unknown variant instead of silently falling back', () => {
+    expect(() => renderButton({ variant: 'tertairy', href: '#x', label: 'Typo' })).toThrow(
+      /unknown variant "tertairy"/
+    )
+  })
 })

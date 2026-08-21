@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { getVoleMessages } from '../../i18n/get-vole-messages.js'
+import { LOCALES } from '../../i18n/locales.js'
 import { buildVoleLanding } from './build-landing.js'
 
 describe('getVoleMessages', () => {
@@ -236,4 +237,9 @@ describe('buildVoleLanding', () => {
     expect(html).not.toContain('class="vl-close-line"')
   })
 
+  it('never renders a literal undefined in any locale', () => {
+    for (const locale of LOCALES) {
+      expect(buildVoleLanding(locale), locale).not.toContain('undefined')
+    }
+  })
 })
