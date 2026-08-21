@@ -88,12 +88,28 @@ describe('layout factories', () => {
   it('renderFooter', () => {
     const html = renderFooter({
       icpHtml: '<a href="https://beian.miit.gov.cn/#/Integrated/index">苏ICP备2021034291号-5</a>',
-      socialLinks: [{ href: '#', icon: 'fab fa-weixin', title: '微信公众号', modalTarget: '#wechatModal' }],
+      socialLinks: [{ href: '#', icon: 'weixin', title: '微信公众号', modalTarget: '#wechatModal' }],
     })
     expect(html).toContain('<footer')
     expect(html).toContain('苏ICP备')
-    expect(html).toContain('fab fa-weixin')
     expect(html).toContain('data-bs-target="#wechatModal"')
+  })
+
+  it('names each icon-only social link for screen readers', () => {
+    const html = renderFooter({
+      socialLinks: [{ href: 'https://github.com/WuKongNotNull', icon: 'github', title: 'GitHub' }],
+    })
+    // The icon is the link's only content, so it — not the title attribute —
+    // has to carry the name.
+    const [link] = html.match(/<a href="https:\/\/github\.com[\s\S]*?<\/a>/)
+    expect(link).toContain('role="img" aria-label="GitHub"')
+    expect(link).not.toContain('aria-hidden')
+  })
+
+  it('refuses a social link with no title, which would be announced as just "link"', () => {
+    expect(() =>
+      renderFooter({ socialLinks: [{ href: 'https://x.com/wukongnotnull', icon: 'x-twitter' }] })
+    ).toThrow(/no title/)
   })
 
   it('omitted raw-HTML params render empty, never a literal undefined', () => {

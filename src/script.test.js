@@ -2,6 +2,7 @@
 import { Collapse } from 'bootstrap'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { initSite } from './script.js'
+import { ICONS } from './components/icon.js'
 
 /**
  * jsdom has no IntersectionObserver, and script.js constructs one unconditionally,
@@ -316,7 +317,11 @@ describe('initSite back-to-top button', () => {
     expect(buttons).toHaveLength(1)
     expect(buttons[0].parentElement).toBe(document.body)
     expect(buttons[0].getAttribute('aria-label')).toBe('Back to top')
-    expect(buttons[0].querySelector('i.fa-arrow-up')).not.toBe(null)
+    const icon = buttons[0].querySelector('svg.icon')
+    expect(icon).not.toBe(null)
+    // The button already carries the label, so the arrow itself is decorative.
+    expect(icon.querySelector('path').getAttribute('d')).toBe(ICONS['arrow-up'].path)
+    expect(icon.getAttribute('aria-hidden')).toBe('true')
     expect(buttons[0].style.opacity).toBe('0')
     expect(buttons[0].style.visibility).toBe('hidden')
     expect(warn).not.toHaveBeenCalled()

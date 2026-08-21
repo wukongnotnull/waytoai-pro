@@ -1,4 +1,5 @@
-import { escapeAttr, escapeHtml } from './html.js'
+import { escapeHtml } from './html.js'
+import { renderIcon } from './icon.js'
 
 export function renderProductCard({ icon, title, description, features = [] }) {
   const items = features
@@ -11,7 +12,7 @@ export function renderProductCard({ icon, title, description, features = [] }) {
     .join('')
   return `<article class="product-card">
     <header class="product-masthead">
-      <span class="product-mark" aria-hidden="true"><i class="${escapeAttr(icon)}"></i></span>
+      <span class="product-mark" aria-hidden="true">${renderIcon(icon)}</span>
       <span class="product-rule" aria-hidden="true"></span>
     </header>
     <div class="product-body">

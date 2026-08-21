@@ -4,6 +4,7 @@
  */
 
 import { Collapse } from 'bootstrap'
+import { renderIcon } from './components/icon.js'
 
 export function initSite(options = {}) {
     initNavbar();
@@ -125,7 +126,7 @@ function initBackToTop(ariaLabel) {
     }
 
     const btn = document.createElement('button');
-    btn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+    btn.innerHTML = renderIcon('arrow-up');
     btn.className = 'back-to-top';
     btn.setAttribute('aria-label', label);
 

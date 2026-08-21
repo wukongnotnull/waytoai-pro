@@ -4,23 +4,26 @@ import { renderProductCard } from './product-card.js'
 import { renderStepCard } from './step-card.js'
 import { renderStatItem } from './stat-item.js'
 import { renderTechItem } from './tech-item.js'
+import { ICONS } from './icon.js'
 
 describe('card factories', () => {
   it('renderServiceCard', () => {
     const html = renderServiceCard({
-      icon: 'fas fa-comments',
+      icon: 'comments',
       title: '1v1 咨询答疑服务',
       description: '一对一交流',
     })
     expect(html).toContain('service-card')
-    expect(html).toContain('fas fa-comments')
+    expect(html).toContain(ICONS.comments.path)
+    // Decorative: the <h4> beside it already says what the card is about.
+    expect(html).toContain('aria-hidden="true"')
     expect(html).toContain('1v1 咨询答疑服务')
     expect(html).toContain('一对一交流')
   })
 
   it('renderProductCard lists features as editorial folio', () => {
     const html = renderProductCard({
-      icon: 'fas fa-database fa-3x',
+      icon: 'database',
       title: 'AI之道知识库',
       description: '粉丝专享知识库。',
       features: ['游客专区', '会员专区'],

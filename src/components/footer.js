@@ -1,13 +1,25 @@
 import { escapeAttr, escapeHtml } from './html.js'
+import { renderIcon } from './icon.js'
 
+/**
+ * A social link's icon is the link's only content, so the icon — not a
+ * `title` attribute, which assistive tech treats as a last-resort fallback —
+ * has to carry the accessible name. An untitled link would be announced as
+ * just "link", so fail the build rather than ship one.
+ */
 function renderSocialLink(link) {
+  const title = typeof link.title === 'string' ? link.title.trim() : ''
+  if (!title) {
+    throw new Error(`renderFooter: social link ${link.href} has no title to name it`)
+  }
+  const icon = renderIcon(link.icon, { label: title })
   if (link.modalTarget) {
-    return `<a href="#" class="text-muted" title="${escapeAttr(link.title)}" data-bs-toggle="modal" data-bs-target="${escapeAttr(link.modalTarget)}"><i class="${escapeAttr(link.icon)}"></i></a>`
+    return `<a href="#" class="text-muted" title="${escapeAttr(title)}" data-bs-toggle="modal" data-bs-target="${escapeAttr(link.modalTarget)}">${icon}</a>`
   }
   const targetAttrs = link.href.startsWith('http')
     ? ' target="_blank" rel="noopener noreferrer"'
     : ''
-  return `<a href="${escapeAttr(link.href)}"${targetAttrs} class="text-muted" title="${escapeAttr(link.title)}"><i class="${escapeAttr(link.icon)}"></i></a>`
+  return `<a href="${escapeAttr(link.href)}"${targetAttrs} class="text-muted" title="${escapeAttr(title)}">${icon}</a>`
 }
 
 export function renderFooter({
@@ -47,7 +59,7 @@ export function renderFooter({
                 </div>
                 <div class="modal-body">
                      <p>${escapeHtml(modal.body)}</p>
-                     <img src="/image/gzh.webp" alt="${escapeAttr(modal.qrAlt)}" width="144" height="144">
+                     <img src="/image/gzh.webp" alt="${escapeAttr(modal.qrAlt)}" width="144" height="144" loading="lazy">
                 </div>
             </div>
         </div>

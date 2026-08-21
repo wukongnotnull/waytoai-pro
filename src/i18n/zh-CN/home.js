@@ -73,32 +73,32 @@ export const home = {
     subtitle: '全方位AI解决方案',
     items: [
       {
-        icon: 'fas fa-comments',
+        icon: 'comments',
         title: '1v1咨询答疑服务',
         description: '学习和落地卡住，直接问专家',
       },
       {
-        icon: 'fas fa-users',
+        icon: 'users',
         title: '私域飞书群服务',
         description: '进群交流，和同好一起学',
       },
       {
-        icon: 'fas fa-user-shield',
+        icon: 'user-shield',
         title: '游客专区和会员专区',
         description: '课程、文档、案例，游客和会员都能看',
       },
       {
-        icon: 'fas fa-newspaper',
+        icon: 'newspaper',
         title: 'AI最新资讯',
         description: '定期更新，跟上AI新动态',
       },
       {
-        icon: 'fas fa-graduation-cap',
+        icon: 'graduation-cap',
         title: 'AI通识课程',
         description: '新手入门，把概念和应用讲清楚',
       },
       {
-        icon: 'fas fa-chalkboard-teacher',
+        icon: 'chalkboard-user',
         title: '面向职业的教学和分享',
         description: '从业者分享实战，帮你规划职业',
       },
@@ -143,19 +143,19 @@ export const home = {
     ],
     items: [
       {
-        icon: 'fas fa-database fa-3x',
+        icon: 'database',
         title: 'AI之道知识库',
         description: '全网最牛科普AI / AGI的粉丝专享知识库',
         features: ['游客专区', '会员专区', '其他专区'],
       },
       {
-        icon: 'fas fa-robot fa-3x',
+        icon: 'robot',
         title: 'AI之道小助手',
         description: 'AI之道知识库配套小助手，智能检索和AI科普',
         features: ['最新AI资讯', '检索知识库', '智能分析总结'],
       },
       {
-        icon: 'fas fa-users fa-3x',
+        icon: 'users',
         title: 'AI之道社群',
         description: '汇聚一堂探讨AI前沿技术、行业应用、发展趋势',
         features: ['飞书群', '1v1答疑'],
@@ -185,9 +185,9 @@ export const home = {
       },
     ],
     contacts: [
-      { icon: 'fab fa-weixin', title: '微信联系', lines: ['悟空非空也', 'vme99520'] },
-      { icon: 'fas fa-users', title: '会员群', lines: ['飞书端精英群', '群友交流'] },
-      { icon: 'fas fa-crown', title: '会员权益', lines: ['全站内容访问', '专属服务支持'] },
+      { icon: 'weixin', title: '微信联系', lines: ['悟空非空也', 'vme99520'] },
+      { icon: 'users', title: '会员群', lines: ['飞书端精英群', '群友交流'] },
+      { icon: 'crown', title: '会员权益', lines: ['全站内容访问', '专属服务支持'] },
     ],
   },
   socialTitles: {

@@ -73,32 +73,32 @@ export const home = {
     subtitle: 'End-to-end AI solutions',
     items: [
       {
-        icon: 'fas fa-comments',
+        icon: 'comments',
         title: '1-on-1 consulting',
         description: 'Stuck learning or shipping? Ask an expert',
       },
       {
-        icon: 'fas fa-users',
+        icon: 'users',
         title: 'Private Feishu community',
         description: 'Join the group and learn with peers',
       },
       {
-        icon: 'fas fa-user-shield',
+        icon: 'user-shield',
         title: 'Guest & member zones',
         description: 'Courses, docs, and cases for guests and members',
       },
       {
-        icon: 'fas fa-newspaper',
+        icon: 'newspaper',
         title: 'Latest AI news',
         description: 'Regular updates on what’s new in AI',
       },
       {
-        icon: 'fas fa-graduation-cap',
+        icon: 'graduation-cap',
         title: 'AI foundations',
         description: 'Beginner courses that make ideas and uses clear',
       },
       {
-        icon: 'fas fa-chalkboard-teacher',
+        icon: 'chalkboard-user',
         title: 'Career-focused teaching',
         description: 'Practitioners share real work for your career',
       },
@@ -145,19 +145,19 @@ export const home = {
     ],
     items: [
       {
-        icon: 'fas fa-database fa-3x',
+        icon: 'database',
         title: 'WayToAI Knowledge Base',
         description: 'A fan-exclusive knowledge base for AI / AGI literacy',
         features: ['Guest zone', 'Member zone', 'More zones'],
       },
       {
-        icon: 'fas fa-robot fa-3x',
+        icon: 'robot',
         title: 'WayToAI Assistant',
         description: 'Companion assistant for smart search and AI explainers',
         features: ['Latest AI news', 'Search knowledge base', 'Smart summaries'],
       },
       {
-        icon: 'fas fa-users fa-3x',
+        icon: 'users',
         title: 'WayToAI Community',
         description: 'Discuss frontier AI, industry use cases, and trends together',
         features: ['Feishu group', '1-on-1 Q&A'],
@@ -187,9 +187,9 @@ export const home = {
       },
     ],
     contacts: [
-      { icon: 'fab fa-weixin', title: 'WeChat', lines: ['WuKongNotNull', 'vme99520'] },
-      { icon: 'fas fa-users', title: 'Member group', lines: ['Feishu elite group', 'Peer discussion'] },
-      { icon: 'fas fa-crown', title: 'Member benefits', lines: ['Full site access', 'Dedicated support'] },
+      { icon: 'weixin', title: 'WeChat', lines: ['WuKongNotNull', 'vme99520'] },
+      { icon: 'users', title: 'Member group', lines: ['Feishu elite group', 'Peer discussion'] },
+      { icon: 'crown', title: 'Member benefits', lines: ['Full site access', 'Dedicated support'] },
     ],
   },
   socialTitles: {
