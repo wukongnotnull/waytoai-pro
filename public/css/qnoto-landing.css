@@ -1,35 +1,336 @@
 /* Qnoto 产品落地页 — 版式跟 Chrono Bee，刘海条带是产品自己的签名
    Token 层来自 chronobee-doc.css，布局层来自 chronobee-landing.css。 */
 
-.qn-logo-placeholder {
-  display: grid;
-  place-items: center;
-  width: 5rem;
-  height: 5rem;
-  flex-shrink: 0;
-  border: var(--border-w) solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  font-family: var(--font-mono);
-  font-size: var(--fs-detail-xs);
-  letter-spacing: var(--ls-caps);
-  text-transform: uppercase;
-  color: var(--text-muted);
-  text-align: center;
-  padding: var(--space-2);
+.qn-hero-demo {
+  width: 100%;
+  min-width: 0;
+  padding-bottom: var(--space-6);
 }
 
-.qn-shot-placeholder {
-  display: grid;
-  place-items: center;
+.qn-demo-mac {
+  position: relative;
+  width: 100%;
+}
+
+.qn-demo-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.qn-demo-lcd {
+  position: absolute;
+  top: 2.9%;
+  left: 10%;
+  z-index: 1;
+  width: 80.1%;
+  height: 86%;
+  overflow: hidden;
+}
+
+.qn-demo-wallpaper {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: var(--surface);
-  font-family: var(--font-mono);
-  font-size: var(--fs-detail-s);
-  letter-spacing: var(--ls-caps);
-  text-transform: uppercase;
-  color: var(--text-muted);
+  object-fit: cover;
+}
+
+.qn-demo-osbar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  height: 4.2%;
+  min-height: 1.1rem;
+  padding: 0 0.75em;
+  background: #1c1c1e;
+  font-family: -apple-system, 'PingFang SC', sans-serif;
+  font-size: clamp(0.52rem, 1.3vw, 0.7rem);
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.92);
+}
+
+.qn-demo-os-apple {
+  width: 0.72em;
+  height: 0.72em;
+  background: #fff;
+  border-radius: 40% 40% 45% 45%;
+}
+
+.qn-demo-os-status {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.qn-demo-hw-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 5;
+  width: 22%;
+  height: 4.2%;
+  min-height: 1.1rem;
+  background: #050506;
+  border-radius: 0 0 0.65rem 0.65rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.qn-demo-hw-notch::after {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 0.28rem;
+  height: 0.28rem;
+  background: #2a2a2c;
+  border-radius: var(--radius-round);
+  transform: translate(-50%, -50%);
+  content: '';
+}
+
+.qn-demo-overlay {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 4;
+  width: 22%;
+  height: 4.4%;
+  min-height: 1.1rem;
+  overflow: hidden;
+  color: #fff;
+  font-family: 'PingFang SC', Helvetica, sans-serif;
+  font-size: 12px;
+  background: #161616;
+  transform: translateX(-50%);
+  color-scheme: dark;
+}
+
+.qn-hero-demo[data-open='true'] .qn-demo-overlay {
+  width: 51%;
+  height: 47%;
+  border: var(--border-w) solid rgb(255 255 255 / 0.1);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+}
+
+.qn-demo-notch {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  background: #161616;
+  cursor: default;
+}
+
+.qn-hero-demo[data-open='true'] .qn-demo-notch {
+  right: 0;
+  bottom: auto;
+  z-index: 1;
+  height: 2rem;
+  background: transparent;
+  pointer-events: none;
+}
+
+.qn-demo-notch:focus-visible {
+  outline: var(--focus-w) solid var(--swatch-ivory-light);
+  outline-offset: var(--focus-offset);
+}
+
+.qn-demo-panel {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.qn-hero-demo[data-open='true'] .qn-demo-panel {
+  opacity: 1;
+}
+
+.qn-demo-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 2rem;
+  padding: 0 10px;
+}
+
+.qn-demo-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.qn-demo-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: rgb(255 255 255 / 0.28);
+  cursor: default;
+}
+
+.qn-demo-dots button.is-active {
+  background: #fff;
+}
+
+.qn-demo-dots button:focus-visible {
+  outline: var(--focus-w) solid #fff;
+  outline-offset: 2px;
+}
+
+.qn-demo-add {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: -apple-system, 'PingFang SC', Helvetica, sans-serif;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: rgb(255 255 255 / 0.85);
+  cursor: default;
+}
+
+.qn-demo-editor {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 4px 10px 0;
+}
+
+.qn-demo-editor textarea {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  resize: none;
+  background: transparent;
+  caret-color: #fff;
+  font-family: 'PingFang SC', Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #fff;
+  cursor: text;
+}
+
+.qn-demo-editor textarea:focus {
+  outline: none;
+}
+
+.qn-demo-placeholder {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  font-family: 'PingFang SC', Helvetica, sans-serif;
+  font-size: 11px;
+  color: rgb(255 255 255 / 0.58);
+  pointer-events: none;
+}
+
+.qn-demo-toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 8px;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.qn-demo-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  color: inherit;
+  cursor: default;
+}
+
+.qn-demo-trigger {
+  margin-left: auto;
+}
+
+.qn-demo-cursor {
+  position: absolute;
+  top: 42%;
+  left: 64%;
+  z-index: 6;
+  width: 1.5rem;
+  height: 1.5rem;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.qn-hero-demo[data-qn-tour] .qn-demo-cursor {
+  opacity: 1;
+}
+
+.qn-hero-demo[data-open='true'] .qn-demo-cursor {
+  top: 8%;
+  left: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .qn-demo-overlay,
+  .qn-demo-notch,
+  .qn-demo-panel,
+  .qn-demo-cursor {
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.16s var(--ease),
+      border-radius 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .qn-hero-demo[data-qn-tour] .qn-demo-cursor {
+    animation: qn-demo-cursor 6.4s var(--ease) infinite;
+  }
+}
+
+@keyframes qn-demo-cursor {
+  0%,
+  12% {
+    top: 42%;
+    left: 64%;
+  }
+
+  28%,
+  72% {
+    top: 2%;
+    left: 50%;
+  }
+
+  88%,
+  100% {
+    top: 42%;
+    left: 64%;
+  }
 }
 
 .qnoto-notch {

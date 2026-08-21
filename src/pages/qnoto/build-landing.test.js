@@ -1,6 +1,14 @@
+import { readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { LOCALES } from '../../i18n/locales.js'
 import { buildQnotoLanding } from './build-landing.js'
+
+const qnotoLandingCss = readFileSync(
+  resolve(dirname(fileURLToPath(import.meta.url)), '../../../public/css/qnoto-landing.css'),
+  'utf8'
+)
 
 describe('buildQnotoLanding', () => {
   it('zh-CN landing uses Qnoto brand and unprefixed /qnoto path', () => {
@@ -42,25 +50,94 @@ describe('buildQnotoLanding', () => {
     expect((html.match(/href="\/downloads\/qnoto\.dmg"/g) || []).length).toBe(2)
   })
 
-  it('hero follows Chrono Bee layout: brand row, two CTAs, carousel, then notch', () => {
+  it('hero follows Chrono Bee layout: brand row, two CTAs, looping DOM demo, then notch', () => {
     const html = buildQnotoLanding('zh-CN')
     const hero = html.match(/<section class="cb-hero"[\s\S]*?<\/section>/)?.[0] ?? ''
     expect(hero).toContain('class="cb-hero-brand-row"')
-    expect(hero).toContain('qn-logo-placeholder')
+    expect(hero).toContain('/images/qnoto/logo.png')
+    expect(hero).toContain('class="cb-hero-logo"')
+    expect(hero).not.toContain('qn-logo-placeholder')
+    expect(hero).not.toContain('标志占位')
     expect(hero).toContain('id="qnoto-brand"')
-    expect(hero).toContain('class="cb-hero-shots"')
-    expect(hero).toContain('data-hero-carousel')
-    expect((hero.match(/data-hero-slide/g) || []).length).toBe(2)
-    expect((hero.match(/data-hero-dot/g) || []).length).toBe(2)
-    expect((hero.match(/qn-shot-placeholder/g) || []).length).toBe(2)
+    expect(hero).toContain('class="qn-hero-demo"')
+    expect(hero).toContain('data-qn-demo')
+    expect(hero).toContain('qn-demo-mac')
+    expect(hero).toContain('qn-demo-photo')
+    expect(hero).toContain('/images/qnoto/hero-macbook.jpg')
+    expect(hero).toContain('qn-demo-lcd')
+    expect(hero).toContain('/images/qnoto/hero-wallpaper.jpg')
+    expect(hero).toContain('qn-demo-osbar')
+    expect(hero).toContain('访达')
+    expect(hero).not.toContain('qn-demo-chassis')
+    expect(hero).not.toContain('qn-demo-chin')
+    expect(hero).not.toContain('qn-demo-cover')
+    expect(hero).not.toContain('qn-demo-pointer')
+    expect(hero).toContain('qn-demo-cursor')
+    expect(hero).toContain('polygon')
+    expect(hero).toContain('data-qn-hotzone')
+    expect(hero).toContain('data-qn-overlay')
+    expect(hero).toContain('qn-demo-panel')
+    expect(hero).toContain('data-qn-add')
+    expect(hero).toContain('data-qn-editor')
+    expect(hero).toContain('开始输入…')
+    expect(hero).toContain('data-qn-md="heading1"')
+    expect(hero).toContain('data-qn-md="todo"')
+    expect(hero).toContain('data-qn-trigger')
+    expect(hero).toContain('想到什么，马上写下来。')
+    expect(hero).not.toContain('qn-demo-menubar')
+    expect(hero).not.toContain('qn-shot-placeholder')
+    expect(hero).not.toContain('data-hero-carousel')
+    expect(hero).not.toContain('cb-hero-shots')
     expect(hero).toContain('href="/downloads/qnoto.dmg"')
     expect(hero).toContain('href="#pro"')
-    expect(hero.indexOf('cb-hero-copy')).toBeLessThan(hero.indexOf('cb-hero-shots'))
-    expect(hero.indexOf('cb-hero-shots')).toBeLessThan(hero.indexOf('qnoto-notch'))
+    expect(hero.indexOf('cb-hero-copy')).toBeLessThan(hero.indexOf('qn-hero-demo'))
+    expect(hero.indexOf('qn-hero-demo')).toBeLessThan(hero.indexOf('qnoto-notch'))
     expect(hero).not.toContain('qnoto-hero-lead')
     expect(hero).not.toContain('qnoto-hero-body')
-    expect(html).toContain('4000')
+    expect(html).toContain('initQnotoHeroDemo')
     expect(html).toContain('prefers-reduced-motion')
+  })
+
+  it('collapsed overlay is a notch fill, not a wallpaper patch or visible plus', () => {
+    expect(qnotoLandingCss).not.toMatch(/qn-demo-cover/)
+    expect(qnotoLandingCss).not.toMatch(/qn-demo-pointer/)
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-panel\s*\{[^}]*opacity:\s*0/)
+    expect(qnotoLandingCss).toMatch(
+      /\[data-open='true'\]\s+\.qn-demo-panel\s*\{[^}]*opacity:\s*1/
+    )
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-notch\s*\{[^}]*cursor:\s*default/)
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-photo\s*\{/)
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-osbar\s*\{/)
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-lcd\s*\{[^}]*position:\s*absolute/)
+  })
+
+  it('collapsed overlay hit target matches the visible hardware notch', () => {
+    const overlayBlock = qnotoLandingCss.match(/\.qn-demo-overlay\s*\{([^}]+)\}/)?.[1] ?? ''
+    const notchBlock = qnotoLandingCss.match(/\.qn-demo-hw-notch\s*\{([^}]+)\}/)?.[1] ?? ''
+    expect(overlayBlock.match(/width:\s*([^;]+)/)?.[1]?.trim()).toBe(
+      notchBlock.match(/width:\s*([^;]+)/)?.[1]?.trim()
+    )
+  })
+
+  it('overlay type matches the Mac note: system face, 12px body, single-row toolbar', () => {
+    const html = buildQnotoLanding('zh-CN')
+    const hero = html.match(/<section class="cb-hero"[\s\S]*?<\/section>/)?.[0] ?? ''
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-overlay\s*\{[^}]*font-family:\s*'PingFang SC',\s*Helvetica/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-editor textarea\s*\{[^}]*font-size:\s*12px/
+    )
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-toolbar\s*\{[^}]*flex-wrap:\s*nowrap/)
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-toolbar\s*\{[^}]*font-family:\s*-apple-system/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\[data-open='true'\]\s+\.qn-demo-overlay\s*\{[^}]*width:\s*51%/
+    )
+    expect(hero).not.toMatch(/[☐❝↗•]/)
+    expect(hero).toContain('data-qn-md="todo"')
+    expect(hero).toContain('<svg')
   })
 
   it('maps landing copy sections and the download anchor', () => {

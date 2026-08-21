@@ -8,6 +8,7 @@ import { buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { QNOTO_DOWNLOAD_FILENAME, QNOTO_PUBLIC_DMG_HREF } from '../../qnoto/latest-dmg.js'
 import { renderQnotoFooter, renderQnotoTopbar } from './chrome.js'
+import { renderQnotoHeroDemoScript, QN_DEMO_TOOLS } from './hero-demo.js'
 
 function padTo(items, count, fill) {
   const extra = Math.max(0, count - items.length)
@@ -65,6 +66,19 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
     )
     .join('\n        ')
 
+  const osMenu = t.heroDemo.osMenu
+    .map((item) => `<span>${escapeHtml(item)}</span>`)
+    .join('')
+
+  const demoSeed = JSON.stringify(
+    t.heroDemo.notes.map((note) => ({ body: note.body }))
+  ).replace(/</g, '\\u003c')
+
+  const demoTools = QN_DEMO_TOOLS.map(([style, label]) => {
+    const inner = label.startsWith('<svg') ? label : escapeHtml(label)
+    return `<button type="button" data-qn-md="${escapeAttr(style)}">${inner}</button>`
+  }).join('')
+
   const topbar = renderQnotoTopbar({
     locale,
     page: '/qnoto/',
@@ -116,7 +130,7 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
     <section class="cb-hero" id="top" aria-labelledby="qnoto-brand">
       <div class="cb-shell cb-hero-copy">
         <div class="cb-hero-brand-row">
-          <span class="cb-hero-logo qn-logo-placeholder" aria-hidden="true">${escapeHtml(t.logoPlaceholder)}</span>
+          <img class="cb-hero-logo" src="/images/qnoto/logo.png" width="80" height="80" alt="" aria-hidden="true">
           <p class="cb-hero-brand" id="qnoto-brand">Q<span class="text-gradient">noto</span></p>
         </div>
         <h1>${escapeHtml(t.heroH1)}</h1>
@@ -127,19 +141,40 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
       </div>
 
       <div class="cb-shell">
-        <aside class="cb-hero-shots" aria-label="${escapeAttr(t.heroH1)}" data-hero-carousel>
-          <div class="cb-hero-track">
-            <figure class="is-active" data-hero-slide>
-              <div class="qn-shot-placeholder" role="img" aria-label="${escapeAttr(t.heroShots.placeholder)}">${escapeHtml(t.heroShots.placeholder)}</div>
-            </figure>
-            <figure data-hero-slide>
-              <div class="qn-shot-placeholder" role="img" aria-label="${escapeAttr(t.heroShots.placeholder)}">${escapeHtml(t.heroShots.placeholder)}</div>
-            </figure>
+        <aside class="qn-hero-demo" data-qn-demo data-qn-tour data-open="false" data-trigger="hover" aria-label="${escapeAttr(t.heroDemo.aria)}">
+          <div class="qn-demo-mac">
+            <img class="qn-demo-photo" src="/images/qnoto/hero-macbook.jpg" width="1024" height="620" alt="">
+            <div class="qn-demo-lcd">
+              <img class="qn-demo-wallpaper" src="/images/qnoto/hero-wallpaper.jpg" width="810" height="510" alt="">
+              <div class="qn-demo-osbar" aria-hidden="true">
+                <span class="qn-demo-os-apple"></span>
+                ${osMenu}
+                <span class="qn-demo-os-status">${escapeHtml(t.heroDemo.osTime)}</span>
+              </div>
+              <span class="qn-demo-hw-notch" aria-hidden="true"></span>
+              <div class="qn-demo-overlay" data-qn-overlay>
+                <button type="button" class="qn-demo-notch" data-qn-hotzone aria-expanded="false" aria-label="${escapeAttr(t.heroDemo.notchLabel)}"></button>
+                <div class="qn-demo-panel" data-qn-panel aria-hidden="true">
+                  <div class="qn-demo-tabs">
+                    <div class="qn-demo-dots" data-qn-dots role="tablist" aria-label="${escapeAttr(t.heroDemo.switcher)}"></div>
+                    <button type="button" class="qn-demo-add" data-qn-add aria-label="${escapeAttr(t.heroDemo.addNote)}">+</button>
+                  </div>
+                  <label class="qn-demo-editor">
+                    <textarea data-qn-editor spellcheck="false" rows="6"></textarea>
+                    <span class="qn-demo-placeholder" data-qn-placeholder>${escapeHtml(t.heroDemo.startTyping)}</span>
+                  </label>
+                  <div class="qn-demo-toolbar">
+                    ${demoTools}
+                    <button type="button" class="qn-demo-trigger" data-qn-trigger aria-label="${escapeAttr(t.heroDemo.hover)}"></button>
+                  </div>
+                </div>
+              </div>
+              <svg class="qn-demo-cursor" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+                <polygon points="5,2 5,24 11,18.4 15,29 19.2,27.2 15.2,16.4 23,16.4" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"></polygon>
+              </svg>
+            </div>
           </div>
-          <div class="cb-hero-dots" role="tablist" aria-label="${escapeAttr(t.heroShots.switcher)}">
-            <button type="button" class="is-active" role="tab" aria-selected="true" data-hero-dot aria-label="${escapeAttr(t.heroShots.panel.label)}"></button>
-            <button type="button" role="tab" aria-selected="false" data-hero-dot aria-label="${escapeAttr(t.heroShots.notes.label)}"></button>
-          </div>
+          <script type="application/json" data-qn-seed>${demoSeed}</script>
         </aside>
       </div>
 
@@ -224,45 +259,7 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
     </div>
   </main>
   <script>
-(function () {
-  const root = document.querySelector('[data-hero-carousel]');
-  if (!root) return;
-  const slides = [...root.querySelectorAll('[data-hero-slide]')];
-  const dots = [...root.querySelectorAll('[data-hero-dot]')];
-  if (slides.length < 2) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i = 0;
-  let timer = 0;
-  function show(n) {
-    i = (n + slides.length) % slides.length;
-    slides.forEach((el, idx) => el.classList.toggle('is-active', idx === i));
-    dots.forEach((el, idx) => {
-      const on = idx === i;
-      el.classList.toggle('is-active', on);
-      el.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-  }
-  function stop() {
-    clearInterval(timer);
-    timer = 0;
-  }
-  function play() {
-    if (reduce) return;
-    stop();
-    timer = setInterval(() => show(i + 1), 4000);
-  }
-  dots.forEach((dot, idx) => {
-    dot.addEventListener('click', () => {
-      show(idx);
-      play();
-    });
-  });
-  root.addEventListener('mouseenter', stop);
-  root.addEventListener('mouseleave', play);
-  root.addEventListener('focusin', stop);
-  root.addEventListener('focusout', play);
-  play();
-})();
+${renderQnotoHeroDemoScript()}
   </script>
 </body>
 </html>
