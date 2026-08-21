@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { readFileSync } from 'fs'
+import { readFileSync, readdirSync } from 'fs'
 import { resolve } from 'path'
 
 const SIMPLIFIED_RESIDUE = [
@@ -20,14 +20,10 @@ const SIMPLIFIED_RESIDUE = [
   '信息',
 ]
 
-const FILES = [
-  'zh-TW/chronobee-privacy.js',
-  'zh-TW/chronobee-support.js',
-  'zh-TW/chronobee-landing.js',
-  'zh-TW/home.js',
-  'zh-TW/vole-landing.js',
-  'zh-TW/qnoto-landing.js',
-]
+const FILES = readdirSync(resolve(__dirname, 'zh-TW'))
+  .filter((name) => name.endsWith('.js'))
+  .sort()
+  .map((name) => `zh-TW/${name}`)
 
 describe('zh-TW catalogs avoid common Simplified residue', () => {
   for (const file of FILES) {
