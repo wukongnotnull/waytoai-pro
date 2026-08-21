@@ -8,7 +8,7 @@ import { Collapse } from 'bootstrap'
 export function initSite(options = {}) {
     initNavbar();
     initScrollAnimations();
-    initBackToTop(options.backToTopLabel || '返回顶部');
+    initBackToTop(options.backToTopLabel);
     initScrollProgress();
 }
 
@@ -48,6 +48,29 @@ function initNavbar() {
     });
 }
 
+const STAGGER_CLASSES = ['service-card', 'product-card', 'step-card'];
+const STAGGER_STEP_MS = 80;
+
+/**
+ * 找出一张卡片的级联分组。
+ *
+ * 栅格里每张卡片可能各自被一层列容器包住（见 build-home.js 的 .col-*），
+ * 此时 parentElement 里只有它自己，必须继续往上找。逐级向上取第一个装着
+ * 多张同类卡片的祖先——也就是这张卡片所在的那一行/那一组；只找同类，
+ * 避免把不相关的区块串成一条长队列。找不到分组就不做级联。
+ *
+ * 用 document.body.contains() 收口：既限定在 body 之内，又顺带挡掉
+ * parentElement 为 null 的情况。
+ */
+function staggerPeers(card, selector) {
+    for (let scope = card.parentElement; document.body.contains(scope); scope = scope.parentElement) {
+        const peers = scope.querySelectorAll(selector);
+        if (peers.length > 1) return peers;
+    }
+
+    return null;
+}
+
 /**
  * 滚动动画 - Intersection Observer
  */
@@ -57,19 +80,17 @@ function initScrollAnimations() {
     );
 
     // 添加初始样式
-    animatedElements.forEach((el, index) => {
+    animatedElements.forEach((el) => {
         el.classList.add('animate-on-scroll');
-        // 为兄弟元素添加交错延迟
-        if (el.classList.contains('service-card') ||
-            el.classList.contains('product-card') ||
-            el.classList.contains('step-card')) {
-            const siblings = el.parentElement.querySelectorAll('.animate-on-scroll');
-            siblings.forEach((sibling, i) => {
-                if (sibling === el) {
-                    el.style.transitionDelay = `${i * 80}ms`;
-                }
-            });
-        }
+
+        // 为同一组内的同类卡片添加交错延迟
+        const kind = STAGGER_CLASSES.find((name) => el.classList.contains(name));
+        if (!kind) return;
+
+        const peers = staggerPeers(el, `.${kind}`);
+        if (!peers) return;
+
+        el.style.transitionDelay = `${[...peers].indexOf(el) * STAGGER_STEP_MS}ms`;
     });
 
     const observer = new IntersectionObserver((entries) => {
@@ -90,12 +111,23 @@ function initScrollAnimations() {
 
 /**
  * 返回顶部按钮
+ *
+ * aria-label 必须由调用方按当前语言传入。缺失时宁可不渲染这个便利按钮，
+ * 也不能给出语言不符或没有标签的无障碍控件——按钮没了还有 Home 键，
+ * 但读屏用户听到一句异语言标签是无法自行补救的。
  */
 function initBackToTop(ariaLabel) {
+    const label = typeof ariaLabel === 'string' ? ariaLabel.trim() : '';
+
+    if (!label) {
+        console.warn('[initSite] 缺少 backToTopLabel，已跳过返回顶部按钮');
+        return;
+    }
+
     const btn = document.createElement('button');
     btn.innerHTML = '<i class="fas fa-arrow-up"></i>';
     btn.className = 'back-to-top';
-    btn.setAttribute('aria-label', ariaLabel);
+    btn.setAttribute('aria-label', label);
 
     // 样式（零阴影零渐变，见 docs/design-system.md §7）
     btn.style.cssText = `
@@ -163,9 +195,10 @@ function initScrollProgress() {
     if (!progressBar) return;
 
     window.addEventListener('scroll', () => {
-        const scrollTop = window.pageYOffset;
+        // 页面不比视口高时 docHeight 为 0，除法会得到 NaN；NaN% 是非法 CSS，
+        // 浏览器会保留上一次的宽度，进度条就卡在旧值上。
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const scrollPercent = (scrollTop / docHeight) * 100;
-        progressBar.style.width = `${scrollPercent}%`;
+        const scrollPercent = docHeight > 0 ? (window.pageYOffset / docHeight) * 100 : 0;
+        progressBar.style.width = `${Math.min(Math.max(scrollPercent, 0), 100)}%`;
     });
 }
