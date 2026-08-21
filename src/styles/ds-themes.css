@@ -1,0 +1,96 @@
+/* Design-system-only themes. Not imported by styles.css or product-base.css.
+   The showcase page loads this via design-system.js. */
+
+/* 暖色调区块 */
+.theme-tinted {
+    --background: var(--swatch-oat);
+    --surface: var(--swatch-slate-a10);
+    --surface-hover: var(--swatch-slate-a20);
+
+    --card: var(--swatch-ivory-light);
+    --card-faded: var(--swatch-slate-a10);
+    --card-faded-hover: var(--swatch-slate-a20);
+
+    --text: var(--swatch-slate-dark);          /* 13.31:1 */
+    --text-muted: var(--swatch-slate-light);   /*  4.76:1 */
+
+    --border: var(--swatch-slate-a20);
+    --border-hover: var(--swatch-slate-light);
+
+    --link: var(--swatch-slate-dark);
+    --link-hover: var(--swatch-slate-light);
+
+    --accent: var(--swatch-accent);            /* 装饰性，不承载文字 */
+    /* --accent-strong 曾经也指 --swatch-accent，在 oat 底上实测 2.93:1，
+       连大字号的 3.0 门槛都过不去——它比浅色主题的底深，同一个橙撑不住。
+       .theme-clay 早就遇到过同样的问题并给了答案：饱和/深底上放弃换色，
+       强调交给字重与下划线。这里照办。想保留暖色强调就得引入一档更深的
+       原语（约 #9c4526，实测 4.61:1），那是新的品牌色，得由设计定。 */
+    --accent-strong: var(--swatch-slate-dark); /* 13.31:1 */
+
+    --button-primary-bg: var(--swatch-slate-dark);
+    --button-primary-border: var(--swatch-slate-dark);
+    --button-primary-text: var(--swatch-ivory-light);
+    --button-primary-bg-hover: var(--swatch-slate-medium);
+    --button-primary-border-hover: var(--swatch-slate-medium);
+    --button-primary-text-hover: var(--swatch-ivory-light);
+
+    --button-secondary-bg: var(--swatch-transparent);
+    --button-secondary-border: var(--swatch-slate-dark);
+    --button-secondary-text: var(--swatch-slate-dark);
+    --button-secondary-bg-hover: var(--swatch-slate-dark);
+    --button-secondary-border-hover: var(--swatch-slate-dark);
+    --button-secondary-text-hover: var(--swatch-ivory-light);
+
+    --button-tertiary-bg: var(--swatch-transparent);
+    --button-tertiary-border: var(--border);
+    --button-tertiary-text: var(--text);
+    --button-tertiary-bg-hover: var(--swatch-transparent);
+    --button-tertiary-border-hover: var(--text);
+    --button-tertiary-text-hover: var(--text);
+}
+
+/* 品牌色带 — 仅用于短文案 + CTA，不承载长正文与弱化文字层级 */
+.theme-clay {
+    --background: var(--swatch-clay);
+    --surface: var(--swatch-slate-a10);
+    --surface-hover: var(--swatch-slate-a20);
+
+    --card: var(--swatch-ivory-light);
+    --card-faded: var(--swatch-slate-a10);
+    --card-faded-hover: var(--swatch-slate-a20);
+
+    --text: var(--swatch-slate-dark);          /* 5.9:1 — AA，不用于长正文 */
+    --text-muted: var(--swatch-slate-dark);    /* 饱和底上不设弱化层级 */
+
+    --border: var(--swatch-slate-a20);
+    --border-hover: var(--swatch-slate-dark);
+
+    /* 饱和底上换色无法保证对比度，链接 hover 靠下划线表达 */
+    --link: var(--swatch-slate-dark);
+    --link-hover: var(--swatch-slate-dark);
+
+    --accent: var(--swatch-slate-dark);
+    --accent-strong: var(--swatch-slate-dark);
+
+    --button-primary-bg: var(--swatch-slate-dark);
+    --button-primary-border: var(--swatch-slate-dark);
+    --button-primary-text: var(--swatch-ivory-light);
+    --button-primary-bg-hover: var(--swatch-slate-medium);
+    --button-primary-border-hover: var(--swatch-slate-medium);
+    --button-primary-text-hover: var(--swatch-ivory-light);
+
+    --button-secondary-bg: var(--swatch-transparent);
+    --button-secondary-border: var(--swatch-slate-dark);
+    --button-secondary-text: var(--swatch-slate-dark);
+    --button-secondary-bg-hover: var(--swatch-slate-dark);
+    --button-secondary-border-hover: var(--swatch-slate-dark);
+    --button-secondary-text-hover: var(--swatch-ivory-light);
+
+    --button-tertiary-bg: var(--swatch-transparent);
+    --button-tertiary-border: var(--border);
+    --button-tertiary-text: var(--text);
+    --button-tertiary-bg-hover: var(--swatch-transparent);
+    --button-tertiary-border-hover: var(--text);
+    --button-tertiary-text-hover: var(--text);
+}

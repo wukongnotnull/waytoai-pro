@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
@@ -193,6 +193,28 @@ describe('Chinese typography overrides survive the cascade', () => {
     expect(block, 'defines html[lang="zh-TW"]').not.toBe('')
     expect(block).toMatch(/'Noto Sans TC'/)
     expect(block).toMatch(/'Noto Serif TC'/)
+  })
+})
+
+describe('showcase-only themes stay off the product pages', () => {
+  it('does not ship .theme-tinted or .theme-clay in the shared token file', () => {
+    expect(variablesCss).not.toMatch(/\.theme-tinted\s*\{/)
+    expect(variablesCss).not.toMatch(/\.theme-clay\s*\{/)
+  })
+
+  it('does not pull those themes into product-base via the import', () => {
+    expect(productBase).not.toMatch(/\.theme-tinted\s*\{/)
+    expect(productBase).not.toMatch(/\.theme-clay\s*\{/)
+  })
+
+  it('still defines them in the design-system-only sheet', () => {
+    const dsThemesPath = resolve(here, 'ds-themes.css')
+    const dsThemes = existsSync(dsThemesPath) ? readFileSync(dsThemesPath, 'utf8') : ''
+    expect(dsThemes).toMatch(/\.theme-tinted\s*\{/)
+    expect(dsThemes).toMatch(/\.theme-clay\s*\{/)
+    for (const token of ['--background', '--text', '--text-muted', '--accent-strong']) {
+      expect(dsThemes, `${token} still declared`).toMatch(new RegExp(`${token}:`))
+    }
   })
 })
 

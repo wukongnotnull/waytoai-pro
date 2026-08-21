@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
@@ -15,9 +15,16 @@ import { describe, expect, it } from 'vitest'
  *
  * So this measures rather than trusts: every foreground token against its own
  * theme's `--background`, and every documented figure against the real one.
+ *
+ * `.theme-tinted` and `.theme-clay` live in `ds-themes.css` (design-system
+ * page only). Swatches and the two public themes stay in `_variables.css`.
+ * Concatenating the two files keeps one measurement pass over all four.
  */
 const here = dirname(fileURLToPath(import.meta.url))
-const css = readFileSync(resolve(here, '_variables.css'), 'utf8')
+const variablesCss = readFileSync(resolve(here, '_variables.css'), 'utf8')
+const dsThemesPath = resolve(here, 'ds-themes.css')
+const dsThemesCss = existsSync(dsThemesPath) ? readFileSync(dsThemesPath, 'utf8') : ''
+const css = `${variablesCss}\n${dsThemesCss}`
 
 /** `--swatch-*` primitives, which are the only literals in the file. */
 const swatches = Object.fromEntries(
@@ -74,6 +81,16 @@ describe('theme contrast', () => {
   it('reads the palette out of _variables.css', () => {
     expect(Object.keys(swatches).length).toBeGreaterThan(15)
     expect(swatches['--swatch-ivory-medium']).toBe('#f0eee6')
+  })
+
+  it('keeps .theme-tinted and .theme-clay out of the shared token file', () => {
+    expect(variablesCss).not.toMatch(/\.theme-tinted\s*\{/)
+    expect(variablesCss).not.toMatch(/\.theme-clay\s*\{/)
+  })
+
+  it('defines those two themes in the design-system-only sheet', () => {
+    expect(dsThemesCss).toMatch(/\.theme-tinted\s*\{/)
+    expect(dsThemesCss).toMatch(/\.theme-clay\s*\{/)
   })
 
   for (const theme of THEMES) {

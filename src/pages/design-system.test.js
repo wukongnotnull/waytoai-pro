@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { beforeAll, describe, expect, it } from 'vitest'
@@ -19,6 +19,9 @@ import { beforeAll, describe, expect, it } from 'vitest'
  */
 const here = dirname(fileURLToPath(import.meta.url))
 const variables = readFileSync(resolve(here, '../styles/_variables.css'), 'utf8')
+const dsThemesPath = resolve(here, '../styles/ds-themes.css')
+const dsThemes = existsSync(dsThemesPath) ? readFileSync(dsThemesPath, 'utf8') : ''
+const themeSources = `${variables}\n${dsThemes}`
 
 let root
 
@@ -28,9 +31,9 @@ beforeAll(async () => {
   root = document.querySelector('#ds-root')
 })
 
-/** Tokens `_variables.css` defines, in any scope. */
+/** Tokens the shared sheet or the design-system-only themes define. */
 const defined = new Set(
-  [...variables.matchAll(/(--[a-z0-9-]+)\s*:/gi)].map((m) => m[1])
+  [...themeSources.matchAll(/(--[a-z0-9-]+)\s*:/gi)].map((m) => m[1])
 )
 
 describe('design system showcase', () => {
@@ -44,7 +47,7 @@ describe('design system showcase', () => {
     }
   })
 
-  it('every token it paints a swatch with is defined in _variables.css', () => {
+  it('every token it paints a swatch with is defined in the token sheets', () => {
     const swatches = [...root.querySelectorAll('.ds-swatch-color')]
     expect(swatches.length, 'the palette and semantic grids both render').toBeGreaterThan(20)
 
@@ -77,14 +80,21 @@ describe('design system showcase', () => {
     }
   })
 
-  it('every theme tile names a class _variables.css actually defines', () => {
+  it('every theme tile names a class the token sheets actually define', () => {
     const tiles = [...root.querySelectorAll('.ds-theme-tile')]
     expect(tiles).toHaveLength(4)
     for (const tile of tiles) {
       const theme = [...tile.classList].find((c) => c.startsWith('theme-'))
       expect(theme, 'tile carries a theme class').toBeTruthy()
-      expect(variables, `.${theme} is defined`).toContain(`.${theme} {`)
+      expect(themeSources, `.${theme} is defined`).toContain(`.${theme} {`)
     }
+  })
+
+  it('loads .theme-tinted and .theme-clay from the design-system-only sheet', () => {
+    expect(variables).not.toMatch(/\.theme-tinted\s*\{/)
+    expect(variables).not.toMatch(/\.theme-clay\s*\{/)
+    expect(dsThemes).toMatch(/\.theme-tinted\s*\{/)
+    expect(dsThemes).toMatch(/\.theme-clay\s*\{/)
   })
 
   it('shows all three button variants, so a dropped variant is visible', () => {

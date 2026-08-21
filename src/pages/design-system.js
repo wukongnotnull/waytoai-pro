@@ -1,3 +1,4 @@
+import '../styles/ds-themes.css'
 import '../styles/ds-showcase.css'
 import { mount } from '../components/mount.js'
 import { renderButton } from '../components/button.js'
