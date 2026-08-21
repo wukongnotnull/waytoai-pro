@@ -10,24 +10,36 @@ concurrency:
   group: ci-cd-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Least privilege by default; jobs opt into anything more.
+permissions:
+  contents: read
+
 env:
   DEPLOY_HOST: 118.25.83.245
   DEPLOY_USER: ubuntu
   DEPLOY_PATH: /var/www/waytoai-pro
-  NODE_VERSION: "20"
+  # Guard rails for the pre-rsync artifact check. dist/ is ~58 files and
+  # index.html is ~24 KB, so these are floors, not targets.
+  MIN_INDEX_BYTES: "2048"
+  MIN_FILE_COUNT: "30"
 
 jobs:
   ci:
     name: Test & Build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Install dependencies
@@ -43,7 +55,7 @@ jobs:
 
       - name: Upload dist artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: dist
           path: dist/
@@ -54,27 +66,94 @@ jobs:
     needs: ci
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
+      # Needed for scripts/smoke-deploy.mjs and .nvmrc, not for the site itself.
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
       - name: Download dist artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: dist
           path: dist
 
+      # rsync --delete is destructive: a truncated or empty artifact download
+      # would wipe the live site. Refuse to touch the server unless the payload
+      # looks like a real build.
+      - name: Verify artifact looks like a full site
+        run: |
+          set -euo pipefail
+          fail() {
+            echo "::error title=Artifact sanity check failed::$1"
+            echo "Refusing to run 'rsync --delete' against ${DEPLOY_PATH}; the live site is untouched."
+            exit 1
+          }
+
+          [ -f dist/index.html ] || fail "dist/index.html is missing from the downloaded artifact."
+
+          bytes=$(wc -c < dist/index.html | tr -d '[:space:]')
+          [ "$bytes" -ge "$MIN_INDEX_BYTES" ] \
+            || fail "dist/index.html is only ${bytes} bytes, expected at least ${MIN_INDEX_BYTES}."
+
+          files=$(find dist -type f | wc -l | tr -d '[:space:]')
+          [ "$files" -ge "$MIN_FILE_COUNT" ] \
+            || fail "artifact holds only ${files} files, expected at least ${MIN_FILE_COUNT}."
+
+          for required in en/index.html zh-TW/index.html sitemap.xml robots.txt; do
+            [ -f "dist/${required}" ] || fail "dist/${required} is missing from the downloaded artifact."
+          done
+
+          echo "artifact ok: ${files} files, dist/index.html ${bytes} bytes"
+
       - name: Setup SSH agent
-        uses: webfactory/ssh-agent@v0.9.0
+        uses: webfactory/ssh-agent@v0.10.0
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
-      - name: Add server to known_hosts
+      # A host key fetched with ssh-keyscan at deploy time is trusted on sight,
+      # which makes StrictHostKeyChecking decorative. Pin it from a secret the
+      # operator verified out of band instead.
+      - name: Pin server host key
+        env:
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
         run: |
+          set -euo pipefail
+          if [ -z "${SSH_KNOWN_HOSTS:-}" ]; then
+            echo "::error title=Missing SSH_KNOWN_HOSTS secret::Repository secret SSH_KNOWN_HOSTS is not set, so the deploy host key cannot be verified. Generate the value with 'ssh-keyscan -t ed25519 ${DEPLOY_HOST}', confirm the fingerprint against the server console, then add it under Settings > Secrets and variables > Actions. See docs/deploy.md section 2.3."
+            exit 1
+          fi
+
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+          printf '%s\n' "${SSH_KNOWN_HOSTS}" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+          if ! ssh-keygen -F "${DEPLOY_HOST}" -f ~/.ssh/known_hosts > /dev/null; then
+            echo "::error title=SSH_KNOWN_HOSTS has no entry for the deploy host::The secret is set but contains no key for ${DEPLOY_HOST}. Regenerate it with 'ssh-keyscan -t ed25519 ${DEPLOY_HOST}' and paste the full output."
+            exit 1
+          fi
+          echo "pinned host key for ${DEPLOY_HOST}"
 
       - name: Sync dist to server
         run: |
+          set -euo pipefail
           rsync -avz --delete \
-            -e "ssh -o StrictHostKeyChecking=yes" \
+            -e "ssh -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${HOME}/.ssh/known_hosts" \
             ./dist/ \
             "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"
+
+      # The files can land correctly and the site still serve the wrong URLs if
+      # the nginx vhost has drifted from deploy/nginx/waytoai-pro.conf, which is
+      # exactly what certbot did once already. Fail the run so it is visible.
+      - name: Smoke test the live site
+        run: npm run smoke:deploy

@@ -33,41 +33,11 @@ sudo apt install -y nginx
 # 站点目录，并交给 ubuntu 用户写入（供 rsync 部署）
 sudo mkdir -p /var/www/waytoai-pro
 sudo chown -R ubuntu:ubuntu /var/www/waytoai-pro
-
-# Nginx 站点配置（证书由 Certbot 接管后会改写本文件）
-sudo tee /etc/nginx/sites-available/waytoai-pro >/dev/null <<'EOF'
-server {
-    listen 80 default_server;
-    listen [::]:80 default_server;
-    server_name waytoai.cn www.waytoai.cn;
-
-    root /var/www/waytoai-pro;
-    index index.html;
-
-    # Directory pages live at …/index.html. Keep /vole, not /vole/.
-    location ~ ^(.+)/$ {
-        return 301 $1$is_args$args;
-    }
-
-    location / {
-        try_files $uri $uri/index.html =404;
-    }
-
-    # 可选：较长缓存静态资源
-    location /assets/ {
-        try_files $uri =404;
-        expires 7d;
-        add_header Cache-Control "public";
-    }
-}
-EOF
-
-sudo ln -sfn /etc/nginx/sites-available/waytoai-pro /etc/nginx/sites-enabled/waytoai-pro
-# 若存在默认站点且冲突，可禁用：
-sudo rm -f /etc/nginx/sites-enabled/default
-
-sudo nginx -t && sudo systemctl reload nginx
 ```
+
+Nginx 站点配置**不再内联在本文档里**。权威版本是仓库中的
+[`deploy/nginx/waytoai-pro.conf`](../deploy/nginx/waytoai-pro.conf)，
+安装步骤见 [§1.1](#11-安装--重装-nginx-配置)。
 
 防火墙若开启，需放行 80 与 443：
 
@@ -78,6 +48,87 @@ sudo ufw enable   # 仅在尚未启用时执行
 ```
 
 腾讯云安全组也需放行 **TCP 80 / 443**。
+
+### 1.1 安装 / 重装 Nginx 配置
+
+唯一权威副本：`deploy/nginx/waytoai-pro.conf`。服务器上的
+`/etc/nginx/sites-available/waytoai-pro` 必须与它逐字一致；两者不一致就是 bug，
+以仓库为准。下面这套命令**幂等**，首次初始化和事后修复漂移都用它。
+
+```bash
+# ── 本机（仓库根目录）：把权威配置送到服务器临时目录 ────────────────────
+scp deploy/nginx/waytoai-pro.conf ubuntu@118.25.83.245:/tmp/waytoai-pro.conf
+
+# ── 服务器：先备份，再看差异 ──────────────────────────────────────────
+ssh ubuntu@118.25.83.245
+
+sudo cp -a /etc/nginx/sites-available/waytoai-pro \
+  "/etc/nginx/sites-available/waytoai-pro.bak.$(date +%Y%m%d%H%M%S)"
+
+# 看看现网被改成了什么（certbot 的手笔通常在这里现形）
+sudo diff -u /etc/nginx/sites-available/waytoai-pro /tmp/waytoai-pro.conf || true
+
+# ── 服务器：安装并校验 ────────────────────────────────────────────────
+sudo install -o root -g root -m 0644 /tmp/waytoai-pro.conf \
+  /etc/nginx/sites-available/waytoai-pro
+sudo ln -sfn /etc/nginx/sites-available/waytoai-pro \
+  /etc/nginx/sites-enabled/waytoai-pro
+sudo rm -f /etc/nginx/sites-enabled/default
+
+# nginx -t 不过就不要 reload。&& 保证这一点。
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+`nginx -t` 失败时**不会**动到线上：旧的 worker 继续按旧配置服务。回滚：
+
+```bash
+LATEST_BAK=$(ls -1t /etc/nginx/sites-available/waytoai-pro.bak.* | head -1)
+echo "rolling back to ${LATEST_BAK}"
+sudo cp -a "$LATEST_BAK" /etc/nginx/sites-available/waytoai-pro
+sudo nginx -t && sudo systemctl reload nginx
+sudo systemctl status nginx --no-pager
+```
+
+改完在本机验证（`/chronobee` 必须 200，`/chronobee/` 必须 301 回无斜杠）：
+
+```bash
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://waytoai.cn/chronobee
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://waytoai.cn/chronobee/
+npm run smoke:deploy
+```
+
+### 1.2 Nginx 配置漂移（certbot 会改写 vhost）
+
+**已经发生过一次。** `certbot --nginx … --redirect` 会就地重写
+`/etc/nginx/sites-available/waytoai-pro`，那次重写把无尾斜杠的
+`location ~ ^(.+)/$` 块删掉了。后果不是 500，而是静默的 SEO 退化：
+
+- 站点改回 nginx 默认的目录行为，`/chronobee` → 301 → `/chronobee/`；
+- 而 `src/i18n/paths.js` 生成的 canonical、hreflang、`og:url`、`sitemap.xml`
+  全部指向**无斜杠**那一版；
+- 于是每一条规范 URL 都躺在 301 后面，Google 会丢弃 hreflang 标注，
+  zh-CN / zh-TW / en 三语簇就此散架。
+
+因为配置没有进版本库、部署后也没有任何校验，这个问题存活了几个月。
+现在两道防线都补上了：`deploy/nginx/waytoai-pro.conf`（版本化）+
+`scripts/smoke-deploy.mjs`（每次部署后跑）。
+
+**以后签发/续期证书，不要再让 certbot 碰 vhost。** 证书路径已经写死在
+配置文件里，用 `certonly` 只签证书、不装配置：
+
+```bash
+sudo certbot certonly --nginx -d waytoai.cn -d www.waytoai.cn
+sudo systemctl reload nginx
+```
+
+自动续期（`certbot.timer`）走的也是 `certonly` 语义，不重写 vhost，安全。
+但只要执行过任何带 `--nginx` 安装器的 certbot 命令，就回到 [§1.1](#11-安装--重装-nginx-配置)
+重装一遍配置，并跑 `npm run smoke:deploy` 确认。
+
+> 注意：`deploy/nginx/waytoai-pro.conf` 相比线上现状多做了一件事——
+> 把 `https://www.waytoai.cn/*` 301 到 apex 域名。目前 www 直接返回 200，
+> 与 apex 构成重复内容；而 `SITE_ORIGIN` 只认 apex。冒烟测试里这一项是
+> **警告**而非失败，不想合并 www 就把该 server 块删掉即可。
 
 ---
 
@@ -119,6 +170,38 @@ ssh -i ./waytoai-pro-deploy ubuntu@118.25.83.245 'echo ok && ls /var/www/waytoai
 
 验证通过后，可删除本机临时密钥文件，或妥善离线保管；GitHub 里已保存私钥即可供 Actions 使用。
 
+### 2.3 服务器主机公钥放到 GitHub Secrets（`SSH_KNOWN_HOSTS`）
+
+流水线过去在每次部署时用 `ssh-keyscan` 现抓主机公钥再写进 `known_hosts`，
+然后打开 `StrictHostKeyChecking=yes`。抓来的密钥没有任何校验，所以这个 strict
+其实是装饰品——每一次运行都是一次「首次信任」。现在改成从 Secret 读取固定的
+主机公钥，**Secret 缺失就直接失败**，不再静默降级。
+
+```bash
+# 1. 本机取主机公钥（就是要存进 Secret 的那一行）
+ssh-keyscan -t ed25519 118.25.83.245
+
+# 2. 算出它的指纹
+ssh-keyscan -t ed25519 118.25.83.245 2>/dev/null | ssh-keygen -lf -
+```
+
+第 2 步的指纹必须和服务器上自己报的一致才算可信。用**控制台**或已有的可信
+SSH 会话，在服务器上执行：
+
+```bash
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+```
+
+两边指纹对上之后，把**第 1 步的完整输出**存为仓库 Secret：
+
+1. 仓库 → **Settings** → **Secrets and variables** → **Actions**
+2. **New repository secret**
+3. Name：`SSH_KNOWN_HOSTS`
+4. Value：`ssh-keyscan` 输出的整行（`118.25.83.245 ssh-ed25519 AAAA…`）
+
+服务器重装或轮换主机密钥后，这个 Secret 要重新走一遍上面的流程，
+否则部署会以「host key verification failed」失败——这是预期行为。
+
 ---
 
 ## 3. 流水线说明
@@ -127,10 +210,53 @@ ssh -i ./waytoai-pro-deploy ubuntu@118.25.83.245 'echo ok && ls /var/www/waytoai
 
 | 事件 | 行为 |
 |------|------|
-| PR → `main` | `npm ci` → `npm test` → `npm run build` |
-| push → `main` | 同上，再通过 `rsync --delete` 同步 `dist/` 到 `/var/www/waytoai-pro/` |
+| PR → `main` | `npm ci` → `npm test` → `npm run test:i18n-dist` |
+| push → `main` | 同上，再依次执行产物体检 → `rsync --delete` 同步到 `/var/www/waytoai-pro/` → 线上冒烟测试 |
 
-缺少 `SSH_PRIVATE_KEY` 时，CI 仍可通过，**Deploy** 任务会失败。
+流水线里的几处安全约束：
+
+| 机制 | 作用 |
+|------|------|
+| `permissions: contents: read` | 工作流令牌按最小权限收敛，不再继承仓库默认权限 |
+| `.nvmrc` + `node-version-file` | 本机与 CI 用同一个 Node 版本（Vitest 4 要求 ≥ 20.19） |
+| 产物体检 | `rsync --delete` 前确认 `dist/index.html` 存在且非空、文件数达标、三语入口齐全；不达标直接中止，**不碰服务器** |
+| `SSH_KNOWN_HOSTS` | 固定主机公钥，取代每次现抓的 `ssh-keyscan`（见 [§2.3](#23-服务器主机公钥放到-github-secretsssh_known_hosts)） |
+| `npm run smoke:deploy` | 同步完成后打线上，校验规范 URL 真的返回 200（见 [§3.1](#31-部署后冒烟测试)） |
+
+缺少 `SSH_PRIVATE_KEY` 或 `SSH_KNOWN_HOSTS` 时，CI 仍可通过，**Deploy** 任务会失败。
+
+### 3.1 部署后冒烟测试
+
+`scripts/smoke-deploy.mjs`，本机随时可跑（只发 GET/HEAD，对线上无副作用）：
+
+```bash
+npm run smoke:deploy
+# 或指向别的环境
+node scripts/smoke-deploy.mjs --base https://waytoai.cn
+```
+
+URL 清单直接从线上 `sitemap.xml` 读取（它由 `src/seo/sitemap.js` 在构建时生成），
+所以新增页面自动纳入检查，脚本不需要跟着页面注册表改。脚本里的 `CORE_PATHS`
+只是一条下限，防止 sitemap 被截断时检查变得毫无意义。
+
+检查项：
+
+| 检查 | 级别 |
+|------|------|
+| `sitemap.xml` 可达、条数达标、覆盖三语核心页 | 失败 |
+| `sitemap.xml` 里所有 `<loc>` 都是无尾斜杠形式 | 失败 |
+| 每条规范 URL 直接返回 200（**不是** 301） | 失败 |
+| `/chronobee/` 301 回 `/chronobee`（证明 nginx 那个 location 块还在） | 失败 |
+| `robots.txt` 可达且声明了 sitemap | 失败 |
+| `www.waytoai.cn` 301 到 apex | 警告 |
+
+**冒烟失败会让工作流变红，但不会自动回滚，这是刻意的。** 到这一步文件已经同步
+完成，而这类失败的成因几乎总在服务器侧（nginx vhost 漂移），不在产物里——
+回滚 `dist/` 既治不了 301，还会把好内容换成旧内容，纯属帮倒忙。部署目录也不是
+按版本分目录的（`rsync --delete` 直接覆盖单一目录），本来就没有便宜的回滚点。
+所以这里的定位是**告警**：红色构建 + 指名道姓的报错（哪条 URL、期望什么、
+实际什么、去改哪个文件），把人导向 [§1.1](#11-安装--重装-nginx-配置) 的真正修复动作。
+网络抖动会重试三次，只有稳定的错误状态才判失败。
 
 ---
 
@@ -143,6 +269,9 @@ ssh -i ./waytoai-pro-deploy ubuntu@118.25.83.245 'echo ok && ls /var/www/waytoai
 5. [x] Actions 中 **CI/CD** 全绿
 6. [x] 打开站点与 `/design-system.html` 确认页面
 7. [x] 域名 `waytoai.cn` / `www` 已绑 HTTPS
+8. [ ] GitHub Secret `SSH_KNOWN_HOSTS` 已配置（[§2.3](#23-服务器主机公钥放到-github-secretsssh_known_hosts)）——**未配置则 Deploy 必失败**
+9. [ ] 线上 vhost 已与 `deploy/nginx/waytoai-pro.conf` 对齐（[§1.1](#11-安装--重装-nginx-配置)）
+10. [ ] `npm run smoke:deploy` 全绿——**在完成第 9 项之前它一定是红的**
 
 ---
 
@@ -150,17 +279,25 @@ ssh -i ./waytoai-pro-deploy ubuntu@118.25.83.245 'echo ok && ls /var/www/waytoai
 
 DNS（阿里云/万网）：`waytoai.cn`、`www.waytoai.cn` → `A` → `118.25.83.245`。
 
-证书申请（续期提醒发到下方邮箱；系统另有 `certbot.timer` 自动续期）：
+证书当初是这样签的——**留作存档，不要再照抄执行**：
 
 ```bash
+# ⚠️ 历史命令。--nginx 安装器 + --redirect 会重写 vhost，
+#    正是它删掉了无尾斜杠的 location 块。详见 §1.2。
 sudo apt install -y certbot python3-certbot-nginx
 sudo certbot --nginx \
-  -d waytoai.cn \
-  -d www.waytoai.cn \
+  -d waytoai.cn -d www.waytoai.cn \
   --email 1390128154@qq.com \
-  --agree-tos \
-  --no-eff-email \
-  --redirect
+  --agree-tos --no-eff-email --redirect
+```
+
+今后重新签发一律用 `certonly`——只签证书，不碰 vhost
+（HTTPS 跳转和证书路径都已固化在 `deploy/nginx/waytoai-pro.conf` 里）：
+
+```bash
+sudo certbot certonly --nginx -d waytoai.cn -d www.waytoai.cn
+sudo systemctl reload nginx
+npm run smoke:deploy   # 本机跑，确认 vhost 没被动过
 ```
 
 - 证书路径：`/etc/letsencrypt/live/waytoai.cn/`
