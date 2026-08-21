@@ -4,7 +4,7 @@ export const home = {
     description:
       '悟空非空也出品：AI学习与会员服务，以及时间记录应用Chrono Bee',
   },
-  brand: 'AI之道官网',
+  brand: 'AI之道',
   nav: [
     { href: '#home', label: '首页' },
     { href: '#about', label: '关于' },
@@ -43,8 +43,6 @@ export const home = {
   hero: {
     titleHtml: '探索<span class="text-gradient">AI之道</span>',
     subtitle: '全网最强科普AI知识的专享网站',
-    descriptionHtml:
-      '<strong>悟空非空也</strong>的粉丝专享网站，帮助粉丝快速高效地学习和应用AI技术',
     actions: [
       { variant: 'primary', href: '#contact', label: '成为会员', size: 'lg' },
       {

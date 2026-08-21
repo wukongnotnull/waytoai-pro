@@ -519,11 +519,11 @@ import { renderFooter } from './footer.js'
 describe('layout factories', () => {
   it('renderNavbar', () => {
     const html = renderNavbar({
-      brand: 'AI之道官网',
+      brand: 'AI之道',
       links: [{ href: '#home', label: '首页' }],
     })
     expect(html).toContain('navbar')
-    expect(html).toContain('AI之道官网')
+    expect(html).toContain('AI之道')
     expect(html).toContain('href="#home"')
     expect(html).toContain('首页')
     expect(html).toContain('navbarNav')
@@ -585,7 +585,7 @@ export function renderSectionShell({ id, innerHtml, className = '' }) {
 `src/data/nav.js`:
 
 ```js
-export const brand = 'AI之道官网'
+export const brand = 'AI之道'
 export const navLinks = [
   { href: '#home', label: '首页' },
   { href: '#about', label: '关于我们' },

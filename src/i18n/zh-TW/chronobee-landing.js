@@ -3,7 +3,7 @@ export const chronobeeLanding = {
     title: 'Chrono Bee — 一天過完，別只剩「好快啊」',
     description: '把時間花在哪，看得清；iPhone、iPad與Mac，本地優先，AI可選',
   },
-  brandHomeLabel: 'AI之道官網',
+  brandHomeLabel: 'AI之道',
   productLabel: 'Chrono Bee',
   daytapeAria: '示例：一天被拆成的活動片段',
   daytapeMeta: ['今日足跡 · 示例', '06:40 — 22:15'],
@@ -89,7 +89,7 @@ export const chronobeeLanding = {
     product: '產品頁',
     support: '技術支援',
     privacy: '隱私政策',
-    backHome: '返回官網',
+    backHome: '返回首頁',
     tagline: 'CHRONO BEE · 記錄時間去向，複盤每一天',
   },
 }

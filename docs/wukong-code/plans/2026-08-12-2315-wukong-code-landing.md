@@ -108,7 +108,7 @@ export const wukongCodeLanding = {
     title: 'Wukong Code｜让编程智能体像工程师一样工作',
     description: '面向编程智能体的软件开发方法论，从需求探索、设计规划到TDD、代码评审与最终验证。',
   },
-  brandHomeLabel: 'AI之道官网',
+  brandHomeLabel: 'AI之道',
   productLabel: 'Wukong Code',
   actions: {
     install: '立即安装',

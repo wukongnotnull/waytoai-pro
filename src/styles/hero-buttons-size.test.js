@@ -52,7 +52,6 @@ describe('hero renders without decorative geometry', () => {
     const hero = renderHero({
       titleHtml: '探索<span class="text-gradient">AI之道</span>',
       subtitle: '副标题',
-      descriptionHtml: '描述',
       actions: [
         {
           variant: 'primary',
@@ -102,5 +101,6 @@ describe('buildHomeHtml smoke', () => {
     expect(html).toContain('Wukong Code')
     expect((html.match(/step-card/g) ?? []).length).toBe(4)
     expect(html).not.toMatch(/class="btn btn-primary[^"]*\bme-3\b/)
+    expect(html).not.toContain('hero-description')
   })
 })

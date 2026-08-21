@@ -1,4 +1,4 @@
-export const brand = 'AI之道官网'
+export const brand = 'AI之道'
 
 export const navLinks = [
   { href: '#home', label: '首页' },

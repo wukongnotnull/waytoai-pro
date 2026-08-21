@@ -31,10 +31,10 @@ describe('CJK hygiene: spacing & measure', () => {
     })
   }
 
-  it('root 声明 --measure-hero，hero 用它而不是硬编码 ch', () => {
+  it('root 声明 --measure-hero，不再用硬编码 ch 当 hero 测字宽', () => {
     expect(variables).toMatch(/--measure-hero:\s*/)
-    expect(sections).toMatch(/max-width:\s*var\(--measure-hero\)/)
     expect(sections).not.toMatch(/\.hero-description\s*\{[^}]*max-width:\s*40ch/)
+    expect(sections).not.toMatch(/\.hero-description\s*\{/)
   })
 
   it('统计数字用 tabular-nums', () => {
@@ -51,18 +51,12 @@ describe('CJK hygiene: Hero / 关于区引文统一衬线', () => {
     expect(variables).not.toMatch(/@font-face/)
   })
 
-  it('hero 副标与描述同用衬线栈与同一字号；about 描述用更小字号并提高对比', () => {
+  it('hero 副标用衬线栈；about 描述用更小字号并提高对比', () => {
     const sub = sections.match(/\.hero-subtitle\s*\{([^}]+)\}/)?.[1] ?? ''
-    const desc = sections.match(/\.hero-description\s*\{([^}]+)\}/)?.[1] ?? ''
     const about = components.match(/\.about-content p\s*\{([^}]+)\}/)?.[1] ?? ''
     const product = components.match(/\.product-lede\s*\{([^}]+)\}/)?.[1] ?? ''
-    for (const [name, block] of [
-      ['hero-subtitle', sub],
-      ['hero-description', desc],
-    ]) {
-      expect(block, name).toMatch(/font-family:\s*var\(--font-serif\)/)
-      expect(block, name).toMatch(/font-size:\s*var\(--fs-para-m\)/)
-    }
+    expect(sub).toMatch(/font-family:\s*var\(--font-serif\)/)
+    expect(sub).toMatch(/font-size:\s*var\(--fs-para-m\)/)
     expect(about).toMatch(/font-family:\s*var\(--font-serif\)/)
     expect(about).toMatch(/font-size:\s*var\(--fs-para-xs\)/)
     expect(about).toMatch(/color:\s*var\(--text\)/)

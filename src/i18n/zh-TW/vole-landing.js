@@ -4,7 +4,7 @@ export const voleLanding = {
     description:
       '先預覽再清理。命令列與圖形介面，預設可復原。單一 Rust 二進位 · plan → apply · 預設廢紙簍',
   },
-  brandHomeLabel: 'AI之道官網',
+  brandHomeLabel: 'AI之道',
   productLabel: 'Vole',
   heroH1: '先預覽，再清理',
   heroShots: {
@@ -223,7 +223,7 @@ brew install vole`,
     lead: '先看候選再決定。命令列或圖形介面，都是同一套原則',
   },
   footer: {
-    backHome: '返回官網',
+    backHome: '返回首頁',
     tagline: 'VOLE · GPL-3.0 · © 悟空非空也 · macOS 12+',
   },
 }

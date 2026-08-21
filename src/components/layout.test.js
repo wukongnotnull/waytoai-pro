@@ -7,13 +7,14 @@ import { renderFooter } from './footer.js'
 describe('layout factories', () => {
   it('renderNavbar', () => {
     const html = renderNavbar({
-      brand: 'AI之道官网',
+      brand: 'AI之道',
       links: [{ href: '#home', label: '首页' }],
     })
     expect(html).toContain('navbar')
     expect(html).toContain('navbar-light')
     expect(html).not.toContain('navbar-dark')
-    expect(html).toContain('AI之道官网')
+    expect(html).toContain('AI之道')
+    expect(html).not.toContain('AI之道官网')
     expect(html).toContain('src="/favicon.svg"')
     expect(html).toContain('navbar-brand-mark')
     expect(html).toContain('href="#home"')
@@ -24,7 +25,7 @@ describe('layout factories', () => {
 
   it('renderNavbar dropdown', () => {
     const html = renderNavbar({
-      brand: 'AI之道官网',
+      brand: 'AI之道',
       links: [
         {
           label: '产品',
@@ -65,7 +66,6 @@ describe('layout factories', () => {
     const html = renderHero({
       titleHtml: '探索<span class="text-gradient">AI之道</span>',
       subtitle: '副标题',
-      descriptionHtml: '<strong>悟空非空也</strong>的粉丝专享网站',
       actions: [
         { variant: 'primary', href: 'https://example.com', label: '飞书端知识库', size: 'lg', target: '_blank' },
         { variant: 'outline', href: '#contact', label: '成为会员', size: 'lg' },
@@ -75,6 +75,7 @@ describe('layout factories', () => {
     expect(html).toContain('text-gradient')
     expect(html).toContain('btn-primary')
     expect(html).toContain('成为会员')
+    expect(html).not.toContain('hero-description')
   })
 
   it('renderSectionShell', () => {

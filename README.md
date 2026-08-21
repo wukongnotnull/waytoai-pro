@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="AI之道官网：悟空非空也出品的会员学习站，以及 Chrono Bee、Vole、Wukong Code 三款产品页">
+  <img src="./assets/readme/hero.svg" width="100%" alt="AI之道：悟空非空也出品的会员学习站，以及 Chrono Bee、Vole、Wukong Code 三款产品页">
 </p>
 
 <p align="center">

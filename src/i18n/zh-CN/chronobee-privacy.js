@@ -1,6 +1,6 @@
 export const chronobeePrivacy = {
   meta: {"title":"Chrono Bee 隐私政策","description":"Chrono Bee 隐私政策：说明本应用如何收集、使用、存储与保护你的信息。"},
-  brandHomeLabel: "AI之道官网",
+  brandHomeLabel: "AI之道",
   productLabel: "Chrono Bee",
   eyebrow: "Privacy Policy",
   h1: "Chrono Bee 隐私政策",
@@ -10,7 +10,7 @@ export const chronobeePrivacy = {
   updatedDate: "2026-08-06",
   leadHtml: "本隐私政策说明 Chrono Bee（以下简称「本应用」）如何收集、使用、存储与保护你的信息。请在使用本应用前仔细阅读。继续使用即表示你理解并同意本政策所述做法。",
   operatorHtml: "<strong>运营方：</strong>悟空非空也（以下简称「我们」） · <strong>联系邮箱：</strong><a href=\"mailto:1390128154@qq.com\">1390128154@qq.com</a>",
-  footer: {"navAria":"相关页面","product":"产品页","support":"技术支持","privacy":"隐私政策","backHome":"返回官网"},
+  footer: {"navAria":"相关页面","product":"产品页","support":"技术支持","privacy":"隐私政策","backHome":"返回首页"},
   footerTag: "CHRONO BEE · PRIVACY",
   articleHtml: `
 <h2>1. 我们遵循的原则</h2>

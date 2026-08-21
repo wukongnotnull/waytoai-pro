@@ -18,6 +18,8 @@ describe('buildHomeHtml i18n', () => {
     expect(html).toContain('product-spotlight-grid')
     expect(html).toContain('Qnoto')
     expect(html).not.toMatch(/qnote/i)
+    expect(html).toContain('AI之道')
+    expect(html).not.toContain('AI之道官网')
   })
 
   it('renders English', () => {
@@ -49,6 +51,8 @@ describe('buildHomeHtml i18n', () => {
     expect(html).toContain('href="/zh-TW/wukong-code"')
     expect(html).toContain('href="/zh-TW/qnoto"')
     expect(html).toContain('Qnoto')
+    expect(html).toContain('AI之道')
+    expect(html).not.toContain('AI之道官網')
   })
 
   it('places products before services in nav and page', () => {

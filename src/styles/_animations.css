@@ -29,7 +29,6 @@
     /* Hero 逐层进场 */
     .hero-title,
     .hero-subtitle,
-    .hero-description,
     .hero-buttons {
         opacity: 0;
         animation: fadeInUp var(--dur-reveal) var(--ease-out-expo) forwards;
@@ -37,8 +36,7 @@
 
     .hero-title { animation-delay: 0.1s; }
     .hero-subtitle { animation-delay: 0.2s; }
-    .hero-description { animation-delay: 0.3s; }
-    .hero-buttons { animation-delay: 0.4s; }
+    .hero-buttons { animation-delay: 0.3s; }
 
     /* 导航链接 stagger */
     .navbar-nav .nav-link {

@@ -35,6 +35,10 @@ describe('buildVoleLanding', () => {
     expect(html).toContain('id="install"')
     expect(html).not.toContain('vl-plan-pane')
     expect(html).not.toContain('clean.plan.json')
+    expect(html).toContain('AI之道')
+    expect(html).not.toContain('AI之道官网')
+    expect(html).toContain('返回首页')
+    expect(html).not.toContain('返回官网')
   })
 
   it('EN landing uses localized copy and locale-prefixed links', () => {
@@ -53,6 +57,10 @@ describe('buildVoleLanding', () => {
     expect(html).toContain('href="/zh-TW/vole"')
     expect(html).toContain('href="/zh-TW"')
     expect(html).not.toContain('先预览，再清理')
+    expect(html).toContain('AI之道')
+    expect(html).not.toContain('AI之道官網')
+    expect(html).toContain('返回首頁')
+    expect(html).not.toContain('返回官網')
   })
 
   it('includes canonical, hreflang, and Vole SoftwareApplication', () => {

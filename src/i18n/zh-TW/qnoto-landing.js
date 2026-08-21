@@ -4,7 +4,7 @@ export const qnotoLanding = {
     description:
       '滑鼠移到 MacBook 瀏海，筆記立刻展開。本機 Markdown 速記，不必帳號，不連網也能用。',
   },
-  brandHomeLabel: 'AI之道官網',
+  brandHomeLabel: 'AI之道',
   productLabel: 'Qnoto',
   heroEyebrow: 'Qnoto，就是 Quick Note',
   heroH1: '快速記，讓記錄快過遺忘',
@@ -170,7 +170,7 @@ export const qnotoLanding = {
     navAria: '相關頁面',
     support: '技術支援',
     privacy: '隱私政策',
-    backHome: '返回官網',
+    backHome: '返回首頁',
     tagline: 'Qnoto · 隨手記，快速記',
   },
 }

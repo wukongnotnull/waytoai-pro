@@ -17,6 +17,10 @@ describe('buildChronoBeeLanding', () => {
     expect(html).toContain('href="/chronobee/privacy"')
     expect(html).toContain('src="/favicon.svg"')
     expect(html).toContain('doc-brand-mark')
+    expect(html).toContain('AI之道')
+    expect(html).not.toContain('AI之道官网')
+    expect(html).toContain('返回首页')
+    expect(html).not.toContain('返回官网')
   })
 
   it('download buttons open the Chrono Bee App Store listing', () => {

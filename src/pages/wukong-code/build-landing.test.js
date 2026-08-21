@@ -58,6 +58,10 @@ describe('buildWukongCodeLanding', () => {
     expect(html).not.toContain('class="wc-design-row')
     expect(html).toContain('github.com/wukongnotnull/wukong-code')
     expect(html).toContain('rel="noopener noreferrer"')
+    expect(html).toContain('AI之道')
+    expect(html).not.toContain('AI之道官网')
+    expect(html).toContain('返回首页')
+    expect(html).not.toContain('返回官网')
   })
 
   it('renders locale-prefixed product links and localized copy', () => {
@@ -70,6 +74,10 @@ describe('buildWukongCodeLanding', () => {
     expect(en).toContain('data-header="Ordinary prompt"')
     expect(tw).toContain('href="/zh-TW/wukong-code"')
     expect(tw).toContain('讓程式設計智能體像工程師一樣工作')
+    expect(tw).toContain('AI之道')
+    expect(tw).not.toContain('AI之道官網')
+    expect(tw).toContain('返回首頁')
+    expect(tw).not.toContain('返回官網')
   })
 
   it('includes canonical, hreflang and DeveloperApplication JSON-LD', () => {

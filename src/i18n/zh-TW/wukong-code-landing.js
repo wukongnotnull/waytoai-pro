@@ -4,7 +4,7 @@ export const wukongCodeLanding = {
     description:
       '面向程式設計智能體的軟體開發方法論，從需求探索、設計規劃到TDD、程式碼審查與最終驗證。',
   },
-  brandHomeLabel: 'AI之道官網',
+  brandHomeLabel: 'AI之道',
   productLabel: 'Wukong Code',
   actions: {
     install: '立即安裝',
@@ -222,7 +222,7 @@ export const wukongCodeLanding = {
       'Wukong Code，讓AI生成的不只是程式碼，而是更值得信任的交付。',
   },
   footer: {
-    backHome: '返回官網',
+    backHome: '返回首頁',
     tagline: 'WUKONG CODE · MIT · © 悟空非空也',
   },
 }

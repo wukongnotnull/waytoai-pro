@@ -24,7 +24,19 @@ describe('buildQnotoLanding', () => {
     expect(html).toContain('href="/qnoto"')
     expect(html).toContain('src="/favicon.svg"')
     expect(html).toContain('doc-brand-mark')
+    expect(html).toContain('AI之道')
+    expect(html).not.toContain('AI之道官网')
+    expect(html).toContain('返回首页')
+    expect(html).not.toContain('返回官网')
     expect(html).not.toMatch(/qnote/i)
+  })
+
+  it('zh-TW brand home label omits 官網', () => {
+    const html = buildQnotoLanding('zh-TW')
+    expect(html).toContain('AI之道')
+    expect(html).not.toContain('AI之道官網')
+    expect(html).toContain('返回首頁')
+    expect(html).not.toContain('返回官網')
   })
 
   it('EN landing uses English copy, Qnoto brand, and prefixed links', () => {

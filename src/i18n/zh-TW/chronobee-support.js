@@ -1,13 +1,13 @@
 export const chronobeeSupport = {
   meta: {"title":"Chrono Bee 技術支援","description":"Chrono Bee 技術支援：常見問題、排查步驟與聯繫方式。"},
-  brandHomeLabel: "AI之道官網",
+  brandHomeLabel: "AI之道",
   productLabel: "Chrono Bee",
   eyebrow: "Support",
   h1: "Chrono Bee 技術支援",
   updatedLabel: "更新",
   updatedDate: "2026-08-06",
   leadHtml: "感謝使用 Chrono Bee。這裡彙總常見問題與聯繫方式，幫助你更快解決問題。",
-  footer: {"navAria":"相關頁面","product":"產品頁","support":"技術支援","privacy":"隱私政策","backHome":"返回官網"},
+  footer: {"navAria":"相關頁面","product":"產品頁","support":"技術支援","privacy":"隱私政策","backHome":"返回首頁"},
   footerTag: "CHRONO BEE · SUPPORT",
   articleHtml: `
 <h2>關於 Chrono Bee</h2>

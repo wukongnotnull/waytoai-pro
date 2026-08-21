@@ -1,14 +1,13 @@
 import { renderButton } from './button.js'
 import { escapeHtml } from './html.js'
 
-export function renderHero({ titleHtml, subtitle, descriptionHtml, actions = [] }) {
+export function renderHero({ titleHtml, subtitle, actions = [] }) {
   const buttons = actions.map((action) => renderButton(action)).join('\n                            ')
   return `<section id="home" class="hero-section">
         <div class="container">
             <div class="hero-content">
                 <h1 class="hero-title">${titleHtml}</h1>
                 <p class="hero-subtitle">${escapeHtml(subtitle)}</p>
-                <p class="hero-description">${descriptionHtml}</p>
                 <div class="hero-buttons">
                     ${buttons}
                 </div>

@@ -43,8 +43,6 @@ export const home = {
   hero: {
     titleHtml: 'Explore <span class="text-gradient">WayToAI</span>',
     subtitle: 'A premium site for learning and applying AI',
-    descriptionHtml:
-      '<strong>WuKongNotNull</strong>’s fan-exclusive site to learn and apply AI faster',
     actions: [
       { variant: 'primary', href: '#contact', label: 'Become a Member', size: 'lg' },
       {

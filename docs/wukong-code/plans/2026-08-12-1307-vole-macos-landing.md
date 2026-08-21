@@ -99,7 +99,7 @@ export const voleMacosLanding = {
     description:
       'Vole 帮你找出缓存、日志、卸载残留、安装包和构建垃圾。清理前先预览，勾选后再执行，默认移入废纸篓。安全、透明、开源。',
   },
-  brandHomeLabel: 'AI之道官网',
+  brandHomeLabel: 'AI之道',
   productLabel: 'Vole for macOS',
   mascotAlt: 'Vole 品牌吉祥物',
   guiPreview: {
