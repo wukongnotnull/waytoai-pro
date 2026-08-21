@@ -3,6 +3,8 @@
  * 导航栏交互、动画效果
  */
 
+import { Collapse } from 'bootstrap'
+
 export function initSite(options = {}) {
     initNavbar();
     initScrollAnimations();
@@ -37,7 +39,7 @@ function initNavbar() {
             // 移动端关闭菜单
             const navbarCollapse = document.querySelector('.navbar-collapse');
             if (navbarCollapse?.classList.contains('show')) {
-                const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                const bsCollapse = Collapse.getInstance(navbarCollapse);
                 if (bsCollapse) {
                     bsCollapse.hide();
                 }
