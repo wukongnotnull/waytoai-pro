@@ -7,7 +7,7 @@ export const qnotoLanding = {
   brandHomeLabel: 'AI之道官网',
   productLabel: 'Qnoto',
   heroEyebrow: 'Qnoto，就是 Quick Note',
-  heroH1: '随手记，快速记',
+  heroH1: '随手记，快速记，让记录快过遗忘',
   heroLead: '灵感乍现，悬停刘海，快速记下',
   heroTrust: '适用于 macOS 14 及以上，Apple Silicon 与 Intel 均支持',
   heroShots: {
@@ -112,6 +112,7 @@ export const qnotoLanding = {
       '每条笔记就是一个 .md 文件，任何编辑器都能打开',
       '存放位置自己选，默认在「文档」文件夹',
       '不再需要的笔记先归档，确认后才真正删除',
+      '没有账号，笔记不会上传，只留在这台电脑上',
     ],
   },
   privacy: {
@@ -122,6 +123,7 @@ export const qnotoLanding = {
       '每条笔记就是一个 .md 文件，任何编辑器都能打开',
       '存放位置自己选，默认在「文档」文件夹',
       '不再需要的笔记先归档，确认后才真正删除',
+      '没有账号，笔记不会上传，只留在这台电脑上',
     ],
   },
   personalize: {

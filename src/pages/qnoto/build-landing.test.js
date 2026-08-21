@@ -18,7 +18,7 @@ describe('buildQnotoLanding', () => {
     const html = buildQnotoLanding('zh-CN')
     expect(html).toContain('lang="zh-CN"')
     expect(html).toContain('Qnoto')
-    expect(html).toContain('随手记，快速记')
+    expect(html).toContain('随手记，快速记，让记录快过遗忘')
     expect(html).toContain('灵感乍现，悬停刘海，快速记下')
     expect(html).toContain('rel="canonical" href="https://waytoai.cn/qnoto"')
     expect(html).toContain('href="/qnoto"')
@@ -31,7 +31,7 @@ describe('buildQnotoLanding', () => {
     const html = buildQnotoLanding('en')
     expect(html).toContain('lang="en"')
     expect(html).toContain('Qnoto')
-    expect(html).toContain('Jot it down. Fast.')
+    expect(html).toContain('Jot it down. Fast. Record faster than you forget.')
     expect(html).toContain('Inspiration strikes — hover the notch, jot it down.')
     expect(html).toContain('href="/en"')
     expect(html).toContain('rel="canonical" href="https://waytoai.cn/en/qnoto"')
@@ -128,7 +128,7 @@ describe('buildQnotoLanding', () => {
     expect(html).not.toContain('qnoto-notch')
     expect(qnotoLandingCss).not.toMatch(/\.qnoto-notch\b/)
     expect(hero).toMatch(
-      /<h1>随手记，快速记<\/h1>\s*<p class="qn-hero-lead">灵感乍现，悬停刘海，快速记下<\/p>/
+      /<h1>随手记，快速记，让记录快过遗忘<\/h1>\s*<p class="qn-hero-lead">灵感乍现，悬停刘海，快速记下<\/p>/
     )
     expect(hero.indexOf('qn-hero-lead')).toBeLessThan(hero.indexOf('cb-actions'))
     expect(qnotoLandingCss).toMatch(

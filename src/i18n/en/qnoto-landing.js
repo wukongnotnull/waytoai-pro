@@ -7,7 +7,7 @@ export const qnotoLanding = {
   brandHomeLabel: 'WayToAI',
   productLabel: 'Qnoto',
   heroEyebrow: 'Qnoto, as in Quick Note',
-  heroH1: 'Jot it down. Fast.',
+  heroH1: 'Jot it down. Fast. Record faster than you forget.',
   heroLead: 'Inspiration strikes — hover the notch, jot it down.',
   heroTrust: 'macOS 14 or later. Apple Silicon and Intel.',
   heroShots: {
@@ -113,6 +113,7 @@ export const qnotoLanding = {
       'Each note is a .md file any editor can open',
       'You choose the folder. Documents is the starting place',
       'Archive first. Delete only after you confirm',
+      'No account. Nothing uploads. Notes stay on this Mac.',
     ],
   },
   privacy: {
@@ -123,6 +124,7 @@ export const qnotoLanding = {
       'Each note is a .md file any editor can open',
       'You choose the folder. Documents is the starting place',
       'Archive first. Delete only after you confirm',
+      'No account. Nothing uploads. Notes stay on this Mac.',
     ],
   },
   personalize: {
