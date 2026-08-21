@@ -49,13 +49,26 @@ function matchesEmittedPath(urlPath, pagePath) {
   return normalizeRequestPath(urlPath) === normalizeRequestPath(pagePath)
 }
 
-/** Reads the resolved outDir so `vite build --outDir=X` stays in one place. */
-function outDirTracker() {
-  let outDir = resolve(__dirname, 'dist')
+/**
+ * Where this run may write files, and whether it may write at all.
+ *
+ * `closeBundle` also fires when a dev server or a Vitest run tears down, so
+ * "emit the site" has to be conditional. Only `command === 'build'` is a real
+ * build. Vitest resolves the config with `command: 'serve'` and points
+ * `build.outDir` at a throwaway directory precisely to catch plugins that write
+ * during a test run, so gating on the command keeps test runs clean while the
+ * plugin stays ignorant of Vitest. Reading the resolved `outDir` also keeps
+ * `vite build --outDir=X` writing everything to one place.
+ */
+function buildOutputTarget() {
+  let dir = resolve(__dirname, 'dist')
+  let enabled = false
   return {
-    get: () => outDir,
+    isEnabled: () => enabled,
+    dir: () => dir,
     configResolved(config) {
-      outDir = resolve(config.root, config.build.outDir)
+      enabled = config.command === 'build'
+      dir = resolve(config.root, config.build.outDir)
     },
   }
 }
@@ -70,8 +83,8 @@ function writeToOutDir(outDir, relFile, contents) {
  * Serves and emits every page the registry declares we own, replacing the
  * per-product plugins that each hand-repeated this logic.
  */
-function emitRegistryPagesPlugin() {
-  const out = outDirTracker()
+export function emitRegistryPagesPlugin() {
+  const out = buildOutputTarget()
   return {
     name: 'emit-registry-pages',
     configResolved: out.configResolved,
@@ -94,21 +107,23 @@ function emitRegistryPagesPlugin() {
       })
     },
     closeBundle() {
+      if (!out.isEnabled()) return
       for (const entry of listEmittedPageInstances()) {
-        writeToOutDir(out.get(), entry.distFile, renderPage(entry.page, entry.locale))
+        writeToOutDir(out.dir(), entry.distFile, renderPage(entry.page, entry.locale))
       }
     },
   }
 }
 
 /** Site-level artifact: owned by no single product page. */
-function emitSitemapPlugin() {
-  const out = outDirTracker()
+export function emitSitemapPlugin() {
+  const out = buildOutputTarget()
   return {
     name: 'emit-sitemap',
     configResolved: out.configResolved,
     closeBundle() {
-      writeToOutDir(out.get(), 'sitemap.xml', toSitemapXml())
+      if (!out.isEnabled()) return
+      writeToOutDir(out.dir(), 'sitemap.xml', toSitemapXml())
     },
   }
 }
