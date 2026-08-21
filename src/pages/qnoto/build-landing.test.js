@@ -18,7 +18,7 @@ describe('buildQnotoLanding', () => {
     const html = buildQnotoLanding('zh-CN')
     expect(html).toContain('lang="zh-CN"')
     expect(html).toContain('Qnoto')
-    expect(html).toContain('随手记，快速记，让记录快过遗忘')
+    expect(html).toContain('快速记，让记录快过遗忘')
     expect(html).toContain('灵感乍现，悬停刘海，快速记下')
     expect(html).toContain('rel="canonical" href="https://waytoai.cn/qnoto"')
     expect(html).toContain('href="/qnoto"')
@@ -31,7 +31,7 @@ describe('buildQnotoLanding', () => {
     const html = buildQnotoLanding('en')
     expect(html).toContain('lang="en"')
     expect(html).toContain('Qnoto')
-    expect(html).toContain('Jot it down. Fast. Record faster than you forget.')
+    expect(html).toContain('Jot it fast. Record faster than you forget.')
     expect(html).toContain('Inspiration strikes — hover the notch, jot it down.')
     expect(html).toContain('href="/en"')
     expect(html).toContain('rel="canonical" href="https://waytoai.cn/en/qnoto"')
@@ -128,7 +128,7 @@ describe('buildQnotoLanding', () => {
     expect(html).not.toContain('qnoto-notch')
     expect(qnotoLandingCss).not.toMatch(/\.qnoto-notch\b/)
     expect(hero).toMatch(
-      /<h1>随手记，快速记，让记录快过遗忘<\/h1>\s*<p class="qn-hero-lead">灵感乍现，悬停刘海，快速记下<\/p>/
+      /<h1>快速记，让记录快过遗忘<\/h1>\s*<p class="qn-hero-lead">灵感乍现，悬停刘海，快速记下<\/p>/
     )
     expect(hero.indexOf('qn-hero-lead')).toBeLessThan(hero.indexOf('cb-actions'))
     expect(qnotoLandingCss).toMatch(
@@ -383,12 +383,12 @@ describe('buildQnotoLanding', () => {
     const features = html.match(/<ol class="cb-card-grid cb-card-grid-features">[\s\S]*?<\/ol>/)?.[0] ?? ''
     expect((features.match(/<li>/g) || []).length).toBe(6)
     expect((features.match(/<time>/g) || []).length).toBe(6)
-    expect(features).toContain('打开只需要移一下鼠标')
-    expect(features).toContain('写 Markdown，像写普通文字')
-    expect(features).toContain('一次开多条，随时切回')
-    expect(features).toContain('不用记得保存')
-    expect(features).toContain('笔记就是你的文件')
-    expect(features).toContain('不占 Dock，不抢注意力')
+    expect(features).toContain('悬停就打开')
+    expect(features).toContain('写 Markdown，像打字')
+    expect(features).toContain('一次开好几条')
+    expect(features).toContain('不用按保存')
+    expect(features).toContain('笔记就是文件')
+    expect(features).toContain('不占 Dock')
     expect(features).not.toContain('占位')
     expect(features).not.toContain('待补充')
     const howto = html.match(/<ol class="cb-card-grid cb-card-grid-4">[\s\S]*?<\/ol>/)?.[0] ?? ''
@@ -402,10 +402,10 @@ describe('buildQnotoLanding', () => {
     expect(html).toContain('四步上手')
     const privacy = html.match(/<section class="cb-section" id="privacy"[\s\S]*?<\/section>/)?.[0] ?? ''
     expect((privacy.match(/<li>/g) || []).length).toBe(4)
-    expect(privacy).toContain('每条笔记就是一个 .md 文件')
-    expect(privacy).toContain('存放位置自己选')
-    expect(privacy).toContain('不再需要的笔记先归档')
-    expect(privacy).toContain('没有账号，笔记不会上传')
+    expect(privacy).toContain('每篇都是 .md')
+    expect(privacy).toContain('文件夹自己选')
+    expect(privacy).toContain('先归档，确认了才删除')
+    expect(privacy).toContain('没有账号，不会上传')
     expect(privacy).not.toContain('待补充')
     expect(html).toContain('cb-close-tape')
     expect(html).not.toContain('id="pain"')
