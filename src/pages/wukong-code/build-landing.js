@@ -7,6 +7,8 @@ import { buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderWukongCodeFooter, renderWukongCodeTopbar } from './chrome.js'
 import { renderWukongCodeInteractionScript } from './interactions.js'
+import { productCssLinks } from '../../styles/product-css.js'
+import { ogImageUrl } from '../../seo/og-image.js'
 
 function renderPipeline(stages, tddStatesAria) {
   return stages
@@ -87,6 +89,7 @@ export function buildWukongCodeLanding(locale = DEFAULT_LOCALE) {
     path,
     title: t.meta.title,
     description: t.meta.description,
+    ogImage: ogImageUrl('wukong-code'),
     jsonLd: buildSoftwareApplicationLd({
       locale,
       path,
@@ -145,8 +148,7 @@ export function buildWukongCodeLanding(locale = DEFAULT_LOCALE) {
   <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
   ${seo}
   ${fontLinksHtml(locale)}
-  <link href="/css/chronobee-doc.css" rel="stylesheet">
-  <link href="/css/wukong-code-landing.css" rel="stylesheet">
+  ${productCssLinks(['product-base', 'wukong-code-landing'])}
 </head>
 <body class="wc-landing theme-light">
   ${topbar}

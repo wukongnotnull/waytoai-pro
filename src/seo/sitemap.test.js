@@ -20,11 +20,24 @@ describe('sitemap', () => {
     expect(entries.map((e) => e.url)).not.toContain('https://waytoai.cn/design-system.html')
   })
 
-  it('serializes loc and lastmod only', () => {
-    const xml = toSitemapXml({ buildDate: new Date('2026-08-07T12:00:00Z') })
+  it('serializes loc and nothing else', () => {
+    const xml = toSitemapXml()
     expect(xml).toContain('<loc>https://waytoai.cn/</loc>')
-    expect(xml).toContain('<lastmod>2026-08-07</lastmod>')
     expect(xml).not.toContain('changefreq')
     expect(xml).not.toContain('priority')
+  })
+
+  it('emits no lastmod at all', () => {
+    // A build-time `new Date()` claimed all 21 URLs changed today, every build.
+    // Absent beats wrong; see the note in sitemap.js for why the git-derived
+    // alternative does not survive CI's shallow checkout.
+    const xml = toSitemapXml()
+    expect(xml).not.toContain('lastmod')
+  })
+
+  it('emits one url element per indexable entry', () => {
+    const xml = toSitemapXml()
+    const urls = xml.match(/<url>/g) ?? []
+    expect(urls).toHaveLength(listIndexableEntries().length)
   })
 })

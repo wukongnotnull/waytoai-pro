@@ -98,7 +98,7 @@
     text-underline-offset: 0.2em;
 }
 
-.lang-switcher-link[aria-current="true"] {
+.lang-switcher-link[aria-current="page"] {
     color: var(--text);
     font-weight: var(--fw-semibold);
 }
@@ -407,7 +407,7 @@ section.hero-section {
     text-align: center;
 }
 
-.membership-contact i {
+.membership-contact .icon {
     color: var(--accent-strong);
     margin-bottom: var(--space-3);
     font-size: var(--fs-detail-xl);
@@ -587,7 +587,7 @@ footer a:hover {
                 color var(--dur-base) var(--ease);
 }
 
-.social-links a i {
+.social-links a .icon {
     font-size: var(--fs-detail-m);
     color: inherit;
 }

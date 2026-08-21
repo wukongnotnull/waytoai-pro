@@ -1,0 +1,191 @@
+/**
+ * Regenerates the Open Graph cards in `public/og/`.
+ *
+ * Run from the repo root:  node src/seo/og/build-og-images.mjs
+ *
+ * Not wired into `npm run build`: the cards change only when a product's name
+ * or one-liner changes, the output is committed, and the script needs
+ * ImageMagick and librsvg, which the CI image does not carry. Regenerating is a
+ * deliberate act, like editing the copy it renders.
+ *
+ * Everything is composed from things the site already has — the product logos
+ * in `public/images/`, the wordmarks, and the design tokens in
+ * `src/styles/_variables.css`. No new brand art is invented here.
+ *
+ * The one-liners mirror `src/i18n/en/*.js` `meta.description`. They are baked
+ * into pixels, so they are English on all three locales; a per-locale card set
+ * would be nine more files for copy that is mostly proper nouns anyway.
+ */
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..')
+const outDir = resolve(root, 'public/og')
+
+// Straight from src/styles/_variables.css. Kept as literals because rsvg has no
+// notion of custom properties; the test in src/seo/og-image.test.js checks they
+// still match the token file.
+const PAPER = '#f0eee6'
+const CARD = '#faf9f5'
+const INK = '#141413'
+const MUTED = '#5e5d59'
+const ACCENT = '#c6613f'
+const RULE = 'rgba(20,20,19,0.12)'
+
+const SANS = "Helvetica Neue, Inter, Arial, PingFang SC, Heiti SC, sans-serif"
+const MONO = "Menlo, JetBrains Mono, SF Mono, monospace"
+
+const W = 1200
+const H = 630
+const TEXT_X = 545
+const TEXT_RIGHT = 1110
+
+const esc = (s) =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+/**
+ * Product art, rasterised to PNG. librsvg reads neither webp nor a nested
+ * `<image>` pointing at another SVG — the latter fails silently and leaves a
+ * blank space, so both formats go through an explicit conversion.
+ */
+function decodeArt(relPath, tmp, size) {
+  const src = resolve(root, relPath)
+  const out = resolve(tmp, relPath.replace(/[/.]/g, '_') + '.png')
+  if (relPath.endsWith('.svg')) {
+    execFileSync('rsvg-convert', ['-w', String(size * 2), '-h', String(size * 2), src, '-o', out])
+  } else {
+    execFileSync('magick', [src, out])
+  }
+  return out
+}
+
+/** A rounded-card motif for the one product with no artwork of its own. */
+function terminalCard(x, y, size) {
+  const lines = ['discover', 'design', 'tdd', 'review', 'verify']
+  const rows = lines
+    .map(
+      (label, i) =>
+        `<text x="${x + 40}" y="${y + 150 + i * 44}" font-family="${MONO}" font-size="26" fill="${MUTED}">` +
+        `<tspan fill="${ACCENT}">›</tspan> ${esc(label)}</text>`
+    )
+    .join('\n  ')
+  return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="20" fill="${CARD}" stroke="${RULE}" stroke-width="2"/>
+  <text x="${x + 40}" y="${y + 78}" font-family="${MONO}" font-size="28" fill="${INK}">$ wukong-code</text>
+  <line x1="${x + 40}" y1="${y + 104}" x2="${x + size - 40}" y2="${y + 104}" stroke="${RULE}" stroke-width="2"/>
+  ${rows}`
+}
+
+function titleMarkup(lines, size, firstBaseline) {
+  return lines
+    .map(
+      (line, i) =>
+        `<text x="${TEXT_X}" y="${firstBaseline + i * (size * 0.94)}" font-family="${SANS}" ` +
+        `font-weight="700" font-size="${size}" letter-spacing="-2" fill="${line.accent ? ACCENT : INK}">` +
+        `${esc(line.text)}</text>`
+    )
+    .join('\n  ')
+}
+
+function cardSvg(card, artHref) {
+  const two = card.title.length > 1
+  const titleSize = two ? 112 : 150
+  const titleTop = two ? 268 : 312
+  const subY = two ? 452 : 398
+  const metaY = two ? 502 : 455
+
+  const art = card.motif
+    ? terminalCard(90, 115, 400)
+    : `<image href="${artHref}" x="${card.artX ?? 90}" y="${card.artY ?? 115}" width="${card.artSize}" height="${card.artSize}" preserveAspectRatio="xMidYMid meet"/>`
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <rect width="${W}" height="${H}" fill="${PAPER}"/>
+  ${art}
+  <text x="${TEXT_X}" y="152" font-family="${SANS}" font-weight="700" font-size="34" letter-spacing="4" fill="${ACCENT}">${esc(card.eyebrow)}</text>
+  ${titleMarkup(card.title, titleSize, titleTop)}
+  <text x="${TEXT_X}" y="${subY}" font-family="${SANS}" font-weight="700" font-size="${card.subSize ?? 44}" fill="${INK}">${esc(card.subtitle)}</text>
+  <text x="${TEXT_X}" y="${metaY}" font-family="${SANS}" font-size="30" fill="${MUTED}">${esc(card.meta)}</text>
+  <line x1="${TEXT_X}" y1="546" x2="${TEXT_RIGHT}" y2="546" stroke="${RULE}" stroke-width="2"/>
+  <text x="${TEXT_X}" y="586" font-family="${MONO}" font-size="26" letter-spacing="2" fill="${MUTED}">waytoai.cn</text>
+</svg>`
+}
+
+const CARDS = [
+  {
+    file: 'home.png',
+    art: 'public/favicon.svg',
+    artSize: 320,
+    artY: 155,
+    eyebrow: 'WAYTOAI.CN',
+    title: [{ text: 'AI之道' }],
+    subtitle: 'AI learning, tools, membership',
+    subSize: 40,
+    meta: 'Chrono Bee · Vole · Qnoto · Wukong Code',
+  },
+  {
+    file: 'chronobee.png',
+    art: 'public/images/chronobee/logo.webp',
+    artSize: 340,
+    artX: 110,
+    artY: 145,
+    eyebrow: 'IPHONE · IPAD · MAC',
+    title: [{ text: 'Chrono' }, { text: 'Bee', accent: true }],
+    subtitle: 'See where the hours went',
+    meta: 'Local-first · AI if you want it',
+  },
+  {
+    file: 'qnoto.png',
+    art: 'public/images/qnoto/logo.webp',
+    artSize: 330,
+    artX: 115,
+    artY: 150,
+    eyebrow: 'MACOS · NOTCH NOTES',
+    title: [{ text: 'Qnoto' }],
+    subtitle: 'Jot it down. Fast.',
+    meta: 'Local Markdown · no account · offline',
+  },
+  {
+    file: 'vole.png',
+    art: 'public/images/vole-macos/mascot.webp',
+    artSize: 400,
+    artY: 115,
+    eyebrow: 'MACOS CLI / APP',
+    title: [{ text: 'Vole' }],
+    subtitle: 'Preview first, then clean',
+    meta: 'plan → apply · Trash by default',
+  },
+  {
+    file: 'wukong-code.png',
+    motif: 'terminal',
+    eyebrow: 'AGENT WORKFLOW',
+    title: [{ text: 'Wukong' }, { text: 'Code', accent: true }],
+    subtitle: 'Agents that work like engineers',
+    subSize: 38,
+    meta: 'discovery → design → TDD → review',
+  },
+]
+
+const tmp = mkdtempSync(resolve(tmpdir(), 'og-'))
+try {
+  for (const card of CARDS) {
+    const artHref = card.art ? decodeArt(card.art, tmp, card.artSize) : null
+    const svgPath = resolve(tmp, `${card.file}.svg`)
+    writeFileSync(svgPath, cardSvg(card, artHref))
+
+    const raw = resolve(tmp, `${card.file}.raw.png`)
+    execFileSync('rsvg-convert', ['-w', String(W), '-h', String(H), svgPath, '-o', raw])
+
+    // These cards are flat colour over paper, so a 256-entry palette is
+    // lossless to the eye and cuts the file by roughly an order of magnitude.
+    // The old hand-made vole.png shipped as a 24-bit PNG at 869 KB.
+    const out = resolve(outDir, card.file)
+    execFileSync('magick', [raw, '-strip', '-colors', '256', `PNG8:${out}`])
+    console.log(
+      `${card.file}: ${(readFileSync(out).length / 1024).toFixed(1)} KB`
+    )
+  }
+} finally {
+  rmSync(tmp, { recursive: true, force: true })
+}

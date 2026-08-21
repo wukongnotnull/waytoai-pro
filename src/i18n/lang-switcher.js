@@ -5,7 +5,9 @@ export function renderLangSwitcher({ locale, pathname, labels }) {
   const items = labels.options
     .map((opt) => {
       const href = switchLocalePath(pathname, opt.locale)
-      const current = opt.locale === locale ? ' aria-current="true"' : ''
+      // "page" is the token for a link pointing at the page you are on;
+      // "true" is only meaningful when no more specific token applies.
+      const current = opt.locale === locale ? ' aria-current="page"' : ''
       return `<a class="lang-switcher-link" href="${escapeAttr(href)}"${current}>${escapeHtml(opt.label)}</a>`
     })
     .join('<span class="lang-switcher-sep" aria-hidden="true">|</span>')

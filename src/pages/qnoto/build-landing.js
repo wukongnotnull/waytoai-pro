@@ -9,6 +9,8 @@ import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { QNOTO_DOWNLOAD_FILENAME, QNOTO_PUBLIC_DMG_HREF } from '../../qnoto/latest-dmg.js'
 import { renderQnotoFooter, renderQnotoTopbar } from './chrome.js'
 import { renderQnotoHeroDemoScript, QN_DEMO_TOOLS, QN_DEMO_TRIGGER } from './hero-demo.js'
+import { productCssLinks } from '../../styles/product-css.js'
+import { ogImageUrl } from '../../seo/og-image.js'
 
 function padTo(items, count, fill) {
   const extra = Math.max(0, count - items.length)
@@ -90,6 +92,7 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
     path,
     title: t.meta.title,
     description: t.meta.description,
+    ogImage: ogImageUrl('qnoto'),
     jsonLd: buildSoftwareApplicationLd({
       locale,
       path,
@@ -110,9 +113,7 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
   <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
   ${seo}
   ${fontLinksHtml(locale)}
-  <link href="/css/chronobee-doc.css" rel="stylesheet">
-  <link href="/css/chronobee-landing.css" rel="stylesheet">
-  <link href="/css/qnoto-landing.css" rel="stylesheet">
+  ${productCssLinks(['product-base', 'chronobee-landing', 'qnoto-landing'])}
 </head>
 <body class="cb-landing qnoto-landing">
   ${topbar}

@@ -7,6 +7,8 @@ import { renderSeoHead } from '../../seo/head.js'
 import { buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderChronoBeeFooter, renderChronoBeeTopbar } from './chrome.js'
+import { productCssLinks } from '../../styles/product-css.js'
+import { ogImageUrl } from '../../seo/og-image.js'
 
 const SEG_CLASSES = ['cb-seg-a', 'cb-seg-b', 'cb-seg-c', 'cb-seg-d', 'cb-seg-b', 'cb-seg-e', 'cb-seg-c']
 const CHRONOBEE_APP_STORE_HREF = 'https://apps.apple.com/us/app/chrono-bee/id6798507431'
@@ -84,6 +86,7 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
     path,
     title: t.meta.title,
     description: t.meta.description,
+    ogImage: ogImageUrl('chronobee'),
     jsonLd: buildSoftwareApplicationLd({
       locale,
       path,
@@ -104,8 +107,7 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
   <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
   ${seo}
   ${fontLinksHtml(locale)}
-  <link href="/css/chronobee-doc.css" rel="stylesheet">
-  <link href="/css/chronobee-landing.css" rel="stylesheet">
+  ${productCssLinks(['product-base', 'chronobee-landing'])}
 </head>
 <body class="cb-landing">
   ${topbar}

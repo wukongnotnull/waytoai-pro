@@ -2,6 +2,7 @@ import { LOCALES, ogLocale } from '../i18n/locales.js'
 import { escapeAttr, escapeHtml } from '../components/html.js'
 import { renderHreflangLinks } from './hreflang.js'
 import { renderJsonLdScript } from './json-ld.js'
+import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from './og-image.js'
 import { SITE_NAME, THEME_COLOR } from './site.js'
 import { absoluteUrl } from './urls.js'
 
@@ -28,8 +29,12 @@ export function renderSeoHead({
     )
     .join('\n    ')
 
+  // Dimensions let a scraper reserve the right box before the image lands, and
+  // are what WeChat and Slack use to decide between a large card and a thumbnail.
   const imageBlock = ogImage
     ? `<meta property="og:image" content="${escapeAttr(ogImage)}">
+    <meta property="og:image:width" content="${OG_IMAGE_WIDTH}">
+    <meta property="og:image:height" content="${OG_IMAGE_HEIGHT}">
     <meta name="twitter:image" content="${escapeAttr(ogImage)}">`
     : ''
 

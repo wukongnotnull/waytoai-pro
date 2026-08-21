@@ -7,6 +7,8 @@ import { renderSeoHead } from '../../seo/head.js'
 import { buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderVoleFooter, renderVoleTopbar } from './chrome.js'
+import { productCssLinks } from '../../styles/product-css.js'
+import { ogImageUrl } from '../../seo/og-image.js'
 
 export function buildVoleLanding(locale = DEFAULT_LOCALE) {
   const { voleLanding: t, common } = getVoleMessages(locale)
@@ -103,7 +105,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
     path,
     title: t.meta.title,
     description: t.meta.description,
-    ogImage: 'https://waytoai.cn/og/vole.png',
+    ogImage: ogImageUrl('vole'),
     jsonLd: buildSoftwareApplicationLd({
       locale,
       path,
@@ -124,8 +126,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
   <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
   ${seo}
   ${fontLinksHtml(locale)}
-  <link href="/css/chronobee-doc.css" rel="stylesheet">
-  <link href="/css/vole-landing.css" rel="stylesheet">
+  ${productCssLinks(['product-base', 'vole-landing'])}
 </head>
 <body class="vl-landing theme-light">
   ${topbar}
@@ -251,7 +252,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
           </div>
         </div>
         <figure class="vl-app-shot">
-          <img src="${escapeAttr(t.app.screenshot.src)}" alt="${escapeAttr(t.app.screenshot.alt)}" width="1576" height="1160">
+          <img src="${escapeAttr(t.app.screenshot.src)}" alt="${escapeAttr(t.app.screenshot.alt)}" width="1576" height="1160" loading="lazy">
           <figcaption>${escapeHtml(t.app.screenshot.caption)}</figcaption>
         </figure>
       </div>

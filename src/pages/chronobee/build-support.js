@@ -6,6 +6,8 @@ import { renderSeoHead } from '../../seo/head.js'
 import { buildWebPageLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderChronoBeeTopbar, renderDocFooter } from './chrome.js'
+import { productCssLinks } from '../../styles/product-css.js'
+import { ogImageUrl } from '../../seo/og-image.js'
 
 /** articleHtml comes from locale catalogs (trusted); structural parity is asserted in tests. */
 export function buildChronoBeeSupport(locale = DEFAULT_LOCALE) {
@@ -29,6 +31,7 @@ export function buildChronoBeeSupport(locale = DEFAULT_LOCALE) {
     path,
     title: t.meta.title,
     description: t.meta.description,
+    ogImage: ogImageUrl('chronobee'),
     jsonLd: buildWebPageLd({
       locale,
       path,
@@ -47,7 +50,7 @@ export function buildChronoBeeSupport(locale = DEFAULT_LOCALE) {
   <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
   ${seo}
   ${fontLinksHtml(locale)}
-  <link href="/css/chronobee-doc.css" rel="stylesheet">
+  ${productCssLinks(['product-base'])}
 </head>
 <body class="cb-page">
   ${topbar}
