@@ -12,7 +12,7 @@
 
 | 项 | 值 |
 |----|-----|
-| 域名 | `https://waytoai.cn`（`www.waytoai.cn` 同步） |
+| 域名 | `https://waytoai.cn`（`www.waytoai.cn` 301 到 apex） |
 | 主机 | `118.25.83.245` |
 | SSH 用户 | `ubuntu` |
 | 站点目录 | `/var/www/waytoai-pro` |
@@ -65,7 +65,7 @@ ssh ubuntu@118.25.83.245
 sudo cp -a /etc/nginx/sites-available/waytoai-pro \
   "/etc/nginx/sites-available/waytoai-pro.bak.$(date +%Y%m%d%H%M%S)"
 
-# 看看现网被改成了什么（certbot 的手笔通常在这里现形）
+# 看看现网与仓库差在哪（不论漂移是谁造成的，都在这里现形）
 sudo diff -u /etc/nginx/sites-available/waytoai-pro /tmp/waytoai-pro.conf || true
 
 # ── 服务器：安装并校验 ────────────────────────────────────────────────
@@ -97,24 +97,33 @@ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://waytoai.cn/chro
 npm run smoke:deploy
 ```
 
-### 1.2 Nginx 配置漂移（certbot 会改写 vhost）
+### 1.2 Nginx 配置漂移（文档改了，服务器没改）
 
-**已经发生过一次。** `certbot --nginx … --redirect` 会就地重写
-`/etc/nginx/sites-available/waytoai-pro`，那次重写把无尾斜杠的
-`location ~ ^(.+)/$` 块删掉了。后果不是 500，而是静默的 SEO 退化：
+**已经发生过一次。** 提交 `3b3596f`（2026-08-15，把目录 URL 改成无尾斜杠）
+连带更新了当时内联在本文档里的 nginx 配置——补上 `location ~ ^(.+)/$`、把
+`try_files $uri $uri/` 换成 `try_files $uri $uri/index.html`。但这套命令
+**从来没有在服务器上执行过**。线上一直跑着 `3b3596f` 之前的那份配置
+（后来只是叠加了 certbot 写入的 SSL 指令）。后果不是 500，而是静默的 SEO 退化：
 
-- 站点改回 nginx 默认的目录行为，`/chronobee` → 301 → `/chronobee/`；
+- `$uri/` 让 nginx 走默认的目录探测，`/chronobee` → 301 → `/chronobee/`；
 - 而 `src/i18n/paths.js` 生成的 canonical、hreflang、`og:url`、`sitemap.xml`
   全部指向**无斜杠**那一版；
 - 于是每一条规范 URL 都躺在 301 后面，Google 会丢弃 hreflang 标注，
   zh-CN / zh-TW / en 三语簇就此散架。
 
 因为配置没有进版本库、部署后也没有任何校验，这个问题存活了几个月。
-现在两道防线都补上了：`deploy/nginx/waytoai-pro.conf`（版本化）+
-`scripts/smoke-deploy.mjs`（每次部署后跑）。
+**改文档不等于改服务器。** 把配置装到机器上是一步必须人工执行的操作
+（[§1.1](#11-安装--重装-nginx-配置)），流水线不会替你做；装完用
+`npm run smoke:deploy` 确认它真的生效了。现在两道防线都补上了：
+`deploy/nginx/waytoai-pro.conf`（版本化，且不再内联进本文档，避免出现
+第二份会各自漂移的副本）+ `scripts/smoke-deploy.mjs`（每次部署后跑）。
 
-**以后签发/续期证书，不要再让 certbot 碰 vhost。** 证书路径已经写死在
-配置文件里，用 `certonly` 只签证书、不装配置：
+**另一条独立的风险：别让 certbot 的 nginx 安装器碰 vhost。**
+`certbot --nginx … --redirect` 确实会就地重写
+`/etc/nginx/sites-available/waytoai-pro`（线上那份文件里 `listen`、`ssl_*`、
+`if ($host = …)` 几行都带着 `# managed by Certbot` 标记）。这次的 301 不是它
+造成的，但它有改写配置的能力，没必要留这个口子。证书路径已经写死在配置文件里，
+用 `certonly` 只签证书、不装配置：
 
 ```bash
 sudo certbot certonly --nginx -d waytoai.cn -d www.waytoai.cn
@@ -125,10 +134,11 @@ sudo systemctl reload nginx
 但只要执行过任何带 `--nginx` 安装器的 certbot 命令，就回到 [§1.1](#11-安装--重装-nginx-配置)
 重装一遍配置，并跑 `npm run smoke:deploy` 确认。
 
-> 注意：`deploy/nginx/waytoai-pro.conf` 相比线上现状多做了一件事——
-> 把 `https://www.waytoai.cn/*` 301 到 apex 域名。目前 www 直接返回 200，
-> 与 apex 构成重复内容；而 `SITE_ORIGIN` 只认 apex。冒烟测试里这一项是
-> **警告**而非失败，不想合并 www 就把该 server 块删掉即可。
+> 注意：`deploy/nginx/waytoai-pro.conf` 把 `https://www.waytoai.cn/*` 301 到
+> apex 域名，线上已按这份配置运行——www 不再与 apex 构成重复内容，
+> 和只认 apex 的 `SITE_ORIGIN` 一致。这条合并策略是可以反悔的：删掉那个 www
+> server 块，www 就回到直接出页。冒烟测试里这一项是**警告**而非失败，
+> 留的就是这个余地。
 
 ---
 
@@ -270,8 +280,8 @@ URL 清单直接从线上 `sitemap.xml` 读取（它由 `src/seo/sitemap.js` 在
 6. [x] 打开站点与 `/design-system.html` 确认页面
 7. [x] 域名 `waytoai.cn` / `www` 已绑 HTTPS
 8. [ ] GitHub Secret `SSH_KNOWN_HOSTS` 已配置（[§2.3](#23-服务器主机公钥放到-github-secretsssh_known_hosts)）——**未配置则 Deploy 必失败**
-9. [ ] 线上 vhost 已与 `deploy/nginx/waytoai-pro.conf` 对齐（[§1.1](#11-安装--重装-nginx-配置)）
-10. [ ] `npm run smoke:deploy` 全绿——**在完成第 9 项之前它一定是红的**
+9. [x] 线上 vhost 已与 `deploy/nginx/waytoai-pro.conf` 对齐（[§1.1](#11-安装--重装-nginx-配置)）
+10. [x] `npm run smoke:deploy` 全绿——**在完成第 9 项之前它一定是红的**
 
 ---
 
@@ -282,8 +292,8 @@ DNS（阿里云/万网）：`waytoai.cn`、`www.waytoai.cn` → `A` → `118.25.
 证书当初是这样签的——**留作存档，不要再照抄执行**：
 
 ```bash
-# ⚠️ 历史命令。--nginx 安装器 + --redirect 会重写 vhost，
-#    正是它删掉了无尾斜杠的 location 块。详见 §1.2。
+# ⚠️ 历史命令。--nginx 安装器 + --redirect 会就地重写 vhost，
+#    改用下面的 certonly。（那次无尾斜杠 301 的成因与它无关，见 §1.2。）
 sudo apt install -y certbot python3-certbot-nginx
 sudo certbot --nginx \
   -d waytoai.cn -d www.waytoai.cn \
