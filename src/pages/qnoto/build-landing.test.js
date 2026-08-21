@@ -92,6 +92,9 @@ describe('buildQnotoLanding', () => {
     expect(hero).not.toContain('/images/qnoto/hero-macbook.jpg')
     expect(hero).toContain('qn-demo-lcd')
     expect(hero).toContain('/images/qnoto/hero-wallpaper.jpg')
+    expect(hero).toMatch(
+      /qn-demo-wallpaper[^>]*src="\/images\/qnoto\/hero-wallpaper\.jpg"[^>]*width="1024"[^>]*height="576"/
+    )
     expect(hero).toContain('qn-demo-osbar')
     expect(hero).toContain('访达')
     expect(hero).not.toContain('qn-demo-chassis')
