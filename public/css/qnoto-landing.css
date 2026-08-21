@@ -296,6 +296,25 @@
   font-weight: 600;
 }
 
+.qn-md-li {
+  padding-left: 8px;
+}
+
+.qn-md-quote {
+  padding-left: 8px;
+  border-left: 2px solid rgb(255 255 255 / 0.35);
+}
+
+.qn-md-raw::after {
+  display: inline-block;
+  width: 1px;
+  height: 0.9em;
+  margin-left: 1px;
+  background: #fff;
+  vertical-align: text-bottom;
+  content: '';
+}
+
 .qn-md-todo {
   display: flex;
   align-items: flex-start;

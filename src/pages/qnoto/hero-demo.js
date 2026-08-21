@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { applyMarkdown, continueList, toggleTodo } from './markdown-format.js'
-import { renderMarkdownPreview } from './markdown-preview.js'
+import { renderMarkdownLive, renderMarkdownPreview } from './markdown-preview.js'
 import {
   activeNote,
   applyToActive,
@@ -31,7 +31,18 @@ export const TOUR_ADD_MS = 1300
 export const TOUR_TYPE_MS = 110
 export const TOUR_TYPE_HOLD_MS = 2200
 export const TOUR_LEAVE_MS = 1500
-export const TOUR_TYPE_TEXT = '# 悬停即开\n本地 Markdown，不用账号。'
+export const TOUR_TYPE_TEXT = [
+  '# 悬停即开',
+  '想到什么，马上写下来。',
+  '',
+  '## 本机速记',
+  '- [x] 本地 `Markdown`',
+  '- [ ] 不用账号',
+  '- **停笔即存**，退出也不丢',
+  '- *离线也能用*',
+  '',
+  '> 鼠标移到刘海，笔记立刻展开。',
+].join('\n')
 
 function toolIcon(d) {
   return `<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="${d}"></path></svg>`
@@ -244,10 +255,18 @@ export function initQnotoHeroDemo(root = document) {
         typeAt += 1
         updateActiveBody(book, typeText.slice(0, typeAt))
         syncNotebook()
-        scheduleTour(typeAt < typeText.length ? TOUR_TYPE_MS : TOUR_TYPE_HOLD_MS)
+        scheduleTour(TOUR_TYPE_MS)
         return
       }
+      tourPhase = 'type-preview'
+    }
+    if (tourPhase === 'type-preview') {
+      setAim('read')
+      syncNotebook()
+      pinCursor(preview || editor)
       tourPhase = 'leave-aim'
+      scheduleTour(TOUR_TYPE_HOLD_MS)
+      return
     }
     if (tourPhase === 'leave-aim') {
       setAim('leave')
@@ -285,19 +304,24 @@ export function initQnotoHeroDemo(root = document) {
   function syncNotebook() {
     const note = activeNote(book)
     const editing = demo.dataset.qnAim === 'type'
+    const live = editing && Boolean(note?.body)
     const previewing = touring() && !editing && Boolean(note?.body)
     if (editor && note) {
-      editor.hidden = previewing
+      editor.hidden = previewing || live
       editor.value = note.body
       const caret = Math.min(Math.max(note.caret, 0), note.body.length)
       editor.selectionStart = caret
       editor.selectionEnd = caret
     }
     if (preview) {
-      preview.hidden = !previewing
-      preview.innerHTML = previewing ? renderMarkdownPreview(note.body) : ''
+      preview.hidden = !(previewing || live)
+      preview.innerHTML = live
+        ? renderMarkdownLive(note.body)
+        : previewing
+          ? renderMarkdownPreview(note.body)
+          : ''
     }
-    if (placeholder) placeholder.hidden = Boolean(note && note.body) || previewing
+    if (placeholder) placeholder.hidden = Boolean(note && note.body) || previewing || live
     renderDots()
     syncOpen()
   }

@@ -194,17 +194,40 @@ describe('initQnotoHeroDemo', () => {
 
     vi.advanceTimersByTime(TOUR_ADD_MS)
     expect(demo.dataset.qnAim).toBe('type')
-    vi.advanceTimersByTime(TOUR_TYPE_MS * TOUR_TYPE_TEXT.length)
+    const firstLine = TOUR_TYPE_TEXT.split('\n')[0]
+    vi.advanceTimersByTime(TOUR_TYPE_MS * firstLine.length)
+    expect(preview.hidden).toBe(false)
+    expect(preview.innerHTML).toContain('# 悬停即开')
+    expect(preview.innerHTML).not.toContain('qn-md-h1')
+
+    vi.advanceTimersByTime(TOUR_TYPE_MS)
+    expect(preview.innerHTML).toContain('qn-md-h1')
+    expect(preview.innerHTML).not.toContain('# 悬停即开')
+
+    vi.advanceTimersByTime(TOUR_TYPE_MS * (TOUR_TYPE_TEXT.length - firstLine.length - 1))
     expect(editor.value).toBe(TOUR_TYPE_TEXT)
     expect(editor.value).not.toMatch(/qnote/i)
 
     vi.advanceTimersByTime(TOUR_TYPE_MS)
-    expect(demo.dataset.qnAim).toBe('type')
+    expect(demo.dataset.qnAim).toBe('read')
     expect(demo.dataset.open).toBe('true')
+    expect(preview.hidden).toBe(false)
+    expect(preview.innerHTML).toContain('qn-md-h1')
+    expect(preview.innerHTML).toContain('qn-md-h2')
+    expect(preview.innerHTML).toContain('qn-md-todo')
+    expect(preview.innerHTML).toContain('qn-md-quote')
+    expect(preview.innerHTML).toContain('<strong>')
+    expect(preview.innerHTML).toContain('<em>')
+    expect(preview.innerHTML).toContain('<code>')
+    expect(preview.textContent).toContain('悬停即开')
+    expect(preview.innerHTML).not.toContain('# 悬停即开')
+    expect(preview.innerHTML).not.toContain('- [ ]')
+    expect(editor.hidden).toBe(true)
 
     vi.advanceTimersByTime(TOUR_TYPE_HOLD_MS)
     expect(demo.dataset.qnAim).toBe('leave')
     expect(demo.dataset.open).toBe('true')
+    expect(preview.hidden).toBe(false)
     expect(demo.querySelectorAll('[data-qn-dot]')).toHaveLength(4)
 
     vi.advanceTimersByTime(TOUR_AIM_MS)

@@ -13,6 +13,15 @@ function inline(text) {
     .replace(/`(.+?)`/g, '<code>$1</code>')
 }
 
+export function renderMarkdownLive(body) {
+  const text = String(body ?? '')
+  const breakAt = text.lastIndexOf('\n')
+  if (breakAt < 0) {
+    return `<p class="qn-md-raw">${escapeHtml(text)}</p>`
+  }
+  return `${renderMarkdownPreview(text.slice(0, breakAt))}<p class="qn-md-raw">${escapeHtml(text.slice(breakAt + 1))}</p>`
+}
+
 export function renderMarkdownPreview(body) {
   return String(body ?? '')
     .split('\n')
