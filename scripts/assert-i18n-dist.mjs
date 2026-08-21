@@ -74,9 +74,9 @@ const checks = [
       '先预览，再清理',
       'id="cli"',
       'id="app"',
-      '/images/vole/tui-home.png',
-      '/images/vole-macos/clean-idle.png',
-      '/images/vole-macos/candidates.png',
+      '/images/vole/tui-home.webp',
+      '/images/vole-macos/clean-idle.webp',
+      '/images/vole-macos/candidates.webp',
       'og:url" content="https://waytoai.cn/vole"',
     ],
   },
@@ -198,7 +198,7 @@ if (existsSync(voleHtml)) {
     console.error('dist/vole/index.html must not include clean.plan.json')
     failed = true
   }
-  const once = ['/images/vole/tui-home.png', '/images/vole-macos/clean-idle.png', '/images/vole-macos/candidates.png', '/images/vole-macos/mascot.png']
+  const once = ['/images/vole/tui-home.webp', '/images/vole-macos/clean-idle.webp', '/images/vole-macos/candidates.webp', '/images/vole-macos/mascot.webp']
   for (const src of once) {
     const n = html.split(src).length - 1
     if (n !== 1) {
