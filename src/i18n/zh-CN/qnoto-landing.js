@@ -6,12 +6,9 @@ export const qnotoLanding = {
   },
   brandHomeLabel: 'AI之道官网',
   productLabel: 'Qnoto',
-  notchAria: '示意：鼠标移到刘海，速记面板展开',
-  notchMeta: ['悬停刘海', '⌥⌘N'],
-  notchLine: '想到什么，马上写下来。',
   heroEyebrow: 'Qnoto，就是 Quick Note',
-  heroH1: '随手记，快速记。',
-  heroLead: '鼠标移到 MacBook 刘海，笔记立刻展开。想到什么，马上写下来。',
+  heroH1: '随手记，快速记',
+  heroLead: '灵感乍现，悬停刘海，快速记下',
   heroTrust: '适用于 macOS 14 及以上，Apple Silicon 与 Intel 均支持',
   heroShots: {
     switcher: '切换预览',
@@ -47,7 +44,6 @@ export const qnotoLanding = {
   actions: {
     download: '免费下载',
     pro: '了解更多',
-    upgradePro: '了解 Pro',
     downloadNow: '免费下载 Qnoto',
   },
   placeholder: {
@@ -63,10 +59,11 @@ export const qnotoLanding = {
   },
   howto: {
     kicker: '用法',
-    title: '三步上手',
+    title: '四步上手',
     steps: [
-      { strong: '打开', text: '鼠标悬停刘海，或按 ⌥⌘N，面板从顶部滑出。' },
-      { strong: '写', text: '直接输入。Markdown、待办、链接、截图，都能立刻记下。' },
+      { strong: '悬停', text: '鼠标悬停刘海，或按 ⌥⌘N，面板从顶部滑出。' },
+      { strong: '写入', text: '直接输入。Markdown、待办、链接、截图，都能立刻记下。' },
+      { strong: '自动保存', text: '停笔即存，不用按保存。隐藏和退出前再存一遍。' },
       { strong: '收起', text: '移开鼠标，面板消失，内容已经存好。' },
     ],
   },
@@ -77,6 +74,11 @@ export const qnotoLanding = {
     items: [
       {
         time: '刘海',
+        title: '打开只需要移一下鼠标',
+        body: '悬停刘海，或按 ⌥⌘N，面板从顶部滑出。没有刘海的 Mac 也一样，贴着屏幕顶部中央展开。',
+      },
+      {
+        time: '书写',
         title: '写 Markdown，像写普通文字',
         body: '标题、加粗、列表、待办、引用，工具栏一点即成。光标离开就自动渲染，回到那行又能改源码。待办方框点一下就打勾。',
       },
@@ -86,9 +88,19 @@ export const qnotoLanding = {
         body: '顶部圆点切换笔记，光标和滚动位置都在原地。截图可以直接粘贴进正文。',
       },
       {
-        time: '自动保存',
+        time: '保存',
         title: '不用记得保存',
         body: '停笔即存，隐藏和退出前再存一遍。强制退出、覆盖安装，内容照样在。',
+      },
+      {
+        time: '本机',
+        title: '笔记就是你的文件',
+        body: '每条笔记是一个 .md 文件，任何编辑器都能打开。不用账号，不联网。存放位置自己选，先归档再删除。',
+      },
+      {
+        time: '菜单栏',
+        title: '不占 Dock，不抢注意力',
+        body: '菜单栏一个 Q，全局快捷键随处呼出。写完移开鼠标，面板消失，内容已经存好。',
       },
     ],
   },
@@ -110,17 +122,6 @@ export const qnotoLanding = {
       '每条笔记就是一个 .md 文件，任何编辑器都能打开',
       '存放位置自己选，默认在「文档」文件夹',
       '不再需要的笔记先归档，确认后才真正删除',
-    ],
-  },
-  pro: {
-    kicker: 'Pro',
-    title: 'Qnoto Pro（占位）',
-    lead: '这一段稍后补上。',
-    items: [
-      { strong: '占位', text: '待补充' },
-      { strong: '占位', text: '待补充' },
-      { strong: '占位', text: '待补充' },
-      { strong: '占位', text: '待补充' },
     ],
   },
   personalize: {

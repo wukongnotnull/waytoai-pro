@@ -44,15 +44,6 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
     )
     .join('\n          ')
 
-  const proItems = t.pro.items
-    .map(
-      (item) => `<li>
-            <h3>${escapeHtml(item.strong)}</h3>
-            <p>${escapeHtml(item.text)}</p>
-          </li>`
-    )
-    .join('\n          ')
-
   const privacyCards = padTo(t.privacy.bullets, 4, slot.body)
     .map((b) => `<li><p>${escapeHtml(b)}</p></li>`)
     .join('\n          ')
@@ -133,10 +124,13 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
           <img class="cb-hero-logo" src="/images/qnoto/logo.png" width="80" height="80" alt="" aria-hidden="true">
           <p class="cb-hero-brand" id="qnoto-brand" aria-label="Qnoto"><span class="text-gradient">noto</span></p>
         </div>
-        <h1>${escapeHtml(t.heroH1)}</h1>
+        <div class="qn-hero-heading">
+          <h1>${escapeHtml(t.heroH1)}</h1>
+          <p class="qn-hero-lead">${escapeHtml(t.heroLead)}</p>
+        </div>
         <div class="cb-actions">
           <a class="cb-btn cb-btn-primary" href="${escapeAttr(QNOTO_PUBLIC_DMG_HREF)}" download="${escapeAttr(QNOTO_DOWNLOAD_FILENAME)}">${escapeHtml(t.actions.download)}</a>
-          <a class="cb-btn cb-btn-ghost" href="#pro">${escapeHtml(t.actions.pro)}</a>
+          <a class="cb-btn cb-btn-ghost" href="#features">${escapeHtml(t.actions.pro)}</a>
         </div>
       </div>
 
@@ -190,22 +184,6 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
           <script type="text/plain" data-qn-type>${escapeHtml(t.heroDemo.tourType)}</script>
         </aside>
       </div>
-
-      <div class="qnoto-notch" aria-label="${escapeAttr(t.notchAria)}">
-        <div class="qnoto-notch-meta cb-shell">
-          <span>${escapeHtml(t.notchMeta[0])}</span>
-          <span>${escapeHtml(t.notchMeta[1])}</span>
-        </div>
-        <div class="qnoto-notch-screen" role="presentation">
-          <div class="qnoto-notch-bar">
-            <span class="qnoto-notch-pill"></span>
-          </div>
-          <div class="qnoto-notch-panel">
-            <span class="qnoto-notch-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <p>${escapeHtml(t.notchLine)}</p>
-          </div>
-        </div>
-      </div>
     </section>
 
     <div class="cb-shell">
@@ -225,23 +203,7 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
           ${howtoSteps}
         </ol>
       </section>
-    </div>
 
-    <section class="cb-pro" id="pro" aria-labelledby="pro-title">
-      <div class="cb-shell">
-        <p class="cb-kicker">${escapeHtml(t.pro.kicker)}</p>
-        <h2 id="pro-title">${escapeHtml(t.pro.title)}</h2>
-        <p class="cb-lead-strong">${escapeHtml(t.pro.lead)}</p>
-        <ul class="cb-card-grid cb-card-grid-4">
-          ${proItems}
-        </ul>
-        <div class="cb-actions">
-          <a class="cb-btn cb-btn-primary" href="#download">${escapeHtml(t.actions.upgradePro)}</a>
-        </div>
-      </div>
-    </section>
-
-    <div class="cb-shell">
       <section class="cb-section" id="privacy" aria-labelledby="privacy-title">
         <p class="cb-kicker">${escapeHtml(t.privacy.kicker)}</p>
         <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>

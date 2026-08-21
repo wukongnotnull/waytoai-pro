@@ -19,6 +19,7 @@ describe('buildQnotoLanding', () => {
     expect(html).toContain('lang="zh-CN"')
     expect(html).toContain('Qnoto')
     expect(html).toContain('随手记，快速记')
+    expect(html).toContain('灵感乍现，悬停刘海，快速记下')
     expect(html).toContain('rel="canonical" href="https://waytoai.cn/qnoto"')
     expect(html).toContain('href="/qnoto"')
     expect(html).toContain('src="/favicon.svg"')
@@ -31,6 +32,7 @@ describe('buildQnotoLanding', () => {
     expect(html).toContain('lang="en"')
     expect(html).toContain('Qnoto')
     expect(html).toContain('Jot it down. Fast.')
+    expect(html).toContain('Inspiration strikes — hover the notch, jot it down.')
     expect(html).toContain('href="/en"')
     expect(html).toContain('rel="canonical" href="https://waytoai.cn/en/qnoto"')
     expect(html).not.toMatch(/qnote/i)
@@ -53,7 +55,7 @@ describe('buildQnotoLanding', () => {
     expect((html.match(/href="\/downloads\/qnoto\.dmg"/g) || []).length).toBe(2)
   })
 
-  it('hero follows Chrono Bee layout: brand row, two CTAs, looping DOM demo, then notch', () => {
+  it('hero follows Chrono Bee layout: brand row, two CTAs, then looping DOM demo', () => {
     const html = buildQnotoLanding('zh-CN')
     const hero = html.match(/<section class="cb-hero"[\s\S]*?<\/section>/)?.[0] ?? ''
     expect(hero).toContain('class="cb-hero-brand-row"')
@@ -113,16 +115,28 @@ describe('buildQnotoLanding', () => {
     expect(hero).toContain('data-qn-md="heading1"')
     expect(hero).toContain('data-qn-md="todo"')
     expect(hero).toContain('data-qn-trigger')
-    expect(hero).toContain('想到什么，马上写下来。')
+    expect(hero).not.toContain('想到什么，马上写下来。')
     expect(hero).not.toContain('qn-demo-menubar')
     expect(hero).not.toContain('qn-shot-placeholder')
     expect(hero).not.toContain('data-hero-carousel')
     expect(hero).not.toContain('cb-hero-shots')
     expect(hero).toContain('href="/downloads/qnoto.dmg"')
-    expect(hero).toContain('href="#pro"')
+    expect(hero).toContain('href="#features"')
+    expect(hero).not.toContain('href="#pro"')
     expect(hero.indexOf('cb-hero-copy')).toBeLessThan(hero.indexOf('qn-hero-demo'))
-    expect(hero.indexOf('qn-hero-demo')).toBeLessThan(hero.indexOf('qnoto-notch'))
-    expect(hero).not.toContain('qnoto-hero-lead')
+    expect(hero).not.toContain('qnoto-notch')
+    expect(html).not.toContain('qnoto-notch')
+    expect(qnotoLandingCss).not.toMatch(/\.qnoto-notch\b/)
+    expect(hero).toMatch(
+      /<h1>随手记，快速记<\/h1>\s*<p class="qn-hero-lead">灵感乍现，悬停刘海，快速记下<\/p>/
+    )
+    expect(hero.indexOf('qn-hero-lead')).toBeLessThan(hero.indexOf('cb-actions'))
+    expect(qnotoLandingCss).toMatch(
+      /\.qnoto-landing\s+\.qn-hero-heading\s*\{[^}]*gap:\s*var\(--space-2\)/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\.qnoto-landing\s+\.qn-hero-lead\s*\{[^}]*color:\s*var\(--text-muted\)/
+    )
     expect(hero).not.toContain('qnoto-hero-body')
     expect(html).toContain('initQnotoHeroDemo')
     expect(html).toContain('prefers-reduced-motion')
@@ -192,7 +206,7 @@ describe('buildQnotoLanding', () => {
     expect(overlayBlock.match(/min-height:\s*([^;]+)/)?.[1]?.trim()).toBe(
       notchBlock.match(/min-height:\s*([^;]+)/)?.[1]?.trim()
     )
-    expect(notchBlock).toMatch(/border-radius:\s*0\s+0\s+0\.55rem\s+0\.55rem/)
+    expect(notchBlock).toMatch(/border-radius:\s*0\s+0\s+0\.32rem\s+0\.32rem/)
     expect(overlayBlock.match(/border-radius:\s*([^;]+)/)?.[1]?.trim()).toBe(
       notchBlock.match(/border-radius:\s*([^;]+)/)?.[1]?.trim()
     )
@@ -347,7 +361,7 @@ describe('buildQnotoLanding', () => {
     const html = buildQnotoLanding('zh-CN')
     expect(html).toContain('id="features"')
     expect(html).toContain('id="howto"')
-    expect(html).toContain('id="pro"')
+    expect(html).not.toContain('id="pro"')
     expect(html).toContain('id="privacy"')
     expect(html).toContain('id="faq"')
     expect(html).toContain('id="download"')
@@ -359,17 +373,40 @@ describe('buildQnotoLanding', () => {
   it('below-the-fold sections use Chrono Bee card grids', () => {
     const html = buildQnotoLanding('zh-CN')
     expect(html).toContain('cb-card-grid-features')
+    expect(qnotoLandingCss).toMatch(
+      /\.qnoto-landing\s+#features\s+\.cb-lede\s*\{[^}]*white-space:\s*nowrap/
+    )
     expect(html).toContain('cb-card-grid-4')
-    expect(html).toContain('href="#download"')
+    expect(html).not.toContain('href="#download"')
+    expect(html).not.toContain('cb-pro')
+    expect(html).not.toContain('Qnoto Pro')
     const features = html.match(/<ol class="cb-card-grid cb-card-grid-features">[\s\S]*?<\/ol>/)?.[0] ?? ''
     expect((features.match(/<li>/g) || []).length).toBe(6)
     expect((features.match(/<time>/g) || []).length).toBe(6)
+    expect(features).toContain('打开只需要移一下鼠标')
+    expect(features).toContain('写 Markdown，像写普通文字')
+    expect(features).toContain('一次开多条，随时切回')
+    expect(features).toContain('不用记得保存')
+    expect(features).toContain('笔记就是你的文件')
+    expect(features).toContain('不占 Dock，不抢注意力')
+    expect(features).not.toContain('占位')
+    expect(features).not.toContain('待补充')
     const howto = html.match(/<ol class="cb-card-grid cb-card-grid-4">[\s\S]*?<\/ol>/)?.[0] ?? ''
     expect((howto.match(/<li>/g) || []).length).toBe(4)
-    const pro = html.match(/<section class="cb-pro"[\s\S]*?<\/section>/)?.[0] ?? ''
-    expect((pro.match(/<li>/g) || []).length).toBe(4)
+    expect(howto).toContain('悬停')
+    expect(howto).toContain('写入')
+    expect(howto).toContain('自动保存')
+    expect(howto).toContain('收起')
+    expect(howto).not.toContain('占位')
+    expect(howto).not.toContain('待补充')
+    expect(html).toContain('四步上手')
     const privacy = html.match(/<section class="cb-section" id="privacy"[\s\S]*?<\/section>/)?.[0] ?? ''
     expect((privacy.match(/<li>/g) || []).length).toBe(4)
+    expect(privacy).toContain('每条笔记就是一个 .md 文件')
+    expect(privacy).toContain('存放位置自己选')
+    expect(privacy).toContain('不再需要的笔记先归档')
+    expect(privacy).toContain('没有账号，笔记不会上传')
+    expect(privacy).not.toContain('待补充')
     expect(html).toContain('cb-close-tape')
     expect(html).not.toContain('id="pain"')
     expect(html).not.toContain('id="personalize"')

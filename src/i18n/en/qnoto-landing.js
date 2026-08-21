@@ -6,13 +6,9 @@ export const qnotoLanding = {
   },
   brandHomeLabel: 'WayToAI',
   productLabel: 'Qnoto',
-  notchAria: 'Illustration: hover the notch to open the quick note panel',
-  notchMeta: ['Hover the notch', '⌥⌘N'],
-  notchLine: 'Think it. Write it.',
   heroEyebrow: 'Qnoto, as in Quick Note',
   heroH1: 'Jot it down. Fast.',
-  heroLead:
-    'Hover the MacBook notch and the note panel drops in. Think it, write it.',
+  heroLead: 'Inspiration strikes — hover the notch, jot it down.',
   heroTrust: 'macOS 14 or later. Apple Silicon and Intel.',
   heroShots: {
     switcher: 'Switch preview',
@@ -48,7 +44,6 @@ export const qnotoLanding = {
   actions: {
     download: 'Download free',
     pro: 'Learn more',
-    upgradePro: 'Learn about Pro',
     downloadNow: 'Download Qnoto free',
   },
   placeholder: {
@@ -65,10 +60,11 @@ export const qnotoLanding = {
   },
   howto: {
     kicker: 'How',
-    title: 'Three steps',
+    title: 'Four steps',
     steps: [
-      { strong: 'Open', text: 'Hover the notch, or press ⌥⌘N. The panel slides down.' },
+      { strong: 'Hover', text: 'Hover the notch, or press ⌥⌘N. The panel slides down.' },
       { strong: 'Write', text: 'Type. Markdown, to-dos, links, screenshots — they all land at once.' },
+      { strong: 'Autosave', text: 'It writes when you pause. No save command. Hide or quit, and it writes again.' },
       { strong: 'Tuck away', text: 'Move the pointer off. The panel hides. The note is already saved.' },
     ],
   },
@@ -79,6 +75,11 @@ export const qnotoLanding = {
     items: [
       {
         time: 'Notch',
+        title: 'Opening is just moving the pointer',
+        body: 'Hover the notch, or press ⌥⌘N. The panel slides down. No notch? It still opens at the top center of the screen.',
+      },
+      {
+        time: 'Writing',
         title: 'Write Markdown like plain text',
         body: 'Headings, bold, lists, to-dos, quotes — one toolbar tap. Leave a line and it renders. Return to it and the source is back. Click a checkbox to tick it off.',
       },
@@ -91,6 +92,16 @@ export const qnotoLanding = {
         time: 'Autosave',
         title: 'Never remember to save',
         body: 'It writes when you pause, and again before hide or quit. Force-quit or overwrite the install — the notes are still there.',
+      },
+      {
+        time: 'Local',
+        title: 'Notes are just your files',
+        body: 'Each note is a .md file any editor can open. No account. Works offline. You pick the folder. Archive first, delete only after you confirm.',
+      },
+      {
+        time: 'Menu bar',
+        title: 'No Dock icon. No stolen focus.',
+        body: 'One Q in the menu bar. A global shortcut from anywhere. Move the pointer off and the panel hides — the note is already saved.',
       },
     ],
   },
@@ -112,17 +123,6 @@ export const qnotoLanding = {
       'Each note is a .md file any editor can open',
       'You choose the folder. Documents is the starting place',
       'Archive first. Delete only after you confirm',
-    ],
-  },
-  pro: {
-    kicker: 'Pro',
-    title: 'Qnoto Pro (placeholder)',
-    lead: 'This section will be filled in later.',
-    items: [
-      { strong: 'Placeholder', text: 'Coming soon.' },
-      { strong: 'Placeholder', text: 'Coming soon.' },
-      { strong: 'Placeholder', text: 'Coming soon.' },
-      { strong: 'Placeholder', text: 'Coming soon.' },
     ],
   },
   personalize: {
