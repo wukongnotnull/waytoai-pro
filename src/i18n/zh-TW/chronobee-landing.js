@@ -12,12 +12,12 @@ export const chronobeeLanding = {
   heroShots: {
     switcher: '切換預覽',
     record: {
-      src: '/images/chronobee/record-footprints.png',
+      src: '/images/chronobee/record-footprints.webp',
       alt: 'Chrono Bee記錄頁與足跡頁：計時進行中，今日活動按時間線展開',
       label: '記錄與足跡',
     },
     ai: {
-      src: '/images/chronobee/ai-profile.png',
+      src: '/images/chronobee/ai-profile.webp',
       alt: 'Chrono Bee的AI週報與我的頁：分類統計和Pro設定',
       label: 'AI與我的',
     },

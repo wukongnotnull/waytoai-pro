@@ -59,7 +59,7 @@ describe('buildQnotoLanding', () => {
     const html = buildQnotoLanding('zh-CN')
     const hero = html.match(/<section class="cb-hero"[\s\S]*?<\/section>/)?.[0] ?? ''
     expect(hero).toContain('class="cb-hero-brand-row"')
-    expect(hero).toContain('/images/qnoto/logo.png')
+    expect(hero).toContain('/images/qnoto/logo.webp')
     expect(hero).toContain('class="cb-hero-logo"')
     expect(hero).not.toContain('qn-logo-placeholder')
     expect(hero).not.toContain('标志占位')
@@ -90,12 +90,12 @@ describe('buildQnotoLanding', () => {
     expect(hero).toContain('data-qn-demo')
     expect(hero).toContain('qn-demo-mac')
     expect(hero).toContain('qn-demo-photo')
-    expect(hero).toContain('/images/qnoto/hero-macbook.png')
-    expect(hero).not.toContain('/images/qnoto/hero-macbook.jpg')
+    expect(hero).toContain('/images/qnoto/hero-macbook.webp')
+    expect(hero).not.toContain('/images/qnoto/hero-macbook.png')
     expect(hero).toContain('qn-demo-lcd')
-    expect(hero).toContain('/images/qnoto/hero-wallpaper.jpg')
+    expect(hero).toContain('/images/qnoto/hero-wallpaper.webp')
     expect(hero).toMatch(
-      /qn-demo-wallpaper[^>]*src="\/images\/qnoto\/hero-wallpaper\.jpg"[^>]*width="1024"[^>]*height="576"/
+      /qn-demo-wallpaper[^>]*src="\/images\/qnoto\/hero-wallpaper\.webp"[^>]*width="1024"[^>]*height="576"/
     )
     expect(hero).toContain('qn-demo-osbar')
     expect(hero).toContain('访达')
@@ -143,14 +143,16 @@ describe('buildQnotoLanding', () => {
   })
 
   it('hero Mac photo is a cutout without a studio backdrop', () => {
-    const pngPath = resolve(
+    const webpPath = resolve(
       dirname(fileURLToPath(import.meta.url)),
-      '../../../public/images/qnoto/hero-macbook.png'
+      '../../../public/images/qnoto/hero-macbook.webp'
     )
-    expect(existsSync(pngPath)).toBe(true)
-    const png = readFileSync(pngPath)
-    expect(png.subarray(1, 4).toString()).toBe('PNG')
-    expect(png[25]).toBe(6)
+    expect(existsSync(webpPath)).toBe(true)
+    const webp = readFileSync(webpPath)
+    expect(webp.subarray(0, 4).toString()).toBe('RIFF')
+    expect(webp.subarray(8, 12).toString()).toBe('WEBP')
+    expect(webp.subarray(12, 16).toString()).toBe('VP8X')
+    expect(webp[20] & 0x10).toBe(0x10)
   })
 
   it('four demo notes each state a distinct Qnoto advantage', () => {

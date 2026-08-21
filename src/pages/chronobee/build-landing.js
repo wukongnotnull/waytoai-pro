@@ -114,7 +114,7 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
     <section class="cb-hero" id="top" aria-labelledby="cb-brand">
       <div class="cb-shell cb-hero-copy">
         <div class="cb-hero-brand-row">
-          <img class="cb-hero-logo" src="/images/chronobee/logo.png" width="80" height="80" alt="" aria-hidden="true">
+          <img class="cb-hero-logo" src="/images/chronobee/logo.webp" width="80" height="80" alt="" aria-hidden="true">
           <p class="cb-hero-brand" id="cb-brand">Chrono <span class="text-gradient">Bee</span></p>
         </div>
         <h1>${escapeHtml(t.heroH1)}</h1>

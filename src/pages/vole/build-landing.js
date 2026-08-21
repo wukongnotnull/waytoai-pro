@@ -135,7 +135,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
       <div class="vl-shell vl-hero-grid">
         <div class="vl-hero-copy">
           <div class="vl-hero-brand-row">
-            <img class="vl-hero-mascot" src="/images/vole-macos/mascot.png" width="96" height="96" alt="${escapeAttr(t.app.mascotAlt)}">
+            <img class="vl-hero-mascot" src="/images/vole-macos/mascot.webp" width="96" height="96" alt="${escapeAttr(t.app.mascotAlt)}">
             <p class="vl-hero-brand" id="vl-brand">${escapeHtml(t.productLabel)}</p>
           </div>
           <h1>${escapeHtml(t.heroH1)}</h1>

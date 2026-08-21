@@ -10,12 +10,12 @@ export const voleLanding = {
   heroShots: {
     switcher: '切換預覽',
     cli: {
-      src: '/images/vole/tui-home.png',
+      src: '/images/vole/tui-home.webp',
       alt: 'Vole CLI 互動選單：Clean、Uninstall、Optimize',
       label: 'CLI',
     },
     app: {
-      src: '/images/vole-macos/clean-idle.png',
+      src: '/images/vole-macos/clean-idle.webp',
       alt: 'Vole App 清理頁：勾選候選後清理到廢紙簍',
       label: 'App',
     },
@@ -157,7 +157,7 @@ brew install vole`,
     body: '先預覽、再勾選、再清理',
     mascotAlt: 'Vole 品牌吉祥物',
     screenshot: {
-      src: '/images/vole-macos/candidates.png',
+      src: '/images/vole-macos/candidates.webp',
       alt: 'Vole 清理候選介面：勾選後再清理',
       caption: '先預覽，再勾選，最後清理',
     },

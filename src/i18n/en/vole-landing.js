@@ -10,12 +10,12 @@ export const voleLanding = {
   heroShots: {
     switcher: 'Switch preview',
     cli: {
-      src: '/images/vole/tui-home.png',
+      src: '/images/vole/tui-home.webp',
       alt: 'Vole CLI menu: Clean, Uninstall, Optimize',
       label: 'CLI',
     },
     app: {
-      src: '/images/vole-macos/clean-idle.png',
+      src: '/images/vole-macos/clean-idle.webp',
       alt: 'Vole App Clean screen: select candidates, then clean to Trash',
       label: 'App',
     },
@@ -157,7 +157,7 @@ brew install vole`,
     body: 'Preview, select, then clean.',
     mascotAlt: 'Vole brand mascot',
     screenshot: {
-      src: '/images/vole-macos/candidates.png',
+      src: '/images/vole-macos/candidates.webp',
       alt: 'Vole cleanup candidates: select, then clean',
       caption: 'Preview, select, then clean',
     },

@@ -5,8 +5,8 @@ import { buildVoleLanding } from './build-landing.js'
 describe('getVoleMessages', () => {
   it('zh-CN exposes tightened Vole catalog shape', () => {
     const { voleLanding } = getVoleMessages('zh-CN')
-    expect(voleLanding.heroShots.cli.src).toBe('/images/vole/tui-home.png')
-    expect(voleLanding.heroShots.app.src).toBe('/images/vole-macos/clean-idle.png')
+    expect(voleLanding.heroShots.cli.src).toBe('/images/vole/tui-home.webp')
+    expect(voleLanding.heroShots.app.src).toBe('/images/vole-macos/clean-idle.webp')
     expect(voleLanding.app.items.map((i) => i.title)).toEqual(['清理', '卸载', '分析', '历史'])
     expect(voleLanding.safety.items).toHaveLength(9)
     expect(voleLanding.safety.items.map((i) => i.strong)).toEqual([
@@ -74,8 +74,8 @@ describe('buildVoleLanding', () => {
     expect(html).toContain('id="cli"')
     expect(html).toContain('id="app"')
     expect(html).toContain('id="install"')
-    expect(html).toContain('/images/vole-macos/candidates.png')
-    expect(html).toContain('/images/vole-macos/mascot.png')
+    expect(html).toContain('/images/vole-macos/candidates.webp')
+    expect(html).toContain('/images/vole-macos/mascot.webp')
     expect(html).toContain('github.com/wukongnotnull/vole-macos/releases')
     expect(html).not.toContain('id="desktop"')
     expect(html).not.toContain('href="/vole-macos"')
@@ -105,10 +105,10 @@ describe('buildVoleLanding', () => {
     expect(html).not.toContain('单一 Rust 二进制</h3>')
 
     const countSrc = (src) => html.split(`src="${src}"`).length - 1
-    expect(countSrc('/images/vole/tui-home.png')).toBe(1)
-    expect(countSrc('/images/vole-macos/clean-idle.png')).toBe(1)
-    expect(countSrc('/images/vole-macos/candidates.png')).toBe(1)
-    expect(countSrc('/images/vole-macos/mascot.png')).toBe(1)
+    expect(countSrc('/images/vole/tui-home.webp')).toBe(1)
+    expect(countSrc('/images/vole-macos/clean-idle.webp')).toBe(1)
+    expect(countSrc('/images/vole-macos/candidates.webp')).toBe(1)
+    expect(countSrc('/images/vole-macos/mascot.webp')).toBe(1)
     expect(html).not.toContain('aria-label="product traits"')
     expect(html).not.toContain('macOS 12+ · GPL-3.0 · Developer ID 公证 · Homebrew')
   })
@@ -120,8 +120,8 @@ describe('buildVoleLanding', () => {
     expect(hero).toContain('data-hero-carousel')
     expect((hero.match(/data-hero-slide/g) || []).length).toBe(2)
     expect((hero.match(/data-hero-dot/g) || []).length).toBe(2)
-    expect(hero).toContain('/images/vole/tui-home.png')
-    expect(hero).toContain('/images/vole-macos/clean-idle.png')
+    expect(hero).toContain('/images/vole/tui-home.webp')
+    expect(hero).toContain('/images/vole-macos/clean-idle.webp')
     expect((hero.match(/width="1024" height="768"/g) || []).length).toBe(2)
     expect(html).toContain('4000')
     expect(html).toContain('prefers-reduced-motion')
@@ -153,8 +153,8 @@ describe('buildVoleLanding', () => {
     const hero = html.match(/<section class="vl-hero"[\s\S]*?<\/section>/)?.[0] ?? ''
     const app = html.match(/<section[^>]*id="app"[\s\S]*?<\/section>/)?.[0] ?? ''
     expect(hero).toContain('class="vl-hero-mascot"')
-    expect(hero).toContain('/images/vole-macos/mascot.png')
-    expect(app).not.toContain('/images/vole-macos/mascot.png')
+    expect(hero).toContain('/images/vole-macos/mascot.webp')
+    expect(app).not.toContain('/images/vole-macos/mascot.webp')
     expect(html).not.toContain('class="vl-app-mascot"')
   })
 

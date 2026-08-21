@@ -16,7 +16,7 @@ import {
 
 const DEMO_HTML = `<aside class="qn-hero-demo" data-qn-demo data-open="false" data-trigger="hover">
   <div class="qn-demo-mac">
-    <img class="qn-demo-photo" src="/images/qnoto/hero-macbook.png" alt="">
+    <img class="qn-demo-photo" src="/images/qnoto/hero-macbook.webp" alt="">
     <div class="qn-demo-stage" data-qn-overlay>
       <button type="button" data-qn-hotzone aria-expanded="false">notch</button>
       <div data-qn-panel aria-hidden="true">

@@ -12,12 +12,12 @@ export const chronobeeLanding = {
   heroShots: {
     switcher: 'Switch preview',
     record: {
-      src: '/images/chronobee/record-footprints.png',
+      src: '/images/chronobee/record-footprints.webp',
       alt: 'Chrono Bee Record and Footprints: a timer running, today listed on a timeline',
       label: 'Record & Footprints',
     },
     ai: {
-      src: '/images/chronobee/ai-profile.png',
+      src: '/images/chronobee/ai-profile.webp',
       alt: 'Chrono Bee AI weekly report and Profile: category stats and Pro settings',
       label: 'AI & Profile',
     },

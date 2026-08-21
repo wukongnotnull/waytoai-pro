@@ -121,7 +121,7 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
     <section class="cb-hero" id="top" aria-labelledby="qnoto-brand">
       <div class="cb-shell cb-hero-copy">
         <div class="cb-hero-brand-row">
-          <img class="cb-hero-logo" src="/images/qnoto/logo.png" width="80" height="80" alt="" aria-hidden="true">
+          <img class="cb-hero-logo" src="/images/qnoto/logo.webp" width="80" height="80" alt="" aria-hidden="true">
           <p class="cb-hero-brand" id="qnoto-brand" aria-label="Qnoto"><span class="text-gradient">noto</span></p>
         </div>
         <div class="qn-hero-heading">
@@ -137,9 +137,9 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
       <div class="cb-shell">
         <aside class="qn-hero-demo" data-qn-demo data-qn-tour data-qn-aim="rest" data-open="false" data-trigger="hover" aria-label="${escapeAttr(t.heroDemo.aria)}">
           <div class="qn-demo-mac">
-            <img class="qn-demo-photo" src="/images/qnoto/hero-macbook.png" width="1024" height="620" alt="">
+            <img class="qn-demo-photo" src="/images/qnoto/hero-macbook.webp" width="1024" height="620" alt="">
             <div class="qn-demo-lcd">
-              <img class="qn-demo-wallpaper" src="/images/qnoto/hero-wallpaper.jpg" width="1024" height="576" alt="">
+              <img class="qn-demo-wallpaper" src="/images/qnoto/hero-wallpaper.webp" width="1024" height="576" alt="">
               <div class="qn-demo-osbar" aria-hidden="true">
                 <svg class="qn-demo-os-apple" viewBox="0 0 14 17" width="11" height="13" aria-hidden="true">
                   <path fill="currentColor" d="M10.9 8.6c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.3-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.8-.7-1.5 0-2.8.8-3.5 2.1C-1.5 8.4-.4 12.2 1.1 14.3c.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.6.7 2.8.7c1.1 0 1.9-1.1 2.6-2.1.8-1.2 1.1-2.3 1.1-2.4 0 0-2.2-.8-2.2-3.3zM9 2.8C9.6 2 10 1 9.9.1c-.8 0-1.8.5-2.4 1.2C7 1.9 6.5 2.9 6.6 3.8c.9.1 1.8-.5 2.4-1z"></path>
