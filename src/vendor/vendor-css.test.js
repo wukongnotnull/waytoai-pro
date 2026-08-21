@@ -1,0 +1,100 @@
+import { readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { describe, expect, it } from 'vitest'
+
+const srcDir = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const read = (rel) => readFileSync(resolve(srcDir, rel), 'utf8')
+
+/**
+ * Every HTML entry Vite builds. Each one used to pull Bootstrap and Font
+ * Awesome from cdn.bootcdn.net with no integrity attribute; Bootstrap now goes
+ * through src/vendor/vendor.css so the bytes come from the locked npm package
+ * instead of a third-party host, and Font Awesome is gone entirely (see
+ * src/components/icon.js).
+ */
+const ENTRY_HTML = [
+  { file: 'index.html', vendorHref: 'vendor/vendor.css' },
+  { file: 'en/index.html', vendorHref: '../vendor/vendor.css' },
+  { file: 'zh-TW/index.html', vendorHref: '../vendor/vendor.css' },
+  { file: 'design-system.html', vendorHref: 'vendor/vendor.css' },
+]
+
+describe('vendor CSS is bundled, not fetched from a CDN', () => {
+  it.each(ENTRY_HTML)('$file links the bundled vendor stylesheet', ({ file, vendorHref }) => {
+    expect(read(file)).toContain(`href="${vendorHref}"`)
+  })
+
+  it.each(ENTRY_HTML)('$file names no third-party script or style host', ({ file }) => {
+    const html = read(file)
+    // Google Fonts is a separate, deliberate choice and stays; these are the
+    // hosts this change removed.
+    for (const host of ['cdn.bootcdn.net', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'unpkg.com']) {
+      expect(html).not.toContain(host)
+    }
+  })
+
+  it('loads vendor CSS before the site stylesheet so site styles still win', () => {
+    for (const { file, vendorHref } of ENTRY_HTML) {
+      const html = read(file)
+      expect(html.indexOf(vendorHref)).toBeLessThan(html.indexOf('styles/styles.css'))
+    }
+  })
+})
+
+describe('vendor.css', () => {
+  const css = read('vendor/vendor.css')
+
+  it('imports Bootstrap', () => {
+    expect(css).toContain("@import 'bootstrap/dist/css/bootstrap.min.css'")
+  })
+
+  it('resolves Bootstrap from package.json rather than a URL', () => {
+    expect(JSON.parse(read('../package.json')).dependencies).toHaveProperty('bootstrap')
+    expect(css).not.toMatch(/https?:\/\//)
+  })
+})
+
+/**
+ * Font Awesome shipped ~270 kB of woff2 and 53 kB gzip of icon-class CSS to
+ * draw the handful of icons now inlined by src/components/icon.js. Removing it
+ * is only worth anything while it stays removed, and the way it would come back
+ * is a stray `fa-` class followed by "the icon is missing, re-add the package".
+ * The stray class is guarded in src/components/icon.test.js; these two are the
+ * other end.
+ */
+describe('Font Awesome is gone, not merely unused', () => {
+  it('is not imported by vendor.css', () => {
+    expect(read('vendor/vendor.css')).not.toContain('fontawesome')
+  })
+
+  it('is not a dependency', () => {
+    const pkg = JSON.parse(read('../package.json'))
+    for (const field of ['dependencies', 'devDependencies']) {
+      expect(Object.keys(pkg[field] ?? {})).not.toContain('@fortawesome/fontawesome-free')
+    }
+  })
+})
+
+describe('design-system.html gets Bootstrap JS from npm', () => {
+  const html = read('design-system.html')
+
+  it('loads the bundled Bootstrap entry instead of a CDN <script>', () => {
+    expect(html).toContain('src="vendor/bootstrap-bundle.js"')
+    expect(html).not.toMatch(/<script[^>]+bootstrap\.bundle\.min\.js/)
+  })
+
+  it('still renders components that need Bootstrap behaviour', () => {
+    // The page mounts the real navbar and footer, which carry data-bs-* hooks.
+    expect(read('components/navbar.js')).toContain('data-bs-toggle')
+    expect(read('components/footer.js')).toContain('data-bs-toggle')
+  })
+})
+
+describe('the repo does not pin a third-party npm registry', () => {
+  it('keeps every lockfile resolution on registry.npmjs.org', () => {
+    const lock = read('../package-lock.json')
+    expect(lock).not.toContain('registry.npmmirror.com')
+    expect(lock).toContain('registry.npmjs.org')
+  })
+})
