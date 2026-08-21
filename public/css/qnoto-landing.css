@@ -1,6 +1,24 @@
 /* Qnoto 产品落地页 — 版式跟 Chrono Bee，刘海条带是产品自己的签名
    Token 层来自 chronobee-doc.css，布局层来自 chronobee-landing.css。 */
 
+.qnoto-landing .cb-hero-brand-row {
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.qnoto-landing .cb-hero-brand {
+  display: flex;
+  align-items: center;
+  height: 5rem;
+  font-size: clamp(3.15rem, 2.45rem + 2.8vw, 5.25rem);
+  line-height: 1;
+}
+
+.qnoto-landing .cb-hero-brand .text-gradient {
+  translate: 0 -0.08em;
+}
+
 .qn-hero-demo {
   width: 100%;
   min-width: 0;

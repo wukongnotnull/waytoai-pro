@@ -59,6 +59,28 @@ describe('buildQnotoLanding', () => {
     expect(hero).not.toContain('qn-logo-placeholder')
     expect(hero).not.toContain('标志占位')
     expect(hero).toContain('id="qnoto-brand"')
+    expect(hero).toMatch(
+      /<p class="cb-hero-brand" id="qnoto-brand" aria-label="Qnoto"><span class="text-gradient">noto<\/span><\/p>/
+    )
+    expect(hero).not.toMatch(/id="qnoto-brand"[^>]*>Q/)
+    expect(qnotoLandingCss).toMatch(
+      /\.qnoto-landing\s+\.cb-hero-brand-row\s*\{[^}]*justify-content:\s*center/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\.qnoto-landing\s+\.cb-hero-brand-row\s*\{[^}]*align-items:\s*center/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\.qnoto-landing\s+\.cb-hero-brand-row\s*\{[^}]*gap:\s*var\(--space-2\)/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\.qnoto-landing\s+\.cb-hero-brand\s*\{[^}]*font-size:\s*clamp\(3\.15rem/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\.qnoto-landing\s+\.cb-hero-brand\s*\{[^}]*height:\s*5rem/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\.qnoto-landing\s+\.cb-hero-brand\s+\.text-gradient\s*\{[^}]*translate:\s*0\s+-0\.08em/
+    )
     expect(hero).toContain('class="qn-hero-demo"')
     expect(hero).toContain('data-qn-demo')
     expect(hero).toContain('qn-demo-mac')

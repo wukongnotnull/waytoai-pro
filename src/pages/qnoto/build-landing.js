@@ -131,7 +131,7 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
       <div class="cb-shell cb-hero-copy">
         <div class="cb-hero-brand-row">
           <img class="cb-hero-logo" src="/images/qnoto/logo.png" width="80" height="80" alt="" aria-hidden="true">
-          <p class="cb-hero-brand" id="qnoto-brand">Q<span class="text-gradient">noto</span></p>
+          <p class="cb-hero-brand" id="qnoto-brand" aria-label="Qnoto"><span class="text-gradient">noto</span></p>
         </div>
         <h1>${escapeHtml(t.heroH1)}</h1>
         <div class="cb-actions">
