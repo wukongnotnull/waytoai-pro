@@ -137,7 +137,7 @@ describe('initQnotoHeroDemo', () => {
     vi.useFakeTimers()
     document.body.innerHTML = TOUR_HTML.replace(
       '[{"body":"想到什么，马上写下来。"},{"body":"- [ ] 买咖啡"}]',
-      '[{"body":"# 随手记"},{"body":"- [ ] 买咖啡"},{"body":"**停笔即存**"}]'
+      '[{"body":"# 悬停即开\\n⌥⌘N 随时呼出。"},{"body":"## 待办随手勾\\n- [ ] 闪过的任务\\n- [x] 点一下就打勾"},{"body":"**停笔即存**\\n隐藏、退出，内容都在。"}]'
     )
     const demo = document.querySelector('[data-qn-demo]')
     const preview = document.querySelector('[data-qn-preview]')
@@ -152,35 +152,35 @@ describe('initQnotoHeroDemo', () => {
     expect(demo.dataset.open).toBe('false')
 
     vi.advanceTimersByTime(TOUR_AIM_MS)
-    expect(demo.dataset.qnAim).toBe('notch')
+    expect(demo.dataset.qnAim).toBe('read')
     expect(demo.dataset.open).toBe('true')
-
-    vi.advanceTimersByTime(TOUR_NOTCH_MS)
-    expect(demo.dataset.qnAim).toBe('dot-0')
     expect(preview.hidden).toBe(false)
     expect(preview.innerHTML).toContain('qn-md-h1')
-    expect(preview.textContent).toContain('随手记')
-    expect(preview.innerHTML).not.toContain('# 随手记')
+    expect(preview.textContent).toContain('悬停即开')
+    expect(preview.innerHTML).not.toContain('# 悬停即开')
+    expect(preview.textContent).not.toContain('待办随手勾')
 
-    vi.advanceTimersByTime(TOUR_AIM_MS)
-    vi.advanceTimersByTime(TOUR_TAB_MS)
+    vi.advanceTimersByTime(TOUR_NOTCH_MS)
     expect(demo.dataset.qnAim).toBe('dot-1')
-    expect(preview.textContent).toContain('随手记')
-    expect(preview.textContent).not.toContain('买咖啡')
+    expect(demo.dataset.qnAim).not.toBe('dot-0')
+    expect(preview.textContent).toContain('悬停即开')
+    expect(preview.textContent).not.toContain('闪过的任务')
 
     vi.advanceTimersByTime(TOUR_AIM_MS)
     expect(preview.innerHTML).toContain('qn-md-todo')
-    expect(preview.textContent).toContain('买咖啡')
+    expect(preview.textContent).toContain('闪过的任务')
     expect(preview.innerHTML).not.toContain('- [ ]')
+    expect(preview.textContent).not.toContain('悬停即开')
     expect(demo.dataset.qnAim).toBe('read')
 
     vi.advanceTimersByTime(TOUR_TAB_MS)
     expect(demo.dataset.qnAim).toBe('dot-2')
-    expect(preview.textContent).toContain('买咖啡')
+    expect(preview.textContent).toContain('闪过的任务')
     expect(preview.innerHTML).not.toContain('停笔即存')
 
     vi.advanceTimersByTime(TOUR_AIM_MS)
     expect(preview.innerHTML).toContain('<strong>停笔即存</strong>')
+    expect(preview.textContent).not.toContain('闪过的任务')
     expect(demo.dataset.qnAim).toBe('read')
 
     vi.advanceTimersByTime(TOUR_TAB_MS)
@@ -197,12 +197,12 @@ describe('initQnotoHeroDemo', () => {
     const firstLine = TOUR_TYPE_TEXT.split('\n')[0]
     vi.advanceTimersByTime(TOUR_TYPE_MS * firstLine.length)
     expect(preview.hidden).toBe(false)
-    expect(preview.innerHTML).toContain('# 悬停即开')
+    expect(preview.innerHTML).toContain(firstLine)
     expect(preview.innerHTML).not.toContain('qn-md-h1')
 
     vi.advanceTimersByTime(TOUR_TYPE_MS)
     expect(preview.innerHTML).toContain('qn-md-h1')
-    expect(preview.innerHTML).not.toContain('# 悬停即开')
+    expect(preview.innerHTML).not.toContain(firstLine)
 
     vi.advanceTimersByTime(TOUR_TYPE_MS * (TOUR_TYPE_TEXT.length - firstLine.length - 1))
     expect(editor.value).toBe(TOUR_TYPE_TEXT)
@@ -214,14 +214,16 @@ describe('initQnotoHeroDemo', () => {
     expect(preview.hidden).toBe(false)
     expect(preview.innerHTML).toContain('qn-md-h1')
     expect(preview.innerHTML).toContain('qn-md-h2')
-    expect(preview.innerHTML).toContain('qn-md-todo')
     expect(preview.innerHTML).toContain('qn-md-quote')
     expect(preview.innerHTML).toContain('<strong>')
     expect(preview.innerHTML).toContain('<em>')
     expect(preview.innerHTML).toContain('<code>')
-    expect(preview.textContent).toContain('悬停即开')
-    expect(preview.innerHTML).not.toContain('# 悬停即开')
+    expect(preview.textContent).toContain('笔记在本机')
+    expect(preview.innerHTML).not.toContain('# 笔记在本机')
     expect(preview.innerHTML).not.toContain('- [ ]')
+    expect(preview.textContent).not.toContain('悬停即开')
+    expect(preview.textContent).not.toContain('闪过的任务')
+    expect(preview.textContent).not.toContain('停笔即存')
     expect(editor.hidden).toBe(true)
 
     vi.advanceTimersByTime(TOUR_TYPE_HOLD_MS)

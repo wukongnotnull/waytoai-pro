@@ -32,16 +32,15 @@ export const TOUR_TYPE_MS = 110
 export const TOUR_TYPE_HOLD_MS = 2200
 export const TOUR_LEAVE_MS = 1500
 export const TOUR_TYPE_TEXT = [
-  '# 悬停即开',
-  '想到什么，马上写下来。',
+  '# 笔记在本机',
+  '不用账号，不联网。',
   '',
-  '## 本机速记',
-  '- [x] 本地 `Markdown`',
-  '- [ ] 不用账号',
-  '- **停笔即存**，退出也不丢',
-  '- *离线也能用*',
+  '## 就是文件',
+  '- 一篇一篇 `.md`',
+  '- **你来选文件夹**',
+  '- *任何编辑器都能打开*',
   '',
-  '> 鼠标移到刘海，笔记立刻展开。',
+  '> 不在别人的服务器上。',
 ].join('\n')
 
 function toolIcon(d) {
@@ -196,9 +195,11 @@ export function initQnotoHeroDemo(root = document) {
     if (tourPhase === 'notch-open') {
       mouseEnteredHotzone(policy)
       if (book.notes[0]) selectNote(book, book.notes[0].id)
+      setAim('read')
       syncNotebook()
+      pinCursor(preview || editor)
       tourPhase = 'tab-aim'
-      tourTab = 0
+      tourTab = 1
       scheduleTour(TOUR_NOTCH_MS)
       return
     }

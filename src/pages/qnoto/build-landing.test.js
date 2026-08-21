@@ -2,7 +2,10 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { qnotoLanding as qnotoEn } from '../../i18n/en/qnoto-landing.js'
 import { LOCALES } from '../../i18n/locales.js'
+import { qnotoLanding as qnotoZhCN } from '../../i18n/zh-CN/qnoto-landing.js'
+import { qnotoLanding as qnotoZhTW } from '../../i18n/zh-TW/qnoto-landing.js'
 import { buildQnotoLanding } from './build-landing.js'
 
 const qnotoLandingCss = readFileSync(
@@ -119,6 +122,33 @@ describe('buildQnotoLanding', () => {
     expect(hero).not.toContain('qnoto-hero-body')
     expect(html).toContain('initQnotoHeroDemo')
     expect(html).toContain('prefers-reduced-motion')
+  })
+
+  it('four demo notes each state a distinct Qnoto advantage', () => {
+    function noteLines(body) {
+      return body.split('\n')
+        .map((line) =>
+          line
+            .replace(/^#+\s*/, '')
+            .replace(/^>\s*/, '')
+            .replace(/^\s*(?:-|\d+\.)\s+(?:\[[ xX]\]\s*)?/, '')
+            .replace(/[*`]/g, '')
+            .trim()
+        )
+        .filter(Boolean)
+    }
+
+    for (const pack of [qnotoZhCN, qnotoZhTW, qnotoEn]) {
+      const bodies = [...pack.heroDemo.notes.map((note) => note.body), pack.heroDemo.tourType]
+      expect(bodies).toHaveLength(4)
+      const sets = bodies.map((body) => new Set(noteLines(body)))
+      for (let i = 0; i < sets.length; i += 1) {
+        for (let j = i + 1; j < sets.length; j += 1) {
+          const overlap = [...sets[i]].filter((line) => sets[j].has(line))
+          expect(overlap, `${pack.productLabel} note ${i} vs ${j}`).toEqual([])
+        }
+      }
+    }
   })
 
   it('collapsed overlay is a notch fill, not a wallpaper patch or visible plus', () => {
