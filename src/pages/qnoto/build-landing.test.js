@@ -195,6 +195,9 @@ describe('buildQnotoLanding', () => {
     expect(osbar).not.toContain('qn-demo-os-battery')
     expect(qnotoLandingCss).not.toMatch(/\.qn-demo-osbar\s*\{[^}]*background:\s*#1c1c1e/)
     expect(qnotoLandingCss).toMatch(/\.qn-demo-osbar\s*\{[^}]*background:\s*rgb\(/)
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-osbar\s*\{[^}]*font-size:\s*clamp\(0\.38rem,\s*0\.85vw,\s*0\.48rem\)/
+    )
     expect(notchBlock.match(/width:\s*([^;]+)/)?.[1]?.trim()).toBe('12%')
   })
 
@@ -266,7 +269,34 @@ describe('buildQnotoLanding', () => {
     )
     expect(hero).not.toMatch(/[☐❝↗•]/)
     expect(hero).toContain('data-qn-md="todo"')
+    expect(hero).toContain('data-qn-md="orderedList"')
+    expect(hero).toMatch(/data-qn-md="orderedList"[^>]*>\s*<svg/)
+    expect(hero).toMatch(/data-qn-md="quote"[^>]*>\s*<svg/)
+    expect(hero).toMatch(/qn-demo-trigger[^>]*>\s*<svg/)
+    expect(hero).toMatch(
+      /qn-demo-trigger[^>]*>\s*<svg[^>]*viewBox="0 0 109 105"/
+    )
+    expect(hero).toMatch(
+      /qn-demo-trigger[^>]*>\s*<svg[^>]*>((?!<\/svg>)[\s\S])*50\.189941/
+    )
+    expect(hero).not.toMatch(
+      /qn-demo-trigger[^>]*>\s*<svg[^>]*>((?!<\/svg>)[\s\S])*<polygon/
+    )
+    expect(hero).not.toMatch(/qn-demo-trigger[\s\S]*?14\.35 3\.55/)
     expect(hero).toContain('<svg')
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-toolbar\s*\{[^}]*gap:\s*2px/)
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-toolbar button\s*\{[^}]*width:\s*16px/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-toolbar button\s*\{[^}]*width:\s*16px/
+    )
+    expect(qnotoLandingCss).not.toMatch(
+      /\.qn-demo-toolbar button\s*\{[^}]*overflow:\s*hidden/
+    )
+    expect(qnotoLandingCss).not.toMatch(
+      /\.qn-demo-toolbar button\[data-qn-md='italic'\]\s*\{[^}]*font-size:\s*13px/
+    )
   })
 
   it('maps landing copy sections and the download anchor', () => {

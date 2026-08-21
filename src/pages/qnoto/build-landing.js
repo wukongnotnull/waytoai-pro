@@ -8,7 +8,7 @@ import { buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { QNOTO_DOWNLOAD_FILENAME, QNOTO_PUBLIC_DMG_HREF } from '../../qnoto/latest-dmg.js'
 import { renderQnotoFooter, renderQnotoTopbar } from './chrome.js'
-import { renderQnotoHeroDemoScript, QN_DEMO_TOOLS } from './hero-demo.js'
+import { renderQnotoHeroDemoScript, QN_DEMO_TOOLS, QN_DEMO_TRIGGER } from './hero-demo.js'
 
 function padTo(items, count, fill) {
   const extra = Math.max(0, count - items.length)
@@ -175,7 +175,7 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
                   </label>
                   <div class="qn-demo-toolbar">
                     ${demoTools}
-                    <button type="button" class="qn-demo-trigger" data-qn-trigger aria-label="${escapeAttr(t.heroDemo.hover)}"></button>
+                    <button type="button" class="qn-demo-trigger" data-qn-trigger aria-label="${escapeAttr(t.heroDemo.hover)}">${QN_DEMO_TRIGGER}</button>
                   </div>
                 </div>
               </div>
