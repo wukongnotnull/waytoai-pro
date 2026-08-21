@@ -170,6 +170,16 @@ describe('buildQnotoLanding', () => {
     expect(overlayBlock.match(/width:\s*([^;]+)/)?.[1]?.trim()).toBe(
       notchBlock.match(/width:\s*([^;]+)/)?.[1]?.trim()
     )
+    expect(overlayBlock.match(/height:\s*([^;]+)/)?.[1]?.trim()).toBe(
+      notchBlock.match(/height:\s*([^;]+)/)?.[1]?.trim()
+    )
+    expect(overlayBlock.match(/min-height:\s*([^;]+)/)?.[1]?.trim()).toBe(
+      notchBlock.match(/min-height:\s*([^;]+)/)?.[1]?.trim()
+    )
+    expect(notchBlock).toMatch(/border-radius:\s*0\s+0\s+0\.55rem\s+0\.55rem/)
+    expect(overlayBlock.match(/border-radius:\s*([^;]+)/)?.[1]?.trim()).toBe(
+      notchBlock.match(/border-radius:\s*([^;]+)/)?.[1]?.trim()
+    )
   })
 
   it('keeps a rounded laptop lid and a visible camera in the notch', () => {
