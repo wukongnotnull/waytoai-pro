@@ -392,11 +392,11 @@
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 2px;
+  gap: 0;
   padding: 2px 8px 6px;
   overflow: hidden;
   font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-  font-size: 10px;
+  font-size: 8px;
   font-weight: 600;
   line-height: 1;
   color: rgb(255 255 255 / 0.78);
@@ -407,13 +407,13 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
+  width: 13px;
+  height: 13px;
   padding: 0;
   border: 0;
   background: transparent;
   font: inherit;
-  line-height: 16px;
+  line-height: 13px;
   letter-spacing: -0.04em;
   white-space: nowrap;
   color: inherit;
@@ -422,6 +422,8 @@
 
 .qn-demo-toolbar button svg {
   display: block;
+  width: 9px;
+  height: 9px;
   overflow: visible;
 }
 

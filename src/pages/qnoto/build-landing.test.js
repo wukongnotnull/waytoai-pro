@@ -325,12 +325,15 @@ describe('buildQnotoLanding', () => {
     )
     expect(hero).not.toMatch(/qn-demo-trigger[\s\S]*?14\.35 3\.55/)
     expect(hero).toContain('<svg')
-    expect(qnotoLandingCss).toMatch(/\.qn-demo-toolbar\s*\{[^}]*gap:\s*2px/)
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-toolbar\s*\{[^}]*gap:\s*0/)
     expect(qnotoLandingCss).toMatch(
-      /\.qn-demo-toolbar button\s*\{[^}]*width:\s*16px/
+      /\.qn-demo-toolbar\s*\{[^}]*font-size:\s*8px/
     )
     expect(qnotoLandingCss).toMatch(
-      /\.qn-demo-toolbar button\s*\{[^}]*width:\s*16px/
+      /\.qn-demo-toolbar button\s*\{[^}]*width:\s*13px/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-toolbar button svg\s*\{[^}]*width:\s*9px/
     )
     expect(qnotoLandingCss).not.toMatch(
       /\.qn-demo-toolbar button\s*\{[^}]*overflow:\s*hidden/
