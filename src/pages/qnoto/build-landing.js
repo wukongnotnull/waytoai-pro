@@ -190,7 +190,6 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
       <section class="cb-section" id="features" aria-labelledby="features-title">
         <p class="cb-kicker">${escapeHtml(t.features.kicker)}</p>
         <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
-        <p class="cb-lede">${escapeHtml(t.features.lede)}</p>
         <ol class="cb-card-grid cb-card-grid-features">
           ${features}
         </ol>
@@ -207,7 +206,6 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
       <section class="cb-section" id="privacy" aria-labelledby="privacy-title">
         <p class="cb-kicker">${escapeHtml(t.privacy.kicker)}</p>
         <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
-        <p class="cb-lede">${escapeHtml(t.privacy.lede)}</p>
         <ul class="cb-card-grid cb-card-grid-4">
           ${privacyCards}
         </ul>

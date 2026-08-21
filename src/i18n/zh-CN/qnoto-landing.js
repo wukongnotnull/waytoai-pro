@@ -70,7 +70,6 @@ export const qnotoLanding = {
   features: {
     kicker: '功能',
     title: '快到没有等待',
-    lede: '悬停即开，全局快捷键随处呼出。菜单栏一个 Q，不占 Dock，不抢注意力。',
     items: [
       {
         time: '刘海',
@@ -106,7 +105,7 @@ export const qnotoLanding = {
   },
   data: {
     kicker: '数据',
-    title: '笔记在你的电脑里，不在别人的服务器上',
+    title: '笔记在本机，不上云',
     lede: '无需注册账号，不联网也能用。',
     bullets: [
       '每篇都是 .md，任何编辑器都能打开',
@@ -117,8 +116,7 @@ export const qnotoLanding = {
   },
   privacy: {
     kicker: '隐私',
-    title: '笔记在你的电脑里，不在别人的服务器上',
-    lede: '无需注册账号，不联网也能用。',
+    title: '笔记在本机，不上云',
     bullets: [
       '每篇都是 .md，任何编辑器都能打开',
       '文件夹自己选，默认在「文档」',

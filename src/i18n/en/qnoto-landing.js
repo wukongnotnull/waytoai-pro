@@ -71,7 +71,6 @@ export const qnotoLanding = {
   features: {
     kicker: 'Features',
     title: 'Fast enough that you never wait',
-    lede: 'Hover to open. A global shortcut from anywhere. One Q in the menu bar. No Dock icon. No stolen focus.',
     items: [
       {
         time: 'Notch',
@@ -107,7 +106,7 @@ export const qnotoLanding = {
   },
   data: {
     kicker: 'Your files',
-    title: 'Notes live on your Mac, not someone else’s server',
+    title: 'Notes stay on your Mac',
     lede: 'No account. Works offline.',
     bullets: [
       'Each note is a .md any editor can open',
@@ -118,8 +117,7 @@ export const qnotoLanding = {
   },
   privacy: {
     kicker: 'Privacy',
-    title: 'Notes live on your Mac, not someone else’s server',
-    lede: 'No account. Works offline.',
+    title: 'Notes stay on your Mac',
     bullets: [
       'Each note is a .md any editor can open',
       'You pick the folder. Documents by default',

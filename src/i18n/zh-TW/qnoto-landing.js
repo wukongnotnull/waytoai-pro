@@ -70,7 +70,6 @@ export const qnotoLanding = {
   features: {
     kicker: '功能',
     title: '快到沒有等待',
-    lede: '懸停即開，全域快捷鍵隨處呼出。選單列一個 Q，不占 Dock，不搶注意力。',
     items: [
       {
         time: '瀏海',
@@ -106,7 +105,7 @@ export const qnotoLanding = {
   },
   data: {
     kicker: '資料',
-    title: '筆記在你的電腦裡，不在別人的伺服器上',
+    title: '筆記在本機，不上雲',
     lede: '不必註冊帳號，不連網也能用。',
     bullets: [
       '每篇都是 .md，任何編輯器都能打開',
@@ -117,8 +116,7 @@ export const qnotoLanding = {
   },
   privacy: {
     kicker: '隱私',
-    title: '筆記在你的電腦裡，不在別人的伺服器上',
-    lede: '不必註冊帳號，不連網也能用。',
+    title: '筆記在本機，不上雲',
     bullets: [
       '每篇都是 .md，任何編輯器都能打開',
       '資料夾自己選，預設在「文件」',

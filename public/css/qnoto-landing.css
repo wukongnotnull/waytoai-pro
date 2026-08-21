@@ -36,11 +36,6 @@
   color: var(--text-muted);
 }
 
-.qnoto-landing #features .cb-lede {
-  max-width: none;
-  white-space: nowrap;
-}
-
 .qn-hero-demo {
   width: 100%;
   min-width: 0;

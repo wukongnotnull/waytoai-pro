@@ -373,9 +373,10 @@ describe('buildQnotoLanding', () => {
   it('below-the-fold sections use Chrono Bee card grids', () => {
     const html = buildQnotoLanding('zh-CN')
     expect(html).toContain('cb-card-grid-features')
-    expect(qnotoLandingCss).toMatch(
-      /\.qnoto-landing\s+#features\s+\.cb-lede\s*\{[^}]*white-space:\s*nowrap/
-    )
+    const featuresSection = html.match(/<section class="cb-section" id="features"[\s\S]*?<\/section>/)?.[0] ?? ''
+    expect(featuresSection).not.toContain('cb-lede')
+    expect(featuresSection).not.toContain('全局快捷键')
+    expect(qnotoLandingCss).not.toMatch(/\.qnoto-landing\s+#features\s+\.cb-lede/)
     expect(html).toContain('cb-card-grid-4')
     expect(html).not.toContain('href="#download"')
     expect(html).not.toContain('cb-pro')
@@ -401,6 +402,8 @@ describe('buildQnotoLanding', () => {
     expect(howto).not.toContain('待补充')
     expect(html).toContain('四步上手')
     const privacy = html.match(/<section class="cb-section" id="privacy"[\s\S]*?<\/section>/)?.[0] ?? ''
+    expect(privacy).not.toContain('cb-lede')
+    expect(privacy).not.toContain('无需注册账号')
     expect((privacy.match(/<li>/g) || []).length).toBe(4)
     expect(privacy).toContain('每篇都是 .md')
     expect(privacy).toContain('文件夹自己选')
