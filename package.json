@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "sync:qnoto-dmg": "node scripts/sync-qnoto-dmg.mjs",
-    "predev": "node scripts/sync-qnoto-dmg.mjs",
+    "predev": "node scripts/sync-qnoto-dmg.mjs --optional",
     "dev": "vite",
     "prebuild": "node scripts/sync-qnoto-dmg.mjs",
     "build": "vite build",

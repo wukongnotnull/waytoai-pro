@@ -40,6 +40,38 @@ npm run test:i18n-dist  # 构建并断言多语言 HTML
 npm run preview       # http://localhost:4173
 ```
 
+<details>
+<summary>npm 源：仓库走官方源，国内镜像写自己的 <code>~/.npmrc</code></summary>
+
+仓库不提交 `.npmrc`，依赖一律从 `registry.npmjs.org` 解析——提交在仓库里的
+`registry=` 会让 CI 的 `npm ci` 也走第三方镜像，绕开 npm 官方信任边界，也拿不到
+provenance。
+
+要镜像加速就写到用户级配置，不进仓库（`.npmrc` 已在 `.gitignore` 里）：
+
+```bash
+npm config set registry https://registry.npmmirror.com   # 写入 ~/.npmrc
+npm config delete registry                               # 改回官方源
+```
+
+**改依赖版本时请切回官方源再解析**，镜像同步有延迟，会把 lockfile 钉在偏旧的版本上。
+细节见 [docs/npm-registry.md](docs/npm-registry.md)。
+
+</details>
+
+<details>
+<summary><code>npm run dev</code> 不需要 <code>gh</code>，也不需要联网</summary>
+
+`predev` 会同步 Qnoto 安装包，但**同步失败不会挡住 dev server**：没装 `gh`、`gh` 没登录、
+连不上网、上游 release 没有 dmg——四种情况分别给出各自的提示，然后继续启动。已经同步过
+`public/downloads/qnoto.dmg` 的话直接沿用；本地文件和最新 release 一致时跳过下载。
+
+`prebuild` 反过来是严格的：同步失败即中止构建，避免发布一个下载按钮 404 的站点。
+
+单独跑一次：`npm run sync:qnoto-dmg`
+
+</details>
+
 ## 它怎么工作
 
 <p align="center">
@@ -51,6 +83,7 @@ npm run preview       # http://localhost:4173
 | 目录 | 作用 |
 | --- | --- |
 | `src/` | 页面、组件、i18n、样式 |
+| `src/vendor/` | Bootstrap 与 Font Awesome，从 npm 打包而非 CDN 引入 |
 | `public/` | 原样复制到 `dist/` |
 | `docs/` | 部署、设计系统、产品文案 |
 

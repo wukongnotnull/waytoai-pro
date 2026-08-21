@@ -137,3 +137,8 @@ coverage/
 # 本地配置文件
 config/local.json
 config/local.js
+
+# npm 客户端配置：镜像源等属于个人偏好，不进仓库。
+# 提交 registry= 会让 CI 的 npm ci 也走该源，绕开 npm 官方信任边界。
+# 需要国内镜像请写到 ~/.npmrc，见 docs/npm-registry.md。
+.npmrc
