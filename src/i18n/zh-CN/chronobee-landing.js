@@ -23,10 +23,10 @@ export const chronobeeLanding = {
     },
   },
   actions: {
-    download: '在 App Store 下载',
-    pro: '了解 Pro',
-    upgradePro: '升级 Pro',
-    downloadNow: '前往 App Store',
+    download: '在App Store下载',
+    pro: '了解Pro',
+    upgradePro: '升级Pro',
+    downloadNow: '前往App Store',
   },
   features: {
     kicker: '看清一天',

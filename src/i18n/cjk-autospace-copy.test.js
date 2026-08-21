@@ -1,3 +1,6 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { home as zh } from './zh-CN/home.js'
 import { home as tw } from './zh-TW/home.js'
@@ -9,6 +12,17 @@ import { home as tw } from './zh-TW/home.js'
  */
 const CJK_LATIN_GAP =
   /(?:[\u4e00-\u9fff\u3400-\u4dbf])\s+(?=[A-Za-z0-9])|(?:[A-Za-z0-9])\s+(?=[\u4e00-\u9fff\u3400-\u4dbf])/
+
+const HERE = path.dirname(fileURLToPath(import.meta.url))
+const ZH_LOCALES = ['zh-CN', 'zh-TW']
+
+/** 目录清单从文件系统读取，新增文案文件自动纳入护栏。 */
+function catalogFiles(locale) {
+  return fs
+    .readdirSync(path.join(HERE, locale))
+    .filter((f) => f.endsWith('.js') && !f.endsWith('.test.js'))
+    .sort()
+}
 
 function collectStrings(value, path = '') {
   if (typeof value === 'string') return [[path, value]]
@@ -23,15 +37,27 @@ function collectStrings(value, path = '') {
   return []
 }
 
-describe('中文首页文案：去 CJK–Latin 手工空格', () => {
-  for (const [locale, catalog] of [
-    ['zh-CN', zh],
-    ['zh-TW', tw],
-  ]) {
-    it(`${locale} 没有汉字与拉丁之间的半角空格`, () => {
-      const offenders = collectStrings(catalog).filter(([, s]) => CJK_LATIN_GAP.test(s))
-      expect(offenders, JSON.stringify(offenders, null, 2)).toEqual([])
+describe('中文文案：去 CJK–Latin 手工空格', () => {
+  for (const locale of ZH_LOCALES) {
+    const files = catalogFiles(locale)
+
+    it(`${locale} 至少覆盖一个文案文件`, () => {
+      expect(files.length).toBeGreaterThan(0)
     })
+
+    for (const file of files) {
+      it(`${locale}/${file} 没有汉字与拉丁之间的半角空格`, async () => {
+        const url = pathToFileURL(path.join(HERE, locale, file)).href
+        const mod = await import(/* @vite-ignore */ url)
+        const offenders = Object.values(mod)
+          .flatMap((catalog) => collectStrings(catalog))
+          .filter(([, s]) => CJK_LATIN_GAP.test(s))
+        expect(
+          offenders,
+          `${locale}/${file} 存在手工空格：\n${JSON.stringify(offenders, null, 2)}`
+        ).toEqual([])
+      })
+    }
   }
 
   it('中文首页文案没有句号', () => {

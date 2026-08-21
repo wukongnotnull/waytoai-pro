@@ -20,7 +20,7 @@ describe('Chrono Bee legal builders', () => {
 
   it('zh-CN privacy keeps unprefixed paths', () => {
     const html = buildChronoBeePrivacy('zh-CN')
-    expect(html).toContain('Chrono Bee 隐私政策')
+    expect(html).toContain('Chrono Bee隐私政策')
     expect(html).toContain('href="/chronobee"')
     expect(html).toContain('AI之道')
     expect(html).not.toContain('AI之道官网')

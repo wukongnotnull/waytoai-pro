@@ -18,11 +18,11 @@ describe('getVoleMessages', () => {
       '操作日志',
       '先展示再删',
       '勾选后执行',
-      '单一 Rust 二进制',
+      '单一Rust二进制',
       '协议可编排',
     ])
     expect(voleLanding.faq.items).toHaveLength(13)
-    expect(voleLanding.faq.items.at(-4).q).toBe('App 的「优化」做什么？')
+    expect(voleLanding.faq.items.at(-4).q).toBe('App的「优化」做什么？')
   })
 })
 
@@ -111,7 +111,7 @@ describe('buildVoleLanding', () => {
     expect(idx('privacy')).toBeLessThan(idx('audience'))
     expect(idx('audience')).toBeLessThan(idx('faq'))
     expect(html).not.toContain('id="value"')
-    expect(html).not.toContain('单一 Rust 二进制</h3>')
+    expect(html).not.toContain('单一Rust二进制</h3>')
 
     const countSrc = (src) => html.split(`src="${src}"`).length - 1
     expect(countSrc('/images/vole/tui-home.webp')).toBe(1)
@@ -119,7 +119,7 @@ describe('buildVoleLanding', () => {
     expect(countSrc('/images/vole-macos/candidates.webp')).toBe(1)
     expect(countSrc('/images/vole-macos/mascot.webp')).toBe(1)
     expect(html).not.toContain('aria-label="product traits"')
-    expect(html).not.toContain('macOS 12+ · GPL-3.0 · Developer ID 公证 · Homebrew')
+    expect(html).not.toContain('macOS 12+ · GPL-3.0 · Developer ID公证 · Homebrew')
   })
 
   it('hero shots are a timed carousel of the two product frames', () => {
@@ -152,7 +152,7 @@ describe('buildVoleLanding', () => {
   it('app secondary action opens the App repo as GitHub source', () => {
     const html = buildVoleLanding('zh-CN')
     const app = html.match(/<section[^>]*id="app"[\s\S]*?<\/section>/)?.[0] ?? ''
-    expect(app).toContain('GitHub 源码')
+    expect(app).toContain('GitHub源码')
     expect(app).toContain('href="https://github.com/wukongnotnull/vole-macos"')
     expect(app).not.toContain('查看 App 源码')
   })
@@ -174,7 +174,7 @@ describe('buildVoleLanding', () => {
       ?? html.match(/<section class="vl-close[\s\S]*?<\/section>/)?.[0]
       ?? ''
     expect(hero).toContain('href="#install"')
-    expect(hero).toContain('安装 CLI')
+    expect(hero).toContain('安装CLI')
     expect(hero).not.toContain('href="#cli"')
     expect(close).toContain('href="#install"')
     expect(close).not.toContain('href="#cli"')
@@ -191,8 +191,8 @@ describe('buildVoleLanding', () => {
   it('compare table opens on Vole advantages', () => {
     const html = buildVoleLanding('zh-CN')
     const compare = html.match(/<section[^>]*id="compare"[\s\S]*?<\/section>/)?.[0] ?? ''
-    expect(compare).toContain('同源安全基因，Vole 更克制')
-    expect(compare).toContain('Vole 更适合先看再删')
+    expect(compare).toContain('同源安全基因，Vole更克制')
+    expect(compare).toContain('Vole更适合先看再删')
     expect(compare).toContain('<details class="vl-compare" open>')
     expect(compare).toMatch(/<th scope="col"[^>]*>Vole<\/th>/)
     expect(compare).not.toContain('>Vole CLI<')
@@ -214,7 +214,7 @@ describe('buildVoleLanding', () => {
   it('install secondary action opens the CLI repo', () => {
     const html = buildVoleLanding('zh-CN')
     const install = html.match(/<section[^>]*id="install"[\s\S]*?<\/section>/)?.[0] ?? ''
-    expect(install).toContain('GitHub 源码')
+    expect(install).toContain('GitHub源码')
     expect(install).toContain('href="https://github.com/wukongnotnull/vole"')
     expect(install).not.toContain('打开 Releases')
     expect(install).not.toContain('/vole/releases')

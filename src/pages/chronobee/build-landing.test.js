@@ -28,7 +28,7 @@ describe('buildChronoBeeLanding', () => {
     const html = buildChronoBeeLanding('zh-CN')
     expect(html).toContain('href="https://apps.apple.com/us/app/chrono-bee/id6798507431"')
     expect((html.match(/href="https:\/\/apps\.apple\.com\/us\/app\/chrono-bee\/id6798507431"/g) || []).length).toBe(2)
-    expect(html).toContain('升级 Pro')
+    expect(html).toContain('升级Pro')
     expect(html).toContain('href="#download"')
     expect(html).toContain('id="download"')
   })
@@ -49,7 +49,7 @@ describe('buildChronoBeeLanding', () => {
     expect(hero).not.toContain('cb-hero-body')
     expect(hero.indexOf('cb-hero-copy')).toBeLessThan(hero.indexOf('cb-hero-shots'))
     expect(hero.indexOf('cb-hero-shots')).toBeLessThan(hero.indexOf('cb-daytape'))
-    expect(hero.indexOf('在 App Store 下载')).toBeLessThan(hero.indexOf('cb-hero-shots'))
+    expect(hero.indexOf('在App Store下载')).toBeLessThan(hero.indexOf('cb-hero-shots'))
     expect(html).toContain('4000')
     expect(html).toContain('prefers-reduced-motion')
   })
@@ -59,7 +59,8 @@ describe('buildChronoBeeLanding', () => {
     expect(html).toContain('rel="canonical" href="https://waytoai.cn/en/chronobee"')
     expect(html).toContain('hreflang="x-default" href="https://waytoai.cn/chronobee"')
     expect(html).toContain('LifestyleApplication')
-    expect(html).toContain('name="twitter:card" content="summary"')
+    expect(html).toContain('name="twitter:card" content="summary_large_image"')
+    expect(html).toContain('property="og:image" content="https://waytoai.cn/og/chronobee.png"')
   })
 
   it('below-the-fold sections use card grids', () => {

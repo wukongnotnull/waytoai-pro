@@ -23,10 +23,10 @@ export const chronobeeLanding = {
     },
   },
   actions: {
-    download: '在 App Store 下載',
-    pro: '了解 Pro',
-    upgradePro: '升級 Pro',
-    downloadNow: '前往 App Store',
+    download: '在App Store下載',
+    pro: '了解Pro',
+    upgradePro: '升級Pro',
+    downloadNow: '前往App Store',
   },
   features: {
     kicker: '看清一天',
@@ -54,7 +54,7 @@ export const chronobeeLanding = {
   pro: {
     kicker: 'Pro',
     title: 'Chrono Bee Pro',
-    lead: '全部功能+AI，還有資料 iCloud 同步',
+    lead: '全部功能+AI，還有資料iCloud同步',
     items: [
       { strong: 'AI複盤', text: '記錄變成每天的答案' },
       { strong: 'iCloud可選', text: '文字跟著走，照片留在本機' },

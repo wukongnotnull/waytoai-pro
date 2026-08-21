@@ -2,14 +2,14 @@ export const qnotoLanding = {
   meta: {
     title: 'Qnoto — 隨手記，快速記',
     description:
-      '滑鼠移到 MacBook 瀏海，筆記立刻展開。本機 Markdown 速記，不必帳號，不連網也能用。',
+      '滑鼠移到MacBook瀏海，筆記立刻展開。本機Markdown速記，不必帳號，不連網也能用。',
   },
   brandHomeLabel: 'AI之道',
   productLabel: 'Qnoto',
-  heroEyebrow: 'Qnoto，就是 Quick Note',
+  heroEyebrow: 'Qnoto，就是Quick Note',
   heroH1: '快速記，讓記錄快過遺忘',
   heroLead: '靈感乍現，懸停瀏海，快速記下',
-  heroTrust: '適用於 macOS 14 及以上，Apple Silicon 與 Intel 均支援',
+  heroTrust: '適用於macOS 14及以上，Apple Silicon與Intel均支援',
   heroShots: {
     switcher: '切換預覽',
     placeholder: '產品截圖佔位',
@@ -36,7 +36,7 @@ export const qnotoLanding = {
       '- *任何編輯器都能打開*',
     ].join('\n'),
     notes: [
-      { label: '瀏海', body: '# 懸停即開\n⌥⌘N 隨時呼出。' },
+      { label: '瀏海', body: '# 懸停即開\n⌥⌘N隨時呼出。' },
       { label: '待辦', body: '## 待辦隨手勾\n- [ ] 閃過的任務\n- [x] 點一下就打勾' },
       { label: '儲存', body: '**停筆即存**\n隱藏、退出，內容都在。' },
     ],
@@ -44,7 +44,7 @@ export const qnotoLanding = {
   actions: {
     download: '免費下載',
     pro: '了解更多',
-    downloadNow: '免費下載 Qnoto',
+    downloadNow: '免費下載Qnoto',
   },
   placeholder: {
     time: '佔位',
@@ -55,7 +55,7 @@ export const qnotoLanding = {
     kicker: '痛點',
     title: '靈感不該浪費在打開軟體的路上',
     lede: '一個念頭閃過，你要切視窗、找應用、選筆記本、再開始寫。等這幾步走完，那句話已經忘了。',
-    close: 'Qnoto 把速記放在你眼睛已經在看的地方——螢幕頂部的瀏海。打開它，只需要把滑鼠移上去。',
+    close: 'Qnoto把速記放在你眼睛已經在看的地方——螢幕頂部的瀏海。打開它，只需要把滑鼠移上去。',
   },
   howto: {
     kicker: '用法',
@@ -78,7 +78,7 @@ export const qnotoLanding = {
       },
       {
         time: '書寫',
-        title: '寫 Markdown，像打字',
+        title: '寫Markdown，像打字',
         body: '標題、加粗、列表、待辦，點一下就有。勾一下就完成。',
       },
       {
@@ -98,8 +98,8 @@ export const qnotoLanding = {
       },
       {
         time: '選單列',
-        title: '不占 Dock',
-        body: '選單列一個 Q。寫完移開，面板就收起。',
+        title: '不占Dock',
+        body: '選單列一個Q。寫完移開，面板就收起。',
       },
     ],
   },
@@ -127,16 +127,16 @@ export const qnotoLanding = {
   personalize: {
     kicker: '個人化',
     title: '寫得舒服最重要',
-    body: '深色、淺色、跟隨系統，隨手切換。介面支援中文與 English。編輯區字型與字級可調。',
+    body: '深色、淺色、跟隨系統，隨手切換。介面支援中文與English。編輯區字型與字級可調。',
   },
   requirements: {
     kicker: '系統需求',
     title: '裝上就能用',
     headers: { item: '項目', detail: '說明' },
     rows: [
-      { item: '系統', detail: 'macOS 14 及以上' },
-      { item: '晶片', detail: 'Apple Silicon 與 Intel' },
-      { item: '安裝', detail: '下載 DMG，拖進「應用程式」' },
+      { item: '系統', detail: 'macOS 14及以上' },
+      { item: '晶片', detail: 'Apple Silicon與Intel' },
+      { item: '安裝', detail: '下載DMG，拖進「應用程式」' },
       { item: '網路', detail: '不需要' },
     ],
   },
@@ -145,20 +145,20 @@ export const qnotoLanding = {
     title: '常見問題',
     items: [
       {
-        q: '我的 Mac 沒有瀏海，能用嗎？',
+        q: '我的Mac沒有瀏海，能用嗎？',
         a: '可以。面板會貼著螢幕頂部中央展開。',
       },
       {
         q: '筆記會上傳到雲端嗎？',
-        a: '不會。Qnoto 沒有帳號，也不連網，所有內容只存在本機。',
+        a: '不會。Qnoto沒有帳號，也不連網，所有內容只存在本機。',
       },
       {
         q: '能同時開很多條筆記嗎？',
-        a: '面板最多同時打開 7 條，保持清爽。寫完的筆記封存收起，隨時可以恢復。',
+        a: '面板最多同時打開7條，保持清爽。寫完的筆記封存收起，隨時可以恢復。',
       },
       {
         q: '換編輯器還能看我的筆記嗎？',
-        a: '能。它們本來就是標準 Markdown 檔。',
+        a: '能。它們本來就是標準Markdown檔。',
       },
     ],
   },

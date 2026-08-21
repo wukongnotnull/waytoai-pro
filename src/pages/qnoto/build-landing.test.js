@@ -9,7 +9,7 @@ import { qnotoLanding as qnotoZhTW } from '../../i18n/zh-TW/qnoto-landing.js'
 import { buildQnotoLanding } from './build-landing.js'
 
 const qnotoLandingCss = readFileSync(
-  resolve(dirname(fileURLToPath(import.meta.url)), '../../../public/css/qnoto-landing.css'),
+  resolve(dirname(fileURLToPath(import.meta.url)), '../../styles/product/qnoto-landing.css'),
   'utf8'
 )
 
@@ -56,7 +56,8 @@ describe('buildQnotoLanding', () => {
     expect(html).toContain('hreflang="x-default" href="https://waytoai.cn/qnoto"')
     expect(html).toContain('UtilitiesApplication')
     expect(html).toContain('macOS')
-    expect(html).toContain('name="twitter:card" content="summary"')
+    expect(html).toContain('name="twitter:card" content="summary_large_image"')
+    expect(html).toContain('property="og:image" content="https://waytoai.cn/og/qnoto.png"')
     expect(html).toContain('"name":"Qnoto"')
   })
 
@@ -399,11 +400,11 @@ describe('buildQnotoLanding', () => {
     expect((features.match(/<li>/g) || []).length).toBe(6)
     expect((features.match(/<time>/g) || []).length).toBe(6)
     expect(features).toContain('悬停就打开')
-    expect(features).toContain('写 Markdown，像打字')
+    expect(features).toContain('写Markdown，像打字')
     expect(features).toContain('一次开好几条')
     expect(features).toContain('不用按保存')
     expect(features).toContain('笔记就是文件')
-    expect(features).toContain('不占 Dock')
+    expect(features).toContain('不占Dock')
     expect(features).not.toContain('占位')
     expect(features).not.toContain('待补充')
     const howto = html.match(/<ol class="cb-card-grid cb-card-grid-4">[\s\S]*?<\/ol>/)?.[0] ?? ''
