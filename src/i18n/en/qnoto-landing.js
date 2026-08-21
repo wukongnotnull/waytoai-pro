@@ -38,8 +38,6 @@ export const qnotoLanding = {
       '- One `.md` each',
       '- **You pick the folder**',
       '- *Open in any editor*',
-      '',
-      "> Not on someone else's server.",
     ].join('\n'),
     notes: [
       { label: 'Notch', body: '# Hover to open\n⌥⌘N from anywhere.' },

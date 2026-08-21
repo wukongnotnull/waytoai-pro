@@ -39,8 +39,6 @@ export const TOUR_TYPE_TEXT = [
   '- 一篇一篇 `.md`',
   '- **你来选文件夹**',
   '- *任何编辑器都能打开*',
-  '',
-  '> 不在别人的服务器上。',
 ].join('\n')
 
 function toolSvg(inner) {

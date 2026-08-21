@@ -34,4 +34,22 @@ describe('renderMarkdownPreview', () => {
     expect(html).not.toContain('<img')
     expect(html).toContain('&lt;img')
   })
+
+  it('puts a check inside completed todo boxes only', () => {
+    const html = renderMarkdownPreview('- [ ] 闪过的任务\n- [x] 点一下就打勾')
+    expect(html).toMatch(
+      /qn-md-todo is-done"><span class="qn-md-box"><span class="qn-md-check"><\/span>/
+    )
+    expect(html).toMatch(/qn-md-todo"><span class="qn-md-box"><\/span>闪过的任务/)
+    expect(html.match(/qn-md-check/g)).toHaveLength(1)
+  })
+
+  it('renders dash lists with a disc class and keeps ordered items separate', () => {
+    const html = renderMarkdownPreview('- 一篇一篇\n1. 第一件')
+    expect(html).toContain('qn-md-ul')
+    expect(html).toContain('一篇一篇')
+    expect(html).not.toMatch(/qn-md-ul[^>]*>- /)
+    expect(html).toContain('qn-md-li')
+    expect(html).toContain('第一件')
+  })
 })

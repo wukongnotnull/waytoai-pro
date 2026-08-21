@@ -29,14 +29,17 @@ export function renderMarkdownPreview(body) {
       const todo = line.match(/^(\s*)- \[([ xX])\] (.*)$/)
       if (todo) {
         const done = todo[2] !== ' '
-        return `<p class="qn-md-todo${done ? ' is-done' : ''}"><span class="qn-md-box"></span>${inline(todo[3])}</p>`
+        const check = done ? '<span class="qn-md-check"></span>' : ''
+        return `<p class="qn-md-todo${done ? ' is-done' : ''}"><span class="qn-md-box">${check}</span>${inline(todo[3])}</p>`
       }
       const heading = line.match(/^(#{1,3}) (.*)$/)
       if (heading) {
         return `<p class="qn-md-h${heading[1].length}">${inline(heading[2])}</p>`
       }
-      const list = line.match(/^\s*(?:-|\d+\.) (.*)$/)
-      if (list) return `<p class="qn-md-li">${inline(list[1])}</p>`
+      const unordered = line.match(/^\s*- (.*)$/)
+      if (unordered) return `<p class="qn-md-ul">${inline(unordered[1])}</p>`
+      const ordered = line.match(/^\s*\d+\. (.*)$/)
+      if (ordered) return `<p class="qn-md-li">${inline(ordered[1])}</p>`
       const quote = line.match(/^>\s?(.*)$/)
       if (quote) return `<p class="qn-md-quote">${inline(quote[1])}</p>`
       if (!line) return '<p class="qn-md-gap"></p>'

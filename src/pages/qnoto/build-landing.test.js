@@ -153,6 +153,7 @@ describe('buildQnotoLanding', () => {
     for (const pack of [qnotoZhCN, qnotoZhTW, qnotoEn]) {
       const bodies = [...pack.heroDemo.notes.map((note) => note.body), pack.heroDemo.tourType]
       expect(bodies).toHaveLength(4)
+      expect(pack.heroDemo.tourType).not.toMatch(/^>\s/m)
       const sets = bodies.map((body) => new Set(noteLines(body)))
       for (let i = 0; i < sets.length; i += 1) {
         for (let j = i + 1; j < sets.length; j += 1) {
@@ -257,14 +258,14 @@ describe('buildQnotoLanding', () => {
     )
   })
 
-  it('overlay type matches the Mac note: system face, 12px body, single-row toolbar', () => {
+  it('overlay type matches the Mac note: system face, 10px body, single-row toolbar', () => {
     const html = buildQnotoLanding('zh-CN')
     const hero = html.match(/<section class="cb-hero"[\s\S]*?<\/section>/)?.[0] ?? ''
     expect(qnotoLandingCss).toMatch(
       /\.qn-demo-overlay\s*\{[^}]*font-family:\s*'PingFang SC',\s*Helvetica/
     )
     expect(qnotoLandingCss).toMatch(
-      /\.qn-demo-editor textarea\s*\{[^}]*font-size:\s*12px/
+      /\.qn-demo-editor textarea\s*\{[^}]*font-size:\s*10px/
     )
     expect(qnotoLandingCss).toMatch(
       /\.qn-demo-editor textarea\s*\{[^}]*font-family:\s*'PingFang SC',\s*Helvetica/
@@ -273,15 +274,30 @@ describe('buildQnotoLanding', () => {
       /\.qn-demo-preview\s*\{[^}]*font-family:\s*'PingFang SC',\s*Helvetica/
     )
     expect(qnotoLandingCss).toMatch(
-      /\.qn-demo-preview\s*\{[^}]*font-size:\s*12px/
+      /\.qn-demo-preview\s*\{[^}]*font-size:\s*10px/
     )
     expect(qnotoLandingCss).toMatch(
-      /\.qn-demo-placeholder\s*\{[^}]*font-size:\s*12px/
+      /\.qn-demo-placeholder\s*\{[^}]*font-size:\s*10px/
     )
     expect(qnotoLandingCss).toMatch(
       /\.qn-demo-preview\s+\S+\s*\{[^}]*font-family:\s*inherit/
     )
-    expect(qnotoLandingCss).not.toMatch(/\.qn-md-h[123]\s*\{[^}]*font-size:\s*1[35]px/)
+    expect(qnotoLandingCss).not.toMatch(
+      /\.qn-demo-preview\s+\S+\s*\{[^}]*font-size:\s*inherit/
+    )
+    expect(qnotoLandingCss).toMatch(/\.qn-md-h1\s*\{[^}]*font-size:\s*13px/)
+    expect(qnotoLandingCss).toMatch(/\.qn-md-h2\s*\{[^}]*font-size:\s*12px/)
+    expect(qnotoLandingCss).toMatch(/\.qn-md-h3\s*\{[^}]*font-size:\s*11px/)
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-md-ul::before\s*\{[^}]*border-radius:\s*50%/
+    )
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-md-ul::before\s*\{[^}]*background:\s*currentColor/
+    )
+    expect(qnotoLandingCss).toMatch(/\.qn-md-check\s*\{/)
+    expect(qnotoLandingCss).not.toMatch(
+      /\.qn-md-todo\.is-done \.qn-md-box\s*\{[^}]*background:\s*#fff/
+    )
     expect(qnotoLandingCss).toMatch(/\.qn-demo-toolbar\s*\{[^}]*flex-wrap:\s*nowrap/)
     expect(qnotoLandingCss).toMatch(
       /\.qn-demo-toolbar\s*\{[^}]*font-family:\s*-apple-system/
