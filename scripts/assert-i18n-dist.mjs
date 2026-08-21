@@ -1,38 +1,21 @@
 import { existsSync, readFileSync } from 'fs'
 import { resolve } from 'path'
+import { listPageInstances } from '../src/pages/registry.js'
 
 const dist = resolve(process.cwd(), 'dist')
 
-const required = [
-  'index.html',
-  'en/index.html',
-  'zh-TW/index.html',
-  'chronobee/index.html',
-  'chronobee/privacy/index.html',
-  'chronobee/support/index.html',
-  'en/chronobee/index.html',
-  'en/chronobee/privacy/index.html',
-  'en/chronobee/support/index.html',
-  'zh-TW/chronobee/index.html',
-  'zh-TW/chronobee/privacy/index.html',
-  'zh-TW/chronobee/support/index.html',
-  'vole/index.html',
-  'en/vole/index.html',
-  'zh-TW/vole/index.html',
-  'vole-macos/index.html',
-  'en/vole-macos/index.html',
-  'zh-TW/vole-macos/index.html',
-  'wukong-code/index.html',
-  'en/wukong-code/index.html',
-  'zh-TW/wukong-code/index.html',
-  'qnoto/index.html',
-  'en/qnoto/index.html',
-  'zh-TW/qnoto/index.html',
-  'downloads/qnoto.dmg',
-  'robots.txt',
-  'sitemap.xml',
-]
+// Derived from the page registry. This is not circular: the registry is what
+// the build reads, and this checks what the build wrote to disk, so it proves
+// every declared page actually produced a file. New pages get covered for free.
+const requiredPageFiles = listPageInstances().map((entry) => entry.distFile)
 
+// Artifacts no page declares.
+const required = [...requiredPageFiles, 'downloads/qnoto.dmg', 'robots.txt', 'sitemap.xml']
+
+// Deliberately hand-written, NOT derived. sitemap.xml is produced by
+// listIndexableEntries(); generating these expectations from the same function
+// would only prove the file matches itself. Kept as an independent statement of
+// what must stay indexed, so a page dropped from the registry still fails here.
 const sitemapLocs = [
   'https://waytoai.cn/',
   'https://waytoai.cn/chronobee',

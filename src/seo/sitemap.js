@@ -1,15 +1,10 @@
 import { LOCALES } from '../i18n/locales.js'
+import { indexablePagePaths } from '../pages/registry.js'
 import { absoluteUrl } from './urls.js'
 
-export const INDEXABLE_PATHS = [
-  '/',
-  '/chronobee/',
-  '/chronobee/privacy/',
-  '/chronobee/support/',
-  '/vole/',
-  '/wukong-code/',
-  '/qnoto/',
-]
+// Derived from the page registry, which is the only place a page is declared.
+// To add a URL here, register the page in src/pages/registry.js.
+export const INDEXABLE_PATHS = indexablePagePaths()
 
 export function listIndexableEntries() {
   const out = []

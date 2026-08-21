@@ -3,37 +3,38 @@ import { resolve } from 'path'
 import { mkdirSync, writeFileSync } from 'fs'
 import { buildHomeHtml } from './src/pages/build-home.js'
 import { detectLocaleFromPath } from './src/i18n/paths.js'
-import { LOCALES } from './src/i18n/locales.js'
+import { DEFAULT_LOCALE, LOCALES } from './src/i18n/locales.js'
 import { localePath } from './src/i18n/paths.js'
-import { buildChronoBeeLanding } from './src/pages/chronobee/build-landing.js'
-import { buildChronoBeePrivacy } from './src/pages/chronobee/build-privacy.js'
-import { buildChronoBeeSupport } from './src/pages/chronobee/build-support.js'
-import { buildVoleLanding } from './src/pages/vole/build-landing.js'
-import { buildWukongCodeLanding } from './src/pages/wukong-code/build-landing.js'
-import { buildQnotoLanding } from './src/pages/qnoto/build-landing.js'
+import {
+  listEmittedPageInstances,
+  redirectTargetFor,
+  renderPage,
+} from './src/pages/registry.js'
 import { buildHomeSeo } from './src/seo/home-seo.js'
 import { toSitemapXml } from './src/seo/sitemap.js'
 
+const PREFIXED_LOCALES = LOCALES.filter((locale) => locale !== DEFAULT_LOCALE)
+
+/** Every request path Vite may use for a locale's home document. */
+const HOME_REQUEST_PATHS = new Set([
+  './index.html',
+  ...LOCALES.flatMap((locale) => {
+    const base = localePath(locale, '/')
+    const dir = base === '/' ? '/' : `${base}/`
+    return [base, dir, `${dir}index.html`]
+  }),
+])
+
 function localeFromHtmlContext(ctx) {
   const file = ctx.filename?.replace(/\\/g, '/') ?? ''
-  if (file.includes('/zh-TW/')) return 'zh-TW'
-  if (file.includes('/en/')) return 'en'
+  for (const locale of PREFIXED_LOCALES) {
+    if (file.includes(`/${locale}/`)) return locale
+  }
   const path = ctx.path || ''
-  if (path.includes('/zh-TW')) return 'zh-TW'
-  if (path.includes('/en')) return 'en'
+  for (const locale of PREFIXED_LOCALES) {
+    if (path.includes(`/${locale}`)) return locale
+  }
   return detectLocaleFromPath(path || '/')
-}
-
-function chronobeePagesForLocale(locale) {
-  return [
-    { path: localePath(locale, '/chronobee/'), html: buildChronoBeeLanding(locale) },
-    { path: localePath(locale, '/chronobee/privacy/'), html: buildChronoBeePrivacy(locale) },
-    { path: localePath(locale, '/chronobee/support/'), html: buildChronoBeeSupport(locale) },
-  ]
-}
-
-function allChronoBeePages() {
-  return LOCALES.flatMap(chronobeePagesForLocale)
 }
 
 function normalizeRequestPath(urlPath) {
@@ -44,187 +45,70 @@ function normalizeRequestPath(urlPath) {
   return bare === '/' ? '/' : bare.replace(/\/+$/, '')
 }
 
-function distIndexRel(pagePath) {
-  const rel = pagePath.replace(/^\//, '').replace(/\/+$/, '')
-  return rel ? `${rel}/index.html` : 'index.html'
-}
-
-function matchChronoBeeRequest(urlPath) {
-  return allChronoBeePages().find((page) => matchesEmittedPath(urlPath, page.path))?.html ?? null
-}
-
-function emitChronoBeeI18nPlugin() {
-  return {
-    name: 'emit-chronobee-i18n',
-    configureServer(server) {
-      server.middlewares.use((req, res, next) => {
-        const html = matchChronoBeeRequest(req.url || '/')
-        if (!html) return next()
-        res.statusCode = 200
-        res.setHeader('Content-Type', 'text/html; charset=utf-8')
-        res.end(html)
-      })
-    },
-    closeBundle() {
-      const outDir = resolve(__dirname, 'dist')
-      for (const page of allChronoBeePages()) {
-        const full = resolve(outDir, distIndexRel(page.path))
-        mkdirSync(resolve(full, '..'), { recursive: true })
-        writeFileSync(full, page.html, 'utf8')
-      }
-      writeFileSync(resolve(outDir, 'sitemap.xml'), toSitemapXml(), 'utf8')
-    },
-  }
-}
-
-function volePagesForLocale(locale) {
-  return [{ path: localePath(locale, '/vole/'), html: buildVoleLanding(locale) }]
-}
-
-function allVolePages() {
-  return LOCALES.flatMap(volePagesForLocale)
-}
-
-function matchVoleRequest(urlPath) {
-  return allVolePages().find((page) => matchesEmittedPath(urlPath, page.path))?.html ?? null
-}
-
-function emitVoleI18nPlugin() {
-  return {
-    name: 'emit-vole-i18n',
-    configureServer(server) {
-      server.middlewares.use((req, res, next) => {
-        const html = matchVoleRequest(req.url || '/')
-        if (!html) return next()
-        res.statusCode = 200
-        res.setHeader('Content-Type', 'text/html; charset=utf-8')
-        res.end(html)
-      })
-    },
-    closeBundle() {
-      const outDir = resolve(__dirname, 'dist')
-      for (const page of allVolePages()) {
-        const full = resolve(outDir, distIndexRel(page.path))
-        mkdirSync(resolve(full, '..'), { recursive: true })
-        writeFileSync(full, page.html, 'utf8')
-      }
-    },
-  }
-}
-
 function matchesEmittedPath(urlPath, pagePath) {
   return normalizeRequestPath(urlPath) === normalizeRequestPath(pagePath)
 }
 
-function matchVoleMacosRedirect(urlPath) {
-  for (const locale of LOCALES) {
-    if (matchesEmittedPath(urlPath, localePath(locale, '/vole-macos/'))) {
-      return localePath(locale, '/vole/')
-    }
-  }
-  return null
-}
-
-function voleMacosRedirectHtml(to) {
-  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=${to}"><link rel="canonical" href="https://waytoai.cn${to}"><title>Redirecting</title></head><body><p><a href="${to}">Vole</a></p></body></html>`
-}
-
-function emitVoleMacosRedirectPlugin() {
+/** Reads the resolved outDir so `vite build --outDir=X` stays in one place. */
+function outDirTracker() {
+  let outDir = resolve(__dirname, 'dist')
   return {
-    name: 'emit-vole-macos-redirect',
-    configureServer(server) {
-      server.middlewares.use((req, res, next) => {
-        const redirect = matchVoleMacosRedirect(req.url || '/')
-        if (!redirect) return next()
-        res.statusCode = 302
-        res.setHeader('Location', redirect)
-        res.end()
-      })
-    },
-    closeBundle() {
-      const outDir = resolve(__dirname, 'dist')
-      for (const locale of LOCALES) {
-        const from = localePath(locale, '/vole-macos/')
-        const to = localePath(locale, '/vole/')
-        const full = resolve(outDir, distIndexRel(from))
-        mkdirSync(resolve(full, '..'), { recursive: true })
-        writeFileSync(full, voleMacosRedirectHtml(to), 'utf8')
-      }
+    get: () => outDir,
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir)
     },
   }
 }
 
-function qnotoPagesForLocale(locale) {
-  return [{ path: localePath(locale, '/qnoto/'), html: buildQnotoLanding(locale) }]
+function writeToOutDir(outDir, relFile, contents) {
+  const full = resolve(outDir, relFile)
+  mkdirSync(resolve(full, '..'), { recursive: true })
+  writeFileSync(full, contents, 'utf8')
 }
 
-function allQnotoPages() {
-  return LOCALES.flatMap(qnotoPagesForLocale)
-}
-
-function matchQnotoRequest(urlPath) {
-  return allQnotoPages().find((page) => matchesEmittedPath(urlPath, page.path))?.html ?? null
-}
-
-function emitQnotoI18nPlugin() {
+/**
+ * Serves and emits every page the registry declares we own, replacing the
+ * per-product plugins that each hand-repeated this logic.
+ */
+function emitRegistryPagesPlugin() {
+  const out = outDirTracker()
   return {
-    name: 'emit-qnoto-i18n',
+    name: 'emit-registry-pages',
+    configResolved: out.configResolved,
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const html = matchQnotoRequest(req.url || '/')
-        if (!html) return next()
+        const url = req.url || '/'
+        const hit = listEmittedPageInstances().find((entry) =>
+          matchesEmittedPath(url, entry.path)
+        )
+        if (!hit) return next()
+        if (hit.page.emit === 'redirect') {
+          res.statusCode = 302
+          res.setHeader('Location', redirectTargetFor(hit.page, hit.locale))
+          res.end()
+          return
+        }
         res.statusCode = 200
         res.setHeader('Content-Type', 'text/html; charset=utf-8')
-        res.end(html)
+        res.end(renderPage(hit.page, hit.locale))
       })
     },
     closeBundle() {
-      const outDir = resolve(__dirname, 'dist')
-      for (const page of allQnotoPages()) {
-        const full = resolve(outDir, distIndexRel(page.path))
-        mkdirSync(resolve(full, '..'), { recursive: true })
-        writeFileSync(full, page.html, 'utf8')
+      for (const entry of listEmittedPageInstances()) {
+        writeToOutDir(out.get(), entry.distFile, renderPage(entry.page, entry.locale))
       }
     },
   }
 }
 
-function wukongCodePagesForLocale(locale) {
-  return [
-    {
-      path: localePath(locale, '/wukong-code/'),
-      html: buildWukongCodeLanding(locale),
-    },
-  ]
-}
-
-function allWukongCodePages() {
-  return LOCALES.flatMap(wukongCodePagesForLocale)
-}
-
-function matchWukongCodeRequest(urlPath) {
-  return allWukongCodePages().find((page) => matchesEmittedPath(urlPath, page.path))?.html ?? null
-}
-
-function emitWukongCodeI18nPlugin() {
+/** Site-level artifact: owned by no single product page. */
+function emitSitemapPlugin() {
+  const out = outDirTracker()
   return {
-    name: 'emit-wukong-code-i18n',
-    configureServer(server) {
-      server.middlewares.use((req, res, next) => {
-        const html = matchWukongCodeRequest(req.url || '/')
-        if (!html) return next()
-        res.statusCode = 200
-        res.setHeader('Content-Type', 'text/html; charset=utf-8')
-        res.end(html)
-      })
-    },
+    name: 'emit-sitemap',
+    configResolved: out.configResolved,
     closeBundle() {
-      const outDir = resolve(__dirname, 'dist')
-      for (const page of allWukongCodePages()) {
-        const full = resolve(outDir, distIndexRel(page.path))
-        mkdirSync(resolve(full, '..'), { recursive: true })
-        writeFileSync(full, page.html, 'utf8')
-      }
+      writeToOutDir(out.get(), 'sitemap.xml', toSitemapXml())
     },
   }
 }
@@ -234,17 +118,7 @@ function prerenderHomePlugin() {
     name: 'prerender-home',
     transformIndexHtml(html, ctx) {
       const file = ctx.filename?.replace(/\\/g, '/') ?? ''
-      const isHome =
-        file.endsWith('/index.html') ||
-        ctx.path === '/' ||
-        ctx.path === '/index.html' ||
-        ctx.path === './index.html' ||
-        ctx.path === '/en/' ||
-        ctx.path === '/en' ||
-        ctx.path === '/en/index.html' ||
-        ctx.path === '/zh-TW/' ||
-        ctx.path === '/zh-TW' ||
-        ctx.path === '/zh-TW/index.html'
+      const isHome = file.endsWith('/index.html') || HOME_REQUEST_PATHS.has(ctx.path)
       if (!isHome || !html.includes('id="app"')) return html
       if (file.includes('design-system')) return html
       const locale = localeFromHtmlContext(ctx)
@@ -264,14 +138,7 @@ export default defineConfig({
   root: 'src',
   base: '/',
   publicDir: resolve(__dirname, 'public'),
-  plugins: [
-    prerenderHomePlugin(),
-    emitChronoBeeI18nPlugin(),
-    emitVoleI18nPlugin(),
-    emitVoleMacosRedirectPlugin(),
-    emitWukongCodeI18nPlugin(),
-    emitQnotoI18nPlugin(),
-  ],
+  plugins: [prerenderHomePlugin(), emitRegistryPagesPlugin(), emitSitemapPlugin()],
   build: {
     outDir: resolve(__dirname, 'dist'),
     assetsDir: 'assets',

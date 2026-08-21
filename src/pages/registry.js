@@ -1,0 +1,138 @@
+import { DEFAULT_LOCALE, LOCALES } from '../i18n/locales.js'
+import { localePath } from '../i18n/paths.js'
+import { SITE_ORIGIN } from '../seo/site.js'
+import { buildChronoBeeLanding } from './chronobee/build-landing.js'
+import { buildChronoBeePrivacy } from './chronobee/build-privacy.js'
+import { buildChronoBeeSupport } from './chronobee/build-support.js'
+import { buildVoleLanding } from './vole/build-landing.js'
+import { buildWukongCodeLanding } from './wukong-code/build-landing.js'
+import { buildQnotoLanding } from './qnoto/build-landing.js'
+
+function redirectStubHtml(to) {
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=${to}"><link rel="canonical" href="${SITE_ORIGIN}${to}"><title>Redirecting</title></head><body><p><a href="${to}">Vole</a></p></body></html>`
+}
+
+/**
+ * Every page this site ships, declared exactly once.
+ *
+ * Consumers derive from this list instead of keeping their own copy:
+ * `vite.config.js` (dev middleware + dist emission), `src/seo/sitemap.js`
+ * (`INDEXABLE_PATHS`) and `scripts/assert-i18n-dist.mjs` (expected dist files).
+ *
+ * Fields:
+ * - `id`         unique, stable key
+ * - `path`       locale-agnostic path template; `localePath` prefixes it per locale
+ * - `emit`       who writes the file:
+ *                `html-input` → Rollup, via `build.rollupOptions.input`
+ *                `builder`    → our emit plugin, from `build(locale)`
+ *                `redirect`   → our emit plugin, as a meta-refresh stub to `redirectTo`
+ * - `indexable`  REQUIRED explicit boolean. `true` puts every locale variant in
+ *                sitemap.xml; `false` is a deliberate opt-out that
+ *                `registry.test.js` makes you acknowledge.
+ * - `localized`  omit (or `true`) for one page per locale; `false` for root-only pages
+ */
+export const PAGES = [
+  { id: 'home', path: '/', emit: 'html-input', indexable: true },
+  {
+    id: 'chronobee-landing',
+    path: '/chronobee/',
+    emit: 'builder',
+    build: buildChronoBeeLanding,
+    indexable: true,
+  },
+  {
+    id: 'chronobee-privacy',
+    path: '/chronobee/privacy/',
+    emit: 'builder',
+    build: buildChronoBeePrivacy,
+    indexable: true,
+  },
+  {
+    id: 'chronobee-support',
+    path: '/chronobee/support/',
+    emit: 'builder',
+    build: buildChronoBeeSupport,
+    indexable: true,
+  },
+  {
+    id: 'vole-landing',
+    path: '/vole/',
+    emit: 'builder',
+    build: buildVoleLanding,
+    indexable: true,
+  },
+  {
+    id: 'wukong-code-landing',
+    path: '/wukong-code/',
+    emit: 'builder',
+    build: buildWukongCodeLanding,
+    indexable: true,
+  },
+  {
+    id: 'qnoto-landing',
+    path: '/qnoto/',
+    emit: 'builder',
+    build: buildQnotoLanding,
+    indexable: true,
+  },
+  // Legacy URL kept alive for inbound links; a redirect stub must never be indexed.
+  {
+    id: 'vole-macos-redirect',
+    path: '/vole-macos/',
+    emit: 'redirect',
+    redirectTo: '/vole/',
+    indexable: false,
+  },
+  // Internal component gallery; also disallowed in robots.txt.
+  {
+    id: 'design-system',
+    path: '/design-system.html',
+    emit: 'html-input',
+    localized: false,
+    indexable: false,
+  },
+]
+
+export function pageLocales(page) {
+  return page.localized === false ? [DEFAULT_LOCALE] : LOCALES
+}
+
+/** Path of the file a page occupies inside the output directory. */
+export function distFileForPath(path) {
+  const rel = path.replace(/^\//, '').replace(/\/+$/, '')
+  if (!rel) return 'index.html'
+  return rel.endsWith('.html') ? rel : `${rel}/index.html`
+}
+
+/** One entry per (page, locale) pair, in registry order. */
+export function listPageInstances({ emit } = {}) {
+  const wanted = emit == null ? null : [].concat(emit)
+  const out = []
+  for (const page of PAGES) {
+    if (wanted && !wanted.includes(page.emit)) continue
+    for (const locale of pageLocales(page)) {
+      const path = localePath(locale, page.path)
+      out.push({ page, locale, path, distFile: distFileForPath(path) })
+    }
+  }
+  return out
+}
+
+/** Page instances our own Vite plugin is responsible for writing. */
+export function listEmittedPageInstances() {
+  return listPageInstances({ emit: ['builder', 'redirect'] })
+}
+
+export function indexablePagePaths() {
+  return PAGES.filter((page) => page.indexable).map((page) => page.path)
+}
+
+export function renderPage(page, locale) {
+  if (page.emit === 'builder') return page.build(locale)
+  if (page.emit === 'redirect') return redirectStubHtml(redirectTargetFor(page, locale))
+  return null
+}
+
+export function redirectTargetFor(page, locale) {
+  return page.emit === 'redirect' ? localePath(locale, page.redirectTo) : null
+}
