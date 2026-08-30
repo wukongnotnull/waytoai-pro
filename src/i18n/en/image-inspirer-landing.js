@@ -1,16 +1,16 @@
 export const imageInspirerLanding = {
   meta: {
-    title: 'Image Inspirer | 1538 battle-tested image prompt cases',
+    title: 'Image Inspirer | 1538 image prompt cases',
     description:
-      '1538 battle-tested GPT-Image2 image prompt cases across 13 categories—see the result, learn the method, and adapt it.',
+      '1,538 image prompt cases across 13 categories. See it. Learn it. Adapt it.',
   },
   brandHomeLabel: 'WayToAI',
   productLabel: 'Image Inspirer',
   actions: {
-    install: 'Install now',
+    install: 'Install',
     github: 'View GitHub',
     installFull: 'Install Image Inspirer',
-    copyInstall: 'Copy install command',
+    copyInstall: 'Copy command',
     copied: 'Copied',
   },
   links: {
@@ -21,9 +21,8 @@ export const imageInspirerLanding = {
   hero: {
     eyebrow: 'Image Inspirer.skill',
     title: 'See it. Learn it. Adapt it.',
-    lead: 'A library of 1538 battle-tested image prompts across 13 creative categories.',
-    detail:
-      'More than templates: a creative method you can inspect. Every case ships with a finished image, so you can search, study, and rewrite with evidence.',
+    lead: '1,538 cases across 13 categories.',
+    detail: 'Every case ships with a finished image. See it, then make it yours.',
     trust: '13 categories · 1538 cases · GPT-Image2 · Apache-2.0',
   },
   demo: {
@@ -35,46 +34,44 @@ export const imageInspirerLanding = {
     skill: 'Reading Infographics & Data Viz, found 149 cases',
     caseKicker: 'Case 01 · 9:16',
     caseTitle: 'Urban Metabolism Atlas',
-    caseBody:
-      'Isometric cutaway infographic in an engineering white-paper style, slicing a smart city from skyline to bedrock.',
+    caseBody: 'Isometric cutaway infographic in an engineering white-paper style.',
   },
   pain: {
     kicker: 'The problem',
     title: 'The prompt is written. The image still misses.',
     items: [
-      'The prompt is already flying before the need is clear.',
-      'A web-wide search still cannot find cases with finished images.',
-      'Once type, subject, or style stay vague, the render starts to fail.',
+      'The prompt is flying before the need is clear.',
+      'You can find pictures. Not cases with finished images.',
+      'Vague type, subject, or style, and the render fails.',
     ],
-    close:
-      'Image Inspirer puts 1538 battle-tested cases and a pitfall method into the agent, so every image starts from a reusable reference.',
+    close: '1,538 cases and a pitfall method, ready inside your agent.',
   },
   capabilities: {
-    kicker: 'Core capabilities',
+    kicker: 'Capabilities',
     title: 'Search, guide, and rewrite',
     items: [
       {
-        title: 'Search proven cases and reuse them',
-        body: 'Route by type, then pick prompts that already ship with a finished image.',
+        title: 'Search cases and reuse them',
+        body: 'Route by type. Pick prompts that already have a finished image.',
       },
       {
-        title: 'Vague requests get questions first',
-        body: 'Confirm type, subject, use, style, and ratio, then offer two or three directions.',
+        title: 'Ask first, then draw',
+        body: 'Confirm type, subject, use, style, and ratio.',
       },
       {
-        title: 'Rewrite from a template plus a case',
-        body: 'Adapt subject, headline, and constraints from a similar case instead of guessing from a blank page.',
+        title: 'Rewrite from a case',
+        body: 'Change subject, headline, and constraints. Do not guess from a blank page.',
       },
       {
         title: 'Pitfalls become constraints',
-        body: 'Readable text, locked style, and complete parameters are written into the prompt by type.',
+        body: 'Readable text, locked style, complete parameters.',
       },
     ],
   },
   categories: {
-    kicker: 'Category stats',
-    title: '13 categories, 1538 battle-tested cases',
-    lede: 'Each category has a prompt collection and finished images. Search by use.',
+    kicker: 'Categories',
+    title: '13 categories, 1,538 cases',
+    lede: 'Each type has prompts and finished images. Search by use.',
     totalLabel: 'Total',
     items: [
       { name: 'Posters & Layout', count: '344', hint: 'Campaigns, movie posters, covers' },
@@ -94,19 +91,19 @@ export const imageInspirerLanding = {
   },
   howto: {
     kicker: 'How to use',
-    title: 'Three paths, based on how clear you already are',
+    title: 'Three paths',
     steps: [
       {
         strong: 'You already know the job',
-        text: 'Search by type, reuse the closest case, then rewrite it for the subject.',
+        text: 'Search by type, reuse the closest case, then rewrite.',
       },
       {
         strong: 'You only want “something nice”',
-        text: 'Confirm type, use, and style, then pick from two or three directions.',
+        text: 'Confirm type, use, and style, then pick a direction.',
       },
       {
         strong: 'You need a custom image',
-        text: 'Lock subject, headline, ratio, and constraints into a prompt you can render.',
+        text: 'Lock subject, headline, ratio, and constraints.',
       },
     ],
   },
@@ -115,7 +112,7 @@ export const imageInspirerLanding = {
     title: 'Add it to the agent you already use',
     pathLabel: 'terminal',
     afterLabel: 'After install, you can say',
-    alt: 'You can also send the repository URL to your agent and ask it to install the skill.',
+    alt: 'Or send the repository URL to your agent and ask it to install.',
     prompts: [
       'Find infographic visualization examples',
       'Generate a Chinese-style poster prompt',
@@ -123,14 +120,14 @@ export const imageInspirerLanding = {
     ],
   },
   principles: {
-    kicker: 'Pitfall guide',
-    title: 'A good prompt locks these five things first',
+    kicker: 'Pitfalls',
+    title: 'Lock these five things first',
     items: [
       { strong: 'Clear type', text: 'Poster, UI, photography, or illustration—name the category.' },
       { strong: 'Specific subject', text: 'Name the person, object, or scene. “Nice” is not enough.' },
       { strong: 'Locked-in style', text: 'Photoreal, cinematic, minimal, or Chinese aesthetic—say it.' },
       { strong: 'Complete parameters', text: 'Ratio, resolution, and composition belong in the prompt.' },
-      { strong: 'Readable text', text: 'If the image contains words, require them to be clearly readable.' },
+      { strong: 'Readable text', text: 'If the image contains words, require them to be readable.' },
     ],
   },
   faq: {
@@ -139,27 +136,27 @@ export const imageInspirerLanding = {
     items: [
       {
         q: 'What is Image Inspirer?',
-        a: 'A skill for coding agents that search 1538 battle-tested image prompt cases and rewrite from them.',
+        a: 'A skill for agents. Search 1,538 cases by type, then rewrite from them.',
       },
       {
         q: 'How do I install it?',
-        a: 'Developers run npx skills add wukongnotnull/image-inspirer. You can also paste the GitHub URL and ask the agent to install it.',
+        a: 'Run npx skills add wukongnotnull/image-inspirer. Or paste the GitHub URL to your agent.',
       },
       {
         q: 'How is this different from a prompt template?',
-        a: 'Every case is battle-tested and ships with a finished image. The skill also writes type-specific constraints, not just a sentence to copy.',
+        a: 'Every case ships with a finished image, plus type-specific constraints.',
       },
       {
         q: 'Do I need an account or a network?',
-        a: 'The skill and cases live in the local repository. Rendering still depends on the image model you use; Image Inspirer itself does not require an extra account.',
+        a: 'The skill and cases live locally. Rendering still depends on your image model.',
       },
     ],
   },
   close: {
-    kicker: 'Next step',
-    title: 'Inspiration does not have to start from a blank page',
-    lead: 'See an image that already works, then rewrite it into the one you need.',
-    statement: 'Image Inspirer helps AI image generation become something you can see, learn, and adapt.',
+    kicker: 'Next',
+    title: 'Start with one picture',
+    lead: 'See an image that works, then rewrite it into yours.',
+    statement: 'See it. Learn it. Adapt it.',
   },
   footer: {
     backHome: 'Back to WayToAI',
