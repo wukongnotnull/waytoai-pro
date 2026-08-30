@@ -5,7 +5,7 @@ import { renderLangSwitcher } from '../i18n/lang-switcher.js'
 /**
  * The sticky topbar every product page carries.
  *
- * Chrono Bee, Vole, wukong-code and Qnoto each used to keep a private
+ * Chrono Bee, Vole, wukong-code, Qnoto and Image Inspirer each used to keep a private
  * ~23-line copy of this that differed in exactly three things, which is how
  * the four drifted apart. Those three things are now the arguments:
  *

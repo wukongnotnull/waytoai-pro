@@ -38,6 +38,9 @@ const sitemapLocs = [
   'https://waytoai.cn/qnoto',
   'https://waytoai.cn/zh-TW/qnoto',
   'https://waytoai.cn/en/qnoto',
+  'https://waytoai.cn/image-inspirer',
+  'https://waytoai.cn/zh-TW/image-inspirer',
+  'https://waytoai.cn/en/image-inspirer',
 ]
 
 const checks = [
@@ -110,6 +113,28 @@ const checks = [
     include: [
       '隨手記，快速記',
       'og:url" content="https://waytoai.cn/zh-TW/qnoto"',
+    ],
+  },
+  {
+    file: 'image-inspirer/index.html',
+    include: [
+      '看得见、学得会、改得了',
+      'og:url" content="https://waytoai.cn/image-inspirer"',
+      'npx skills add wukongnotnull/image-inspirer',
+    ],
+  },
+  {
+    file: 'en/image-inspirer/index.html',
+    include: [
+      'See it. Learn it. Adapt it.',
+      'og:url" content="https://waytoai.cn/en/image-inspirer"',
+    ],
+  },
+  {
+    file: 'zh-TW/image-inspirer/index.html',
+    include: [
+      '看得見、學得會、改得了',
+      'og:url" content="https://waytoai.cn/zh-TW/image-inspirer"',
     ],
   },
   {

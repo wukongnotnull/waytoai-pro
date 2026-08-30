@@ -35,6 +35,12 @@ export const home = {
           description: 'Engineering workflow for coding agents',
           tone: 'wukong',
         },
+        {
+          path: '/image-inspirer/',
+          label: 'Image Inspirer',
+          description: 'Image prompt inspiration',
+          tone: 'inspirer',
+        },
       ],
     },
     { href: '#services', label: 'Services' },
@@ -141,6 +147,15 @@ export const home = {
         cta: 'Learn about Wukong Code →',
         path: '/wukong-code/',
         visual: 'engineering-pipeline',
+      },
+      {
+        kicker: 'New',
+        title: 'Image Inspirer',
+        description:
+          '1538 battle-tested image prompt cases you can see, learn, and adapt',
+        cta: 'Learn about Image Inspirer →',
+        path: '/image-inspirer/',
+        visual: 'prompt-board',
       },
     ],
     items: [

@@ -62,6 +62,33 @@ function decodeArt(relPath, tmp, size) {
   return out
 }
 
+function galleryCard(x, y, size) {
+  const cells = [
+    ['POSTER', '344'],
+    ['PHOTO', '258'],
+    ['ILLUST', '206'],
+    ['UI', '161'],
+  ]
+  const cellW = (size - 80) / 2
+  const cellH = (size - 168) / 2
+  const tiles = cells
+    .map(([label, count], i) => {
+      const col = i % 2
+      const row = Math.floor(i / 2)
+      const cx = x + 40 + col * (cellW + 16)
+      const cy = y + 128 + row * (cellH + 16)
+      const accent = i === 0
+      return `<rect x="${cx}" y="${cy}" width="${cellW}" height="${cellH}" rx="12" fill="${CARD}" stroke="${accent ? ACCENT : RULE}" stroke-width="2"/>
+  <text x="${cx + 18}" y="${cy + 38}" font-family="${MONO}" font-size="20" fill="${MUTED}">${esc(label)}</text>
+  <text x="${cx + 18}" y="${cy + 78}" font-family="${SANS}" font-weight="700" font-size="36" fill="${accent ? ACCENT : INK}">${esc(count)}</text>`
+    })
+    .join('\n  ')
+  return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="20" fill="${CARD}" stroke="${RULE}" stroke-width="2"/>
+  <text x="${x + 40}" y="${y + 78}" font-family="${MONO}" font-size="26" fill="${INK}">image-inspirer</text>
+  <line x1="${x + 40}" y1="${y + 104}" x2="${x + size - 40}" y2="${y + 104}" stroke="${RULE}" stroke-width="2"/>
+  ${tiles}`
+}
+
 /** A rounded-card motif for the one product with no artwork of its own. */
 function terminalCard(x, y, size) {
   const lines = ['discover', 'design', 'tdd', 'review', 'verify']
@@ -96,9 +123,12 @@ function cardSvg(card, artHref) {
   const subY = two ? 452 : 398
   const metaY = two ? 502 : 455
 
-  const art = card.motif
-    ? terminalCard(90, 115, 400)
-    : `<image href="${artHref}" x="${card.artX ?? 90}" y="${card.artY ?? 115}" width="${card.artSize}" height="${card.artSize}" preserveAspectRatio="xMidYMid meet"/>`
+  const art =
+    card.motif === 'gallery'
+      ? galleryCard(90, 115, 400)
+      : card.motif
+        ? terminalCard(90, 115, 400)
+        : `<image href="${artHref}" x="${card.artX ?? 90}" y="${card.artY ?? 115}" width="${card.artSize}" height="${card.artSize}" preserveAspectRatio="xMidYMid meet"/>`
 
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <rect width="${W}" height="${H}" fill="${PAPER}"/>
@@ -164,6 +194,15 @@ const CARDS = [
     subtitle: 'Agents that work like engineers',
     subSize: 38,
     meta: 'discovery → design → TDD → review',
+  },
+  {
+    file: 'image-inspirer.png',
+    motif: 'gallery',
+    eyebrow: 'AGENT SKILL',
+    title: [{ text: 'Image' }, { text: 'Inspirer', accent: true }],
+    subtitle: 'See it. Learn it. Adapt it.',
+    subSize: 38,
+    meta: '1538 cases · 13 categories · GPT-Image2',
   },
 ]
 

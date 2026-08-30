@@ -1,5 +1,5 @@
-/* 五个产品页的共享基座：Chrono Bee 的 landing / privacy / support、Vole、
-   wukong-code、Qnoto 都加载它。名字里的 "product" 就是这个意思——
+/* 六个产品页的共享基座：Chrono Bee 的 landing / privacy / support、Vole、
+   wukong-code、Qnoto、Image Inspirer 都加载它。名字里的 "product" 就是这个意思——
    它以前叫 chronobee-doc.css，但另外四个页面一样在用。
 
    这里曾经手抄了一份 src/styles/_variables.css 的 token 层，因为文件放在

@@ -35,6 +35,12 @@ export const home = {
           description: '程式設計智能體工程工作流',
           tone: 'wukong',
         },
+        {
+          path: '/image-inspirer/',
+          label: '靈感繪',
+          description: '圖片提示詞靈感庫',
+          tone: 'inspirer',
+        },
       ],
     },
     { href: '#services', label: '服務' },
@@ -139,6 +145,14 @@ export const home = {
         cta: '了解Wukong Code →',
         path: '/wukong-code/',
         visual: 'engineering-pipeline',
+      },
+      {
+        kicker: '新品',
+        title: '靈感繪',
+        description: '1538個實戰圖片提示詞案例，看得見、學得會、改得了',
+        cta: '了解靈感繪 →',
+        path: '/image-inspirer/',
+        visual: 'prompt-board',
       },
     ],
     items: [

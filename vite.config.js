@@ -94,7 +94,7 @@ function writeToOutDir(outDir, relFile, contents) {
 const productCssEntry = (name) =>
   resolve(__dirname, `src/styles/product/${name}.css`)
 
-/** Rollup input entries for the five product stylesheets. */
+/** Rollup input entries for the six product stylesheets. */
 export const productCssInputs = Object.fromEntries(
   PRODUCT_CSS_NAMES.map((name) => [name, productCssEntry(name)])
 )

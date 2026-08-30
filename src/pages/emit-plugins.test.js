@@ -18,7 +18,7 @@ const pagesPlugin = () => emitRegistryPagesPlugin({ productCss })
  * build. These tests drive the lifecycle hooks with hand-built configs so the
  * emit gate is checked without running Vite. Both directions matter: writing
  * during a test run litters the source tree, and skipping during a build ships
- * a site with 21 missing pages.
+ * a site with 24 missing pages.
  */
 let root
 

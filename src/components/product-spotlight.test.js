@@ -82,4 +82,22 @@ describe('renderProductSpotlight', () => {
     expect(html).not.toContain('product-spotlight-plan')
     expect(html).not.toContain('product-spotlight-pipeline')
   })
+
+  it('renders a prompt-board visual for Image Inspirer', () => {
+    const html = renderProductSpotlight({
+      href: '/image-inspirer',
+      kicker: '新品',
+      title: '灵感绘',
+      description: '图片提示词灵感库',
+      cta: '了解灵感绘 →',
+      visual: 'prompt-board',
+    })
+    expect(html).toContain('product-spotlight-board')
+    expect(html).toContain('POSTER')
+    expect(html).toContain('344')
+    expect(html).toContain('psb-cell-accent')
+    expect(html).toContain('href="/image-inspirer"')
+    expect(html).not.toContain('chronobee-spotlight-tape')
+    expect(html).not.toContain('product-spotlight-pipeline')
+  })
 })

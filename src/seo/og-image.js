@@ -22,6 +22,7 @@ export const OG_IMAGES = {
   qnoto: '/og/qnoto.png',
   vole: '/og/vole.png',
   'wukong-code': '/og/wukong-code.png',
+  'image-inspirer': '/og/image-inspirer.png',
 }
 
 /** Absolute URL, because relative og:image is unreliable across scrapers. */
