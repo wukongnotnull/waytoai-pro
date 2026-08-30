@@ -133,7 +133,7 @@ export function productCssManifestPlugin() {
  * `productCss` is the manifest from `productCssManifestPlugin`. It is required
  * rather than optional: an empty one means the stylesheets did not make it into
  * the bundle, and the rewrite throwing is how that surfaces as a failed build
- * instead of 21 pages linking a stylesheet that is not there.
+ * instead of 24 pages linking a stylesheet that is not there.
  */
 export function emitRegistryPagesPlugin({ productCss }) {
   const out = buildOutputTarget()
