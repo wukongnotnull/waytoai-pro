@@ -36,9 +36,14 @@ body.ii-landing .doc-product {
 
 .ii-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
-  align-items: center;
+}
+
+.ii-hero-copy {
+  max-width: 44rem;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .ii-hero-eyebrow {
@@ -70,8 +75,8 @@ body.ii-landing .doc-product {
 }
 
 .ii-hero-lead {
-  max-width: 34em;
-  margin: var(--space-3) 0 0;
+  max-width: 32em;
+  margin: var(--space-3) auto 0;
   font-size: var(--fs-para-s);
   line-height: var(--lh-loose);
   color: var(--text-muted);
@@ -79,7 +84,7 @@ body.ii-landing .doc-product {
 
 .ii-hero-detail {
   max-width: 40em;
-  margin: var(--space-2) 0 0;
+  margin: var(--space-2) auto 0;
   font-size: var(--fs-para-xs);
   line-height: var(--lh-loose);
 }
@@ -97,7 +102,8 @@ body.ii-landing .doc-product {
 .ii-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  justify-content: center;
+  gap: var(--space-4);
   margin-top: var(--space-5);
 }
 
@@ -123,9 +129,10 @@ body.ii-landing .doc-product {
   background: var(--btn-bg);
   color: var(--btn-text);
   font-family: var(--font-sans);
-  font-size: var(--fs-detail-m);
+  font-size: var(--fs-detail-l);
   font-weight: var(--fw-medium);
   line-height: var(--lh-flat);
+  letter-spacing: var(--ls-tight);
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -157,7 +164,9 @@ body.ii-landing .doc-product {
 }
 
 .ii-demo {
+  width: min(100%, 44rem);
   min-width: 0;
+  margin-inline: auto;
   border: var(--border-w) solid var(--border);
   border-radius: var(--radius-md);
   background: var(--card);
@@ -618,7 +627,6 @@ body.ii-landing .doc-product {
 }
 
 @media (max-width: 900px) {
-  .ii-hero-grid,
   .ii-capability-layout,
   .ii-close-grid {
     grid-template-columns: 1fr;

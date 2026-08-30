@@ -40,6 +40,12 @@ describe('Image Inspirer landing CSS', () => {
     expect(css).toMatch(/\.ii-hero-eyebrow\s*\{[^}]*font-size:\s*var\(--fs-display-m\)/s)
   })
 
+  it('centers the hero like the other product landings', () => {
+    expect(css).toMatch(/\.ii-hero-copy\s*\{[^}]*text-align:\s*center/s)
+    expect(css).toMatch(/\.ii-hero-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s)
+    expect(css).toMatch(/\.ii-actions\s*\{[^}]*justify-content:\s*center/s)
+  })
+
   it('removes the default underline from the footer home link', () => {
     expect(css).toMatch(/\.ii-footer a\s*\{[^}]*text-decoration:\s*none/s)
   })
