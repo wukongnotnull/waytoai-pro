@@ -18,7 +18,7 @@ import { PRODUCT_CSS_NAMES } from './product-css.js'
  * `product-base.css` imports `_variables.css` for real and there is no second
  * copy to drift. Removing the mirror was verified, not assumed: both variants
  * were built and their emitted CSS compared token by token. Across the 124
- * custom properties the five product stylesheets reference, 168 (context,
+ * custom properties the six product stylesheets reference, 168 (context,
  * token) pairs matched exactly, none was lost, and no `var()` went undefined.
  *
  * What still needs guarding, and is guarded below:

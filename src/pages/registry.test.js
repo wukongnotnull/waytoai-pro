@@ -28,6 +28,7 @@ const EXPECTED_INVENTORY = [
   ['/vole/', true],
   ['/wukong-code/', true],
   ['/qnoto/', true],
+  ['/image-inspirer/', true],
   ['/vole-macos/', false],
   ['/design-system.html', false],
 ]

@@ -163,6 +163,10 @@
     --nav-product-tone: var(--swatch-slate-dark);
 }
 
+.navbar .nav-product-item[data-tone="inspirer"] {
+    --nav-product-tone: var(--swatch-kraft);
+}
+
 /* 左侧色条：默认收窄，hover/focus 铺开 */
 .navbar .nav-product-item::before {
     content: "";
@@ -264,6 +268,7 @@
     .navbar .nav-products-menu.show > li:nth-child(2) .nav-product-item { animation-delay: 0.08s; }
     .navbar .nav-products-menu.show > li:nth-child(3) .nav-product-item { animation-delay: 0.12s; }
     .navbar .nav-products-menu.show > li:nth-child(4) .nav-product-item { animation-delay: 0.16s; }
+    .navbar .nav-products-menu.show > li:nth-child(5) .nav-product-item { animation-delay: 0.20s; }
 }
 
 @keyframes navProductsIn {
