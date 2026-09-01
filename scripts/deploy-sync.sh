@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Atomic official Deploy sync.
+# Official Deploy sync that a timeout cannot half-update.
 #
 # Do not rsync --delete straight into $DEPLOY_PATH. A 33MB first-time CJK-font
 # dist from GitHub-hosted runners (often US) to Tencent Cloud can exceed a
@@ -7,9 +7,10 @@
 # already rewritten HTML and removed old hashed assets, so the live site 404'd.
 #
 # Stage the new tree in $HOME (ubuntu cannot create siblings under root-owned
-# /var/www), then `mv --exchange` with the live docroot so nginx's
-# `root /var/www/waytoai-pro` always names a complete tree. A timeout or cancel
-# during rsync leaves production untouched.
+# /var/www, and cannot replace the live directory entry there). After the
+# staged tree is complete, publish into the existing ubuntu-owned docroot
+# with local rsync. A timeout or cancel during the WAN transfer leaves
+# production untouched.
 set -euo pipefail
 
 : "${DEPLOY_HOST:?DEPLOY_HOST is required}"
@@ -36,12 +37,6 @@ if [ ! -d "$live" ]; then
   echo "live docroot missing: $live" >&2
   exit 1
 fi
-live_dev=$(stat -c "%d" "$live")
-home_dev=$(stat -c "%d" "$HOME")
-if [ "$live_dev" != "$home_dev" ]; then
-  echo "refusing to stage: \$HOME and $live are on different filesystems; mv --exchange would fail and a copy would not be atomic" >&2
-  exit 1
-fi
 mkdir -p "$stage"
 REMOTE
 
@@ -57,12 +52,13 @@ set -euo pipefail
 live="$DEPLOY_PATH"
 stage="$HOME/$STAGE_NAME"
 if [ ! -f "$stage/index.html" ]; then
-  echo "refusing to swap: staged tree is missing index.html" >&2
+  echo "refusing to publish: staged tree is missing index.html" >&2
   exit 1
 fi
-if ! mv --exchange "$live" "$stage"; then
-  echo "mv --exchange failed; live docroot is unchanged" >&2
-  exit 1
-fi
+# New hashed assets first so later HTML updates cannot 404. No --delete.
+rsync -a --exclude='*.html' "$stage/" "$live/"
+# Then HTML and any remaining files. --delete-after drops stale hashed
+# assets only once the new tree is already in place.
+rsync -a --delete --delete-after "$stage/" "$live/"
 rm -rf "$stage"
 REMOTE

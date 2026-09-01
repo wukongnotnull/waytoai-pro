@@ -70,11 +70,41 @@ function rsyncCommands(source) {
   return commands
 }
 
-function rsyncDeletesLiveDocroot(source) {
-  return rsyncCommands(source).some((command) => {
-    if (!/(?:^|\s)--delete(?:\s|$)/.test(command)) return false
-    return /:\$\{DEPLOY_PATH\}\/?["'\s]*$/.test(command)
-  })
+function rsyncTokens(command) {
+  return command.match(/(?:[^\s"']+|"(?:\\.|[^"])*"|'(?:\\.|[^'])*')+/g) ?? []
+}
+
+function unquote(token) {
+  if (
+    (token.startsWith('"') && token.endsWith('"')) ||
+    (token.startsWith("'") && token.endsWith("'"))
+  ) {
+    return token.slice(1, -1)
+  }
+  return token
+}
+
+function rsyncDestination(command) {
+  const tokens = rsyncTokens(command)
+  return unquote(tokens[tokens.length - 1] ?? '')
+}
+
+function destLooksLive(dest) {
+  return /(?:\$\{DEPLOY_PATH\}|\$DEPLOY_PATH|\$live|\/var\/www\/waytoai-pro)\/?$/.test(
+    dest,
+  )
+}
+
+function destLooksStage(dest) {
+  return /(?:waytoai-pro\.next|\$\{STAGE_NAME\}|\$STAGE_NAME)/.test(dest)
+}
+
+function isRemoteRsync(command) {
+  return /[\w.-]+@[\w.-]+:/.test(command) || /(?:^|\s)-e\s/.test(command)
+}
+
+function hasDelete(command) {
+  return /(?:^|\s)--delete(?:-after|-before|-during)?(?:\s|$)/.test(command)
 }
 
 describe('official Deploy cannot leave the live site half-updated', () => {
@@ -83,14 +113,68 @@ describe('official Deploy cannot leave the live site half-updated', () => {
     expect(jobTimeoutMinutes(namedJob(workflow, 'deploy'))).toBe(45)
   })
 
-  it('does not rsync --delete into the live nginx docroot', () => {
-    expect(rsyncDeletesLiveDocroot(resolveSyncSource())).toBe(false)
+  it('keeps official Deploy host, user, path, and SSH secrets unchanged', () => {
+    expect(workflow).toMatch(/^ {2}DEPLOY_HOST:\s*118\.25\.83\.245\s*$/m)
+    expect(workflow).toMatch(/^ {2}DEPLOY_USER:\s*ubuntu\s*$/m)
+    expect(workflow).toMatch(/^ {2}DEPLOY_PATH:\s*\/var\/www\/waytoai-pro\s*$/m)
+    expect(workflow).toMatch(/secrets\.SSH_PRIVATE_KEY/)
+    expect(workflow).toMatch(/secrets\.SSH_KNOWN_HOSTS/)
+    expect(jobStepRun(namedJob(workflow, 'deploy'), 'Sync dist to server')).toMatch(
+      /scripts\/deploy-sync\.sh/,
+    )
   })
 
-  it('stages the new tree, then atomically swaps it onto the live path', () => {
+  it('does not rsync --delete into the live nginx docroot over the WAN', () => {
+    const liveWanDeletes = rsyncCommands(resolveSyncSource()).filter((command) => {
+      if (!hasDelete(command) || !isRemoteRsync(command)) return false
+      return destLooksLive(rsyncDestination(command))
+    })
+    expect(liveWanDeletes).toEqual([])
+  })
+
+  it('does not publish with mv --exchange', () => {
+    expect(resolveSyncSource()).not.toMatch(/\bmv\b[\s\S]{0,80}--exchange\b/)
+  })
+
+  it('stages the new tree, then publishes into the existing docroot', () => {
     const source = resolveSyncSource()
     expect(source).toMatch(/waytoai-pro\.next/)
-    expect(source).toMatch(/mv --exchange/)
-    expect(source).toMatch(/\$\{DEPLOY_PATH\}|\$live/)
+    expect(source).toMatch(/\$stage\/index\.html/)
+
+    const commands = rsyncCommands(source)
+    const wanStage = commands.filter(
+      (command) => isRemoteRsync(command) && destLooksStage(rsyncDestination(command)),
+    )
+    expect(wanStage.length).toBeGreaterThan(0)
+    expect(wanStage.every(hasDelete)).toBe(true)
+
+    const localLive = commands.filter(
+      (command) => !isRemoteRsync(command) && destLooksLive(rsyncDestination(command)),
+    )
+    expect(localLive.length).toBeGreaterThan(0)
+
+    const htmlCheckAt = source.search(/\$stage\/index\.html/)
+    const firstLiveAt = source.search(/rsync\b[^\n]*\$live/)
+    expect(htmlCheckAt).toBeGreaterThan(-1)
+    expect(firstLiveAt).toBeGreaterThan(htmlCheckAt)
+
+    const liveDeletes = localLive.filter(hasDelete)
+    expect(liveDeletes.length).toBeGreaterThan(0)
+    expect(liveDeletes.every((command) => command.includes('--delete-after'))).toBe(
+      true,
+    )
+  })
+
+  it('removes the staging tree only after a successful publish', () => {
+    const source = resolveSyncSource()
+    const htmlCheckAt = source.lastIndexOf('$stage/index.html')
+    const rmAt = source.lastIndexOf('rm -rf "$stage"')
+    expect(htmlCheckAt).toBeGreaterThan(-1)
+    expect(rmAt).toBeGreaterThan(htmlCheckAt)
+  })
+
+  it('does not reintroduce gzip on in the versioned nginx vhost', () => {
+    const vhost = readFileSync(resolve(root, 'deploy/nginx/waytoai-pro.conf'), 'utf8')
+    expect(vhost).not.toMatch(/^\s*gzip\s+on\s*;/m)
   })
 })
