@@ -99,4 +99,10 @@ describe('the card generator uses the real palette', () => {
     expect(inTokens, `${token} is defined`).toBeTruthy()
     expect(inGenerator, `${constName} is defined`).toBe(inTokens)
   })
+
+  it('includes an Image Inspirer card with an English one-liner', () => {
+    expect(generator).toContain("file: 'image-inspirer.png'")
+    expect(generator).toContain('See it. Learn it. Adapt it.')
+    expect(generator).toMatch(/motif:\s*'gallery'/)
+  })
 })

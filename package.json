@@ -1,7 +1,7 @@
 {
   "name": "waytoai-pro",
   "version": "1.0.0",
-  "description": "AI之道企业官网 - 全网最强科普AI知识的专享网站",
+  "description": "悟空非空也出品：AI学习与会员服务，以及Qnoto、Chrono Bee、Vole、Wukong Code与灵感绘",
   "private": true,
   "scripts": {
     "sync:qnoto-dmg": "node scripts/sync-qnoto-dmg.mjs",
