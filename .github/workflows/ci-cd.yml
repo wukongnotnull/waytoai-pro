@@ -66,7 +66,14 @@ jobs:
     needs: ci
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # 15 minutes was not enough for the first 33MB CJK-font dist (Noto
+    # woff/woff2) from a GitHub-hosted runner. Run 33486380486 was cancelled
+    # at 16m9s mid `rsync --delete`, leaving hashed CSS/JS 404s on waytoai.cn.
+    # 45 minutes covers a cold 33MB+ SSH transfer to Tencent Cloud plus
+    # artifact download and smoke. The sync itself is atomic (see
+    # scripts/deploy-sync.sh): a later timeout must not half-update the live
+    # docroot.
+    timeout-minutes: 45
     permissions:
       contents: read
     steps:
@@ -87,15 +94,14 @@ jobs:
           name: dist
           path: dist
 
-      # rsync --delete is destructive: a truncated or empty artifact download
-      # would wipe the live site. Refuse to touch the server unless the payload
-      # looks like a real build.
+      # A truncated or empty artifact must never reach the server. Refuse to
+      # start the staging rsync unless the payload looks like a real build.
       - name: Verify artifact looks like a full site
         run: |
           set -euo pipefail
           fail() {
             echo "::error title=Artifact sanity check failed::$1"
-            echo "Refusing to run 'rsync --delete' against ${DEPLOY_PATH}; the live site is untouched."
+            echo "Refusing to start the staging rsync; ${DEPLOY_PATH} is untouched."
             exit 1
           }
 
@@ -147,10 +153,7 @@ jobs:
       - name: Sync dist to server
         run: |
           set -euo pipefail
-          rsync -avz --delete \
-            -e "ssh -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${HOME}/.ssh/known_hosts" \
-            ./dist/ \
-            "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"
+          bash scripts/deploy-sync.sh
 
       # The files can land correctly and the site still serve the wrong URLs if
       # the nginx vhost has drifted from deploy/nginx/waytoai-pro.conf, which is

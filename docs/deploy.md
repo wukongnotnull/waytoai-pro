@@ -232,7 +232,7 @@ ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 | 事件 | 行为 |
 |------|------|
 | PR → `main` | `npm ci` → `npm test` → `npm run test:i18n-dist` |
-| push → `main` | 同上，再依次执行产物体检 → `rsync --delete` 同步到 `/var/www/waytoai-pro/` → 线上冒烟测试 |
+| push → `main` | 同上，再依次执行产物体检 → `scripts/deploy-sync.sh`（先 rsync 到 `~/waytoai-pro.next`，再 `mv --exchange` 切到 `/var/www/waytoai-pro`）→ 线上冒烟测试 |
 
 流水线里的几处安全约束：
 
@@ -240,7 +240,9 @@ ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 |------|------|
 | `permissions: contents: read` | 工作流令牌按最小权限收敛，不再继承仓库默认权限 |
 | `.nvmrc` + `node-version-file` | 本机与 CI 用同一个 Node 版本（Vitest 4 要求 ≥ 20.19） |
-| 产物体检 | `rsync --delete` 前确认 `dist/index.html` 存在且非空、文件数达标、三语入口齐全；不达标直接中止，**不碰服务器** |
+| 产物体检 | 开始同步前确认 `dist/index.html` 存在且非空、文件数达标、三语入口齐全；不达标直接中止，**不碰服务器** |
+| Deploy 超时 45 分钟 | 首次带 Noto CJK woff/woff2 的产物约 33MB。GitHub-hosted runner（多为美国）SSH 到腾讯云时，15 分钟不够：run 33486380486 在 16m9s 被取消，当时还是直接 `rsync --delete` 进文档根，首页引用的 hashed CSS/JS 404。45 分钟覆盖冷传输 + 产物下载 + 冒烟 |
+| 原子同步 | `scripts/deploy-sync.sh`：`rsync --delete` **只打暂存目录** `~/waytoai-pro.next`（`/var/www` 属 root，ubuntu 建不了同级目录）。整树传完后 `mv --exchange` 与 `/var/www/waytoai-pro` 对调，nginx 的 `root` 始终指向一棵完整树。超时或取消停在 rsync 阶段时，线上仍是上一版。`$HOME` 与文档根必须在同一文件系统，否则脚本拒绝交换 |
 | `SSH_KNOWN_HOSTS` | 固定主机公钥，取代每次现抓的 `ssh-keyscan`（见 [§2.3](#23-服务器主机公钥放到-github-secretsssh_known_hosts)） |
 | `npm run smoke:deploy` | 同步完成后打线上，校验规范 URL 真的返回 200（见 [§3.1](#31-部署后冒烟测试)） |
 
@@ -271,10 +273,11 @@ URL 清单直接从线上 `sitemap.xml` 读取（它由 `src/seo/sitemap.js` 在
 | `robots.txt` 可达且声明了 sitemap | 失败 |
 | `www.waytoai.cn` 301 到 apex | 警告 |
 
-**冒烟失败会让工作流变红，但不会自动回滚，这是刻意的。** 到这一步文件已经同步
-完成，而这类失败的成因几乎总在服务器侧（nginx vhost 漂移），不在产物里——
-回滚 `dist/` 既治不了 301，还会把好内容换成旧内容，纯属帮倒忙。部署目录也不是
-按版本分目录的（`rsync --delete` 直接覆盖单一目录），本来就没有便宜的回滚点。
+**冒烟失败会让工作流变红，但不会自动回滚，这是刻意的。** 到这一步新树已经
+`mv --exchange` 切上线，而这类失败的成因几乎总在服务器侧（nginx vhost 漂移），
+不在产物里——再切回旧 `dist/` 既治不了 301，还会把好内容换成旧内容，纯属帮倒忙。
+交换成功后脚本会删掉暂存里的上一版，所以仍然没有便宜的版本回滚点。超时或取消
+则不同：它们发生在暂存 rsync 期间时，线上文档根不会被删到一半。
 所以这里的定位是**告警**：红色构建 + 指名道姓的报错（哪条 URL、期望什么、
 实际什么、去改哪个文件），把人导向 [§1.1](#11-安装--重装-nginx-配置) 的真正修复动作。
 网络抖动会重试三次，只有稳定的错误状态才判失败。
