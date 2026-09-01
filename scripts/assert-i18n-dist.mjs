@@ -119,6 +119,7 @@ const checks = [
     file: 'image-inspirer/index.html',
     include: [
       '灵感绘｜1538个图片提示词案例',
+      '看得见、学得会、改得了',
       'npx skills add wukongnotnull/image-inspirer',
       'FAQPage',
       'og:url" content="https://waytoai.cn/image-inspirer"',

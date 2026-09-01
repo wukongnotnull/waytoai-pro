@@ -19,7 +19,7 @@ export function listIndexableEntries() {
 /**
  * No `lastmod`, deliberately.
  *
- * This used to stamp `new Date()` on all 21 URLs, so a build that touched one
+ * This used to stamp `new Date()` on all 24 URLs, so a build that touched one
  * page swore every page changed today. Search engines discount a `lastmod`
  * that does not track real edits, which makes a wrong one worth less than none.
  *

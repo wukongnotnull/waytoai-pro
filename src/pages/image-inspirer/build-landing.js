@@ -4,13 +4,81 @@ import { getImageInspirerMessages } from '../../i18n/get-image-inspirer-messages
 import { DEFAULT_LOCALE, htmlLang } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
 import { buildFaqPageLd, buildSoftwareApplicationLd } from '../../seo/json-ld.js'
-import { ogImageUrl } from '../../seo/og-image.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
-import { productCssLinks } from '../../styles/product-css.js'
 import { renderImageInspirerFooter, renderImageInspirerTopbar } from './chrome.js'
+import { productCssLinks } from '../../styles/product-css.js'
+import { ogImageUrl } from '../../seo/og-image.js'
 
-function padIdx(index) {
-  return String(index + 1).padStart(2, '0')
+function renderPain(items) {
+  return items
+    .map(
+      (item, index) =>
+        `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><p>${escapeHtml(item)}</p></li>`
+    )
+    .join('\n')
+}
+
+function renderCapabilities(items) {
+  return items
+    .map(
+      (item, index) => `<li>
+        <span class="ii-capability-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+        <div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.body)}</p>
+        </div>
+      </li>`
+    )
+    .join('\n')
+}
+
+function renderCategories(items) {
+  return items
+    .map(
+      (item, index) => `<li>
+        <span class="ii-cat-idx" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+        <strong class="ii-cat-count">${escapeHtml(item.count)}</strong>
+        <h3>${escapeHtml(item.name)}</h3>
+        <p>${escapeHtml(item.hint)}</p>
+      </li>`
+    )
+    .join('\n')
+}
+
+function renderHowto(steps) {
+  return steps
+    .map(
+      (step, index) => `<li>
+        <span class="ii-howto-idx" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+        <h3>${escapeHtml(step.strong)}</h3>
+        <p>${escapeHtml(step.text)}</p>
+      </li>`
+    )
+    .join('\n')
+}
+
+function renderPrinciples(items) {
+  return items
+    .map(
+      (item) =>
+        `<li><strong>${escapeHtml(item.strong)}</strong><span>${escapeHtml(item.text)}</span></li>`
+    )
+    .join('\n')
+}
+
+function renderFaq(items) {
+  return items
+    .map(
+      (item) => `<details>
+          <summary>${escapeHtml(item.q)}</summary>
+          <p>${escapeHtml(item.a)}</p>
+        </details>`
+    )
+    .join('\n        ')
+}
+
+function renderPrompts(prompts) {
+  return prompts.map((prompt) => `<li><code>${escapeHtml(prompt)}</code></li>`).join('\n')
 }
 
 export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
@@ -43,66 +111,6 @@ export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
   })
   const footer = renderImageInspirerFooter({ locale, labels: t.footer })
 
-  const painItems = t.pain.items
-    .map(
-      (item, index) =>
-        `<li><span aria-hidden="true">${padIdx(index)}</span><p>${escapeHtml(item)}</p></li>`
-    )
-    .join('\n')
-
-  const capabilityItems = t.capabilities.items
-    .map(
-      (item, index) => `<li>
-        <span class="ii-capability-number" aria-hidden="true">${padIdx(index)}</span>
-        <div>
-          <h3>${escapeHtml(item.title)}</h3>
-          <p>${escapeHtml(item.body)}</p>
-        </div>
-      </li>`
-    )
-    .join('\n')
-
-  const categoryItems = t.categories.items
-    .map(
-      (item, index) => `<li>
-        <span class="ii-cat-idx" aria-hidden="true">${padIdx(index)}</span>
-        <strong class="ii-cat-count">${escapeHtml(item.count)}</strong>
-        <h3>${escapeHtml(item.title)}</h3>
-        <p>${escapeHtml(item.body)}</p>
-      </li>`
-    )
-    .join('\n')
-
-  const howtoItems = t.howto.items
-    .map(
-      (item, index) => `<li>
-        <span class="ii-howto-idx" aria-hidden="true">${padIdx(index)}</span>
-        <h3>${escapeHtml(item.title)}</h3>
-        <p>${escapeHtml(item.body)}</p>
-      </li>`
-    )
-    .join('\n')
-
-  const promptItems = t.install.prompts
-    .map((prompt) => `<li><code>${escapeHtml(prompt)}</code></li>`)
-    .join('\n')
-
-  const principleItems = t.principles.items
-    .map(
-      (item) =>
-        `<li><strong>${escapeHtml(item.strong)}</strong><span>${escapeHtml(item.text)}</span></li>`
-    )
-    .join('\n')
-
-  const faqItems = t.faq.items
-    .map(
-      (item) => `<details>
-          <summary>${escapeHtml(item.q)}</summary>
-          <p>${escapeHtml(item.a)}</p>
-        </details>`
-    )
-    .join('\n        ')
-
   return `<!DOCTYPE html>
 <html lang="${escapeAttr(htmlLang(locale))}">
 <head>
@@ -117,7 +125,7 @@ export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
 <body class="ii-landing theme-light">
   ${topbar}
   <main>
-    <section class="ii-hero" id="top" aria-label="${escapeAttr(t.hero.aria)}">
+    <section class="ii-hero" id="top" aria-label="${escapeAttr(t.productLabel)}">
       <div class="ii-shell ii-hero-grid">
         <div class="ii-hero-copy">
           <p class="ii-hero-eyebrow">${escapeHtml(t.hero.eyebrow)}</p>
@@ -130,17 +138,17 @@ export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
           </div>
           <p class="ii-hero-trust">${escapeHtml(t.hero.trust)}</p>
         </div>
-        <aside class="ii-demo" aria-label="${escapeAttr(t.hero.demoAria)}">
+        <aside class="ii-demo" aria-label="${escapeAttr(t.demo.aria)}">
           <div class="ii-demo-chrome">
             <span class="ii-demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>${escapeHtml(t.hero.demoChrome)}</span>
+            <span>${escapeHtml(t.demo.chrome)}</span>
           </div>
-          <p class="ii-demo-turn ii-demo-user"><span>${escapeHtml(t.hero.demoUserRole)}</span>${escapeHtml(t.hero.demoUser)}</p>
-          <p class="ii-demo-turn ii-demo-skill"><span>${escapeHtml(t.hero.demoSkillRole)}</span>${escapeHtml(t.hero.demoSkill)}</p>
+          <p class="ii-demo-turn ii-demo-user"><span>${escapeHtml(t.demo.userLabel)}</span>${escapeHtml(t.demo.user)}</p>
+          <p class="ii-demo-turn ii-demo-skill"><span>${escapeHtml(t.demo.skillLabel)}</span>${escapeHtml(t.demo.skill)}</p>
           <figure class="ii-demo-case">
-            <span>${escapeHtml(t.hero.demoCaseMeta)}</span>
-            <strong>${escapeHtml(t.hero.demoCaseTitle)}</strong>
-            <p>${escapeHtml(t.hero.demoCaseBody)}</p>
+            <span>${escapeHtml(t.demo.caseKicker)}</span>
+            <strong>${escapeHtml(t.demo.caseTitle)}</strong>
+            <p>${escapeHtml(t.demo.caseBody)}</p>
           </figure>
         </aside>
       </div>
@@ -150,7 +158,7 @@ export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
       <div class="ii-shell ii-editorial">
         <p class="ii-kicker">${escapeHtml(t.pain.kicker)}</p>
         <h2 id="ii-pain-title">${escapeHtml(t.pain.title)}</h2>
-        <ol class="ii-pain-list">${painItems}</ol>
+        <ol class="ii-pain-list">${renderPain(t.pain.items)}</ol>
         <p class="ii-section-close">${escapeHtml(t.pain.close)}</p>
       </div>
     </section>
@@ -161,7 +169,7 @@ export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
           <p class="ii-kicker">${escapeHtml(t.capabilities.kicker)}</p>
           <h2 id="ii-capabilities-title">${escapeHtml(t.capabilities.title)}</h2>
         </div>
-        <ol class="ii-capability-list">${capabilityItems}</ol>
+        <ol class="ii-capability-list">${renderCapabilities(t.capabilities.items)}</ol>
       </div>
     </section>
 
@@ -169,9 +177,9 @@ export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
       <div class="ii-shell">
         <p class="ii-kicker">${escapeHtml(t.categories.kicker)}</p>
         <h2 id="ii-categories-title">${escapeHtml(t.categories.title)}</h2>
-        <p class="ii-section-lead">${escapeHtml(t.categories.lead)}</p>
-        <ol class="ii-category-grid">${categoryItems}</ol>
-        <p class="ii-category-total"><span>${escapeHtml(t.categories.totalLabel)}</span> <strong>${escapeHtml(t.categories.total)}</strong></p>
+        <p class="ii-section-lead">${escapeHtml(t.categories.lede)}</p>
+        <ol class="ii-category-grid">${renderCategories(t.categories.items)}</ol>
+        <p class="ii-category-total"><span>${escapeHtml(t.categories.totalLabel)}</span> <strong>1538</strong></p>
       </div>
     </section>
 
@@ -179,7 +187,7 @@ export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
       <div class="ii-shell">
         <p class="ii-kicker">${escapeHtml(t.howto.kicker)}</p>
         <h2 id="ii-howto-title">${escapeHtml(t.howto.title)}</h2>
-        <ol class="ii-howto-list">${howtoItems}</ol>
+        <ol class="ii-howto-list">${renderHowto(t.howto.steps)}</ol>
       </div>
     </section>
 
@@ -190,17 +198,17 @@ export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
         <div class="ii-term">
           <div class="ii-term-chrome">
             <span class="ii-demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>${escapeHtml(t.install.termLabel)}</span>
+            <span>${escapeHtml(t.install.pathLabel)}</span>
           </div>
           <pre class="ii-code" id="install-commands"><code>${escapeHtml(t.installCommand)}</code></pre>
         </div>
         <div class="ii-actions ii-actions-start">
-          <button type="button" class="ii-button ii-button-primary" data-copy="${escapeAttr(t.installCommand)}" data-copied-label="${escapeAttr(t.actions.copied)}">${escapeHtml(t.actions.copy)}</button>
+          <button type="button" class="ii-button ii-button-primary" data-copy="${escapeAttr(t.installCommand)}" data-copied-label="${escapeAttr(t.actions.copied)}">${escapeHtml(t.actions.copyInstall)}</button>
           <a class="ii-button ii-button-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
         </div>
         <p class="ii-install-alt">${escapeHtml(t.install.alt)}</p>
-        <p class="ii-path-label">${escapeHtml(t.install.pathLabel)}</p>
-        <ul class="ii-prompt-list">${promptItems}</ul>
+        <p class="ii-path-label">${escapeHtml(t.install.afterLabel)}</p>
+        <ul class="ii-prompt-list">${renderPrompts(t.install.prompts)}</ul>
       </div>
     </section>
 
@@ -208,7 +216,7 @@ export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
       <div class="ii-shell">
         <p class="ii-kicker">${escapeHtml(t.principles.kicker)}</p>
         <h2 id="ii-principles-title">${escapeHtml(t.principles.title)}</h2>
-        <ul class="ii-principle-list">${principleItems}</ul>
+        <ul class="ii-principle-list">${renderPrinciples(t.principles.items)}</ul>
       </div>
     </section>
 
@@ -217,7 +225,7 @@ export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
         <p class="ii-kicker">${escapeHtml(t.faq.kicker)}</p>
         <h2 id="ii-faq-title">${escapeHtml(t.faq.title)}</h2>
         <div class="ii-faq-list">
-          ${faqItems}
+          ${renderFaq(t.faq.items)}
         </div>
       </div>
     </section>
@@ -236,9 +244,7 @@ export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
         <p class="ii-close-statement">${escapeHtml(t.close.statement)}</p>
       </div>
     </section>
-    <div class="ii-shell">
-      ${footer}
-    </div>
+    <div class="ii-shell">${footer}</div>
   </main>
   <script>
 document.addEventListener('click', (e) => {

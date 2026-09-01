@@ -722,31 +722,6 @@ section:nth-child(even) {
     transform: translateX(0.15rem);
 }
 
-.product-spotlight-cases {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gap-xs);
-    min-height: 3.25rem;
-}
-
-.product-spotlight-cases span {
-    display: grid;
-    place-items: center;
-    padding: var(--space-3);
-    border: var(--border-w) solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--surface);
-    color: var(--accent-strong);
-    font-family: var(--font-mono);
-    font-size: var(--fs-detail-xs);
-    letter-spacing: var(--ls-caps);
-}
-
-.product-spotlight-cases span:first-child {
-    border-color: var(--accent);
-    background: var(--card);
-}
-
 /* Qnoto: notch → panel strip */
 .product-spotlight-notch {
     display: flex;
@@ -812,6 +787,56 @@ section:nth-child(even) {
 
 .chronobee-spotlight:hover .psn-panel {
     border-color: var(--border-hover);
+}
+
+/* Image Inspirer: 2×2 case-count mosaic */
+.product-spotlight-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap-xs);
+    min-height: 3.25rem;
+    font-family: var(--font-mono);
+}
+
+.psb-cell {
+    display: flex;
+    min-width: 0;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+}
+
+.psb-cell em {
+    overflow: hidden;
+    color: var(--text-muted);
+    font-style: normal;
+    font-size: var(--fs-detail-xs);
+    letter-spacing: var(--ls-caps);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.psb-cell strong {
+    color: var(--text);
+    font-size: var(--fs-detail-xs);
+    font-weight: var(--fw-semibold);
+}
+
+.psb-cell-accent {
+    border-color: var(--accent);
+    background: var(--card);
+}
+
+.psb-cell-accent strong {
+    color: var(--accent-strong);
+}
+
+.chronobee-spotlight:hover .psb-cell-accent {
+    background: var(--card-faded-hover);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -883,7 +908,7 @@ section:nth-child(even) {
 
     .product-spotlight-notch,
     .product-spotlight-pipeline,
-    .product-spotlight-cases {
+    .product-spotlight-board {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         min-height: 0;
     }

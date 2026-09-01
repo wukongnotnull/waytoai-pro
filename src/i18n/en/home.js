@@ -154,7 +154,7 @@ export const home = {
         description: '1,538 cases. See it. Learn it. Adapt it',
         cta: 'Learn about Image Inspirer →',
         path: '/image-inspirer/',
-        visual: 'cases',
+        visual: 'prompt-board',
       },
     ],
     items: [

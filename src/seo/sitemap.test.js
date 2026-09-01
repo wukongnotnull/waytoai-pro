@@ -45,7 +45,7 @@ describe('sitemap', () => {
   })
 
   it('emits no lastmod at all', () => {
-    // A build-time `new Date()` claimed all 21 URLs changed today, every build.
+    // A build-time `new Date()` claimed all 24 URLs changed today, every build.
     // Absent beats wrong; see the note in sitemap.js for why the git-derived
     // alternative does not survive CI's shallow checkout.
     const xml = toSitemapXml()

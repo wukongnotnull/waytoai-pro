@@ -66,10 +66,13 @@ function renderEngineeringPipelineVisual() {
                 </div>`
 }
 
-/** Decorative case-grid motif for Image Inspirer. */
-function renderCasesVisual() {
-  return `<div class="product-spotlight-cases" aria-hidden="true">
-                    <span>01</span><span>02</span><span>03</span><span>04</span>
+/** Decorative 2×2 prompt-case mosaic for Image Inspirer. */
+function renderPromptBoardVisual() {
+  return `<div class="product-spotlight-board" aria-hidden="true">
+                    <span class="psb-cell"><em>POSTER</em><strong>344</strong></span>
+                    <span class="psb-cell"><em>PHOTO</em><strong>258</strong></span>
+                    <span class="psb-cell"><em>ILLUST</em><strong>206</strong></span>
+                    <span class="psb-cell psb-cell-accent"><em>UI</em><strong>161</strong></span>
                 </div>`
 }
 
@@ -78,7 +81,7 @@ function renderSpotlightVisual(visual = 'tape') {
   if (visual === 'preview-select') return renderPreviewSelectVisual()
   if (visual === 'engineering-pipeline') return renderEngineeringPipelineVisual()
   if (visual === 'notch-hover') return renderNotchHoverVisual()
-  if (visual === 'cases') return renderCasesVisual()
+  if (visual === 'prompt-board') return renderPromptBoardVisual()
   return renderTapeVisual()
 }
 

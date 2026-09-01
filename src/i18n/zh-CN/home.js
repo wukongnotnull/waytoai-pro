@@ -152,7 +152,7 @@ export const home = {
         description: '1538个案例，看得见、学得会、改得了',
         cta: '了解灵感绘 →',
         path: '/image-inspirer/',
-        visual: 'cases',
+        visual: 'prompt-board',
       },
     ],
     items: [
