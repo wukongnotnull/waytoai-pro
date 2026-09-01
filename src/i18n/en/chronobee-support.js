@@ -1,5 +1,5 @@
 export const chronobeeSupport = {
-  meta: {"title":"Chrono Bee Support","description":"Chrono Bee support: FAQ, troubleshooting, and contact details."},
+  meta: {"title":"Chrono Bee Support","description":"Chrono Bee support: FAQ, troubleshooting, and contact details"},
   brandHomeLabel: "WayToAI",
   productLabel: "Chrono Bee",
   eyebrow: "Support",

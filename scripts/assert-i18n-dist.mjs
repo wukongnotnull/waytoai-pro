@@ -118,9 +118,11 @@ const checks = [
   {
     file: 'image-inspirer/index.html',
     include: [
+      '灵感绘｜1538个图片提示词案例',
       '看得见、学得会、改得了',
-      'og:url" content="https://waytoai.cn/image-inspirer"',
       'npx skills add wukongnotnull/image-inspirer',
+      'FAQPage',
+      'og:url" content="https://waytoai.cn/image-inspirer"',
     ],
   },
   {
@@ -195,6 +197,10 @@ if (existsSync(sitemapPath)) {
   }
   if (xml.includes('vole-macos')) {
     console.error('dist/sitemap.xml must not include vole-macos')
+    failed = true
+  }
+  if (!xml.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) {
+    console.error('dist/sitemap.xml missing xmlns:xhtml')
     failed = true
   }
 }

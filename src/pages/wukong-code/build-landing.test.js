@@ -92,6 +92,7 @@ describe('buildWukongCodeLanding', () => {
     expect(html).toContain('"name":"Wukong Code"')
     expect(html).toContain('"applicationCategory":"DeveloperApplication"')
     expect(html).toContain('"operatingSystem":"Cross-platform"')
+    expect(html).not.toContain('FAQPage')
   })
 
   it('keeps all core information readable before JavaScript runs', () => {

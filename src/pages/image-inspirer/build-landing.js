@@ -3,7 +3,7 @@ import { fontLinksHtml } from '../../i18n/fonts.js'
 import { getImageInspirerMessages } from '../../i18n/get-image-inspirer-messages.js'
 import { DEFAULT_LOCALE, htmlLang } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
-import { buildSoftwareApplicationLd } from '../../seo/json-ld.js'
+import { buildFaqPageLd, buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderImageInspirerFooter, renderImageInspirerTopbar } from './chrome.js'
 import { productCssLinks } from '../../styles/product-css.js'
@@ -90,14 +90,17 @@ export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
     title: t.meta.title,
     description: t.meta.description,
     ogImage: ogImageUrl('image-inspirer'),
-    jsonLd: buildSoftwareApplicationLd({
-      locale,
-      path,
-      name: 'Image Inspirer',
-      description: t.meta.description,
-      applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'Cross-platform',
-    }),
+    jsonLd: [
+      buildSoftwareApplicationLd({
+        locale,
+        path,
+        name: 'Image Inspirer',
+        description: t.meta.description,
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Cross-platform',
+      }),
+      buildFaqPageLd(t.faq.items),
+    ],
     extraHead: SEO_VERIFICATION_COMMENT,
   })
   const topbar = renderImageInspirerTopbar({

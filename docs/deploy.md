@@ -55,11 +55,14 @@ sudo ufw enable   # 仅在尚未启用时执行
 `/etc/nginx/sites-available/waytoai-pro` 必须与它逐字一致；两者不一致就是 bug，
 以仓库为准。下面这套命令**幂等**，首次初始化和事后修复漂移都用它。
 
-> **当前有一批缓存策略改动尚未应用到服务器。** 三类内容各给一条策略：
+> **当前有一批仓库里的 vhost 改动尚未应用到服务器。** 缓存策略：
 > `/assets/`（文件名带 Vite 内容哈希，URL 天然不可变）→
 > `public, max-age=31536000, immutable`；HTML（每次部署原地覆盖）→ `no-cache`，
 > 允许缓存但每次必须回源校验；图片图标（文件名手写，同样原地覆盖）→
-> `public, max-age=86400`。仓库改了不等于线上改了（§1.2 就是这么翻的车），
+> `public, max-age=86400`。同文件还开了 gzip（css / JS / JSON / SVG / XML），
+> 并在 `location /` 与 `location /assets/` 重复写入 `nosniff`、
+> `Referrer-Policy`、HSTS 与 `frame-ancestors 'self'`（nginx 的 `add_header`
+> 不跨层继承）。仓库改了不等于线上改了（§1.2 就是这么翻的车），
 > 跑完下面这套命令才生效。
 
 ```bash

@@ -2,7 +2,7 @@ export const qnotoLanding = {
   meta: {
     title: 'Qnoto — 隨手記，快速記',
     description:
-      '滑鼠移到MacBook瀏海，筆記立刻展開。本機Markdown速記，不必帳號，不連網也能用。',
+      '滑鼠移到MacBook瀏海，筆記立刻展開。本機Markdown，不必帳號，不連網也能用',
   },
   brandHomeLabel: 'AI之道',
   productLabel: 'Qnoto',

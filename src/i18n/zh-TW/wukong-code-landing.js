@@ -2,7 +2,7 @@ export const wukongCodeLanding = {
   meta: {
     title: 'Wukong Code｜讓程式設計智能體像工程師一樣工作',
     description:
-      '面向程式設計智能體的軟體開發方法論，從需求探索、設計規劃到TDD、程式碼審查與最終驗證。',
+      '從需求、設計、TDD到評審與驗證，讓程式設計智能體按工程方式交付',
   },
   brandHomeLabel: 'AI之道',
   productLabel: 'Wukong Code',

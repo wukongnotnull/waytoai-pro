@@ -2,7 +2,7 @@ export const voleLanding = {
   meta: {
     title: 'Vole — macOS cleanup CLI and App',
     description:
-      'Preview first, then clean. CLI and app, recoverable by default. One Rust binary · plan → apply · Trash by default',
+      'See first, then act. macOS cleanup CLI and App — preview candidates, Trash by default',
   },
   brandHomeLabel: 'WayToAI',
   productLabel: 'Vole',

@@ -1,5 +1,5 @@
 export const chronobeePrivacy = {
-  meta: {"title":"Chrono Bee隱私政策","description":"Chrono Bee隱私政策：說明本應用如何收集、使用、儲存與保護你的資訊。"},
+  meta: {"title":"Chrono Bee隱私政策","description":"Chrono Bee隱私政策：說明本應用如何收集、使用、儲存與保護你的資訊"},
   brandHomeLabel: "AI之道",
   productLabel: "Chrono Bee",
   eyebrow: "Privacy Policy",

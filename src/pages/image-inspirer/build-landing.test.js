@@ -74,6 +74,7 @@ describe('buildImageInspirerLanding', () => {
     expect(html).toContain('"name":"Image Inspirer"')
     expect(html).toContain('"applicationCategory":"DeveloperApplication"')
     expect(html).toContain('"operatingSystem":"Cross-platform"')
+    expect(html).toContain('FAQPage')
     expect(html).toContain(
       'property="og:image" content="https://waytoai.cn/og/image-inspirer.png"'
     )

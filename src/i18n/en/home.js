@@ -1,8 +1,8 @@
 export const home = {
   meta: {
-    title: 'WayToAI — AI learning for fans | by WuKongNotNull',
+    title: 'WayToAI — AI learning and products for fans | by WuKongNotNull',
     description:
-      'Fan-focused AI learning and membership from WuKongNotNull, plus Chrono Bee for time tracking',
+      'Fan-focused AI learning and membership from WuKongNotNull, plus Qnoto, Chrono Bee, Vole, Wukong Code, and Image Inspirer',
   },
   brand: 'WayToAI',
   nav: [
@@ -38,7 +38,7 @@ export const home = {
         {
           path: '/image-inspirer/',
           label: 'Image Inspirer',
-          description: 'Image prompt inspiration',
+          description: '1,538 image-prompt cases',
           tone: 'inspirer',
         },
       ],
@@ -48,7 +48,7 @@ export const home = {
   ],
   hero: {
     titleHtml: 'Explore <span class="text-gradient">WayToAI</span>',
-    subtitle: 'A premium site for learning and applying AI',
+    subtitle: 'A fan-focused site for AI learning and products',
     actions: [
       { variant: 'primary', href: '#contact', label: 'Become a Member', size: 'lg' },
       {
@@ -151,8 +151,7 @@ export const home = {
       {
         kicker: 'New',
         title: 'Image Inspirer',
-        description:
-          '1538 battle-tested image prompt cases you can see, learn, and adapt',
+        description: '1,538 cases. See it. Learn it. Adapt it',
         cta: 'Learn about Image Inspirer →',
         path: '/image-inspirer/',
         visual: 'prompt-board',
@@ -163,6 +162,7 @@ export const home = {
         icon: 'database',
         title: 'WayToAI Knowledge Base',
         description: 'A fan-exclusive knowledge base for AI / AGI literacy',
+        href: 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
         features: ['Guest zone', 'Member zone', 'More zones'],
       },
       {

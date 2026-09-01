@@ -34,5 +34,7 @@ describe('renderSeoHead', () => {
     expect(html).toContain('property="og:image" content="https://waytoai.cn/og.png"')
     expect(html).toContain('name="twitter:card" content="summary_large_image"')
     expect(html).toContain('name="twitter:image" content="https://waytoai.cn/og.png"')
+    expect(html).toContain('property="og:image:width" content="1200"')
+    expect(html).toContain('property="og:image:height" content="630"')
   })
 })

@@ -6,8 +6,8 @@ import { buildChronoBeePrivacy } from './chronobee/build-privacy.js'
 import { buildChronoBeeSupport } from './chronobee/build-support.js'
 import { buildVoleLanding } from './vole/build-landing.js'
 import { buildWukongCodeLanding } from './wukong-code/build-landing.js'
-import { buildQnotoLanding } from './qnoto/build-landing.js'
 import { buildImageInspirerLanding } from './image-inspirer/build-landing.js'
+import { buildQnotoLanding } from './qnoto/build-landing.js'
 
 function redirectStubHtml(to) {
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=${to}"><link rel="canonical" href="${SITE_ORIGIN}${to}"><title>Redirecting</title></head><body><p><a href="${to}">Vole</a></p></body></html>`

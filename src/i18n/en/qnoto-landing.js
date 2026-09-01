@@ -1,8 +1,8 @@
 export const qnotoLanding = {
   meta: {
-    title: 'Qnoto — Jot it down. Fast.',
+    title: 'Qnoto — Jot it down, Fast',
     description:
-      'Hover the MacBook notch and the note panel drops in. Local Markdown notes. No account. Works offline.',
+      'Hover the MacBook notch and the note drops in. Local Markdown, no account, works offline',
   },
   brandHomeLabel: 'WayToAI',
   productLabel: 'Qnoto',

@@ -62,6 +62,21 @@ export function buildWebPageLd({ locale, path, title, description }) {
   }
 }
 
+export function buildFaqPageLd(items) {
+  if (!Array.isArray(items) || items.length === 0) {
+    throw new Error('buildFaqPageLd requires a non-empty items array')
+  }
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  }
+}
+
 export function renderJsonLdScript(data) {
   const items = Array.isArray(data) ? data : [data]
   return items

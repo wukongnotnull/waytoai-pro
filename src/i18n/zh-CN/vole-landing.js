@@ -2,7 +2,7 @@ export const voleLanding = {
   meta: {
     title: 'Vole — macOS清理CLI与App',
     description:
-      '先预览再清理。命令行与图形界面，默认可恢复。单一Rust二进制 · plan → apply · 默认废纸篓',
+      '先看清再动手。macOS清理命令行与App，预览候选，默认进废纸篓',
   },
   brandHomeLabel: 'AI之道',
   productLabel: 'Vole',
