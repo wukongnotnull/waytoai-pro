@@ -1,7 +1,13 @@
+import { readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { home as zh } from './zh-CN/home.js'
 import { home as tw } from './zh-TW/home.js'
 import { home as en } from './en/home.js'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+const PRODUCTS = ['Qnoto', 'Chrono Bee', 'Vole', 'Wukong Code', '灵感绘']
 
 const HYPE = /全网最强|全网最牛|全網最強|全網最牛/
 
@@ -56,5 +62,22 @@ describe('home meta', () => {
     expect(zh.products.items[0].href).toBe(wiki)
     expect(tw.products.items[0].href).toBe(wiki)
     expect(en.products.items[0].href).toBe(wiki)
+  })
+
+  it('keeps package.json description aligned with locked home meta and free of hype', () => {
+    const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'))
+    expect(pkg.description).not.toMatch(HYPE)
+    expect(pkg.description).toBe(zh.meta.description)
+  })
+
+  it('names every product in README hero copy and drops 三款产品', () => {
+    const readme = readFileSync(resolve(root, 'README.md'), 'utf8')
+    const hero = readFileSync(resolve(root, 'assets/readme/hero.svg'), 'utf8')
+    for (const text of [readme, hero]) {
+      expect(text).not.toMatch(/三款产品/)
+      for (const name of PRODUCTS) {
+        expect(text).toContain(name)
+      }
+    }
   })
 })
