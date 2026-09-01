@@ -3,7 +3,7 @@
  * 导航栏交互、动画效果
  */
 
-import { Collapse } from 'bootstrap'
+import Collapse from 'bootstrap/js/dist/collapse'
 import { renderIcon } from './components/icon.js'
 
 export function initSite(options = {}) {

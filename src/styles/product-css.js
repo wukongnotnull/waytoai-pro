@@ -19,6 +19,7 @@ export const PRODUCT_CSS_DIR = '/styles/product'
 /** Every product stylesheet, keyed by the name a builder asks for. */
 export const PRODUCT_CSS_NAMES = [
   'product-base',
+  'product-chrome',
   'chronobee-landing',
   'qnoto-landing',
   'vole-landing',
@@ -48,18 +49,24 @@ export function productCssLinks(names) {
  * silently fails to load takes a whole page's styling with it, and the only
  * symptom is unstyled HTML in production.
  */
+const SITE_CSS_HREF = /\/styles\/(?:product|fonts)\/([a-z0-9-]+)\.css/g
+
+/**
+ * Swap every source href in `html` for its hashed build output.
+ *
+ * Covers product stylesheets and locale font stylesheets. Throws on a miss
+ * rather than shipping a URL that 404s: a stylesheet that silently fails to
+ * load takes a whole page's styling (or type) with it.
+ */
 export function rewriteProductCssHrefs(html, manifest) {
-  return html.replace(
-    new RegExp(`${PRODUCT_CSS_DIR}/([a-z0-9-]+)\\.css`, 'g'),
-    (whole, name) => {
-      const hashed = manifest.get(name)
-      if (!hashed) {
-        throw new Error(
-          `no build output for ${whole}; product stylesheets are emitted from ` +
-            `PRODUCT_CSS_NAMES in src/styles/product-css.js`
-        )
-      }
-      return hashed
+  return html.replace(SITE_CSS_HREF, (whole, name) => {
+    const hashed = manifest.get(name)
+    if (!hashed) {
+      throw new Error(
+        `no build output for ${whole}; stylesheets are emitted from ` +
+          `PRODUCT_CSS_NAMES / FONT_CSS_NAMES`
+      )
     }
-  )
+    return hashed
+  })
 }

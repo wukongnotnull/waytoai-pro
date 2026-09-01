@@ -3,12 +3,13 @@ import { tmpdir } from 'os'
 import { join, resolve } from 'path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { emitRegistryPagesPlugin, emitSitemapPlugin } from '../../vite.config.js'
+import { FONT_CSS_NAMES } from '../i18n/fonts.js'
 import { PRODUCT_CSS_NAMES } from '../styles/product-css.js'
 import { listEmittedPageInstances } from './registry.js'
 
 // Stands in for what productCssManifestPlugin collects from a real bundle.
 const productCss = new Map(
-  PRODUCT_CSS_NAMES.map((name) => [name, `/assets/${name}-deadbeef.css`])
+  [...PRODUCT_CSS_NAMES, ...FONT_CSS_NAMES].map((name) => [name, `/assets/${name}-deadbeef.css`])
 )
 
 const pagesPlugin = () => emitRegistryPagesPlugin({ productCss })
@@ -69,8 +70,16 @@ describe('emit gate', () => {
     const out = runLifecycle(pagesPlugin(), 'build', 'out')
     const html = readFileSync(join(out, 'qnoto/index.html'), 'utf8')
     expect(html).toContain('href="/assets/product-base-deadbeef.css"')
+    expect(html).toContain('href="/assets/product-chrome-deadbeef.css"')
     expect(html).toContain('href="/assets/qnoto-landing-deadbeef.css"')
+    expect(html).toContain('href="/assets/fonts-sc-deadbeef.css"')
+    expect(html).not.toContain('chronobee-landing')
     expect(html).not.toContain('/styles/product/')
+    expect(html).not.toContain('/styles/fonts/')
+    const tw = readFileSync(join(out, 'zh-TW/qnoto/index.html'), 'utf8')
+    expect(tw).toContain('href="/assets/fonts-tc-deadbeef.css"')
+    expect(tw).not.toContain('fonts-sc-')
+    expect(tw).not.toContain('/styles/fonts/')
   })
 
   it('emits every registered page on a real build', () => {

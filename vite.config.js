@@ -12,6 +12,7 @@ import {
 } from './src/pages/registry.js'
 import { buildHomeSeo } from './src/seo/home-seo.js'
 import { toSitemapXml } from './src/seo/sitemap.js'
+import { FONT_CSS_NAMES } from './src/i18n/fonts.js'
 import {
   PRODUCT_CSS_NAMES,
   rewriteProductCssHrefs,
@@ -94,10 +95,14 @@ function writeToOutDir(outDir, relFile, contents) {
 const productCssEntry = (name) =>
   resolve(__dirname, `src/styles/product/${name}.css`)
 
-/** Rollup input entries for the six product stylesheets. */
-export const productCssInputs = Object.fromEntries(
-  PRODUCT_CSS_NAMES.map((name) => [name, productCssEntry(name)])
-)
+const fontCssEntry = (name) =>
+  resolve(__dirname, `src/styles/fonts/${name}.css`)
+
+/** Rollup input entries for product and locale font stylesheets. */
+export const productCssInputs = {
+  ...Object.fromEntries(PRODUCT_CSS_NAMES.map((name) => [name, productCssEntry(name)])),
+  ...Object.fromEntries(FONT_CSS_NAMES.map((name) => [name, fontCssEntry(name)])),
+}
 
 /**
  * Records where Vite wrote each product stylesheet, so the page builders can
@@ -117,7 +122,7 @@ export function productCssManifestPlugin() {
         for (const [fileName, output] of Object.entries(bundle)) {
           if (output.type !== 'asset' || !fileName.endsWith('.css')) continue
           for (const original of output.originalFileNames ?? []) {
-            const name = original.match(/styles\/product\/([a-z0-9-]+)\.css$/)?.[1]
+            const name = original.match(/styles\/(?:product|fonts)\/([a-z0-9-]+)\.css$/)?.[1]
             if (name) manifest.set(name, `/${fileName}`)
           }
         }

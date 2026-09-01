@@ -79,6 +79,13 @@ describe('buildChronoBeeLanding', () => {
     expect(html).not.toContain('class="cb-checklist"')
   })
 
+  it('loads shared chrome plus Chrono Bee–only rules, not Qnoto', () => {
+    const html = buildChronoBeeLanding('zh-CN')
+    expect(html).toContain('/styles/product/product-chrome.css')
+    expect(html).toContain('/styles/product/chronobee-landing.css')
+    expect(html).not.toContain('qnoto-landing.css')
+  })
+
   it('never renders a literal undefined in any locale', () => {
     for (const locale of LOCALES) {
       expect(buildChronoBeeLanding(locale), locale).not.toContain('undefined')

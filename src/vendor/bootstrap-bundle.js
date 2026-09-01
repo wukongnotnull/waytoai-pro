@@ -3,12 +3,15 @@
  *
  * src/pages/design-system.js renders the real navbar and footer components,
  * which carry data-bs-toggle="dropdown" / "collapse" / "modal". Those need
- * Bootstrap's delegated listeners to be live, and the page used to get them
- * from a <script src="https://cdn.bootcdn.net/...bootstrap.bundle.min.js">.
+ * Bootstrap's delegated listeners to be live.
  *
- * Importing the package instead keeps this page on the same Bootstrap version
- * as src/script.js and the bundled CSS, which a pinned CDN URL could not do.
- * Bootstrap binds its data-API to document on import, so this module only
- * needs to be loaded, not called.
+ * Importing only the plugins the markup uses keeps this page on the same
+ * Bootstrap version as src/script.js and the slim CSS, without shipping
+ * carousel / offcanvas / tooltip / toast.
  */
-import 'bootstrap'
+import Collapse from 'bootstrap/js/dist/collapse'
+import Dropdown from 'bootstrap/js/dist/dropdown'
+import Modal from 'bootstrap/js/dist/modal'
+
+// Data-API registers on import. Keep the bindings live so Rollup cannot drop them.
+void [Collapse, Dropdown, Modal]

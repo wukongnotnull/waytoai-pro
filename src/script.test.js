@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { Collapse } from 'bootstrap'
+import Collapse from 'bootstrap/js/dist/collapse'
+import Dropdown from 'bootstrap/js/dist/dropdown'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { initSite } from './script.js'
 import { ICONS } from './components/icon.js'

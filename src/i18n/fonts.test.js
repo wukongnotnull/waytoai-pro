@@ -2,64 +2,47 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { fontFamilies, fontLinksHtml, fontsHref } from './fonts.js'
+import { fontLinksHtml, fontsHref } from './fonts.js'
 
 const src = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const read = (p) => readFileSync(resolve(src, p), 'utf8')
 
+const FONT_CDN = /fonts\.googleapis\.com|fonts\.gstatic\.com/
+
 describe('fontsHref 按 locale 分流 CJK 字形', () => {
-  it('简体与 en 用 SC 字族', () => {
+  it('简体与 en 用 SC 字族，不走字体 CDN', () => {
     for (const locale of ['zh-CN', 'en']) {
       const href = fontsHref(locale)
-      expect(href, locale).toContain('family=Noto+Sans+SC')
-      expect(href, locale).toContain('family=Noto+Serif+SC')
-      expect(href, locale).not.toContain('Noto+Sans+TC')
-      expect(href, locale).not.toContain('Noto+Serif+TC')
+      expect(href, locale).toMatch(/fonts-sc\.css$/)
+      expect(href, locale).not.toMatch(FONT_CDN)
     }
   })
 
-  it('繁体用 TC 字族，不加载 SC', () => {
+  it('繁体用 TC 字族，不加载 SC，不走字体 CDN', () => {
     const href = fontsHref('zh-TW')
-    expect(href).toContain('family=Noto+Sans+TC')
-    expect(href).toContain('family=Noto+Serif+TC')
-    expect(href).not.toContain('Noto+Sans+SC')
-    expect(href).not.toContain('Noto+Serif+SC')
+    expect(href).toMatch(/fonts-tc\.css$/)
+    expect(href).not.toMatch(/fonts-sc\.css/)
+    expect(href).not.toMatch(FONT_CDN)
   })
 
-  it('三语共用拉丁与等宽字族', () => {
-    for (const locale of ['zh-CN', 'zh-TW', 'en']) {
-      const href = fontsHref(locale)
-      expect(href, locale).toContain('family=Inter')
-      expect(href, locale).toContain('family=JetBrains+Mono')
-      expect(href, locale).toContain('family=Source+Serif+4')
-      expect(href, locale).toContain('display=swap')
-    }
-  })
-
-  it('字族按字母序排列（Google Fonts 约定）', () => {
-    for (const locale of ['zh-CN', 'zh-TW', 'en']) {
-      const names = fontFamilies(locale).map((f) => f.split(':')[0])
-      expect(names, locale).toEqual([...names].sort())
-    }
+  it('fontLinksHtml 只链本站 stylesheet，不含 preconnect 到 Google', () => {
+    const html = fontLinksHtml('zh-CN')
+    expect(html).toContain(fontsHref('zh-CN'))
+    expect(html).not.toMatch(FONT_CDN)
+    expect(html).not.toContain('preconnect')
   })
 
   it('不再加载 Playfair Display', () => {
     for (const locale of ['zh-CN', 'zh-TW', 'en']) {
       expect(fontsHref(locale)).not.toContain('Playfair')
+      expect(fontLinksHtml(locale)).not.toContain('Playfair')
     }
-  })
-
-  it('fontLinksHtml 带上两个 preconnect', () => {
-    const html = fontLinksHtml('zh-CN')
-    expect(html).toContain('rel="preconnect" href="https://fonts.googleapis.com"')
-    expect(html).toContain('href="https://fonts.gstatic.com" crossorigin')
-    expect(html).toContain(fontsHref('zh-CN'))
   })
 })
 
 /**
  * 四个静态 HTML 是手写的（进不了 JS 管道），只能靠测试保证它们
- * 和 fontsHref 不漂移。design-system.html 是固定简中的样张页。
+ * 和 fontsHref 的 locale 分流不漂移。design-system.html 是固定简中的样张页。
  */
 describe('静态 HTML 的字体链接与 fontsHref 一致', () => {
   const pages = [
@@ -71,7 +54,10 @@ describe('静态 HTML 的字体链接与 fontsHref 一致', () => {
 
   for (const [page, locale] of pages) {
     it(`${page} → ${locale}`, () => {
-      expect(read(page)).toContain(fontsHref(locale))
+      const html = read(page)
+      const file = locale === 'zh-TW' ? 'fonts-tc.css' : 'fonts-sc.css'
+      expect(html, page).toContain(file)
+      expect(html, page).not.toMatch(FONT_CDN)
     })
   }
 
@@ -79,5 +65,52 @@ describe('静态 HTML 的字体链接与 fontsHref 一致', () => {
     for (const [page] of pages) {
       expect(read(page), page).not.toContain('Playfair')
     }
+  })
+})
+
+describe('自托管字体 CSS 只拉站点实际用到的字族与字重', () => {
+  it('latin 层覆盖 Inter / JetBrains Mono / Source Serif 4', () => {
+    const css = read('styles/fonts/fonts-latin.css')
+    expect(css).toContain('@fontsource/inter/latin-400.css')
+    expect(css).toContain('@fontsource/inter/latin-500.css')
+    expect(css).toContain('@fontsource/inter/latin-600.css')
+    expect(css).toContain('@fontsource/inter/latin-700.css')
+    expect(css).toContain('@fontsource/jetbrains-mono/latin-400.css')
+    expect(css).toContain('@fontsource/jetbrains-mono/latin-500.css')
+    expect(css).toContain('@fontsource/source-serif-4/latin-400.css')
+    expect(css).toContain('@fontsource/source-serif-4/latin-400-italic.css')
+    expect(css).toContain('@fontsource/source-serif-4/latin-500.css')
+    expect(css).toContain('@fontsource/source-serif-4/latin-600.css')
+    expect(css).not.toContain('@fontsource/inter/index.css')
+    expect(css).not.toContain('Playfair')
+    expect(css).not.toMatch(FONT_CDN)
+  })
+
+  it('SC 层叠加简体 Noto，不含繁体包', () => {
+    const css = read('styles/fonts/fonts-sc.css')
+    expect(css).toContain("fonts-latin.css")
+    expect(css).toContain('@fontsource/noto-sans-sc/chinese-simplified-400.css')
+    expect(css).toContain('@fontsource/noto-sans-sc/chinese-simplified-500.css')
+    expect(css).toContain('@fontsource/noto-sans-sc/chinese-simplified-700.css')
+    expect(css).toContain('@fontsource/noto-serif-sc/chinese-simplified-400.css')
+    expect(css).toContain('@fontsource/noto-serif-sc/chinese-simplified-600.css')
+    expect(css).not.toContain('@fontsource/noto-sans-sc/index.css')
+    expect(css).not.toContain('@fontsource/noto-serif-sc/index.css')
+    expect(css).not.toContain('noto-sans-tc')
+    expect(css).not.toContain('noto-serif-tc')
+  })
+
+  it('TC 层叠加繁体 Noto，不含简体包', () => {
+    const css = read('styles/fonts/fonts-tc.css')
+    expect(css).toContain("fonts-latin.css")
+    expect(css).toContain('@fontsource/noto-sans-tc/chinese-traditional-400.css')
+    expect(css).toContain('@fontsource/noto-sans-tc/chinese-traditional-500.css')
+    expect(css).toContain('@fontsource/noto-sans-tc/chinese-traditional-700.css')
+    expect(css).toContain('@fontsource/noto-serif-tc/chinese-traditional-400.css')
+    expect(css).toContain('@fontsource/noto-serif-tc/chinese-traditional-600.css')
+    expect(css).not.toContain('@fontsource/noto-sans-tc/index.css')
+    expect(css).not.toContain('@fontsource/noto-serif-tc/index.css')
+    expect(css).not.toContain('noto-sans-sc')
+    expect(css).not.toContain('noto-serif-sc')
   })
 })

@@ -32,9 +32,9 @@ describe('product stylesheet hrefs', () => {
   })
 
   it('keeps link order, because later files override earlier ones', () => {
-    const html = productCssLinks(['product-base', 'chronobee-landing', 'qnoto-landing'])
-    expect(html.indexOf('product-base')).toBeLessThan(html.indexOf('chronobee-landing'))
-    expect(html.indexOf('chronobee-landing')).toBeLessThan(html.indexOf('qnoto-landing'))
+    const html = productCssLinks(['product-base', 'product-chrome', 'qnoto-landing'])
+    expect(html.indexOf('product-base')).toBeLessThan(html.indexOf('product-chrome'))
+    expect(html.indexOf('product-chrome')).toBeLessThan(html.indexOf('qnoto-landing'))
   })
 })
 
@@ -57,5 +57,19 @@ describe('build-time rewrite to hashed URLs', () => {
     // which is a lot harder to notice than a failed build.
     const html = productCssLinks(['product-base'])
     expect(() => rewriteProductCssHrefs(html, new Map())).toThrow(/no build output/)
+  })
+
+  it('rewrites locale font stylesheet hrefs the same way', () => {
+    const html =
+      '<link href="/styles/fonts/fonts-sc.css" rel="stylesheet">' +
+      '<link href="/styles/fonts/fonts-tc.css" rel="stylesheet">'
+    const fontHashed = new Map([
+      ['fonts-sc', '/assets/fonts-sc-abc12345.css'],
+      ['fonts-tc', '/assets/fonts-tc-abc12345.css'],
+    ])
+    const out = rewriteProductCssHrefs(html, fontHashed)
+    expect(out).toContain('href="/assets/fonts-sc-abc12345.css"')
+    expect(out).toContain('href="/assets/fonts-tc-abc12345.css"')
+    expect(out).not.toContain('/styles/fonts/')
   })
 })

@@ -1,5 +1,10 @@
-import 'bootstrap'
+import Collapse from 'bootstrap/js/dist/collapse'
+import Dropdown from 'bootstrap/js/dist/dropdown'
+import Modal from 'bootstrap/js/dist/modal'
 import { mountIfNeeded } from '../components/mount.js'
+
+// Data-API registers on import. Keep the bindings live so Rollup cannot drop them.
+void [Collapse, Dropdown, Modal]
 import { initSite } from '../script.js'
 import { buildHomeHtml } from './build-home.js'
 import { detectLocaleFromPath } from '../i18n/paths.js'
