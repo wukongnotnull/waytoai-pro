@@ -73,6 +73,7 @@ describe('buildVoleLanding', () => {
     expect(html).not.toContain('"name":"Vole macOS App"')
     expect(html).toContain('"operatingSystem":"macOS"')
     expect(html).toContain('UtilitiesApplication')
+    expect(html).toContain('FAQPage')
   })
 
   it('exposes equal CLI and App entry points', () => {

@@ -1,0 +1,18 @@
+import { escapeAttr, escapeHtml } from '../../components/html.js'
+import { localePath } from '../../i18n/paths.js'
+import { renderProductTopbar } from '../product-topbar.js'
+
+export function renderImageInspirerTopbar(options) {
+  return renderProductTopbar({
+    ...options,
+    productPath: '/image-inspirer/',
+    shellClass: 'ii-shell',
+  })
+}
+
+export function renderImageInspirerFooter({ locale, labels }) {
+  return `<footer class="ii-footer">
+    <a href="${escapeAttr(localePath(locale, '/'))}">${escapeHtml(labels.backHome)}</a>
+    <p>${escapeHtml(labels.tagline)}</p>
+  </footer>`
+}

@@ -2,7 +2,7 @@ export const wukongCodeLanding = {
   meta: {
     title: 'Wukong Code | Make coding agents work like engineers',
     description:
-      'A software development methodology for coding agents, from discovery and design through TDD, code review, and final verification.',
+      'Discovery, design, TDD, review, and verification so coding agents deliver like engineers',
   },
   brandHomeLabel: 'WayToAI',
   productLabel: 'Wukong Code',

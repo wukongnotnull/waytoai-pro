@@ -1,5 +1,5 @@
 export const chronobeeSupport = {
-  meta: {"title":"Chrono Bee技術支援","description":"Chrono Bee技術支援：常見問題、排查步驟與聯繫方式。"},
+  meta: {"title":"Chrono Bee技術支援","description":"Chrono Bee技術支援：常見問題、排查步驟與聯繫方式"},
   brandHomeLabel: "AI之道",
   productLabel: "Chrono Bee",
   eyebrow: "Support",

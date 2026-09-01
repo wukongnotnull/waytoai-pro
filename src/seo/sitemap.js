@@ -1,4 +1,4 @@
-import { LOCALES } from '../i18n/locales.js'
+import { DEFAULT_LOCALE, LOCALES, htmlLang } from '../i18n/locales.js'
 import { indexablePagePaths } from '../pages/registry.js'
 import { absoluteUrl } from './urls.js'
 
@@ -37,9 +37,20 @@ export function listIndexableEntries() {
  * checkouts in the workflow. Until then, omitting the field is the honest
  * option; `lastmod` is optional in the sitemap protocol.
  */
+function xhtmlLinks(path) {
+  const rows = LOCALES.map(
+    (locale) =>
+      `    <xhtml:link rel="alternate" hreflang="${htmlLang(locale)}" href="${absoluteUrl(locale, path)}" />`
+  )
+  rows.push(
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${absoluteUrl(DEFAULT_LOCALE, path)}" />`
+  )
+  return rows.join('\n')
+}
+
 export function toSitemapXml() {
   const body = listIndexableEntries()
-    .map((e) => `  <url>\n    <loc>${e.url}</loc>\n  </url>`)
+    .map((e) => `  <url>\n    <loc>${e.url}</loc>\n${xhtmlLinks(e.path)}\n  </url>`)
     .join('\n')
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`
 }

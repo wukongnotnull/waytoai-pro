@@ -16,6 +16,8 @@ describe('buildHomeHtml i18n', () => {
     expect(html).not.toContain('Vole macOS App')
     expect(html).toContain('href="/wukong-code"')
     expect(html).toContain('href="/qnoto"')
+    expect(html).toContain('href="/image-inspirer"')
+    expect(html).toContain('href="https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf"')
     expect(html).toContain('product-spotlight-grid')
     expect(html).toContain('Qnoto')
     expect(html).not.toMatch(/qnote/i)

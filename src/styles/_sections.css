@@ -163,6 +163,10 @@
     --nav-product-tone: var(--swatch-slate-dark);
 }
 
+.navbar .nav-product-item[data-tone="inspirer"] {
+    --nav-product-tone: var(--swatch-kraft);
+}
+
 /* 左侧色条：默认收窄，hover/focus 铺开 */
 .navbar .nav-product-item::before {
     content: "";

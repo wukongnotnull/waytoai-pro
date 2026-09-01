@@ -38,6 +38,9 @@ const sitemapLocs = [
   'https://waytoai.cn/qnoto',
   'https://waytoai.cn/zh-TW/qnoto',
   'https://waytoai.cn/en/qnoto',
+  'https://waytoai.cn/image-inspirer',
+  'https://waytoai.cn/zh-TW/image-inspirer',
+  'https://waytoai.cn/en/image-inspirer',
 ]
 
 const checks = [
@@ -113,6 +116,29 @@ const checks = [
     ],
   },
   {
+    file: 'image-inspirer/index.html',
+    include: [
+      '灵感绘｜1538个图片提示词案例',
+      'npx skills add wukongnotnull/image-inspirer',
+      'FAQPage',
+      'og:url" content="https://waytoai.cn/image-inspirer"',
+    ],
+  },
+  {
+    file: 'en/image-inspirer/index.html',
+    include: [
+      'See it. Learn it. Adapt it.',
+      'og:url" content="https://waytoai.cn/en/image-inspirer"',
+    ],
+  },
+  {
+    file: 'zh-TW/image-inspirer/index.html',
+    include: [
+      '看得見、學得會、改得了',
+      'og:url" content="https://waytoai.cn/zh-TW/image-inspirer"',
+    ],
+  },
+  {
     file: 'robots.txt',
     include: ['Disallow: /design-system.html', 'Sitemap: https://waytoai.cn/sitemap.xml'],
   },
@@ -170,6 +196,10 @@ if (existsSync(sitemapPath)) {
   }
   if (xml.includes('vole-macos')) {
     console.error('dist/sitemap.xml must not include vole-macos')
+    failed = true
+  }
+  if (!xml.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) {
+    console.error('dist/sitemap.xml missing xmlns:xhtml')
     failed = true
   }
 }

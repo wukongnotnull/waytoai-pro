@@ -55,6 +55,7 @@ describe('buildQnotoLanding', () => {
     expect(html).toContain('rel="canonical" href="https://waytoai.cn/en/qnoto"')
     expect(html).toContain('hreflang="x-default" href="https://waytoai.cn/qnoto"')
     expect(html).toContain('UtilitiesApplication')
+    expect(html).toContain('FAQPage')
     expect(html).toContain('macOS')
     expect(html).toContain('name="twitter:card" content="summary_large_image"')
     expect(html).toContain('property="og:image" content="https://waytoai.cn/og/qnoto.png"')

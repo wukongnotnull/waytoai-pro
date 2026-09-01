@@ -1,5 +1,5 @@
 /**
- * Stylesheets for the five builder-rendered product pages.
+ * Stylesheets for the six builder-rendered product pages.
  *
  * These used to live in `public/css/` and were copied to `dist/` verbatim:
  * unminified, and — the reason this module exists — unhashed. A CSS-only
@@ -23,6 +23,7 @@ export const PRODUCT_CSS_NAMES = [
   'qnoto-landing',
   'vole-landing',
   'wukong-code-landing',
+  'image-inspirer-landing',
 ]
 
 /** The URL a builder emits. Real in dev; rewritten to a hashed one in a build. */

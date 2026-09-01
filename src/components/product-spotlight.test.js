@@ -82,4 +82,20 @@ describe('renderProductSpotlight', () => {
     expect(html).not.toContain('product-spotlight-plan')
     expect(html).not.toContain('product-spotlight-pipeline')
   })
+
+  it('renders a case grid for Image Inspirer', () => {
+    const html = renderProductSpotlight({
+      href: '/image-inspirer',
+      kicker: '新品',
+      title: '灵感绘',
+      description: '1538个案例',
+      cta: '了解灵感绘 →',
+      visual: 'cases',
+    })
+    expect(html).toContain('product-spotlight-cases')
+    expect(html).toContain('灵感绘')
+    expect(html).toContain('href="/image-inspirer"')
+    expect(html).not.toContain('chronobee-spotlight-tape')
+    expect(html).not.toContain('product-spotlight-notch')
+  })
 })

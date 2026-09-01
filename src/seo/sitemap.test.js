@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { listIndexableEntries, toSitemapXml } from './sitemap.js'
 
 describe('sitemap', () => {
-  it('lists 21 indexable URLs', () => {
+  it('lists 24 indexable URLs', () => {
     const entries = listIndexableEntries()
-    expect(entries).toHaveLength(21)
+    expect(entries).toHaveLength(24)
     expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/')
     expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/en/chronobee/support')
     expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/vole')
@@ -17,14 +17,31 @@ describe('sitemap', () => {
     expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/qnoto')
     expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/en/qnoto')
     expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/zh-TW/qnoto')
+    expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/image-inspirer')
+    expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/en/image-inspirer')
+    expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/zh-TW/image-inspirer')
     expect(entries.map((e) => e.url)).not.toContain('https://waytoai.cn/design-system.html')
   })
 
-  it('serializes loc and nothing else', () => {
+  it('serializes loc and xhtml hreflang', () => {
     const xml = toSitemapXml()
+    expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"')
     expect(xml).toContain('<loc>https://waytoai.cn/</loc>')
+    expect(xml).toContain(
+      '<xhtml:link rel="alternate" hreflang="zh-CN" href="https://waytoai.cn/" />'
+    )
+    expect(xml).toContain(
+      '<xhtml:link rel="alternate" hreflang="zh-TW" href="https://waytoai.cn/zh-TW" />'
+    )
+    expect(xml).toContain(
+      '<xhtml:link rel="alternate" hreflang="en" href="https://waytoai.cn/en" />'
+    )
+    expect(xml).toContain(
+      '<xhtml:link rel="alternate" hreflang="x-default" href="https://waytoai.cn/" />'
+    )
     expect(xml).not.toContain('changefreq')
     expect(xml).not.toContain('priority')
+    expect(xml).not.toContain('lastmod')
   })
 
   it('emits no lastmod at all', () => {

@@ -6,6 +6,7 @@ import { buildChronoBeePrivacy } from './chronobee/build-privacy.js'
 import { buildChronoBeeSupport } from './chronobee/build-support.js'
 import { buildVoleLanding } from './vole/build-landing.js'
 import { buildWukongCodeLanding } from './wukong-code/build-landing.js'
+import { buildImageInspirerLanding } from './image-inspirer/build-landing.js'
 import { buildQnotoLanding } from './qnoto/build-landing.js'
 
 function redirectStubHtml(to) {
@@ -73,6 +74,13 @@ export const PAGES = [
     path: '/qnoto/',
     emit: 'builder',
     build: buildQnotoLanding,
+    indexable: true,
+  },
+  {
+    id: 'image-inspirer-landing',
+    path: '/image-inspirer/',
+    emit: 'builder',
+    build: buildImageInspirerLanding,
     indexable: true,
   },
   // Legacy URL kept alive for inbound links; a redirect stub must never be indexed.

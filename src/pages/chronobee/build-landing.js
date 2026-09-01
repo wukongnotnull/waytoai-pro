@@ -4,7 +4,7 @@ import { getChronoBeeMessages } from '../../i18n/get-chronobee-messages.js'
 import { htmlLang } from '../../i18n/locales.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
-import { buildSoftwareApplicationLd } from '../../seo/json-ld.js'
+import { buildFaqPageLd, buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderChronoBeeFooter, renderChronoBeeTopbar } from './chrome.js'
 import { productCssLinks } from '../../styles/product-css.js'
@@ -87,14 +87,17 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
     title: t.meta.title,
     description: t.meta.description,
     ogImage: ogImageUrl('chronobee'),
-    jsonLd: buildSoftwareApplicationLd({
-      locale,
-      path,
-      description: t.meta.description,
-      name: 'Chrono Bee',
-      applicationCategory: 'LifestyleApplication',
-      operatingSystem: 'iOS, iPadOS, macOS',
-    }),
+    jsonLd: [
+      buildSoftwareApplicationLd({
+        locale,
+        path,
+        description: t.meta.description,
+        name: 'Chrono Bee',
+        applicationCategory: 'LifestyleApplication',
+        operatingSystem: 'iOS, iPadOS, macOS',
+      }),
+      buildFaqPageLd(t.faq.items),
+    ],
     extraHead: SEO_VERIFICATION_COMMENT,
   })
 

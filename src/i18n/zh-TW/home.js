@@ -1,8 +1,8 @@
 export const home = {
   meta: {
-    title: 'AI之道｜悟空非空也粉絲專享的AI學習平臺',
+    title: 'AI之道｜悟空非空也粉絲專享的AI學習與產品',
     description:
-      '悟空非空也出品：AI學習與會員服務，以及時間記錄應用Chrono Bee',
+      '悟空非空也出品：AI學習與會員服務，以及Qnoto、Chrono Bee、Vole、Wukong Code與靈感繪',
   },
   brand: 'AI之道',
   nav: [
@@ -35,6 +35,12 @@ export const home = {
           description: '程式設計智能體工程工作流',
           tone: 'wukong',
         },
+        {
+          path: '/image-inspirer/',
+          label: '靈感繪',
+          description: '1538個圖片提示詞案例',
+          tone: 'inspirer',
+        },
       ],
     },
     { href: '#services', label: '服務' },
@@ -42,7 +48,7 @@ export const home = {
   ],
   hero: {
     titleHtml: '探索<span class="text-gradient">AI之道</span>',
-    subtitle: '全網最強科普AI知識的專享網站',
+    subtitle: '粉絲專享的AI學習與產品站',
     actions: [
       { variant: 'primary', href: '#contact', label: '成為會員', size: 'lg' },
       {
@@ -140,12 +146,21 @@ export const home = {
         path: '/wukong-code/',
         visual: 'engineering-pipeline',
       },
+      {
+        kicker: '新品',
+        title: '靈感繪',
+        description: '1538個案例，看得見、學得會、改得了',
+        cta: '了解靈感繪 →',
+        path: '/image-inspirer/',
+        visual: 'cases',
+      },
     ],
     items: [
       {
         icon: 'database',
         title: 'AI之道知識庫',
-        description: '全網最牛科普AI / AGI的粉絲專享知識庫',
+        description: '粉絲專享的AI / AGI知識庫',
+        href: 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
         features: ['遊客專區', '會員專區', '其他專區'],
       },
       {

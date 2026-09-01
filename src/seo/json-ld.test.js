@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  buildFaqPageLd,
   buildHomeJsonLd,
   buildSoftwareApplicationLd,
   buildWebPageLd,
@@ -54,6 +55,23 @@ describe('json-ld', () => {
       description: 'Desc',
     })
     expect(page.isPartOf.url).toBe('https://waytoai.cn/')
+  })
+
+  it('buildFaqPageLd maps q/a and rejects empty lists', () => {
+    const data = buildFaqPageLd([
+      { q: '适合谁？', a: '想知道一天去哪了的人' },
+    ])
+    expect(data['@type']).toBe('FAQPage')
+    expect(data.mainEntity).toEqual([
+      {
+        '@type': 'Question',
+        name: '适合谁？',
+        acceptedAnswer: { '@type': 'Answer', text: '想知道一天去哪了的人' },
+      },
+    ])
+    expect(data.aggregateRating).toBeUndefined()
+    expect(data.offers).toBeUndefined()
+    expect(() => buildFaqPageLd([])).toThrow(/non-empty/)
   })
 
   it('renderJsonLdScript escapes angle brackets', () => {

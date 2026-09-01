@@ -37,6 +37,17 @@ describe('card factories', () => {
     expect(html).not.toContain('product-image')
   })
 
+  it('turns the title into a link when href is set', () => {
+    const html = renderProductCard({
+      icon: 'book',
+      title: '知识库',
+      description: '说明',
+      href: 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
+    })
+    expect(html).toContain('href="https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf"')
+    expect(html).toContain('知识库')
+  })
+
   it('renderStepCard uses mono index + trusted contentHtml', () => {
     const html = renderStepCard({
       step: 1,
