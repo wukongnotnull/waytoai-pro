@@ -1,0 +1,27 @@
+/*
+ * Bootstrap modules the public site actually uses:
+ * grid (container / row / col-*), navbar + collapse, dropdown, modal,
+ * close button, and the utility classes in the home/footer markup.
+ *
+ * Forms, tables, accordion, carousel, offcanvas, tooltip, popover, card,
+ * badge, alert, pagination, and list-group stay out. Those were the unused
+ * majority of bootstrap.min.css on every public page.
+ */
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/transitions';
+@import 'bootstrap/scss/nav';
+@import 'bootstrap/scss/navbar';
+@import 'bootstrap/scss/dropdown';
+@import 'bootstrap/scss/modal';
+@import 'bootstrap/scss/close';
+@import 'bootstrap/scss/buttons';
+@import 'bootstrap/scss/utilities';
+@import 'bootstrap/scss/utilities/api';

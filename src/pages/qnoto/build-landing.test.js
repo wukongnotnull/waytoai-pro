@@ -14,6 +14,14 @@ const qnotoLandingCss = readFileSync(
 )
 
 describe('buildQnotoLanding', () => {
+  it('does not pay for Chrono Bee–only stylesheet', () => {
+    const html = buildQnotoLanding('zh-CN')
+    expect(html).toContain('/styles/product/product-base.css')
+    expect(html).toContain('/styles/product/product-chrome.css')
+    expect(html).toContain('/styles/product/qnoto-landing.css')
+    expect(html).not.toContain('chronobee-landing.css')
+  })
+
   it('zh-CN landing uses Qnoto brand and unprefixed /qnoto path', () => {
     const html = buildQnotoLanding('zh-CN')
     expect(html).toContain('lang="zh-CN"')

@@ -222,6 +222,25 @@ if (existsSync(voleHtml)) {
   }
 }
 
+const FONT_CDN = /fonts\.googleapis\.com|fonts\.gstatic\.com/
+for (const file of requiredPageFiles) {
+  const full = resolve(dist, file)
+  if (!existsSync(full)) continue
+  const html = readFileSync(full, 'utf8')
+  if (FONT_CDN.test(html)) {
+    console.error(`${file} still links a font CDN`)
+    failed = true
+  }
+}
+const qnotoHtml = resolve(dist, 'qnoto/index.html')
+if (existsSync(qnotoHtml)) {
+  const html = readFileSync(qnotoHtml, 'utf8')
+  if (/chronobee-landing-[^"]+\.css/.test(html)) {
+    console.error('qnoto/index.html still loads chronobee-landing CSS')
+    failed = true
+  }
+}
+
 const assetsDir = resolve(dist, 'assets')
 if (existsSync(assetsDir)) {
   const { readdirSync } = await import('fs')

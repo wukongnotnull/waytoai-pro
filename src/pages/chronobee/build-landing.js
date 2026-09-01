@@ -110,7 +110,7 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
   <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
   ${seo}
   ${fontLinksHtml(locale)}
-  ${productCssLinks(['product-base', 'chronobee-landing'])}
+  ${productCssLinks(['product-base', 'product-chrome', 'chronobee-landing'])}
 </head>
 <body class="cb-landing">
   ${topbar}

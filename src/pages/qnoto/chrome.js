@@ -5,7 +5,7 @@ import { renderProductTopbar } from '../product-topbar.js'
 /**
  * `cb-shell` is not a copy-paste slip: Qnoto has no shell of its own. Its
  * markup uses `.cb-shell` for every content section, it loads
- * chronobee-landing.css (which is the only place `.cb-shell` and
+ * product-chrome.css (which is the only place `.cb-shell` and
  * `.doc-topbar-inner.cb-shell` are defined), and qnoto-landing.css only
  * restyles `.cb-*` descendants under `.qnoto-landing`. Giving the topbar a
  * `qn-shell` class would leave it with no width rule and misalign it from the

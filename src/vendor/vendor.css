@@ -1,17 +1,15 @@
 /*
- * Third-party CSS, bundled from npm instead of loaded from cdn.bootcdn.net.
- *
- * Byte-identical to what the CDN served (verified by SHA-256 against
- * bootstrap@5.3.0), so this is a swap of delivery host, not of styles.
+ * Third-party CSS, bundled from npm instead of loaded from a CDN.
  *
  * Font Awesome used to be imported here too, second in the cascade. It drew 18
  * icons at a cost of 300 kB of woff2 and 22 kB gzip of icon-class CSS, and has
- * been replaced by inline SVG — see src/components/icon.js. Bootstrap
- * stays: the pages use a broad slice of it, and its JavaScript already comes
- * from this same npm package (src/script.js imports Collapse), so bundling the
- * CSS is what keeps the two halves of Bootstrap on one version.
+ * been replaced by inline SVG — see src/components/icon.js.
+ *
+ * Bootstrap stays, but only the modules the pages use (see bootstrap-used.scss).
+ * Its JavaScript already comes from this same npm package (Collapse / Dropdown
+ * / Modal), so compiling the matching CSS keeps the two halves on one version.
  *
  * Bootstrap must still load before the site's own styles/styles.css, which the
  * pages pull in via a later <link>. Do not reorder.
  */
-@import 'bootstrap/dist/css/bootstrap.min.css';
+@import './bootstrap-used.scss';

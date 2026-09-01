@@ -32,9 +32,9 @@ describe('product stylesheet hrefs', () => {
   })
 
   it('keeps link order, because later files override earlier ones', () => {
-    const html = productCssLinks(['product-base', 'chronobee-landing', 'qnoto-landing'])
-    expect(html.indexOf('product-base')).toBeLessThan(html.indexOf('chronobee-landing'))
-    expect(html.indexOf('chronobee-landing')).toBeLessThan(html.indexOf('qnoto-landing'))
+    const html = productCssLinks(['product-base', 'product-chrome', 'qnoto-landing'])
+    expect(html.indexOf('product-base')).toBeLessThan(html.indexOf('product-chrome'))
+    expect(html.indexOf('product-chrome')).toBeLessThan(html.indexOf('qnoto-landing'))
   })
 })
 

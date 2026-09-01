@@ -219,7 +219,7 @@ describe('showcase-only themes stay off the product pages', () => {
 })
 
 describe('the flat-paper conventions hold', () => {
-  const flat = ['product-base.css', 'chronobee-landing.css', 'qnoto-landing.css']
+  const flat = ['product-base.css', 'product-chrome.css', 'chronobee-landing.css', 'qnoto-landing.css']
 
   it('no box-shadow and no gradients', () => {
     for (const file of flat) {
@@ -230,7 +230,7 @@ describe('the flat-paper conventions hold', () => {
   })
 
   it('no frosted glass', () => {
-    for (const file of ['product-base.css', 'chronobee-landing.css']) {
+    for (const file of ['product-base.css', 'product-chrome.css', 'chronobee-landing.css']) {
       const css = readFileSync(resolve(productDir, file), 'utf8')
       expect(css, file).not.toMatch(/backdrop-filter/)
     }
@@ -239,7 +239,7 @@ describe('the flat-paper conventions hold', () => {
   it('no references to the retired token names', () => {
     const legacy =
       /var\(--(bg-primary|bg-secondary|bg-tertiary|bg-inverse|accent-hover|accent-light|accent-dark|accent-muted|text-primary|text-secondary|text-inverse|border-default|border-accent|surface-overlay|shadow-|font-display|font-body|ease-out[,)])/
-    for (const file of ['product-base.css', 'chronobee-landing.css']) {
+    for (const file of ['product-base.css', 'product-chrome.css', 'chronobee-landing.css']) {
       const css = readFileSync(resolve(productDir, file), 'utf8')
       expect(css, file).not.toMatch(legacy)
     }

@@ -116,7 +116,7 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
   <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
   ${seo}
   ${fontLinksHtml(locale)}
-  ${productCssLinks(['product-base', 'chronobee-landing', 'qnoto-landing'])}
+  ${productCssLinks(['product-base', 'product-chrome', 'qnoto-landing'])}
 </head>
 <body class="cb-landing qnoto-landing">
   ${topbar}

@@ -45,8 +45,10 @@ describe('vendor CSS is bundled, not fetched from a CDN', () => {
 describe('vendor.css', () => {
   const css = read('vendor/vendor.css')
 
-  it('imports Bootstrap', () => {
-    expect(css).toContain("@import 'bootstrap/dist/css/bootstrap.min.css'")
+  it('imports a slim Bootstrap entry, not the full min bundle', () => {
+    expect(css).toContain("@import './bootstrap-used.scss'")
+    expect(css).not.toContain('bootstrap.min.css')
+    expect(css).not.toContain('bootstrap/dist/css/bootstrap')
   })
 
   it('resolves Bootstrap from package.json rather than a URL', () => {
@@ -82,6 +84,14 @@ describe('design-system.html gets Bootstrap JS from npm', () => {
   it('loads the bundled Bootstrap entry instead of a CDN <script>', () => {
     expect(html).toContain('src="vendor/bootstrap-bundle.js"')
     expect(html).not.toMatch(/<script[^>]+bootstrap\.bundle\.min\.js/)
+  })
+
+  it('imports only the plugins the design-system page uses', () => {
+    const bundle = read('vendor/bootstrap-bundle.js')
+    expect(bundle).toContain("from 'bootstrap/js/dist/collapse'")
+    expect(bundle).toContain("from 'bootstrap/js/dist/dropdown'")
+    expect(bundle).toContain("from 'bootstrap/js/dist/modal'")
+    expect(bundle).not.toMatch(/from ['"]bootstrap['"]/)
   })
 
   it('still renders components that need Bootstrap behaviour', () => {

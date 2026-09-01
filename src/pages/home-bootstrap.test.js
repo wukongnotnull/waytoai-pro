@@ -15,8 +15,12 @@ describe('homepage Bootstrap loads with the app module', () => {
     }
   })
 
-  it('imports bootstrap so the product dropdown works after local compile', () => {
-    expect(read('pages/home.js')).toMatch(/import ['"]bootstrap['"]/)
+  it('imports only the Bootstrap plugins the homepage uses', () => {
+    const home = read('pages/home.js')
+    expect(home).toContain("from 'bootstrap/js/dist/collapse'")
+    expect(home).toContain("from 'bootstrap/js/dist/dropdown'")
+    expect(home).toContain("from 'bootstrap/js/dist/modal'")
+    expect(home).not.toMatch(/from ['"]bootstrap['"]/)
   })
 
   it('does not remount a prerendered #app', () => {
