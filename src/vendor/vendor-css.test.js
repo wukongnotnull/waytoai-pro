@@ -27,8 +27,8 @@ describe('vendor CSS is bundled, not fetched from a CDN', () => {
 
   it.each(ENTRY_HTML)('$file names no third-party script or style host', ({ file }) => {
     const html = read(file)
-    // Google Fonts is a separate, deliberate choice and stays; these are the
-    // hosts this change removed.
+    // Fonts are self-hosted first-party CSS. These are the hosts this change
+    // removed.
     for (const host of ['cdn.bootcdn.net', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'unpkg.com']) {
       expect(html).not.toContain(host)
     }

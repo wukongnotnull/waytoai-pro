@@ -17,9 +17,9 @@ describe('homepage Bootstrap loads with the app module', () => {
 
   it('imports only the Bootstrap plugins the homepage uses', () => {
     const home = read('pages/home.js')
-    expect(home).toContain("from 'bootstrap/js/dist/collapse'")
-    expect(home).toContain("from 'bootstrap/js/dist/dropdown'")
-    expect(home).toContain("from 'bootstrap/js/dist/modal'")
+    expect(home).toMatch(
+      /import Collapse from 'bootstrap\/js\/dist\/collapse'\nimport Dropdown from 'bootstrap\/js\/dist\/dropdown'\nimport Modal from 'bootstrap\/js\/dist\/modal'[\s\S]*void \[Collapse, Dropdown, Modal\]/
+    )
     expect(home).not.toMatch(/from ['"]bootstrap['"]/)
   })
 

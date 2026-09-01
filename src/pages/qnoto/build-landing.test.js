@@ -8,10 +8,10 @@ import { qnotoLanding as qnotoZhCN } from '../../i18n/zh-CN/qnoto-landing.js'
 import { qnotoLanding as qnotoZhTW } from '../../i18n/zh-TW/qnoto-landing.js'
 import { buildQnotoLanding } from './build-landing.js'
 
-const qnotoLandingCss = readFileSync(
-  resolve(dirname(fileURLToPath(import.meta.url)), '../../styles/product/qnoto-landing.css'),
-  'utf8'
-)
+const productDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../styles/product')
+const qnotoLandingCss = readFileSync(resolve(productDir, 'qnoto-landing.css'), 'utf8')
+const productChromeCss = readFileSync(resolve(productDir, 'product-chrome.css'), 'utf8')
+const chronobeeLandingCss = readFileSync(resolve(productDir, 'chronobee-landing.css'), 'utf8')
 
 describe('buildQnotoLanding', () => {
   it('does not pay for Chrono Bee–only stylesheet', () => {
@@ -20,6 +20,23 @@ describe('buildQnotoLanding', () => {
     expect(html).toContain('/styles/product/product-chrome.css')
     expect(html).toContain('/styles/product/qnoto-landing.css')
     expect(html).not.toContain('chronobee-landing.css')
+  })
+
+  it('hero h1 type lives in shared chrome so Qnoto is not UA serif', () => {
+    expect(productChromeCss).toMatch(
+      /\.cb-hero h1\s*\{[^}]*font-family:\s*var\(--font-sans\)/
+    )
+    expect(productChromeCss).toMatch(
+      /\.cb-hero h1\s*\{[^}]*font-size:\s*var\(--fs-display-m\)/
+    )
+    expect(productChromeCss).toMatch(
+      /\.cb-hero h1\s*\{[^}]*white-space:\s*nowrap/
+    )
+    expect(productChromeCss).toMatch(
+      /@media \(max-width: 639\.98px\)[\s\S]*\.cb-hero h1\s*\{[^}]*font-size:\s*clamp\(1\.15rem/
+    )
+    expect(chronobeeLandingCss).not.toMatch(/\.cb-hero h1\b/)
+    expect(qnotoLandingCss).not.toMatch(/\.cb-hero h1\b/)
   })
 
   it('zh-CN landing uses Qnoto brand and unprefixed /qnoto path', () => {

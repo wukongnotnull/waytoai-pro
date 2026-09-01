@@ -58,4 +58,18 @@ describe('build-time rewrite to hashed URLs', () => {
     const html = productCssLinks(['product-base'])
     expect(() => rewriteProductCssHrefs(html, new Map())).toThrow(/no build output/)
   })
+
+  it('rewrites locale font stylesheet hrefs the same way', () => {
+    const html =
+      '<link href="/styles/fonts/fonts-sc.css" rel="stylesheet">' +
+      '<link href="/styles/fonts/fonts-tc.css" rel="stylesheet">'
+    const fontHashed = new Map([
+      ['fonts-sc', '/assets/fonts-sc-abc12345.css'],
+      ['fonts-tc', '/assets/fonts-tc-abc12345.css'],
+    ])
+    const out = rewriteProductCssHrefs(html, fontHashed)
+    expect(out).toContain('href="/assets/fonts-sc-abc12345.css"')
+    expect(out).toContain('href="/assets/fonts-tc-abc12345.css"')
+    expect(out).not.toContain('/styles/fonts/')
+  })
 })

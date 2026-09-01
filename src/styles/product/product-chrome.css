@@ -79,6 +79,17 @@ body.cb-landing .doc-product {
   color: var(--accent-strong);
 }
 
+.cb-hero h1 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-display-m);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--text);
+  white-space: nowrap;
+}
+
 .cb-actions {
   display: flex;
   flex-wrap: wrap;
@@ -376,6 +387,10 @@ body.cb-landing .doc-product {
    响应式 — 只做布局重排
    ============================================ */
 @media (max-width: 639.98px) {
+  .cb-hero h1 {
+    font-size: clamp(1.15rem, 5vw, var(--fs-display-m));
+  }
+
   .cb-faq details p {
     font-size: clamp(0.85rem, 3.2vw, var(--fs-para-xs));
   }

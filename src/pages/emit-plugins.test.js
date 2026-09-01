@@ -72,8 +72,14 @@ describe('emit gate', () => {
     expect(html).toContain('href="/assets/product-base-deadbeef.css"')
     expect(html).toContain('href="/assets/product-chrome-deadbeef.css"')
     expect(html).toContain('href="/assets/qnoto-landing-deadbeef.css"')
+    expect(html).toContain('href="/assets/fonts-sc-deadbeef.css"')
     expect(html).not.toContain('chronobee-landing')
     expect(html).not.toContain('/styles/product/')
+    expect(html).not.toContain('/styles/fonts/')
+    const tw = readFileSync(join(out, 'zh-TW/qnoto/index.html'), 'utf8')
+    expect(tw).toContain('href="/assets/fonts-tc-deadbeef.css"')
+    expect(tw).not.toContain('fonts-sc-')
+    expect(tw).not.toContain('/styles/fonts/')
   })
 
   it('emits every registered page on a real build', () => {

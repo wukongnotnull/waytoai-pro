@@ -72,17 +72,6 @@
   outline-offset: var(--focus-offset);
 }
 
-.cb-hero h1 {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: var(--fs-display-m);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-tight);
-  letter-spacing: var(--ls-tight);
-  color: var(--text);
-  white-space: nowrap;
-}
-
 /* ============================================
    Day Tape — 一天拆成片段
    ============================================ */
@@ -240,8 +229,3 @@
   .cb-seg:nth-child(7) { animation-delay: 0.47s; }
 }
 
-@media (max-width: 639.98px) {
-  .cb-hero h1 {
-    font-size: clamp(1.15rem, 5vw, var(--fs-display-m));
-  }
-}

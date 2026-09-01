@@ -223,6 +223,9 @@ if (existsSync(voleHtml)) {
 }
 
 const FONT_CDN = /fonts\.googleapis\.com|fonts\.gstatic\.com/
+const HASHED_FONTS_SC = /href="[^"]*fonts-sc-[^"]+\.css"/
+const HASHED_FONTS_TC = /href="[^"]*fonts-tc-[^"]+\.css"/
+const HASHED_CHRONOBEE_LANDING = /chronobee-landing-[^"]+\.css/
 for (const file of requiredPageFiles) {
   const full = resolve(dist, file)
   if (!existsSync(full)) continue
@@ -231,12 +234,23 @@ for (const file of requiredPageFiles) {
     console.error(`${file} still links a font CDN`)
     failed = true
   }
-}
-const qnotoHtml = resolve(dist, 'qnoto/index.html')
-if (existsSync(qnotoHtml)) {
-  const html = readFileSync(qnotoHtml, 'utf8')
-  if (/chronobee-landing-[^"]+\.css/.test(html)) {
-    console.error('qnoto/index.html still loads chronobee-landing CSS')
+  // vole-macos is a meta-refresh stub; it does not load site chrome.
+  if (file.includes('vole-macos')) continue
+  if (file.startsWith('zh-TW/')) {
+    if (!HASHED_FONTS_TC.test(html)) {
+      console.error(`${file} missing hashed fonts-tc stylesheet`)
+      failed = true
+    }
+    if (HASHED_FONTS_SC.test(html)) {
+      console.error(`${file} must not load fonts-sc`)
+      failed = true
+    }
+  } else if (!HASHED_FONTS_SC.test(html)) {
+    console.error(`${file} missing hashed fonts-sc stylesheet`)
+    failed = true
+  }
+  if (/(^|\/)qnoto\//.test(file) && HASHED_CHRONOBEE_LANDING.test(html)) {
+    console.error(`${file} still loads chronobee-landing CSS`)
     failed = true
   }
 }
