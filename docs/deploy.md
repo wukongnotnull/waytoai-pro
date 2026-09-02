@@ -62,8 +62,14 @@ sudo ufw enable   # 仅在尚未启用时执行
 > `public, max-age=86400`。同文件用 `gzip_vary` / `gzip_types` 补上 css /
 > JS / JSON / SVG / XML（不要再写 `gzip on`：Ubuntu 默认 `nginx.conf` 已有，
 > 重复则 `nginx -t` 失败）。并在 `location /` 与 `location /assets/` 重复写入 `nosniff`、
-> `Referrer-Policy`、HSTS 与 `frame-ancestors 'self'`（nginx 的 `add_header`
-> 不跨层继承）。仓库改了不等于线上改了（§1.2 就是这么翻的车），
+> `Referrer-Policy`、HSTS、`Permissions-Policy`（关掉 camera / geolocation /
+> microphone / payment / usb / interest-cohort / browsing-topics 等本站不用的
+> 能力；保留 clipboard-write，灵感绘与 Vole 的复制按钮要用）与这条 CSP：
+> `frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; worker-src 'none'; media-src 'none'`
+> （nginx 的 `add_header` 不跨层继承）。`script-src` / `style-src` /
+> `default-src` 故意不写：产品页有内联 `<script>`，页脚、会员弹窗和
+> design-system 有 `style="…"`，收紧它们需要 nonce 或 hash 改造。
+> 仓库改了不等于线上改了（§1.2 就是这么翻的车），
 > 跑完下面这套命令才生效。
 
 ```bash
@@ -294,7 +300,7 @@ URL 清单直接从线上 `sitemap.xml` 读取（它由 `src/seo/sitemap.js` 在
 6. [x] 打开站点与 `/design-system.html` 确认页面
 7. [x] 域名 `waytoai.cn` / `www` 已绑 HTTPS
 8. [ ] GitHub Secret `SSH_KNOWN_HOSTS` 已配置（[§2.3](#23-服务器主机公钥放到-github-secretsssh_known_hosts)）——**未配置则 Deploy 必失败**
-9. [x] 线上 vhost 已与 `deploy/nginx/waytoai-pro.conf` 对齐（[§1.1](#11-安装--重装-nginx-配置)）——2026-09-01 重装：去掉重复的 `gzip on`（Ubuntu `nginx.conf` 已有），保留 `gzip_vary` / `gzip_types`，并装上缓存策略与安全头
+9. [x] 线上 vhost 已与当时的仓库副本对齐（[§1.1](#11-安装--重装-nginx-配置)）——2026-09-01 重装：去掉重复的 `gzip on`（Ubuntu `nginx.conf` 已有），保留 `gzip_vary` / `gzip_types`，并装上缓存策略与 `nosniff` / Referrer-Policy / HSTS / `frame-ancestors`。`Permissions-Policy` 与更完整的 CSP 只在仓库里，下一次 §1.1 才会装上线上
 10. [x] `npm run smoke:deploy` 全绿
 
 ---

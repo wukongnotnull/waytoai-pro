@@ -1,0 +1,248 @@
+import { readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { describe, expect, it } from 'vitest'
+import { buildChronoBeeLanding } from './pages/chronobee/build-landing.js'
+import { buildImageInspirerLanding } from './pages/image-inspirer/build-landing.js'
+import { buildQnotoLanding } from './pages/qnoto/build-landing.js'
+import { buildVoleLanding } from './pages/vole/build-landing.js'
+import { buildWukongCodeLanding } from './pages/wukong-code/build-landing.js'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const read = (rel) => readFileSync(resolve(root, rel), 'utf8')
+
+const vhost = read('deploy/nginx/waytoai-pro.conf')
+const deployDoc = read('docs/deploy.md')
+
+/** Features this static marketing site never needs. clipboard-write is omitted
+ *  on purpose: Image Inspirer and Vole copy install commands with the Clipboard
+ *  API. */
+export const DENIED_PERMISSIONS = [
+  'accelerometer',
+  'ambient-light-sensor',
+  'autoplay',
+  'bluetooth',
+  'browsing-topics',
+  'camera',
+  'clipboard-read',
+  'display-capture',
+  'encrypted-media',
+  'fullscreen',
+  'geolocation',
+  'gyroscope',
+  'hid',
+  'identity-credentials-get',
+  'idle-detection',
+  'interest-cohort',
+  'magnetometer',
+  'microphone',
+  'midi',
+  'payment',
+  'picture-in-picture',
+  'publickey-credentials-create',
+  'publickey-credentials-get',
+  'screen-wake-lock',
+  'serial',
+  'sync-xhr',
+  'usb',
+  'web-share',
+  'window-management',
+  'xr-spatial-tracking',
+]
+
+export const PERMISSIONS_POLICY = DENIED_PERMISSIONS.map((name) => `${name}=()`).join(', ')
+
+/** Directives that do not require a nonce/hash refactor of inline scripts or
+ *  style attributes. script-src / style-src / default-src stay unset. */
+export const CSP_DIRECTIVES = {
+  'frame-ancestors': "'self'",
+  'object-src': "'none'",
+  'base-uri': "'self'",
+  'form-action': "'self'",
+  'img-src': "'self' data:",
+  'font-src': "'self'",
+  'connect-src': "'self'",
+  'frame-src': "'none'",
+  'worker-src': "'none'",
+  'media-src': "'none'",
+}
+
+function braceBlock(source, openAt) {
+  let depth = 0
+  for (let i = openAt; i < source.length; i += 1) {
+    if (source[i] === '{') depth += 1
+    else if (source[i] === '}') {
+      depth -= 1
+      if (depth === 0) return source.slice(openAt + 1, i)
+    }
+  }
+  throw new Error('unclosed nginx block')
+}
+
+/** The :443 apex vhost — not the :80 redirect server, which also has location /. */
+function apexHttpsServer(conf) {
+  const nameAt = conf.indexOf('server_name waytoai.cn;')
+  if (nameAt < 0) throw new Error('apex server_name waytoai.cn not found')
+  const start = conf.lastIndexOf('server {', nameAt)
+  if (start < 0) throw new Error('apex server block not found')
+  return braceBlock(conf, conf.indexOf('{', start))
+}
+
+function locationBlock(conf, prefix) {
+  const server = apexHttpsServer(conf)
+  const start = server.search(new RegExp(`location ${prefix.replace('/', '\\/')} \\{`))
+  if (start < 0) throw new Error(`location ${prefix} not found on the apex vhost`)
+  return braceBlock(server, server.indexOf('{', start))
+}
+
+function addHeaders(block) {
+  const headers = {}
+  const quoted = [...block.matchAll(/add_header\s+(\S+)\s+"([^"]*)"\s*;/g)]
+  for (const match of quoted) headers[match[1]] = match[2]
+  const bare = [...block.matchAll(/add_header\s+(\S+)\s+([^\s";]+)\s*;/g)]
+  for (const match of bare) {
+    if (!(match[1] in headers)) headers[match[1]] = match[2]
+  }
+  return headers
+}
+
+function parseCsp(value) {
+  const directives = {}
+  for (const part of value.split(';')) {
+    const trimmed = part.trim()
+    if (!trimmed) continue
+    const [name, ...rest] = trimmed.split(/\s+/)
+    directives[name] = rest.join(' ')
+  }
+  return directives
+}
+
+function securityHeaders(prefix) {
+  return addHeaders(locationBlock(vhost, prefix))
+}
+
+const FIRST_PARTY_URL = /^(?:\/|https:\/\/waytoai\.cn\/|[\w./-]+$)/
+const EXTERNAL_HOST = /https?:\/\/(?!waytoai\.cn(?:\/|"|'|$))[^"' \s]+/i
+
+function executableScripts(html) {
+  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter((match) => {
+    const attrs = match[1]
+    const type = attrs.match(/\btype\s*=\s*["']([^"']+)["']/i)?.[1]
+    return !type || /^(?:module|text\/javascript|application\/javascript)$/i.test(type)
+  })
+}
+
+function stylesheetHrefs(html) {
+  return [...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map((match) => {
+    const href = match[0].match(/\bhref=["']([^"']+)["']/i)?.[1]
+    if (!href) throw new Error(`stylesheet without href: ${match[0]}`)
+    return href
+  })
+}
+
+function scriptSrcs(html) {
+  return executableScripts(html)
+    .map((match) => match[1].match(/\bsrc=["']([^"']+)["']/i)?.[1])
+    .filter(Boolean)
+}
+
+describe('nginx security headers on location / and /assets/', () => {
+  const htmlHeaders = securityHeaders('/')
+  const assetHeaders = securityHeaders('/assets/')
+
+  it('keeps the headers shipped with deploy hardening', () => {
+    for (const headers of [htmlHeaders, assetHeaders]) {
+      expect(headers['X-Content-Type-Options']).toBe('nosniff')
+      expect(headers['Referrer-Policy']).toBe('strict-origin-when-cross-origin')
+      expect(headers['Strict-Transport-Security']).toBe(
+        'max-age=31536000; includeSubDomains',
+      )
+    }
+  })
+
+  it('sets the same Permissions-Policy on both locations', () => {
+    expect(htmlHeaders['Permissions-Policy']).toBe(PERMISSIONS_POLICY)
+    expect(assetHeaders['Permissions-Policy']).toBe(PERMISSIONS_POLICY)
+    expect(PERMISSIONS_POLICY).toContain('camera=()')
+    expect(PERMISSIONS_POLICY).toContain('geolocation=()')
+    expect(PERMISSIONS_POLICY).toContain('microphone=()')
+    expect(PERMISSIONS_POLICY).toContain('payment=()')
+    expect(PERMISSIONS_POLICY).toContain('usb=()')
+    expect(PERMISSIONS_POLICY).toContain('interest-cohort=()')
+    expect(PERMISSIONS_POLICY).toContain('browsing-topics=()')
+    expect(PERMISSIONS_POLICY).not.toContain('clipboard-write')
+  })
+
+  it('strengthens CSP without default-src or script/style hashes', () => {
+    for (const headers of [htmlHeaders, assetHeaders]) {
+      const csp = parseCsp(headers['Content-Security-Policy'] ?? '')
+      for (const [name, value] of Object.entries(CSP_DIRECTIVES)) {
+        expect(csp[name], name).toBe(value)
+      }
+      expect(csp['default-src']).toBeUndefined()
+      expect(csp['script-src']).toBeUndefined()
+      expect(csp['style-src']).toBeUndefined()
+    }
+  })
+})
+
+describe('docs/deploy.md §1.1 lists the headers the next apply must install', () => {
+  it('names Permissions-Policy and the extra CSP directives', () => {
+    expect(deployDoc).toContain('Permissions-Policy')
+    expect(deployDoc).toContain("object-src 'none'")
+    expect(deployDoc).toContain("img-src 'self' data:")
+    expect(deployDoc).toContain("font-src 'self'")
+    expect(deployDoc).toContain("base-uri 'self'")
+    expect(deployDoc).toContain("form-action 'self'")
+  })
+})
+
+describe('measured page markup stays compatible with the CSP we can ship', () => {
+  const pages = {
+    home: read('src/index.html'),
+    designSystem: read('src/design-system.html'),
+    imageInspirer: buildImageInspirerLanding('zh-CN'),
+    vole: buildVoleLanding('zh-CN'),
+    chronobee: buildChronoBeeLanding('zh-CN'),
+    qnoto: buildQnotoLanding('zh-CN'),
+    wukongCode: buildWukongCodeLanding('zh-CN'),
+  }
+
+  it('loads stylesheets and classic scripts from first-party URLs only', () => {
+    for (const [name, html] of Object.entries(pages)) {
+      for (const href of stylesheetHrefs(html)) {
+        expect(href, `${name} stylesheet ${href}`).toMatch(FIRST_PARTY_URL)
+        expect(href, `${name} stylesheet ${href}`).not.toMatch(EXTERNAL_HOST)
+      }
+      for (const src of scriptSrcs(html)) {
+        expect(src, `${name} script ${src}`).toMatch(FIRST_PARTY_URL)
+        expect(src, `${name} script ${src}`).not.toMatch(EXTERNAL_HOST)
+      }
+    }
+  })
+
+  it('still uses inline executable scripts and style attributes', () => {
+    const inlinePages = ['imageInspirer', 'vole', 'chronobee', 'qnoto', 'wukongCode']
+    for (const name of inlinePages) {
+      const inline = executableScripts(pages[name]).filter(
+        (match) => !/\bsrc=/.test(match[1]) && match[2].trim().length > 0,
+      )
+      expect(inline.length, name).toBeGreaterThan(0)
+    }
+    expect(pages.home).not.toMatch(/<script(?![^>]*src=)[^>]*>/)
+    expect(buildImageInspirerLanding('zh-CN') + buildVoleLanding('zh-CN')).toContain(
+      'navigator.clipboard',
+    )
+    expect(read('src/components/footer.js')).toContain('style="margin-top: 12px;"')
+    expect(read('src/i18n/zh-CN/home.js')).toContain('style="color: #0071e3;')
+    expect(read('src/pages/design-system.js')).toMatch(/style="/)
+  })
+
+  it('keeps WeChat QR images and Bootstrap hooks on first-party markup', () => {
+    expect(read('src/components/footer.js')).toContain('src="/image/gzh.webp"')
+    expect(read('src/i18n/zh-CN/home.js')).toContain('src="/image/qywx.webp"')
+    expect(read('src/components/navbar.js')).toContain('data-bs-toggle="collapse"')
+    expect(read('src/components/navbar.js')).toContain('data-bs-toggle="dropdown"')
+    expect(read('src/components/footer.js')).toContain('data-bs-toggle="modal"')
+  })
+})
