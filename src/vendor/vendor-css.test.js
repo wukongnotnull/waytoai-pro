@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { compile } from 'sass'
 import { describe, expect, it } from 'vitest'
 
 const srcDir = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -54,6 +55,15 @@ describe('vendor.css', () => {
   it('resolves Bootstrap from package.json rather than a URL', () => {
     expect(JSON.parse(read('../package.json')).dependencies).toHaveProperty('bootstrap')
     expect(css).not.toMatch(/https?:\/\//)
+  })
+
+  it('compiles collapse hide rules so the hamburger can close the menu', () => {
+    const { css: compiled } = compile(resolve(srcDir, 'vendor/bootstrap-used.scss'), {
+      loadPaths: [resolve(srcDir, '../node_modules')],
+    })
+    expect(compiled).toMatch(/\.collapse:not\(\.show\)\s*\{\s*display:\s*none/)
+    expect(compiled).toContain('.navbar-expand-lg')
+    expect(compiled).toContain('.navbar-toggler')
   })
 })
 

@@ -22,7 +22,7 @@ export const wukongCodeLanding = {
     title: 'Make coding agents work like engineers',
     lead: 'A software development methodology for coding agents.',
     detail:
-      'From discovery and design through TDD, code review, and final verification, AI does more than generate code—it completes reliable software engineering work.',
+      'Discovery, design, TDD, review, verification. Beyond generating code, finish the engineering.',
     trust: '26 top-level skills · 10 development environments · zero core dependencies · MIT licensed',
   },
   pipeline: {
@@ -85,36 +85,35 @@ export const wukongCodeLanding = {
       'The bug is not located, so every change is a guess.',
       'The agent declares success before the tests run.',
     ],
-    close:
-      'Wukong Code gives coding agents the missing engineering process, so every implementation is grounded in design, tests, and verification.',
+    close: 'The missing engineering process: design, tests, verification.',
   },
   capabilities: {
     kicker: 'Core capabilities',
-    title: 'Make reliable software engineering the default',
+    title: 'Reliable engineering, by default',
     items: [
       {
         title: 'Design before coding',
-        body: 'Clarify the goal, compare approaches, and obtain approval before implementation.',
+        body: 'Clarify the goal, compare approaches, then start.',
       },
       {
         title: 'Real test-driven development',
-        body: 'Follow RED–GREEN–REFACTOR: observe the failure, then write the smallest implementation.',
+        body: 'See the failure first, then write the smallest implementation.',
       },
       {
         title: 'Systematic debugging',
-        body: 'Reproduce the issue, gather evidence, and trace the root cause before proposing a fix.',
+        body: 'Reproduce, gather evidence, find the root cause, then fix.',
       },
       {
         title: 'Review throughout',
-        body: 'Continuously check requirement fit and code quality before drift becomes rework.',
+        body: 'Keep checking requirement fit and code quality.',
       },
       {
         title: 'Verify before declaring done',
-        body: 'Without fresh test, build, or reproduction results, a judgment is not a conclusion.',
+        body: 'Without fresh tests or builds, it is not done.',
       },
       {
         title: 'Triggered by the task',
-        body: 'Skills select the right workflow from context without repeated magic phrases.',
+        body: 'Skills pick the workflow from context. No repeated prompts.',
       },
     ],
   },
@@ -122,7 +121,7 @@ export const wukongCodeLanding = {
     kicker: 'Delivery evidence',
     checksAria: 'Verification checklist',
     title: 'From idea to reliable delivery',
-    lead: 'Simple tasks stay simple. Complex tasks get the engineering constraints they need.',
+    lead: 'Simple tasks stay simple. Complex tasks get constraints.',
     command: '$ wukong run --task feature',
     lines: [
       'discovery ............. ✓',
@@ -143,8 +142,8 @@ export const wukongCodeLanding = {
   },
   productDesign: {
     kicker: 'Product design',
-    title: 'Product Design belongs in the same workflow',
-    lead: 'Move from research, UX audits, and visual exploration to frontend implementation and Design QA.',
+    title: 'Product Design, same workflow',
+    lead: 'From research, audits, and visual exploration to implementation and Design QA.',
     stages: [
       { label: 'VISUAL EXPLORE', title: 'Choose a direction' },
       { label: 'BUILD', title: 'Implement the real interface' },
@@ -199,8 +198,8 @@ export const wukongCodeLanding = {
   },
   environments: {
     kicker: 'Environments',
-    title: 'Use it in the environments you already know',
-    lead: 'Zero core dependencies. It does not install tools for your project or overwrite repository commands.',
+    title: 'Use it where you already work',
+    lead: 'Zero core dependencies. No extra tools. No overwritten commands.',
     items: [
       'Antigravity',
       'Claude Code',
@@ -216,11 +215,9 @@ export const wukongCodeLanding = {
   },
   close: {
     kicker: 'Next step',
-    title:
-      'Code can be generated quickly. Engineering quality cannot depend on luck.',
-    lead: 'Let agents do the right work at the right time, and keep your judgment at the key decision points.',
-    statement:
-      'Wukong Code helps AI produce more than code—it produces delivery you can trust.',
+    title: 'Code can be fast. Quality cannot depend on luck.',
+    lead: 'Let agents do the right work at the right time.',
+    statement: 'More than code—delivery you can trust.',
   },
   footer: {
     backHome: 'Back to WayToAI',

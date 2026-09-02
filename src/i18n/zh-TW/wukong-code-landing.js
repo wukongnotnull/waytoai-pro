@@ -21,8 +21,7 @@ export const wukongCodeLanding = {
     eyebrow: 'Wukong Code',
     title: '讓程式設計智能體像工程師一樣工作',
     lead: '面向程式設計智能體的軟體開發方法論。',
-    detail:
-      '從需求探索、設計規劃到TDD、程式碼審查與最終驗證，讓AI不只會生成程式碼，更能完成可靠的軟體工程。',
+    detail: '需求、設計、TDD、審查、驗證。生成程式碼之外，把工程做完。',
     trust: '26個頂層技能 · 10種開發環境 · 核心零依賴 · MIT開源',
   },
   pipeline: {
@@ -85,36 +84,35 @@ export const wukongCodeLanding = {
       'Bug沒有定位，修改全靠猜測。',
       '測試還沒執行，智能體已經宣布完成。',
     ],
-    close:
-      'Wukong Code為程式設計智能體補上缺失的工程流程，讓每一次實作都有設計、測試與驗證依據。',
+    close: '補上缺失的工程流程：設計、測試、驗證。',
   },
   capabilities: {
     kicker: '核心能力',
-    title: '把可靠的軟體工程變成預設工作方式',
+    title: '可靠工程，成為預設',
     items: [
       {
         title: '先設計，再編碼',
-        body: '先釐清目標、比較方案並取得確認，減少方向錯誤帶來的返工。',
+        body: '先釐清目標、比較方案，再動手。',
       },
       {
         title: '真正的測試驅動開發',
-        body: '遵循RED–GREEN–REFACTOR，先看到失敗，再完成最小實作。',
+        body: '先看到失敗，再寫最小實作。',
       },
       {
         title: '系統化除錯',
-        body: '先重現問題、收集證據、追蹤根因，再提出修復方案。',
+        body: '先重現、取證、找根因，再修。',
       },
       {
         title: '全程審查',
-        body: '持續檢查需求符合度與程式碼品質，及時發現實作偏差。',
+        body: '持續核對需求與程式碼品質。',
       },
       {
         title: '驗證後再宣布完成',
-        body: '沒有最新的測試、建置或重現結果，就不把判斷當成結論。',
+        body: '沒有最新測試或建置，就不算完成。',
       },
       {
         title: '按任務自動觸發',
-        body: '不必反覆輸入特殊提示詞，技能會根據上下文選擇合適的工作流程。',
+        body: '按上下文選工作流程，不用反覆提示。',
       },
     ],
   },
@@ -122,7 +120,7 @@ export const wukongCodeLanding = {
     kicker: '交付證據',
     checksAria: '驗證清單',
     title: '從想法到可靠交付',
-    lead: '簡單任務保持簡單，複雜任務獲得足夠的工程約束。',
+    lead: '簡單任務保持簡單，複雜任務加上約束。',
     command: '$ wukong run --task feature',
     lines: [
       '需求探索 ........ ✓',
@@ -143,8 +141,8 @@ export const wukongCodeLanding = {
   },
   productDesign: {
     kicker: '產品設計',
-    title: 'Product Design，也在同一條工作流程裡',
-    lead: '從產品研究、體驗稽核和視覺探索，到URL或視覺稿轉前端，再到Design QA。',
+    title: '產品設計，同一條工作流程',
+    lead: '從研究、稽核、視覺探索，到實作與Design QA。',
     stages: [
       { label: 'VISUAL EXPLORE', title: '選擇設計方向' },
       { label: 'BUILD', title: '實作真實介面' },
@@ -199,8 +197,8 @@ export const wukongCodeLanding = {
   },
   environments: {
     kicker: '支援環境',
-    title: '在你熟悉的環境中使用',
-    lead: '核心零依賴，不替專案安裝工具，不覆蓋儲存庫既有指令。',
+    title: '在熟悉的環境裡用',
+    lead: '核心零依賴。不替專案裝工具，不覆蓋既有指令。',
     items: [
       'Antigravity',
       'Claude Code',
@@ -216,10 +214,9 @@ export const wukongCodeLanding = {
   },
   close: {
     kicker: '下一步',
-    title: '程式碼可以快速生成，工程品質不能依靠運氣',
-    lead: '讓智能體在正確的時間做正確的事，讓你的判斷出現在關鍵節點。',
-    statement:
-      'Wukong Code，讓AI生成的不只是程式碼，而是更值得信任的交付。',
+    title: '程式碼可以快，品質不能靠運氣',
+    lead: '讓智能體在對的時間做對的事。',
+    statement: '生成的不只是程式碼，是可信任的交付。',
   },
   footer: {
     backHome: '返回首頁',
