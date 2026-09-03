@@ -1,32 +1,18 @@
-import { escapeAttr, escapeHtml } from '../../components/html.js'
-import { fontLinksHtml } from '../../i18n/fonts.js'
+import { escapeHtml } from '../../components/html.js'
 import { getChronoBeeMessages } from '../../i18n/get-chronobee-messages.js'
-import { DEFAULT_LOCALE, htmlLang } from '../../i18n/locales.js'
+import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
 import { buildWebPageLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
+import { renderDocument } from '../document.js'
 import { renderChronoBeeTopbar, renderDocFooter } from './chrome.js'
-import { productCssLinks } from '../../styles/product-css.js'
 import { ogImageUrl } from '../../seo/og-image.js'
 
 /** articleHtml comes from locale catalogs (trusted); structural parity is asserted in tests. */
-export function buildChronoBeeSupport(locale = DEFAULT_LOCALE) {
-  const { chronobeeSupport: t, common } = getChronoBeeMessages(locale)
-  const lang = htmlLang(locale)
+export function chronobeeSupportSeo(locale = DEFAULT_LOCALE) {
+  const { chronobeeSupport: t } = getChronoBeeMessages(locale)
   const path = '/chronobee/support/'
-  const topbar = renderChronoBeeTopbar({
-    locale,
-    page: path,
-    brandHomeLabel: t.brandHomeLabel,
-    productLabel: t.productLabel,
-    langSwitcher: common.langSwitcher,
-  })
-  const footer = renderDocFooter({
-    locale,
-    labels: t.footer,
-    tagline: t.footerTag,
-  })
-  const seo = renderSeoHead({
+  return renderSeoHead({
     locale,
     path,
     title: t.meta.title,
@@ -40,20 +26,27 @@ export function buildChronoBeeSupport(locale = DEFAULT_LOCALE) {
     }),
     extraHead: SEO_VERIFICATION_COMMENT,
   })
+}
 
-  return `<!DOCTYPE html>
-<html lang="${escapeAttr(lang)}">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
-  ${seo}
-  ${fontLinksHtml(locale)}
-  ${productCssLinks(['product-base'])}
-</head>
-<body class="cb-page">
-  ${topbar}
+export function renderChronoBeeSupportBody(locale = DEFAULT_LOCALE) {
+  const { chronobeeSupport: t, common } = getChronoBeeMessages(locale)
+  const path = '/chronobee/support/'
+  const topbar = renderChronoBeeTopbar({
+    locale,
+    page: path,
+    brandHomeLabel: t.brandHomeLabel,
+    productLabel: t.productLabel,
+    langSwitcher: common.langSwitcher,
+  })
+  const footer = renderDocFooter({
+    locale,
+    labels: t.footer,
+    tagline: t.footerTag,
+  })
+
+  return {
+    bodyClass: 'cb-page',
+    html: `${topbar}
 
   <main class="doc-shell">
     <header class="doc-header">
@@ -70,8 +63,17 @@ export function buildChronoBeeSupport(locale = DEFAULT_LOCALE) {
     </article>
 
     ${footer}
-  </main>
-</body>
-</html>
-`
+  </main>`,
+  }
+}
+
+export function buildChronoBeeSupport(locale = DEFAULT_LOCALE) {
+  const { bodyClass, html } = renderChronoBeeSupportBody(locale)
+  return renderDocument({
+    locale,
+    seo: chronobeeSupportSeo(locale),
+    cssNames: ['product-base'],
+    bodyClass,
+    body: html,
+  })
 }

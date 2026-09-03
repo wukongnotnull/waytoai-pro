@@ -1,21 +1,42 @@
 import { escapeAttr, escapeHtml } from '../../components/html.js'
-import { fontLinksHtml } from '../../i18n/fonts.js'
 import { getChronoBeeMessages } from '../../i18n/get-chronobee-messages.js'
-import { htmlLang } from '../../i18n/locales.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
 import { buildFaqPageLd, buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
+import { renderDocument } from '../document.js'
 import { renderChronoBeeFooter, renderChronoBeeTopbar } from './chrome.js'
-import { productCssLinks } from '../../styles/product-css.js'
 import { ogImageUrl } from '../../seo/og-image.js'
 
 const SEG_CLASSES = ['cb-seg-a', 'cb-seg-b', 'cb-seg-c', 'cb-seg-d', 'cb-seg-b', 'cb-seg-e', 'cb-seg-c']
 const CHRONOBEE_APP_STORE_HREF = 'https://apps.apple.com/us/app/chrono-bee/id6798507431'
 
-export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
+export function chronobeeSeo(locale = DEFAULT_LOCALE) {
+  const { chronobeeLanding: t } = getChronoBeeMessages(locale)
+  const path = '/chronobee/'
+  return renderSeoHead({
+    locale,
+    path,
+    title: t.meta.title,
+    description: t.meta.description,
+    ogImage: ogImageUrl('chronobee'),
+    jsonLd: [
+      buildSoftwareApplicationLd({
+        locale,
+        path,
+        description: t.meta.description,
+        name: 'Chrono Bee',
+        applicationCategory: 'LifestyleApplication',
+        operatingSystem: 'iOS, iPadOS, macOS',
+      }),
+      buildFaqPageLd(t.faq.items),
+    ],
+    extraHead: SEO_VERIFICATION_COMMENT,
+  })
+}
+
+export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
   const { chronobeeLanding: t, common } = getChronoBeeMessages(locale)
-  const lang = htmlLang(locale)
 
   const segs = t.daytapeSegs
     .map(
@@ -80,40 +101,9 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
     tagline: t.footer.tagline,
   })
 
-  const path = '/chronobee/'
-  const seo = renderSeoHead({
-    locale,
-    path,
-    title: t.meta.title,
-    description: t.meta.description,
-    ogImage: ogImageUrl('chronobee'),
-    jsonLd: [
-      buildSoftwareApplicationLd({
-        locale,
-        path,
-        description: t.meta.description,
-        name: 'Chrono Bee',
-        applicationCategory: 'LifestyleApplication',
-        operatingSystem: 'iOS, iPadOS, macOS',
-      }),
-      buildFaqPageLd(t.faq.items),
-    ],
-    extraHead: SEO_VERIFICATION_COMMENT,
-  })
-
-  return `<!DOCTYPE html>
-<html lang="${escapeAttr(lang)}">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
-  ${seo}
-  ${fontLinksHtml(locale)}
-  ${productCssLinks(['product-base', 'product-chrome', 'chronobee-landing'])}
-</head>
-<body class="cb-landing">
-  ${topbar}
+  return {
+    bodyClass: 'cb-landing',
+    html: `${topbar}
 
   <main>
     <section class="cb-hero" id="top" aria-labelledby="cb-brand">
@@ -263,8 +253,17 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
   root.addEventListener('focusout', play);
   play();
 })();
-  </script>
-</body>
-</html>
-`
+  </script>`,
+  }
+}
+
+export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
+  const { bodyClass, html } = renderChronoBeeBody(locale)
+  return renderDocument({
+    locale,
+    seo: chronobeeSeo(locale),
+    cssNames: ['product-base', 'product-chrome', 'chronobee-landing'],
+    bodyClass,
+    body: html,
+  })
 }

@@ -1,13 +1,12 @@
 import { escapeAttr, escapeHtml } from '../../components/html.js'
-import { fontLinksHtml } from '../../i18n/fonts.js'
 import { getWukongCodeMessages } from '../../i18n/get-wukong-code-messages.js'
-import { DEFAULT_LOCALE, htmlLang } from '../../i18n/locales.js'
+import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
 import { buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
+import { renderDocument } from '../document.js'
 import { renderWukongCodeFooter, renderWukongCodeTopbar } from './chrome.js'
 import { renderWukongCodeInteractionScript } from './interactions.js'
-import { productCssLinks } from '../../styles/product-css.js'
 import { ogImageUrl } from '../../seo/og-image.js'
 
 function renderPipeline(stages, tddStatesAria) {
@@ -81,10 +80,11 @@ function renderDesignPreview(preview, state) {
   <ul class="wc-design-activity">${items}</ul>`
 }
 
-export function buildWukongCodeLanding(locale = DEFAULT_LOCALE) {
-  const { wukongCodeLanding: t, common } = getWukongCodeMessages(locale)
+export function wukongCodeSeo(locale = DEFAULT_LOCALE) {
+  const { wukongCodeLanding: t } = getWukongCodeMessages(locale)
   const path = '/wukong-code/'
-  const seo = renderSeoHead({
+  return `<script>document.documentElement.classList.add('wc-js')</script>
+  ${renderSeoHead({
     locale,
     path,
     title: t.meta.title,
@@ -99,7 +99,11 @@ export function buildWukongCodeLanding(locale = DEFAULT_LOCALE) {
       operatingSystem: 'Cross-platform',
     }),
     extraHead: SEO_VERIFICATION_COMMENT,
-  })
+  })}`
+}
+
+export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
+  const { wukongCodeLanding: t, common } = getWukongCodeMessages(locale)
   const topbar = renderWukongCodeTopbar({
     locale,
     brandHomeLabel: t.brandHomeLabel,
@@ -138,20 +142,9 @@ export function buildWukongCodeLanding(locale = DEFAULT_LOCALE) {
     )
     .join('\n')
 
-  return `<!DOCTYPE html>
-<html lang="${escapeAttr(htmlLang(locale))}">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>document.documentElement.classList.add('wc-js')</script>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
-  ${seo}
-  ${fontLinksHtml(locale)}
-  ${productCssLinks(['product-base', 'wukong-code-landing'])}
-</head>
-<body class="wc-landing theme-light">
-  ${topbar}
+  return {
+    bodyClass: 'wc-landing theme-light',
+    html: `${topbar}
   <main>
     <section class="wc-hero" id="top" aria-label="${escapeAttr(t.productLabel)}">
       <div class="wc-shell">
@@ -276,7 +269,17 @@ export function buildWukongCodeLanding(locale = DEFAULT_LOCALE) {
     </section>
     <div class="wc-shell">${footer}</div>
   </main>
-  <script>${renderWukongCodeInteractionScript()}</script>
-</body>
-</html>`
+  <script>${renderWukongCodeInteractionScript()}</script>`,
+  }
+}
+
+export function buildWukongCodeLanding(locale = DEFAULT_LOCALE) {
+  const { bodyClass, html } = renderWukongCodeBody(locale)
+  return renderDocument({
+    locale,
+    seo: wukongCodeSeo(locale),
+    cssNames: ['product-base', 'wukong-code-landing'],
+    bodyClass,
+    body: html,
+  })
 }

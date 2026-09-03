@@ -1,18 +1,39 @@
 import { escapeAttr, escapeHtml } from '../../components/html.js'
-import { fontLinksHtml } from '../../i18n/fonts.js'
 import { getVoleMessages } from '../../i18n/get-vole-messages.js'
-import { htmlLang } from '../../i18n/locales.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
 import { buildFaqPageLd, buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
+import { renderDocument } from '../document.js'
 import { renderVoleFooter, renderVoleTopbar } from './chrome.js'
-import { productCssLinks } from '../../styles/product-css.js'
 import { ogImageUrl } from '../../seo/og-image.js'
 
-export function buildVoleLanding(locale = DEFAULT_LOCALE) {
+export function voleSeo(locale = DEFAULT_LOCALE) {
+  const { voleLanding: t } = getVoleMessages(locale)
+  const path = '/vole/'
+  return renderSeoHead({
+    locale,
+    path,
+    title: t.meta.title,
+    description: t.meta.description,
+    ogImage: ogImageUrl('vole'),
+    jsonLd: [
+      buildSoftwareApplicationLd({
+        locale,
+        path,
+        description: t.meta.description,
+        name: t.productLabel,
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'macOS',
+      }),
+      buildFaqPageLd(t.faq.items),
+    ],
+    extraHead: SEO_VERIFICATION_COMMENT,
+  })
+}
+
+export function renderVoleBody(locale = DEFAULT_LOCALE) {
   const { voleLanding: t, common } = getVoleMessages(locale)
-  const lang = htmlLang(locale)
 
   const painItems = t.pain.items
     .map(
@@ -99,40 +120,9 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
     tagline: t.footer.tagline,
   })
 
-  const path = '/vole/'
-  const seo = renderSeoHead({
-    locale,
-    path,
-    title: t.meta.title,
-    description: t.meta.description,
-    ogImage: ogImageUrl('vole'),
-    jsonLd: [
-      buildSoftwareApplicationLd({
-        locale,
-        path,
-        description: t.meta.description,
-        name: t.productLabel,
-        applicationCategory: 'UtilitiesApplication',
-        operatingSystem: 'macOS',
-      }),
-      buildFaqPageLd(t.faq.items),
-    ],
-    extraHead: SEO_VERIFICATION_COMMENT,
-  })
-
-  return `<!DOCTYPE html>
-<html lang="${escapeAttr(lang)}">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
-  ${seo}
-  ${fontLinksHtml(locale)}
-  ${productCssLinks(['product-base', 'vole-landing'])}
-</head>
-<body class="vl-landing theme-light">
-  ${topbar}
+  return {
+    bodyClass: 'vl-landing theme-light',
+    html: `${topbar}
 
   <main>
     <section class="vl-hero" id="top" aria-labelledby="vl-brand">
@@ -386,8 +376,17 @@ document.addEventListener('click', (e) => {
   root.addEventListener('focusout', play);
   play();
 })();
-  </script>
-</body>
-</html>
-`
+  </script>`,
+  }
+}
+
+export function buildVoleLanding(locale = DEFAULT_LOCALE) {
+  const { bodyClass, html } = renderVoleBody(locale)
+  return renderDocument({
+    locale,
+    seo: voleSeo(locale),
+    cssNames: ['product-base', 'vole-landing'],
+    bodyClass,
+    body: html,
+  })
 }
