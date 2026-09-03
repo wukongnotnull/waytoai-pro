@@ -169,7 +169,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
       </section>
     </div>
 
-    <section class="cb-pro" id="pro" aria-labelledby="pro-title">
+    <section class="cb-pro theme-dark" id="pro" aria-labelledby="pro-title">
       <div class="cb-shell">
         <p class="cb-kicker">${escapeHtml(t.pro.kicker)}</p>
         <h2 id="pro-title">${escapeHtml(t.pro.title)}</h2>

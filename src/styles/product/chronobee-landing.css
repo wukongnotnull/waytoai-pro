@@ -124,12 +124,12 @@
   max-width: 100%;
 }
 
-/* 色带用原语实色：这是数据可视化语义，不随主题反转 */
-.cb-seg-a { background: var(--swatch-kraft); color: var(--swatch-slate-dark); }
-.cb-seg-b { background: var(--swatch-slate-dark); color: var(--swatch-ivory-light); }
-.cb-seg-c { background: var(--swatch-clay); color: var(--swatch-slate-dark); }
-.cb-seg-d { background: var(--swatch-oat); color: var(--swatch-slate-dark); }
-.cb-seg-e { background: var(--swatch-accent); color: var(--swatch-ivory-light); }
+/* 色带用 L2 tape token：固定色相的数据可视化，不随主题反转 */
+.cb-seg-a { background: var(--tape-kraft); color: var(--tape-ink); }
+.cb-seg-b { background: var(--tape-slate); color: var(--tape-paper); }
+.cb-seg-c { background: var(--tape-clay); color: var(--tape-ink); }
+.cb-seg-d { background: var(--tape-oat); color: var(--tape-ink); }
+.cb-seg-e { background: var(--tape-accent); color: var(--tape-paper); }
 
 .cb-daytape-ticks {
   display: flex;
@@ -145,35 +145,6 @@
    ============================================ */
 .cb-pro {
   padding: var(--section-md) 0;
-
-  /* 深色主题语义（与 product-base.css 的 .theme-dark 一致） */
-  --background: var(--swatch-slate-dark);
-  --surface: var(--swatch-slate-medium);
-  --card: var(--swatch-slate-medium);
-  --surface-hover: var(--swatch-slate-light);
-  --text: var(--swatch-ivory-light);
-  --text-muted: var(--swatch-cloud-light);
-  --border: var(--swatch-ivory-a10);
-  --border-hover: var(--swatch-ivory-a20);
-  --link: var(--swatch-ivory-light);
-  --link-hover: var(--swatch-kraft);
-  --accent: var(--swatch-clay);
-  --accent-strong: var(--swatch-kraft);
-
-  --button-primary-bg: var(--swatch-ivory-light);
-  --button-primary-border: var(--swatch-ivory-light);
-  --button-primary-text: var(--swatch-slate-dark);
-  --button-primary-bg-hover: var(--swatch-ivory-medium);
-  --button-primary-border-hover: var(--swatch-ivory-medium);
-  --button-primary-text-hover: var(--swatch-slate-dark);
-
-  --button-secondary-bg: var(--swatch-transparent);
-  --button-secondary-border: var(--swatch-ivory-light);
-  --button-secondary-text: var(--swatch-ivory-light);
-  --button-secondary-bg-hover: var(--swatch-ivory-light);
-  --button-secondary-border-hover: var(--swatch-ivory-light);
-  --button-secondary-text-hover: var(--swatch-slate-dark);
-
   background: var(--background);
   color: var(--text-muted);
   border-top: var(--border-w) solid var(--border);

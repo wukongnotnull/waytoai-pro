@@ -264,11 +264,11 @@ body.cb-landing .doc-product {
   flex: 1;
 }
 
-.cb-close-tape span:nth-child(1) { background: var(--swatch-kraft); }
-.cb-close-tape span:nth-child(2) { background: var(--swatch-slate-dark); flex: 1.4; }
-.cb-close-tape span:nth-child(3) { background: var(--swatch-clay); }
-.cb-close-tape span:nth-child(4) { background: var(--swatch-accent); flex: 0.8; }
-.cb-close-tape span:nth-child(5) { background: var(--swatch-oat); }
+.cb-close-tape span:nth-child(1) { background: var(--tape-kraft); }
+.cb-close-tape span:nth-child(2) { background: var(--tape-slate); flex: 1.4; }
+.cb-close-tape span:nth-child(3) { background: var(--tape-clay); }
+.cb-close-tape span:nth-child(4) { background: var(--tape-accent); flex: 0.8; }
+.cb-close-tape span:nth-child(5) { background: var(--tape-oat); }
 
 .cb-close h2 {
   margin: 0 auto var(--space-3);

@@ -255,6 +255,21 @@ html[lang="zh-TW"] {
 }
 
 /* ============================================
+   L2 · 品牌色带与产品点缀（固定色相，不随主题反转）
+   ============================================ */
+:root {
+    --tape-kraft: var(--swatch-kraft);
+    --tape-slate: var(--swatch-slate-dark);
+    --tape-slate-muted: var(--swatch-slate-light);
+    --tape-slate-soft: var(--swatch-slate-medium);
+    --tape-clay: var(--swatch-clay);
+    --tape-oat: var(--swatch-oat);
+    --tape-accent: var(--swatch-accent);
+    --tape-ink: var(--swatch-slate-dark);
+    --tape-paper: var(--swatch-ivory-light);
+}
+
+/* ============================================
    L2 · 主题 — 颜色语义
 
    颜色 token 只在主题类里定义，:root 不放颜色。

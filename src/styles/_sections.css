@@ -166,11 +166,11 @@
 }
 
 .navbar .nav-product-item[data-tone="qnoto"] {
-    --nav-product-tone: var(--swatch-slate-dark);
+    --nav-product-tone: var(--tape-ink);
 }
 
 .navbar .nav-product-item[data-tone="inspirer"] {
-    --nav-product-tone: var(--swatch-kraft);
+    --nav-product-tone: var(--tape-kraft);
 }
 
 /* 左侧色条：默认收窄，hover/focus 铺开 */
