@@ -108,9 +108,21 @@ function hasDelete(command) {
 }
 
 describe('official Deploy cannot leave the live site half-updated', () => {
-  it('gives the Deploy job more than 15 minutes for a cold 33MB CJK-font rsync', () => {
+  it('gives CI jobs 15 minutes and Deploy 45 for a cold 33MB CJK-font rsync', () => {
+    expect(jobTimeoutMinutes(namedJob(workflow, 'ci-node20'))).toBe(15)
     expect(jobTimeoutMinutes(namedJob(workflow, 'ci'))).toBe(15)
     expect(jobTimeoutMinutes(namedJob(workflow, 'deploy'))).toBe(45)
+  })
+
+  it('runs npm ci, test, and build on Node 20.19.0 without changing deploy', () => {
+    const node20 = namedJob(workflow, 'ci-node20')
+    expect(node20).toMatch(/node-version:\s*'20\.19\.0'/)
+    expect(node20).toMatch(/run:\s*npm ci/)
+    expect(node20).toMatch(/run:\s*npm test/)
+    expect(node20).toMatch(/run:\s*npm run build/)
+    expect(namedJob(workflow, 'deploy')).not.toMatch(/node-version:\s*'20\.19\.0'/)
+    expect(workflow).toMatch(/^ {4}needs:\s*ci\s*$/m)
+    expect(workflow).not.toMatch(/^ {4}needs:\s*ci-node20\s*$/m)
   })
 
   it('keeps official Deploy host, user, path, and SSH secrets unchanged', () => {

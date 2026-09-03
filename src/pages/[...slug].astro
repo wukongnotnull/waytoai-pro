@@ -4,17 +4,12 @@ import ProductLayout from '../layouts/ProductLayout.astro'
 import { buildHomeSeo } from '../seo/home-seo.js'
 import { buildHomeHtml } from '../site/build-home.js'
 import { getHomeMessages } from '../i18n/get-home-messages.js'
-import { astroStaticPaths, matchPage, pathFromSlug, redirectStubHtml } from '../site/routes.js'
-import { redirectTargetFor } from '../site/registry.js'
-import { renderChronoBeeBody, chronobeeSeo } from '../site/chronobee/build-landing.js'
-import { renderChronoBeePrivacyBody, chronobeePrivacySeo } from '../site/chronobee/build-privacy.js'
-import { renderChronoBeeSupportBody, chronobeeSupportSeo } from '../site/chronobee/build-support.js'
-import { renderQnotoBody, qnotoSeo } from '../site/qnoto/build-landing.js'
-import { renderVoleBody, voleSeo } from '../site/vole/build-landing.js'
-import { renderWukongCodeBody, wukongCodeSeo } from '../site/wukong-code/build-landing.js'
-import { renderImageInspirerBody, imageInspirerSeo } from '../site/image-inspirer/build-landing.js'
+import { astroStaticPaths, matchPage, pathFromSlug } from '../site/routes.js'
+import { redirectTargetFor, redirectStubHtml } from '../site/registry.js'
+import { PRODUCT, assertProductPageCoverage } from '../site/product-pages.js'
 
 export function getStaticPaths() {
+  assertProductPageCoverage()
   return astroStaticPaths()
 }
 
@@ -23,42 +18,8 @@ const hit = matchPage(pathname)
 if (!hit) throw new Error(`no registry page for ${pathname}`)
 const { page, locale } = hit
 
-const PRODUCT = {
-  'chronobee-landing': {
-    seo: chronobeeSeo,
-    body: renderChronoBeeBody,
-    cssNames: ['product-base', 'product-chrome', 'chronobee-landing'],
-  },
-  'chronobee-privacy': {
-    seo: chronobeePrivacySeo,
-    body: renderChronoBeePrivacyBody,
-    cssNames: ['product-base'],
-  },
-  'chronobee-support': {
-    seo: chronobeeSupportSeo,
-    body: renderChronoBeeSupportBody,
-    cssNames: ['product-base'],
-  },
-  'qnoto-landing': {
-    seo: qnotoSeo,
-    body: renderQnotoBody,
-    cssNames: ['product-base', 'product-chrome', 'qnoto-landing'],
-  },
-  'vole-landing': {
-    seo: voleSeo,
-    body: renderVoleBody,
-    cssNames: ['product-base', 'vole-landing'],
-  },
-  'wukong-code-landing': {
-    seo: wukongCodeSeo,
-    body: renderWukongCodeBody,
-    cssNames: ['product-base', 'wukong-code-landing'],
-  },
-  'image-inspirer-landing': {
-    seo: imageInspirerSeo,
-    body: renderImageInspirerBody,
-    cssNames: ['product-base', 'image-inspirer-landing'],
-  },
+if (page.id !== 'home' && page.emit !== 'redirect' && !PRODUCT[page.id]) {
+  throw new Error(`no Astro product renderer for registry page "${page.id}"`)
 }
 
 const product = PRODUCT[page.id]
