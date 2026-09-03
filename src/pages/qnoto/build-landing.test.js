@@ -316,6 +316,32 @@ describe('buildQnotoLanding', () => {
     )
   })
 
+  it('note chrome keeps type, dots, plus, and toolbar in proportion to the panel', () => {
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-overlay\s*\{[^}]*container-type:\s*inline-size/
+    )
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-panel\s*\{[^}]*font-size:\s*[\d.]+cqi/)
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-dots button\s*\{[^}]*width:\s*[\d.]+cqi/)
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-add\s*\{[^}]*font-size:\s*[\d.]+em/)
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-editor textarea\s*\{[^}]*font-size:\s*[\d.]+em/
+    )
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-preview\s*\{[^}]*font-size:\s*[\d.]+em/)
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-placeholder\s*\{[^}]*font-size:\s*[\d.]+em/
+    )
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-toolbar\s*\{[^}]*font-size:\s*[\d.]+em/)
+    expect(qnotoLandingCss).toMatch(
+      /\.qn-demo-toolbar button\s*\{[^}]*width:\s*[\d.]+em/
+    )
+    expect(qnotoLandingCss).not.toMatch(
+      /\.qn-demo-overlay\s*\{[^}]*min-height:\s*[\d.]+rem/
+    )
+    expect(qnotoLandingCss).not.toMatch(
+      /\.qn-demo-hw-notch\s*\{[^}]*min-height:\s*[\d.]+rem/
+    )
+  })
+
   it('overlay type matches the Mac note: system face, 10px body, single-row toolbar', () => {
     const html = buildQnotoLanding('zh-CN')
     const hero = html.match(/<section class="cb-hero"[\s\S]*?<\/section>/)?.[0] ?? ''
@@ -323,7 +349,7 @@ describe('buildQnotoLanding', () => {
       /\.qn-demo-overlay\s*\{[^}]*font-family:\s*'PingFang SC',\s*Helvetica/
     )
     expect(qnotoLandingCss).toMatch(
-      /\.qn-demo-editor textarea\s*\{[^}]*font-size:\s*10px/
+      /\.qn-demo-editor textarea\s*\{[^}]*font-size:\s*0\.83em/
     )
     expect(qnotoLandingCss).toMatch(
       /\.qn-demo-editor textarea\s*\{[^}]*font-family:\s*'PingFang SC',\s*Helvetica/
@@ -332,10 +358,10 @@ describe('buildQnotoLanding', () => {
       /\.qn-demo-preview\s*\{[^}]*font-family:\s*'PingFang SC',\s*Helvetica/
     )
     expect(qnotoLandingCss).toMatch(
-      /\.qn-demo-preview\s*\{[^}]*font-size:\s*10px/
+      /\.qn-demo-preview\s*\{[^}]*font-size:\s*0\.83em/
     )
     expect(qnotoLandingCss).toMatch(
-      /\.qn-demo-placeholder\s*\{[^}]*font-size:\s*10px/
+      /\.qn-demo-placeholder\s*\{[^}]*font-size:\s*0\.83em/
     )
     expect(qnotoLandingCss).toMatch(
       /\.qn-demo-preview\s+\S+\s*\{[^}]*font-family:\s*inherit/
@@ -343,9 +369,9 @@ describe('buildQnotoLanding', () => {
     expect(qnotoLandingCss).not.toMatch(
       /\.qn-demo-preview\s+\S+\s*\{[^}]*font-size:\s*inherit/
     )
-    expect(qnotoLandingCss).toMatch(/\.qn-md-h1\s*\{[^}]*font-size:\s*13px/)
-    expect(qnotoLandingCss).toMatch(/\.qn-md-h2\s*\{[^}]*font-size:\s*12px/)
-    expect(qnotoLandingCss).toMatch(/\.qn-md-h3\s*\{[^}]*font-size:\s*11px/)
+    expect(qnotoLandingCss).toMatch(/\.qn-md-h1\s*\{[^}]*font-size:\s*1\.08em/)
+    expect(qnotoLandingCss).toMatch(/\.qn-md-h2\s*\{[^}]*font-size:\s*1em/)
+    expect(qnotoLandingCss).toMatch(/\.qn-md-h3\s*\{[^}]*font-size:\s*0\.92em/)
     expect(qnotoLandingCss).toMatch(
       /\.qn-md-ul::before\s*\{[^}]*border-radius:\s*50%/
     )
@@ -382,13 +408,13 @@ describe('buildQnotoLanding', () => {
     expect(hero).toContain('<svg')
     expect(qnotoLandingCss).toMatch(/\.qn-demo-toolbar\s*\{[^}]*gap:\s*0/)
     expect(qnotoLandingCss).toMatch(
-      /\.qn-demo-toolbar\s*\{[^}]*font-size:\s*8px/
+      /\.qn-demo-toolbar\s*\{[^}]*font-size:\s*0\.67em/
     )
     expect(qnotoLandingCss).toMatch(
-      /\.qn-demo-toolbar button\s*\{[^}]*width:\s*13px/
+      /\.qn-demo-toolbar button\s*\{[^}]*width:\s*1\.63em/
     )
     expect(qnotoLandingCss).toMatch(
-      /\.qn-demo-toolbar button svg\s*\{[^}]*width:\s*9px/
+      /\.qn-demo-toolbar button svg\s*\{[^}]*width:\s*1\.13em/
     )
     expect(qnotoLandingCss).not.toMatch(
       /\.qn-demo-toolbar button\s*\{[^}]*overflow:\s*hidden/
