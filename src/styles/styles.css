@@ -5,6 +5,7 @@
 
 /* CSS 变量 */
 @import '_variables.css';
+@import 'ds-themes.css';
 
 /* 基础样式 */
 @import '_base.css';
