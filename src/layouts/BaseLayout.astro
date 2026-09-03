@@ -1,0 +1,21 @@
+---
+import { htmlLang } from '../i18n/locales.js'
+import { assetUrl, fontAssetName } from '../site/asset-urls.js'
+
+const { locale, seoHtml, bodyClass } = Astro.props
+---
+<!DOCTYPE html>
+<html lang={htmlLang(locale)}>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
+  <Fragment set:html={seoHtml} />
+  <link rel="stylesheet" href={assetUrl(fontAssetName(locale))}>
+  <slot name="head" />
+</head>
+<body class={bodyClass}>
+  <slot />
+</body>
+</html>

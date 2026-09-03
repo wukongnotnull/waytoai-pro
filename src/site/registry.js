@@ -9,7 +9,7 @@ import { buildWukongCodeLanding } from './wukong-code/build-landing.js'
 import { buildImageInspirerLanding } from './image-inspirer/build-landing.js'
 import { buildQnotoLanding } from './qnoto/build-landing.js'
 
-function redirectStubHtml(to) {
+export function redirectStubHtml(to) {
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=${to}"><link rel="canonical" href="${SITE_ORIGIN}${to}"><title>Redirecting</title></head><body><p><a href="${to}">Vole</a></p></body></html>`
 }
 
@@ -17,7 +17,7 @@ function redirectStubHtml(to) {
  * Every page this site ships, declared exactly once.
  *
  * Consumers derive from this list instead of keeping their own copy:
- * `vite.config.js` (dev middleware + dist emission), `src/seo/sitemap.js`
+ * Astro static routes (`src/site/routes.js`), `src/seo/sitemap.js`
  * (`INDEXABLE_PATHS`) and `scripts/assert-i18n-dist.mjs` (expected dist files).
  *
  * Fields:

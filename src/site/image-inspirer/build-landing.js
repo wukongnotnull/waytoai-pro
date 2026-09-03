@@ -1,12 +1,11 @@
 import { escapeAttr, escapeHtml } from '../../components/html.js'
-import { fontLinksHtml } from '../../i18n/fonts.js'
 import { getImageInspirerMessages } from '../../i18n/get-image-inspirer-messages.js'
-import { DEFAULT_LOCALE, htmlLang } from '../../i18n/locales.js'
+import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
 import { buildFaqPageLd, buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
+import { renderDocument } from '../document.js'
 import { renderImageInspirerFooter, renderImageInspirerTopbar } from './chrome.js'
-import { productCssLinks } from '../../styles/product-css.js'
 import { ogImageUrl } from '../../seo/og-image.js'
 
 function renderPain(items) {
@@ -81,10 +80,10 @@ function renderPrompts(prompts) {
   return prompts.map((prompt) => `<li><code>${escapeHtml(prompt)}</code></li>`).join('\n')
 }
 
-export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
-  const { imageInspirerLanding: t, common } = getImageInspirerMessages(locale)
+export function imageInspirerSeo(locale = DEFAULT_LOCALE) {
+  const { imageInspirerLanding: t } = getImageInspirerMessages(locale)
   const path = '/image-inspirer/'
-  const seo = renderSeoHead({
+  return renderSeoHead({
     locale,
     path,
     title: t.meta.title,
@@ -103,6 +102,10 @@ export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
     ],
     extraHead: SEO_VERIFICATION_COMMENT,
   })
+}
+
+export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
+  const { imageInspirerLanding: t, common } = getImageInspirerMessages(locale)
   const topbar = renderImageInspirerTopbar({
     locale,
     brandHomeLabel: t.brandHomeLabel,
@@ -111,19 +114,9 @@ export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
   })
   const footer = renderImageInspirerFooter({ locale, labels: t.footer })
 
-  return `<!DOCTYPE html>
-<html lang="${escapeAttr(htmlLang(locale))}">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
-  ${seo}
-  ${fontLinksHtml(locale)}
-  ${productCssLinks(['product-base', 'image-inspirer-landing'])}
-</head>
-<body class="ii-landing theme-light">
-  ${topbar}
+  return {
+    bodyClass: 'ii-landing theme-light',
+    html: `${topbar}
   <main>
     <section class="ii-hero" id="top" aria-label="${escapeAttr(t.productLabel)}">
       <div class="ii-shell ii-hero-grid">
@@ -259,7 +252,17 @@ document.addEventListener('click', (e) => {
     setTimeout(() => { btn.textContent = prev; }, 1600);
   }).catch(() => {});
 });
-  </script>
-</body>
-</html>`
+  </script>`,
+  }
+}
+
+export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
+  const { bodyClass, html } = renderImageInspirerBody(locale)
+  return renderDocument({
+    locale,
+    seo: imageInspirerSeo(locale),
+    cssNames: ['product-base', 'image-inspirer-landing'],
+    bodyClass,
+    body: html,
+  })
 }

@@ -2,11 +2,11 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { buildChronoBeeLanding } from './pages/chronobee/build-landing.js'
-import { buildImageInspirerLanding } from './pages/image-inspirer/build-landing.js'
-import { buildQnotoLanding } from './pages/qnoto/build-landing.js'
-import { buildVoleLanding } from './pages/vole/build-landing.js'
-import { buildWukongCodeLanding } from './pages/wukong-code/build-landing.js'
+import { buildChronoBeeLanding } from './site/chronobee/build-landing.js'
+import { buildImageInspirerLanding } from './site/image-inspirer/build-landing.js'
+import { buildQnotoLanding } from './site/qnoto/build-landing.js'
+import { buildVoleLanding } from './site/vole/build-landing.js'
+import { buildWukongCodeLanding } from './site/wukong-code/build-landing.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const read = (rel) => readFileSync(resolve(root, rel), 'utf8')
@@ -199,8 +199,8 @@ describe('docs/deploy.md §1.1 lists the headers the next apply must install', (
 
 describe('measured page markup stays compatible with the CSP we can ship', () => {
   const pages = {
-    home: read('src/index.html'),
-    designSystem: read('src/design-system.html'),
+    home: read('src/pages/index.astro'),
+    designSystem: read('src/pages/design-system.html.astro'),
     imageInspirer: buildImageInspirerLanding('zh-CN'),
     vole: buildVoleLanding('zh-CN'),
     chronobee: buildChronoBeeLanding('zh-CN'),
@@ -209,7 +209,9 @@ describe('measured page markup stays compatible with the CSP we can ship', () =>
   }
 
   it('loads stylesheets and classic scripts from first-party URLs only', () => {
+    const astroSources = new Set(['home', 'designSystem'])
     for (const [name, html] of Object.entries(pages)) {
+      if (astroSources.has(name)) continue
       for (const href of stylesheetHrefs(html)) {
         expect(href, `${name} stylesheet ${href}`).toMatch(FIRST_PARTY_URL)
         expect(href, `${name} stylesheet ${href}`).not.toMatch(EXTERNAL_HOST)
@@ -229,13 +231,14 @@ describe('measured page markup stays compatible with the CSP we can ship', () =>
       )
       expect(inline.length, name).toBeGreaterThan(0)
     }
-    expect(pages.home).not.toMatch(/<script(?![^>]*src=)[^>]*>/)
+    expect(read('src/site/home-client.js')).not.toMatch(/<script(?![^>]*src=)[^>]*>/)
+    expect(read('src/pages/index.astro')).not.toContain('bootstrap.bundle.min.js')
     expect(buildImageInspirerLanding('zh-CN') + buildVoleLanding('zh-CN')).toContain(
       'navigator.clipboard',
     )
     expect(read('src/components/footer.js')).toContain('style="margin-top: 12px;"')
     expect(read('src/i18n/zh-CN/home.js')).toContain('style="color: #0071e3;')
-    expect(read('src/pages/design-system.js')).toMatch(/style="/)
+    expect(read('src/site/design-system.js')).toMatch(/style="/)
   })
 
   it('keeps WeChat QR images and Bootstrap hooks on first-party markup', () => {

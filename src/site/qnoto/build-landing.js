@@ -1,15 +1,13 @@
 import { escapeAttr, escapeHtml } from '../../components/html.js'
-import { fontLinksHtml } from '../../i18n/fonts.js'
 import { getQnotoMessages } from '../../i18n/get-qnoto-messages.js'
-import { htmlLang } from '../../i18n/locales.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
 import { buildFaqPageLd, buildSoftwareApplicationLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { QNOTO_DOWNLOAD_FILENAME, QNOTO_PUBLIC_DMG_HREF } from '../../qnoto/latest-dmg.js'
+import { renderDocument } from '../document.js'
 import { renderQnotoFooter, renderQnotoTopbar } from './chrome.js'
 import { renderQnotoHeroDemoScript, QN_DEMO_TOOLS, QN_DEMO_TRIGGER } from './hero-demo.js'
-import { productCssLinks } from '../../styles/product-css.js'
 import { ogImageUrl } from '../../seo/og-image.js'
 
 function padTo(items, count, fill) {
@@ -17,9 +15,32 @@ function padTo(items, count, fill) {
   return extra === 0 ? items : [...items, ...Array.from({ length: extra }, () => fill)]
 }
 
-export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
+export function qnotoSeo(locale = DEFAULT_LOCALE) {
+  const { qnotoLanding: t } = getQnotoMessages(locale)
+  const path = '/qnoto/'
+  return renderSeoHead({
+    locale,
+    path,
+    title: t.meta.title,
+    description: t.meta.description,
+    ogImage: ogImageUrl('qnoto'),
+    jsonLd: [
+      buildSoftwareApplicationLd({
+        locale,
+        path,
+        description: t.meta.description,
+        name: 'Qnoto',
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'macOS',
+      }),
+      buildFaqPageLd(t.faq.items),
+    ],
+    extraHead: SEO_VERIFICATION_COMMENT,
+  })
+}
+
+export function renderQnotoBody(locale = DEFAULT_LOCALE) {
   const { qnotoLanding: t, common } = getQnotoMessages(locale)
-  const lang = htmlLang(locale)
   const slot = t.placeholder
 
   const features = padTo(t.features.items, 6, {
@@ -86,40 +107,9 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
     tagline: t.footer.tagline,
   })
 
-  const path = '/qnoto/'
-  const seo = renderSeoHead({
-    locale,
-    path,
-    title: t.meta.title,
-    description: t.meta.description,
-    ogImage: ogImageUrl('qnoto'),
-    jsonLd: [
-      buildSoftwareApplicationLd({
-        locale,
-        path,
-        description: t.meta.description,
-        name: 'Qnoto',
-        applicationCategory: 'UtilitiesApplication',
-        operatingSystem: 'macOS',
-      }),
-      buildFaqPageLd(t.faq.items),
-    ],
-    extraHead: SEO_VERIFICATION_COMMENT,
-  })
-
-  return `<!DOCTYPE html>
-<html lang="${escapeAttr(lang)}">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
-  ${seo}
-  ${fontLinksHtml(locale)}
-  ${productCssLinks(['product-base', 'product-chrome', 'qnoto-landing'])}
-</head>
-<body class="cb-landing qnoto-landing">
-  ${topbar}
+  return {
+    bodyClass: 'cb-landing qnoto-landing',
+    html: `${topbar}
 
   <main>
     <section class="cb-hero" id="top" aria-labelledby="qnoto-brand">
@@ -237,8 +227,17 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
   </main>
   <script>
 ${renderQnotoHeroDemoScript()}
-  </script>
-</body>
-</html>
-`
+  </script>`,
+  }
+}
+
+export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
+  const { bodyClass, html } = renderQnotoBody(locale)
+  return renderDocument({
+    locale,
+    seo: qnotoSeo(locale),
+    cssNames: ['product-base', 'product-chrome', 'qnoto-landing'],
+    bodyClass,
+    body: html,
+  })
 }

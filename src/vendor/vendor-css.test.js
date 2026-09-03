@@ -8,25 +8,23 @@ const srcDir = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const read = (rel) => readFileSync(resolve(srcDir, rel), 'utf8')
 
 /**
- * Every HTML entry Vite builds. Each one used to pull Bootstrap and Font
- * Awesome from cdn.bootcdn.net with no integrity attribute; Bootstrap now goes
- * through src/vendor/vendor.css so the bytes come from the locked npm package
- * instead of a third-party host, and Font Awesome is gone entirely (see
- * src/components/icon.js).
+ * Astro pages that still pull Bootstrap through src/vendor/vendor.css. Each one
+ * used to pull Bootstrap and Font Awesome from cdn.bootcdn.net with no integrity
+ * attribute; Bootstrap now goes through src/vendor/vendor.css so the bytes come
+ * from the locked npm package instead of a third-party host, and Font Awesome is
+ * gone entirely (see src/components/icon.js).
  */
-const ENTRY_HTML = [
-  { file: 'index.html', vendorHref: 'vendor/vendor.css' },
-  { file: 'en/index.html', vendorHref: '../vendor/vendor.css' },
-  { file: 'zh-TW/index.html', vendorHref: '../vendor/vendor.css' },
-  { file: 'design-system.html', vendorHref: 'vendor/vendor.css' },
+const ASTRO_ENTRIES = [
+  { file: 'layouts/HomeLayout.astro', vendorToken: "assetUrl('vendor')", stylesToken: "assetUrl('styles')" },
+  { file: 'pages/design-system.html.astro', vendorToken: "assetUrl('vendor')", stylesToken: "assetUrl('styles')" },
 ]
 
 describe('vendor CSS is bundled, not fetched from a CDN', () => {
-  it.each(ENTRY_HTML)('$file links the bundled vendor stylesheet', ({ file, vendorHref }) => {
-    expect(read(file)).toContain(`href="${vendorHref}"`)
+  it.each(ASTRO_ENTRIES)('$file links the bundled vendor stylesheet', ({ file, vendorToken }) => {
+    expect(read(file)).toContain(vendorToken)
   })
 
-  it.each(ENTRY_HTML)('$file names no third-party script or style host', ({ file }) => {
+  it.each(ASTRO_ENTRIES)('$file names no third-party script or style host', ({ file }) => {
     const html = read(file)
     // Fonts are self-hosted first-party CSS. These are the hosts this change
     // removed.
@@ -36,9 +34,9 @@ describe('vendor CSS is bundled, not fetched from a CDN', () => {
   })
 
   it('loads vendor CSS before the site stylesheet so site styles still win', () => {
-    for (const { file, vendorHref } of ENTRY_HTML) {
+    for (const { file, vendorToken, stylesToken } of ASTRO_ENTRIES) {
       const html = read(file)
-      expect(html.indexOf(vendorHref)).toBeLessThan(html.indexOf('styles/styles.css'))
+      expect(html.indexOf(vendorToken)).toBeLessThan(html.indexOf(stylesToken))
     }
   })
 })
@@ -88,11 +86,11 @@ describe('Font Awesome is gone, not merely unused', () => {
   })
 })
 
-describe('design-system.html gets Bootstrap JS from npm', () => {
-  const html = read('design-system.html')
+describe('design-system page gets Bootstrap JS from npm', () => {
+  const html = read('pages/design-system.html.astro')
 
   it('loads the bundled Bootstrap entry instead of a CDN <script>', () => {
-    expect(html).toContain('src="vendor/bootstrap-bundle.js"')
+    expect(html).toContain("import '../vendor/bootstrap-bundle.js'")
     expect(html).not.toMatch(/<script[^>]+bootstrap\.bundle\.min\.js/)
   })
 

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'fs'
 import { resolve } from 'path'
-import { listPageInstances } from '../src/pages/registry.js'
+import { listPageInstances } from '../src/site/registry.js'
 
 const dist = resolve(process.cwd(), 'dist')
 
@@ -223,9 +223,9 @@ if (existsSync(voleHtml)) {
 }
 
 const FONT_CDN = /fonts\.googleapis\.com|fonts\.gstatic\.com/
-const HASHED_FONTS_SC = /href="[^"]*fonts-sc-[^"]+\.css"/
-const HASHED_FONTS_TC = /href="[^"]*fonts-tc-[^"]+\.css"/
-const HASHED_CHRONOBEE_LANDING = /chronobee-landing-[^"]+\.css/
+const HASHED_FONTS_SC = /href="\/assets\/fonts-sc\.[^"]+\.css"/
+const HASHED_FONTS_TC = /href="\/assets\/fonts-tc\.[^"]+\.css"/
+const HASHED_CHRONOBEE_LANDING = /chronobee-landing\.[^"]+\.css/
 for (const file of requiredPageFiles) {
   const full = resolve(dist, file)
   if (!existsSync(full)) continue
@@ -258,7 +258,11 @@ for (const file of requiredPageFiles) {
 const assetsDir = resolve(dist, 'assets')
 if (existsSync(assetsDir)) {
   const { readdirSync } = await import('fs')
-  const homeJs = readdirSync(assetsDir).find((f) => f.startsWith('home-') && f.endsWith('.js'))
+  const homeJs = readdirSync(assetsDir).find(
+    (f) =>
+      (f.includes('home-client') || f.includes('HomeLayout')) &&
+      f.endsWith('.js'),
+  )
   if (homeJs) {
     const code = readFileSync(resolve(assetsDir, homeJs), 'utf8')
     if (code.includes('Principles we follow') || code.includes('我们遵循的原则')) {

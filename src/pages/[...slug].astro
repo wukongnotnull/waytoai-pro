@@ -1,0 +1,42 @@
+---
+import HomeLayout from '../layouts/HomeLayout.astro'
+import ProductLayout from '../layouts/ProductLayout.astro'
+import { buildHomeSeo } from '../seo/home-seo.js'
+import { buildHomeHtml } from '../site/build-home.js'
+import { getHomeMessages } from '../i18n/get-home-messages.js'
+import { astroStaticPaths, matchPage, pathFromSlug } from '../site/routes.js'
+import { redirectTargetFor, redirectStubHtml } from '../site/registry.js'
+import { PRODUCT, assertProductPageCoverage } from '../site/product-pages.js'
+
+export function getStaticPaths() {
+  assertProductPageCoverage()
+  return astroStaticPaths()
+}
+
+const pathname = pathFromSlug(Astro.params.slug)
+const hit = matchPage(pathname)
+if (!hit) throw new Error(`no registry page for ${pathname}`)
+const { page, locale } = hit
+
+if (page.id !== 'home' && page.emit !== 'redirect' && !PRODUCT[page.id]) {
+  throw new Error(`no Astro product renderer for registry page "${page.id}"`)
+}
+
+const product = PRODUCT[page.id]
+---
+{page.id === 'home' ? (
+  <HomeLayout locale={locale} seoHtml={buildHomeSeo(locale)}>
+    <div id="home-root" data-back-to-top={getHomeMessages(locale).common.backToTop} set:html={buildHomeHtml(locale)} />
+  </HomeLayout>
+) : product ? (
+  <ProductLayout
+    locale={locale}
+    seoHtml={product.seo(locale)}
+    bodyClass={product.body(locale).bodyClass}
+    cssNames={product.cssNames}
+  >
+    <Fragment set:html={product.body(locale).html} />
+  </ProductLayout>
+) : (
+  <Fragment set:html={redirectStubHtml(redirectTargetFor(page, locale))} />
+)}

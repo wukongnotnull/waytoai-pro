@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { resolve } from 'node:path'
 import { applyMarkdown, continueList, toggleTodo } from './markdown-format.js'
 import { renderMarkdownLive, renderMarkdownPreview } from './markdown-preview.js'
 import {
@@ -471,15 +470,13 @@ export function initQnotoHeroDemo(root = document) {
 }
 
 function browserSource(file) {
-  const here = dirname(fileURLToPath(import.meta.url))
-  return readFileSync(join(here, file), 'utf8')
+  return readFileSync(resolve('src/site/qnoto', file), 'utf8')
     .replace(/^import[\s\S]*?from ['"].+['"];?\s*$/gm, '')
     .replace(/^export /gm, '')
 }
 
 function initQnotoHeroDemoSource() {
-  const here = dirname(fileURLToPath(import.meta.url))
-  const src = readFileSync(join(here, 'hero-demo.js'), 'utf8')
+  const src = readFileSync(resolve('src/site/qnoto/hero-demo.js'), 'utf8')
   const start = src.indexOf('export function initQnotoHeroDemo')
   const end = src.indexOf('\nfunction browserSource')
   if (start < 0 || end < 0) {

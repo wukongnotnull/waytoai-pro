@@ -1,0 +1,16 @@
+---
+import BaseLayout from './BaseLayout.astro'
+import { assetUrl } from '../site/asset-urls.js'
+
+const { locale, seoHtml } = Astro.props
+---
+<BaseLayout locale={locale} seoHtml={seoHtml} bodyClass="theme-light">
+  <link slot="head" rel="stylesheet" href={assetUrl('vendor')}>
+  <link slot="head" rel="stylesheet" href={assetUrl('styles')}>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <slot />
+  <script>
+    import { initHome } from '../site/home-client.js'
+    initHome()
+  </script>
+</BaseLayout>
