@@ -1,0 +1,12 @@
+---
+import BaseLayout from './BaseLayout.astro'
+import { assetUrl } from '../site/asset-urls.js'
+
+const { locale, seoHtml, bodyClass, cssNames } = Astro.props
+---
+<BaseLayout locale={locale} seoHtml={seoHtml} bodyClass={bodyClass}>
+  {cssNames.map((name) => (
+    <link slot="head" rel="stylesheet" href={assetUrl(name)} />
+  ))}
+  <slot />
+</BaseLayout>

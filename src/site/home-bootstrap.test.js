@@ -23,8 +23,11 @@ describe('homepage Bootstrap loads with the app module', () => {
     expect(home).not.toMatch(/from ['"]bootstrap['"]/)
   })
 
-  it('does not remount a prerendered #app', () => {
-    expect(read('site/home-client.js')).toContain('mountIfNeeded')
-    expect(read('site/home-client.js')).not.toMatch(/mount\('#app'/)
+  it('initializes the prerendered home island without mounting markup', () => {
+    const home = read('site/home-client.js')
+    expect(home).toContain('export function initHome(backToTopLabel)')
+    expect(home).toContain("document.getElementById('home-root')?.dataset.backToTop")
+    expect(home).not.toContain('mountIfNeeded')
+    expect(home).not.toContain('buildHomeHtml')
   })
 })
