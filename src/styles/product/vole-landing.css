@@ -3,7 +3,7 @@
    本文件只消费 L2 / L3；布局保留 plan 预览与多样区块。 */
 
 body.vl-landing {
-  --shell: 60rem;
+  --shell: var(--shell-landing);
   color: var(--text);
   background-color: var(--background);
 }

@@ -2,7 +2,7 @@
    Token 层来自 product-base.css；本文件只消费 L2 / L3。 */
 
 body.wc-landing {
-  --shell: 60rem;
+  --shell: var(--shell-landing);
   color: var(--text);
   background-color: var(--background);
 }

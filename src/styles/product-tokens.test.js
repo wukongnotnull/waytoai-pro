@@ -118,8 +118,19 @@ describe('product-base.css takes its tokens from _variables.css', () => {
     ).toEqual([])
   })
 
-  it('keeps only the two Chrono Bee layout constants of its own', () => {
-    expect([...declaredTokens(productBaseRaw)].sort()).toEqual(['--rail', '--shell'])
+  it('keeps only the product layout constants of its own', () => {
+    expect([...declaredTokens(productBaseRaw)].sort()).toEqual([
+      '--rail',
+      '--shell',
+      '--shell-doc',
+      '--shell-landing',
+    ])
+  })
+
+  it('defaults --shell to the doc width', () => {
+    expect(productBaseRaw).toMatch(/--shell-doc:\s*52rem/)
+    expect(productBaseRaw).toMatch(/--shell-landing:\s*60rem/)
+    expect(productBaseRaw).toMatch(/--shell:\s*var\(--shell-doc\)/)
   })
 })
 

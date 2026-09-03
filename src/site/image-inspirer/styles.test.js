@@ -40,7 +40,7 @@ describe('Image Inspirer landing CSS', () => {
   })
 
   it('aligns shell, hero and footer with the Vole landing rhythm', () => {
-    expect(css).toContain('--shell: 60rem')
+    expect(css).toContain('--shell: var(--shell-landing)')
     expect(css).toContain('padding: var(--section-sm) 0')
     expect(css).not.toMatch(/body\.ii-landing \.doc-topbar[\s\S]*position:\s*static/)
     expect(css).toMatch(/\.ii-hero-copy\s*\{[^}]*text-align:\s*center/s)

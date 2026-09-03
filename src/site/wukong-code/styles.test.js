@@ -36,7 +36,7 @@ describe('Wukong Code landing CSS', () => {
   })
 
   it('keeps editorial sections compact and uses semantic preview content', () => {
-    expect(css).toContain('--shell: 60rem')
+    expect(css).toContain('--shell: var(--shell-landing)')
     expect(css).toContain('padding: var(--section-sm) 0')
     expect(css).not.toMatch(/body\.wc-landing \.doc-topbar[\s\S]*position:\s*static/)
     expect(css).toContain('.wc-design-metric')
@@ -50,7 +50,7 @@ describe('Wukong Code landing CSS', () => {
   })
 
   it('aligns shell, hero and footer with the Vole landing rhythm', () => {
-    expect(css).toContain('--shell: 60rem')
+    expect(css).toContain('--shell: var(--shell-landing)')
     expect(css).toMatch(/\.wc-footer a\s*\{[^}]*text-decoration:\s*none/s)
     expect(css).toMatch(/\.wc-footer a:hover[^}]*text-decoration:\s*underline/s)
   })

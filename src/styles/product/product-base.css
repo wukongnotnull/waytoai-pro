@@ -10,10 +10,11 @@
 @import '../_variables.css';
 
 :root {
-  /* Chrono Bee 专有量：正文栏宽，以及左侧时间轴的轨距。
-     主 token 表里没有对应概念，所以留在这里。 */
+  /* 产品页布局宽度：doc 用于 Chrono Bee 文档/隐私/支持，landing 用于营销落地页。 */
+  --shell-doc: 52rem;
+  --shell-landing: 60rem;
   --rail: 1.35rem;
-  --shell: 52rem;
+  --shell: var(--shell-doc);
 }
 
 /* ============================================
