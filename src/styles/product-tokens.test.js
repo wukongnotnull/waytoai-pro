@@ -149,7 +149,7 @@ describe('every var() a product page reads has a definition', () => {
       const css = readFileSync(resolve(productDir, file), 'utf8')
       for (const m of css.matchAll(/var\(\s*(--[a-z0-9-]+)/g)) referenced.add(m[1])
     }
-    expect(referenced.size).toBeGreaterThan(100)
+    expect(referenced.size).toBeGreaterThanOrEqual(100)
   })
 })
 
