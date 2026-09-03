@@ -14,7 +14,7 @@
 
 悟空非空也的 **AI之道** 官网源码。生产站 [waytoai.cn](https://waytoai.cn) 是粉丝会员的学习入口，也是 Qnoto、Chrono Bee、Vole、Wukong Code 与灵感绘的产品页。
 
-Vite 静态站，路径式三语（简 / 繁 / EN），不会按浏览器语言自动跳转。
+Astro 静态站，路径式三语（简 / 繁 / EN），不会按浏览器语言自动跳转。
 
 ## 产品
 
@@ -33,13 +33,13 @@ npm install
 npm run dev
 ```
 
-打开 http://localhost:5173 ，改完刷新即可。
+打开 http://localhost:4321 ，改完刷新即可。
 
 ```bash
 npm test              # Vitest
 npm run build         # 输出到 dist/
 npm run test:i18n-dist  # 构建并断言多语言 HTML
-npm run preview       # http://localhost:4173
+npm run preview       # http://localhost:4321
 ```
 
 <details>
@@ -77,14 +77,17 @@ npm config delete registry                               # 改回官方源
 ## 它怎么工作
 
 <p align="center">
-  <img src="./assets/readme/workflow.svg" width="100%" alt="改文案只动 src/i18n，经组件工厂和页面组装，由 Vite 预渲染到 dist">
+  <img src="./assets/readme/workflow.svg" width="100%" alt="改文案只动 src/i18n，经组件工厂和页面组装，由 Astro 预渲染到 dist">
 </p>
 
 改文案只动 `src/i18n/{zh-CN,zh-TW,en}/`，不要直接改拼出来的 HTML。首页与产品页分拆加载。
 
 | 目录 | 作用 |
 | --- | --- |
-| `src/` | 页面、组件、i18n、样式 |
+| `src/pages/` | Astro 路由 |
+| `src/layouts/` | HTML 文档壳 |
+| `src/site/` | 页面清单与产品页正文 |
+| `src/` | 组件、i18n、样式 |
 | `src/vendor/` | Bootstrap，从 npm 打包而非 CDN 引入 |
 | `public/` | 原样复制到 `dist/` |
 | `docs/` | 部署、设计系统、产品文案 |

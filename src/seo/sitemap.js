@@ -3,7 +3,7 @@ import { indexablePagePaths } from '../site/registry.js'
 import { absoluteUrl } from './urls.js'
 
 // Derived from the page registry, which is the only place a page is declared.
-// To add a URL here, register the page in src/pages/registry.js.
+// To add a URL here, register the page in src/site/registry.js.
 export const INDEXABLE_PATHS = indexablePagePaths()
 
 export function listIndexableEntries() {

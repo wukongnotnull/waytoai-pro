@@ -23,10 +23,10 @@ export function redirectStubHtml(to) {
  * Fields:
  * - `id`         unique, stable key
  * - `path`       locale-agnostic path template; `localePath` prefixes it per locale
- * - `emit`       who writes the file:
- *                `html-input` → Rollup, via `build.rollupOptions.input`
- *                `builder`    → our emit plugin, from `build(locale)`
- *                `redirect`   → our emit plugin, as a meta-refresh stub to `redirectTo`
+ * - `emit`       how the page is produced:
+ *                `html-input` → Astro route (home, design-system)
+ *                `builder`    → product/doc body from `build(locale)` / `PRODUCT`
+ *                `redirect`   → meta-refresh stub to `redirectTo`
  * - `indexable`  REQUIRED explicit boolean. `true` puts every locale variant in
  *                sitemap.xml; `false` is a deliberate opt-out that
  *                `registry.test.js` makes you acknowledge.
@@ -126,7 +126,7 @@ export function listPageInstances({ emit } = {}) {
   return out
 }
 
-/** Page instances our own Vite plugin is responsible for writing. */
+/** Page instances Astro `[...slug]` writes (builders and redirect stubs). */
 export function listEmittedPageInstances() {
   return listPageInstances({ emit: ['builder', 'redirect'] })
 }

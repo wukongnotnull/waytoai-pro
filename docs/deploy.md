@@ -1,6 +1,6 @@
 # 部署指南（Ubuntu + GitHub Actions）
 
-静态站由 Vite 构建为 `dist/`，通过 GitHub Actions 同步到服务器。
+静态站由 Astro 构建为 `dist/`，通过 GitHub Actions 同步到服务器。
 
 多语言静态路径（目录页不要尾斜杠；Nginx 把 `/vole/` 301 到 `/vole`，再用 `$uri/index.html` 出页）：
 
@@ -56,7 +56,7 @@ sudo ufw enable   # 仅在尚未启用时执行
 以仓库为准。下面这套命令**幂等**，首次初始化和事后修复漂移都用它。
 
 > **2026-09-01 已按 §1.1 装上。** 缓存策略：
-> `/assets/`（文件名带 Vite 内容哈希，URL 天然不可变）→
+> `/assets/`（文件名带内容哈希，URL 天然不可变）→
 > `public, max-age=31536000, immutable`；HTML（每次部署原地覆盖）→ `no-cache`，
 > 允许缓存但每次必须回源校验；图片图标（文件名手写，同样原地覆盖）→
 > `public, max-age=86400`。同文件用 `gzip_vary` / `gzip_types` 补上 css /
