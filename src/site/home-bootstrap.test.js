@@ -26,4 +26,13 @@ describe('homepage Bootstrap loads with the home island', () => {
     expect(home).not.toMatch(/mount\('#app'/)
     expect(home).not.toContain('buildHomeHtml')
   })
+
+  it('renders locale homes through one HomePage module', () => {
+    expect(read('src/pages/index.astro')).toContain("from '../layouts/HomePage.astro'")
+    expect(read('src/pages/[...slug].astro')).toContain("from '../layouts/HomePage.astro'")
+    expect(read('src/pages/index.astro')).not.toContain('id="home-root"')
+    expect(read('src/pages/[...slug].astro')).not.toContain('id="home-root"')
+    expect(read('src/layouts/HomePage.astro')).toContain('id="home-root"')
+    expect(read('src/layouts/HomePage.astro')).toContain('data-back-to-top')
+  })
 })

@@ -45,6 +45,18 @@ describe('Astro layouts pick fonts through fontAssetName', () => {
     expect(read('site/asset-urls.js')).toContain("locale === 'zh-TW' ? 'fonts-tc'")
     expect(read('site/asset-urls.js')).toContain("'fonts-sc'")
   })
+
+  it('document shells call fontAssetName or fonts-sc, not a font CDN', () => {
+    const base = read('layouts/BaseLayout.astro')
+    const designSystem = read('pages/design-system.html.astro')
+    expect(base).toContain('fontAssetName')
+    expect(base).toContain('assetUrl(fontAssetName(locale))')
+    expect(designSystem).toContain("assetUrl('fonts-sc')")
+    expect(base).not.toMatch(FONT_CDN)
+    expect(designSystem).not.toMatch(FONT_CDN)
+    expect(read('layouts/HomeLayout.astro')).not.toMatch(FONT_CDN)
+    expect(read('layouts/ProductLayout.astro')).not.toMatch(FONT_CDN)
+  })
 })
 
 describe('自托管字体 CSS 只拉站点实际用到的字族与字重', () => {

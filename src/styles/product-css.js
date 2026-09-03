@@ -6,10 +6,10 @@
  * change kept the same URL, so returning visitors could hold a stale copy
  * while the deploy (`rsync -avz --delete`) served new HTML against it.
  *
- * They now live inside `src/`, so Vite minifies and content-hashes them.
- * Builders reference the source path below; `rewriteProductCssHrefs` swaps in
- * the hashed `/assets/...` URL at build time. In dev the source path is what
- * Vite already serves, so nothing has to be rewritten.
+ * They now live inside `src/`. Production pages hash them through
+ * `assetUrl` (`?url` imports). `renderDocument` still emits the unhashed
+ * `/styles/product/*.css` paths so unit tests can read builder HTML without
+ * an Astro build; `rewriteProductCssHrefs` is test-only.
  *
  * `/assets/` also happens to be the only prefix `deploy/nginx/waytoai-pro.conf`
  * gives a `Cache-Control`, so hashing is what makes that 7-day cache safe.

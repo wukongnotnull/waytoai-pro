@@ -11,6 +11,7 @@ import {
   TOUR_TYPE_MS,
   TOUR_TYPE_TEXT,
   initQnotoHeroDemo,
+  qnotoDemoSourcePath,
   renderQnotoHeroDemoScript,
 } from './hero-demo.js'
 
@@ -238,6 +239,10 @@ describe('initQnotoHeroDemo', () => {
     expect(demo.dataset.qnAim).toBe('leave')
     expect(demo.dataset.open).toBe('false')
     expect(demo.querySelectorAll('[data-qn-dot]')).toHaveLength(3)
+  })
+
+  it('throws a repo-root hint when the demo source file is missing', () => {
+    expect(() => qnotoDemoSourcePath('not-a-real-file.js')).toThrow(/repo root/)
   })
 
   it('evaluating the inline script expands on overlay mouseenter', () => {

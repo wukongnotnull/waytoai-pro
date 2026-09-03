@@ -12,7 +12,7 @@
 
 export const FONT_CSS_DIR = '/styles/fonts'
 
-/** Vite entry names for the locale font stylesheets. */
+/** Asset-url table keys for the locale font stylesheets. */
 export const FONT_CSS_NAMES = ['fonts-sc', 'fonts-tc']
 
 /** @param {string} locale */
