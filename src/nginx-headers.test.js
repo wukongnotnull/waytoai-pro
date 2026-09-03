@@ -251,7 +251,8 @@ describe('measured page markup stays compatible with the CSP we can ship', () =>
     expect(buildImageInspirerLanding('zh-CN') + buildVoleLanding('zh-CN')).toContain(
       'navigator.clipboard',
     )
-    expect(read('src/components/footer.js')).toContain('style="margin-top: 12px;"')
+    expect(read('src/components/footer.js')).toContain('class="u-mt-3"')
+    expect(read('src/components/footer.js')).not.toContain('style="margin-top: 12px;"')
     expect(read('src/i18n/zh-CN/home.js')).toContain('style="color: #0071e3;')
     expect(read('src/site/design-system.js')).toMatch(/style="/)
   })

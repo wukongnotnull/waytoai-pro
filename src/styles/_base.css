@@ -307,6 +307,8 @@ samp {
 .u-measure-title { max-width: var(--measure-title); }
 .u-measure-body { max-width: var(--measure-body); }
 
+.u-mt-3 { margin-top: var(--space-3); }
+
 /* ---- 滚动进度指示器 ---- */
 .scroll-progress {
     position: fixed;

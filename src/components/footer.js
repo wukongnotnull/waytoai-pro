@@ -37,7 +37,7 @@ export function renderFooter({
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6">
-                    <p style="margin-top: 12px;">
+                    <p class="u-mt-3">
                         ${icpHtml}
                     </p>
                 </div>

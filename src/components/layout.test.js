@@ -91,6 +91,8 @@ describe('layout factories', () => {
       socialLinks: [{ href: '#', icon: 'weixin', title: '微信公众号', modalTarget: '#wechatModal' }],
     })
     expect(html).toContain('<footer')
+    expect(html).toContain('class="u-mt-3"')
+    expect(html).not.toMatch(/<p style="margin-top:/)
     expect(html).toContain('苏ICP备')
     expect(html).toContain('data-bs-target="#wechatModal"')
   })
