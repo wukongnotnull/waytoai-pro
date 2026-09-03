@@ -37,16 +37,16 @@ describe('Image Inspirer landing CSS', () => {
 
   it('gives the product name a clear display-level hierarchy', () => {
     expect(css).toMatch(/\.ii-hero-eyebrow\s*\{[^}]*font-family:\s*var\(--font-sans\)/s)
-    expect(css).toMatch(/\.ii-hero-eyebrow\s*\{[^}]*font-size:\s*var\(--fs-display-m\)/s)
+    expect(css).toMatch(/\.ii-hero-eyebrow\s*\{[^}]*font-size:\s*var\(--fs-display-xxl\)/s)
   })
 
-  it('centers the hero like the other product landings', () => {
+  it('aligns shell, hero and footer with the Vole landing rhythm', () => {
+    expect(css).toContain('--shell: 60rem')
+    expect(css).toContain('padding: var(--section-sm) 0')
+    expect(css).not.toMatch(/body\.ii-landing \.doc-topbar[\s\S]*position:\s*static/)
     expect(css).toMatch(/\.ii-hero-copy\s*\{[^}]*text-align:\s*center/s)
     expect(css).toMatch(/\.ii-hero-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s)
-    expect(css).toMatch(/\.ii-actions\s*\{[^}]*justify-content:\s*center/s)
-  })
-
-  it('removes the default underline from the footer home link', () => {
     expect(css).toMatch(/\.ii-footer a\s*\{[^}]*text-decoration:\s*none/s)
+    expect(css).toMatch(/\.ii-footer a:hover[^}]*text-decoration:\s*underline/s)
   })
 })

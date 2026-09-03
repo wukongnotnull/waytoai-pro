@@ -36,20 +36,22 @@ describe('Wukong Code landing CSS', () => {
   })
 
   it('keeps editorial sections compact and uses semantic preview content', () => {
-    expect(css).toContain('body.wc-landing .doc-topbar')
-    expect(css).toContain('position: static;')
-    expect(css).toContain('padding: var(--space-8) 0;')
+    expect(css).toContain('--shell: 60rem')
+    expect(css).toContain('padding: var(--section-sm) 0')
+    expect(css).not.toMatch(/body\.wc-landing \.doc-topbar[\s\S]*position:\s*static/)
     expect(css).toContain('.wc-design-metric')
     expect(css).toContain('.wc-design-activity')
     expect(css).not.toContain('.wc-design-row')
   })
 
-  it('removes the default underline from the footer home link', () => {
-    expect(css).toMatch(/\.wc-footer a\s*\{[^}]*text-decoration:\s*none/s)
-  })
-
   it('gives the product name a clear display-level hierarchy', () => {
     expect(css).toMatch(/\.wc-hero-eyebrow\s*\{[^}]*font-family:\s*var\(--font-sans\)/s)
-    expect(css).toMatch(/\.wc-hero-eyebrow\s*\{[^}]*font-size:\s*var\(--fs-display-m\)/s)
+    expect(css).toMatch(/\.wc-hero-eyebrow\s*\{[^}]*font-size:\s*var\(--fs-display-xxl\)/s)
+  })
+
+  it('aligns shell, hero and footer with the Vole landing rhythm', () => {
+    expect(css).toContain('--shell: 60rem')
+    expect(css).toMatch(/\.wc-footer a\s*\{[^}]*text-decoration:\s*none/s)
+    expect(css).toMatch(/\.wc-footer a:hover[^}]*text-decoration:\s*underline/s)
   })
 })

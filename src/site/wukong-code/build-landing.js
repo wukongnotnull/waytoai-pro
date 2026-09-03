@@ -154,8 +154,8 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
           <p class="wc-hero-lead">${escapeHtml(t.hero.lead)}</p>
           <p class="wc-hero-detail">${escapeHtml(t.hero.detail)}</p>
           <div class="wc-actions">
-            <a class="wc-button wc-button-primary" href="${escapeAttr(t.links.install)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.install)}</a>
-            <a class="wc-button wc-button-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+            <a class="wc-button wc-button-lg wc-button-primary" href="${escapeAttr(t.links.install)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.install)}</a>
+            <a class="wc-button wc-button-lg wc-button-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
           </div>
           <p class="wc-hero-trust">${escapeHtml(t.hero.trust)}</p>
         </div>
@@ -260,8 +260,8 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
           <h2 id="wc-close-title">${escapeHtml(t.close.title)}</h2>
           <p class="wc-section-lead">${escapeHtml(t.close.lead)}</p>
           <div class="wc-actions wc-actions-start">
-            <a class="wc-button wc-button-primary" href="${escapeAttr(t.links.install)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.installFull)}</a>
-            <a class="wc-button wc-button-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+            <a class="wc-button wc-button-lg wc-button-primary" href="${escapeAttr(t.links.install)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.installFull)}</a>
+            <a class="wc-button wc-button-lg wc-button-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
           </div>
         </div>
         <p class="wc-close-statement">${escapeHtml(t.close.statement)}</p>

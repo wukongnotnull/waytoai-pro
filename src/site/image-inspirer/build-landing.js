@@ -126,8 +126,8 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
           <p class="ii-hero-lead">${escapeHtml(t.hero.lead)}</p>
           <p class="ii-hero-detail">${escapeHtml(t.hero.detail)}</p>
           <div class="ii-actions">
-            <a class="ii-button ii-button-primary" href="#install">${escapeHtml(t.actions.install)}</a>
-            <a class="ii-button ii-button-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+            <a class="ii-button ii-button-lg ii-button-primary" href="#install">${escapeHtml(t.actions.install)}</a>
+            <a class="ii-button ii-button-lg ii-button-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
           </div>
           <p class="ii-hero-trust">${escapeHtml(t.hero.trust)}</p>
         </div>
@@ -196,8 +196,8 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
           <pre class="ii-code" id="install-commands"><code>${escapeHtml(t.installCommand)}</code></pre>
         </div>
         <div class="ii-actions ii-actions-start">
-          <button type="button" class="ii-button ii-button-primary" data-copy="${escapeAttr(t.installCommand)}" data-copied-label="${escapeAttr(t.actions.copied)}">${escapeHtml(t.actions.copyInstall)}</button>
-          <a class="ii-button ii-button-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+          <button type="button" class="ii-button ii-button-lg ii-button-primary" data-copy="${escapeAttr(t.installCommand)}" data-copied-label="${escapeAttr(t.actions.copied)}">${escapeHtml(t.actions.copyInstall)}</button>
+          <a class="ii-button ii-button-lg ii-button-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
         </div>
         <p class="ii-install-alt">${escapeHtml(t.install.alt)}</p>
         <p class="ii-path-label">${escapeHtml(t.install.afterLabel)}</p>
@@ -230,8 +230,8 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
           <h2 id="ii-close-title">${escapeHtml(t.close.title)}</h2>
           <p class="ii-section-lead">${escapeHtml(t.close.lead)}</p>
           <div class="ii-actions ii-actions-start">
-            <a class="ii-button ii-button-primary" href="#install">${escapeHtml(t.actions.installFull)}</a>
-            <a class="ii-button ii-button-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+            <a class="ii-button ii-button-lg ii-button-primary" href="#install">${escapeHtml(t.actions.installFull)}</a>
+            <a class="ii-button ii-button-lg ii-button-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
           </div>
         </div>
         <p class="ii-close-statement">${escapeHtml(t.close.statement)}</p>

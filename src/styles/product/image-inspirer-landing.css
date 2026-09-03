@@ -1,28 +1,29 @@
-/* Image Inspirer — consumes shared AI之道 semantic tokens from product-base.css */
+/* Image Inspirer — 对齐 Vole 产品页设计系统
+   Token 层来自 product-base.css；本文件只消费 L2 / L3。 */
 
 body.ii-landing {
+  --shell: 60rem;
   color: var(--text);
-  background: var(--background);
-}
-
-body.ii-landing .doc-topbar {
-  position: static;
+  background-color: var(--background);
 }
 
 .ii-shell {
-  width: min(100% - 2rem, 64rem);
-  margin-inline: auto;
+  max-width: var(--shell);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
 }
 
 .doc-topbar-inner.ii-shell {
-  max-width: 64rem;
-  padding-inline: 0;
+  max-width: calc(var(--shell) + 2.5rem);
 }
 
 body.ii-landing .doc-brand {
   font-size: var(--fs-display-xs);
   font-weight: var(--fw-bold);
   letter-spacing: var(--ls-tight);
+  color: var(--text);
 }
 
 body.ii-landing .doc-product {
@@ -30,38 +31,51 @@ body.ii-landing .doc-product {
 }
 
 .ii-hero {
-  padding: var(--space-10) 0 var(--space-8);
+  box-sizing: border-box;
+  padding: var(--space-9) 0 var(--space-10);
   border-bottom: var(--border-w) solid var(--border);
 }
 
 .ii-hero-grid {
   display: grid;
+  width: 100%;
+  max-width: 56rem;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
+  align-items: start;
+  justify-items: start;
+  margin-inline: auto;
 }
 
 .ii-hero-copy {
-  max-width: 44rem;
-  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  width: 100%;
+  min-width: 0;
   text-align: center;
 }
 
 .ii-hero-eyebrow {
-  margin: 0 0 var(--space-3);
+  margin: 0;
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: var(--fs-display-m);
+  font-size: var(--fs-display-xxl);
   font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
   letter-spacing: var(--ls-tighter);
 }
 
 .ii-hero h1 {
   margin: 0;
+  max-width: none;
   font-family: var(--font-sans);
-  font-size: var(--fs-display-m);
+  font-size: var(--fs-display-l);
   font-weight: var(--fw-semibold);
   line-height: var(--lh-tight);
-  letter-spacing: var(--ls-tighter);
+  letter-spacing: var(--ls-tight);
+  color: var(--text);
   text-wrap: balance;
 }
 
@@ -75,36 +89,43 @@ body.ii-landing .doc-product {
 }
 
 .ii-hero-lead {
-  max-width: 32em;
-  margin: var(--space-3) auto 0;
-  font-size: var(--fs-para-s);
-  line-height: var(--lh-loose);
-  color: var(--text-muted);
+  max-width: 36em;
+  margin: 0;
+  font-size: var(--fs-para-m);
+  line-height: var(--lh-normal);
+  color: var(--text);
 }
 
 .ii-hero-detail {
-  max-width: 40em;
-  margin: var(--space-2) auto 0;
+  max-width: 36em;
+  margin: calc(var(--space-2) * -1) 0 0;
   font-size: var(--fs-para-xs);
   line-height: var(--lh-loose);
+  color: var(--text-muted);
 }
 
 .ii-hero-trust {
-  margin: var(--space-4) 0 0;
-  color: var(--text-muted);
+  margin: 0;
   font-family: var(--font-mono);
   font-size: var(--fs-detail-xs);
   line-height: var(--lh-normal);
   letter-spacing: var(--ls-caps);
   text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .ii-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-4);
-  margin-top: var(--space-5);
+  align-items: center;
+  justify-content: center;
+}
+
+.ii-hero-copy .ii-actions {
+  margin-top: var(--space-1);
+  flex-wrap: nowrap;
+  gap: var(--space-3);
 }
 
 .ii-actions-start {
@@ -120,25 +141,34 @@ body.ii-landing .doc-product {
   --btn-text-hover: var(--button-primary-text-hover);
 
   display: inline-flex;
-  min-height: 3rem;
   align-items: center;
   justify-content: center;
-  padding: var(--space-3) var(--space-6);
+  vertical-align: middle;
+  min-height: 2.25rem;
+  padding: var(--space-2) var(--space-4);
+  gap: var(--gap-xs);
   border: var(--border-w) solid var(--btn-border);
   border-radius: var(--radius-md);
   background: var(--btn-bg);
   color: var(--btn-text);
   font-family: var(--font-sans);
-  font-size: var(--fs-detail-l);
+  font-size: var(--fs-detail-m);
   font-weight: var(--fw-medium);
   line-height: var(--lh-flat);
   letter-spacing: var(--ls-tight);
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition:
     background-color var(--dur-base) var(--ease),
     border-color var(--dur-base) var(--ease),
     color var(--dur-base) var(--ease);
+}
+
+.ii-button-lg {
+  min-height: 3rem;
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--fs-detail-l);
 }
 
 .ii-button-secondary {
@@ -159,17 +189,16 @@ body.ii-landing .doc-product {
 }
 
 .ii-button:focus-visible {
-  outline: var(--focus-w) solid var(--accent);
+  outline: var(--focus-w) solid var(--text);
   outline-offset: var(--focus-offset);
 }
 
 .ii-demo {
-  width: min(100%, 44rem);
+  width: 100%;
   min-width: 0;
-  margin-inline: auto;
   border: var(--border-w) solid var(--border);
   border-radius: var(--radius-md);
-  background: var(--card);
+  background: var(--surface);
   overflow: hidden;
 }
 
@@ -247,15 +276,14 @@ body.ii-landing .doc-product {
 }
 
 .ii-section,
-.ii-install,
-.ii-close {
-  padding: var(--space-8) 0;
+.ii-install {
+  padding: var(--section-sm) 0;
   border-bottom: var(--border-w) solid var(--border);
 }
 
 .ii-kicker {
   margin: 0 0 var(--space-2);
-  color: var(--accent-strong);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--fs-detail-xs);
   font-weight: var(--fw-medium);
@@ -266,12 +294,14 @@ body.ii-landing .doc-product {
 .ii-section h2,
 .ii-install h2,
 .ii-close h2 {
-  margin: 0;
+  margin: 0 0 var(--space-3);
+  max-width: none;
   font-family: var(--font-sans);
   font-size: var(--fs-display-m);
   font-weight: var(--fw-semibold);
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-tight);
+  color: var(--text);
   text-wrap: balance;
 }
 
@@ -283,8 +313,9 @@ body.ii-landing .doc-product {
 }
 
 .ii-section-lead {
-  margin: var(--space-3) 0 0;
-  font-size: var(--fs-para-xs);
+  margin: 0 0 var(--space-6);
+  max-width: none;
+  font-size: var(--fs-para-s);
   line-height: var(--lh-loose);
   color: var(--text-muted);
 }
@@ -341,8 +372,9 @@ body.ii-landing .doc-product {
 .ii-pain-list p {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: var(--fs-para-l);
-  line-height: var(--lh-normal);
+  font-size: var(--fs-para-s);
+  line-height: var(--lh-loose);
+  color: var(--text);
   text-wrap: pretty;
 }
 
@@ -465,10 +497,22 @@ body.ii-landing .doc-product {
   line-height: var(--lh-loose);
 }
 
-.ii-install.theme-dark,
-.ii-close.theme-dark {
+.ii-install.theme-dark {
+  padding: var(--section-md) 0;
+  border-top: var(--border-w) solid var(--border);
+  border-bottom: var(--border-w) solid var(--border);
   color: var(--text);
   background: var(--background);
+}
+
+.ii-close.theme-dark {
+  padding: var(--section-md) 0 var(--section-md);
+  color: var(--text);
+  background: var(--background);
+}
+
+.ii-close .ii-actions {
+  margin-top: var(--space-5);
 }
 
 .ii-term {
@@ -497,9 +541,9 @@ body.ii-landing .doc-product {
 
 .ii-path-label {
   margin: var(--space-5) 0 var(--space-2);
-  color: var(--accent-strong);
+  color: var(--text);
   font-family: var(--font-mono);
-  font-size: var(--fs-detail-xs);
+  font-size: var(--fs-detail-s);
   letter-spacing: var(--ls-caps);
   text-transform: uppercase;
 }
@@ -551,7 +595,7 @@ body.ii-landing .doc-product {
 }
 
 .ii-faq-list details {
-  padding: var(--space-3) 0;
+  padding: var(--space-4) 0;
   border-bottom: var(--border-w) solid var(--border);
 }
 
@@ -561,11 +605,14 @@ body.ii-landing .doc-product {
 
 .ii-faq-list summary {
   cursor: pointer;
-  font-family: var(--font-sans);
-  font-size: var(--fs-display-xs);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-snug);
   list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--fs-detail-l);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
 }
 
 .ii-faq-list summary::-webkit-details-marker {
@@ -574,13 +621,13 @@ body.ii-landing .doc-product {
 
 .ii-faq-list summary::after {
   content: '+';
-  float: right;
-  color: var(--accent-strong);
   font-family: var(--font-mono);
+  color: var(--text-muted);
+  flex-shrink: 0;
 }
 
 .ii-faq-list details[open] summary::after {
-  content: '–';
+  content: '−';
 }
 
 .ii-faq-list p {
@@ -610,20 +657,38 @@ body.ii-landing .doc-product {
 
 .ii-footer {
   display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-5) 0;
-  font-family: var(--font-mono);
-  font-size: var(--fs-detail-xs);
+  gap: var(--space-2) var(--space-5);
+  margin-top: 0;
+  padding: var(--space-4) 0 var(--space-6);
+  border-top: var(--border-w) solid var(--border);
 }
 
 .ii-footer a {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-detail-s);
+  font-weight: var(--fw-medium);
   text-decoration: none;
+}
+
+.ii-footer a:hover,
+.ii-footer a:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .ii-footer p {
   margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
   color: var(--text-muted);
+  line-height: var(--lh-flat);
 }
 
 @media (max-width: 900px) {
@@ -641,26 +706,44 @@ body.ii-landing .doc-product {
   }
 }
 
-@media (max-width: 760px) {
-  .ii-shell {
-    width: min(100% - 1.5rem, 64rem);
-  }
-
-  .doc-topbar-inner.ii-shell {
-    width: calc(100% - 1.5rem);
-  }
-
+@media (max-width: 759.98px) {
   .ii-hero {
-    padding-top: var(--space-8);
+    padding: var(--space-8) 0 var(--space-9);
   }
 
+  .ii-hero-grid {
+    gap: var(--space-6);
+  }
+
+  .ii-hero-copy .ii-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 639.98px) {
   .ii-actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 20rem;
+  }
+
+  .ii-hero-copy .ii-actions {
+    flex-direction: column;
     align-items: stretch;
   }
 
   .ii-button {
-    flex: 1 1 12rem;
+    flex: 1 1 auto;
   }
+
+  .ii-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 760px) {
 
   .ii-capability-head {
     position: static;
