@@ -17,7 +17,7 @@ export function redirectStubHtml(to) {
  * Every page this site ships, declared exactly once.
  *
  * Consumers derive from this list instead of keeping their own copy:
- * `vite.config.js` (dev middleware + dist emission), `src/seo/sitemap.js`
+ * Astro static routes (`src/site/routes.js`), `src/seo/sitemap.js`
  * (`INDEXABLE_PATHS`) and `scripts/assert-i18n-dist.mjs` (expected dist files).
  *
  * Fields:

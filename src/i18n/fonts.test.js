@@ -40,31 +40,10 @@ describe('fontsHref 按 locale 分流 CJK 字形', () => {
   })
 })
 
-/**
- * 四个静态 HTML 是手写的（进不了 JS 管道），只能靠测试保证它们
- * 和 fontsHref 的 locale 分流不漂移。design-system.html 是固定简中的样张页。
- */
-describe('静态 HTML 的字体链接与 fontsHref 一致', () => {
-  const pages = [
-    ['index.html', 'zh-CN'],
-    ['en/index.html', 'en'],
-    ['zh-TW/index.html', 'zh-TW'],
-    ['design-system.html', 'zh-CN'],
-  ]
-
-  for (const [page, locale] of pages) {
-    it(`${page} → ${locale}`, () => {
-      const html = read(page)
-      const file = locale === 'zh-TW' ? 'fonts-tc.css' : 'fonts-sc.css'
-      expect(html, page).toContain(file)
-      expect(html, page).not.toMatch(FONT_CDN)
-    })
-  }
-
-  it('没有任何页面残留 Playfair', () => {
-    for (const [page] of pages) {
-      expect(read(page), page).not.toContain('Playfair')
-    }
+describe('Astro layouts pick fonts through fontAssetName', () => {
+  it('matches fontsHref', () => {
+    expect(read('site/asset-urls.js')).toContain("locale === 'zh-TW' ? 'fonts-tc'")
+    expect(read('site/asset-urls.js')).toContain("'fonts-sc'")
   })
 })
 

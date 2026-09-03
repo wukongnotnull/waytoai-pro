@@ -1,5 +1,6 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const require = createRequire(import.meta.url)
@@ -24,6 +25,10 @@ describe('astro.config.mjs', () => {
     expect(src).toContain("site: 'https://waytoai.cn'")
     expect(src).not.toContain('i18n:')
     expect(src).not.toContain("assets: '_astro'")
+  })
+
+  it('no longer ships a Vite MPA config', () => {
+    expect(existsSync(resolve(process.cwd(), 'vite.config.js'))).toBe(false)
   })
 
   it('locks every undici package to a Node 20.19.0-compatible engines range', () => {
