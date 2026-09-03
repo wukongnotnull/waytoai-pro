@@ -12,7 +12,7 @@ export const PRODUCT = {
   'chronobee-landing': {
     seo: chronobeeSeo,
     body: renderChronoBeeBody,
-    cssNames: ['product-base', 'product-chrome', 'chronobee-landing'],
+    cssNames: ['product-base', 'product-buttons', 'product-chrome', 'chronobee-landing'],
   },
   'chronobee-privacy': {
     seo: chronobeePrivacySeo,
@@ -27,22 +27,22 @@ export const PRODUCT = {
   'qnoto-landing': {
     seo: qnotoSeo,
     body: renderQnotoBody,
-    cssNames: ['product-base', 'product-chrome', 'qnoto-landing'],
+    cssNames: ['product-base', 'product-buttons', 'product-chrome', 'qnoto-landing'],
   },
   'vole-landing': {
     seo: voleSeo,
     body: renderVoleBody,
-    cssNames: ['product-base', 'vole-landing'],
+    cssNames: ['product-base', 'product-buttons', 'vole-landing'],
   },
   'wukong-code-landing': {
     seo: wukongCodeSeo,
     body: renderWukongCodeBody,
-    cssNames: ['product-base', 'wukong-code-landing'],
+    cssNames: ['product-base', 'product-buttons', 'wukong-code-landing'],
   },
   'image-inspirer-landing': {
     seo: imageInspirerSeo,
     body: renderImageInspirerBody,
-    cssNames: ['product-base', 'image-inspirer-landing'],
+    cssNames: ['product-base', 'product-buttons', 'image-inspirer-landing'],
   },
 }
 

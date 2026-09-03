@@ -103,67 +103,6 @@ body.cb-landing .doc-product {
 }
 
 /* ============================================
-   CTA — 与主站 .btn 同构：基础类 + 变体只重指变量
-   ============================================ */
-.cb-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  min-height: 3rem;
-  padding: var(--space-3) var(--space-6);
-
-  border: var(--border-w) solid var(--btn-border);
-  border-radius: var(--radius-md);
-  background: var(--btn-bg);
-  color: var(--btn-text);
-
-  font-family: var(--font-sans);
-  font-size: var(--fs-detail-l);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-flat);
-  letter-spacing: var(--ls-tight);
-  text-decoration: none;
-  white-space: nowrap;
-
-  transition: background-color var(--dur-base) var(--ease),
-              border-color var(--dur-base) var(--ease),
-              color var(--dur-base) var(--ease);
-
-  --btn-bg: var(--button-primary-bg);
-  --btn-border: var(--button-primary-border);
-  --btn-text: var(--button-primary-text);
-  --btn-bg-hover: var(--button-primary-bg-hover);
-  --btn-border-hover: var(--button-primary-border-hover);
-  --btn-text-hover: var(--button-primary-text-hover);
-}
-
-.cb-btn:hover,
-.cb-btn:focus-visible {
-  background: var(--btn-bg-hover);
-  border-color: var(--btn-border-hover);
-  color: var(--btn-text-hover);
-}
-
-.cb-btn-primary {
-  --btn-bg: var(--button-primary-bg);
-  --btn-border: var(--button-primary-border);
-  --btn-text: var(--button-primary-text);
-  --btn-bg-hover: var(--button-primary-bg-hover);
-  --btn-border-hover: var(--button-primary-border-hover);
-  --btn-text-hover: var(--button-primary-text-hover);
-}
-
-.cb-btn-ghost {
-  --btn-bg: var(--button-secondary-bg);
-  --btn-border: var(--button-secondary-border);
-  --btn-text: var(--button-secondary-text);
-  --btn-bg-hover: var(--button-secondary-bg-hover);
-  --btn-border-hover: var(--button-secondary-border-hover);
-  --btn-text-hover: var(--button-secondary-text-hover);
-}
-
-/* ============================================
    区块
    ============================================ */
 .cb-section {

@@ -114,8 +114,8 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
         </div>
         <h1>${escapeHtml(t.heroH1)}</h1>
         <div class="cb-actions">
-          <a class="cb-btn cb-btn-primary" href="${escapeAttr(CHRONOBEE_APP_STORE_HREF)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.download)}</a>
-          <a class="cb-btn cb-btn-ghost" href="#pro">${escapeHtml(t.actions.pro)}</a>
+          <a class="product-btn product-btn-lg product-btn-primary" href="${escapeAttr(CHRONOBEE_APP_STORE_HREF)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.download)}</a>
+          <a class="product-btn product-btn-lg product-btn-secondary" href="#pro">${escapeHtml(t.actions.pro)}</a>
         </div>
       </div>
 
@@ -178,7 +178,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
           ${proItems}
         </ul>
         <div class="cb-actions">
-          <a class="cb-btn cb-btn-primary" href="#download">${escapeHtml(t.actions.upgradePro)}</a>
+          <a class="product-btn product-btn-lg product-btn-primary" href="#download">${escapeHtml(t.actions.upgradePro)}</a>
         </div>
       </div>
     </section>
@@ -206,7 +206,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
         <h2 id="close-title">${escapeHtml(t.close.title)}</h2>
         <p>${escapeHtml(t.close.lead)}</p>
         <div class="cb-actions">
-          <a class="cb-btn cb-btn-primary" href="${escapeAttr(CHRONOBEE_APP_STORE_HREF)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.downloadNow)}</a>
+          <a class="product-btn product-btn-lg product-btn-primary" href="${escapeAttr(CHRONOBEE_APP_STORE_HREF)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.downloadNow)}</a>
         </div>
       </section>
 
@@ -262,7 +262,7 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
   return renderDocument({
     locale,
     seo: chronobeeSeo(locale),
-    cssNames: ['product-base', 'product-chrome', 'chronobee-landing'],
+    cssNames: ['product-base', 'product-buttons', 'product-chrome', 'chronobee-landing'],
     bodyClass,
     body: html,
   })

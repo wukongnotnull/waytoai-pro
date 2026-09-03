@@ -72,10 +72,9 @@ body.vl-landing .doc-product {
   opacity: 0;
   z-index: 0;
   pointer-events: none;
-  border: var(--border-w) solid var(--border);
+  border: var(--border-w) solid var(--border-hover);
   border-radius: var(--radius-md);
   background: var(--surface);
-  box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--text) 16%, transparent);
 }
 
 .vl-hero-shots figure.is-active {
@@ -235,80 +234,6 @@ body.vl-landing .doc-product {
   flex-wrap: wrap;
   gap: var(--space-4);
   align-items: center;
-}
-
-/* Buttons — 对齐设计系统 §8：基础类只消费 L3，变体只重指变量 */
-.vl-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  vertical-align: middle;
-
-  min-height: 2.25rem;
-  padding: var(--space-2) var(--space-4);
-  gap: var(--gap-xs);
-
-  border: var(--border-w) solid var(--btn-border);
-  border-radius: var(--radius-md);
-  background: var(--btn-bg);
-  color: var(--btn-text);
-
-  font-family: var(--font-sans);
-  font-size: var(--fs-detail-m);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-flat);
-  letter-spacing: var(--ls-tight);
-  text-align: center;
-  text-decoration: none;
-
-  cursor: pointer;
-  transition: background-color var(--dur-base) var(--ease),
-              border-color var(--dur-base) var(--ease),
-              color var(--dur-base) var(--ease);
-
-  --btn-bg: var(--button-primary-bg);
-  --btn-border: var(--button-primary-border);
-  --btn-text: var(--button-primary-text);
-  --btn-bg-hover: var(--button-primary-bg-hover);
-  --btn-border-hover: var(--button-primary-border-hover);
-  --btn-text-hover: var(--button-primary-text-hover);
-}
-
-.vl-btn:hover,
-.vl-btn:focus-visible {
-  background: var(--btn-bg-hover);
-  border-color: var(--btn-border-hover);
-  color: var(--btn-text-hover);
-}
-
-a.vl-btn,
-a.vl-btn:hover,
-a.vl-btn:focus-visible {
-  text-decoration: none;
-}
-
-.vl-btn-primary {
-  --btn-bg: var(--button-primary-bg);
-  --btn-border: var(--button-primary-border);
-  --btn-text: var(--button-primary-text);
-  --btn-bg-hover: var(--button-primary-bg-hover);
-  --btn-border-hover: var(--button-primary-border-hover);
-  --btn-text-hover: var(--button-primary-text-hover);
-}
-
-.vl-btn-secondary {
-  --btn-bg: var(--button-secondary-bg);
-  --btn-border: var(--button-secondary-border);
-  --btn-text: var(--button-secondary-text);
-  --btn-bg-hover: var(--button-secondary-bg-hover);
-  --btn-border-hover: var(--button-secondary-border-hover);
-  --btn-text-hover: var(--button-secondary-text-hover);
-}
-
-.vl-btn-lg {
-  min-height: 3rem;
-  padding: var(--space-3) var(--space-6);
-  font-size: var(--fs-detail-l);
 }
 
 /* Plan pane signature */

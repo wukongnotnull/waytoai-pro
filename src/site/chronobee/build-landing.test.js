@@ -81,6 +81,7 @@ describe('buildChronoBeeLanding', () => {
 
   it('loads shared chrome plus Chrono Bee–only rules, not Qnoto', () => {
     const html = buildChronoBeeLanding('zh-CN')
+    expect(html).toContain('/styles/product/product-buttons.css')
     expect(html).toContain('/styles/product/product-chrome.css')
     expect(html).toContain('/styles/product/chronobee-landing.css')
     expect(html).not.toContain('qnoto-landing.css')

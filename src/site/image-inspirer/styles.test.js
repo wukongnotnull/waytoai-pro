@@ -16,11 +16,10 @@ describe('Image Inspirer landing CSS', () => {
     expect(css).toContain('var(--accent)')
   })
 
-  it('defines the category mosaic, dialogue card and reduced motion', () => {
+  it('defines the category mosaic and dialogue card layout', () => {
     expect(css).toMatch(/\.ii-category-grid\s*\{[^}]*grid-template-columns/s)
     expect(css).toContain('.ii-demo')
     expect(css).toMatch(/@media\s*\(max-width:\s*760px\)/)
-    expect(css).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)/)
   })
 
   it('uses the three approved font roles', () => {

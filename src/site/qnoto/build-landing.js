@@ -123,8 +123,8 @@ export function renderQnotoBody(locale = DEFAULT_LOCALE) {
           <p class="qn-hero-lead">${escapeHtml(t.heroLead)}</p>
         </div>
         <div class="cb-actions">
-          <a class="cb-btn cb-btn-primary" href="${escapeAttr(QNOTO_PUBLIC_DMG_HREF)}" download="${escapeAttr(QNOTO_DOWNLOAD_FILENAME)}">${escapeHtml(t.actions.download)}</a>
-          <a class="cb-btn cb-btn-ghost" href="#features">${escapeHtml(t.actions.pro)}</a>
+          <a class="product-btn product-btn-lg product-btn-primary" href="${escapeAttr(QNOTO_PUBLIC_DMG_HREF)}" download="${escapeAttr(QNOTO_DOWNLOAD_FILENAME)}">${escapeHtml(t.actions.download)}</a>
+          <a class="product-btn product-btn-lg product-btn-secondary" href="#features">${escapeHtml(t.actions.pro)}</a>
         </div>
       </div>
 
@@ -218,7 +218,7 @@ export function renderQnotoBody(locale = DEFAULT_LOCALE) {
         <h2 id="close-title">${escapeHtml(t.close.title)}</h2>
         <p>${escapeHtml(t.close.lead)}</p>
         <div class="cb-actions">
-          <a class="cb-btn cb-btn-primary" href="${escapeAttr(QNOTO_PUBLIC_DMG_HREF)}" download="${escapeAttr(QNOTO_DOWNLOAD_FILENAME)}">${escapeHtml(t.actions.downloadNow)}</a>
+          <a class="product-btn product-btn-lg product-btn-primary" href="${escapeAttr(QNOTO_PUBLIC_DMG_HREF)}" download="${escapeAttr(QNOTO_DOWNLOAD_FILENAME)}">${escapeHtml(t.actions.downloadNow)}</a>
         </div>
       </section>
 
@@ -236,7 +236,7 @@ export function buildQnotoLanding(locale = DEFAULT_LOCALE) {
   return renderDocument({
     locale,
     seo: qnotoSeo(locale),
-    cssNames: ['product-base', 'product-chrome', 'qnoto-landing'],
+    cssNames: ['product-base', 'product-buttons', 'product-chrome', 'qnoto-landing'],
     bodyClass,
     body: html,
   })

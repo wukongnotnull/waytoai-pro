@@ -6,7 +6,7 @@ describe('renderDocument', () => {
     const html = renderDocument({
       locale: 'zh-CN',
       seo: '<title>T</title>',
-      cssNames: ['product-base', 'product-chrome', 'qnoto-landing'],
+      cssNames: ['product-base', 'product-buttons', 'product-chrome', 'qnoto-landing'],
       bodyClass: 'cb-landing qnoto-landing',
       body: '<main>body</main>',
     })

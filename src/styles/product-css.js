@@ -19,6 +19,7 @@ export const PRODUCT_CSS_DIR = '/styles/product'
 /** Every product stylesheet, keyed by the name a builder asks for. */
 export const PRODUCT_CSS_NAMES = [
   'product-base',
+  'product-buttons',
   'product-chrome',
   'chronobee-landing',
   'qnoto-landing',

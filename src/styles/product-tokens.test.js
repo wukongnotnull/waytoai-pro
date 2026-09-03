@@ -219,7 +219,16 @@ describe('showcase-only themes stay off the product pages', () => {
 })
 
 describe('the flat-paper conventions hold', () => {
-  const flat = ['product-base.css', 'product-chrome.css', 'chronobee-landing.css', 'qnoto-landing.css']
+  const flat = [
+    'product-base.css',
+    'product-buttons.css',
+    'product-chrome.css',
+    'chronobee-landing.css',
+    'qnoto-landing.css',
+    'vole-landing.css',
+    'wukong-code-landing.css',
+    'image-inspirer-landing.css',
+  ]
 
   it('no box-shadow and no gradients', () => {
     for (const file of flat) {

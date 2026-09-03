@@ -1,6 +1,7 @@
 import fontsSc from '../styles/fonts/fonts-sc.css?url'
 import fontsTc from '../styles/fonts/fonts-tc.css?url'
 import productBase from '../styles/product/product-base.css?url'
+import productButtons from '../styles/product/product-buttons.css?url'
 import productChrome from '../styles/product/product-chrome.css?url'
 import chronobeeLanding from '../styles/product/chronobee-landing.css?url'
 import qnotoLanding from '../styles/product/qnoto-landing.css?url'
@@ -14,6 +15,7 @@ const TABLE = {
   'fonts-sc': fontsSc,
   'fonts-tc': fontsTc,
   'product-base': productBase,
+  'product-buttons': productButtons,
   'product-chrome': productChrome,
   'chronobee-landing': chronobeeLanding,
   'qnoto-landing': qnotoLanding,

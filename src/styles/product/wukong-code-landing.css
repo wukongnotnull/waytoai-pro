@@ -119,67 +119,6 @@ body.wc-landing .doc-product {
   justify-content: flex-start;
 }
 
-.wc-button {
-  --btn-bg: var(--button-primary-bg);
-  --btn-border: var(--button-primary-border);
-  --btn-text: var(--button-primary-text);
-  --btn-bg-hover: var(--button-primary-bg-hover);
-  --btn-border-hover: var(--button-primary-border-hover);
-  --btn-text-hover: var(--button-primary-text-hover);
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  vertical-align: middle;
-  min-height: 2.25rem;
-  padding: var(--space-2) var(--space-4);
-  gap: var(--gap-xs);
-  border: var(--border-w) solid var(--btn-border);
-  border-radius: var(--radius-md);
-  background: var(--btn-bg);
-  color: var(--btn-text);
-  font-family: var(--font-sans);
-  font-size: var(--fs-detail-m);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-flat);
-  letter-spacing: var(--ls-tight);
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background-color var(--dur-base) var(--ease),
-    border-color var(--dur-base) var(--ease),
-    color var(--dur-base) var(--ease);
-}
-
-.wc-button-lg {
-  min-height: 3rem;
-  padding: var(--space-3) var(--space-6);
-  font-size: var(--fs-detail-l);
-}
-
-.wc-button-secondary {
-  --btn-bg: var(--button-secondary-bg);
-  --btn-border: var(--button-secondary-border);
-  --btn-text: var(--button-secondary-text);
-  --btn-bg-hover: var(--button-secondary-bg-hover);
-  --btn-border-hover: var(--button-secondary-border-hover);
-  --btn-text-hover: var(--button-secondary-text-hover);
-}
-
-.wc-button:hover,
-.wc-button:focus-visible {
-  border-color: var(--btn-border-hover);
-  background: var(--btn-bg-hover);
-  color: var(--btn-text-hover);
-  text-decoration: none;
-}
-
-.wc-button:focus-visible {
-  outline: var(--focus-w) solid var(--text);
-  outline-offset: var(--focus-offset);
-}
-
 .wc-stage-trigger:focus-visible,
 .wc-compare-toggle:focus-visible {
   outline: var(--focus-w) solid var(--text);
@@ -879,7 +818,7 @@ body.wc-landing .doc-product {
     align-items: stretch;
   }
 
-  .wc-button {
+  .product-btn {
     flex: 1 1 auto;
   }
 
@@ -982,7 +921,6 @@ body.wc-landing .doc-product {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wc-button,
   .wc-stage-trigger,
   .wc-stage-detail,
   .wc-design-panel {

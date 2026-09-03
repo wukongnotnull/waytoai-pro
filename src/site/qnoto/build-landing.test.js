@@ -17,6 +17,7 @@ describe('buildQnotoLanding', () => {
   it('does not pay for Chrono Bee–only stylesheet', () => {
     const html = buildQnotoLanding('zh-CN')
     expect(html).toContain('/styles/product/product-base.css')
+    expect(html).toContain('/styles/product/product-buttons.css')
     expect(html).toContain('/styles/product/product-chrome.css')
     expect(html).toContain('/styles/product/qnoto-landing.css')
     expect(html).not.toContain('chronobee-landing.css')
@@ -275,7 +276,8 @@ describe('buildQnotoLanding', () => {
     expect(osbar).not.toMatch(/80%/)
     expect(osbar).not.toContain('qn-demo-os-battery')
     expect(qnotoLandingCss).not.toMatch(/\.qn-demo-osbar\s*\{[^}]*background:\s*#1c1c1e/)
-    expect(qnotoLandingCss).toMatch(/\.qn-demo-osbar\s*\{[^}]*background:\s*rgb\(/)
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-osbar\s*\{[^}]*background:\s*var\(--demo-osbar-bg\)/)
+    expect(qnotoLandingCss).toMatch(/\.qn-demo-mac\s*\{[^}]*--demo-osbar-bg:\s*rgb\(/s)
     expect(qnotoLandingCss).toMatch(
       /\.qn-demo-osbar\s*\{[^}]*font-size:\s*clamp\(0\.38rem,\s*0\.85vw,\s*0\.48rem\)/
     )
@@ -346,16 +348,16 @@ describe('buildQnotoLanding', () => {
     const html = buildQnotoLanding('zh-CN')
     const hero = html.match(/<section class="cb-hero"[\s\S]*?<\/section>/)?.[0] ?? ''
     expect(qnotoLandingCss).toMatch(
-      /\.qn-demo-overlay\s*\{[^}]*font-family:\s*'PingFang SC',\s*Helvetica/
+      /\.qn-demo-overlay\s*\{[^}]*font-family:\s*var\(--demo-font-editor\)/
     )
     expect(qnotoLandingCss).toMatch(
       /\.qn-demo-editor textarea\s*\{[^}]*font-size:\s*0\.83em/
     )
     expect(qnotoLandingCss).toMatch(
-      /\.qn-demo-editor textarea\s*\{[^}]*font-family:\s*'PingFang SC',\s*Helvetica/
+      /\.qn-demo-editor textarea\s*\{[^}]*font-family:\s*var\(--demo-font-editor\)/
     )
     expect(qnotoLandingCss).toMatch(
-      /\.qn-demo-preview\s*\{[^}]*font-family:\s*'PingFang SC',\s*Helvetica/
+      /\.qn-demo-preview\s*\{[^}]*font-family:\s*var\(--demo-font-editor\)/
     )
     expect(qnotoLandingCss).toMatch(
       /\.qn-demo-preview\s*\{[^}]*font-size:\s*0\.83em/
@@ -384,7 +386,7 @@ describe('buildQnotoLanding', () => {
     )
     expect(qnotoLandingCss).toMatch(/\.qn-demo-toolbar\s*\{[^}]*flex-wrap:\s*nowrap/)
     expect(qnotoLandingCss).toMatch(
-      /\.qn-demo-toolbar\s*\{[^}]*font-family:\s*-apple-system/
+      /\.qn-demo-toolbar\s*\{[^}]*font-family:\s*var\(--demo-font-toolbar\)/
     )
     expect(qnotoLandingCss).toMatch(
       /\[data-open='true'\]\s+\.qn-demo-overlay\s*\{[^}]*width:\s*51%/

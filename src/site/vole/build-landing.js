@@ -135,8 +135,8 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
           <h1>${escapeHtml(t.heroH1)}</h1>
           <p class="vl-hero-lead">${escapeHtml(t.heroLead)}</p>
           <div class="vl-actions">
-            <a class="vl-btn vl-btn-lg vl-btn-primary" href="#install">${escapeHtml(t.actions.installCli)}</a>
-            <a class="vl-btn vl-btn-lg vl-btn-secondary" href="#app">${escapeHtml(t.actions.downloadApp)}</a>
+            <a class="product-btn product-btn-lg product-btn-primary" href="#install">${escapeHtml(t.actions.installCli)}</a>
+            <a class="product-btn product-btn-lg product-btn-secondary" href="#app">${escapeHtml(t.actions.downloadApp)}</a>
           </div>
         </div>
         <aside class="vl-hero-shots" aria-label="${escapeAttr(t.heroH1)}" data-hero-carousel>
@@ -218,8 +218,8 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
           <pre class="vl-code" id="install-commands"><code>${escapeHtml(t.installCommands)}</code></pre>
         </div>
         <div class="vl-actions">
-          <button type="button" class="vl-btn vl-btn-lg vl-btn-primary" data-copy="${escapeAttr(t.installCommands)}" data-copied-label="${escapeAttr(t.actions.copied)}">${escapeHtml(t.actions.copyInstall)}</button>
-          <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.openReleases)}</a>
+          <button type="button" class="product-btn product-btn-lg product-btn-primary" data-copy="${escapeAttr(t.installCommands)}" data-copied-label="${escapeAttr(t.actions.copied)}">${escapeHtml(t.actions.copyInstall)}</button>
+          <a class="product-btn product-btn-lg product-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.openReleases)}</a>
         </div>
         <p class="vl-alt">${escapeHtml(t.install.alt)}</p>
         <p class="vl-path-label">${escapeHtml(t.install.afterLabel)}</p>
@@ -238,8 +238,8 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
           </ul>
           <div class="vl-app-cta">
             <div class="vl-actions">
-              <a class="vl-btn vl-btn-lg vl-btn-primary" href="${escapeAttr(t.links.appReleases)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.app.download)}</a>
-              <a class="vl-btn vl-btn-lg vl-btn-secondary" href="${escapeAttr(t.links.appGithub)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.app.browseSource)}</a>
+              <a class="product-btn product-btn-lg product-btn-primary" href="${escapeAttr(t.links.appReleases)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.app.download)}</a>
+              <a class="product-btn product-btn-lg product-btn-secondary" href="${escapeAttr(t.links.appGithub)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.app.browseSource)}</a>
             </div>
             <p class="vl-trust">${escapeHtml(t.app.trust)}</p>
           </div>
@@ -314,8 +314,8 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
         <h2 id="close-title">${escapeHtml(t.close.title)}</h2>
         <p>${escapeHtml(t.close.lead)}</p>
         <div class="vl-actions">
-          <a class="vl-btn vl-btn-lg vl-btn-primary" href="#install">${escapeHtml(t.actions.installNow)}</a>
-          <a class="vl-btn vl-btn-lg vl-btn-secondary" href="#app">${escapeHtml(t.actions.downloadNow)}</a>
+          <a class="product-btn product-btn-lg product-btn-primary" href="#install">${escapeHtml(t.actions.installNow)}</a>
+          <a class="product-btn product-btn-lg product-btn-secondary" href="#app">${escapeHtml(t.actions.downloadNow)}</a>
         </div>
       </div>
     </section>
@@ -385,7 +385,7 @@ export function buildVoleLanding(locale = DEFAULT_LOCALE) {
   return renderDocument({
     locale,
     seo: voleSeo(locale),
-    cssNames: ['product-base', 'vole-landing'],
+    cssNames: ['product-base', 'product-buttons', 'vole-landing'],
     bodyClass,
     body: html,
   })
