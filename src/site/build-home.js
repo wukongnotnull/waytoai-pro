@@ -40,7 +40,7 @@ function buildSocialLinks(home) {
   }))
 }
 
-/** Pure HTML assembler for home — used by client mount and Vite prerender. */
+/** Home body HTML. Astro layouts inject it at compile time. */
 export function buildHomeHtml(locale = DEFAULT_LOCALE) {
   const { home, common } = getHomeMessages(locale)
   const navLinks = buildNavLinks(home, locale)

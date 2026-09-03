@@ -23,19 +23,20 @@ if (page.id !== 'home' && page.emit !== 'redirect' && !PRODUCT[page.id]) {
 }
 
 const product = PRODUCT[page.id]
+const rendered = product ? product.body(locale) : null
 ---
 {page.id === 'home' ? (
   <HomeLayout locale={locale} seoHtml={buildHomeSeo(locale)}>
     <div id="home-root" data-back-to-top={getHomeMessages(locale).common.backToTop} set:html={buildHomeHtml(locale)} />
   </HomeLayout>
-) : product ? (
+) : rendered ? (
   <ProductLayout
     locale={locale}
     seoHtml={product.seo(locale)}
-    bodyClass={product.body(locale).bodyClass}
+    bodyClass={rendered.bodyClass}
     cssNames={product.cssNames}
   >
-    <Fragment set:html={product.body(locale).html} />
+    <Fragment set:html={rendered.html} />
   </ProductLayout>
 ) : (
   <Fragment set:html={redirectStubHtml(redirectTargetFor(page, locale))} />
