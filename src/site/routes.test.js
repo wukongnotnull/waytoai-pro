@@ -10,6 +10,8 @@ describe('pathFromSlug', () => {
     expect(pathFromSlug('qnoto')).toBe('/qnoto')
     expect(pathFromSlug('en/qnoto')).toBe('/en/qnoto')
     expect(pathFromSlug('zh-TW/chronobee/privacy')).toBe('/zh-TW/chronobee/privacy')
+    expect(pathFromSlug(['en', 'qnoto'])).toBe('/en/qnoto')
+    expect(pathFromSlug(['zh-TW', 'chronobee', 'privacy'])).toBe('/zh-TW/chronobee/privacy')
   })
 })
 

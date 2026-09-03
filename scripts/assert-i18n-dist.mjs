@@ -1,5 +1,6 @@
-import { existsSync, readFileSync } from 'fs'
+import { existsSync, readFileSync, readdirSync } from 'fs'
 import { resolve } from 'path'
+import { isExistingFile, requireHomeIslandFilename } from '../src/site/dist-assert.js'
 import { listPageInstances } from '../src/site/registry.js'
 
 const dist = resolve(process.cwd(), 'dist')
@@ -149,8 +150,8 @@ let failed = false
 
 for (const rel of required) {
   const full = resolve(dist, rel)
-  if (!existsSync(full)) {
-    console.error(`missing: dist/${rel}`)
+  if (!isExistingFile(full)) {
+    console.error(`missing file: dist/${rel}`)
     failed = true
   }
 }
@@ -256,20 +257,17 @@ for (const file of requiredPageFiles) {
 }
 
 const assetsDir = resolve(dist, 'assets')
-if (existsSync(assetsDir)) {
-  const { readdirSync } = await import('fs')
-  const homeJs = readdirSync(assetsDir).find(
-    (f) =>
-      (f.includes('home-client') || f.includes('HomeLayout')) &&
-      f.endsWith('.js'),
-  )
-  if (homeJs) {
-    const code = readFileSync(resolve(assetsDir, homeJs), 'utf8')
-    if (code.includes('Principles we follow') || code.includes('我们遵循的原则')) {
-      console.error(`${homeJs} still contains Chrono Bee privacy strings`)
-      failed = true
-    }
+const assetFiles = existsSync(assetsDir) ? readdirSync(assetsDir) : []
+try {
+  const homeJs = requireHomeIslandFilename(assetFiles)
+  const code = readFileSync(resolve(assetsDir, homeJs), 'utf8')
+  if (code.includes('Principles we follow') || code.includes('我们遵循的原则')) {
+    console.error(`${homeJs} still contains Chrono Bee privacy strings`)
+    failed = true
   }
+} catch (err) {
+  console.error(err.message)
+  failed = true
 }
 
 if (failed) {

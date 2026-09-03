@@ -223,6 +223,21 @@ describe('measured page markup stays compatible with the CSP we can ship', () =>
     }
   })
 
+  it('Astro document shells load styles through assetUrl, not a CDN', () => {
+    const shells = [
+      'src/layouts/BaseLayout.astro',
+      'src/layouts/HomeLayout.astro',
+      'src/layouts/ProductLayout.astro',
+      'src/pages/design-system.html.astro',
+    ]
+    for (const rel of shells) {
+      const html = read(rel)
+      expect(html, rel).toContain('assetUrl(')
+      expect(html, rel).not.toMatch(EXTERNAL_HOST)
+      expect(html, rel).not.toContain('fonts.googleapis.com')
+    }
+  })
+
   it('still uses inline executable scripts and style attributes', () => {
     const inlinePages = ['imageInspirer', 'vole', 'chronobee', 'qnoto', 'wukongCode']
     for (const name of inlinePages) {

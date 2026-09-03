@@ -31,6 +31,13 @@ describe('astro.config.mjs', () => {
     expect(existsSync(resolve(process.cwd(), 'vite.config.js'))).toBe(false)
   })
 
+  it('flattens design-system.html through path.join, not URL resolve', () => {
+    expect(src).toContain("from './src/site/preserve-legacy-html-page.js'")
+    expect(src).toContain('flattenLegacyHtmlPage')
+    expect(src).toContain('fileURLToPath')
+    expect(src).not.toContain("new URL('design-system.html/index.html'")
+  })
+
   it('locks every undici package to a Node 20.19.0-compatible engines range', () => {
     const entries = undiciLockEntries()
     expect(entries.length).toBeGreaterThan(0)

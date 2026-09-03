@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { applyMarkdown, continueList, toggleTodo } from './markdown-format.js'
 import { renderMarkdownLive, renderMarkdownPreview } from './markdown-preview.js'
@@ -20,6 +20,14 @@ import {
   requestExpand,
   toggleTrigger,
 } from './overlay-policy.js'
+
+export function qnotoDemoSourcePath(file) {
+  const full = resolve(process.cwd(), 'src/site/qnoto', file)
+  if (!existsSync(full)) {
+    throw new Error(`qnoto demo source missing: ${full} (run astro build from the repo root)`)
+  }
+  return full
+}
 
 export const HOVER_EXIT_GRACE_MS = 180
 export const TOUR_START_MS = 1600
@@ -470,13 +478,13 @@ export function initQnotoHeroDemo(root = document) {
 }
 
 function browserSource(file) {
-  return readFileSync(resolve('src/site/qnoto', file), 'utf8')
+  return readFileSync(qnotoDemoSourcePath(file), 'utf8')
     .replace(/^import[\s\S]*?from ['"].+['"];?\s*$/gm, '')
     .replace(/^export /gm, '')
 }
 
 function initQnotoHeroDemoSource() {
-  const src = readFileSync(resolve('src/site/qnoto/hero-demo.js'), 'utf8')
+  const src = readFileSync(qnotoDemoSourcePath('hero-demo.js'), 'utf8')
   const start = src.indexOf('export function initQnotoHeroDemo')
   const end = src.indexOf('\nfunction browserSource')
   if (start < 0 || end < 0) {

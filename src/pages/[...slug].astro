@@ -1,9 +1,6 @@
 ---
-import HomeLayout from '../layouts/HomeLayout.astro'
+import HomePage from '../layouts/HomePage.astro'
 import ProductLayout from '../layouts/ProductLayout.astro'
-import { buildHomeSeo } from '../seo/home-seo.js'
-import { buildHomeHtml } from '../site/build-home.js'
-import { getHomeMessages } from '../i18n/get-home-messages.js'
 import { astroStaticPaths, matchPage, pathFromSlug } from '../site/routes.js'
 import { redirectTargetFor, redirectStubHtml } from '../site/registry.js'
 import { PRODUCT, assertProductPageCoverage } from '../site/product-pages.js'
@@ -26,9 +23,7 @@ const product = PRODUCT[page.id]
 const rendered = product ? product.body(locale) : null
 ---
 {page.id === 'home' ? (
-  <HomeLayout locale={locale} seoHtml={buildHomeSeo(locale)}>
-    <div id="home-root" data-back-to-top={getHomeMessages(locale).common.backToTop} set:html={buildHomeHtml(locale)} />
-  </HomeLayout>
+  <HomePage locale={locale} />
 ) : rendered ? (
   <ProductLayout
     locale={locale}

@@ -1,16 +1,13 @@
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'astro/config'
+import { flattenLegacyHtmlPage } from './src/site/preserve-legacy-html-page.js'
 
 function preserveLegacyHtmlPage() {
   return {
     name: 'preserve-legacy-html-page',
     hooks: {
       'astro:build:done': ({ dir }) => {
-        const nested = new URL('design-system.html/index.html', dir)
-        if (!existsSync(nested)) return
-        const html = readFileSync(nested)
-        rmSync(new URL('design-system.html/', dir), { recursive: true })
-        writeFileSync(new URL('design-system.html', dir), html)
+        flattenLegacyHtmlPage(fileURLToPath(dir))
       },
     },
   }

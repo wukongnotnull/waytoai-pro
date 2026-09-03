@@ -1,13 +1,5 @@
 ---
-import HomeLayout from '../layouts/HomeLayout.astro'
-import { buildHomeSeo } from '../seo/home-seo.js'
-import { buildHomeHtml } from '../site/build-home.js'
+import HomePage from '../layouts/HomePage.astro'
 import { DEFAULT_LOCALE } from '../i18n/locales.js'
-import { getHomeMessages } from '../i18n/get-home-messages.js'
-
-const locale = DEFAULT_LOCALE
-const { common } = getHomeMessages(locale)
 ---
-<HomeLayout locale={locale} seoHtml={buildHomeSeo(locale)}>
-  <div id="home-root" data-back-to-top={common.backToTop} set:html={buildHomeHtml(locale)} />
-</HomeLayout>
+<HomePage locale={DEFAULT_LOCALE} />

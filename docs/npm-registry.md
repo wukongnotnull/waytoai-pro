@@ -98,7 +98,6 @@ grep -c 'registry.npmjs.org'     package-lock.json   # 期望 >0
 
 | 东西 | 来源 |
 | --- | --- |
-| Bootstrap CSS / JS | npm `bootstrap`，Vite 打包进产物 |
-| Font Awesome CSS / 字体 | npm `@fortawesome/fontawesome-free`，Vite 打包进产物 |
-| Fonts | npm `@fontsource/*`，Vite 打包进产物（不再走 Google Fonts CDN） |
+| Bootstrap CSS / JS | npm `bootstrap`，Astro 打包进产物 |
+| Fonts | npm `@fontsource/*`，Astro 打包进产物（不再走 Google Fonts CDN） |
 | Qnoto 安装包 | 构建时从 GitHub Releases 拉取并校验，见 `scripts/sync-qnoto-dmg.mjs` |
