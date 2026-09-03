@@ -120,17 +120,28 @@ describe('initSite navbar', () => {
     expect(scrollTo).not.toHaveBeenCalled()
   })
 
-  it('returns early for any .dropdown-toggle, without preventing its default', () => {
+  it('prevents default on dropdown toggles so hash hrefs do not reload the page', () => {
     // No data-bs-toggle, so bootstrap ignores this link and only script.js can
-    // preventDefault — isolating the early return from bootstrap's own handling.
+    // preventDefault — isolating the guard from bootstrap's own handling.
     document.body.innerHTML = NAV_HTML
     setOffsetTop(document.querySelector('#products'), 500)
     initSite()
 
     const event = click(document.querySelector('#plain-toggle-link'))
 
-    expect(event.defaultPrevented).toBe(false)
+    expect(event.defaultPrevented).toBe(true)
     expect(scrollTo).not.toHaveBeenCalled()
+  })
+
+  it('does not stack duplicate navbar listeners when initSite runs again', () => {
+    document.body.innerHTML = NAV_HTML
+    setOffsetTop(document.querySelector('#products'), 500)
+    initSite()
+    initSite()
+
+    click(document.querySelector('#hash-link'))
+
+    expect(scrollTo).toHaveBeenCalledTimes(1)
   })
 
   it('passes through a bare "#" href, a missing href and an unmatched hash', () => {

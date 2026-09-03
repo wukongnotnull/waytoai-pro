@@ -20,7 +20,7 @@ function renderNavItem(link) {
     const items = link.children.map(renderDropdownChild).join('\n')
 
     return `<li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">${escapeHtml(link.label)}</a>
+                    <button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">${escapeHtml(link.label)}</button>
                     <ul class="dropdown-menu dropdown-menu-end nav-products-menu">
                         ${items}
                     </ul>

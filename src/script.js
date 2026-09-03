@@ -17,35 +17,41 @@ export function initSite(options = {}) {
  * 导航栏功能
  */
 function initNavbar() {
-    const navLinks = document.querySelectorAll('.nav-link');
+    const navRoot = document.querySelector('.navbar-nav');
+    if (!navRoot || navRoot.dataset.navReady === 'true') return;
+    navRoot.dataset.navReady = 'true';
 
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            // 下拉开关交给 Bootstrap；外链/落地页正常跳转
-            if (this.classList.contains('dropdown-toggle')) return;
+    navRoot.addEventListener('click', (event) => {
+        const link = event.target.closest('.nav-link');
+        if (!link || !navRoot.contains(link)) return;
 
-            const targetId = this.getAttribute('href');
-            if (!targetId || !targetId.startsWith('#') || targetId === '#') return;
+        // 下拉开关交给 Bootstrap；阻止 href="#" 触发 hash 导航或整页重载
+        if (link.classList.contains('dropdown-toggle')) {
+            event.preventDefault();
+            return;
+        }
 
-            const targetSection = document.querySelector(targetId);
-            if (!targetSection) return;
+        const targetId = link.getAttribute('href');
+        if (!targetId || !targetId.startsWith('#') || targetId === '#') return;
 
-            e.preventDefault();
-            const offsetTop = targetSection.offsetTop - 70;
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
-            });
+        const targetSection = document.querySelector(targetId);
+        if (!targetSection) return;
 
-            // 移动端关闭菜单
-            const navbarCollapse = document.querySelector('.navbar-collapse');
-            if (navbarCollapse?.classList.contains('show')) {
-                const bsCollapse = Collapse.getInstance(navbarCollapse);
-                if (bsCollapse) {
-                    bsCollapse.hide();
-                }
-            }
+        event.preventDefault();
+        const offsetTop = targetSection.offsetTop - 70;
+        window.scrollTo({
+            top: offsetTop,
+            behavior: 'smooth'
         });
+
+        // 移动端关闭菜单
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        if (navbarCollapse?.classList.contains('show')) {
+            const bsCollapse = Collapse.getInstance(navbarCollapse);
+            if (bsCollapse) {
+                bsCollapse.hide();
+            }
+        }
     });
 }
 

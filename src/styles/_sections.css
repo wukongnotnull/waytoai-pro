@@ -54,6 +54,12 @@
     transition: color var(--dur-base) var(--ease);
 }
 
+.navbar-nav button.nav-link {
+    background: transparent;
+    border: none;
+    line-height: inherit;
+}
+
 .navbar-nav .nav-link:hover {
     color: var(--link-hover) !important;
     text-decoration: underline;
