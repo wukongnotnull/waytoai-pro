@@ -8,10 +8,10 @@ import {
 } from './json-ld.js'
 
 describe('json-ld', () => {
-  it('home graph has Organization without logo and real sameAs', () => {
+  it('home graph has Organization logo and real sameAs', () => {
     const data = buildHomeJsonLd('zh-CN')
     const org = data['@graph'].find((x) => x['@type'] === 'Organization')
-    expect(org.logo).toBeUndefined()
+    expect(org.logo).toBe('https://waytoai.cn/apple-touch-icon.svg')
     expect(org.sameAs).toContain('https://github.com/WuKongNotNull')
     expect(org.sameAs.every((u) => u.startsWith('http'))).toBe(true)
   })

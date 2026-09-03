@@ -67,9 +67,9 @@ const checks = [
       'og:url" content="https://waytoai.cn/vole"',
     ],
   },
-  { file: 'vole-macos/index.html', include: ['http-equiv="refresh"', 'url=/vole'] },
-  { file: 'en/vole-macos/index.html', include: ['http-equiv="refresh"', 'url=/en/vole'] },
-  { file: 'zh-TW/vole-macos/index.html', include: ['http-equiv="refresh"', 'url=/zh-TW/vole'] },
+  { file: 'vole-macos/index.html', include: ['noindex, nofollow', 'http-equiv="refresh"', 'url=/vole'] },
+  { file: 'en/vole-macos/index.html', include: ['noindex, nofollow', 'http-equiv="refresh"', 'url=/en/vole'] },
+  { file: 'zh-TW/vole-macos/index.html', include: ['noindex, nofollow', 'http-equiv="refresh"', 'url=/zh-TW/vole'] },
   {
     file: 'wukong-code/index.html',
     include: [

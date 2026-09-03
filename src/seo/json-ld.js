@@ -9,6 +9,7 @@ export function buildOrganizationLd() {
     name: 'AI之道',
     alternateName: 'WayToAI',
     url: `${SITE_ORIGIN}/`,
+    logo: `${SITE_ORIGIN}/apple-touch-icon.svg`,
     sameAs: socialLinkDefs
       .map((d) => d.href)
       .filter((href) => typeof href === 'string' && href.startsWith('http')),

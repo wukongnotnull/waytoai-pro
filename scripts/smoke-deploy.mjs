@@ -26,7 +26,16 @@ const CONCURRENCY = 6
 // Floor, not the full list. Mirrors INDEXABLE_PATHS in src/seo/sitemap.js
 // crossed with LOCALES in src/i18n/locales.js. If a page is intentionally
 // removed from the registry, delete it here too.
-const CORE_PATHS = ['/', '/chronobee', '/chronobee/privacy', '/vole', '/wukong-code', '/qnoto', '/image-inspirer']
+const CORE_PATHS = [
+  '/',
+  '/chronobee',
+  '/chronobee/privacy',
+  '/chronobee/support',
+  '/vole',
+  '/wukong-code',
+  '/qnoto',
+  '/image-inspirer',
+]
 const LOCALE_PREFIXES = ['', '/zh-TW', '/en']
 const MIN_SITEMAP_URLS = CORE_PATHS.length * LOCALE_PREFIXES.length
 
