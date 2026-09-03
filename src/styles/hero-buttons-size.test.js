@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { renderHero } from '../components/hero.js'
-import { buildHomeHtml } from '../pages/build-home.js'
+import { buildHomeHtml } from '../site/build-home.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const componentsCss = readFileSync(resolve(root, 'styles/_components.css'), 'utf8')

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'fs'
 import { resolve } from 'path'
-import { listPageInstances } from '../src/pages/registry.js'
+import { listPageInstances } from '../src/site/registry.js'
 
 const dist = resolve(process.cwd(), 'dist')
 

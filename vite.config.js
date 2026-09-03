@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import { resolve } from 'path'
 import { mkdirSync, writeFileSync } from 'fs'
-import { buildHomeHtml } from './src/pages/build-home.js'
+import { buildHomeHtml } from './src/site/build-home.js'
 import { detectLocaleFromPath } from './src/i18n/paths.js'
 import { DEFAULT_LOCALE, LOCALES } from './src/i18n/locales.js'
 import { localePath } from './src/i18n/paths.js'
@@ -9,7 +9,7 @@ import {
   listEmittedPageInstances,
   redirectTargetFor,
   renderPage,
-} from './src/pages/registry.js'
+} from './src/site/registry.js'
 import { buildHomeSeo } from './src/seo/home-seo.js'
 import { toSitemapXml } from './src/seo/sitemap.js'
 import { FONT_CSS_NAMES } from './src/i18n/fonts.js'

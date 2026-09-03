@@ -1,5 +1,5 @@
 import { DEFAULT_LOCALE, LOCALES, htmlLang } from '../i18n/locales.js'
-import { indexablePagePaths } from '../pages/registry.js'
+import { indexablePagePaths } from '../site/registry.js'
 import { absoluteUrl } from './urls.js'
 
 // Derived from the page registry, which is the only place a page is declared.

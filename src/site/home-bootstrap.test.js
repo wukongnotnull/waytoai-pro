@@ -16,7 +16,7 @@ describe('homepage Bootstrap loads with the app module', () => {
   })
 
   it('imports only the Bootstrap plugins the homepage uses', () => {
-    const home = read('pages/home.js')
+    const home = read('site/home-client.js')
     expect(home).toMatch(
       /import Collapse from 'bootstrap\/js\/dist\/collapse'\nimport Dropdown from 'bootstrap\/js\/dist\/dropdown'\nimport Modal from 'bootstrap\/js\/dist\/modal'[\s\S]*void \[Collapse, Dropdown, Modal\]/
     )
@@ -24,7 +24,7 @@ describe('homepage Bootstrap loads with the app module', () => {
   })
 
   it('does not remount a prerendered #app', () => {
-    expect(read('pages/home.js')).toContain('mountIfNeeded')
-    expect(read('pages/home.js')).not.toMatch(/mount\('#app'/)
+    expect(read('site/home-client.js')).toContain('mountIfNeeded')
+    expect(read('site/home-client.js')).not.toMatch(/mount\('#app'/)
   })
 })
