@@ -3,6 +3,11 @@ import { LOCALES } from '../../i18n/locales.js'
 import { buildChronoBeeLanding } from './build-landing.js'
 
 describe('buildChronoBeeLanding', () => {
+  it('scopes the landing body to the shared light theme', () => {
+    const html = buildChronoBeeLanding('zh-CN')
+    expect(html).toContain('class="cb-landing theme-light"')
+  })
+
   it('EN landing uses English headline and prefixed links', () => {
     const html = buildChronoBeeLanding('en')
     expect(html).toContain('lang="en"')

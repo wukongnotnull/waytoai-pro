@@ -7,7 +7,7 @@ describe('renderDocument', () => {
       locale: 'zh-CN',
       seo: '<title>T</title>',
       cssNames: ['product-base', 'product-buttons', 'product-chrome', 'qnoto-landing'],
-      bodyClass: 'cb-landing qnoto-landing',
+      bodyClass: 'cb-landing qnoto-landing theme-light',
       body: '<main>body</main>',
     })
     expect(html.startsWith('<!DOCTYPE html>')).toBe(true)
@@ -16,7 +16,7 @@ describe('renderDocument', () => {
     expect(html).toContain('/styles/fonts/fonts-sc.css')
     expect(html).toContain('/styles/product/product-base.css')
     expect(html).toContain('/styles/product/qnoto-landing.css')
-    expect(html).toContain('class="cb-landing qnoto-landing"')
+    expect(html).toContain('class="cb-landing qnoto-landing theme-light"')
     expect(html).toContain('<main>body</main>')
     expect(html).not.toContain('chronobee-landing')
   })

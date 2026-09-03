@@ -108,7 +108,7 @@ export function renderQnotoBody(locale = DEFAULT_LOCALE) {
   })
 
   return {
-    bodyClass: 'cb-landing qnoto-landing',
+    bodyClass: 'cb-landing qnoto-landing theme-light',
     html: `${topbar}
 
   <main>

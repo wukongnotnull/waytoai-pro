@@ -14,6 +14,11 @@ const productChromeCss = readFileSync(resolve(productDir, 'product-chrome.css'),
 const chronobeeLandingCss = readFileSync(resolve(productDir, 'chronobee-landing.css'), 'utf8')
 
 describe('buildQnotoLanding', () => {
+  it('scopes the landing body to the shared light theme', () => {
+    const html = buildQnotoLanding('zh-CN')
+    expect(html).toContain('class="cb-landing qnoto-landing theme-light"')
+  })
+
   it('does not pay for Chrono Bee–only stylesheet', () => {
     const html = buildQnotoLanding('zh-CN')
     expect(html).toContain('/styles/product/product-base.css')

@@ -102,7 +102,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
   })
 
   return {
-    bodyClass: 'cb-landing',
+    bodyClass: 'cb-landing theme-light',
     html: `${topbar}
 
   <main>
