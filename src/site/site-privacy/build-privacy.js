@@ -83,7 +83,7 @@ export function buildSitePrivacy(locale = DEFAULT_LOCALE) {
   return renderDocument({
     locale,
     seo: sitePrivacySeo(locale),
-    cssNames: ['product-base'],
+    cssNames: ['ds-core'],
     bodyClass,
     body: html,
   })

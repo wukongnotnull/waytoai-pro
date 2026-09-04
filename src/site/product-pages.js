@@ -13,7 +13,7 @@ export const PRODUCT = {
   'site-privacy': {
     seo: sitePrivacySeo,
     body: renderSitePrivacyBody,
-    cssNames: ['product-base'],
+    cssNames: ['ds-core'],
   },
   'chronobee-landing': {
     seo: chronobeeSeo,
