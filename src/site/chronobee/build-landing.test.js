@@ -79,6 +79,7 @@ describe('buildChronoBeeLanding', () => {
     expect((features.match(/<li /g) || []).length).toBe(6)
     const howto = html.match(/<ol class="row g-4 list-unstyled cb-card-grid ds-card-grid">[\s\S]*?<\/ol>/g)?.[1] ?? ''
     expect((howto.match(/<li /g) || []).length).toBe(4)
+    expect(howto).toContain('class="cb-card-idx ds-card-idx"')
     const pro = html.match(/<ul class="row g-4 list-unstyled cb-card-grid ds-card-grid">[\s\S]*?<\/ul>/)?.[0] ?? ''
     expect((pro.match(/<li /g) || []).length).toBe(4)
     expect(html).not.toContain('class="cb-footprint"')
