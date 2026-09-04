@@ -261,6 +261,11 @@ body.ii-landing .doc-product {
   line-height: var(--lh-loose);
 }
 
+/* Title-to-list gap: shared .ds-faq has no outer margin. */
+.ii-faq .ds-faq {
+  margin-top: var(--space-6);
+}
+
 .ii-editorial {
   max-width: 46rem;
 }
@@ -509,54 +514,6 @@ body.ii-landing .doc-product {
 }
 
 .ii-principle-list span {
-  color: var(--text-muted);
-  font-family: var(--font-serif);
-  font-size: var(--fs-para-xs);
-  line-height: var(--lh-loose);
-}
-
-.ii-faq-list {
-  margin-top: var(--space-6);
-}
-
-.ii-faq-list details {
-  padding: var(--space-4) 0;
-  border-bottom: var(--border-w) solid var(--border);
-}
-
-.ii-faq-list details:first-child {
-  border-top: var(--border-w) solid var(--border);
-}
-
-.ii-faq-list summary {
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-4);
-  font-family: var(--font-sans);
-  font-size: var(--fs-detail-l);
-  font-weight: var(--fw-semibold);
-  color: var(--text);
-}
-
-.ii-faq-list summary::-webkit-details-marker {
-  display: none;
-}
-
-.ii-faq-list summary::after {
-  content: '+';
-  font-family: var(--font-mono);
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-.ii-faq-list details[open] summary::after {
-  content: '−';
-}
-
-.ii-faq-list p {
-  margin: var(--space-3) 0 0;
   color: var(--text-muted);
   font-family: var(--font-serif);
   font-size: var(--fs-para-xs);

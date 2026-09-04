@@ -194,7 +194,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
         </ul>
       </section>
 
-      <section class="cb-section cb-faq" id="faq" aria-labelledby="faq-title">
+      <section class="cb-section ds-faq" id="faq" aria-labelledby="faq-title">
         <p class="cb-kicker">${escapeHtml(t.faq.kicker)}</p>
         <h2 id="faq-title">${escapeHtml(t.faq.title)}</h2>
         ${faqItems}

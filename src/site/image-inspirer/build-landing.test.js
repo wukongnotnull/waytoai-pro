@@ -116,6 +116,12 @@ describe('buildImageInspirerLanding', () => {
     expect(html).not.toContain('class="ii-shell ii-close-grid"')
   })
 
+  it('uses ds-faq for the FAQ accordion list', () => {
+    const html = buildImageInspirerLanding('zh-CN')
+    expect(html).toContain('class="ds-faq"')
+    expect(html).not.toContain('ii-faq-list')
+  })
+
   it('never renders a literal undefined in any locale', () => {
     for (const locale of LOCALES) {
       expect(buildImageInspirerLanding(locale), locale).not.toContain('undefined')

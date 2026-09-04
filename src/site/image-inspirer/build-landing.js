@@ -225,7 +225,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
       <div class="ii-shell">
         <p class="ii-kicker">${escapeHtml(t.faq.kicker)}</p>
         <h2 id="ii-faq-title">${escapeHtml(t.faq.title)}</h2>
-        <div class="ii-faq-list">
+        <div class="ds-faq">
           ${renderFaq(t.faq.items)}
         </div>
       </div>

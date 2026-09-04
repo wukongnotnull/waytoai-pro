@@ -54,6 +54,14 @@ describe('vendor.css', () => {
     expect(compiled).toContain('.navbar-expand-lg')
     expect(compiled).toContain('.navbar-toggler')
   })
+
+  it('ships .list-unstyled so product card grids hide browser markers', () => {
+    const { css: compiled } = compile(resolve(srcDir, 'vendor/bootstrap-used.scss'), {
+      loadPaths: [resolve(srcDir, '../node_modules')],
+    })
+    expect(compiled).toMatch(/\.list-unstyled\s*\{[^}]*list-style:\s*none/)
+    expect(compiled).toMatch(/\.list-unstyled\s*\{[^}]*padding-left:\s*0/)
+  })
 })
 
 /**

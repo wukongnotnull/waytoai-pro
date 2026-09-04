@@ -311,7 +311,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
       <div class="vl-shell">
         <p class="vl-kicker">${escapeHtml(t.faq.kicker)}</p>
         <h2 id="faq-title">${escapeHtml(t.faq.title)}</h2>
-        <div class="vl-faq-list">
+        <div class="ds-faq">
           ${faqItems}
         </div>
       </div>

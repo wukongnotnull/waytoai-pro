@@ -547,6 +547,7 @@ body.vl-landing .doc-product {
 .vl-pipeline {
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 .vl-pipeline li {
@@ -816,48 +817,10 @@ body.vl-landing .doc-product {
   color: var(--text-muted);
 }
 
-.vl-faq-list details {
-  border-bottom: var(--border-w) solid var(--border);
-  padding: var(--space-4) 0;
-}
-
-.vl-faq-list details:first-child {
-  border-top: var(--border-w) solid var(--border);
-}
-
-.vl-faq-list summary {
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-4);
-  font-family: var(--font-sans);
-  font-size: var(--fs-detail-l);
-  font-weight: var(--fw-semibold);
-  color: var(--text);
-}
-
-.vl-faq-list summary::-webkit-details-marker {
-  display: none;
-}
-
-.vl-faq-list summary::after {
-  content: '+';
-  font-family: var(--font-mono);
-  color: var(--text-muted);
-}
-
-.vl-faq-list details[open] summary::after {
-  content: '−';
-}
-
-.vl-faq-list details p {
-  margin: var(--space-3) 0 0;
+.vl-faq .ds-faq details p,
+.vl-faq .ds-faq details ul,
+.vl-faq .ds-faq details ol {
   max-width: none;
-  font-family: var(--font-serif);
-  font-size: var(--fs-para-xs);
-  line-height: var(--lh-loose);
-  color: var(--text-muted);
 }
 
 /* Close + footer */

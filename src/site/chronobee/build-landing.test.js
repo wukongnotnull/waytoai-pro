@@ -85,6 +85,12 @@ describe('buildChronoBeeLanding', () => {
     expect(html).not.toContain('class="cb-checklist"')
   })
 
+  it('uses the shared ds-faq accordion, not product-chrome cb-faq', () => {
+    const html = buildChronoBeeLanding('zh-CN')
+    expect(html).toMatch(/class="[^"]*\bds-faq\b/)
+    expect(html).not.toMatch(/\bcb-faq\b/)
+  })
+
   it('loads shared chrome plus Chrono Bee–only rules, not Qnoto', () => {
     const html = buildChronoBeeLanding('zh-CN')
     expect(html).toContain('/styles/ds-core.css')
