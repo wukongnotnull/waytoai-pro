@@ -64,7 +64,8 @@ describe('ds landing primitives — lede', () => {
   })
 
   it('keeps Chrono Bee lede width delta in product-chrome', () => {
-    expect(chrome).toMatch(/\.cb-lede[\s\S]*?max-width:\s*28em/)
+    expect(chrome).toMatch(/\.cb-lede\s*\{[^}]*max-width:\s*28em/)
+    expect(chrome).not.toMatch(/\.cb-section\s*>\s*p/)
   })
 
   it('keeps Vole / II / WC lede size or margin deltas in skins', () => {
@@ -83,5 +84,9 @@ describe('ds landing primitives — card grid', () => {
   it('does not leave base .cb-card-grid rules in product-chrome', () => {
     expect(chrome).not.toMatch(/^\.cb-card-grid\s*\{/m)
     expect(chrome).not.toMatch(/^\.cb-card-grid\s*>\s*li\s*\{/m)
+  })
+
+  it('styles card indexes under both product and ds class names', () => {
+    expect(shell).toMatch(/\.ds-card-grid time,\s*\n\.ds-card-idx,\s*\n\.cb-card-idx\s*\{/)
   })
 })

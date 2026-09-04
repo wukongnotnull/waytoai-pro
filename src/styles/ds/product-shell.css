@@ -448,7 +448,8 @@ body.ds-product a {
 }
 
 .ds-card-grid time,
-.ds-card-idx {
+.ds-card-idx,
+.cb-card-idx {
   display: block;
   margin-bottom: var(--space-3);
   font-family: var(--font-mono);

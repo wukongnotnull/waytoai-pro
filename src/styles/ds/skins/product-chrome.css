@@ -110,8 +110,7 @@ body.cb-landing .doc-product {
   text-wrap: balance;
 }
 
-.cb-lede,
-.cb-section > p {
+.cb-lede {
   margin: 0 0 var(--space-4);
   max-width: 28em;
   font-size: var(--fs-para-s);

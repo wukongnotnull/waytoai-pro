@@ -60,7 +60,7 @@ export function renderQnotoBody(locale = DEFAULT_LOCALE) {
   const howtoSteps = padTo(t.howto.steps, 4, { strong: slot.title, text: slot.body })
     .map(
       (step, i) => `<li class="col-12 col-md-6 col-lg-3">
-            <span class="cb-card-idx" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+            <span class="cb-card-idx ds-card-idx" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
             <h3>${escapeHtml(step.strong)}</h3>
             <p>${escapeHtml(step.text)}</p>
           </li>`
