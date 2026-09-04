@@ -7,18 +7,6 @@ body.cb-landing {
   background-color: var(--background);
 }
 
-.cb-shell {
-  max-width: var(--shell);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: var(--space-5);
-  padding-right: var(--space-5);
-}
-
-.doc-topbar-inner.cb-shell {
-  max-width: calc(var(--shell) + 2.5rem);
-}
-
 body.cb-landing .doc-brand {
   font-size: var(--fs-display-xs);
   font-weight: var(--fw-bold);

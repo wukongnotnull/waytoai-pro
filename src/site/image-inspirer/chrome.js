@@ -7,7 +7,7 @@ export function renderImageInspirerTopbar(options) {
   return renderProductTopbar({
     ...options,
     productPath: '/image-inspirer/',
-    shellClass: 'ii-shell',
+    shellClass: 'ii-shell ds-shell',
   })
 }
 

@@ -24,3 +24,31 @@ describe('ds landing primitives — kicker', () => {
     expect(wukongCode).not.toMatch(/^\.wc-kicker\s*\{/m)
   })
 })
+
+describe('ds landing primitives — shell', () => {
+  it('defines shared .ds-shell width helper', () => {
+    expect(shell).toMatch(
+      /\.ds-shell\s*\{[^}]*max-width:\s*var\(--shell\)[^}]*padding-left:\s*var\(--space-5\)/
+    )
+    expect(shell).toMatch(
+      /\.doc-topbar-inner\.ds-shell\s*\{[^}]*max-width:\s*calc\(var\(--shell\) \+ 2\.5rem\)/
+    )
+  })
+
+  it('does not leave base product-skin shell rules after consolidation', () => {
+    expect(chrome).not.toMatch(/^\.cb-shell\s*\{/m)
+    expect(vole).not.toMatch(/^\.vl-shell\s*\{/m)
+    expect(imageInspirer).not.toMatch(/^\.ii-shell\s*\{/m)
+    expect(wukongCode).not.toMatch(/^\.wc-shell\s*\{/m)
+    expect(chrome).not.toMatch(/\.doc-topbar-inner\.cb-shell/)
+    expect(vole).not.toMatch(/\.doc-topbar-inner\.vl-shell/)
+    expect(imageInspirer).not.toMatch(/\.doc-topbar-inner\.ii-shell/)
+    expect(wukongCode).not.toMatch(/\.doc-topbar-inner\.wc-shell/)
+  })
+
+  it('preserves landing --shell token assignments on Vole / II / WC', () => {
+    expect(vole).toMatch(/body\.vl-landing\s*\{[^}]*--shell:\s*var\(--shell-landing\)/)
+    expect(imageInspirer).toMatch(/body\.ii-landing\s*\{[^}]*--shell:\s*var\(--shell-landing\)/)
+    expect(wukongCode).toMatch(/body\.wc-landing\s*\{[^}]*--shell:\s*var\(--shell-landing\)/)
+  })
+})

@@ -16,7 +16,7 @@ export function renderQnotoTopbar(options) {
   return renderProductTopbar({
     ...options,
     productPath: '/qnoto/',
-    shellClass: 'cb-shell',
+    shellClass: 'cb-shell ds-shell',
   })
 }
 

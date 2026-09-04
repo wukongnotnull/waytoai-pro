@@ -7,18 +7,6 @@ body.vl-landing {
   background-color: var(--background);
 }
 
-.vl-shell {
-  max-width: var(--shell);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: var(--space-5);
-  padding-right: var(--space-5);
-}
-
-.doc-topbar-inner.vl-shell {
-  max-width: calc(var(--shell) + 2.5rem);
-}
-
 body.vl-landing .doc-brand {
   font-size: var(--fs-display-xs);
   font-weight: var(--fw-bold);

@@ -108,7 +108,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
 
   <main>
     <section class="cb-hero" id="top" aria-labelledby="cb-brand">
-      <div class="cb-shell cb-hero-copy">
+      <div class="cb-shell ds-shell cb-hero-copy">
         <div class="cb-hero-brand-row">
           <img class="cb-hero-logo" src="/images/chronobee/logo.webp" width="80" height="80" alt="" aria-hidden="true">
           <p class="cb-hero-brand" id="cb-brand">Chrono <span class="text-gradient">Bee</span></p>
@@ -120,7 +120,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
         </div>
       </div>
 
-      <div class="cb-shell">
+      <div class="cb-shell ds-shell">
         <aside class="cb-hero-shots" aria-label="${escapeAttr(t.heroH1)}" data-hero-carousel>
           <div class="cb-hero-track">
             <figure class="is-active" data-hero-slide>
@@ -138,20 +138,20 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
       </div>
 
       <div class="cb-daytape" aria-label="${escapeAttr(t.daytapeAria)}">
-        <div class="cb-daytape-meta cb-shell">
+        <div class="cb-daytape-meta cb-shell ds-shell">
           <span>${escapeHtml(t.daytapeMeta[0])}</span>
           <span>${escapeHtml(t.daytapeMeta[1])}</span>
         </div>
         <div class="cb-daytape-track" role="presentation">
           ${segs}
         </div>
-        <div class="cb-daytape-ticks cb-shell" aria-hidden="true">
+        <div class="cb-daytape-ticks cb-shell ds-shell" aria-hidden="true">
           <span>8</span><span>12</span><span>16</span><span>20</span>
         </div>
       </div>
     </section>
 
-    <div class="cb-shell">
+    <div class="cb-shell ds-shell">
       <section class="cb-section" id="features" aria-labelledby="features-title">
         <p class="cb-kicker ds-kicker">${escapeHtml(t.features.kicker)}</p>
         <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
@@ -171,7 +171,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
     </div>
 
     <section class="cb-pro theme-dark" id="pro" aria-labelledby="pro-title">
-      <div class="cb-shell">
+      <div class="cb-shell ds-shell">
         <p class="cb-kicker ds-kicker">${escapeHtml(t.pro.kicker)}</p>
         <h2 id="pro-title">${escapeHtml(t.pro.title)}</h2>
         <p class="cb-lead-strong">${escapeHtml(t.pro.lead)}</p>
@@ -184,7 +184,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
       </div>
     </section>
 
-    <div class="cb-shell">
+    <div class="cb-shell ds-shell">
       <section class="cb-section" id="privacy" aria-labelledby="privacy-title">
         <p class="cb-kicker ds-kicker">${escapeHtml(t.privacy.kicker)}</p>
         <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>

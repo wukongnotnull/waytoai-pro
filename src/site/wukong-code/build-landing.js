@@ -151,7 +151,7 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
     html: `${topbar}
   <main>
     <section class="wc-hero" id="top" aria-label="${escapeAttr(t.productLabel)}">
-      <div class="wc-shell">
+      <div class="wc-shell ds-shell">
         <div class="wc-hero-copy">
           <p class="wc-hero-eyebrow">${escapeHtml(t.hero.eyebrow)}</p>
           <h1>${escapeHtml(t.hero.title)}</h1>
@@ -173,7 +173,7 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="wc-section wc-pain" id="pain" aria-labelledby="wc-pain-title">
-      <div class="wc-shell wc-editorial">
+      <div class="wc-shell ds-shell wc-editorial">
         <p class="wc-kicker ds-kicker">${escapeHtml(t.pain.kicker)}</p>
         <h2 id="wc-pain-title">${escapeHtml(t.pain.title)}</h2>
         <ol class="wc-pain-list">${painItems}</ol>
@@ -182,7 +182,7 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="wc-section" id="capabilities" aria-labelledby="wc-capabilities-title">
-      <div class="wc-shell">
+      <div class="wc-shell ds-shell">
         <div class="row g-4 wc-capability-layout">
         <div class="col-12 col-lg-5 wc-capability-head">
           <p class="wc-kicker ds-kicker">${escapeHtml(t.capabilities.kicker)}</p>
@@ -194,7 +194,7 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="wc-evidence theme-dark" id="delivery" aria-labelledby="wc-delivery-title">
-      <div class="wc-shell">
+      <div class="wc-shell ds-shell">
         <div class="row g-4 wc-evidence-grid">
         <div class="col-12 col-lg-3 wc-evidence-copy">
           <p class="wc-kicker ds-kicker">${escapeHtml(t.evidence.kicker)}</p>
@@ -213,7 +213,7 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="wc-section" id="product-design" aria-labelledby="wc-product-design-title">
-      <div class="wc-shell">
+      <div class="wc-shell ds-shell">
         <div class="row g-4 wc-design-layout">
         <div class="col-12 col-lg-5">
           <p class="wc-kicker ds-kicker">${escapeHtml(t.productDesign.kicker)}</p>
@@ -241,7 +241,7 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="wc-section" id="compare" aria-labelledby="wc-compare-title">
-      <div class="wc-shell">
+      <div class="wc-shell ds-shell">
         <p class="wc-kicker ds-kicker">${escapeHtml(t.compare.kicker)}</p>
         <h2 id="wc-compare-title">${escapeHtml(t.compare.title)}</h2>
         <div class="wc-table-wrap">
@@ -259,7 +259,7 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="wc-section wc-environments" id="environments" aria-labelledby="wc-environments-title">
-      <div class="wc-shell">
+      <div class="wc-shell ds-shell">
         <p class="wc-kicker ds-kicker">${escapeHtml(t.environments.kicker)}</p>
         <h2 id="wc-environments-title">${escapeHtml(t.environments.title)}</h2>
         <p class="wc-section-lead">${escapeHtml(t.environments.lead)}</p>
@@ -268,7 +268,7 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="wc-close theme-dark" id="cta" aria-labelledby="wc-close-title">
-      <div class="wc-shell">
+      <div class="wc-shell ds-shell">
         <div class="row g-4 wc-close-grid">
         <div class="col-12 col-lg-7">
           <p class="wc-kicker ds-kicker">${escapeHtml(t.close.kicker)}</p>
@@ -283,7 +283,7 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
         </div>
       </div>
     </section>
-    <div class="wc-shell">${footer}</div>
+    <div class="wc-shell ds-shell">${footer}</div>
   </main>
   <script>${renderWukongCodeInteractionScript()}</script>`,
   }

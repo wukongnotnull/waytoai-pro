@@ -123,7 +123,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
     html: `${topbar}
   <main>
     <section class="ii-hero" id="top" aria-label="${escapeAttr(t.productLabel)}">
-      <div class="ii-shell">
+      <div class="ii-shell ds-shell">
         <div class="row g-4 ii-hero-grid">
         <div class="col-12 ii-hero-copy">
           <p class="ii-hero-eyebrow">${escapeHtml(t.hero.eyebrow)}</p>
@@ -154,7 +154,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="ii-section ii-pain" id="pain" aria-labelledby="ii-pain-title">
-      <div class="ii-shell ii-editorial">
+      <div class="ii-shell ds-shell ii-editorial">
         <p class="ii-kicker ds-kicker">${escapeHtml(t.pain.kicker)}</p>
         <h2 id="ii-pain-title">${escapeHtml(t.pain.title)}</h2>
         <ol class="ii-pain-list">${renderPain(t.pain.items)}</ol>
@@ -163,7 +163,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="ii-section" id="capabilities" aria-labelledby="ii-capabilities-title">
-      <div class="ii-shell">
+      <div class="ii-shell ds-shell">
         <div class="row g-4 ii-capability-layout">
         <div class="col-12 col-lg-5 ii-capability-head">
           <p class="ii-kicker ds-kicker">${escapeHtml(t.capabilities.kicker)}</p>
@@ -175,7 +175,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="ii-section ii-categories" id="categories" aria-labelledby="ii-categories-title">
-      <div class="ii-shell">
+      <div class="ii-shell ds-shell">
         <p class="ii-kicker ds-kicker">${escapeHtml(t.categories.kicker)}</p>
         <h2 id="ii-categories-title">${escapeHtml(t.categories.title)}</h2>
         <p class="ii-section-lead">${escapeHtml(t.categories.lede)}</p>
@@ -185,7 +185,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="ii-section" id="howto" aria-labelledby="ii-howto-title">
-      <div class="ii-shell">
+      <div class="ii-shell ds-shell">
         <p class="ii-kicker ds-kicker">${escapeHtml(t.howto.kicker)}</p>
         <h2 id="ii-howto-title">${escapeHtml(t.howto.title)}</h2>
         <ol class="row g-4 list-unstyled ii-howto-list">${renderHowto(t.howto.steps)}</ol>
@@ -193,7 +193,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="ii-install theme-dark" id="install" aria-labelledby="ii-install-title">
-      <div class="ii-shell">
+      <div class="ii-shell ds-shell">
         <p class="ii-kicker ds-kicker">${escapeHtml(t.install.kicker)}</p>
         <h2 id="ii-install-title">${escapeHtml(t.install.title)}</h2>
         <div class="ii-term">
@@ -214,7 +214,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="ii-section" id="principles" aria-labelledby="ii-principles-title">
-      <div class="ii-shell">
+      <div class="ii-shell ds-shell">
         <p class="ii-kicker ds-kicker">${escapeHtml(t.principles.kicker)}</p>
         <h2 id="ii-principles-title">${escapeHtml(t.principles.title)}</h2>
         <ul class="ii-principle-list">${renderPrinciples(t.principles.items)}</ul>
@@ -222,7 +222,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="ii-section ii-faq" id="faq" aria-labelledby="ii-faq-title">
-      <div class="ii-shell">
+      <div class="ii-shell ds-shell">
         <p class="ii-kicker ds-kicker">${escapeHtml(t.faq.kicker)}</p>
         <h2 id="ii-faq-title">${escapeHtml(t.faq.title)}</h2>
         <div class="ds-faq">
@@ -232,7 +232,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="ii-close theme-dark" id="cta" aria-labelledby="ii-close-title">
-      <div class="ii-shell">
+      <div class="ii-shell ds-shell">
         <div class="row g-4 ii-close-grid">
         <div class="col-12 col-lg-7">
           <p class="ii-kicker ds-kicker">${escapeHtml(t.close.kicker)}</p>
@@ -247,7 +247,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
         </div>
       </div>
     </section>
-    <div class="ii-shell">${footer}</div>
+    <div class="ii-shell ds-shell">${footer}</div>
   </main>
   <script>
 document.addEventListener('click', (e) => {

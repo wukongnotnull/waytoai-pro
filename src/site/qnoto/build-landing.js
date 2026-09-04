@@ -114,7 +114,7 @@ export function renderQnotoBody(locale = DEFAULT_LOCALE) {
 
   <main>
     <section class="cb-hero" id="top" aria-labelledby="qnoto-brand">
-      <div class="cb-shell cb-hero-copy">
+      <div class="cb-shell ds-shell cb-hero-copy">
         <div class="cb-hero-brand-row">
           <img class="cb-hero-logo" src="/images/qnoto/logo.webp" width="80" height="80" alt="" aria-hidden="true">
           <p class="cb-hero-brand" id="qnoto-brand" aria-label="Qnoto"><span class="text-gradient">noto</span></p>
@@ -129,7 +129,7 @@ export function renderQnotoBody(locale = DEFAULT_LOCALE) {
         </div>
       </div>
 
-      <div class="cb-shell">
+      <div class="cb-shell ds-shell">
         <aside class="qn-hero-demo" data-qn-demo data-qn-tour data-qn-aim="rest" data-open="false" data-trigger="hover" aria-label="${escapeAttr(t.heroDemo.aria)}">
           <div class="qn-demo-mac">
             <img class="qn-demo-photo" src="/images/qnoto/hero-macbook.webp" width="1024" height="620" alt="">
@@ -181,7 +181,7 @@ export function renderQnotoBody(locale = DEFAULT_LOCALE) {
       </div>
     </section>
 
-    <div class="cb-shell">
+    <div class="cb-shell ds-shell">
       <section class="cb-section" id="features" aria-labelledby="features-title">
         <p class="cb-kicker ds-kicker">${escapeHtml(t.features.kicker)}</p>
         <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
