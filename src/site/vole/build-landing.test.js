@@ -260,6 +260,12 @@ describe('buildVoleLanding', () => {
     expect(html).not.toContain('class="vl-shell vl-app-split"')
   })
 
+  it('uses ds-faq for the FAQ accordion list', () => {
+    const html = buildVoleLanding('zh-CN')
+    expect(html).toContain('class="ds-faq"')
+    expect(html).not.toContain('vl-faq-list')
+  })
+
   it('never renders a literal undefined in any locale', () => {
     for (const locale of LOCALES) {
       expect(buildVoleLanding(locale), locale).not.toContain('undefined')

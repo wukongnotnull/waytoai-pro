@@ -6,6 +6,8 @@ import { describe, expect, it } from 'vitest'
 const here = dirname(fileURLToPath(import.meta.url))
 const shell = readFileSync(resolve(here, 'ds/product-shell.css'), 'utf8')
 const chrome = readFileSync(resolve(here, 'ds/skins/product-chrome.css'), 'utf8')
+const vole = readFileSync(resolve(here, 'ds/skins/vole-landing.css'), 'utf8')
+const imageInspirer = readFileSync(resolve(here, 'ds/skins/image-inspirer-landing.css'), 'utf8')
 
 const faqBlock =
   shell.match(/\/\* =+[\s\S]*?FAQ[\s\S]*?(?=\/\* =+|\.doc-contact)/)?.[0] ?? shell
@@ -25,7 +27,9 @@ describe('ds FAQ accordion', () => {
     expect(faqBlock).not.toMatch(/summary[^{]*\{[^}]*white-space:\s*nowrap/)
   })
 
-  it('does not leave .cb-faq accordion rules in product-chrome', () => {
+  it('does not leave product-skin FAQ accordion rules after consolidation', () => {
     expect(chrome).not.toMatch(/\.cb-faq\s+details/)
+    expect(vole).not.toMatch(/\.vl-faq-list\s+details/)
+    expect(imageInspirer).not.toMatch(/\.ii-faq-list\s+details/)
   })
 })
