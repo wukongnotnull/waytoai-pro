@@ -26,7 +26,7 @@ describe('renderDocument', () => {
       locale: 'zh-TW',
       seo: '<title>T</title>',
       cssNames: ['product-base'],
-      bodyClass: 'cb-page',
+      bodyClass: 'cb-page theme-light',
       body: '<p>x</p>',
     })
     expect(html).toContain('/styles/fonts/fonts-tc.css')

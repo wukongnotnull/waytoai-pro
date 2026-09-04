@@ -45,7 +45,7 @@ export function renderChronoBeeSupportBody(locale = DEFAULT_LOCALE) {
   })
 
   return {
-    bodyClass: 'cb-page',
+    bodyClass: 'cb-page theme-light',
     html: `${topbar}
 
   <main class="doc-shell">

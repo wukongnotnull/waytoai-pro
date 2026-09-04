@@ -4,6 +4,11 @@ import { buildChronoBeePrivacy } from './build-privacy.js'
 import { buildChronoBeeSupport } from './build-support.js'
 
 describe('Chrono Bee legal builders', () => {
+  it('scopes privacy and support bodies to the shared light theme', () => {
+    expect(buildChronoBeePrivacy('zh-CN')).toContain('class="cb-page theme-light"')
+    expect(buildChronoBeeSupport('zh-CN')).toContain('class="cb-page theme-light"')
+  })
+
   it('EN privacy has English title and prefixed footer links', () => {
     const html = buildChronoBeePrivacy('en')
     expect(html).toContain('Chrono Bee Privacy Policy')
