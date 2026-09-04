@@ -22,6 +22,7 @@ import {
  */
 const EXPECTED_INVENTORY = [
   ['/', true],
+  ['/privacy/', true],
   ['/chronobee/', true],
   ['/chronobee/privacy/', true],
   ['/chronobee/support/', true],

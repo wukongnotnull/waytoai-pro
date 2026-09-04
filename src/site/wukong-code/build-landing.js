@@ -110,7 +110,11 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
     productLabel: t.productLabel,
     langSwitcher: common.langSwitcher,
   })
-  const footer = renderWukongCodeFooter({ locale, labels: t.footer })
+  const footer = renderWukongCodeFooter({
+    locale,
+    labels: t.footer,
+    sitePrivacyLabel: common.footer.sitePrivacyLabel,
+  })
 
   const painItems = t.pain.items
     .map(

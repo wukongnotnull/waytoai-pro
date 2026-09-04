@@ -65,7 +65,7 @@ sudo ufw enable   # 仅在尚未启用时执行
 > `Referrer-Policy`、HSTS、`Permissions-Policy`（关掉 camera / geolocation /
 > microphone / payment / usb / interest-cohort / browsing-topics 等本站不用的
 > 能力；保留 clipboard-write，灵感绘与 Vole 的复制按钮要用）与这条 CSP：
-> `frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; worker-src 'none'; media-src 'none'`
+> `frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://analytics.waytoai.cn; frame-src 'none'; worker-src 'none'; media-src 'none'`
 > （nginx 的 `add_header` 不跨层继承）。`script-src` / `style-src` /
 > `default-src` 故意不写：产品页有内联 `<script>`，页脚、会员弹窗和
 > design-system 有 `style="…"`，收紧它们需要 nonce 或 hash 改造。
@@ -334,3 +334,18 @@ npm run smoke:deploy   # 本机跑，确认 vhost 没被动过
 - 当前有效期至约 **2026-10-25**（自动续期一般在到期前 ~30 天）
 - 手动干跑续期：`sudo certbot renew --dry-run`
 - 正式站：https://waytoai.cn/
+
+---
+
+## 6. Umami（analytics.waytoai.cn）
+
+自建运营概览，不进静态文档根。权威步骤见
+[`deploy/umami/README.md`](../deploy/umami/README.md)。摘要：
+
+1. DNS：`analytics.waytoai.cn` → 与 apex 同一台主机。
+2. 只在 `/home/ubuntu/umami` 放 Compose 与 `.env`（不要放进 `/var/www/waytoai-pro`），`docker compose up -d`。
+3. **先**用现有 apex `:80` webroot 签证书：`certbot certonly --webroot -w /var/www/html -d analytics.waytoai.cn`。不要 `certbot --nginx`。证书文件不存在时，新 vhost 会让 `nginx -t` 失败。
+4. 再按 [§1.1](#11-安装--重装-nginx-配置) 装上含 `analytics.waytoai.cn` 的仓库 nginx（采集 vhost 已 `access_log off`）。
+5. 首次登录改掉默认 `admin` / `umami` 密码；创建网站 `https://waytoai.cn`；关闭公开分享。
+6. 按 README 的 IP 清单确认报表不存原始 IP，再把 Website ID 写入 GitHub Actions 变量 `PUBLIC_UMAMI_WEBSITE_ID`，重新部署站点。
+7. 验收：未登录看不到报表；真实访问 `waytoai.cn` 后仪表盘有 PV；`curl -sI https://waytoai.cn` 的 CSP 含 `analytics.waytoai.cn`。

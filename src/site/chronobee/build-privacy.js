@@ -42,6 +42,7 @@ export function renderChronoBeePrivacyBody(locale = DEFAULT_LOCALE) {
     locale,
     labels: t.footer,
     tagline: t.footerTag,
+    sitePrivacyLabel: common.footer.sitePrivacyLabel,
   })
 
   return {

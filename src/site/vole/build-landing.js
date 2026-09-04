@@ -118,6 +118,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
     locale,
     labels: t.footer,
     tagline: t.footer.tagline,
+    sitePrivacyLabel: common.footer.sitePrivacyLabel,
   })
 
   return {

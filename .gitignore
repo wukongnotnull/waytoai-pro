@@ -68,6 +68,7 @@ jspm_packages/
 .yarn-integrity
 
 # dotenv环境变量文件
+deploy/umami/.env
 .env
 .env.test
 .env.production

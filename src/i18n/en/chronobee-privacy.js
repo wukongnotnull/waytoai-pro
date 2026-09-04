@@ -69,7 +69,7 @@ export const chronobeePrivacy = {
       <p>You can revoke permissions in system settings; features that depend on them may stop working.</p>
 
       <h3>2.6 Diagnostics and analytics</h3>
-      <p>The product focuses on local functionality. We do not sell advertising profiles based on cross-app tracking. If we later introduce optional crash diagnostics or anonymous usage statistics, we will update this policy and provide choices or notices where applicable.</p>
+      <p>The product focuses on local functionality. We do not sell advertising profiles based on cross-app tracking. If we later introduce optional crash diagnostics or anonymous usage statistics, we will update this policy and provide choices or notices where applicable. Website analytics for waytoai.cn are described in the <a href="/en/privacy">site privacy notice</a>; they are separate from this app.</p>
 
       <h3>2.7 Support information you provide</h3>
       <p>When you contact us by email or similar channels, we process the contact details and issue description (and attachments) you provide to reply and troubleshoot.</p>

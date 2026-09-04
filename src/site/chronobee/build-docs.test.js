@@ -13,6 +13,7 @@ describe('Chrono Bee legal builders', () => {
     const html = buildChronoBeePrivacy('en')
     expect(html).toContain('Chrono Bee Privacy Policy')
     expect(html).toContain('href="/en/chronobee/support"')
+    expect(html).toContain('href="/en/privacy"')
     expect(html).toContain('Principles we follow')
   })
 
@@ -27,6 +28,7 @@ describe('Chrono Bee legal builders', () => {
     const html = buildChronoBeePrivacy('zh-CN')
     expect(html).toContain('Chrono Bee隐私政策')
     expect(html).toContain('href="/chronobee"')
+    expect(html).toContain('href="/privacy"')
     expect(html).toContain('AI之道')
     expect(html).not.toContain('AI之道官网')
     expect(html).toContain('返回首页')

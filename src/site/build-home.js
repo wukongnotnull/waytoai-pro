@@ -165,6 +165,10 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
     ${renderFooter({
       icpHtml,
       socialLinks,
+      privacy: {
+        href: localePath(locale, '/privacy/'),
+        label: common.footer.privacyLabel,
+      },
       modal: {
         title: common.footer.wechatModalTitle,
         body: common.footer.wechatModalBody,

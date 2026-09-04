@@ -23,6 +23,8 @@ describe('matchPage', () => {
     expect(matchPage('/en').locale).toBe('en')
     expect(matchPage('/qnoto').page.id).toBe('qnoto-landing')
     expect(matchPage('/zh-TW/qnoto').locale).toBe('zh-TW')
+    expect(matchPage('/privacy').page.id).toBe('site-privacy')
+    expect(matchPage('/en/privacy').page.id).toBe('site-privacy')
     expect(matchPage('/chronobee/privacy').page.id).toBe('chronobee-privacy')
     expect(matchPage('/en/vole-macos').page.id).toBe('vole-macos-redirect')
     expect(matchPage('/not-a-page')).toBeNull()
