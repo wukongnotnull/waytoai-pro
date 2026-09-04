@@ -201,11 +201,6 @@ export const home = {
         contentHtml: `<p>Welcome aboard — enjoy full site content and services, and start your <strong>AI learning journey</strong></p>`,
       },
     ],
-    contacts: [
-      { icon: 'weixin', title: 'WeChat', lines: ['WuKongNotNull', 'vme99520'] },
-      { icon: 'users', title: 'Member group', lines: ['Feishu elite group', 'Peer discussion'] },
-      { icon: 'crown', title: 'Member benefits', lines: ['Full site access', 'Dedicated support'] },
-    ],
   },
   socialTitles: {
     wechat: 'WeChat Official Account',

@@ -6,6 +6,8 @@ describe('buildHomeHtml i18n', () => {
   it('renders Simplified Chinese by default', () => {
     const html = buildHomeHtml('zh-CN')
     expect(html).toContain('成为会员')
+    expect(html).toContain('membership-steps')
+    expect(html).not.toContain('membership-contacts')
     expect(html).toContain('关于')
     expect(html).toContain('href="/chronobee"')
     expect(html).toContain('href="/vole"')

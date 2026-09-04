@@ -410,35 +410,6 @@ section.hero-section {
     align-items: start;
 }
 
-.membership-contacts {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--gap-m);
-    margin-top: var(--space-6);
-    text-align: center;
-}
-
-.membership-contact .icon {
-    color: var(--accent-strong);
-    margin-bottom: var(--space-3);
-    font-size: var(--fs-detail-xl);
-}
-
-.membership-contact h5 {
-    font-family: var(--font-sans);
-    font-size: var(--fs-detail-m);
-    font-weight: var(--fw-semibold);
-    color: var(--text);
-    margin-bottom: var(--space-1);
-}
-
-.membership-contact p {
-    font-family: var(--font-serif);
-    font-size: var(--fs-para-xs);
-    line-height: var(--lh-loose);
-    color: var(--text-muted);
-}
-
 .step-card {
     display: flex;
     flex-direction: column;
@@ -539,10 +510,6 @@ section.hero-section {
 
 @media (max-width: 767.98px) {
     .membership-steps {
-        grid-template-columns: 1fr;
-    }
-
-    .membership-contacts {
         grid-template-columns: 1fr;
     }
 }

@@ -9,7 +9,6 @@ import { renderStepCard } from '../components/step-card.js'
 import { renderStatItem } from '../components/stat-item.js'
 import { renderTechItem } from '../components/tech-item.js'
 import { renderFooter } from '../components/footer.js'
-import { renderIcon } from '../components/icon.js'
 import { getHomeMessages } from '../i18n/get-home-messages.js'
 import { localePath } from '../i18n/paths.js'
 import { renderLangSwitcher } from '../i18n/lang-switcher.js'
@@ -132,17 +131,6 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
             })}
             <div class="membership-steps">
                 ${home.membership.steps.map(renderStepCard).join('\n')}
-            </div>
-            <div class="membership-contacts">
-                ${home.membership.contacts
-                  .map(
-                    (c) => `<div class="membership-contact">
-                    ${renderIcon(c.icon)}
-                    <h5>${c.title}</h5>
-                    <p>${c.lines.join('<br>')}</p>
-                </div>`
-                  )
-                  .join('\n')}
             </div>
         </div>`
 

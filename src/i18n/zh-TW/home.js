@@ -199,11 +199,6 @@ export const home = {
         contentHtml: `<p>恭喜成為官網會員，享受官網所有內容和服務，現在開始你的<strong>AI學習之旅</strong>吧</p>`,
       },
     ],
-    contacts: [
-      { icon: 'weixin', title: '微信聯繫', lines: ['悟空非空也', 'vme99520'] },
-      { icon: 'users', title: '會員群', lines: ['飛書端精英群', '群友交流'] },
-      { icon: 'crown', title: '會員權益', lines: ['全站內容訪問', '專屬服務支援'] },
-    ],
   },
   socialTitles: {
     wechat: '微信公眾號',
