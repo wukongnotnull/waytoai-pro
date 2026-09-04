@@ -1,8 +1,11 @@
 ---
 import { htmlLang } from '../i18n/locales.js'
 import { assetUrl, fontAssetName } from '../site/asset-urls.js'
+import { analyticsLoaderHtml, normalizeWebsiteId } from '../site/analytics.js'
 
 const { locale, seoHtml, bodyClass } = Astro.props
+const websiteId = normalizeWebsiteId(import.meta.env.PUBLIC_UMAMI_WEBSITE_ID)
+const analyticsHtml = analyticsLoaderHtml({ websiteId })
 ---
 <!DOCTYPE html>
 <html lang={htmlLang(locale)}>
@@ -14,6 +17,7 @@ const { locale, seoHtml, bodyClass } = Astro.props
   <Fragment set:html={seoHtml} />
   <link rel="stylesheet" href={assetUrl(fontAssetName(locale))}>
   <slot name="head" />
+  {analyticsHtml ? <Fragment set:html={analyticsHtml} /> : null}
 </head>
 <body class={bodyClass}>
   <slot />

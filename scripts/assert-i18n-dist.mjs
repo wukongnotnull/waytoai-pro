@@ -19,16 +19,19 @@ const required = [...requiredPageFiles, 'downloads/qnoto.dmg', 'robots.txt', 'si
 // what must stay indexed, so a page dropped from the registry still fails here.
 const sitemapLocs = [
   'https://waytoai.cn/',
+  'https://waytoai.cn/privacy',
   'https://waytoai.cn/chronobee',
   'https://waytoai.cn/chronobee/privacy',
   'https://waytoai.cn/chronobee/support',
   'https://waytoai.cn/vole',
   'https://waytoai.cn/zh-TW',
+  'https://waytoai.cn/zh-TW/privacy',
   'https://waytoai.cn/zh-TW/chronobee',
   'https://waytoai.cn/zh-TW/chronobee/privacy',
   'https://waytoai.cn/zh-TW/chronobee/support',
   'https://waytoai.cn/zh-TW/vole',
   'https://waytoai.cn/en',
+  'https://waytoai.cn/en/privacy',
   'https://waytoai.cn/en/chronobee',
   'https://waytoai.cn/en/chronobee/privacy',
   'https://waytoai.cn/en/chronobee/support',
@@ -47,8 +50,16 @@ const sitemapLocs = [
 const checks = [
   {
     file: 'index.html',
-    include: ['粉丝专享', 'og:url" content="https://waytoai.cn/"', 'name="twitter:card"'],
+    include: [
+      '粉丝专享',
+      'og:url" content="https://waytoai.cn/"',
+      'name="twitter:card"',
+      'href="/privacy"',
+    ],
   },
+  { file: 'privacy/index.html', include: ['analytics.waytoai.cn'] },
+  { file: 'zh-TW/privacy/index.html', include: ['analytics.waytoai.cn'] },
+  { file: 'en/privacy/index.html', include: ['analytics.waytoai.cn'] },
   { file: 'en/index.html', include: ['Become a Member', 'og:url" content="https://waytoai.cn/en"'] },
   { file: 'zh-TW/index.html', include: ['成為會員', 'og:url" content="https://waytoai.cn/zh-TW"'] },
   { file: 'en/chronobee/privacy/index.html', include: ['Principles we follow', 'href="/en/chronobee/support"'] },

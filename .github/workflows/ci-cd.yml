@@ -51,6 +51,7 @@ jobs:
       - name: Build
         env:
           GH_TOKEN: ${{ github.token }}
+          PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.PUBLIC_UMAMI_WEBSITE_ID }}
         run: npm run build
 
   ci:
@@ -80,6 +81,7 @@ jobs:
       - name: Build and assert i18n dist
         env:
           GH_TOKEN: ${{ github.token }}
+          PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.PUBLIC_UMAMI_WEBSITE_ID }}
         run: npm run test:i18n-dist
 
       - name: Upload dist artifact

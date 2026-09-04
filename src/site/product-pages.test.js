@@ -7,6 +7,7 @@ import { PRODUCT } from './product-pages.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const BUILDER_FILES = {
+  'site-privacy': 'site-privacy/build-privacy.js',
   'chronobee-landing': 'chronobee/build-landing.js',
   'chronobee-privacy': 'chronobee/build-privacy.js',
   'chronobee-support': 'chronobee/build-support.js',

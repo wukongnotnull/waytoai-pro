@@ -6,9 +6,15 @@ import { renderQnotoBody, qnotoSeo } from './qnoto/build-landing.js'
 import { renderVoleBody, voleSeo } from './vole/build-landing.js'
 import { renderWukongCodeBody, wukongCodeSeo } from './wukong-code/build-landing.js'
 import { renderImageInspirerBody, imageInspirerSeo } from './image-inspirer/build-landing.js'
+import { renderSitePrivacyBody, sitePrivacySeo } from './site-privacy/build-privacy.js'
 
 /** Astro `[...slug]` renderers for registry pages with `emit: 'builder'`. */
 export const PRODUCT = {
+  'site-privacy': {
+    seo: sitePrivacySeo,
+    body: renderSitePrivacyBody,
+    cssNames: ['product-base'],
+  },
   'chronobee-landing': {
     seo: chronobeeSeo,
     body: renderChronoBeeBody,

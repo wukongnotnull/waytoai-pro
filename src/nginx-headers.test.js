@@ -6,6 +6,7 @@ import { buildChronoBeeLanding } from './site/chronobee/build-landing.js'
 import { buildImageInspirerLanding } from './site/image-inspirer/build-landing.js'
 import { buildQnotoLanding } from './site/qnoto/build-landing.js'
 import { buildVoleLanding } from './site/vole/build-landing.js'
+import { ANALYTICS_ORIGIN } from './site/analytics.js'
 import { buildWukongCodeLanding } from './site/wukong-code/build-landing.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -61,7 +62,7 @@ export const CSP_DIRECTIVES = {
   'form-action': "'self'",
   'img-src': "'self' data:",
   'font-src': "'self'",
-  'connect-src': "'self'",
+  'connect-src': "'self' https://analytics.waytoai.cn",
   'frame-src': "'none'",
   'worker-src': "'none'",
   'media-src': "'none'",
@@ -194,6 +195,7 @@ describe('docs/deploy.md §1.1 lists the headers the next apply must install', (
     expect(deployDoc).toContain("font-src 'self'")
     expect(deployDoc).toContain("base-uri 'self'")
     expect(deployDoc).toContain("form-action 'self'")
+    expect(deployDoc).toContain("connect-src 'self' https://analytics.waytoai.cn")
   })
 })
 
@@ -232,10 +234,23 @@ describe('measured page markup stays compatible with the CSP we can ship', () =>
     ]
     for (const rel of shells) {
       const html = read(rel)
+      const withoutAnalytics = html.split(ANALYTICS_ORIGIN).join('')
       expect(html, rel).toContain('assetUrl(')
-      expect(html, rel).not.toMatch(EXTERNAL_HOST)
+      expect(withoutAnalytics, rel).not.toMatch(EXTERNAL_HOST)
       expect(html, rel).not.toContain('fonts.googleapis.com')
     }
+  })
+
+  it('BaseLayout wires the analytics loader module', () => {
+    const html = read('src/layouts/BaseLayout.astro')
+    expect(html).toContain("from '../site/analytics.js'")
+    expect(html).toContain('analyticsLoaderHtml')
+    expect(html).toContain('PUBLIC_UMAMI_WEBSITE_ID')
+  })
+
+  it('allows analytics.waytoai.cn as the approved metrics origin constant', () => {
+    expect(ANALYTICS_ORIGIN).toBe('https://analytics.waytoai.cn')
+    expect(new RegExp(String.raw`https://analytics\.waytoai\.cn`).test(`${ANALYTICS_ORIGIN}/script.js`)).toBe(true)
   })
 
   it('still uses inline executable scripts and style attributes', () => {
