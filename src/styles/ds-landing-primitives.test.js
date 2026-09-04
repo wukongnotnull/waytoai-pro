@@ -73,3 +73,15 @@ describe('ds landing primitives — lede', () => {
     expect(wukongCode).toMatch(/\.wc-section-lead[\s\S]*?font-size:\s*var\(--fs-para-xs\)/)
   })
 })
+
+describe('ds landing primitives — card grid', () => {
+  it('defines shared .ds-card-grid list chrome', () => {
+    expect(shell).toMatch(/\.ds-card-grid\s*\{[^}]*list-style:\s*none/)
+    expect(shell).toMatch(/\.ds-card-grid\s*>\s*li\s*\{[^}]*background:\s*var\(--card\)/)
+  })
+
+  it('does not leave base .cb-card-grid rules in product-chrome', () => {
+    expect(chrome).not.toMatch(/^\.cb-card-grid\s*\{/m)
+    expect(chrome).not.toMatch(/^\.cb-card-grid\s*>\s*li\s*\{/m)
+  })
+})

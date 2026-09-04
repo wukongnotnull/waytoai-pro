@@ -185,7 +185,7 @@ export function renderQnotoBody(locale = DEFAULT_LOCALE) {
       <section class="cb-section" id="features" aria-labelledby="features-title">
         <p class="cb-kicker ds-kicker">${escapeHtml(t.features.kicker)}</p>
         <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
-        <ol class="row g-4 list-unstyled cb-card-grid">
+        <ol class="row g-4 list-unstyled cb-card-grid ds-card-grid">
           ${features}
         </ol>
       </section>
@@ -193,7 +193,7 @@ export function renderQnotoBody(locale = DEFAULT_LOCALE) {
       <section class="cb-section" id="howto" aria-labelledby="howto-title">
         <p class="cb-kicker ds-kicker">${escapeHtml(t.howto.kicker)}</p>
         <h2 id="howto-title">${escapeHtml(t.howto.title)}</h2>
-        <ol class="row g-4 list-unstyled cb-card-grid">
+        <ol class="row g-4 list-unstyled cb-card-grid ds-card-grid">
           ${howtoSteps}
         </ol>
       </section>
@@ -201,7 +201,7 @@ export function renderQnotoBody(locale = DEFAULT_LOCALE) {
       <section class="cb-section" id="privacy" aria-labelledby="privacy-title">
         <p class="cb-kicker ds-kicker">${escapeHtml(t.privacy.kicker)}</p>
         <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
-        <ul class="row g-4 list-unstyled cb-card-grid">
+        <ul class="row g-4 list-unstyled cb-card-grid ds-card-grid">
           ${privacyCards}
         </ul>
       </section>

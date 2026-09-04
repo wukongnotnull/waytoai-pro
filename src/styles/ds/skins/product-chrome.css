@@ -117,44 +117,6 @@ body.cb-landing .doc-product {
   font-size: var(--fs-para-s);
 }
 
-.cb-card-grid {
-  margin: var(--space-6) 0 0;
-  padding-left: 0;
-  list-style: none;
-}
-
-.cb-card-grid > li {
-  border: var(--border-w) solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--card);
-  padding: var(--space-5);
-}
-
-.cb-card-grid time,
-.cb-card-idx {
-  display: block;
-  margin-bottom: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: var(--fs-detail-xs);
-  color: var(--accent-strong);
-}
-
-.cb-card-grid h3 {
-  margin: 0 0 var(--space-2);
-  font-family: var(--font-sans);
-  font-size: var(--fs-detail-l);
-  font-weight: var(--fw-semibold);
-  color: var(--text);
-}
-
-.cb-card-grid p {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--fs-para-xs);
-  line-height: var(--lh-loose);
-  color: var(--text-muted);
-}
-
 /* Landings keep the roomier first-item gap under the section title. */
 .cb-section.ds-faq details:first-of-type {
   margin-top: var(--space-5);

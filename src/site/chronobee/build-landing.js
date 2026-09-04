@@ -156,7 +156,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
         <p class="cb-kicker ds-kicker">${escapeHtml(t.features.kicker)}</p>
         <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
         <p class="cb-lede ds-lede">${escapeHtml(t.features.lede)}</p>
-        <ol class="row g-4 list-unstyled cb-card-grid">
+        <ol class="row g-4 list-unstyled cb-card-grid ds-card-grid">
           ${features}
         </ol>
       </section>
@@ -164,7 +164,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
       <section class="cb-section" id="howto" aria-labelledby="howto-title">
         <p class="cb-kicker ds-kicker">${escapeHtml(t.howto.kicker)}</p>
         <h2 id="howto-title">${escapeHtml(t.howto.title)}</h2>
-        <ol class="row g-4 list-unstyled cb-card-grid">
+        <ol class="row g-4 list-unstyled cb-card-grid ds-card-grid">
           ${howtoSteps}
         </ol>
       </section>
@@ -175,7 +175,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
         <p class="cb-kicker ds-kicker">${escapeHtml(t.pro.kicker)}</p>
         <h2 id="pro-title">${escapeHtml(t.pro.title)}</h2>
         <p class="cb-lead-strong">${escapeHtml(t.pro.lead)}</p>
-        <ul class="row g-4 list-unstyled cb-card-grid">
+        <ul class="row g-4 list-unstyled cb-card-grid ds-card-grid">
           ${proItems}
         </ul>
         <div class="cb-actions">
@@ -189,7 +189,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
         <p class="cb-kicker ds-kicker">${escapeHtml(t.privacy.kicker)}</p>
         <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
         <p class="cb-lede ds-lede">${escapeHtml(t.privacy.lede)}</p>
-        <ul class="row g-4 list-unstyled cb-card-grid">
+        <ul class="row g-4 list-unstyled cb-card-grid ds-card-grid">
           ${privacyCards}
         </ul>
       </section>
