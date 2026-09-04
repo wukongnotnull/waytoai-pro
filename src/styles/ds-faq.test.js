@@ -37,4 +37,30 @@ describe('ds FAQ accordion', () => {
     const { chronobeeSupport } = await import('../i18n/zh-CN/chronobee-support.js')
     expect(chronobeeSupport.articleHtml).toContain('class="doc-faq"')
   })
+
+  it('restores Image Inspirer title-to-list gap under .ii-faq', () => {
+    expect(imageInspirer).toMatch(
+      /\.ii-faq\s+\.ds-faq\s*\{[^}]*margin-top:\s*var\(--space-6\)/
+    )
+  })
+
+  it('restores Chrono Bee / Qnoto first-item spacing on section.ds-faq', () => {
+    expect(chrome).toMatch(
+      /\.cb-section\.ds-faq\s+details:first-of-type\s*\{[^}]*margin-top:\s*var\(--space-5\)/
+    )
+  })
+
+  it('keeps Vole landing FAQ answers uncapped', () => {
+    expect(vole).toMatch(/\.vl-faq\s+\.ds-faq\s+details\s+p[\s\S]*?max-width:\s*none/)
+  })
+
+  it('does not force landing answer type onto support .doc-faq', () => {
+    expect(shell).not.toMatch(
+      /\.doc-faq details p,\s*\n\.doc-faq details ul,\s*\n\.doc-faq details ol,\s*\n\.ds-faq details p/
+    )
+    expect(shell).toMatch(/\.ds-faq details p[\s\S]*?font-size:\s*var\(--fs-para-xs\)/)
+    expect(shell).toMatch(
+      /\.doc-faq details p,\s*\n\.doc-faq details ul,\s*\n\.doc-faq details ol\s*\{[^}]*color:\s*var\(--text-muted\)[^}]*max-width:\s*38rem/
+    )
+  })
 })

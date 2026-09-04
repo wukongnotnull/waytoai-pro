@@ -180,6 +180,11 @@ body.cb-landing .doc-product {
   color: var(--text-muted);
 }
 
+/* Landings keep the roomier first-item gap under the section title. */
+.cb-section.ds-faq details:first-of-type {
+  margin-top: var(--space-5);
+}
+
 /* ============================================
    收尾
    ============================================ */

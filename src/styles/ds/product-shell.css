@@ -457,9 +457,14 @@ body.ds-product a {
   margin-top: var(--space-3);
 }
 
+/* Support pages inherit body type; landings use compact serif answers. */
 .doc-faq details p,
 .doc-faq details ul,
-.doc-faq details ol,
+.doc-faq details ol {
+  color: var(--text-muted);
+  max-width: 38rem;
+}
+
 .ds-faq details p,
 .ds-faq details ul,
 .ds-faq details ol {

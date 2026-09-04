@@ -261,6 +261,11 @@ body.ii-landing .doc-product {
   line-height: var(--lh-loose);
 }
 
+/* Title-to-list gap: shared .ds-faq has no outer margin. */
+.ii-faq .ds-faq {
+  margin-top: var(--space-6);
+}
+
 .ii-editorial {
   max-width: 46rem;
 }

@@ -817,6 +817,12 @@ body.vl-landing .doc-product {
   color: var(--text-muted);
 }
 
+.vl-faq .ds-faq details p,
+.vl-faq .ds-faq details ul,
+.vl-faq .ds-faq details ol {
+  max-width: none;
+}
+
 /* Close + footer */
 .vl-close {
   padding: var(--section-md) 0 var(--section-md);
