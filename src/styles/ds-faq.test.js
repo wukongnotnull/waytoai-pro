@@ -32,4 +32,9 @@ describe('ds FAQ accordion', () => {
     expect(vole).not.toMatch(/\.vl-faq-list\s+details/)
     expect(imageInspirer).not.toMatch(/\.ii-faq-list\s+details/)
   })
+
+  it('keeps Chrono Bee support on .doc-faq (alias covers landings via .ds-faq)', async () => {
+    const { chronobeeSupport } = await import('../i18n/zh-CN/chronobee-support.js')
+    expect(chronobeeSupport.articleHtml).toContain('class="doc-faq"')
+  })
 })
