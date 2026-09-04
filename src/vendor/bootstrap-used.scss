@@ -25,3 +25,10 @@
 @import 'bootstrap/scss/buttons';
 @import 'bootstrap/scss/utilities';
 @import 'bootstrap/scss/utilities/api';
+
+/* Product landings mark card grids with .list-unstyled; the class lives in
+ * Bootstrap's _type.scss, which this slim entry does not import. Without it
+ * browser markers (1. 2. / bullets) sit in the Bootstrap gutters. */
+.list-unstyled {
+  @include list-unstyled();
+}

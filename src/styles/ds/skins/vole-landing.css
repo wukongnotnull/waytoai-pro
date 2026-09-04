@@ -547,6 +547,7 @@ body.vl-landing .doc-product {
 .vl-pipeline {
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 .vl-pipeline li {
