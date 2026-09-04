@@ -19,19 +19,16 @@ const required = [...requiredPageFiles, 'downloads/qnoto.dmg', 'robots.txt', 'si
 // what must stay indexed, so a page dropped from the registry still fails here.
 const sitemapLocs = [
   'https://waytoai.cn/',
-  'https://waytoai.cn/privacy',
   'https://waytoai.cn/chronobee',
   'https://waytoai.cn/chronobee/privacy',
   'https://waytoai.cn/chronobee/support',
   'https://waytoai.cn/vole',
   'https://waytoai.cn/zh-TW',
-  'https://waytoai.cn/zh-TW/privacy',
   'https://waytoai.cn/zh-TW/chronobee',
   'https://waytoai.cn/zh-TW/chronobee/privacy',
   'https://waytoai.cn/zh-TW/chronobee/support',
   'https://waytoai.cn/zh-TW/vole',
   'https://waytoai.cn/en',
-  'https://waytoai.cn/en/privacy',
   'https://waytoai.cn/en/chronobee',
   'https://waytoai.cn/en/chronobee/privacy',
   'https://waytoai.cn/en/chronobee/support',
@@ -54,21 +51,18 @@ const checks = [
       '粉丝专享',
       'og:url" content="https://waytoai.cn/"',
       'name="twitter:card"',
-      'href="/privacy"',
     ],
+    exclude: ['href="/privacy"'],
   },
-  { file: 'privacy/index.html', include: ['analytics.waytoai.cn'] },
-  { file: 'zh-TW/privacy/index.html', include: ['analytics.waytoai.cn'] },
-  { file: 'en/privacy/index.html', include: ['analytics.waytoai.cn'] },
-  { file: 'en/index.html', include: ['Become a Member', 'og:url" content="https://waytoai.cn/en"', 'href="/en/privacy"'] },
-  { file: 'zh-TW/index.html', include: ['成為會員', 'og:url" content="https://waytoai.cn/zh-TW"', 'href="/zh-TW/privacy"'] },
-  { file: 'en/chronobee/privacy/index.html', include: ['Principles we follow', 'href="/en/chronobee/support"', 'href="/en/privacy"'] },
-  { file: 'zh-TW/chronobee/index.html', include: ['href="/zh-TW/chronobee/privacy"', 'href="/zh-TW/privacy"'] },
-  { file: 'chronobee/index.html', include: ['href="/privacy"'] },
-  { file: 'vole/index.html', include: ['href="/privacy"'] },
-  { file: 'qnoto/index.html', include: ['href="/privacy"'] },
-  { file: 'wukong-code/index.html', include: ['href="/privacy"'] },
-  { file: 'image-inspirer/index.html', include: ['href="/privacy"'] },
+  { file: 'en/index.html', include: ['Become a Member', 'og:url" content="https://waytoai.cn/en"'], exclude: ['href="/en/privacy"'] },
+  { file: 'zh-TW/index.html', include: ['成為會員', 'og:url" content="https://waytoai.cn/zh-TW"'], exclude: ['href="/zh-TW/privacy"'] },
+  { file: 'en/chronobee/privacy/index.html', include: ['Principles we follow', 'href="/en/chronobee/support"'], exclude: ['href="/en/privacy"'] },
+  { file: 'zh-TW/chronobee/index.html', include: ['href="/zh-TW/chronobee/privacy"'], exclude: ['href="/zh-TW/privacy"'] },
+  { file: 'chronobee/index.html', exclude: ['href="/privacy"'] },
+  { file: 'vole/index.html', exclude: ['href="/privacy"'] },
+  { file: 'qnoto/index.html', exclude: ['href="/privacy"'] },
+  { file: 'wukong-code/index.html', exclude: ['href="/privacy"'] },
+  { file: 'image-inspirer/index.html', exclude: ['href="/privacy"'] },
   { file: 'en/vole/index.html', include: ['Preview first, then clean', 'og:url" content="https://waytoai.cn/en/vole"'] },
   { file: 'zh-TW/vole/index.html', include: ['先預覽，再清理', 'og:url" content="https://waytoai.cn/zh-TW/vole"'] },
   {
@@ -172,7 +166,7 @@ for (const rel of required) {
   }
 }
 
-for (const { file, include, exclude = [] } of checks) {
+for (const { file, include = [], exclude = [] } of checks) {
   const full = resolve(dist, file)
   if (!existsSync(full)) continue
   const html = readFileSync(full, 'utf8')
@@ -214,6 +208,10 @@ if (existsSync(sitemapPath)) {
   }
   if (xml.includes('vole-macos')) {
     console.error('dist/sitemap.xml must not include vole-macos')
+    failed = true
+  }
+  if (xml.includes('waytoai.cn/privacy') || xml.includes('waytoai.cn/en/privacy') || xml.includes('waytoai.cn/zh-TW/privacy')) {
+    console.error('dist/sitemap.xml must not include the removed site privacy page')
     failed = true
   }
   if (!xml.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) {

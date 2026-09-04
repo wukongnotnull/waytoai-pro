@@ -8,7 +8,6 @@ import { buildVoleLanding } from './vole/build-landing.js'
 import { buildWukongCodeLanding } from './wukong-code/build-landing.js'
 import { buildImageInspirerLanding } from './image-inspirer/build-landing.js'
 import { buildQnotoLanding } from './qnoto/build-landing.js'
-import { buildSitePrivacy } from './site-privacy/build-privacy.js'
 
 export function redirectStubHtml(to) {
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0;url=${to}"><link rel="canonical" href="${SITE_ORIGIN}${to}"><title>Redirecting</title></head><body><p><a href="${to}">Continue</a></p></body></html>`
@@ -35,13 +34,6 @@ export function redirectStubHtml(to) {
  */
 export const PAGES = [
   { id: 'home', path: '/', emit: 'html-input', indexable: true },
-  {
-    id: 'site-privacy',
-    path: '/privacy/',
-    emit: 'builder',
-    build: buildSitePrivacy,
-    indexable: true,
-  },
   {
     id: 'chronobee-landing',
     path: '/chronobee/',

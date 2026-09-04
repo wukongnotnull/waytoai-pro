@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { listIndexableEntries, toSitemapXml } from './sitemap.js'
 
 describe('sitemap', () => {
-  it('lists 27 indexable URLs', () => {
+  it('lists 24 indexable URLs', () => {
     const entries = listIndexableEntries()
-    expect(entries).toHaveLength(27)
+    expect(entries).toHaveLength(24)
     expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/')
-    expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/privacy')
-    expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/en/privacy')
-    expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/zh-TW/privacy')
+    expect(entries.map((e) => e.url)).not.toContain('https://waytoai.cn/privacy')
+    expect(entries.map((e) => e.url)).not.toContain('https://waytoai.cn/en/privacy')
+    expect(entries.map((e) => e.url)).not.toContain('https://waytoai.cn/zh-TW/privacy')
     expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/en/chronobee/support')
     expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/vole')
     expect(entries.map((e) => e.url)).not.toContain('https://waytoai.cn/vole-macos')

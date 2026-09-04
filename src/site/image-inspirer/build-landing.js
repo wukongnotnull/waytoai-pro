@@ -115,7 +115,6 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
   const footer = renderImageInspirerFooter({
     locale,
     labels: t.footer,
-    sitePrivacyLabel: common.footer.sitePrivacyLabel,
   })
 
   return {

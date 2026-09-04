@@ -25,7 +25,6 @@ function renderSocialLink(link) {
 export function renderFooter({
   icpHtml = '',
   socialLinks = [],
-  privacy = null,
   modal = {
     title: '微信公众号',
     body: '微信公众号：wukongnotnull',
@@ -34,16 +33,11 @@ export function renderFooter({
   },
 }) {
   const social = socialLinks.map(renderSocialLink).join('\n                        ')
-  const privacyLink =
-    privacy?.href && privacy?.label
-      ? `<a href="${escapeAttr(privacy.href)}" class="text-muted text-decoration-none me-3">${escapeHtml(privacy.label)}</a>`
-      : ''
   return `<footer class="py-4">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6">
                     <p class="u-mt-3">
-                        ${privacyLink}
                         ${icpHtml}
                     </p>
                 </div>

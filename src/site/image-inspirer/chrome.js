@@ -1,7 +1,6 @@
 import { escapeAttr, escapeHtml } from '../../components/html.js'
 import { localePath } from '../../i18n/paths.js'
 import { renderProductTopbar } from '../product-topbar.js'
-import { renderSitePrivacyLink } from '../site-privacy-link.js'
 
 export function renderImageInspirerTopbar(options) {
   return renderProductTopbar({
@@ -11,9 +10,8 @@ export function renderImageInspirerTopbar(options) {
   })
 }
 
-export function renderImageInspirerFooter({ locale, labels, sitePrivacyLabel }) {
+export function renderImageInspirerFooter({ locale, labels }) {
   return `<footer class="ii-footer">
-    ${renderSitePrivacyLink(locale, sitePrivacyLabel)}
     <a href="${escapeAttr(localePath(locale, '/'))}">${escapeHtml(labels.backHome)}</a>
     <p>${escapeHtml(labels.tagline)}</p>
   </footer>`

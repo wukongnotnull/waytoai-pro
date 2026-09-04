@@ -99,7 +99,6 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
     locale,
     labels: t.footer,
     tagline: t.footer.tagline,
-    sitePrivacyLabel: common.footer.sitePrivacyLabel,
   })
 
   return {

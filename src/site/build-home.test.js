@@ -25,6 +25,8 @@ describe('buildHomeHtml i18n', () => {
     expect(html).not.toMatch(/qnote/i)
     expect(html).toContain('AI之道')
     expect(html).not.toContain('AI之道官网')
+    expect(html).not.toContain('href="/privacy"')
+    expect(html).not.toContain('隐私政策')
   })
 
   it('renders English', () => {

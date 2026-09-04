@@ -9,8 +9,6 @@ export const common = {
   },
   backToTop: '返回顶部',
   footer: {
-    privacyLabel: '隐私政策',
-    sitePrivacyLabel: '网站隐私说明',
     wechatModalTitle: '微信公众号',
     wechatModalBody: '微信公众号：wukongnotnull',
     wechatQrAlt: '微信公众号二维码',

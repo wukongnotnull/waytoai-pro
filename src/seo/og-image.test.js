@@ -60,8 +60,8 @@ describe('every indexable page carries a large share card', () => {
     }
   }
 
-  it('covers all 27 indexable URLs', () => {
-    expect(rendered).toHaveLength(9 * LOCALES.length)
+  it('covers all 24 indexable URLs', () => {
+    expect(rendered).toHaveLength(8 * LOCALES.length)
   })
 
   it.each(rendered.map((r) => r.id))('%s has an absolute og:image', (id) => {

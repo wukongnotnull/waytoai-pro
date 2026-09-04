@@ -1,7 +1,6 @@
 import { escapeAttr, escapeHtml } from '../../components/html.js'
 import { localePath } from '../../i18n/paths.js'
 import { renderProductTopbar } from '../product-topbar.js'
-import { renderSitePrivacyLink } from '../site-privacy-link.js'
 
 /**
  * `cb-shell` is not a copy-paste slip: Qnoto has no shell of its own. Its
@@ -19,12 +18,11 @@ export function renderQnotoTopbar(options) {
   })
 }
 
-export function renderQnotoFooter({ locale, labels, tagline, sitePrivacyLabel }) {
+export function renderQnotoFooter({ locale, labels, tagline }) {
   return `<footer class="cb-page-footer">
         <nav aria-label="${escapeAttr(labels.navAria)}">
           <a href="#faq">${escapeHtml(labels.support)}</a>
           <a href="#privacy">${escapeHtml(labels.privacy)}</a>
-          ${renderSitePrivacyLink(locale, sitePrivacyLabel)}
           <a href="${escapeAttr(localePath(locale, '/'))}">${escapeHtml(labels.backHome)}</a>
         </nav>
         <p>${escapeHtml(tagline)}</p>
