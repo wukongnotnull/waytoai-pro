@@ -126,7 +126,7 @@ describe('buildVoleLanding', () => {
   it('hero shots are a timed carousel of the two product frames', () => {
     const html = buildVoleLanding('zh-CN')
     const hero = html.match(/<section class="vl-hero"[\s\S]*?<\/section>/)?.[0] ?? ''
-    expect(hero).toContain('class="vl-hero-shots"')
+    expect(hero).toContain('class="col-12 vl-hero-shots"')
     expect(hero).toContain('data-hero-carousel')
     expect((hero.match(/data-hero-slide/g) || []).length).toBe(2)
     expect((hero.match(/data-hero-dot/g) || []).length).toBe(2)
@@ -141,7 +141,7 @@ describe('buildVoleLanding', () => {
   it('keeps the App column as a short index beside the screenshot', () => {
     const html = buildVoleLanding('zh-CN')
     const app = html.match(/<section[^>]*id="app"[\s\S]*?<\/section>/)?.[0] ?? ''
-    expect(app).toContain('class="vl-app-copy"')
+    expect(app).toContain('class="col-12 col-lg-4 vl-app-copy"')
     expect(app).toContain('class="vl-app-nav"')
     expect(app).toContain('先预览、再勾选、再清理')
     expect(app).not.toContain('class="vl-app-grid"')
@@ -236,6 +236,28 @@ describe('buildVoleLanding', () => {
     expect(install).not.toContain('docs/protocol.md')
     expect(install).not.toContain('阅读协议文档')
     expect(html).not.toContain('class="vl-close-line"')
+  })
+
+  it('uses Bootstrap columns for page grids', () => {
+    const html = buildVoleLanding('zh-CN')
+    expect(html).toContain('class="row g-4 list-unstyled vl-pain-grid"')
+    expect(html).toContain('class="row g-4 list-unstyled vl-cmd-grid"')
+    expect(html).toContain('class="row g-4 list-unstyled vl-pipeline"')
+    expect(html).toContain('class="col-12 col-md-4 vl-pain-card vl-pain-card-1"')
+    expect(html).toContain('<li class="col-12 col-md-6">')
+    expect(html).toContain('class="vl-shell"')
+    expect(html).toContain('class="row g-4 vl-hero-grid"')
+    expect(html).toContain('class="col-12 vl-hero-copy"')
+    expect(html).toContain('class="col-12 vl-hero-shots"')
+    expect(html).toContain('class="row g-4 vl-safety-layout"')
+    expect(html).toContain('class="col-12 col-lg-4"')
+    expect(html).toContain('class="col-12 col-lg-8"')
+    expect(html).toContain('class="row g-4 vl-app-split"')
+    expect(html).toContain('class="col-12 col-lg-4 vl-app-copy"')
+    expect(html).toContain('class="col-12 col-lg-8 vl-app-shot"')
+    expect(html).not.toContain('class="vl-shell vl-hero-grid"')
+    expect(html).not.toContain('class="vl-shell vl-safety-layout"')
+    expect(html).not.toContain('class="vl-shell vl-app-split"')
   })
 
   it('never renders a literal undefined in any locale', () => {

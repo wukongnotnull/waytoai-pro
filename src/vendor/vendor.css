@@ -9,7 +9,7 @@
  * Its JavaScript already comes from this same npm package (Collapse / Dropdown
  * / Modal), so compiling the matching CSS keeps the two halves on one version.
  *
- * Bootstrap must still load before the site's own styles/styles.css, which the
- * pages pull in via a later <link>. Do not reorder.
+ * Bootstrap is compiled into ds-core.css (imported first) so design-system
+ * rules win. This file is a leftover compile entry, not a public page link.
  */
 @import './bootstrap-used.scss';

@@ -4,6 +4,21 @@
 
 本文件是规格书，`src/styles/` 是它的实现。两者不一致时以本文件为准。
 
+## 0. 打包与加载
+
+全站只认一个样式枢纽：`ds-core.css`。页面按需再挂一张皮肤，不再有并行的 `styles.css` / `vendor.css` 公共入口。
+
+`ds-core` 内部顺序：Bootstrap 已用子集 → `_variables.css` → `ds-themes.css` → `_base.css` → `_components.css` → `_animations.css` → `ds/product-shell.css`。Bootstrap 在前，设计系统规则覆盖其视觉。
+
+| 页面 | 样式表 |
+|---|---|
+| 首页 | 字体 + `ds-core` + `home` |
+| 产品落地页 | 字体 + `ds-core` +（可选 `product-chrome`）+ `*-landing` |
+| Chrono Bee 隐私 / 支持 | 字体 + `ds-core` |
+| Design System Showcase | 字体 + `ds-core` + `showcase` |
+
+皮肤在 `src/styles/ds/skins/`。皮肤只写页面布局和页面独有模块，不另起一套按钮、色板或字号。产品落地页的主栏用 Bootstrap `row` / `col-*`；组件内部微布局可以继续用 flex / CSS grid。次级 CTA 用 `.btn-outline-light`，不要用 `.btn-secondary`（它对应三级按钮）。
+
 ---
 
 ## 1. 品牌与气质
@@ -287,7 +302,7 @@ L1 原语              L2 语义（主题作用域）        L3 组件契约
 
 > `--ls-caps`（`.08em`，用于 uppercase 元数据）**不覆写**。正字距用在中文上是合法的疏排手法，不会造成重叠。
 
-**实现约束**：`:lang(zh)` 与 `:root` 特异性相同（都是 `0,1,0`），所以**必须声明在定义 `--lh-*` 的 `:root` 之后**，否则会被覆盖。`src/styles/product-tokens.test.js` 守护这一点：它先把 `product-base.css` 的 `@import` 按声明位置展开，还原成浏览器实际收到的层叠顺序，再断言两件事——`:lang(zh)` 出现在设置 `--lh-tight` 的 `:root` 之后；且**其后不再有任何 `:root` 重新声明 `:lang(zh)` 覆写过的 token**。第二条是后补的：只锚一个 `--lh-*` 挡不住 `--measure-*`，它就被后面的 `:root` 重置回过 `24ch` / `70ch`。上面那组具体数值（`--ls-tight: 0`、`--lh-tight: 1.25`、`--measure-body: 36em` 等）同样由该文件断言。
+**实现约束**：`:lang(zh)` 与 `:root` 特异性相同（都是 `0,1,0`），所以**必须声明在定义 `--lh-*` 的 `:root` 之后**，否则会被覆盖。`src/styles/product-tokens.test.js` 守护这一点：它先把 `ds-core.css` 的 `@import` 按声明位置展开，还原成浏览器实际收到的层叠顺序，再断言两件事——`:lang(zh)` 出现在设置 `--lh-tight` 的 `:root` 之后；且**其后不再有任何 `:root` 重新声明 `:lang(zh)` 覆写过的 token**。第二条是后补的：只锚一个 `--lh-*` 挡不住 `--measure-*`，它就被后面的 `:root` 重置回过 `24ch` / `70ch`。上面那组具体数值（`--ls-tight: 0`、`--lh-tight: 1.25`、`--measure-body: 36em` 等）同样由该文件断言。
 
 ### 4.6 繁体字形
 
@@ -641,7 +656,7 @@ html[lang="zh-TW"] {
 4. **不引入渐变填充**。需要强调就用 `--swatch-clay` 实色。
 5. **媒体查询里不写 `font-size`**。字号缩放交给 `clamp()`；断点只做布局重排。
 6. **不给中文加负字距**。语言相关的排印差异统一走 `:lang()` 覆写 token（见 §4.5），不在组件里写 `letter-spacing`。
-7. **新增页面不要手写 Google Fonts 链接**，用 `fontLinksHtml(locale)`。
+7. **新增页面不要手写 Google Fonts 链接**，用 `fontLinksHtml(locale)`。新页面只挂 `ds-core` 加可选皮肤，不要再引入 `styles.css` 或独立 `vendor.css`。
 8. **中文不引入第四套字体。** 中文字体角色只有 Sans / Serif / Mono（§4.1）；CJK 伴生与系统兜底跟栈走，不算新角色。
 8. 可复用界面通过 `src/components` 的 `render*` 工厂输出，主站与 Showcase 共用。
 9. 内容与结构分离：文案进 `src/i18n/`；`src/data/*` 仅保留非文案结构。

@@ -33,10 +33,16 @@ describe('buildImageInspirerLanding', () => {
     const html = buildImageInspirerLanding('zh-CN')
     expect(html).toContain('lang="zh-CN"')
     expect(html).toContain('<h1>看得见、学得会、改得了</h1>')
-    expect(html).toContain('class="ii-demo"')
+    expect(html).toContain('class="col-12 ii-demo"')
     expect(html).toContain('城市生命系统图谱')
-    expect(html).toContain('class="ii-category-grid"')
-    expect((html.match(/<ol class="ii-category-grid">[\s\S]*?<\/ol>/)?.[0].match(/<li>/g) || []).length).toBe(13)
+    expect(html).toContain('class="row g-3 list-unstyled ii-category-grid"')
+    expect(
+      (
+        html.match(/<ol class="row g-3 list-unstyled ii-category-grid">[\s\S]*?<\/ol>/)?.[0].match(
+          /<li /g
+        ) || []
+      ).length
+    ).toBe(13)
     expect(html).toContain('npx skills add wukongnotnull/image-inspirer')
     expect(html).toContain('id="install"')
     expect(html).toContain('data-copy="npx skills add wukongnotnull/image-inspirer"')
@@ -88,6 +94,26 @@ describe('buildImageInspirerLanding', () => {
     expect(html).toContain('帮我找信息图可视化的案例')
     expect(html).toContain('<details>')
     expect(html).toContain('navigator.clipboard')
+  })
+
+  it('uses Bootstrap columns for page grids', () => {
+    const html = buildImageInspirerLanding('zh-CN')
+    expect(html).toContain('class="row g-4 ii-hero-grid"')
+    expect(html).toContain('class="col-12 ii-hero-copy"')
+    expect(html).toContain('class="col-12 ii-demo"')
+    expect(html).toContain('class="row g-4 ii-capability-layout"')
+    expect(html).toContain('class="col-12 col-lg-5 ii-capability-head"')
+    expect(html).toContain('class="col-12 col-lg-7 ii-capability-list"')
+    expect(html).toContain('class="row g-3 list-unstyled ii-category-grid"')
+    expect(html).toContain('<li class="col-12 col-md-6 col-lg-3">')
+    expect(html).toContain('class="row g-4 list-unstyled ii-howto-list"')
+    expect(html).toContain('<li class="col-12 col-md-4">')
+    expect(html).toContain('class="row g-4 ii-close-grid"')
+    expect(html).toContain('class="col-12 col-lg-7"')
+    expect(html).toContain('class="col-12 col-lg-5 ii-close-statement"')
+    expect(html).not.toContain('class="ii-shell ii-hero-grid"')
+    expect(html).not.toContain('class="ii-shell ii-capability-layout"')
+    expect(html).not.toContain('class="ii-shell ii-close-grid"')
   })
 
   it('never renders a literal undefined in any locale', () => {

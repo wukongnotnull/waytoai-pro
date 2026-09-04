@@ -1,5 +1,4 @@
-/* Design-system-only themes. Not imported by styles.css or product-base.css.
-   The showcase page loads this via design-system.js. */
+/* Design-system themes. Imported by ds-core.css for every page. */
 
 /* 暖色调区块 */
 .theme-tinted {

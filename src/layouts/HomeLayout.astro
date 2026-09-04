@@ -5,8 +5,8 @@ import { assetUrl } from '../site/asset-urls.js'
 const { locale, seoHtml } = Astro.props
 ---
 <BaseLayout locale={locale} seoHtml={seoHtml} bodyClass="theme-light">
-  <link slot="head" rel="stylesheet" href={assetUrl('vendor')}>
-  <link slot="head" rel="stylesheet" href={assetUrl('styles')}>
+  <link slot="head" rel="stylesheet" href={assetUrl('ds-core')}>
+  <link slot="head" rel="stylesheet" href={assetUrl('home')}>
   <div class="scroll-progress" id="scrollProgress"></div>
   <slot />
   <script>
