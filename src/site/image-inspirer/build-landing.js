@@ -155,7 +155,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
 
     <section class="ii-section ii-pain" id="pain" aria-labelledby="ii-pain-title">
       <div class="ii-shell ii-editorial">
-        <p class="ii-kicker">${escapeHtml(t.pain.kicker)}</p>
+        <p class="ii-kicker ds-kicker">${escapeHtml(t.pain.kicker)}</p>
         <h2 id="ii-pain-title">${escapeHtml(t.pain.title)}</h2>
         <ol class="ii-pain-list">${renderPain(t.pain.items)}</ol>
         <p class="ii-section-close">${escapeHtml(t.pain.close)}</p>
@@ -166,7 +166,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
       <div class="ii-shell">
         <div class="row g-4 ii-capability-layout">
         <div class="col-12 col-lg-5 ii-capability-head">
-          <p class="ii-kicker">${escapeHtml(t.capabilities.kicker)}</p>
+          <p class="ii-kicker ds-kicker">${escapeHtml(t.capabilities.kicker)}</p>
           <h2 id="ii-capabilities-title">${escapeHtml(t.capabilities.title)}</h2>
         </div>
         <ol class="col-12 col-lg-7 ii-capability-list">${renderCapabilities(t.capabilities.items)}</ol>
@@ -176,7 +176,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
 
     <section class="ii-section ii-categories" id="categories" aria-labelledby="ii-categories-title">
       <div class="ii-shell">
-        <p class="ii-kicker">${escapeHtml(t.categories.kicker)}</p>
+        <p class="ii-kicker ds-kicker">${escapeHtml(t.categories.kicker)}</p>
         <h2 id="ii-categories-title">${escapeHtml(t.categories.title)}</h2>
         <p class="ii-section-lead">${escapeHtml(t.categories.lede)}</p>
         <ol class="row g-3 list-unstyled ii-category-grid">${renderCategories(t.categories.items)}</ol>
@@ -186,7 +186,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
 
     <section class="ii-section" id="howto" aria-labelledby="ii-howto-title">
       <div class="ii-shell">
-        <p class="ii-kicker">${escapeHtml(t.howto.kicker)}</p>
+        <p class="ii-kicker ds-kicker">${escapeHtml(t.howto.kicker)}</p>
         <h2 id="ii-howto-title">${escapeHtml(t.howto.title)}</h2>
         <ol class="row g-4 list-unstyled ii-howto-list">${renderHowto(t.howto.steps)}</ol>
       </div>
@@ -194,7 +194,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
 
     <section class="ii-install theme-dark" id="install" aria-labelledby="ii-install-title">
       <div class="ii-shell">
-        <p class="ii-kicker">${escapeHtml(t.install.kicker)}</p>
+        <p class="ii-kicker ds-kicker">${escapeHtml(t.install.kicker)}</p>
         <h2 id="ii-install-title">${escapeHtml(t.install.title)}</h2>
         <div class="ii-term">
           <div class="ii-term-chrome">
@@ -215,7 +215,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
 
     <section class="ii-section" id="principles" aria-labelledby="ii-principles-title">
       <div class="ii-shell">
-        <p class="ii-kicker">${escapeHtml(t.principles.kicker)}</p>
+        <p class="ii-kicker ds-kicker">${escapeHtml(t.principles.kicker)}</p>
         <h2 id="ii-principles-title">${escapeHtml(t.principles.title)}</h2>
         <ul class="ii-principle-list">${renderPrinciples(t.principles.items)}</ul>
       </div>
@@ -223,7 +223,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
 
     <section class="ii-section ii-faq" id="faq" aria-labelledby="ii-faq-title">
       <div class="ii-shell">
-        <p class="ii-kicker">${escapeHtml(t.faq.kicker)}</p>
+        <p class="ii-kicker ds-kicker">${escapeHtml(t.faq.kicker)}</p>
         <h2 id="ii-faq-title">${escapeHtml(t.faq.title)}</h2>
         <div class="ds-faq">
           ${renderFaq(t.faq.items)}
@@ -235,7 +235,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
       <div class="ii-shell">
         <div class="row g-4 ii-close-grid">
         <div class="col-12 col-lg-7">
-          <p class="ii-kicker">${escapeHtml(t.close.kicker)}</p>
+          <p class="ii-kicker ds-kicker">${escapeHtml(t.close.kicker)}</p>
           <h2 id="ii-close-title">${escapeHtml(t.close.title)}</h2>
           <p class="ii-section-lead">${escapeHtml(t.close.lead)}</p>
           <div class="ii-actions ii-actions-start">

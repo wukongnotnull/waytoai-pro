@@ -337,16 +337,6 @@ body.vl-landing .doc-product {
   background: var(--surface);
 }
 
-.vl-kicker {
-  margin: 0 0 var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-detail-xs);
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--ls-caps);
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
 .vl-section h2,
 .vl-band h2,
 .vl-install h2,

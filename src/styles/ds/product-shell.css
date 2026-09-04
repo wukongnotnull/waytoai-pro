@@ -404,6 +404,19 @@ body.ds-product a {
 }
 
 /* ============================================
+   Landing primitives — shared by product skins
+   ============================================ */
+.ds-kicker {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ============================================
    FAQ 折叠 — shared by support (.doc-faq) and landings (.ds-faq)
    ============================================ */
 .doc-faq details,

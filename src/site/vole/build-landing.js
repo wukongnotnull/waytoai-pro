@@ -161,7 +161,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
 
     <section class="vl-band vl-pain" id="pain" aria-labelledby="pain-title">
       <div class="vl-shell">
-        <p class="vl-kicker">${escapeHtml(t.pain.kicker)}</p>
+        <p class="vl-kicker ds-kicker">${escapeHtml(t.pain.kicker)}</p>
         <h2 id="pain-title">${escapeHtml(t.pain.title)}</h2>
         <p class="vl-lede">${escapeHtml(t.pain.lede)}</p>
         <ul class="row g-4 list-unstyled vl-pain-grid">
@@ -181,7 +181,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
         </div>
         </div>
         <div class="col-12 col-lg-8">
-          <p class="vl-kicker">${escapeHtml(t.safety.kicker)}</p>
+          <p class="vl-kicker ds-kicker">${escapeHtml(t.safety.kicker)}</p>
           <h2 id="safety-title">${escapeHtml(t.safety.title)}</h2>
           <p class="vl-lede">${escapeHtml(t.safety.lede)}</p>
           <ul class="vl-audit-list">
@@ -194,7 +194,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
 
     <section class="vl-band vl-features" id="cli" aria-labelledby="features-title">
       <div class="vl-shell">
-        <p class="vl-kicker">${escapeHtml(t.features.kicker)}</p>
+        <p class="vl-kicker ds-kicker">${escapeHtml(t.features.kicker)}</p>
         <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
         <p class="vl-lede">${escapeHtml(t.features.lede)}</p>
         <ul class="row g-4 list-unstyled vl-cmd-grid">
@@ -205,7 +205,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
 
     <section class="vl-section" id="howto" aria-labelledby="howto-title">
       <div class="vl-shell">
-        <p class="vl-kicker">${escapeHtml(t.howto.kicker)}</p>
+        <p class="vl-kicker ds-kicker">${escapeHtml(t.howto.kicker)}</p>
         <h2 id="howto-title">${escapeHtml(t.howto.title)}</h2>
         <ol class="row g-4 list-unstyled vl-pipeline">
           ${howtoSteps}
@@ -215,7 +215,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
 
     <section class="vl-install theme-dark" id="install" aria-labelledby="install-title">
       <div class="vl-shell">
-        <p class="vl-kicker">${escapeHtml(t.install.kicker)}</p>
+        <p class="vl-kicker ds-kicker">${escapeHtml(t.install.kicker)}</p>
         <h2 id="install-title">${escapeHtml(t.install.title)}</h2>
         <div class="vl-term">
           <div class="vl-term-chrome">
@@ -238,7 +238,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
       <div class="vl-shell">
         <div class="row g-4 vl-app-split">
         <div class="col-12 col-lg-4 vl-app-copy">
-          <p class="vl-kicker">${escapeHtml(t.app.kicker)}</p>
+          <p class="vl-kicker ds-kicker">${escapeHtml(t.app.kicker)}</p>
           <h2 id="app-title">${escapeHtml(t.app.title)}</h2>
           <p class="vl-lede">${escapeHtml(t.app.body)}</p>
           <ul class="vl-app-nav">
@@ -262,7 +262,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
 
     <section class="vl-section" id="compare" aria-labelledby="compare-title">
       <div class="vl-shell">
-        <p class="vl-kicker">${escapeHtml(t.compare.kicker)}</p>
+        <p class="vl-kicker ds-kicker">${escapeHtml(t.compare.kicker)}</p>
         <h2 id="compare-title">${escapeHtml(t.compare.title)}</h2>
         <p class="vl-lede">${escapeHtml(t.compare.lede)}</p>
         <details class="vl-compare" open>
@@ -288,7 +288,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
 
     <section class="vl-section" id="privacy" aria-labelledby="privacy-title">
       <div class="vl-shell">
-        <p class="vl-kicker">${escapeHtml(t.privacy.kicker)}</p>
+        <p class="vl-kicker ds-kicker">${escapeHtml(t.privacy.kicker)}</p>
         <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
         <p class="vl-lede">${escapeHtml(t.privacy.body)}</p>
         <ul class="vl-badge-row" aria-label="${escapeAttr(t.privacy.badgesAria)}">
@@ -299,7 +299,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
 
     <section class="vl-band" id="audience" aria-labelledby="audience-title">
       <div class="vl-shell">
-        <p class="vl-kicker">${escapeHtml(t.audience.kicker)}</p>
+        <p class="vl-kicker ds-kicker">${escapeHtml(t.audience.kicker)}</p>
         <h2 id="audience-title">${escapeHtml(t.audience.title)}</h2>
         <ul class="vl-audience-list">
           ${audienceItems}
@@ -309,7 +309,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
 
     <section class="vl-section vl-faq" id="faq" aria-labelledby="faq-title">
       <div class="vl-shell">
-        <p class="vl-kicker">${escapeHtml(t.faq.kicker)}</p>
+        <p class="vl-kicker ds-kicker">${escapeHtml(t.faq.kicker)}</p>
         <h2 id="faq-title">${escapeHtml(t.faq.title)}</h2>
         <div class="ds-faq">
           ${faqItems}
@@ -319,7 +319,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
 
     <section class="vl-close" id="cta" aria-labelledby="close-title">
       <div class="vl-shell">
-        <p class="vl-kicker">next</p>
+        <p class="vl-kicker ds-kicker">next</p>
         <h2 id="close-title">${escapeHtml(t.close.title)}</h2>
         <p>${escapeHtml(t.close.lead)}</p>
         <div class="vl-actions">

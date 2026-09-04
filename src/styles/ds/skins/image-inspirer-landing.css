@@ -215,16 +215,6 @@ body.ii-landing .doc-product {
   border-bottom: var(--border-w) solid var(--border);
 }
 
-.ii-kicker {
-  margin: 0 0 var(--space-2);
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--fs-detail-xs);
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--ls-caps);
-  text-transform: uppercase;
-}
-
 .ii-section h2,
 .ii-install h2,
 .ii-close h2 {

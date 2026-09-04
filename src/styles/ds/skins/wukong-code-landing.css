@@ -290,16 +290,6 @@ body.wc-landing .doc-product {
   border-bottom: var(--border-w) solid var(--border);
 }
 
-.wc-kicker {
-  margin: 0 0 var(--space-2);
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--fs-detail-xs);
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--ls-caps);
-  text-transform: uppercase;
-}
-
 .wc-section h2,
 .wc-evidence h2,
 .wc-close h2 {

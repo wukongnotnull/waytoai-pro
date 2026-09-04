@@ -110,16 +110,6 @@ body.cb-landing .doc-product {
   border-bottom: var(--border-w) solid var(--border);
 }
 
-.cb-kicker {
-  margin: 0 0 var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-detail-xs);
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--ls-caps);
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
 .cb-section h2,
 .cb-pro h2 {
   margin: 0 0 var(--space-3);
