@@ -299,21 +299,18 @@ body.wc-landing .doc-product {
   line-height: var(--lh-snug);
 }
 
-.wc-section-lead,
+.wc-section-lead {
+  margin: 0 0 var(--space-6);
+  max-width: none;
+  font-size: var(--fs-para-xs);
+  text-wrap: pretty;
+}
+
 .wc-section-close {
   font-family: var(--font-serif);
   font-size: var(--fs-para-xs);
   line-height: var(--lh-loose);
   text-wrap: pretty;
-}
-
-.wc-section-lead {
-  margin: 0 0 var(--space-6);
-  max-width: none;
-  color: var(--text-muted);
-}
-
-.wc-section-close {
   max-width: 38em;
   margin: var(--space-5) 0 0;
 }

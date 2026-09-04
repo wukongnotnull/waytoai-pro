@@ -155,7 +155,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
       <section class="cb-section" id="features" aria-labelledby="features-title">
         <p class="cb-kicker ds-kicker">${escapeHtml(t.features.kicker)}</p>
         <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
-        <p class="cb-lede">${escapeHtml(t.features.lede)}</p>
+        <p class="cb-lede ds-lede">${escapeHtml(t.features.lede)}</p>
         <ol class="row g-4 list-unstyled cb-card-grid">
           ${features}
         </ol>
@@ -188,7 +188,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
       <section class="cb-section" id="privacy" aria-labelledby="privacy-title">
         <p class="cb-kicker ds-kicker">${escapeHtml(t.privacy.kicker)}</p>
         <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
-        <p class="cb-lede">${escapeHtml(t.privacy.lede)}</p>
+        <p class="cb-lede ds-lede">${escapeHtml(t.privacy.lede)}</p>
         <ul class="row g-4 list-unstyled cb-card-grid">
           ${privacyCards}
         </ul>

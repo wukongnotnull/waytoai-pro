@@ -114,10 +114,7 @@ body.cb-landing .doc-product {
 .cb-section > p {
   margin: 0 0 var(--space-4);
   max-width: 28em;
-  font-family: var(--font-serif);
   font-size: var(--fs-para-s);
-  line-height: var(--lh-loose);
-  color: var(--text-muted);
 }
 
 .cb-card-grid {

@@ -428,6 +428,12 @@ body.ds-product a {
   max-width: calc(var(--shell) + 2.5rem);
 }
 
+.ds-lede {
+  font-family: var(--font-serif);
+  line-height: var(--lh-loose);
+  color: var(--text-muted);
+}
+
 /* ============================================
    FAQ 折叠 — shared by support (.doc-faq) and landings (.ds-faq)
    ============================================ */

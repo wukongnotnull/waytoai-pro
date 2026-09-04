@@ -163,7 +163,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
       <div class="vl-shell ds-shell">
         <p class="vl-kicker ds-kicker">${escapeHtml(t.pain.kicker)}</p>
         <h2 id="pain-title">${escapeHtml(t.pain.title)}</h2>
-        <p class="vl-lede">${escapeHtml(t.pain.lede)}</p>
+        <p class="vl-lede ds-lede">${escapeHtml(t.pain.lede)}</p>
         <ul class="row g-4 list-unstyled vl-pain-grid">
           ${painItems}
         </ul>
@@ -183,7 +183,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
         <div class="col-12 col-lg-8">
           <p class="vl-kicker ds-kicker">${escapeHtml(t.safety.kicker)}</p>
           <h2 id="safety-title">${escapeHtml(t.safety.title)}</h2>
-          <p class="vl-lede">${escapeHtml(t.safety.lede)}</p>
+          <p class="vl-lede ds-lede">${escapeHtml(t.safety.lede)}</p>
           <ul class="vl-audit-list">
             ${safetyItems}
           </ul>
@@ -196,7 +196,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
       <div class="vl-shell ds-shell">
         <p class="vl-kicker ds-kicker">${escapeHtml(t.features.kicker)}</p>
         <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
-        <p class="vl-lede">${escapeHtml(t.features.lede)}</p>
+        <p class="vl-lede ds-lede">${escapeHtml(t.features.lede)}</p>
         <ul class="row g-4 list-unstyled vl-cmd-grid">
           ${featureItems}
         </ul>
@@ -240,7 +240,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
         <div class="col-12 col-lg-4 vl-app-copy">
           <p class="vl-kicker ds-kicker">${escapeHtml(t.app.kicker)}</p>
           <h2 id="app-title">${escapeHtml(t.app.title)}</h2>
-          <p class="vl-lede">${escapeHtml(t.app.body)}</p>
+          <p class="vl-lede ds-lede">${escapeHtml(t.app.body)}</p>
           <ul class="vl-app-nav">
             ${appItems}
           </ul>
@@ -264,7 +264,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
       <div class="vl-shell ds-shell">
         <p class="vl-kicker ds-kicker">${escapeHtml(t.compare.kicker)}</p>
         <h2 id="compare-title">${escapeHtml(t.compare.title)}</h2>
-        <p class="vl-lede">${escapeHtml(t.compare.lede)}</p>
+        <p class="vl-lede ds-lede">${escapeHtml(t.compare.lede)}</p>
         <details class="vl-compare" open>
           <summary>${escapeHtml(t.compare.summary)}</summary>
           <div class="vl-table-wrap">
@@ -290,7 +290,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
       <div class="vl-shell ds-shell">
         <p class="vl-kicker ds-kicker">${escapeHtml(t.privacy.kicker)}</p>
         <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
-        <p class="vl-lede">${escapeHtml(t.privacy.body)}</p>
+        <p class="vl-lede ds-lede">${escapeHtml(t.privacy.body)}</p>
         <ul class="vl-badge-row" aria-label="${escapeAttr(t.privacy.badgesAria)}">
             ${privacyBadges}
         </ul>

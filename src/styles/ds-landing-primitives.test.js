@@ -52,3 +52,24 @@ describe('ds landing primitives — shell', () => {
     expect(wukongCode).toMatch(/body\.wc-landing\s*\{[^}]*--shell:\s*var\(--shell-landing\)/)
   })
 })
+
+describe('ds landing primitives — lede', () => {
+  it('defines shared .ds-lede type base without forcing max-width', () => {
+    expect(shell).toMatch(
+      /\.ds-lede\s*\{[^}]*font-family:\s*var\(--font-serif\)[^}]*color:\s*var\(--text-muted\)/
+    )
+    const ledeBlock = shell.match(/\.ds-lede\s*\{[^}]*\}/)?.[0] ?? ''
+    expect(ledeBlock).not.toMatch(/max-width/)
+    expect(ledeBlock).not.toMatch(/font-size/)
+  })
+
+  it('keeps Chrono Bee lede width delta in product-chrome', () => {
+    expect(chrome).toMatch(/\.cb-lede[\s\S]*?max-width:\s*28em/)
+  })
+
+  it('keeps Vole / II / WC lede size or margin deltas in skins', () => {
+    expect(vole).toMatch(/\.vl-lede[\s\S]*?margin:\s*0 0 var\(--space-6\)/)
+    expect(imageInspirer).toMatch(/\.ii-section-lead[\s\S]*?font-size:\s*var\(--fs-para-s\)/)
+    expect(wukongCode).toMatch(/\.wc-section-lead[\s\S]*?font-size:\s*var\(--fs-para-xs\)/)
+  })
+})

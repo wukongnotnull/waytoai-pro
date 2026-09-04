@@ -343,10 +343,7 @@ body.vl-landing .doc-product {
 .vl-lede {
   margin: 0 0 var(--space-6);
   max-width: none;
-  font-family: var(--font-serif);
   font-size: var(--fs-para-s);
-  line-height: var(--lh-loose);
-  color: var(--text-muted);
   text-wrap: pretty;
 }
 

@@ -178,7 +178,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
       <div class="ii-shell ds-shell">
         <p class="ii-kicker ds-kicker">${escapeHtml(t.categories.kicker)}</p>
         <h2 id="ii-categories-title">${escapeHtml(t.categories.title)}</h2>
-        <p class="ii-section-lead">${escapeHtml(t.categories.lede)}</p>
+        <p class="ii-section-lead ds-lede">${escapeHtml(t.categories.lede)}</p>
         <ol class="row g-3 list-unstyled ii-category-grid">${renderCategories(t.categories.items)}</ol>
         <p class="ii-category-total"><span>${escapeHtml(t.categories.totalLabel)}</span> <strong>1538</strong></p>
       </div>
@@ -237,7 +237,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
         <div class="col-12 col-lg-7">
           <p class="ii-kicker ds-kicker">${escapeHtml(t.close.kicker)}</p>
           <h2 id="ii-close-title">${escapeHtml(t.close.title)}</h2>
-          <p class="ii-section-lead">${escapeHtml(t.close.lead)}</p>
+          <p class="ii-section-lead ds-lede">${escapeHtml(t.close.lead)}</p>
           <div class="ii-actions ii-actions-start">
             <a class="btn btn-lg btn-primary" href="#install">${escapeHtml(t.actions.installFull)}</a>
             <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>

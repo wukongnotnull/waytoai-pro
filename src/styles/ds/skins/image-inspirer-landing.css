@@ -64,7 +64,6 @@ body.ii-landing .doc-product {
 
 .ii-hero-lead,
 .ii-hero-detail,
-.ii-section-lead,
 .ii-section-close,
 .ii-install-alt {
   font-family: var(--font-serif);
@@ -228,8 +227,6 @@ body.ii-landing .doc-product {
   margin: 0 0 var(--space-6);
   max-width: none;
   font-size: var(--fs-para-s);
-  line-height: var(--lh-loose);
-  color: var(--text-muted);
 }
 
 .ii-section-close {
