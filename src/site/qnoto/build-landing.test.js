@@ -441,6 +441,8 @@ describe('buildQnotoLanding', () => {
     expect(html).toContain('让记录快过遗忘')
     expect(html).toContain('Quick Note. Quick Mind.')
     expect((html.match(/<details>/g) || []).length).toBe(4)
+    expect(html).toMatch(/class="[^"]*\bds-faq\b/)
+    expect(html).not.toMatch(/\bcb-faq\b/)
   })
 
   it('below-the-fold sections use Chrono Bee card grids', () => {

@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const shell = readFileSync(resolve(here, 'ds/product-shell.css'), 'utf8')
+const chrome = readFileSync(resolve(here, 'ds/skins/product-chrome.css'), 'utf8')
 
 const faqBlock =
   shell.match(/\/\* =+[\s\S]*?FAQ[\s\S]*?(?=\/\* =+|\.doc-contact)/)?.[0] ?? shell
@@ -22,5 +23,9 @@ describe('ds FAQ accordion', () => {
 
   it('does not force nowrap on FAQ summary', () => {
     expect(faqBlock).not.toMatch(/summary[^{]*\{[^}]*white-space:\s*nowrap/)
+  })
+
+  it('does not leave .cb-faq accordion rules in product-chrome', () => {
+    expect(chrome).not.toMatch(/\.cb-faq\s+details/)
   })
 })
