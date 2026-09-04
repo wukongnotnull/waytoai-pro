@@ -22,13 +22,15 @@ Retracted earlier idea: removing Bootstrap entirely.
 
 ### Core package (`ds-core.css`)
 
-Loaded on every page. Cascade order:
+Loaded on every page as **one stylesheet URL**. Cascade order inside the file:
 
-1. Bootstrap used subset (`src/vendor/bootstrap-used.scss` via vendor entry, or imported into core — implementation must keep Bootstrap **before** DS visual rules)
-2. `_variables.css` (L1/L2 tokens; themes including light / dark / tinted / clay)
+1. Bootstrap used subset (`bootstrap-used.scss`) — first, so DS rules win
+2. `_variables.css` (L1/L2 tokens) plus current theme sheets (`ds-themes.css` for tinted / clay; light / dark as today)
 3. `_base.css`
 4. `_components.css` (unified components; includes former product doc/chrome primitives that are shared)
 5. Shared motion / generic utilities as needed (`_animations.css`, etc.)
+
+Do not keep a separate public `vendor` stylesheet link once `ds-core` ships; Bootstrap bytes travel inside the core URL.
 
 ### Skins (`src/styles/ds/skins/` or equivalent under `src/styles/`)
 
