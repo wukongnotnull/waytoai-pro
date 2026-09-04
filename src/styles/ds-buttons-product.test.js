@@ -16,6 +16,20 @@ describe('product builders use ds buttons', () => {
     for (const file of files) {
       const src = readFileSync(file, 'utf8')
       expect(src, file).not.toMatch(/product-btn/)
+      expect(src, file).not.toMatch(/btn-secondary/)
+    }
+  })
+
+  it('maps secondary product CTAs to btn-outline-light', () => {
+    for (const rel of [
+      'chronobee/build-landing.js',
+      'qnoto/build-landing.js',
+      'vole/build-landing.js',
+      'wukong-code/build-landing.js',
+      'image-inspirer/build-landing.js',
+    ]) {
+      const src = readFileSync(resolve(site, rel), 'utf8')
+      expect(src, rel).toMatch(/btn-outline-light/)
     }
   })
 })

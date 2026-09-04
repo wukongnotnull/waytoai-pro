@@ -130,7 +130,7 @@ section {
     color: var(--text);
 }
 
-section:nth-child(even) {
+:where(body:not(.ds-product)) section:nth-child(even) {
     background: var(--surface);
 }
 
