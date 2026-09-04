@@ -11,7 +11,9 @@ const faqBlock =
 
 describe('ds FAQ accordion', () => {
   it('exposes a shared .ds-faq alias beside .doc-faq', () => {
-    expect(shell).toMatch(/\.doc-faq\s*,\s*\.ds-faq|\.ds-faq\s*,\s*\.doc-faq/)
+    expect(shell).toMatch(/\.doc-faq\s+\w+,\s*\n\s*\.ds-faq\s+\w+/)
+    expect(shell).toContain('.ds-faq summary')
+    expect(shell).toContain('.doc-faq summary')
   })
 
   it('keeps FAQ summary at regular weight', () => {
