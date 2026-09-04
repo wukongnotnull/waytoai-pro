@@ -7,18 +7,6 @@ body.vl-landing {
   background-color: var(--background);
 }
 
-.vl-shell {
-  max-width: var(--shell);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: var(--space-5);
-  padding-right: var(--space-5);
-}
-
-.doc-topbar-inner.vl-shell {
-  max-width: calc(var(--shell) + 2.5rem);
-}
-
 body.vl-landing .doc-brand {
   font-size: var(--fs-display-xs);
   font-weight: var(--fw-bold);
@@ -337,16 +325,6 @@ body.vl-landing .doc-product {
   background: var(--surface);
 }
 
-.vl-kicker {
-  margin: 0 0 var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-detail-xs);
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--ls-caps);
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
 .vl-section h2,
 .vl-band h2,
 .vl-install h2,
@@ -365,10 +343,7 @@ body.vl-landing .doc-product {
 .vl-lede {
   margin: 0 0 var(--space-6);
   max-width: none;
-  font-family: var(--font-serif);
   font-size: var(--fs-para-s);
-  line-height: var(--lh-loose);
-  color: var(--text-muted);
   text-wrap: pretty;
 }
 

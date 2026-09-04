@@ -5,9 +5,8 @@ import { renderSitePrivacyLink } from '../site-privacy-link.js'
 
 /**
  * `cb-shell` is not a copy-paste slip: Qnoto has no shell of its own. Its
- * markup uses `.cb-shell` for every content section, it loads
- * product-chrome.css (which is the only place `.cb-shell` and
- * `.doc-topbar-inner.cb-shell` are defined), and qnoto-landing.css only
+ * markup uses `.cb-shell ds-shell` for every content section; width comes from
+ * shared `.ds-shell` in product-shell.css, and qnoto-landing.css only
  * restyles `.cb-*` descendants under `.qnoto-landing`. Giving the topbar a
  * `qn-shell` class would leave it with no width rule and misalign it from the
  * sections below.
@@ -16,7 +15,7 @@ export function renderQnotoTopbar(options) {
   return renderProductTopbar({
     ...options,
     productPath: '/qnoto/',
-    shellClass: 'cb-shell',
+    shellClass: 'cb-shell ds-shell',
   })
 }
 

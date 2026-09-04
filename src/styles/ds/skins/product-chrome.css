@@ -7,18 +7,6 @@ body.cb-landing {
   background-color: var(--background);
 }
 
-.cb-shell {
-  max-width: var(--shell);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: var(--space-5);
-  padding-right: var(--space-5);
-}
-
-.doc-topbar-inner.cb-shell {
-  max-width: calc(var(--shell) + 2.5rem);
-}
-
 body.cb-landing .doc-brand {
   font-size: var(--fs-display-xs);
   font-weight: var(--fw-bold);
@@ -110,16 +98,6 @@ body.cb-landing .doc-product {
   border-bottom: var(--border-w) solid var(--border);
 }
 
-.cb-kicker {
-  margin: 0 0 var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-detail-xs);
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--ls-caps);
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
 .cb-section h2,
 .cb-pro h2 {
   margin: 0 0 var(--space-3);
@@ -132,52 +110,10 @@ body.cb-landing .doc-product {
   text-wrap: balance;
 }
 
-.cb-lede,
-.cb-section > p {
+.cb-lede {
   margin: 0 0 var(--space-4);
   max-width: 28em;
-  font-family: var(--font-serif);
   font-size: var(--fs-para-s);
-  line-height: var(--lh-loose);
-  color: var(--text-muted);
-}
-
-.cb-card-grid {
-  margin: var(--space-6) 0 0;
-  padding-left: 0;
-  list-style: none;
-}
-
-.cb-card-grid > li {
-  border: var(--border-w) solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--card);
-  padding: var(--space-5);
-}
-
-.cb-card-grid time,
-.cb-card-idx {
-  display: block;
-  margin-bottom: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: var(--fs-detail-xs);
-  color: var(--accent-strong);
-}
-
-.cb-card-grid h3 {
-  margin: 0 0 var(--space-2);
-  font-family: var(--font-sans);
-  font-size: var(--fs-detail-l);
-  font-weight: var(--fw-semibold);
-  color: var(--text);
-}
-
-.cb-card-grid p {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--fs-para-xs);
-  line-height: var(--lh-loose);
-  color: var(--text-muted);
 }
 
 /* Landings keep the roomier first-item gap under the section title. */

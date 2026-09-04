@@ -7,7 +7,7 @@ export function renderWukongCodeTopbar(options) {
   return renderProductTopbar({
     ...options,
     productPath: '/wukong-code/',
-    shellClass: 'wc-shell',
+    shellClass: 'wc-shell ds-shell',
   })
 }
 

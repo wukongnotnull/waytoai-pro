@@ -447,7 +447,7 @@ describe('buildQnotoLanding', () => {
 
   it('below-the-fold sections use Chrono Bee card grids', () => {
     const html = buildQnotoLanding('zh-CN')
-    expect(html).toContain('row g-4 list-unstyled cb-card-grid')
+    expect(html).toContain('row g-4 list-unstyled cb-card-grid ds-card-grid')
     const featuresSection = html.match(/<section class="cb-section" id="features"[\s\S]*?<\/section>/)?.[0] ?? ''
     expect(featuresSection).not.toContain('cb-lede')
     expect(featuresSection).not.toContain('全局快捷键')
@@ -456,7 +456,7 @@ describe('buildQnotoLanding', () => {
     expect(html).not.toContain('href="#download"')
     expect(html).not.toContain('cb-pro')
     expect(html).not.toContain('Qnoto Pro')
-    const features = html.match(/<ol class="row g-4 list-unstyled cb-card-grid">[\s\S]*?<\/ol>/)?.[0] ?? ''
+    const features = html.match(/<ol class="row g-4 list-unstyled cb-card-grid ds-card-grid">[\s\S]*?<\/ol>/)?.[0] ?? ''
     expect((features.match(/<li /g) || []).length).toBe(6)
     expect((features.match(/<time>/g) || []).length).toBe(6)
     expect(features).toContain('悬停就打开')
@@ -467,7 +467,7 @@ describe('buildQnotoLanding', () => {
     expect(features).toContain('不占Dock')
     expect(features).not.toContain('占位')
     expect(features).not.toContain('待补充')
-    const howto = html.match(/<ol class="row g-4 list-unstyled cb-card-grid">[\s\S]*?<\/ol>/g)?.[1] ?? ''
+    const howto = html.match(/<ol class="row g-4 list-unstyled cb-card-grid ds-card-grid">[\s\S]*?<\/ol>/g)?.[1] ?? ''
     expect((howto.match(/<li /g) || []).length).toBe(4)
     expect(howto).toContain('悬停')
     expect(howto).toContain('写入')

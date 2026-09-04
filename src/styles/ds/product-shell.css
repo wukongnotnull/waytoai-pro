@@ -404,6 +404,76 @@ body.ds-product a {
 }
 
 /* ============================================
+   Landing primitives — shared by product skins
+   ============================================ */
+.ds-kicker {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ds-shell {
+  max-width: var(--shell);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
+}
+
+.doc-topbar-inner.ds-shell {
+  max-width: calc(var(--shell) + 2.5rem);
+}
+
+.ds-lede {
+  font-family: var(--font-serif);
+  line-height: var(--lh-loose);
+  color: var(--text-muted);
+}
+
+.ds-card-grid {
+  margin: var(--space-6) 0 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.ds-card-grid > li {
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  padding: var(--space-5);
+}
+
+.ds-card-grid time,
+.ds-card-idx,
+.cb-card-idx {
+  display: block;
+  margin-bottom: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  color: var(--accent-strong);
+}
+
+.ds-card-grid h3 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-detail-l);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+
+.ds-card-grid p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-para-xs);
+  line-height: var(--lh-loose);
+  color: var(--text-muted);
+}
+
+/* ============================================
    FAQ 折叠 — shared by support (.doc-faq) and landings (.ds-faq)
    ============================================ */
 .doc-faq details,

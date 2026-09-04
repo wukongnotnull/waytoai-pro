@@ -7,7 +7,7 @@ export function renderVoleTopbar(options) {
   return renderProductTopbar({
     ...options,
     productPath: '/vole/',
-    shellClass: 'vl-shell',
+    shellClass: 'vl-shell ds-shell',
   })
 }
 

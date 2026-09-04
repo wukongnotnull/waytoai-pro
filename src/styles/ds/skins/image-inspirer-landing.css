@@ -7,18 +7,6 @@ body.ii-landing {
   background-color: var(--background);
 }
 
-.ii-shell {
-  max-width: var(--shell);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: var(--space-5);
-  padding-right: var(--space-5);
-}
-
-.doc-topbar-inner.ii-shell {
-  max-width: calc(var(--shell) + 2.5rem);
-}
-
 body.ii-landing .doc-brand {
   font-size: var(--fs-display-xs);
   font-weight: var(--fw-bold);
@@ -76,7 +64,6 @@ body.ii-landing .doc-product {
 
 .ii-hero-lead,
 .ii-hero-detail,
-.ii-section-lead,
 .ii-section-close,
 .ii-install-alt {
   font-family: var(--font-serif);
@@ -215,16 +202,6 @@ body.ii-landing .doc-product {
   border-bottom: var(--border-w) solid var(--border);
 }
 
-.ii-kicker {
-  margin: 0 0 var(--space-2);
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--fs-detail-xs);
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--ls-caps);
-  text-transform: uppercase;
-}
-
 .ii-section h2,
 .ii-install h2,
 .ii-close h2 {
@@ -250,8 +227,6 @@ body.ii-landing .doc-product {
   margin: 0 0 var(--space-6);
   max-width: none;
   font-size: var(--fs-para-s);
-  line-height: var(--lh-loose);
-  color: var(--text-muted);
 }
 
 .ii-section-close {

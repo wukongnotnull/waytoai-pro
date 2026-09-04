@@ -7,7 +7,7 @@ export function renderChronoBeeTopbar(options) {
   return renderProductTopbar({
     ...options,
     productPath: '/chronobee/',
-    shellClass: 'cb-shell',
+    shellClass: 'cb-shell ds-shell',
   })
 }
 

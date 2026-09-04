@@ -60,7 +60,7 @@ export function renderQnotoBody(locale = DEFAULT_LOCALE) {
   const howtoSteps = padTo(t.howto.steps, 4, { strong: slot.title, text: slot.body })
     .map(
       (step, i) => `<li class="col-12 col-md-6 col-lg-3">
-            <span class="cb-card-idx" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+            <span class="cb-card-idx ds-card-idx" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
             <h3>${escapeHtml(step.strong)}</h3>
             <p>${escapeHtml(step.text)}</p>
           </li>`
@@ -114,7 +114,7 @@ export function renderQnotoBody(locale = DEFAULT_LOCALE) {
 
   <main>
     <section class="cb-hero" id="top" aria-labelledby="qnoto-brand">
-      <div class="cb-shell cb-hero-copy">
+      <div class="cb-shell ds-shell cb-hero-copy">
         <div class="cb-hero-brand-row">
           <img class="cb-hero-logo" src="/images/qnoto/logo.webp" width="80" height="80" alt="" aria-hidden="true">
           <p class="cb-hero-brand" id="qnoto-brand" aria-label="Qnoto"><span class="text-gradient">noto</span></p>
@@ -129,7 +129,7 @@ export function renderQnotoBody(locale = DEFAULT_LOCALE) {
         </div>
       </div>
 
-      <div class="cb-shell">
+      <div class="cb-shell ds-shell">
         <aside class="qn-hero-demo" data-qn-demo data-qn-tour data-qn-aim="rest" data-open="false" data-trigger="hover" aria-label="${escapeAttr(t.heroDemo.aria)}">
           <div class="qn-demo-mac">
             <img class="qn-demo-photo" src="/images/qnoto/hero-macbook.webp" width="1024" height="620" alt="">
@@ -181,33 +181,33 @@ export function renderQnotoBody(locale = DEFAULT_LOCALE) {
       </div>
     </section>
 
-    <div class="cb-shell">
+    <div class="cb-shell ds-shell">
       <section class="cb-section" id="features" aria-labelledby="features-title">
-        <p class="cb-kicker">${escapeHtml(t.features.kicker)}</p>
+        <p class="cb-kicker ds-kicker">${escapeHtml(t.features.kicker)}</p>
         <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
-        <ol class="row g-4 list-unstyled cb-card-grid">
+        <ol class="row g-4 list-unstyled cb-card-grid ds-card-grid">
           ${features}
         </ol>
       </section>
 
       <section class="cb-section" id="howto" aria-labelledby="howto-title">
-        <p class="cb-kicker">${escapeHtml(t.howto.kicker)}</p>
+        <p class="cb-kicker ds-kicker">${escapeHtml(t.howto.kicker)}</p>
         <h2 id="howto-title">${escapeHtml(t.howto.title)}</h2>
-        <ol class="row g-4 list-unstyled cb-card-grid">
+        <ol class="row g-4 list-unstyled cb-card-grid ds-card-grid">
           ${howtoSteps}
         </ol>
       </section>
 
       <section class="cb-section" id="privacy" aria-labelledby="privacy-title">
-        <p class="cb-kicker">${escapeHtml(t.privacy.kicker)}</p>
+        <p class="cb-kicker ds-kicker">${escapeHtml(t.privacy.kicker)}</p>
         <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
-        <ul class="row g-4 list-unstyled cb-card-grid">
+        <ul class="row g-4 list-unstyled cb-card-grid ds-card-grid">
           ${privacyCards}
         </ul>
       </section>
 
       <section class="cb-section ds-faq" id="faq" aria-labelledby="faq-title">
-        <p class="cb-kicker">${escapeHtml(t.faq.kicker)}</p>
+        <p class="cb-kicker ds-kicker">${escapeHtml(t.faq.kicker)}</p>
         <h2 id="faq-title">${escapeHtml(t.faq.title)}</h2>
         ${faqItems}
       </section>

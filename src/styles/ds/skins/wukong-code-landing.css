@@ -7,18 +7,6 @@ body.wc-landing {
   background-color: var(--background);
 }
 
-.wc-shell {
-  max-width: var(--shell);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: var(--space-5);
-  padding-right: var(--space-5);
-}
-
-.doc-topbar-inner.wc-shell {
-  max-width: calc(var(--shell) + 2.5rem);
-}
-
 body.wc-landing .doc-brand {
   font-size: var(--fs-display-xs);
   font-weight: var(--fw-bold);
@@ -290,16 +278,6 @@ body.wc-landing .doc-product {
   border-bottom: var(--border-w) solid var(--border);
 }
 
-.wc-kicker {
-  margin: 0 0 var(--space-2);
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--fs-detail-xs);
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--ls-caps);
-  text-transform: uppercase;
-}
-
 .wc-section h2,
 .wc-evidence h2,
 .wc-close h2 {
@@ -321,21 +299,18 @@ body.wc-landing .doc-product {
   line-height: var(--lh-snug);
 }
 
-.wc-section-lead,
+.wc-section-lead {
+  margin: 0 0 var(--space-6);
+  max-width: none;
+  font-size: var(--fs-para-xs);
+  text-wrap: pretty;
+}
+
 .wc-section-close {
   font-family: var(--font-serif);
   font-size: var(--fs-para-xs);
   line-height: var(--lh-loose);
   text-wrap: pretty;
-}
-
-.wc-section-lead {
-  margin: 0 0 var(--space-6);
-  max-width: none;
-  color: var(--text-muted);
-}
-
-.wc-section-close {
   max-width: 38em;
   margin: var(--space-5) 0 0;
 }

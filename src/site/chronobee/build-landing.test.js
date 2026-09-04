@@ -73,13 +73,13 @@ describe('buildChronoBeeLanding', () => {
 
   it('below-the-fold sections use card grids', () => {
     const html = buildChronoBeeLanding('zh-CN')
-    expect(html).toContain('row g-4 list-unstyled cb-card-grid')
+    expect(html).toContain('row g-4 list-unstyled cb-card-grid ds-card-grid')
     expect(html).toContain('一天，拆给你看')
-    const features = html.match(/<ol class="row g-4 list-unstyled cb-card-grid">[\s\S]*?<\/ol>/)?.[0] ?? ''
+    const features = html.match(/<ol class="row g-4 list-unstyled cb-card-grid ds-card-grid">[\s\S]*?<\/ol>/)?.[0] ?? ''
     expect((features.match(/<li /g) || []).length).toBe(6)
-    const howto = html.match(/<ol class="row g-4 list-unstyled cb-card-grid">[\s\S]*?<\/ol>/g)?.[1] ?? ''
+    const howto = html.match(/<ol class="row g-4 list-unstyled cb-card-grid ds-card-grid">[\s\S]*?<\/ol>/g)?.[1] ?? ''
     expect((howto.match(/<li /g) || []).length).toBe(4)
-    const pro = html.match(/<ul class="row g-4 list-unstyled cb-card-grid">[\s\S]*?<\/ul>/)?.[0] ?? ''
+    const pro = html.match(/<ul class="row g-4 list-unstyled cb-card-grid ds-card-grid">[\s\S]*?<\/ul>/)?.[0] ?? ''
     expect((pro.match(/<li /g) || []).length).toBe(4)
     expect(html).not.toContain('class="cb-footprint"')
     expect(html).not.toContain('class="cb-checklist"')

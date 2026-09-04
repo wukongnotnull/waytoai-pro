@@ -58,7 +58,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
   const howtoSteps = t.howto.steps
     .map(
       (step, i) => `<li class="col-12 col-md-6 col-lg-3">
-            <span class="cb-card-idx" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+            <span class="cb-card-idx ds-card-idx" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
             <h3>${escapeHtml(step.strong)}</h3>
             <p>${escapeHtml(step.text)}</p>
           </li>`
@@ -108,7 +108,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
 
   <main>
     <section class="cb-hero" id="top" aria-labelledby="cb-brand">
-      <div class="cb-shell cb-hero-copy">
+      <div class="cb-shell ds-shell cb-hero-copy">
         <div class="cb-hero-brand-row">
           <img class="cb-hero-logo" src="/images/chronobee/logo.webp" width="80" height="80" alt="" aria-hidden="true">
           <p class="cb-hero-brand" id="cb-brand">Chrono <span class="text-gradient">Bee</span></p>
@@ -120,7 +120,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
         </div>
       </div>
 
-      <div class="cb-shell">
+      <div class="cb-shell ds-shell">
         <aside class="cb-hero-shots" aria-label="${escapeAttr(t.heroH1)}" data-hero-carousel>
           <div class="cb-hero-track">
             <figure class="is-active" data-hero-slide>
@@ -138,44 +138,44 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
       </div>
 
       <div class="cb-daytape" aria-label="${escapeAttr(t.daytapeAria)}">
-        <div class="cb-daytape-meta cb-shell">
+        <div class="cb-daytape-meta cb-shell ds-shell">
           <span>${escapeHtml(t.daytapeMeta[0])}</span>
           <span>${escapeHtml(t.daytapeMeta[1])}</span>
         </div>
         <div class="cb-daytape-track" role="presentation">
           ${segs}
         </div>
-        <div class="cb-daytape-ticks cb-shell" aria-hidden="true">
+        <div class="cb-daytape-ticks cb-shell ds-shell" aria-hidden="true">
           <span>8</span><span>12</span><span>16</span><span>20</span>
         </div>
       </div>
     </section>
 
-    <div class="cb-shell">
+    <div class="cb-shell ds-shell">
       <section class="cb-section" id="features" aria-labelledby="features-title">
-        <p class="cb-kicker">${escapeHtml(t.features.kicker)}</p>
+        <p class="cb-kicker ds-kicker">${escapeHtml(t.features.kicker)}</p>
         <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
-        <p class="cb-lede">${escapeHtml(t.features.lede)}</p>
-        <ol class="row g-4 list-unstyled cb-card-grid">
+        <p class="cb-lede ds-lede">${escapeHtml(t.features.lede)}</p>
+        <ol class="row g-4 list-unstyled cb-card-grid ds-card-grid">
           ${features}
         </ol>
       </section>
 
       <section class="cb-section" id="howto" aria-labelledby="howto-title">
-        <p class="cb-kicker">${escapeHtml(t.howto.kicker)}</p>
+        <p class="cb-kicker ds-kicker">${escapeHtml(t.howto.kicker)}</p>
         <h2 id="howto-title">${escapeHtml(t.howto.title)}</h2>
-        <ol class="row g-4 list-unstyled cb-card-grid">
+        <ol class="row g-4 list-unstyled cb-card-grid ds-card-grid">
           ${howtoSteps}
         </ol>
       </section>
     </div>
 
     <section class="cb-pro theme-dark" id="pro" aria-labelledby="pro-title">
-      <div class="cb-shell">
-        <p class="cb-kicker">${escapeHtml(t.pro.kicker)}</p>
+      <div class="cb-shell ds-shell">
+        <p class="cb-kicker ds-kicker">${escapeHtml(t.pro.kicker)}</p>
         <h2 id="pro-title">${escapeHtml(t.pro.title)}</h2>
         <p class="cb-lead-strong">${escapeHtml(t.pro.lead)}</p>
-        <ul class="row g-4 list-unstyled cb-card-grid">
+        <ul class="row g-4 list-unstyled cb-card-grid ds-card-grid">
           ${proItems}
         </ul>
         <div class="cb-actions">
@@ -184,18 +184,18 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
       </div>
     </section>
 
-    <div class="cb-shell">
+    <div class="cb-shell ds-shell">
       <section class="cb-section" id="privacy" aria-labelledby="privacy-title">
-        <p class="cb-kicker">${escapeHtml(t.privacy.kicker)}</p>
+        <p class="cb-kicker ds-kicker">${escapeHtml(t.privacy.kicker)}</p>
         <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
-        <p class="cb-lede">${escapeHtml(t.privacy.lede)}</p>
-        <ul class="row g-4 list-unstyled cb-card-grid">
+        <p class="cb-lede ds-lede">${escapeHtml(t.privacy.lede)}</p>
+        <ul class="row g-4 list-unstyled cb-card-grid ds-card-grid">
           ${privacyCards}
         </ul>
       </section>
 
       <section class="cb-section ds-faq" id="faq" aria-labelledby="faq-title">
-        <p class="cb-kicker">${escapeHtml(t.faq.kicker)}</p>
+        <p class="cb-kicker ds-kicker">${escapeHtml(t.faq.kicker)}</p>
         <h2 id="faq-title">${escapeHtml(t.faq.title)}</h2>
         ${faqItems}
       </section>
