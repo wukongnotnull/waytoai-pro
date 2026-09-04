@@ -8,35 +8,26 @@ const srcDir = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const read = (rel) => readFileSync(resolve(srcDir, rel), 'utf8')
 
 /**
- * Astro pages that still pull Bootstrap through src/vendor/vendor.css. Each one
- * used to pull Bootstrap and Font Awesome from cdn.bootcdn.net with no integrity
- * attribute; Bootstrap now goes through src/vendor/vendor.css so the bytes come
- * from the locked npm package instead of a third-party host, and Font Awesome is
- * gone entirely (see src/components/icon.js).
+ * Public pages used to pull Bootstrap from cdn.bootcdn.net. Those bytes now
+ * travel inside ds-core (bootstrap-used.scss first, then DS rules). Font
+ * Awesome is gone entirely (see src/components/icon.js).
  */
 const ASTRO_ENTRIES = [
-  { file: 'layouts/HomeLayout.astro', vendorToken: "assetUrl('vendor')", stylesToken: "assetUrl('styles')" },
-  { file: 'pages/design-system.html.astro', vendorToken: "assetUrl('vendor')", stylesToken: "assetUrl('styles')" },
+  'layouts/HomeLayout.astro',
+  'pages/design-system.html.astro',
 ]
 
 describe('vendor CSS is bundled, not fetched from a CDN', () => {
-  it.each(ASTRO_ENTRIES)('$file links the bundled vendor stylesheet', ({ file, vendorToken }) => {
-    expect(read(file)).toContain(vendorToken)
+  it('ships Bootstrap inside ds-core so site styles still win', () => {
+    const core = read('styles/ds-core.css')
+    expect(core).toMatch(/@import\s+['"]\.\.\/vendor\/bootstrap-used\.scss['"]/)
+    expect(core.indexOf("bootstrap-used.scss")).toBeLessThan(core.indexOf('_variables.css'))
   })
 
-  it.each(ASTRO_ENTRIES)('$file names no third-party script or style host', ({ file }) => {
+  it.each(ASTRO_ENTRIES)('$file names no third-party script or style host', (file) => {
     const html = read(file)
-    // Fonts are self-hosted first-party CSS. These are the hosts this change
-    // removed.
     for (const host of ['cdn.bootcdn.net', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'unpkg.com']) {
       expect(html).not.toContain(host)
-    }
-  })
-
-  it('loads vendor CSS before the site stylesheet so site styles still win', () => {
-    for (const { file, vendorToken, stylesToken } of ASTRO_ENTRIES) {
-      const html = read(file)
-      expect(html.indexOf(vendorToken)).toBeLessThan(html.indexOf(stylesToken))
     }
   })
 })

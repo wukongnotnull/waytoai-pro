@@ -34,7 +34,7 @@ function renderCapabilities(items) {
 function renderCategories(items) {
   return items
     .map(
-      (item, index) => `<li>
+      (item, index) => `<li class="col-12 col-md-6 col-lg-3">
         <span class="ii-cat-idx" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
         <strong class="ii-cat-count">${escapeHtml(item.count)}</strong>
         <h3>${escapeHtml(item.name)}</h3>
@@ -47,7 +47,7 @@ function renderCategories(items) {
 function renderHowto(steps) {
   return steps
     .map(
-      (step, index) => `<li>
+      (step, index) => `<li class="col-12 col-md-4">
         <span class="ii-howto-idx" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
         <h3>${escapeHtml(step.strong)}</h3>
         <p>${escapeHtml(step.text)}</p>
@@ -115,23 +115,24 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
   const footer = renderImageInspirerFooter({ locale, labels: t.footer })
 
   return {
-    bodyClass: 'ii-landing theme-light',
+    bodyClass: 'ds-product ii-landing theme-light',
     html: `${topbar}
   <main>
     <section class="ii-hero" id="top" aria-label="${escapeAttr(t.productLabel)}">
-      <div class="ii-shell ii-hero-grid">
-        <div class="ii-hero-copy">
+      <div class="ii-shell">
+        <div class="row g-4 ii-hero-grid">
+        <div class="col-12 ii-hero-copy">
           <p class="ii-hero-eyebrow">${escapeHtml(t.hero.eyebrow)}</p>
           <h1>${escapeHtml(t.hero.title)}</h1>
           <p class="ii-hero-lead">${escapeHtml(t.hero.lead)}</p>
           <p class="ii-hero-detail">${escapeHtml(t.hero.detail)}</p>
           <div class="ii-actions">
-            <a class="product-btn product-btn-lg product-btn-primary" href="#install">${escapeHtml(t.actions.install)}</a>
-            <a class="product-btn product-btn-lg product-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+            <a class="btn btn-lg btn-primary" href="#install">${escapeHtml(t.actions.install)}</a>
+            <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
           </div>
           <p class="ii-hero-trust">${escapeHtml(t.hero.trust)}</p>
         </div>
-        <aside class="ii-demo" aria-label="${escapeAttr(t.demo.aria)}">
+        <aside class="col-12 ii-demo" aria-label="${escapeAttr(t.demo.aria)}">
           <div class="ii-demo-chrome">
             <span class="ii-demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span>${escapeHtml(t.demo.chrome)}</span>
@@ -144,6 +145,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
             <p>${escapeHtml(t.demo.caseBody)}</p>
           </figure>
         </aside>
+        </div>
       </div>
     </section>
 
@@ -157,12 +159,14 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="ii-section" id="capabilities" aria-labelledby="ii-capabilities-title">
-      <div class="ii-shell ii-capability-layout">
-        <div class="ii-capability-head">
+      <div class="ii-shell">
+        <div class="row g-4 ii-capability-layout">
+        <div class="col-12 col-lg-5 ii-capability-head">
           <p class="ii-kicker">${escapeHtml(t.capabilities.kicker)}</p>
           <h2 id="ii-capabilities-title">${escapeHtml(t.capabilities.title)}</h2>
         </div>
-        <ol class="ii-capability-list">${renderCapabilities(t.capabilities.items)}</ol>
+        <ol class="col-12 col-lg-7 ii-capability-list">${renderCapabilities(t.capabilities.items)}</ol>
+        </div>
       </div>
     </section>
 
@@ -171,7 +175,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
         <p class="ii-kicker">${escapeHtml(t.categories.kicker)}</p>
         <h2 id="ii-categories-title">${escapeHtml(t.categories.title)}</h2>
         <p class="ii-section-lead">${escapeHtml(t.categories.lede)}</p>
-        <ol class="ii-category-grid">${renderCategories(t.categories.items)}</ol>
+        <ol class="row g-3 list-unstyled ii-category-grid">${renderCategories(t.categories.items)}</ol>
         <p class="ii-category-total"><span>${escapeHtml(t.categories.totalLabel)}</span> <strong>1538</strong></p>
       </div>
     </section>
@@ -180,7 +184,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
       <div class="ii-shell">
         <p class="ii-kicker">${escapeHtml(t.howto.kicker)}</p>
         <h2 id="ii-howto-title">${escapeHtml(t.howto.title)}</h2>
-        <ol class="ii-howto-list">${renderHowto(t.howto.steps)}</ol>
+        <ol class="row g-4 list-unstyled ii-howto-list">${renderHowto(t.howto.steps)}</ol>
       </div>
     </section>
 
@@ -196,8 +200,8 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
           <pre class="ii-code" id="install-commands"><code>${escapeHtml(t.installCommand)}</code></pre>
         </div>
         <div class="ii-actions ii-actions-start">
-          <button type="button" class="product-btn product-btn-lg product-btn-primary" data-copy="${escapeAttr(t.installCommand)}" data-copied-label="${escapeAttr(t.actions.copied)}">${escapeHtml(t.actions.copyInstall)}</button>
-          <a class="product-btn product-btn-lg product-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+          <button type="button" class="btn btn-lg btn-primary" data-copy="${escapeAttr(t.installCommand)}" data-copied-label="${escapeAttr(t.actions.copied)}">${escapeHtml(t.actions.copyInstall)}</button>
+          <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
         </div>
         <p class="ii-install-alt">${escapeHtml(t.install.alt)}</p>
         <p class="ii-path-label">${escapeHtml(t.install.afterLabel)}</p>
@@ -224,17 +228,19 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="ii-close theme-dark" id="cta" aria-labelledby="ii-close-title">
-      <div class="ii-shell ii-close-grid">
-        <div>
+      <div class="ii-shell">
+        <div class="row g-4 ii-close-grid">
+        <div class="col-12 col-lg-7">
           <p class="ii-kicker">${escapeHtml(t.close.kicker)}</p>
           <h2 id="ii-close-title">${escapeHtml(t.close.title)}</h2>
           <p class="ii-section-lead">${escapeHtml(t.close.lead)}</p>
           <div class="ii-actions ii-actions-start">
-            <a class="product-btn product-btn-lg product-btn-primary" href="#install">${escapeHtml(t.actions.installFull)}</a>
-            <a class="product-btn product-btn-lg product-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+            <a class="btn btn-lg btn-primary" href="#install">${escapeHtml(t.actions.installFull)}</a>
+            <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
           </div>
         </div>
-        <p class="ii-close-statement">${escapeHtml(t.close.statement)}</p>
+        <p class="col-12 col-lg-5 ii-close-statement">${escapeHtml(t.close.statement)}</p>
+        </div>
       </div>
     </section>
     <div class="ii-shell">${footer}</div>
@@ -261,7 +267,7 @@ export function buildImageInspirerLanding(locale = DEFAULT_LOCALE) {
   return renderDocument({
     locale,
     seo: imageInspirerSeo(locale),
-    cssNames: ['product-base', 'product-buttons', 'image-inspirer-landing'],
+    cssNames: ['ds-core', 'image-inspirer-landing'],
     bodyClass,
     body: html,
   })

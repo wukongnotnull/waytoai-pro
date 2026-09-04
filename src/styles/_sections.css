@@ -345,8 +345,8 @@
 /* ============================================
    Hero — 大标题 + 缩进衬线段落，无装饰层
    ============================================ */
-/* 提升到与 section:nth-child(even) 同特异性并后置声明，
-   避免首屏被交替背景规则命中后与导航栏之间出现色缝 */
+/* 提升到与 :where(body:not(.ds-product)) section:nth-child(even) 同特异性
+   并后置声明，避免首屏被交替背景规则命中后与导航栏之间出现色缝 */
 section.hero-section {
     min-height: 100vh;
     display: flex;

@@ -1,29 +1,27 @@
 import fontsSc from '../styles/fonts/fonts-sc.css?url'
 import fontsTc from '../styles/fonts/fonts-tc.css?url'
-import productBase from '../styles/product/product-base.css?url'
-import productButtons from '../styles/product/product-buttons.css?url'
-import productChrome from '../styles/product/product-chrome.css?url'
-import chronobeeLanding from '../styles/product/chronobee-landing.css?url'
-import qnotoLanding from '../styles/product/qnoto-landing.css?url'
-import voleLanding from '../styles/product/vole-landing.css?url'
-import wukongCodeLanding from '../styles/product/wukong-code-landing.css?url'
-import imageInspirerLanding from '../styles/product/image-inspirer-landing.css?url'
-import vendorCss from '../vendor/vendor.css?url'
-import stylesCss from '../styles/styles.css?url'
+import dsCore from '../styles/ds-core.css?url'
+import homeSkin from '../styles/ds/skins/home.css?url'
+import showcaseSkin from '../styles/ds/skins/showcase.css?url'
+import productChromeSkin from '../styles/ds/skins/product-chrome.css?url'
+import chronobeeLandingSkin from '../styles/ds/skins/chronobee-landing.css?url'
+import qnotoLandingSkin from '../styles/ds/skins/qnoto-landing.css?url'
+import voleLandingSkin from '../styles/ds/skins/vole-landing.css?url'
+import wukongCodeLandingSkin from '../styles/ds/skins/wukong-code-landing.css?url'
+import imageInspirerLandingSkin from '../styles/ds/skins/image-inspirer-landing.css?url'
 
 const TABLE = {
   'fonts-sc': fontsSc,
   'fonts-tc': fontsTc,
-  'product-base': productBase,
-  'product-buttons': productButtons,
-  'product-chrome': productChrome,
-  'chronobee-landing': chronobeeLanding,
-  'qnoto-landing': qnotoLanding,
-  'vole-landing': voleLanding,
-  'wukong-code-landing': wukongCodeLanding,
-  'image-inspirer-landing': imageInspirerLanding,
-  vendor: vendorCss,
-  styles: stylesCss,
+  'ds-core': dsCore,
+  home: homeSkin,
+  showcase: showcaseSkin,
+  'product-chrome': productChromeSkin,
+  'chronobee-landing': chronobeeLandingSkin,
+  'qnoto-landing': qnotoLandingSkin,
+  'vole-landing': voleLandingSkin,
+  'wukong-code-landing': wukongCodeLandingSkin,
+  'image-inspirer-landing': imageInspirerLandingSkin,
 }
 
 export function assetUrl(name) {

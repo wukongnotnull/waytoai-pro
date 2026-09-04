@@ -45,7 +45,7 @@ export function renderChronoBeeSupportBody(locale = DEFAULT_LOCALE) {
   })
 
   return {
-    bodyClass: 'cb-page theme-light',
+    bodyClass: 'ds-product cb-page theme-light',
     html: `${topbar}
 
   <main class="doc-shell">
@@ -72,7 +72,7 @@ export function buildChronoBeeSupport(locale = DEFAULT_LOCALE) {
   return renderDocument({
     locale,
     seo: chronobeeSupportSeo(locale),
-    cssNames: ['product-base'],
+    cssNames: ['ds-core'],
     bodyClass,
     body: html,
   })

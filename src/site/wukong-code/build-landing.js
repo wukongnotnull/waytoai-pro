@@ -129,7 +129,7 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
     .join('\n')
   const designStages = t.productDesign.stages
     .map(
-      (stage, index) => `<li class="wc-design-stage">
+      (stage, index) => `<li class="col-12 col-md-4 wc-design-stage">
         <span class="wc-design-stage-label">${String(index + 1).padStart(2, '0')} · ${escapeHtml(stage.label)}</span>
         <strong>${escapeHtml(stage.title)}</strong>
       </li>`
@@ -138,12 +138,12 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
   const environmentItems = t.environments.items
     .map(
       (item, index) =>
-        `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${escapeHtml(item)}</li>`
+        `<li class="col-12 col-sm-6 col-lg"><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${escapeHtml(item)}</li>`
     )
     .join('\n')
 
   return {
-    bodyClass: 'wc-landing theme-light',
+    bodyClass: 'ds-product wc-landing theme-light',
     html: `${topbar}
   <main>
     <section class="wc-hero" id="top" aria-label="${escapeAttr(t.productLabel)}">
@@ -154,8 +154,8 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
           <p class="wc-hero-lead">${escapeHtml(t.hero.lead)}</p>
           <p class="wc-hero-detail">${escapeHtml(t.hero.detail)}</p>
           <div class="wc-actions">
-            <a class="product-btn product-btn-lg product-btn-primary" href="${escapeAttr(t.links.install)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.install)}</a>
-            <a class="product-btn product-btn-lg product-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+            <a class="btn btn-lg btn-primary" href="${escapeAttr(t.links.install)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.install)}</a>
+            <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
           </div>
           <p class="wc-hero-trust">${escapeHtml(t.hero.trust)}</p>
         </div>
@@ -178,50 +178,60 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="wc-section" id="capabilities" aria-labelledby="wc-capabilities-title">
-      <div class="wc-shell wc-capability-layout">
-        <div class="wc-capability-head">
+      <div class="wc-shell">
+        <div class="row g-4 wc-capability-layout">
+        <div class="col-12 col-lg-5 wc-capability-head">
           <p class="wc-kicker">${escapeHtml(t.capabilities.kicker)}</p>
           <h2 id="wc-capabilities-title">${escapeHtml(t.capabilities.title)}</h2>
         </div>
-        <ol class="wc-capability-list">${renderCapabilities(t.capabilities.items)}</ol>
+        <ol class="col-12 col-lg-7 wc-capability-list">${renderCapabilities(t.capabilities.items)}</ol>
+        </div>
       </div>
     </section>
 
     <section class="wc-evidence theme-dark" id="delivery" aria-labelledby="wc-delivery-title">
-      <div class="wc-shell wc-evidence-grid">
-        <div class="wc-evidence-copy">
+      <div class="wc-shell">
+        <div class="row g-4 wc-evidence-grid">
+        <div class="col-12 col-lg-3 wc-evidence-copy">
           <p class="wc-kicker">${escapeHtml(t.evidence.kicker)}</p>
           <h2 id="wc-delivery-title">${escapeHtml(t.evidence.title)}</h2>
           <p class="wc-section-lead">${escapeHtml(t.evidence.lead)}</p>
         </div>
-        <div class="wc-terminal" aria-label="${escapeAttr(t.evidence.title)}">
+        <div class="col-12 col-lg-6 wc-terminal" aria-label="${escapeAttr(t.evidence.title)}">
           <p class="wc-terminal-head"><code>${escapeHtml(t.evidence.command)}</code></p>
           <ol>${evidenceLines}</ol>
         </div>
-        <aside class="wc-verification" aria-label="${escapeAttr(t.evidence.checksAria)}">
+        <aside class="col-12 col-lg-3 wc-verification" aria-label="${escapeAttr(t.evidence.checksAria)}">
           <ul>${evidenceChecks}</ul>
         </aside>
+        </div>
       </div>
     </section>
 
     <section class="wc-section" id="product-design" aria-labelledby="wc-product-design-title">
-      <div class="wc-shell wc-design-layout">
-        <div>
+      <div class="wc-shell">
+        <div class="row g-4 wc-design-layout">
+        <div class="col-12 col-lg-5">
           <p class="wc-kicker">${escapeHtml(t.productDesign.kicker)}</p>
           <h2 id="wc-product-design-title">${escapeHtml(t.productDesign.title)}</h2>
           <p class="wc-section-lead">${escapeHtml(t.productDesign.lead)}</p>
-          <ol class="wc-design-stages">${designStages}</ol>
+          <ol class="row g-3 list-unstyled wc-design-stages">${designStages}</ol>
         </div>
-        <div class="wc-design-compare" data-compare-state="split">
+        <div class="col-12 col-lg-7">
+        <div class="row g-3 wc-design-compare" data-compare-state="split">
+          <div class="col-12 text-end">
           <button type="button" class="wc-compare-toggle" aria-pressed="false" disabled>${escapeHtml(t.productDesign.toggleLabel)}</button>
-          <div class="wc-design-panel" data-view="mock">
+          </div>
+          <div class="col-12 col-md-6 wc-design-panel" data-view="mock">
             <span class="wc-design-panel-label">${escapeHtml(t.productDesign.mockLabel)}</span>
             ${renderDesignPreview(t.productDesign.preview, 'mock')}
           </div>
-          <div class="wc-design-panel" data-view="render">
+          <div class="col-12 col-md-6 wc-design-panel" data-view="render">
             <span class="wc-design-panel-label">${escapeHtml(t.productDesign.renderLabel)}</span>
             ${renderDesignPreview(t.productDesign.preview, 'render')}
           </div>
+        </div>
+        </div>
         </div>
       </div>
     </section>
@@ -249,22 +259,24 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
         <p class="wc-kicker">${escapeHtml(t.environments.kicker)}</p>
         <h2 id="wc-environments-title">${escapeHtml(t.environments.title)}</h2>
         <p class="wc-section-lead">${escapeHtml(t.environments.lead)}</p>
-        <ol class="wc-environment-list">${environmentItems}</ol>
+        <ol class="row g-2 list-unstyled wc-environment-list">${environmentItems}</ol>
       </div>
     </section>
 
     <section class="wc-close theme-dark" id="cta" aria-labelledby="wc-close-title">
-      <div class="wc-shell wc-close-grid">
-        <div>
+      <div class="wc-shell">
+        <div class="row g-4 wc-close-grid">
+        <div class="col-12 col-lg-7">
           <p class="wc-kicker">${escapeHtml(t.close.kicker)}</p>
           <h2 id="wc-close-title">${escapeHtml(t.close.title)}</h2>
           <p class="wc-section-lead">${escapeHtml(t.close.lead)}</p>
           <div class="wc-actions wc-actions-start">
-            <a class="product-btn product-btn-lg product-btn-primary" href="${escapeAttr(t.links.install)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.installFull)}</a>
-            <a class="product-btn product-btn-lg product-btn-secondary" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+            <a class="btn btn-lg btn-primary" href="${escapeAttr(t.links.install)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.installFull)}</a>
+            <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
           </div>
         </div>
-        <p class="wc-close-statement">${escapeHtml(t.close.statement)}</p>
+        <p class="col-12 col-lg-5 wc-close-statement">${escapeHtml(t.close.statement)}</p>
+        </div>
       </div>
     </section>
     <div class="wc-shell">${footer}</div>
@@ -278,7 +290,7 @@ export function buildWukongCodeLanding(locale = DEFAULT_LOCALE) {
   return renderDocument({
     locale,
     seo: wukongCodeSeo(locale),
-    cssNames: ['product-base', 'product-buttons', 'wukong-code-landing'],
+    cssNames: ['ds-core', 'wukong-code-landing'],
     bodyClass,
     body: html,
   })

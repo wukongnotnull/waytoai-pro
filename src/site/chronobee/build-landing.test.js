@@ -5,7 +5,7 @@ import { buildChronoBeeLanding } from './build-landing.js'
 describe('buildChronoBeeLanding', () => {
   it('scopes the landing body to the shared light theme', () => {
     const html = buildChronoBeeLanding('zh-CN')
-    expect(html).toContain('class="cb-landing theme-light"')
+    expect(html).toContain('class="ds-product cb-landing theme-light"')
   })
 
   it('EN landing uses English headline and prefixed links', () => {
@@ -71,24 +71,23 @@ describe('buildChronoBeeLanding', () => {
 
   it('below-the-fold sections use card grids', () => {
     const html = buildChronoBeeLanding('zh-CN')
-    expect(html).toContain('cb-card-grid-features')
-    expect(html).toContain('cb-card-grid-4')
+    expect(html).toContain('row g-4 list-unstyled cb-card-grid')
     expect(html).toContain('一天，拆给你看')
-    const features = html.match(/<ol class="cb-card-grid cb-card-grid-features">[\s\S]*?<\/ol>/)?.[0] ?? ''
-    expect((features.match(/<li>/g) || []).length).toBe(6)
-    const howto = html.match(/<ol class="cb-card-grid cb-card-grid-4">[\s\S]*?<\/ol>/)?.[0] ?? ''
-    expect((howto.match(/<li>/g) || []).length).toBe(4)
-    const pro = html.match(/<ul class="cb-card-grid cb-card-grid-4">[\s\S]*?<\/ul>/)?.[0] ?? ''
-    expect((pro.match(/<li>/g) || []).length).toBe(4)
+    const features = html.match(/<ol class="row g-4 list-unstyled cb-card-grid">[\s\S]*?<\/ol>/)?.[0] ?? ''
+    expect((features.match(/<li /g) || []).length).toBe(6)
+    const howto = html.match(/<ol class="row g-4 list-unstyled cb-card-grid">[\s\S]*?<\/ol>/g)?.[1] ?? ''
+    expect((howto.match(/<li /g) || []).length).toBe(4)
+    const pro = html.match(/<ul class="row g-4 list-unstyled cb-card-grid">[\s\S]*?<\/ul>/)?.[0] ?? ''
+    expect((pro.match(/<li /g) || []).length).toBe(4)
     expect(html).not.toContain('class="cb-footprint"')
     expect(html).not.toContain('class="cb-checklist"')
   })
 
   it('loads shared chrome plus Chrono Bee–only rules, not Qnoto', () => {
     const html = buildChronoBeeLanding('zh-CN')
-    expect(html).toContain('/styles/product/product-buttons.css')
-    expect(html).toContain('/styles/product/product-chrome.css')
-    expect(html).toContain('/styles/product/chronobee-landing.css')
+    expect(html).toContain('/styles/ds-core.css')
+    expect(html).toContain('/styles/product-chrome.css')
+    expect(html).toContain('/styles/chronobee-landing.css')
     expect(html).not.toContain('qnoto-landing.css')
   })
 

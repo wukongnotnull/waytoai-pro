@@ -4,8 +4,8 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const productDir = resolve(here, 'product')
-const buttonsCss = resolve(productDir, 'product-buttons.css')
+const productDir = resolve(here, 'ds/skins')
+const componentsCss = resolve(here, '_components.css')
 
 const landingFiles = [
   'product-chrome.css',
@@ -15,19 +15,21 @@ const landingFiles = [
 ]
 
 const retiredButtonSelectors =
-  /\.(cb-btn|vl-btn|wc-button|ii-button)(?:-|$|\s|\{|:)/
+  /\.(cb-btn|vl-btn|wc-button|ii-button|product-btn)(?:-|$|\s|\{|:)/
 
-describe('product-buttons.css', () => {
-  it('exists and defines the shared product CTA contract', () => {
-    expect(existsSync(buttonsCss)).toBe(true)
-    const css = readFileSync(buttonsCss, 'utf8')
-    expect(css).toMatch(/\.product-btn\s*\{/)
+describe('ds buttons', () => {
+  it('defines the shared CTA contract on .btn', () => {
+    expect(existsSync(componentsCss)).toBe(true)
+    const css = readFileSync(componentsCss, 'utf8')
+    expect(css).toMatch(/\.btn\s*\{/)
     expect(css).toContain('--btn-bg: var(--button-primary-bg)')
-    expect(css).toMatch(/\.product-btn-primary\s*\{/)
-    expect(css).toMatch(/\.product-btn-secondary\s*\{/)
-    expect(css).toMatch(/\.product-btn-lg\s*\{/)
-    expect(css).not.toMatch(/box-shadow\s*:/)
-    expect(css).not.toMatch(/--swatch-/)
+    expect(css).toMatch(/\.btn-primary\s*\{/)
+    expect(css).toMatch(/\.btn-outline-light\s*\{/)
+    expect(css).toMatch(/\.btn-lg\s*\{/)
+    const btnBlock = css.match(/^\.btn\s*\{[^}]+\}/m)?.[0] ?? ''
+    expect(btnBlock).not.toMatch(/box-shadow\s*:/)
+    expect(btnBlock).not.toMatch(/--swatch-/)
+    expect(css).not.toMatch(/\.product-btn/)
   })
 
   it('removes per-product button implementations from landing stylesheets', () => {

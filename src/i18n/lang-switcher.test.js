@@ -35,7 +35,7 @@ describe('lang switcher', () => {
     const token = html.match(/aria-current="([a-z]+)"/)[1]
     for (const file of [
       resolve(here, '../styles/_sections.css'),
-      resolve(here, '../styles/product/product-base.css'),
+      resolve(here, '../styles/ds/product-shell.css'),
     ]) {
       const css = readFileSync(file, 'utf8')
       expect(css, `${file} styles the emitted aria-current token`).toContain(
