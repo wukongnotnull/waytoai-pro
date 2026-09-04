@@ -404,23 +404,26 @@ body.ds-product a {
 }
 
 /* ============================================
-   FAQ 折叠
+   FAQ 折叠 — shared by support (.doc-faq) and landings (.ds-faq)
    ============================================ */
-.doc-faq details {
+.doc-faq details,
+.ds-faq details {
   border-bottom: var(--border-w) solid var(--border);
   padding: var(--space-4) 0;
 }
 
-.doc-faq details:first-of-type {
+.doc-faq details:first-of-type,
+.ds-faq details:first-of-type {
   border-top: var(--border-w) solid var(--border);
   margin-top: var(--space-2);
 }
 
-.doc-faq summary {
+.doc-faq summary,
+.ds-faq summary {
   cursor: pointer;
   font-family: var(--font-sans);
   font-size: var(--fs-detail-l);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-regular);
   color: var(--text);
   list-style: none;
   display: flex;
@@ -429,11 +432,13 @@ body.ds-product a {
   align-items: center;
 }
 
-.doc-faq summary::-webkit-details-marker {
+.doc-faq summary::-webkit-details-marker,
+.ds-faq summary::-webkit-details-marker {
   display: none;
 }
 
-.doc-faq summary::after {
+.doc-faq summary::after,
+.ds-faq summary::after {
   content: '+';
   font-family: var(--font-mono);
   font-weight: var(--fw-regular);
@@ -442,17 +447,25 @@ body.ds-product a {
   flex-shrink: 0;
 }
 
-.doc-faq details[open] summary::after {
+.doc-faq details[open] summary::after,
+.ds-faq details[open] summary::after {
   content: '−';
 }
 
-.doc-faq details > *:not(summary) {
+.doc-faq details > *:not(summary),
+.ds-faq details > *:not(summary) {
   margin-top: var(--space-3);
 }
 
 .doc-faq details p,
 .doc-faq details ul,
-.doc-faq details ol {
+.doc-faq details ol,
+.ds-faq details p,
+.ds-faq details ul,
+.ds-faq details ol {
+  font-family: var(--font-serif);
+  font-size: var(--fs-para-xs);
+  line-height: var(--lh-loose);
   color: var(--text-muted);
   max-width: 38rem;
 }

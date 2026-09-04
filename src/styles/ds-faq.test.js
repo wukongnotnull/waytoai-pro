@@ -1,0 +1,24 @@
+import { readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { describe, expect, it } from 'vitest'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const shell = readFileSync(resolve(here, 'ds/product-shell.css'), 'utf8')
+
+const faqBlock =
+  shell.match(/\/\* =+[\s\S]*?FAQ[\s\S]*?(?=\/\* =+|\.doc-contact)/)?.[0] ?? shell
+
+describe('ds FAQ accordion', () => {
+  it('exposes a shared .ds-faq alias beside .doc-faq', () => {
+    expect(shell).toMatch(/\.doc-faq\s*,\s*\.ds-faq|\.ds-faq\s*,\s*\.doc-faq/)
+  })
+
+  it('keeps FAQ summary at regular weight', () => {
+    expect(shell).toMatch(/\.ds-faq summary[\s\S]*?font-weight:\s*var\(--fw-regular\)/)
+  })
+
+  it('does not force nowrap on FAQ summary', () => {
+    expect(faqBlock).not.toMatch(/summary[^{]*\{[^}]*white-space:\s*nowrap/)
+  })
+})
