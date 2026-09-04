@@ -112,7 +112,11 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
     productLabel: t.productLabel,
     langSwitcher: common.langSwitcher,
   })
-  const footer = renderImageInspirerFooter({ locale, labels: t.footer })
+  const footer = renderImageInspirerFooter({
+    locale,
+    labels: t.footer,
+    sitePrivacyLabel: common.footer.sitePrivacyLabel,
+  })
 
   return {
     bodyClass: 'ii-landing theme-light',

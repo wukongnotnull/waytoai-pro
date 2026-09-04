@@ -12,30 +12,41 @@ Leave public share links off.
 `A` (and `AAAA` if you have IPv6) for `analytics.waytoai.cn` → the same host
 as `waytoai.cn` (`118.25.83.245`).
 
-## 2. Secrets on the server
+## 2. Secrets and Compose
+
+Only `/home/ubuntu/umami`. Do not put compose or `.env` under
+`/var/www/waytoai-pro` (the next static deploy deletes that tree).
 
 ```bash
-cd /home/ubuntu/umami   # or …/waytoai-pro/deploy/umami
+mkdir -p /home/ubuntu/umami
+# copy docker-compose.yml and .env.example from this repo's deploy/umami/
+cd /home/ubuntu/umami
 cp .env.example .env
 # fill UMAMI_DB_PASSWORD and UMAMI_APP_SECRET — do not commit .env
 docker compose up -d
 ```
 
-`.env` is gitignored (`deploy/umami/.env`).
+`.env` is gitignored (`deploy/umami/.env`). Port `3000` is bound on localhost
+only. Umami must never live under `/var/www/waytoai-pro`.
 
-## 3. Nginx + certificate
+## 3. Certificate, then nginx
 
-Apply `deploy/nginx/waytoai-pro.conf` with [docs/deploy.md §1.1](../../docs/deploy.md#11-安装--重装-nginx-配置).
-That file now includes the `analytics.waytoai.cn` server blocks.
-
-Issue a **separate** cert. Do not run `certbot --nginx` (it rewrites the vhost):
+Issue the cert **before** installing the analytics `:443` server. Apex `:80`
+is already `default_server` and serves ACME from `/var/www/html`, so this
+works with today's live vhost. The new vhost names
+`/etc/letsencrypt/live/analytics.waytoai.cn/…`; `nginx -t` fails if those
+files are missing.
 
 ```bash
 sudo certbot certonly --webroot -w /var/www/html \
   -d analytics.waytoai.cn \
   --email 1390128154@qq.com --agree-tos --no-eff-email
-sudo systemctl reload nginx
 ```
+
+Do not run `certbot --nginx` (it rewrites the vhost).
+
+Then apply `deploy/nginx/waytoai-pro.conf` with
+[docs/deploy.md §1.1](../../docs/deploy.md#11-安装--重装-nginx-配置).
 
 Certificate paths in the vhost:
 
@@ -53,12 +64,14 @@ Certificate paths in the vhost:
 ## 5. IP / privacy checklist
 
 Umami may use the client IP ephemerally to hash a visitor id or attach a
-coarse region. After this image is running:
+coarse region. Collector nginx access logs are off. After this image is
+running:
 
 1. In Settings, disable any option that stores or displays raw IP.
 2. Do not turn on features that persist raw addresses.
 3. Keep the site privacy page (`/privacy`) aligned with what this version
-   actually does: no raw IP retention, ops overview only, no ad profiles.
+   actually does: Umami reports do not store raw IPs; collector access logs
+   are off; ops overview only; no ad profiles.
 
 ## 6. Site build (GitHub Actions)
 

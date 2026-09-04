@@ -26,7 +26,7 @@ export const sitePrivacy = {
 <p>The service runs on our server at <code>analytics.waytoai.cn</code>. Viewing reports requires a login; public share links stay off. The collector being reachable is not the same as the dashboard being public.</p>
 
 <h2>3. IP addresses and cookies</h2>
-<p>As configured, we <strong>do not retain raw IP addresses</strong>. The server may use the request address briefly to hash a visitor id or attach a coarse region, without storing the raw address in the operational reports we query.</p>
+<p>Umami reports <strong>do not store raw IP addresses</strong>. Access logging on the collector vhost is off. The server may use the request address briefly to hash a visitor id or attach a coarse region, without writing the raw address into the operational reports we query.</p>
 <p>Umami can run without cookies. There is no consent banner: the script loads only on the production hostname waytoai.cn. Local and preview hosts do not report.</p>
 
 <h2>4. Purpose and retention</h2>

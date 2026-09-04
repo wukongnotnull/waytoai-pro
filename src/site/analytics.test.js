@@ -34,7 +34,7 @@ describe('analytics config', () => {
   it('emits a hostname-gated loader that references Umami', () => {
     const html = analyticsLoaderHtml({ websiteId: 'abc-123' })
     expect(html).toContain('<script')
-    expect(html).toContain('waytoai.cn')
+    expect(html).toContain('if (location.hostname !== "waytoai.cn") return;')
     expect(html).toContain('abc-123')
     expect(html).toContain(ANALYTICS_SCRIPT_URL)
     expect(html).toContain('data-website-id')

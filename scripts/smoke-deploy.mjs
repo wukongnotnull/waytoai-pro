@@ -28,6 +28,7 @@ const CONCURRENCY = 6
 // removed from the registry, delete it here too.
 const CORE_PATHS = [
   '/',
+  '/privacy',
   '/chronobee',
   '/chronobee/privacy',
   '/chronobee/support',

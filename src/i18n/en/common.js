@@ -10,6 +10,7 @@ export const common = {
   backToTop: 'Back to top',
   footer: {
     privacyLabel: 'Privacy Policy',
+    sitePrivacyLabel: 'Site privacy notice',
     wechatModalTitle: 'WeChat Official Account',
     wechatModalBody: 'WeChat Official Account: wukongnotnull',
     wechatQrAlt: 'WeChat Official Account QR code',
