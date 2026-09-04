@@ -1,5 +1,5 @@
 /* Wukong Code — 对齐 Vole 产品页设计系统
-   Token 层来自 product-base.css；本文件只消费 L2 / L3。 */
+   Token 层来自 ds-core；本文件只消费 L2 / L3。 */
 
 body.wc-landing {
   --shell: var(--shell-landing);
@@ -135,11 +135,15 @@ body.wc-landing .doc-product {
 }
 
 .wc-pipeline {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: nowrap;
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.wc-pipeline > .wc-stage {
+  flex: 1 1 0;
 }
 
 .wc-stage {
@@ -382,9 +386,6 @@ body.wc-landing .doc-product {
 }
 
 .wc-capability-layout {
-  display: grid;
-  grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 1.4fr);
-  gap: var(--space-8);
   align-items: start;
 }
 
@@ -444,9 +445,6 @@ body.wc-landing .doc-product {
 }
 
 .wc-evidence-grid {
-  display: grid;
-  grid-template-columns: 0.8fr 1.4fr 0.7fr;
-  gap: var(--space-5);
   align-items: stretch;
 }
 
@@ -507,16 +505,10 @@ body.wc-landing .doc-product {
 }
 
 .wc-design-layout {
-  display: grid;
-  grid-template-columns: 0.75fr 1.25fr;
-  gap: var(--space-7);
   align-items: center;
 }
 
 .wc-design-stages {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-3);
   margin-top: var(--space-6);
 }
 
@@ -540,15 +532,7 @@ body.wc-landing .doc-product {
   line-height: var(--lh-snug);
 }
 
-.wc-design-compare {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-3);
-}
-
 .wc-compare-toggle {
-  grid-column: 1 / -1;
-  justify-self: end;
   padding: var(--space-2) var(--space-3);
   border: var(--border-w) solid var(--border);
   border-radius: var(--radius-md);
@@ -692,8 +676,6 @@ body.wc-landing .doc-product {
 }
 
 .wc-environment-list {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin-top: var(--space-6);
 }
 
@@ -713,9 +695,6 @@ body.wc-landing .doc-product {
 }
 
 .wc-close-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: var(--space-7);
   align-items: end;
 }
 
@@ -767,7 +746,11 @@ body.wc-landing .doc-product {
 
 @media (max-width: 900px) {
   .wc-pipeline {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    flex-wrap: wrap;
+  }
+
+  .wc-pipeline > .wc-stage {
+    flex: 1 1 25%;
   }
 
   .wc-stage {
@@ -781,18 +764,6 @@ body.wc-landing .doc-product {
   .wc-stage:nth-child(4n)::after,
   .wc-stage:last-child::after {
     content: none;
-  }
-
-  .wc-evidence-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .wc-evidence-copy {
-    grid-column: 1 / -1;
-  }
-
-  .wc-environment-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -818,7 +789,7 @@ body.wc-landing .doc-product {
     align-items: stretch;
   }
 
-  .product-btn {
+  .btn {
     flex: 1 1 auto;
   }
 
@@ -857,24 +828,12 @@ body.wc-landing .doc-product {
     min-height: 0;
   }
 
-  .wc-capability-layout,
-  .wc-evidence-grid,
-  .wc-design-layout,
-  .wc-close-grid {
-    grid-template-columns: 1fr;
-  }
-
   .wc-capability-head {
     position: static;
   }
 
   .wc-capability-list {
     margin-top: var(--space-6);
-  }
-
-  .wc-design-stages,
-  .wc-design-compare {
-    grid-template-columns: 1fr;
   }
 
   .wc-compare-table thead {
@@ -909,10 +868,6 @@ body.wc-landing .doc-product {
     font-family: var(--font-mono);
     font-size: var(--fs-detail-xs);
     text-transform: uppercase;
-  }
-
-  .wc-environment-list {
-    grid-template-columns: 1fr;
   }
 
   .wc-footer {

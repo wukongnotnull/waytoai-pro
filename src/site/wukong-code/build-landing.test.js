@@ -107,6 +107,31 @@ describe('buildWukongCodeLanding', () => {
     expect(html).not.toContain('src="/pages/wukong-code/interactions.js"')
   })
 
+  it('uses Bootstrap columns for page grids', () => {
+    const html = buildWukongCodeLanding('zh-CN')
+    expect(html).toContain('class="row g-4 wc-capability-layout"')
+    expect(html).toContain('class="col-12 col-lg-5 wc-capability-head"')
+    expect(html).toContain('class="col-12 col-lg-7 wc-capability-list"')
+    expect(html).toContain('class="row g-4 wc-evidence-grid"')
+    expect(html).toContain('class="col-12 col-lg-3 wc-evidence-copy"')
+    expect(html).toContain('class="col-12 col-lg-6 wc-terminal"')
+    expect(html).toContain('class="col-12 col-lg-3 wc-verification"')
+    expect(html).toContain('class="row g-4 wc-design-layout"')
+    expect(html).toContain('class="row g-3 list-unstyled wc-design-stages"')
+    expect(html).toContain('class="col-12 col-md-4 wc-design-stage"')
+    expect(html).toContain('class="row g-3 wc-design-compare"')
+    expect(html).toContain('class="col-12 col-md-6 wc-design-panel"')
+    expect(html).toContain('class="row g-2 list-unstyled wc-environment-list"')
+    expect(html).toContain('<li class="col-12 col-sm-6 col-lg">')
+    expect(html).toContain('class="row g-4 wc-close-grid"')
+    expect(html).toContain('class="col-12 col-lg-7"')
+    expect(html).toContain('class="col-12 col-lg-5 wc-close-statement"')
+    expect(html).not.toContain('class="wc-shell wc-capability-layout"')
+    expect(html).not.toContain('class="wc-shell wc-evidence-grid"')
+    expect(html).not.toContain('class="wc-shell wc-design-layout"')
+    expect(html).not.toContain('class="wc-shell wc-close-grid"')
+  })
+
   it('never renders a literal undefined in any locale', () => {
     for (const locale of LOCALES) {
       expect(buildWukongCodeLanding(locale), locale).not.toContain('undefined')

@@ -8,8 +8,8 @@ const here = dirname(fileURLToPath(import.meta.url))
 const componentCssFiles = [
   '_components.css',
   '_sections.css',
-  'product/chronobee-landing.css',
-  'product/product-chrome.css',
+  'ds/skins/chronobee-landing.css',
+  'ds/skins/product-chrome.css',
 ]
 
 function stripComments(css) {
@@ -39,7 +39,7 @@ describe('Chrono Bee Pro band', () => {
       'utf8'
     )
     const css = stripComments(
-      readFileSync(resolve(here, 'product/chronobee-landing.css'), 'utf8')
+      readFileSync(resolve(here, 'ds/skins/chronobee-landing.css'), 'utf8')
     )
     expect(landing).toContain('class="cb-pro theme-dark"')
     expect(css).not.toMatch(/\.cb-pro\s*\{[^}]*--background:\s*var\(/s)

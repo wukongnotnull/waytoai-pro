@@ -1,7 +1,7 @@
 import { escapeAttr } from '../components/html.js'
 import { fontLinksHtml } from '../i18n/fonts.js'
 import { htmlLang } from '../i18n/locales.js'
-import { productCssLinks } from '../styles/product-css.js'
+import { dsCssLinks } from '../styles/ds-css.js'
 
 export function renderDocument({ locale, seo, cssNames, bodyClass, body }) {
   return `<!DOCTYPE html>
@@ -13,7 +13,7 @@ export function renderDocument({ locale, seo, cssNames, bodyClass, body }) {
   <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
   ${seo}
   ${fontLinksHtml(locale)}
-  ${productCssLinks(cssNames)}
+  ${dsCssLinks(cssNames)}
 </head>
 <body class="${escapeAttr(bodyClass)}">
   ${body}

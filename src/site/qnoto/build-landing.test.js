@@ -8,7 +8,7 @@ import { qnotoLanding as qnotoZhCN } from '../../i18n/zh-CN/qnoto-landing.js'
 import { qnotoLanding as qnotoZhTW } from '../../i18n/zh-TW/qnoto-landing.js'
 import { buildQnotoLanding } from './build-landing.js'
 
-const productDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../styles/product')
+const productDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../styles/ds/skins')
 const qnotoLandingCss = readFileSync(resolve(productDir, 'qnoto-landing.css'), 'utf8')
 const productChromeCss = readFileSync(resolve(productDir, 'product-chrome.css'), 'utf8')
 const chronobeeLandingCss = readFileSync(resolve(productDir, 'chronobee-landing.css'), 'utf8')
@@ -16,15 +16,14 @@ const chronobeeLandingCss = readFileSync(resolve(productDir, 'chronobee-landing.
 describe('buildQnotoLanding', () => {
   it('scopes the landing body to the shared light theme', () => {
     const html = buildQnotoLanding('zh-CN')
-    expect(html).toContain('class="cb-landing qnoto-landing theme-light"')
+    expect(html).toContain('class="ds-product cb-landing qnoto-landing theme-light"')
   })
 
   it('does not pay for Chrono Bee–only stylesheet', () => {
     const html = buildQnotoLanding('zh-CN')
-    expect(html).toContain('/styles/product/product-base.css')
-    expect(html).toContain('/styles/product/product-buttons.css')
-    expect(html).toContain('/styles/product/product-chrome.css')
-    expect(html).toContain('/styles/product/qnoto-landing.css')
+    expect(html).toContain('/styles/ds-core.css')
+    expect(html).toContain('/styles/product-chrome.css')
+    expect(html).toContain('/styles/qnoto-landing.css')
     expect(html).not.toContain('chronobee-landing.css')
   })
 
@@ -446,17 +445,17 @@ describe('buildQnotoLanding', () => {
 
   it('below-the-fold sections use Chrono Bee card grids', () => {
     const html = buildQnotoLanding('zh-CN')
-    expect(html).toContain('cb-card-grid-features')
+    expect(html).toContain('row g-4 list-unstyled cb-card-grid')
     const featuresSection = html.match(/<section class="cb-section" id="features"[\s\S]*?<\/section>/)?.[0] ?? ''
     expect(featuresSection).not.toContain('cb-lede')
     expect(featuresSection).not.toContain('全局快捷键')
     expect(qnotoLandingCss).not.toMatch(/\.qnoto-landing\s+#features\s+\.cb-lede/)
-    expect(html).toContain('cb-card-grid-4')
+    expect(html).toContain('col-12 col-md-6 col-lg-3')
     expect(html).not.toContain('href="#download"')
     expect(html).not.toContain('cb-pro')
     expect(html).not.toContain('Qnoto Pro')
-    const features = html.match(/<ol class="cb-card-grid cb-card-grid-features">[\s\S]*?<\/ol>/)?.[0] ?? ''
-    expect((features.match(/<li>/g) || []).length).toBe(6)
+    const features = html.match(/<ol class="row g-4 list-unstyled cb-card-grid">[\s\S]*?<\/ol>/)?.[0] ?? ''
+    expect((features.match(/<li /g) || []).length).toBe(6)
     expect((features.match(/<time>/g) || []).length).toBe(6)
     expect(features).toContain('悬停就打开')
     expect(features).toContain('写Markdown，像打字')
@@ -466,8 +465,8 @@ describe('buildQnotoLanding', () => {
     expect(features).toContain('不占Dock')
     expect(features).not.toContain('占位')
     expect(features).not.toContain('待补充')
-    const howto = html.match(/<ol class="cb-card-grid cb-card-grid-4">[\s\S]*?<\/ol>/)?.[0] ?? ''
-    expect((howto.match(/<li>/g) || []).length).toBe(4)
+    const howto = html.match(/<ol class="row g-4 list-unstyled cb-card-grid">[\s\S]*?<\/ol>/g)?.[1] ?? ''
+    expect((howto.match(/<li /g) || []).length).toBe(4)
     expect(howto).toContain('悬停')
     expect(howto).toContain('写入')
     expect(howto).toContain('自动保存')
@@ -478,7 +477,7 @@ describe('buildQnotoLanding', () => {
     const privacy = html.match(/<section class="cb-section" id="privacy"[\s\S]*?<\/section>/)?.[0] ?? ''
     expect(privacy).not.toContain('cb-lede')
     expect(privacy).not.toContain('无需注册账号')
-    expect((privacy.match(/<li>/g) || []).length).toBe(4)
+    expect((privacy.match(/<li /g) || []).length).toBe(4)
     expect(privacy).toContain('每篇都是 .md')
     expect(privacy).toContain('文件夹自己选')
     expect(privacy).toContain('先归档，确认了才删除')

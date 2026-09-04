@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const css = readFileSync(
-  resolve(process.cwd(), 'src/styles/product/wukong-code-landing.css'),
+  resolve(process.cwd(), 'src/styles/ds/skins/wukong-code-landing.css'),
   'utf8'
 )
 
@@ -17,7 +17,7 @@ describe('Wukong Code landing CSS', () => {
   })
 
   it('defines desktop pipeline, mobile timeline and reduced motion', () => {
-    expect(css).toMatch(/\.wc-pipeline\s*\{[^}]*grid-template-columns/s)
+    expect(css).toMatch(/\.wc-pipeline\s*\{[^}]*display:\s*flex/s)
     expect(css).toMatch(/@media\s*\(max-width:\s*760px\)/)
     expect(css).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)/)
     expect(css).toMatch(/\.wc-stage\[data-expanded="true"\]/)

@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const css = readFileSync(
-  resolve(process.cwd(), 'src/styles/product/image-inspirer-landing.css'),
+  resolve(process.cwd(), 'src/styles/ds/skins/image-inspirer-landing.css'),
   'utf8'
 )
 
@@ -17,7 +17,7 @@ describe('Image Inspirer landing CSS', () => {
   })
 
   it('defines the category mosaic and dialogue card layout', () => {
-    expect(css).toMatch(/\.ii-category-grid\s*\{[^}]*grid-template-columns/s)
+    expect(css).toContain('.ii-category-grid')
     expect(css).toContain('.ii-demo')
     expect(css).toMatch(/@media\s*\(max-width:\s*760px\)/)
   })
@@ -44,7 +44,7 @@ describe('Image Inspirer landing CSS', () => {
     expect(css).toContain('padding: var(--section-sm) 0')
     expect(css).not.toMatch(/body\.ii-landing \.doc-topbar[\s\S]*position:\s*static/)
     expect(css).toMatch(/\.ii-hero-copy\s*\{[^}]*text-align:\s*center/s)
-    expect(css).toMatch(/\.ii-hero-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s)
+    expect(css).toMatch(/\.ii-hero-grid\s*\{[^}]*max-width:\s*56rem/s)
     expect(css).toMatch(/\.ii-footer a\s*\{[^}]*text-decoration:\s*none/s)
     expect(css).toMatch(/\.ii-footer a:hover[^}]*text-decoration:\s*underline/s)
   })

@@ -1,5 +1,5 @@
 /* Shared product chrome used by Chrono Bee and Qnoto.
-   Token 层来自 product-base.css。Chrono Bee–only 规则（Day Tape、hero
+   Token 层来自 ds-core。Chrono Bee–only 规则（Day Tape、hero
    carousel、Pro 深色带）留在 chronobee-landing.css。 */
 
 body.cb-landing {
@@ -143,20 +143,7 @@ body.cb-landing .doc-product {
 }
 
 .cb-card-grid {
-  list-style: none;
   margin: var(--space-6) 0 0;
-  padding: 0;
-  display: grid;
-  gap: var(--space-4);
-}
-
-.cb-card-grid-features,
-.cb-card-grid-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.cb-card-grid-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .cb-card-grid > li {
@@ -332,12 +319,6 @@ body.cb-landing .doc-product {
 
   .cb-faq details p {
     font-size: clamp(0.85rem, 3.2vw, var(--fs-para-xs));
-  }
-
-  .cb-card-grid-features,
-  .cb-card-grid-3,
-  .cb-card-grid-4 {
-    grid-template-columns: 1fr;
   }
 
   .cb-actions {

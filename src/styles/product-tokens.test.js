@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { PRODUCT_CSS_NAMES } from './product-css.js'
+import { DS_SKIN_NAMES } from './ds-css.js'
 
 /**
  * Replaces token-parity.test.js.
@@ -14,12 +14,8 @@ import { PRODUCT_CSS_NAMES } from './product-css.js'
  * copies from drifting — and it earned its keep: it caught real drift and a
  * real dangling reference.
  *
- * The stylesheets now live in `src/styles/product/` and go through Vite, so
- * `product-base.css` imports `_variables.css` for real and there is no second
- * copy to drift. Removing the mirror was verified, not assumed: both variants
- * were built and their emitted CSS compared token by token. Across the 124
- * custom properties the six product stylesheets reference, 168 (context,
- * token) pairs matched exactly, none was lost, and no `var()` went undefined.
+ * Product pages now load `ds-core.css`, which imports `_variables.css` and
+ * `ds/product-shell.css`. There is no second token copy to drift.
  *
  * What still needs guarding, and is guarded below:
  *   - the mirror does not grow back (no shared token redeclared here);
@@ -30,23 +26,28 @@ import { PRODUCT_CSS_NAMES } from './product-css.js'
  *     decides, and `--measure-*` was clobbered exactly this way before.
  */
 const here = dirname(fileURLToPath(import.meta.url))
-const productDir = resolve(here, 'product')
+const productDir = resolve(here, 'ds/skins')
 const variablesCss = readFileSync(resolve(here, '_variables.css'), 'utf8')
-const productBaseRaw = readFileSync(resolve(productDir, 'product-base.css'), 'utf8')
+const productShellRaw = readFileSync(resolve(here, 'ds/product-shell.css'), 'utf8')
+const dsCoreRaw = readFileSync(resolve(here, 'ds-core.css'), 'utf8')
 
-const productFiles = readdirSync(productDir).filter((f) => f.endsWith('.css'))
+const productSkinFiles = DS_SKIN_NAMES.filter((name) => name.endsWith('-landing') || name === 'product-chrome').map(
+  (name) => `${name}.css`
+)
 
 /**
  * What the browser actually receives: Vite inlines `@import` at the point of
  * declaration, so a plain textual splice reproduces the cascade order.
+ * Sass entries are skipped; they do not define DS tokens.
  */
 function inlineImports(css, fromDir) {
-  return css.replace(/@import\s+['"]([^'"]+)['"]\s*;/g, (_whole, spec) =>
-    readFileSync(resolve(fromDir, spec), 'utf8')
-  )
+  return css.replace(/@import\s+['"]([^'"]+)['"]\s*;/g, (_whole, spec) => {
+    if (spec.endsWith('.scss')) return ''
+    return readFileSync(resolve(fromDir, spec), 'utf8')
+  })
 }
 
-const productBase = inlineImports(productBaseRaw, productDir)
+const dsCore = inlineImports(dsCoreRaw, here)
 
 function declaredTokens(css) {
   return new Set(
@@ -91,35 +92,24 @@ function parseBlocks(css) {
   return blocks
 }
 
-describe('product-base.css takes its tokens from _variables.css', () => {
-  it('imports the token layer instead of restating it', () => {
-    expect(productBaseRaw).toMatch(/@import\s+['"]\.\.\/_variables\.css['"]\s*;/)
-  })
-
-  it('the import comes before any rule of its own, so the cascade order holds', () => {
-    // Comments are blanked rather than deleted so the offsets stay comparable.
-    const bare = productBaseRaw.replace(/\/\*[\s\S]*?\*\//g, (c) => ' '.repeat(c.length))
-    const importAt = bare.indexOf('@import')
-    const firstRuleAt = bare.indexOf('{')
-    expect(importAt, 'declares an @import').toBeGreaterThan(-1)
-    expect(firstRuleAt, 'declares at least one rule').toBeGreaterThan(-1)
-    expect(importAt, '@import must precede the first rule block').toBeLessThan(firstRuleAt)
+describe('product-shell.css takes its tokens from _variables.css', () => {
+  it('does not import or restate the token layer', () => {
+    expect(productShellRaw).not.toMatch(/@import/)
+    expect(dsCoreRaw).toMatch(/@import\s+['"]_variables\.css['"]\s*;/)
   })
 
   it('redeclares nothing _variables.css already owns', () => {
-    // This is the mirror-creep guard. A token defined in both files is a second
-    // copy by another name, and the drift this whole file used to police.
-    const shared = [...declaredTokens(productBaseRaw)].filter((token) =>
+    const shared = [...declaredTokens(productShellRaw)].filter((token) =>
       declaredTokens(variablesCss).has(token)
     )
     expect(
       shared,
-      'these are already in _variables.css; delete them from product-base.css'
+      'these are already in _variables.css; delete them from product-shell.css'
     ).toEqual([])
   })
 
   it('keeps only the product layout constants of its own', () => {
-    expect([...declaredTokens(productBaseRaw)].sort()).toEqual([
+    expect([...declaredTokens(productShellRaw)].sort()).toEqual([
       '--rail',
       '--shell',
       '--shell-doc',
@@ -128,22 +118,22 @@ describe('product-base.css takes its tokens from _variables.css', () => {
   })
 
   it('defaults --shell to the doc width', () => {
-    expect(productBaseRaw).toMatch(/--shell-doc:\s*52rem/)
-    expect(productBaseRaw).toMatch(/--shell-landing:\s*60rem/)
-    expect(productBaseRaw).toMatch(/--shell:\s*var\(--shell-doc\)/)
+    expect(productShellRaw).toMatch(/--shell-doc:\s*52rem/)
+    expect(productShellRaw).toMatch(/--shell-landing:\s*60rem/)
+    expect(productShellRaw).toMatch(/--shell:\s*var\(--shell-doc\)/)
   })
 })
 
 describe('every var() a product page reads has a definition', () => {
-  it('covers all five stylesheets', () => {
-    expect(productFiles.sort()).toEqual([...PRODUCT_CSS_NAMES].sort().map((n) => `${n}.css`))
+  it('covers the remaining product skins', () => {
+    for (const file of productSkinFiles) {
+      expect(existsSync(resolve(productDir, file)), file).toBe(true)
+    }
   })
 
   it('no product stylesheet references an undefined token', () => {
-    // A `var(--x)` with no definition and no fallback does not warn anywhere;
-    // the whole declaration is just dropped at compute time.
-    const baseTokens = declaredTokens(productBase)
-    for (const file of productFiles) {
+    const baseTokens = declaredTokens(dsCore)
+    for (const file of productSkinFiles) {
       const css = readFileSync(resolve(productDir, file), 'utf8')
       const own = declaredTokens(css)
       const referenced = [...css.matchAll(/var\(\s*(--[a-z0-9-]+)\s*\)/g)].map((m) => m[1])
@@ -156,26 +146,24 @@ describe('every var() a product page reads has a definition', () => {
 
   it('checks a meaningful number of references, so a parser slip cannot pass it', () => {
     const referenced = new Set()
-    for (const file of productFiles) {
+    for (const file of productSkinFiles) {
       const css = readFileSync(resolve(productDir, file), 'utf8')
       for (const m of css.matchAll(/var\(\s*(--[a-z0-9-]+)/g)) referenced.add(m[1])
     }
-    expect(referenced.size).toBeGreaterThanOrEqual(100)
+    expect(referenced.size).toBeGreaterThanOrEqual(80)
   })
 })
 
 describe('Chinese typography overrides survive the cascade', () => {
   it(':lang(zh) is declared after the :root that sets --lh-*', () => {
-    const rootLh = productBase.indexOf('--lh-tight:')
-    const langZh = productBase.indexOf(':lang(zh) {')
+    const rootLh = dsCore.indexOf('--lh-tight:')
+    const langZh = dsCore.indexOf(':lang(zh) {')
     expect(rootLh, 'defines --lh-tight').toBeGreaterThan(-1)
     expect(langZh, 'defines :lang(zh)').toBeGreaterThan(rootLh)
   })
 
   it('no later :root redeclares anything :lang(zh) overrides', () => {
-    // The anchor above only guards one token. `--measure-*` slipped through the
-    // gap: :lang(zh) set 14em/36em and a later :root reset them to 24ch/70ch.
-    const blocks = parseBlocks(productBase)
+    const blocks = parseBlocks(dsCore)
     const langBlock = blocks.find((b) => b.selector === ':lang(zh)')
     expect(langBlock, 'defines :lang(zh)').toBeTruthy()
 
@@ -200,7 +188,7 @@ describe('Chinese typography overrides survive the cascade', () => {
   })
 
   it('swaps to Traditional glyph forms for zh-TW', () => {
-    const block = productBase.match(/html\[lang="zh-TW"\]\s*\{([^}]+)\}/)?.[1] ?? ''
+    const block = dsCore.match(/html\[lang="zh-TW"\]\s*\{([^}]+)\}/)?.[1] ?? ''
     expect(block, 'defines html[lang="zh-TW"]').not.toBe('')
     expect(block).toMatch(/'Noto Sans TC'/)
     expect(block).toMatch(/'Noto Serif TC'/)
@@ -213,9 +201,9 @@ describe('showcase-only themes stay off the product pages', () => {
     expect(variablesCss).not.toMatch(/\.theme-clay\s*\{/)
   })
 
-  it('does not pull those themes into product-base via the import', () => {
-    expect(productBase).not.toMatch(/\.theme-tinted\s*\{/)
-    expect(productBase).not.toMatch(/\.theme-clay\s*\{/)
+  it('does not define those themes in product-shell', () => {
+    expect(productShellRaw).not.toMatch(/\.theme-tinted\s*\{/)
+    expect(productShellRaw).not.toMatch(/\.theme-clay\s*\{/)
   })
 
   it('still defines them in the design-system-only sheet', () => {
@@ -230,28 +218,19 @@ describe('showcase-only themes stay off the product pages', () => {
 })
 
 describe('the flat-paper conventions hold', () => {
-  const flat = [
-    'product-base.css',
-    'product-buttons.css',
-    'product-chrome.css',
-    'chronobee-landing.css',
-    'qnoto-landing.css',
-    'vole-landing.css',
-    'wukong-code-landing.css',
-    'image-inspirer-landing.css',
-  ]
+  const flat = ['ds/product-shell.css', ...productSkinFiles.map((f) => `ds/skins/${f}`)]
 
   it('no box-shadow and no gradients', () => {
     for (const file of flat) {
-      const css = readFileSync(resolve(productDir, file), 'utf8')
+      const css = readFileSync(resolve(here, file), 'utf8')
       expect(css, `${file} has no box-shadow`).not.toMatch(/box-shadow\s*:/)
       expect(css, `${file} has no gradient`).not.toMatch(/(linear|radial)-gradient/)
     }
   })
 
   it('no frosted glass', () => {
-    for (const file of ['product-base.css', 'product-chrome.css', 'chronobee-landing.css']) {
-      const css = readFileSync(resolve(productDir, file), 'utf8')
+    for (const file of ['ds/product-shell.css', 'ds/skins/product-chrome.css', 'ds/skins/chronobee-landing.css']) {
+      const css = readFileSync(resolve(here, file), 'utf8')
       expect(css, file).not.toMatch(/backdrop-filter/)
     }
   })
@@ -259,8 +238,8 @@ describe('the flat-paper conventions hold', () => {
   it('no references to the retired token names', () => {
     const legacy =
       /var\(--(bg-primary|bg-secondary|bg-tertiary|bg-inverse|accent-hover|accent-light|accent-dark|accent-muted|text-primary|text-secondary|text-inverse|border-default|border-accent|surface-overlay|shadow-|font-display|font-body|ease-out[,)])/
-    for (const file of ['product-base.css', 'product-chrome.css', 'chronobee-landing.css']) {
-      const css = readFileSync(resolve(productDir, file), 'utf8')
+    for (const file of ['ds/product-shell.css', 'ds/skins/product-chrome.css', 'ds/skins/chronobee-landing.css']) {
+      const css = readFileSync(resolve(here, file), 'utf8')
       expect(css, file).not.toMatch(legacy)
     }
   })

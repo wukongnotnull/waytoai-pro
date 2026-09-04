@@ -1,0 +1,9 @@
+/* Design-system core hub. One URL on every page.
+   Bootstrap first so DS visual rules win. */
+@import '../vendor/bootstrap-used.scss';
+@import '_variables.css';
+@import 'ds-themes.css';
+@import '_base.css';
+@import '_components.css';
+@import '_animations.css';
+@import 'ds/product-shell.css';

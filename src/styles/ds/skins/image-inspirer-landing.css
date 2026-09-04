@@ -1,5 +1,5 @@
 /* Image Inspirer — 对齐 Vole 产品页设计系统
-   Token 层来自 product-base.css；本文件只消费 L2 / L3。 */
+   Token 层来自 ds-core；本文件只消费 L2 / L3。 */
 
 body.ii-landing {
   --shell: var(--shell-landing);
@@ -37,13 +37,8 @@ body.ii-landing .doc-product {
 }
 
 .ii-hero-grid {
-  display: grid;
   width: 100%;
   max-width: 56rem;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-8);
-  align-items: start;
-  justify-items: start;
   margin-inline: auto;
 }
 
@@ -318,9 +313,6 @@ body.ii-landing .doc-product {
 }
 
 .ii-capability-layout {
-  display: grid;
-  grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 1.4fr);
-  gap: var(--space-8);
   align-items: start;
 }
 
@@ -359,9 +351,6 @@ body.ii-landing .doc-product {
 }
 
 .ii-category-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-3);
   margin-top: var(--space-6);
 }
 
@@ -415,9 +404,6 @@ body.ii-landing .doc-product {
 }
 
 .ii-howto-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
   margin-top: var(--space-6);
 }
 
@@ -578,9 +564,6 @@ body.ii-landing .doc-product {
 }
 
 .ii-close-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: var(--space-7);
   align-items: end;
 }
 
@@ -631,17 +614,8 @@ body.ii-landing .doc-product {
 }
 
 @media (max-width: 900px) {
-  .ii-capability-layout,
-  .ii-close-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .ii-category-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .ii-howto-list {
-    grid-template-columns: 1fr;
+  .ii-capability-head {
+    position: static;
   }
 }
 
@@ -651,7 +625,7 @@ body.ii-landing .doc-product {
   }
 
   .ii-hero-grid {
-    gap: var(--space-6);
+    max-width: none;
   }
 
   .ii-hero-copy .ii-actions {
@@ -671,7 +645,7 @@ body.ii-landing .doc-product {
     align-items: stretch;
   }
 
-  .product-btn {
+  .btn {
     flex: 1 1 auto;
   }
 
@@ -690,10 +664,6 @@ body.ii-landing .doc-product {
 
   .ii-capability-list {
     margin-top: var(--space-6);
-  }
-
-  .ii-category-grid {
-    grid-template-columns: 1fr;
   }
 
   .ii-principle-list li {

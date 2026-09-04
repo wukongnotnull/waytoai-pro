@@ -9,9 +9,8 @@ const read = (p) => readFileSync(resolve(here, p), 'utf8')
 const variables = read('_variables.css')
 const components = read('_components.css')
 const sections = read('_sections.css')
-// product-base.css no longer restates the token layer; it imports it. The
-// `:lang(zh)` block the product pages get is the one below, inlined by Vite.
-const productBase = read('product/product-base.css')
+const dsCore = read('ds-core.css')
+const productShell = read('ds/product-shell.css')
 
 /**
  * 取出某个选择器名下的声明块内容（同名选择器可能有多个块，全部返回）。
@@ -62,11 +61,9 @@ describe('CJK hygiene: spacing & measure', () => {
     expect(block).toMatch(/--measure-hero:\s*\d+em/)
   })
 
-  it('产品页也能拿到这些覆写——product-base.css 引入的正是同一份', () => {
-    // 以前这里对 chronobee-doc.css 重跑一遍同样的断言，因为那是手抄的第二份。
-    // 现在只需要证明它没有另起炉灶。
-    expect(productBase).toMatch(/@import\s+['"]\.\.\/_variables\.css['"]\s*;/)
-    expect(productBase, '不许再抄一份 :lang(zh)').not.toMatch(/:lang\(zh\)\s*\{/)
+  it('产品页也能拿到这些覆写——ds-core 引入的正是同一份', () => {
+    expect(dsCore).toMatch(/@import\s+['"]_variables\.css['"]\s*;/)
+    expect(productShell, '不许再抄一份 :lang(zh)').not.toMatch(/:lang\(zh\)\s*\{/)
   })
 
   it(':root 声明三个 --measure-* 的拉丁默认值，不再用硬编码 ch 当 hero 测字宽', () => {

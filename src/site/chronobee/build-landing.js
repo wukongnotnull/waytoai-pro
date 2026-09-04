@@ -47,7 +47,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
 
   const features = t.features.items
     .map(
-      (item) => `<li>
+      (item) => `<li class="col-12 col-md-4">
             <time>${escapeHtml(item.time)}</time>
             <h3>${escapeHtml(item.title)}</h3>
             <p>${escapeHtml(item.body)}</p>
@@ -57,7 +57,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
 
   const howtoSteps = t.howto.steps
     .map(
-      (step, i) => `<li>
+      (step, i) => `<li class="col-12 col-md-6 col-lg-3">
             <span class="cb-card-idx" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
             <h3>${escapeHtml(step.strong)}</h3>
             <p>${escapeHtml(step.text)}</p>
@@ -67,7 +67,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
 
   const proItems = t.pro.items
     .map(
-      (item) => `<li>
+      (item) => `<li class="col-12 col-md-6 col-lg-3">
             <h3>${escapeHtml(item.strong)}</h3>
             <p>${escapeHtml(item.text)}</p>
           </li>`
@@ -75,7 +75,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
     .join('\n          ')
 
   const privacyCards = t.privacy.bullets
-    .map((b) => `<li><p>${escapeHtml(b)}</p></li>`)
+    .map((b) => `<li class="col-12 col-md-6 col-lg-3"><p>${escapeHtml(b)}</p></li>`)
     .join('\n          ')
 
   const faqItems = t.faq.items
@@ -103,7 +103,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
   })
 
   return {
-    bodyClass: 'cb-landing theme-light',
+    bodyClass: 'ds-product cb-landing theme-light',
     html: `${topbar}
 
   <main>
@@ -115,8 +115,8 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
         </div>
         <h1>${escapeHtml(t.heroH1)}</h1>
         <div class="cb-actions">
-          <a class="product-btn product-btn-lg product-btn-primary" href="${escapeAttr(CHRONOBEE_APP_STORE_HREF)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.download)}</a>
-          <a class="product-btn product-btn-lg product-btn-secondary" href="#pro">${escapeHtml(t.actions.pro)}</a>
+          <a class="btn btn-lg btn-primary" href="${escapeAttr(CHRONOBEE_APP_STORE_HREF)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.download)}</a>
+          <a class="btn btn-lg btn-outline-light" href="#pro">${escapeHtml(t.actions.pro)}</a>
         </div>
       </div>
 
@@ -156,7 +156,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
         <p class="cb-kicker">${escapeHtml(t.features.kicker)}</p>
         <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
         <p class="cb-lede">${escapeHtml(t.features.lede)}</p>
-        <ol class="cb-card-grid cb-card-grid-features">
+        <ol class="row g-4 list-unstyled cb-card-grid">
           ${features}
         </ol>
       </section>
@@ -164,7 +164,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
       <section class="cb-section" id="howto" aria-labelledby="howto-title">
         <p class="cb-kicker">${escapeHtml(t.howto.kicker)}</p>
         <h2 id="howto-title">${escapeHtml(t.howto.title)}</h2>
-        <ol class="cb-card-grid cb-card-grid-4">
+        <ol class="row g-4 list-unstyled cb-card-grid">
           ${howtoSteps}
         </ol>
       </section>
@@ -175,11 +175,11 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
         <p class="cb-kicker">${escapeHtml(t.pro.kicker)}</p>
         <h2 id="pro-title">${escapeHtml(t.pro.title)}</h2>
         <p class="cb-lead-strong">${escapeHtml(t.pro.lead)}</p>
-        <ul class="cb-card-grid cb-card-grid-4">
+        <ul class="row g-4 list-unstyled cb-card-grid">
           ${proItems}
         </ul>
         <div class="cb-actions">
-          <a class="product-btn product-btn-lg product-btn-primary" href="#download">${escapeHtml(t.actions.upgradePro)}</a>
+          <a class="btn btn-lg btn-primary" href="#download">${escapeHtml(t.actions.upgradePro)}</a>
         </div>
       </div>
     </section>
@@ -189,7 +189,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
         <p class="cb-kicker">${escapeHtml(t.privacy.kicker)}</p>
         <h2 id="privacy-title">${escapeHtml(t.privacy.title)}</h2>
         <p class="cb-lede">${escapeHtml(t.privacy.lede)}</p>
-        <ul class="cb-card-grid cb-card-grid-4">
+        <ul class="row g-4 list-unstyled cb-card-grid">
           ${privacyCards}
         </ul>
       </section>
@@ -207,7 +207,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
         <h2 id="close-title">${escapeHtml(t.close.title)}</h2>
         <p>${escapeHtml(t.close.lead)}</p>
         <div class="cb-actions">
-          <a class="product-btn product-btn-lg product-btn-primary" href="${escapeAttr(CHRONOBEE_APP_STORE_HREF)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.downloadNow)}</a>
+          <a class="btn btn-lg btn-primary" href="${escapeAttr(CHRONOBEE_APP_STORE_HREF)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.downloadNow)}</a>
         </div>
       </section>
 
@@ -263,7 +263,7 @@ export function buildChronoBeeLanding(locale = DEFAULT_LOCALE) {
   return renderDocument({
     locale,
     seo: chronobeeSeo(locale),
-    cssNames: ['product-base', 'product-buttons', 'product-chrome', 'chronobee-landing'],
+    cssNames: ['ds-core', 'product-chrome', 'chronobee-landing'],
     bodyClass,
     body: html,
   })
