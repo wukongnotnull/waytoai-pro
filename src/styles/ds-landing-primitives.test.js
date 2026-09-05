@@ -89,4 +89,27 @@ describe('ds landing primitives — card grid', () => {
   it('styles card indexes under both product and ds class names', () => {
     expect(shell).toMatch(/\.ds-card-grid time,\s*\n\.ds-card-idx,\s*\n\.cb-card-idx\s*\{/)
   })
+
+  it('keeps boxed card chrome and a visible column gap on .ds-card-grid.row', () => {
+    expect(shell).toMatch(/\.ds-card-grid\s*>\s*li\s*\{[^}]*background:\s*var\(--card\)[^}]*padding:\s*var\(--space-5\)/)
+    expect(shell).toMatch(
+      /\.ds-card-grid\.row,\s*\n\.ds-boxed-row\.row\s*\{[^}]*column-gap:\s*var\(--gap-xs\)[^}]*row-gap:\s*var\(--gap-xs\)[^}]*align-items:\s*start/
+    )
+    expect(shell).not.toMatch(
+      /\.ds-card-grid\.row\s*>\s*\[class\*='col-'\],\s*\n\.ds-boxed-row\.row\s*>\s*\[class\*='col-'\]\s*\{[^}]*padding:\s*0/
+    )
+  })
+
+  it('stacks card copy as a log entry with room between label, title, and body', () => {
+    expect(shell).toMatch(
+      /\.ds-card-grid\s*>\s*li\s*\{[^}]*display:\s*flex[^}]*flex-direction:\s*column/
+    )
+    expect(shell).toMatch(
+      /\.ds-card-grid time,\s*\n\.ds-card-idx,\s*\n\.cb-card-idx\s*\{[^}]*margin-bottom:\s*var\(--space-4\)/
+    )
+    expect(shell).toMatch(
+      /\.ds-card-grid h3\s*\{[^}]*margin:\s*0 0 var\(--space-3\)[^}]*line-height:\s*var\(--lh-snug\)/
+    )
+    expect(shell).toMatch(/\.ds-card-grid p\s*\{[^}]*text-wrap:\s*pretty/)
+  })
 })

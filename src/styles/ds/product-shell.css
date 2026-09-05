@@ -440,7 +440,49 @@ body.ds-product a {
   list-style: none;
 }
 
+/* Card chrome is on the column, so Bootstrap g-* padding is invisible.
+ * .ds-boxed-row is the gutter-only helper for product skins that keep their own li chrome. */
+.ds-card-grid.row,
+.ds-boxed-row.row {
+  --bs-gutter-x: 0;
+  --bs-gutter-y: 0;
+  margin-inline: 0;
+  display: grid;
+  column-gap: var(--gap-xs);
+  row-gap: var(--gap-xs);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.ds-card-grid.row > [class*='col-'],
+.ds-boxed-row.row > [class*='col-'] {
+  width: auto;
+  max-width: none;
+}
+
+@media (min-width: 768px) {
+  .ds-card-grid.row:has(> .col-md-4),
+  .ds-boxed-row.row:has(> .col-md-4) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ds-card-grid.row:has(> .col-md-6),
+  .ds-boxed-row.row:has(> .col-md-6) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .ds-card-grid.row:has(> .col-lg-3),
+  .ds-boxed-row.row:has(> .col-lg-3) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .ds-card-grid > li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   border: var(--border-w) solid var(--border);
   border-radius: var(--radius-md);
   background: var(--card);
@@ -451,18 +493,20 @@ body.ds-product a {
 .ds-card-idx,
 .cb-card-idx {
   display: block;
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
   font-family: var(--font-mono);
   font-size: var(--fs-detail-xs);
   color: var(--accent-strong);
 }
 
 .ds-card-grid h3 {
-  margin: 0 0 var(--space-2);
+  margin: 0 0 var(--space-3);
   font-family: var(--font-sans);
   font-size: var(--fs-detail-l);
   font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
   color: var(--text);
+  text-wrap: balance;
 }
 
 .ds-card-grid p {
@@ -471,6 +515,7 @@ body.ds-product a {
   font-size: var(--fs-para-xs);
   line-height: var(--lh-loose);
   color: var(--text-muted);
+  text-wrap: pretty;
 }
 
 /* ============================================

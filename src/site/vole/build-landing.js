@@ -163,7 +163,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
         <p class="vl-kicker ds-kicker">${escapeHtml(t.pain.kicker)}</p>
         <h2 id="pain-title">${escapeHtml(t.pain.title)}</h2>
         <p class="vl-lede ds-lede">${escapeHtml(t.pain.lede)}</p>
-        <ul class="row g-4 list-unstyled vl-pain-grid">
+        <ul class="row g-4 list-unstyled vl-pain-grid ds-boxed-row">
           ${painItems}
         </ul>
       </div>
@@ -196,7 +196,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
         <p class="vl-kicker ds-kicker">${escapeHtml(t.features.kicker)}</p>
         <h2 id="features-title">${escapeHtml(t.features.title)}</h2>
         <p class="vl-lede ds-lede">${escapeHtml(t.features.lede)}</p>
-        <ul class="row g-4 list-unstyled vl-cmd-grid">
+        <ul class="row g-4 list-unstyled vl-cmd-grid ds-boxed-row">
           ${featureItems}
         </ul>
       </div>
@@ -206,7 +206,7 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
       <div class="vl-shell ds-shell">
         <p class="vl-kicker ds-kicker">${escapeHtml(t.howto.kicker)}</p>
         <h2 id="howto-title">${escapeHtml(t.howto.title)}</h2>
-        <ol class="row g-4 list-unstyled vl-pipeline">
+        <ol class="row g-4 list-unstyled vl-pipeline ds-boxed-row">
           ${howtoSteps}
         </ol>
       </div>

@@ -12,6 +12,9 @@ export const common = {
     wechatModalTitle: 'WeChat Official Account',
     wechatModalBody: 'WeChat Official Account: wukongnotnull',
     wechatQrAlt: 'WeChat Official Account QR code',
+    qywxModalTitle: '1-on-1 consulting',
+    qywxModalBody: 'WeChat ID: vme99520, scan to add, remark: paid membership',
+    qywxQrAlt: 'WeChat QR code',
     close: 'Close',
   },
 }

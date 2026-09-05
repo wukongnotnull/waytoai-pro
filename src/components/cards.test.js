@@ -21,6 +21,29 @@ describe('card factories', () => {
     expect(html).toContain('一对一交流')
   })
 
+  it('turns the whole service card into a link when href is set', () => {
+    const html = renderServiceCard({
+      icon: 'users',
+      title: '私域飞书群服务',
+      description: '进群交流，和同好一起学',
+      href: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=17fu40ee-44f2-4bf1-bddd-cc76cce37296',
+    })
+    expect(html).toContain('<a class="service-card" href="https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=17fu40ee-44f2-4bf1-bddd-cc76cce37296"')
+    expect(html).toContain('target="_blank" rel="noopener noreferrer"')
+    expect(html).toContain('私域飞书群服务')
+  })
+
+  it('opens a modal when modalTarget is set', () => {
+    const html = renderServiceCard({
+      icon: 'comments',
+      title: '1v1咨询答疑服务',
+      description: '学习和落地卡住，直接问专家',
+      modalTarget: '#qywxModal',
+    })
+    expect(html).toContain('data-bs-toggle="modal" data-bs-target="#qywxModal"')
+    expect(html).toContain('1v1咨询答疑服务')
+  })
+
   it('renderProductCard lists features as editorial folio', () => {
     const html = renderProductCard({
       icon: 'database',
@@ -37,15 +60,17 @@ describe('card factories', () => {
     expect(html).not.toContain('product-image')
   })
 
-  it('turns the title into a link when href is set', () => {
+  it('turns the whole card into a link when href is set', () => {
     const html = renderProductCard({
       icon: 'book',
       title: '知识库',
       description: '说明',
       href: 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
     })
-    expect(html).toContain('href="https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf"')
+    expect(html).toContain('<a class="product-card" href="https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf"')
+    expect(html).toContain('target="_blank" rel="noopener noreferrer"')
     expect(html).toContain('知识库')
+    expect(html).not.toContain('<article class="product-card">')
   })
 
   it('renderStepCard uses mono index + trusted contentHtml', () => {

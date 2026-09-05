@@ -1,5 +1,6 @@
-import { escapeAttr, escapeHtml } from './html.js'
+import { escapeAttr } from './html.js'
 import { renderIcon } from './icon.js'
+import { renderQrModal } from './qr-modal.js'
 
 /**
  * A social link's icon is the link's only content, so the icon — not a
@@ -50,18 +51,12 @@ export function renderFooter({
         </div>
     </footer>
 
-    <div class="modal fade" id="wechatModal" tabindex="-1" aria-labelledby="wechatModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="wechatModalLabel">${escapeHtml(modal.title)}</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="${escapeAttr(modal.close)}"></button>
-                </div>
-                <div class="modal-body">
-                     <p>${escapeHtml(modal.body)}</p>
-                     <img src="/image/gzh.webp" alt="${escapeAttr(modal.qrAlt)}" width="144" height="144" loading="lazy">
-                </div>
-            </div>
-        </div>
-    </div>`
+    ${renderQrModal({
+      id: 'wechatModal',
+      title: modal.title,
+      body: modal.body,
+      imageSrc: '/image/gzh.webp',
+      qrAlt: modal.qrAlt,
+      close: modal.close,
+    })}`
 }

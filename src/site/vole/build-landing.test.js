@@ -240,9 +240,9 @@ describe('buildVoleLanding', () => {
 
   it('uses Bootstrap columns for page grids', () => {
     const html = buildVoleLanding('zh-CN')
-    expect(html).toContain('class="row g-4 list-unstyled vl-pain-grid"')
-    expect(html).toContain('class="row g-4 list-unstyled vl-cmd-grid"')
-    expect(html).toContain('class="row g-4 list-unstyled vl-pipeline"')
+    expect(html).toContain('class="row g-4 list-unstyled vl-pain-grid ds-boxed-row"')
+    expect(html).toContain('class="row g-4 list-unstyled vl-cmd-grid ds-boxed-row"')
+    expect(html).toContain('class="row g-4 list-unstyled vl-pipeline ds-boxed-row"')
     expect(html).toContain('class="col-12 col-md-4 vl-pain-card vl-pain-card-1"')
     expect(html).toContain('<li class="col-12 col-md-6">')
     expect(html).toContain('class="vl-shell ds-shell"')

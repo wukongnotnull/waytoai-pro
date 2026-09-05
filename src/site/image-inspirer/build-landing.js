@@ -178,7 +178,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
         <p class="ii-kicker ds-kicker">${escapeHtml(t.categories.kicker)}</p>
         <h2 id="ii-categories-title">${escapeHtml(t.categories.title)}</h2>
         <p class="ii-section-lead ds-lede">${escapeHtml(t.categories.lede)}</p>
-        <ol class="row g-3 list-unstyled ii-category-grid">${renderCategories(t.categories.items)}</ol>
+        <ol class="row g-3 list-unstyled ii-category-grid ds-boxed-row">${renderCategories(t.categories.items)}</ol>
         <p class="ii-category-total"><span>${escapeHtml(t.categories.totalLabel)}</span> <strong>1538</strong></p>
       </div>
     </section>

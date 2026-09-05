@@ -35,10 +35,10 @@ describe('buildImageInspirerLanding', () => {
     expect(html).toContain('<h1>看得见、学得会、改得了</h1>')
     expect(html).toContain('class="col-12 ii-demo"')
     expect(html).toContain('城市生命系统图谱')
-    expect(html).toContain('class="row g-3 list-unstyled ii-category-grid"')
+    expect(html).toContain('class="row g-3 list-unstyled ii-category-grid ds-boxed-row"')
     expect(
       (
-        html.match(/<ol class="row g-3 list-unstyled ii-category-grid">[\s\S]*?<\/ol>/)?.[0].match(
+        html.match(/<ol class="row g-3 list-unstyled ii-category-grid ds-boxed-row">[\s\S]*?<\/ol>/)?.[0].match(
           /<li /g
         ) || []
       ).length
@@ -104,7 +104,7 @@ describe('buildImageInspirerLanding', () => {
     expect(html).toContain('class="row g-4 ii-capability-layout"')
     expect(html).toContain('class="col-12 col-lg-5 ii-capability-head"')
     expect(html).toContain('class="col-12 col-lg-7 ii-capability-list"')
-    expect(html).toContain('class="row g-3 list-unstyled ii-category-grid"')
+    expect(html).toContain('class="row g-3 list-unstyled ii-category-grid ds-boxed-row"')
     expect(html).toContain('<li class="col-12 col-md-6 col-lg-3">')
     expect(html).toContain('class="row g-4 list-unstyled ii-howto-list"')
     expect(html).toContain('<li class="col-12 col-md-4">')

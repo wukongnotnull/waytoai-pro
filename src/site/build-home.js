@@ -9,6 +9,7 @@ import { renderStepCard } from '../components/step-card.js'
 import { renderStatItem } from '../components/stat-item.js'
 import { renderTechItem } from '../components/tech-item.js'
 import { renderFooter } from '../components/footer.js'
+import { renderQrModal } from '../components/qr-modal.js'
 import { getHomeMessages } from '../i18n/get-home-messages.js'
 import { localePath } from '../i18n/paths.js'
 import { renderLangSwitcher } from '../i18n/lang-switcher.js'
@@ -150,6 +151,14 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
     ${renderSectionShell({ id: 'products', innerHtml: productsInner })}
     ${renderSectionShell({ id: 'services', innerHtml: servicesInner })}
     ${renderSectionShell({ id: 'contact', innerHtml: contactInner })}
+    ${renderQrModal({
+      id: 'qywxModal',
+      title: common.footer.qywxModalTitle,
+      body: common.footer.qywxModalBody,
+      imageSrc: '/image/qywx.webp',
+      qrAlt: common.footer.qywxQrAlt,
+      close: common.footer.close,
+    })}
     ${renderFooter({
       icpHtml,
       socialLinks,

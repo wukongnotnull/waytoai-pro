@@ -206,6 +206,17 @@ section {
     overflow: hidden;
 }
 
+a.service-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+a.service-card:hover,
+a.service-card:focus-visible {
+    color: inherit;
+}
+
 .service-icon {
     width: 3.5rem;
     height: 3.5rem;
@@ -243,6 +254,16 @@ section {
     display: flex;
     flex-direction: column;
     padding: 0;
+}
+
+a.product-card {
+    text-decoration: none;
+    color: inherit;
+}
+
+a.product-card:hover,
+a.product-card:focus-visible {
+    color: inherit;
 }
 
 .product-masthead {

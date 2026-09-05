@@ -10,20 +10,19 @@ export function renderProductCard({ icon, title, description, features = [], hre
     </li>`
     )
     .join('')
-  const heading = href
-    ? `<h4 class="product-title"><a href="${escapeAttr(href)}"${externalLinkAttrs(href)}>${escapeHtml(title)}</a></h4>`
-    : `<h4 class="product-title">${escapeHtml(title)}</h4>`
-  return `<article class="product-card">
-    <header class="product-masthead">
+  const content = `<header class="product-masthead">
       <span class="product-mark" aria-hidden="true">${renderIcon(icon)}</span>
       <span class="product-rule" aria-hidden="true"></span>
     </header>
     <div class="product-body">
-      ${heading}
+      <h4 class="product-title">${escapeHtml(title)}</h4>
       <p class="product-lede">${escapeHtml(description)}</p>
       <ul class="product-folio">${items}</ul>
-    </div>
-  </article>`
+    </div>`
+  if (href) {
+    return `<a class="product-card" href="${escapeAttr(href)}"${externalLinkAttrs(href)}>${content}</a>`
+  }
+  return `<article class="product-card">${content}</article>`
 }
 
 function externalLinkAttrs(href) {

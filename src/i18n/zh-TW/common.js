@@ -12,6 +12,9 @@ export const common = {
     wechatModalTitle: '微信公眾號',
     wechatModalBody: '微信公眾號：wukongnotnull',
     wechatQrAlt: '微信公眾號二維碼',
+    qywxModalTitle: '1v1諮詢答疑服務',
+    qywxModalBody: '微信號：vme99520，掃碼添加好友，備註：付費入會',
+    qywxQrAlt: '微信二維碼',
     close: '關閉',
   },
 }
