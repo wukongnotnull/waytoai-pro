@@ -84,8 +84,8 @@ export const wukongCodeLanding = {
       'The code is generated before the requirement is clear.',
       'The bug is not located, so every change is a guess.',
       'The agent declares success before the tests run.',
+      'The missing engineering process: design, tests, verification.',
     ],
-    close: 'The missing engineering process: design, tests, verification.',
   },
   capabilities: {
     kicker: 'Core capabilities',

@@ -49,6 +49,14 @@ describe('Wukong Code landing CSS', () => {
     expect(css).toMatch(/\.wc-hero-eyebrow\s*\{[^}]*font-size:\s*var\(--fs-display-xxl\)/s)
   })
 
+  it('boxes pain, capability, design-stage and environment items as cards', () => {
+    expect(css).toMatch(
+      /\.wc-pain-list li,\s*\n\.wc-capability-list li,\s*\n\.wc-design-stage,\s*\n\.wc-environment-list li\s*\{[^}]*background:\s*var\(--card\)[^}]*padding:\s*var\(--space-5\)/
+    )
+    expect(css).not.toMatch(/\.wc-pain-list li\s*\{[^}]*border-bottom:/)
+    expect(css).not.toMatch(/\.wc-capability-list li\s*\{[^}]*border-bottom:/)
+  })
+
   it('aligns shell, hero and footer with the Vole landing rhythm', () => {
     expect(css).toContain('--shell: var(--shell-landing)')
     expect(css).toMatch(/\.wc-footer a\s*\{[^}]*text-decoration:\s*none/s)

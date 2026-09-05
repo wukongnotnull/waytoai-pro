@@ -39,7 +39,7 @@ function renderPipeline(stages, tddStatesAria) {
 function renderCapabilities(items) {
   return items
     .map(
-      (item, index) => `<li>
+      (item, index) => `<li class="col-12 col-md-6">
         <span class="wc-capability-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
         <div>
           <h3>${escapeHtml(item.title)}</h3>
@@ -118,7 +118,7 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
   const painItems = t.pain.items
     .map(
       (item, index) =>
-        `<li><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><p>${escapeHtml(item)}</p></li>`
+        `<li class="col-12 col-md-6"><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><p>${escapeHtml(item)}</p></li>`
     )
     .join('\n')
   const evidenceLines = t.evidence.lines
@@ -141,7 +141,7 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
   const environmentItems = t.environments.items
     .map(
       (item, index) =>
-        `<li class="col-12 col-sm-6 col-lg"><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${escapeHtml(item)}</li>`
+        `<li class="col-12 col-md-6 col-lg-3"><span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>${escapeHtml(item)}</li>`
     )
     .join('\n')
 
@@ -172,23 +172,18 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
     </section>
 
     <section class="wc-section wc-pain" id="pain" aria-labelledby="wc-pain-title">
-      <div class="wc-shell ds-shell wc-editorial">
+      <div class="wc-shell ds-shell">
         <p class="wc-kicker ds-kicker">${escapeHtml(t.pain.kicker)}</p>
         <h2 id="wc-pain-title">${escapeHtml(t.pain.title)}</h2>
-        <ol class="wc-pain-list">${painItems}</ol>
-        <p class="wc-section-close">${escapeHtml(t.pain.close)}</p>
+        <ol class="row g-4 list-unstyled wc-pain-list ds-boxed-row">${painItems}</ol>
       </div>
     </section>
 
     <section class="wc-section" id="capabilities" aria-labelledby="wc-capabilities-title">
       <div class="wc-shell ds-shell">
-        <div class="row g-4 wc-capability-layout">
-        <div class="col-12 col-lg-5 wc-capability-head">
-          <p class="wc-kicker ds-kicker">${escapeHtml(t.capabilities.kicker)}</p>
-          <h2 id="wc-capabilities-title">${escapeHtml(t.capabilities.title)}</h2>
-        </div>
-        <ol class="col-12 col-lg-7 wc-capability-list">${renderCapabilities(t.capabilities.items)}</ol>
-        </div>
+        <p class="wc-kicker ds-kicker">${escapeHtml(t.capabilities.kicker)}</p>
+        <h2 id="wc-capabilities-title">${escapeHtml(t.capabilities.title)}</h2>
+        <ol class="row g-4 list-unstyled wc-capability-list ds-boxed-row">${renderCapabilities(t.capabilities.items)}</ol>
       </div>
     </section>
 
@@ -218,7 +213,7 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
           <p class="wc-kicker ds-kicker">${escapeHtml(t.productDesign.kicker)}</p>
           <h2 id="wc-product-design-title">${escapeHtml(t.productDesign.title)}</h2>
           <p class="wc-section-lead ds-lede">${escapeHtml(t.productDesign.lead)}</p>
-          <ol class="row g-3 list-unstyled wc-design-stages">${designStages}</ol>
+          <ol class="row g-3 list-unstyled wc-design-stages ds-boxed-row">${designStages}</ol>
         </div>
         <div class="col-12 col-lg-7">
         <div class="row g-3 wc-design-compare" data-compare-state="split">
@@ -262,7 +257,7 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
         <p class="wc-kicker ds-kicker">${escapeHtml(t.environments.kicker)}</p>
         <h2 id="wc-environments-title">${escapeHtml(t.environments.title)}</h2>
         <p class="wc-section-lead ds-lede">${escapeHtml(t.environments.lead)}</p>
-        <ol class="row g-2 list-unstyled wc-environment-list">${environmentItems}</ol>
+        <ol class="row g-4 list-unstyled wc-environment-list ds-boxed-row">${environmentItems}</ol>
       </div>
     </section>
 
