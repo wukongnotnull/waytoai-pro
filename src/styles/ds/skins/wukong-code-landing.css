@@ -340,7 +340,12 @@ body.wc-landing .doc-product {
   padding: var(--space-5);
 }
 
-.wc-pain-list li,
+.wc-pain-list li {
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: var(--space-3);
+  padding-inline: var(--space-4);
+}
+
 .wc-capability-list li {
   grid-template-columns: 3rem minmax(0, 1fr);
   column-gap: var(--space-4);

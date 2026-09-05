@@ -57,6 +57,12 @@ describe('Wukong Code landing CSS', () => {
     expect(css).not.toMatch(/\.wc-capability-list li\s*\{[^}]*border-bottom:/)
   })
 
+  it('gives pain cards a tighter index column and inline padding', () => {
+    expect(css).toMatch(
+      /\.wc-pain-list li\s*\{[^}]*grid-template-columns:\s*2\.5rem minmax\(0,\s*1fr\)[^}]*column-gap:\s*var\(--space-3\)[^}]*padding-inline:\s*var\(--space-4\)/
+    )
+  })
+
   it('aligns shell, hero and footer with the Vole landing rhythm', () => {
     expect(css).toContain('--shell: var(--shell-landing)')
     expect(css).toMatch(/\.wc-footer a\s*\{[^}]*text-decoration:\s*none/s)
