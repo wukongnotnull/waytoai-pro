@@ -1,7 +1,8 @@
 import { escapeAttr, escapeHtml } from './html.js'
 import { renderIcon } from './icon.js'
+import { umamiEventAttr } from './umami-event.js'
 
-export function renderProductCard({ icon, title, description, features = [], href }) {
+export function renderProductCard({ icon, title, description, features = [], href, trackEvent }) {
   const items = features
     .map(
       (f) => `<li class="product-folio-item">
@@ -20,7 +21,7 @@ export function renderProductCard({ icon, title, description, features = [], hre
       <ul class="product-folio">${items}</ul>
     </div>`
   if (href) {
-    return `<a class="product-card" href="${escapeAttr(href)}"${externalLinkAttrs(href)}>${content}</a>`
+    return `<a class="product-card" href="${escapeAttr(href)}"${externalLinkAttrs(href)}${umamiEventAttr(trackEvent)}>${content}</a>`
   }
   return `<article class="product-card">${content}</article>`
 }

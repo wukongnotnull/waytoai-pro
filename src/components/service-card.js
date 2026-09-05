@@ -1,15 +1,16 @@
 import { escapeAttr, escapeHtml } from './html.js'
 import { renderIcon } from './icon.js'
+import { umamiEventAttr } from './umami-event.js'
 
-export function renderServiceCard({ icon, title, description, href, modalTarget }) {
+export function renderServiceCard({ icon, title, description, href, modalTarget, trackEvent }) {
   const content = `<div class="service-icon">${renderIcon(icon)}</div>
     <h4>${escapeHtml(title)}</h4>
     <p>${escapeHtml(description)}</p>`
   if (modalTarget) {
-    return `<a class="service-card" href="#" data-bs-toggle="modal" data-bs-target="${escapeAttr(modalTarget)}">${content}</a>`
+    return `<a class="service-card" href="#" data-bs-toggle="modal" data-bs-target="${escapeAttr(modalTarget)}"${umamiEventAttr(trackEvent)}>${content}</a>`
   }
   if (href) {
-    return `<a class="service-card" href="${escapeAttr(href)}"${externalLinkAttrs(href)}>${content}</a>`
+    return `<a class="service-card" href="${escapeAttr(href)}"${externalLinkAttrs(href)}${umamiEventAttr(trackEvent)}>${content}</a>`
   }
   return `<div class="service-card">${content}</div>`
 }
