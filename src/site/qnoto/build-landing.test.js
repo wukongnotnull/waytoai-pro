@@ -102,7 +102,7 @@ describe('buildQnotoLanding', () => {
       /<a[^>]*href="\/downloads\/qnoto\.dmg"[^>]*data-umami-event="cta-download-qnoto"/
     )
     expect(html).toMatch(
-      /<a[^>]*href="\/downloads\/qnoto\.dmg"[^>]*>[\s\S]*<span[^>]*data-umami-event="cta-download-qnoto"/
+      /<a[^>]*href="\/downloads\/qnoto\.dmg"[^>]*><span class="cta-hit" aria-hidden="true" data-umami-event="cta-download-qnoto"><\/span>/
     )
   })
 

@@ -111,7 +111,7 @@ describe('card factories', () => {
       /<a class="service-card"[^>]*data-umami-event="cta-consult"/
     )
     expect(html).toMatch(
-      /<a class="service-card" href="#"[^>]*>[\s\S]*<span[^>]*data-umami-event="cta-consult"/
+      /<a class="service-card" href="#"[^>]*><span class="cta-hit" aria-hidden="true" data-umami-event="cta-consult"><\/span>/
     )
   })
 

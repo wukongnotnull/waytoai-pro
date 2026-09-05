@@ -33,18 +33,29 @@ export function umamiEventAttr(name) {
   return ` data-umami-event="${escapeAttr(name)}"`
 }
 
+/**
+ * Umami 3.3.1 resolves clicks with `event.target.closest('[data-umami-event]')`.
+ * If that node is an `<a href>` without `target="_blank"`, the tracker
+ * preventDefaults and assigns `location.href`, which drops `download` and
+ * turns `href="#"` into a hash jump. An empty overlay fills the clickable
+ * ancestor so padding clicks still track and the `<a>` keeps native behavior.
+ */
+export function umamiHitSpan(name) {
+  const attr = umamiEventAttr(name)
+  if (!attr) return ''
+  return `<span class="cta-hit" aria-hidden="true"${attr}></span>`
+}
+
 const HOME_WIKI = 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf'
 
 export function homeHeroTrackEvent(action) {
   if (action?.href === '#contact') return TRACK_EVENT.membership
-  if (typeof action?.href === 'string' && action.href.includes('feishu.cn/wiki')) {
-    return TRACK_EVENT.feishuWiki
-  }
+  if (action?.href === HOME_WIKI) return TRACK_EVENT.feishuWiki
   return undefined
 }
 
 export function homeServiceTrackEvent(service) {
-  if (service?.modalTarget) return TRACK_EVENT.consult
+  if (service?.modalTarget === '#qywxModal') return TRACK_EVENT.consult
   if (typeof service?.href === 'string' && service.href.includes('applink.feishu.cn')) {
     return TRACK_EVENT.feishuCommunity
   }

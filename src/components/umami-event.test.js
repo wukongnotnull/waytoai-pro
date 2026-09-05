@@ -6,6 +6,7 @@ import {
   homeServiceTrackEvent,
   homeSpotlightTrackEvent,
   umamiEventAttr,
+  umamiHitSpan,
 } from './umami-event.js'
 
 describe('TRACK_EVENT', () => {
@@ -60,10 +61,16 @@ describe('home mappers', () => {
       })
     ).toBe('cta-feishu-wiki')
     expect(homeHeroTrackEvent({ href: '#about' })).toBeUndefined()
+    expect(
+      homeHeroTrackEvent({
+        href: 'https://codecity.feishu.cn/wiki/W8dEwBOeWifsjCkX1PQcMaiBnUh',
+      })
+    ).toBeUndefined()
   })
 
   it('maps consult, community, and main wiki service cards only', () => {
     expect(homeServiceTrackEvent({ modalTarget: '#qywxModal' })).toBe('cta-consult')
+    expect(homeServiceTrackEvent({ modalTarget: '#otherModal' })).toBeUndefined()
     expect(
       homeServiceTrackEvent({
         href: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=x',
@@ -104,5 +111,14 @@ describe('home mappers', () => {
     expect(homeSpotlightTrackEvent('/wukong-code/')).toBe('cta-product-wukong-code')
     expect(homeSpotlightTrackEvent('/image-inspirer/')).toBe('cta-product-image-inspirer')
     expect(homeSpotlightTrackEvent('/unknown/')).toBeUndefined()
+  })
+})
+
+describe('umamiHitSpan', () => {
+  it('emits an empty overlay span so the clickable ancestor keeps native behavior', () => {
+    expect(umamiHitSpan('cta-download-qnoto')).toBe(
+      '<span class="cta-hit" aria-hidden="true" data-umami-event="cta-download-qnoto"></span>'
+    )
+    expect(umamiHitSpan()).toBe('')
   })
 })
