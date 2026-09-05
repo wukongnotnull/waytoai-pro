@@ -177,12 +177,36 @@ describe('official Deploy cannot leave the live site half-updated', () => {
     )
   })
 
-  it('removes the staging tree only after a successful publish', () => {
+  it('keeps the staging tree after publish so the next WAN rsync is incremental', () => {
     const source = resolveSyncSource()
-    const htmlCheckAt = source.lastIndexOf('$stage/index.html')
-    const rmAt = source.lastIndexOf('rm -rf "$stage"')
-    expect(htmlCheckAt).toBeGreaterThan(-1)
-    expect(rmAt).toBeGreaterThan(htmlCheckAt)
+    expect(source).not.toMatch(/rm\s+-rf\s+"\$stage"/)
+    expect(source).not.toMatch(/rm\s+-rf\s+\$stage\b/)
+    expect(source).toMatch(/\$stage\/index\.html/)
+  })
+
+  it('compares WAN rsync by checksum so CI artifact mtimes do not resend fonts', () => {
+    const wanStage = rsyncCommands(resolveSyncSource()).filter(
+      (command) => isRemoteRsync(command) && destLooksStage(rsyncDestination(command)),
+    )
+    expect(wanStage.length).toBeGreaterThan(0)
+    expect(wanStage.every((command) => command.includes('--checksum'))).toBe(true)
+  })
+
+  it('does not zlib-compress already-compressed WAN assets', () => {
+    const wanStage = rsyncCommands(resolveSyncSource()).filter(
+      (command) => isRemoteRsync(command) && destLooksStage(rsyncDestination(command)),
+    )
+    expect(wanStage.length).toBeGreaterThan(0)
+    expect(
+      wanStage.every((command) => {
+        const skip = command.match(/--skip-compress=(\S+)/)
+        if (!skip) return false
+        const list = skip[1].toLowerCase()
+        return ['woff', 'woff2', 'png', 'jpg', 'jpeg', 'webp'].every((ext) =>
+          list.split('/').includes(ext),
+        )
+      }),
+    ).toBe(true)
   })
 
   it('does not reintroduce gzip on in the versioned nginx vhost', () => {
