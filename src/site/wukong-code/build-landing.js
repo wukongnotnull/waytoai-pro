@@ -132,7 +132,7 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
     .join('\n')
   const designStages = t.productDesign.stages
     .map(
-      (stage, index) => `<li class="col-12 col-md-4 wc-design-stage">
+      (stage, index) => `<li class="col-12 wc-design-stage">
         <span class="wc-design-stage-label">${String(index + 1).padStart(2, '0')} · ${escapeHtml(stage.label)}</span>
         <strong>${escapeHtml(stage.title)}</strong>
       </li>`

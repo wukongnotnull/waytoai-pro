@@ -474,6 +474,10 @@ body.wc-landing .doc-product {
   font-size: var(--fs-detail-xs);
 }
 
+.wc-design-stage-label {
+  white-space: nowrap;
+}
+
 .wc-design-stage strong {
   font-family: var(--font-sans);
   font-size: var(--fs-detail-s);
