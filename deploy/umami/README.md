@@ -90,7 +90,14 @@ Redeploy `main` after the variable is set.
 - A localhost / preview build must not report (hostname gate).
 - Logged-out `https://analytics.waytoai.cn` must not show stats.
 - `rsync` of `dist/` must not remove the Docker volume.
-- After Website 回放 & 热图 is on and `recorder.js` is on production HTML,
-  a new `waytoai.cn` visit should make `GET /api/websites/<id>/recorder`
-  return `"enabled": true`. Replays and heatmaps only include sessions
-  that start after that.
+- `GET /api/websites/<id>/recorder` returning `"enabled": true` only
+  means Website → 回放 & 热图 is on. It does not prove collection.
+- After dist deploy, production `https://waytoai.cn/` HTML contains
+  both `script.js` and `recorder.js` inside the hostname-gated loader.
+- Apply [docs/deploy.md §1.1](../../docs/deploy.md#11-安装--重装-nginx-配置)
+  and confirm `curl -sI https://waytoai.cn` includes
+  `frame-ancestors 'self' https://analytics.waytoai.cn` before expecting
+  「热图」preview. Collection can start from HTML alone; the iframe
+  preview cannot.
+- Replays and heatmaps only include ~15% of sessions that start after
+  both the settings toggle and `recorder.js` are live.
