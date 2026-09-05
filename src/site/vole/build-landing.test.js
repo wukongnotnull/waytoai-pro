@@ -271,4 +271,14 @@ describe('buildVoleLanding', () => {
       expect(buildVoleLanding(locale), locale).not.toContain('undefined')
     }
   })
+
+  it('tags install, GitHub, and App download CTAs', () => {
+    const html = buildVoleLanding('zh-CN')
+    expect(html).toContain('data-umami-event="cta-install-vole"')
+    expect(html).toContain('data-umami-event="cta-github-vole"')
+    expect(html).toContain('data-umami-event="cta-download-vole-app"')
+    expect(html).toContain('data-umami-event="cta-github-vole-app"')
+    expect(html).not.toMatch(/href="#install"[^>]*data-umami-event/)
+    expect(html).not.toMatch(/href="#app"[^>]*data-umami-event/)
+  })
 })

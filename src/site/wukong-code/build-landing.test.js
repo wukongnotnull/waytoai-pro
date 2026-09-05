@@ -148,4 +148,10 @@ describe('buildWukongCodeLanding', () => {
       expect(buildWukongCodeLanding(locale), locale).not.toContain('undefined')
     }
   })
+
+  it('tags install and GitHub CTAs', () => {
+    const html = buildWukongCodeLanding('zh-CN')
+    expect((html.match(/data-umami-event="cta-install-wukong-code"/g) || []).length).toBe(2)
+    expect((html.match(/data-umami-event="cta-github-wukong-code"/g) || []).length).toBe(2)
+  })
 })

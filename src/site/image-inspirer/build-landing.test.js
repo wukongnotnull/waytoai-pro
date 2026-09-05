@@ -127,4 +127,11 @@ describe('buildImageInspirerLanding', () => {
       expect(buildImageInspirerLanding(locale), locale).not.toContain('undefined')
     }
   })
+
+  it('tags copy-install and GitHub CTAs but not in-page install jumps', () => {
+    const html = buildImageInspirerLanding('zh-CN')
+    expect(html).toContain('data-umami-event="cta-install-image-inspirer"')
+    expect((html.match(/data-umami-event="cta-github-image-inspirer"/g) || []).length).toBe(3)
+    expect(html).not.toMatch(/href="#install"[^>]*data-umami-event/)
+  })
 })

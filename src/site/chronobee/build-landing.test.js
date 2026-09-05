@@ -40,6 +40,13 @@ describe('buildChronoBeeLanding', () => {
     expect(html).toContain('id="download"')
   })
 
+  it('tags App Store download buttons', () => {
+    const html = buildChronoBeeLanding('zh-CN')
+    expect((html.match(/data-umami-event="cta-download-chronobee"/g) || []).length).toBe(2)
+    expect(html).not.toMatch(/href="#pro"[^>]*data-umami-event/)
+    expect(html).not.toMatch(/href="#download"[^>]*data-umami-event/)
+  })
+
   it('hero shots are a timed carousel of the two product frames', () => {
     const html = buildChronoBeeLanding('zh-CN')
     const hero = html.match(/<section class="cb-hero"[\s\S]*?<\/section>/)?.[0] ?? ''

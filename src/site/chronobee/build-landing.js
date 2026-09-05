@@ -1,4 +1,5 @@
 import { escapeAttr, escapeHtml } from '../../components/html.js'
+import { TRACK_EVENT, umamiEventAttr } from '../../components/umami-event.js'
 import { getChronoBeeMessages } from '../../i18n/get-chronobee-messages.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
@@ -114,7 +115,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
         </div>
         <h1>${escapeHtml(t.heroH1)}</h1>
         <div class="cb-actions">
-          <a class="btn btn-lg btn-primary" href="${escapeAttr(CHRONOBEE_APP_STORE_HREF)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.download)}</a>
+          <a class="btn btn-lg btn-primary" href="${escapeAttr(CHRONOBEE_APP_STORE_HREF)}" rel="noopener noreferrer" target="_blank"${umamiEventAttr(TRACK_EVENT.downloadChronobee)}>${escapeHtml(t.actions.download)}</a>
           <a class="btn btn-lg btn-outline-light" href="#pro">${escapeHtml(t.actions.pro)}</a>
         </div>
       </div>
@@ -206,7 +207,7 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
         <h2 id="close-title">${escapeHtml(t.close.title)}</h2>
         <p>${escapeHtml(t.close.lead)}</p>
         <div class="cb-actions">
-          <a class="btn btn-lg btn-primary" href="${escapeAttr(CHRONOBEE_APP_STORE_HREF)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.downloadNow)}</a>
+          <a class="btn btn-lg btn-primary" href="${escapeAttr(CHRONOBEE_APP_STORE_HREF)}" rel="noopener noreferrer" target="_blank"${umamiEventAttr(TRACK_EVENT.downloadChronobee)}>${escapeHtml(t.actions.downloadNow)}</a>
         </div>
       </section>
 
