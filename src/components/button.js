@@ -1,4 +1,5 @@
 import { escapeAttr, escapeHtml } from './html.js'
+import { umamiEventAttr } from './umami-event.js'
 
 const VARIANT_CLASS = {
   primary: 'btn-primary',
@@ -13,6 +14,7 @@ export function renderButton({
   size,
   target,
   className = '',
+  trackEvent,
 }) {
   // Build-time only renderer: an unknown variant is a typo, so fail the build
   // instead of silently rendering a different button.
@@ -30,5 +32,5 @@ export function renderButton({
   const targetAttrs = target
     ? ` target="${escapeAttr(target)}" rel="noopener noreferrer"`
     : ''
-  return `<a href="${safeHref}" class="${safeClass}"${targetAttrs}>${safeLabel}</a>`
+  return `<a href="${safeHref}" class="${safeClass}"${targetAttrs}${umamiEventAttr(trackEvent)}>${safeLabel}</a>`
 }

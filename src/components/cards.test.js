@@ -97,4 +97,32 @@ describe('card factories', () => {
     expect(renderTechItem({ label: 'RAG' })).toContain('tech-item')
     expect(renderTechItem({ label: 'RAG' })).toContain('RAG')
   })
+
+  it('tags a service card with data-umami-event', () => {
+    const html = renderServiceCard({
+      icon: 'comments',
+      title: '1v1咨询答疑服务',
+      description: '学习和落地卡住，直接问专家',
+      modalTarget: '#qywxModal',
+      trackEvent: 'cta-consult',
+    })
+    expect(html).toContain('data-umami-event="cta-consult"')
+    expect(html).not.toMatch(
+      /<a class="service-card"[^>]*data-umami-event="cta-consult"/
+    )
+    expect(html).toMatch(
+      /<a class="service-card" href="#"[^>]*><span class="cta-hit" aria-hidden="true" data-umami-event="cta-consult"><\/span>/
+    )
+  })
+
+  it('tags a product card with data-umami-event', () => {
+    const html = renderProductCard({
+      icon: 'book',
+      title: '知识库',
+      description: '说明',
+      href: 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
+      trackEvent: 'cta-feishu-wiki',
+    })
+    expect(html).toContain('data-umami-event="cta-feishu-wiki"')
+  })
 })

@@ -1,4 +1,5 @@
 import { escapeAttr, escapeHtml } from '../../components/html.js'
+import { TRACK_EVENT, umamiEventAttr } from '../../components/umami-event.js'
 import { getImageInspirerMessages } from '../../i18n/get-image-inspirer-messages.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
@@ -131,7 +132,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
           <p class="ii-hero-detail">${escapeHtml(t.hero.detail)}</p>
           <div class="ii-actions">
             <a class="btn btn-lg btn-primary" href="#install">${escapeHtml(t.actions.install)}</a>
-            <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+            <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank"${umamiEventAttr(TRACK_EVENT.githubImageInspirer)}>${escapeHtml(t.actions.github)}</a>
           </div>
           <p class="ii-hero-trust">${escapeHtml(t.hero.trust)}</p>
         </div>
@@ -203,8 +204,8 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
           <pre class="ii-code" id="install-commands"><code>${escapeHtml(t.installCommand)}</code></pre>
         </div>
         <div class="ii-actions ii-actions-start">
-          <button type="button" class="btn btn-lg btn-primary" data-copy="${escapeAttr(t.installCommand)}" data-copied-label="${escapeAttr(t.actions.copied)}">${escapeHtml(t.actions.copyInstall)}</button>
-          <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+          <button type="button" class="btn btn-lg btn-primary" data-copy="${escapeAttr(t.installCommand)}" data-copied-label="${escapeAttr(t.actions.copied)}"${umamiEventAttr(TRACK_EVENT.installImageInspirer)}>${escapeHtml(t.actions.copyInstall)}</button>
+          <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank"${umamiEventAttr(TRACK_EVENT.githubImageInspirer)}>${escapeHtml(t.actions.github)}</a>
         </div>
         <p class="ii-install-alt">${escapeHtml(t.install.alt)}</p>
         <p class="ii-path-label">${escapeHtml(t.install.afterLabel)}</p>
@@ -239,7 +240,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
           <p class="ii-section-lead ds-lede">${escapeHtml(t.close.lead)}</p>
           <div class="ii-actions ii-actions-start">
             <a class="btn btn-lg btn-primary" href="#install">${escapeHtml(t.actions.installFull)}</a>
-            <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+            <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank"${umamiEventAttr(TRACK_EVENT.githubImageInspirer)}>${escapeHtml(t.actions.github)}</a>
           </div>
         </div>
         <p class="col-12 col-lg-5 ii-close-statement">${escapeHtml(t.close.statement)}</p>

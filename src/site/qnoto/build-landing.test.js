@@ -97,6 +97,13 @@ describe('buildQnotoLanding', () => {
     expect(html).toContain('href="/downloads/qnoto.dmg"')
     expect(html).toContain('download="Qnoto.dmg"')
     expect((html.match(/href="\/downloads\/qnoto\.dmg"/g) || []).length).toBe(2)
+    expect((html.match(/data-umami-event="cta-download-qnoto"/g) || []).length).toBe(2)
+    expect(html).not.toMatch(
+      /<a[^>]*href="\/downloads\/qnoto\.dmg"[^>]*data-umami-event="cta-download-qnoto"/
+    )
+    expect(html).toMatch(
+      /<a[^>]*href="\/downloads\/qnoto\.dmg"[^>]*><span class="cta-hit" aria-hidden="true" data-umami-event="cta-download-qnoto"><\/span>/
+    )
   })
 
   it('hero follows Chrono Bee layout: brand row, two CTAs, then looping DOM demo', () => {

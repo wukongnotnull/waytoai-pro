@@ -1,4 +1,5 @@
 import { escapeAttr, escapeHtml } from '../../components/html.js'
+import { TRACK_EVENT, umamiEventAttr } from '../../components/umami-event.js'
 import { getWukongCodeMessages } from '../../i18n/get-wukong-code-messages.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
@@ -157,8 +158,8 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
           <p class="wc-hero-lead">${escapeHtml(t.hero.lead)}</p>
           <p class="wc-hero-detail">${escapeHtml(t.hero.detail)}</p>
           <div class="wc-actions">
-            <a class="btn btn-lg btn-primary" href="${escapeAttr(t.links.install)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.install)}</a>
-            <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+            <a class="btn btn-lg btn-primary" href="${escapeAttr(t.links.install)}" rel="noopener noreferrer" target="_blank"${umamiEventAttr(TRACK_EVENT.installWukongCode)}>${escapeHtml(t.actions.install)}</a>
+            <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank"${umamiEventAttr(TRACK_EVENT.githubWukongCode)}>${escapeHtml(t.actions.github)}</a>
           </div>
           <p class="wc-hero-trust">${escapeHtml(t.hero.trust)}</p>
         </div>
@@ -269,8 +270,8 @@ export function renderWukongCodeBody(locale = DEFAULT_LOCALE) {
           <h2 id="wc-close-title">${escapeHtml(t.close.title)}</h2>
           <p class="wc-section-lead ds-lede">${escapeHtml(t.close.lead)}</p>
           <div class="wc-actions wc-actions-start">
-            <a class="btn btn-lg btn-primary" href="${escapeAttr(t.links.install)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.installFull)}</a>
-            <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.github)}</a>
+            <a class="btn btn-lg btn-primary" href="${escapeAttr(t.links.install)}" rel="noopener noreferrer" target="_blank"${umamiEventAttr(TRACK_EVENT.installWukongCode)}>${escapeHtml(t.actions.installFull)}</a>
+            <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank"${umamiEventAttr(TRACK_EVENT.githubWukongCode)}>${escapeHtml(t.actions.github)}</a>
           </div>
         </div>
         <p class="col-12 col-lg-5 wc-close-statement">${escapeHtml(t.close.statement)}</p>

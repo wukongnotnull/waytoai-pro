@@ -273,7 +273,7 @@ describe('measured page markup stays compatible with the CSP we can ship', () =>
   })
 
   it('keeps WeChat QR images and Bootstrap hooks on first-party markup', () => {
-    expect(read('src/components/footer.js')).toContain('src="/image/gzh.webp"')
+    expect(read('src/components/footer.js')).toContain("imageSrc: '/image/gzh.webp'")
     expect(read('src/i18n/zh-CN/home.js')).toContain('src="/image/qywx.webp"')
     expect(read('src/components/navbar.js')).toContain('data-bs-toggle="collapse"')
     expect(read('src/components/navbar.js')).toContain('data-bs-toggle="dropdown"')

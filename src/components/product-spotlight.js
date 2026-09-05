@@ -1,4 +1,5 @@
 import { escapeAttr, escapeHtml } from './html.js'
+import { umamiEventAttr } from './umami-event.js'
 
 function renderTapeVisual() {
   return `<div class="chronobee-spotlight-tape" aria-hidden="true">
@@ -85,8 +86,8 @@ function renderSpotlightVisual(visual = 'tape') {
   return renderTapeVisual()
 }
 
-export function renderProductSpotlight({ href, kicker, title, description, cta, visual = 'tape' }) {
-  return `<a class="chronobee-spotlight" href="${escapeAttr(href)}">
+export function renderProductSpotlight({ href, kicker, title, description, cta, visual = 'tape', trackEvent }) {
+  return `<a class="chronobee-spotlight" href="${escapeAttr(href)}"${umamiEventAttr(trackEvent)}>
                 ${renderSpotlightVisual(visual)}
                 <div class="chronobee-spotlight-copy">
                     <p class="chronobee-spotlight-kicker">${escapeHtml(kicker)}</p>

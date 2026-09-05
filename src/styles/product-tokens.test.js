@@ -110,6 +110,8 @@ describe('product-shell.css takes its tokens from _variables.css', () => {
 
   it('keeps only the product layout constants of its own', () => {
     expect([...declaredTokens(productShellRaw)].sort()).toEqual([
+      '--bs-gutter-x',
+      '--bs-gutter-y',
       '--rail',
       '--shell',
       '--shell-doc',

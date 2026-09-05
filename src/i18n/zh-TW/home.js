@@ -189,7 +189,7 @@ export const home = {
     steps: [
       {
         step: 1,
-        contentHtml: `<p>點擊<a href="https://codecity.feishu.cn/wiki/HYjHwRBg2ibgt1kmpEOcscWYnLb" target="_blank" style="color: #0071e3; text-decoration: none;">連結</a>，閱讀 <strong>官網會員</strong> 享受的所有權益和須知</p>`,
+        contentHtml: `<p>點擊<a href="https://codecity.feishu.cn/wiki/HYjHwRBg2ibgt1kmpEOcscWYnLb" target="_blank" style="color: #0071e3; text-decoration: none;" data-umami-event="cta-membership-terms">連結</a>，閱讀 <strong>官網會員</strong> 享受的所有權益和須知</p>`,
       },
       {
         step: 2,

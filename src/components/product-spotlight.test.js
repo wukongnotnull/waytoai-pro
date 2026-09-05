@@ -100,4 +100,17 @@ describe('renderProductSpotlight', () => {
     expect(html).not.toContain('chronobee-spotlight-tape')
     expect(html).not.toContain('product-spotlight-pipeline')
   })
+
+  it('tags the spotlight link with data-umami-event', () => {
+    const html = renderProductSpotlight({
+      href: '/qnoto/',
+      kicker: '新品',
+      title: 'Qnoto',
+      description: 'note',
+      cta: '→',
+      visual: 'notch-hover',
+      trackEvent: 'cta-product-qnoto',
+    })
+    expect(html).toContain('data-umami-event="cta-product-qnoto"')
+  })
 })

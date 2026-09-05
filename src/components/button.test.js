@@ -56,4 +56,17 @@ describe('renderButton', () => {
       /unknown variant "tertairy"/
     )
   })
+
+  it('emits data-umami-event when trackEvent is set', () => {
+    const html = renderButton({
+      href: '#contact',
+      label: '成为会员',
+      trackEvent: 'cta-membership',
+    })
+    expect(html).toContain('data-umami-event="cta-membership"')
+  })
+
+  it('omits data-umami-event when trackEvent is absent', () => {
+    expect(renderButton({ href: '#x', label: 'Primary' })).not.toContain('data-umami-event')
+  })
 })

@@ -87,4 +87,27 @@ describe('buildHomeHtml i18n', () => {
       expect(buildHomeHtml(locale), locale).not.toContain('undefined')
     }
   })
+
+  it('tags homepage conversion CTAs with Umami event names', () => {
+    const html = buildHomeHtml('zh-CN')
+    expect(html).toContain('data-umami-event="cta-membership"')
+    expect(html).toContain('data-umami-event="cta-feishu-wiki"')
+    expect(html).toContain('data-umami-event="cta-feishu-community"')
+    expect(html).toContain('data-umami-event="cta-consult"')
+    expect(html).toContain('data-umami-event="cta-membership-terms"')
+    expect(html).toContain('data-umami-event="cta-product-qnoto"')
+    expect(html).toContain('data-umami-event="cta-product-chronobee"')
+    expect(html).toContain('data-umami-event="cta-product-vole"')
+    expect(html).toContain('data-umami-event="cta-product-wukong-code"')
+    expect(html).toContain('data-umami-event="cta-product-image-inspirer"')
+    expect((html.match(/data-umami-event="cta-feishu-wiki"/g) || []).length).toBe(3)
+    expect((html.match(/data-umami-event="cta-feishu-community"/g) || []).length).toBe(2)
+  })
+
+  it('keeps the same event names on English home', () => {
+    const html = buildHomeHtml('en')
+    expect(html).toContain('data-umami-event="cta-membership"')
+    expect(html).toContain('data-umami-event="cta-product-image-inspirer"')
+    expect(html).toContain('data-umami-event="cta-membership-terms"')
+  })
 })

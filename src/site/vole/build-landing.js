@@ -1,4 +1,5 @@
 import { escapeAttr, escapeHtml } from '../../components/html.js'
+import { TRACK_EVENT, umamiEventAttr } from '../../components/umami-event.js'
 import { getVoleMessages } from '../../i18n/get-vole-messages.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
@@ -224,8 +225,8 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
           <pre class="vl-code" id="install-commands"><code>${escapeHtml(t.installCommands)}</code></pre>
         </div>
         <div class="vl-actions">
-          <button type="button" class="btn btn-lg btn-primary" data-copy="${escapeAttr(t.installCommands)}" data-copied-label="${escapeAttr(t.actions.copied)}">${escapeHtml(t.actions.copyInstall)}</button>
-          <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.actions.openReleases)}</a>
+          <button type="button" class="btn btn-lg btn-primary" data-copy="${escapeAttr(t.installCommands)}" data-copied-label="${escapeAttr(t.actions.copied)}"${umamiEventAttr(TRACK_EVENT.installVole)}>${escapeHtml(t.actions.copyInstall)}</button>
+          <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank"${umamiEventAttr(TRACK_EVENT.githubVole)}>${escapeHtml(t.actions.openReleases)}</a>
         </div>
         <p class="vl-alt">${escapeHtml(t.install.alt)}</p>
         <p class="vl-path-label">${escapeHtml(t.install.afterLabel)}</p>
@@ -245,8 +246,8 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
           </ul>
           <div class="vl-app-cta">
             <div class="vl-actions">
-              <a class="btn btn-lg btn-primary" href="${escapeAttr(t.links.appReleases)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.app.download)}</a>
-              <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.appGithub)}" rel="noopener noreferrer" target="_blank">${escapeHtml(t.app.browseSource)}</a>
+              <a class="btn btn-lg btn-primary" href="${escapeAttr(t.links.appReleases)}" rel="noopener noreferrer" target="_blank"${umamiEventAttr(TRACK_EVENT.downloadVoleApp)}>${escapeHtml(t.app.download)}</a>
+              <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.appGithub)}" rel="noopener noreferrer" target="_blank"${umamiEventAttr(TRACK_EVENT.githubVoleApp)}>${escapeHtml(t.app.browseSource)}</a>
             </div>
             <p class="vl-trust">${escapeHtml(t.app.trust)}</p>
           </div>

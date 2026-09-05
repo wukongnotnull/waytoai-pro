@@ -10,6 +10,12 @@ import { renderStatItem } from '../components/stat-item.js'
 import { renderTechItem } from '../components/tech-item.js'
 import { renderFooter } from '../components/footer.js'
 import { renderQrModal } from '../components/qr-modal.js'
+import {
+  homeHeroTrackEvent,
+  homeProductCardTrackEvent,
+  homeServiceTrackEvent,
+  homeSpotlightTrackEvent,
+} from '../components/umami-event.js'
 import { getHomeMessages } from '../i18n/get-home-messages.js'
 import { localePath } from '../i18n/paths.js'
 import { renderLangSwitcher } from '../i18n/lang-switcher.js'
@@ -88,7 +94,7 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
                 ${home.services.items
                   .map(
                     (service) => `<div class="col-lg-4 col-md-6">
-                    ${renderServiceCard(service)}
+                    ${renderServiceCard({ ...service, trackEvent: homeServiceTrackEvent(service) })}
                 </div>`
                   )
                   .join('\n')}
@@ -108,6 +114,7 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
                 renderProductSpotlight({
                   ...spotlight,
                   href: localePath(locale, spotlight.path),
+                  trackEvent: homeSpotlightTrackEvent(spotlight.path),
                 })
               )
               .join('\n')}
@@ -116,7 +123,7 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
                 ${home.products.items
                   .map(
                     (product) => `<div class="col-lg-4">
-                    ${renderProductCard(product)}
+                    ${renderProductCard({ ...product, trackEvent: homeProductCardTrackEvent(product) })}
                 </div>`
                   )
                   .join('\n')}
@@ -146,7 +153,13 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
         labels: common.langSwitcher,
       }),
     })}
-    ${renderHero(home.hero)}
+    ${renderHero({
+      ...home.hero,
+      actions: home.hero.actions.map((action) => ({
+        ...action,
+        trackEvent: homeHeroTrackEvent(action),
+      })),
+    })}
     ${renderSectionShell({ id: 'about', className: 'theme-dark', innerHtml: aboutInner })}
     ${renderSectionShell({ id: 'products', innerHtml: productsInner })}
     ${renderSectionShell({ id: 'services', innerHtml: servicesInner })}
