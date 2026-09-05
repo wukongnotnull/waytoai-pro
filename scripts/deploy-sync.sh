@@ -10,7 +10,8 @@
 # /var/www, and cannot replace the live directory entry there). After the
 # staged tree is complete, publish into the existing ubuntu-owned docroot
 # with local rsync. A timeout or cancel during the WAN transfer leaves
-# production untouched.
+# production untouched. Keep the staging tree after publish so later deploys
+# only send files whose checksums changed.
 set -euo pipefail
 
 : "${DEPLOY_HOST:?DEPLOY_HOST is required}"
@@ -42,7 +43,10 @@ REMOTE
 
 # --delete is safe against the staging directory only. If this transfer is
 # cancelled, nginx is still serving the previous complete tree.
-rsync -avz --delete \
+# --checksum ignores CI artifact mtimes so unchanged hashed fonts are skipped.
+# --skip-compress avoids zlib on files that are already compressed.
+rsync -avz --checksum --delete \
+  --skip-compress=gz/zip/z/bz2/7z/jpg/jpeg/png/gif/webp/woff/woff2 \
   -e "ssh ${SSH_OPTS[*]}" \
   ./dist/ \
   "${DEPLOY_USER}@${DEPLOY_HOST}:~/${STAGE_NAME}/"
@@ -60,5 +64,5 @@ rsync -a --exclude='*.html' "$stage/" "$live/"
 # Then HTML and any remaining files. --delete-after drops stale hashed
 # assets only once the new tree is already in place.
 rsync -a --delete --delete-after "$stage/" "$live/"
-rm -rf "$stage"
+# Keep $stage so the next WAN rsync can skip unchanged hashed fonts.
 REMOTE

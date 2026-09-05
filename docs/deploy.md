@@ -250,7 +250,7 @@ ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 | `.nvmrc` + `node-version-file` | 本机与 CI 用同一个 Node 版本（Vitest 4 要求 ≥ 20.19） |
 | 产物体检 | 开始同步前确认 `dist/index.html` 存在且非空、文件数达标、三语入口齐全；不达标直接中止，**不碰服务器** |
 | Deploy 超时 45 分钟 | 首次带 Noto CJK woff/woff2 的产物约 33MB。GitHub-hosted runner（多为美国）SSH 到腾讯云时，15 分钟不够：run 33486380486 在 16m9s 被取消，当时还是直接 `rsync --delete` 进文档根，首页引用的 hashed CSS/JS 404。45 分钟覆盖冷传输 + 产物下载 + 冒烟 |
-| 安全同步 | `scripts/deploy-sync.sh`：WAN 上的 `rsync --delete` **只打暂存目录** `~/waytoai-pro.next`（`/var/www` 属 root，ubuntu 建不了同级目录，也不能改那个目录项）。整树传完并确认 `index.html` 存在后，在服务器本机 rsync 进已有的 `/var/www/waytoai-pro`（ubuntu 对该目录有写权限）：先非 HTML，再 `--delete-after` 清掉旧 hashed 文件。超时或取消停在 WAN rsync 时，线上仍是上一版。发布成功后删除暂存目录 |
+| 安全同步 | `scripts/deploy-sync.sh`：WAN 上的 `rsync --delete` **只打暂存目录** `~/waytoai-pro.next`（`/var/www` 属 root，ubuntu 建不了同级目录，也不能改那个目录项）。用 `--checksum` 忽略 CI artifact 的假 mtime，并对 woff/woff2/png/jpg/webp 等已压缩文件 `--skip-compress`。整树传完并确认 `index.html` 存在后，在服务器本机 rsync 进已有的 `/var/www/waytoai-pro`（ubuntu 对该目录有写权限）：先非 HTML，再 `--delete-after` 清掉旧 hashed 文件。超时或取消停在 WAN rsync 时，线上仍是上一版。发布成功后**留下**暂存目录，下次只传校验和变化的文件 |
 | `SSH_KNOWN_HOSTS` | 固定主机公钥，取代每次现抓的 `ssh-keyscan`（见 [§2.3](#23-服务器主机公钥放到-github-secretsssh_known_hosts)） |
 | `npm run smoke:deploy` | 同步完成后打线上，校验规范 URL 真的返回 200（见 [§3.1](#31-部署后冒烟测试)） |
 
@@ -284,8 +284,8 @@ URL 清单直接从线上 `sitemap.xml` 读取（它由 `src/seo/sitemap.js` 在
 **冒烟失败会让工作流变红，但不会自动回滚，这是刻意的。** 到这一步新树已经
 写入线上文档根，而这类失败的成因几乎总在服务器侧（nginx vhost 漂移），
 不在产物里——再切回旧 `dist/` 既治不了 301，还会把好内容换成旧内容，纯属帮倒忙。
-发布成功后脚本会删掉 `~/waytoai-pro.next`，所以仍然没有便宜的版本回滚点。超时或取消
-则不同：它们发生在暂存 rsync 期间时，线上文档根不会被删到一半。
+发布成功后脚本会留下 `~/waytoai-pro.next` 给下次增量 rsync，所以仍然没有便宜的
+整树回滚点。超时或取消则不同：它们发生在暂存 rsync 期间时，线上文档根不会被删到一半。
 所以这里的定位是**告警**：红色构建 + 指名道姓的报错（哪条 URL、期望什么、
 实际什么、去改哪个文件），把人导向 [§1.1](#11-安装--重装-nginx-配置) 的真正修复动作。
 网络抖动会重试三次，只有稳定的错误状态才判失败。
