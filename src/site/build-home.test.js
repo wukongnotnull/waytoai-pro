@@ -100,7 +100,8 @@ describe('buildHomeHtml i18n', () => {
     expect(html).toContain('data-umami-event="cta-product-vole"')
     expect(html).toContain('data-umami-event="cta-product-wukong-code"')
     expect(html).toContain('data-umami-event="cta-product-image-inspirer"')
-    expect(html).not.toContain('data-umami-event="cta-feishu-news"')
+    expect((html.match(/data-umami-event="cta-feishu-wiki"/g) || []).length).toBe(3)
+    expect((html.match(/data-umami-event="cta-feishu-community"/g) || []).length).toBe(2)
   })
 
   it('keeps the same event names on English home', () => {

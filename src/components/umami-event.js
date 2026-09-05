@@ -56,7 +56,7 @@ export function homeProductCardTrackEvent(product) {
   if (typeof product?.href === 'string' && product.href.includes('applink.feishu.cn')) {
     return TRACK_EVENT.feishuCommunity
   }
-  if (typeof product?.href === 'string' && product.href.includes('codecity.feishu.cn/wiki')) {
+  if (typeof product?.href === 'string' && product.href === HOME_WIKI) {
     return TRACK_EVENT.feishuWiki
   }
   return undefined

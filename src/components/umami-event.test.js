@@ -92,6 +92,11 @@ describe('home mappers', () => {
         href: 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
       })
     ).toBe('cta-feishu-wiki')
+    expect(
+      homeProductCardTrackEvent({
+        href: 'https://codecity.feishu.cn/wiki/W8dEwBOeWifsjCkX1PQcMaiBnUh',
+      })
+    ).toBeUndefined()
     expect(homeProductCardTrackEvent({})).toBeUndefined()
     expect(homeSpotlightTrackEvent('/qnoto/')).toBe('cta-product-qnoto')
     expect(homeSpotlightTrackEvent('/chronobee/')).toBe('cta-product-chronobee')

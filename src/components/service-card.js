@@ -7,7 +7,10 @@ export function renderServiceCard({ icon, title, description, href, modalTarget,
     <h4>${escapeHtml(title)}</h4>
     <p>${escapeHtml(description)}</p>`
   if (modalTarget) {
-    return `<a class="service-card" href="#" data-bs-toggle="modal" data-bs-target="${escapeAttr(modalTarget)}"${umamiEventAttr(trackEvent)}>${content}</a>`
+    const tagged = trackEvent
+      ? `<span${umamiEventAttr(trackEvent)}>${content}</span>`
+      : content
+    return `<a class="service-card" href="#" data-bs-toggle="modal" data-bs-target="${escapeAttr(modalTarget)}">${tagged}</a>`
   }
   if (href) {
     return `<a class="service-card" href="${escapeAttr(href)}"${externalLinkAttrs(href)}${umamiEventAttr(trackEvent)}>${content}</a>`

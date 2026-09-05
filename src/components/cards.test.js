@@ -107,6 +107,12 @@ describe('card factories', () => {
       trackEvent: 'cta-consult',
     })
     expect(html).toContain('data-umami-event="cta-consult"')
+    expect(html).not.toMatch(
+      /<a class="service-card"[^>]*data-umami-event="cta-consult"/
+    )
+    expect(html).toMatch(
+      /<a class="service-card" href="#"[^>]*>[\s\S]*<span[^>]*data-umami-event="cta-consult"/
+    )
   })
 
   it('tags a product card with data-umami-event', () => {

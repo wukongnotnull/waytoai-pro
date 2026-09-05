@@ -124,7 +124,7 @@ export function renderQnotoBody(locale = DEFAULT_LOCALE) {
           <p class="qn-hero-lead">${escapeHtml(t.heroLead)}</p>
         </div>
         <div class="cb-actions">
-          <a class="btn btn-lg btn-primary" href="${escapeAttr(QNOTO_PUBLIC_DMG_HREF)}" download="${escapeAttr(QNOTO_DOWNLOAD_FILENAME)}"${umamiEventAttr(TRACK_EVENT.downloadQnoto)}>${escapeHtml(t.actions.download)}</a>
+          <a class="btn btn-lg btn-primary" href="${escapeAttr(QNOTO_PUBLIC_DMG_HREF)}" download="${escapeAttr(QNOTO_DOWNLOAD_FILENAME)}"><span${umamiEventAttr(TRACK_EVENT.downloadQnoto)}>${escapeHtml(t.actions.download)}</span></a>
           <a class="btn btn-lg btn-outline-light" href="#features">${escapeHtml(t.actions.pro)}</a>
         </div>
       </div>
@@ -219,7 +219,7 @@ export function renderQnotoBody(locale = DEFAULT_LOCALE) {
         <h2 id="close-title">${escapeHtml(t.close.title)}</h2>
         <p>${escapeHtml(t.close.lead)}</p>
         <div class="cb-actions">
-          <a class="btn btn-lg btn-primary" href="${escapeAttr(QNOTO_PUBLIC_DMG_HREF)}" download="${escapeAttr(QNOTO_DOWNLOAD_FILENAME)}"${umamiEventAttr(TRACK_EVENT.downloadQnoto)}>${escapeHtml(t.actions.downloadNow)}</a>
+          <a class="btn btn-lg btn-primary" href="${escapeAttr(QNOTO_PUBLIC_DMG_HREF)}" download="${escapeAttr(QNOTO_DOWNLOAD_FILENAME)}"><span${umamiEventAttr(TRACK_EVENT.downloadQnoto)}>${escapeHtml(t.actions.downloadNow)}</span></a>
         </div>
       </section>
 
