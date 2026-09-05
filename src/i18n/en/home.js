@@ -191,7 +191,7 @@ export const home = {
     steps: [
       {
         step: 1,
-        contentHtml: `<p>Open this <a href="https://codecity.feishu.cn/wiki/HYjHwRBg2ibgt1kmpEOcscWYnLb" target="_blank" style="color: #0071e3; text-decoration: none;">link</a> and read the <strong>site membership</strong> benefits and terms</p>`,
+        contentHtml: `<p>Open this <a href="https://codecity.feishu.cn/wiki/HYjHwRBg2ibgt1kmpEOcscWYnLb" target="_blank" style="color: #0071e3; text-decoration: none;" data-umami-event="cta-membership-terms">link</a> and read the <strong>site membership</strong> benefits and terms</p>`,
       },
       {
         step: 2,
