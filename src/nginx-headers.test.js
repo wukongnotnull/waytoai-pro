@@ -56,7 +56,7 @@ export const PERMISSIONS_POLICY = DENIED_PERMISSIONS.map((name) => `${name}=()`)
 /** Directives that do not require a nonce/hash refactor of inline scripts or
  *  style attributes. script-src / style-src / default-src stay unset. */
 export const CSP_DIRECTIVES = {
-  'frame-ancestors': "'self'",
+  'frame-ancestors': "'self' https://analytics.waytoai.cn",
   'object-src': "'none'",
   'base-uri': "'self'",
   'form-action': "'self'",
@@ -196,6 +196,7 @@ describe('docs/deploy.md §1.1 lists the headers the next apply must install', (
     expect(deployDoc).toContain("base-uri 'self'")
     expect(deployDoc).toContain("form-action 'self'")
     expect(deployDoc).toContain("connect-src 'self' https://analytics.waytoai.cn")
+    expect(deployDoc).toContain("frame-ancestors 'self' https://analytics.waytoai.cn")
   })
 })
 

@@ -65,7 +65,7 @@ sudo ufw enable   # 仅在尚未启用时执行
 > `Referrer-Policy`、HSTS、`Permissions-Policy`（关掉 camera / geolocation /
 > microphone / payment / usb / interest-cohort / browsing-topics 等本站不用的
 > 能力；保留 clipboard-write，灵感绘与 Vole 的复制按钮要用）与这条 CSP：
-> `frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://analytics.waytoai.cn; frame-src 'none'; worker-src 'none'; media-src 'none'`
+> `frame-ancestors 'self' https://analytics.waytoai.cn; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://analytics.waytoai.cn; frame-src 'none'; worker-src 'none'; media-src 'none'`
 > （nginx 的 `add_header` 不跨层继承）。`script-src` / `style-src` /
 > `default-src` 故意不写：产品页有内联 `<script>`，页脚、会员弹窗和
 > design-system 有 `style="…"`，收紧它们需要 nonce 或 hash 改造。
