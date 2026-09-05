@@ -113,3 +113,9 @@ describe('ds landing primitives — card grid', () => {
     expect(shell).toMatch(/\.ds-card-grid p\s*\{[^}]*text-wrap:\s*pretty/)
   })
 })
+
+describe('ds landing primitives — vole pipeline', () => {
+  it('does not draw arrows between howto cards', () => {
+    expect(vole).not.toMatch(/\.vl-pipeline li:not\(:last-child\)::after/)
+  })
+})

@@ -526,22 +526,10 @@ body.vl-landing .doc-product {
 }
 
 .vl-pipeline li {
-  position: relative;
   border: var(--border-w) solid var(--border);
   border-radius: var(--radius-md);
   padding: var(--space-5);
   background: var(--card);
-}
-
-.vl-pipeline li:not(:last-child)::after {
-  content: '→';
-  position: absolute;
-  right: -0.85rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--accent-strong);
-  font-family: var(--font-mono);
-  z-index: 1;
 }
 
 .vl-pipe-num {
@@ -898,15 +886,6 @@ body.vl-landing .doc-product {
   .vl-pain-card-2,
   .vl-pain-card-3 {
     transform: none;
-  }
-
-  .vl-pipeline li:not(:last-child)::after {
-    content: '↓';
-    right: auto;
-    left: 50%;
-    top: auto;
-    bottom: -1.1rem;
-    transform: translateX(-50%);
   }
 
   .vl-audit-list li {
