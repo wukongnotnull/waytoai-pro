@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   ANALYTICS_ORIGIN,
+  ANALYTICS_RECORDER_URL,
   ANALYTICS_SCRIPT_URL,
   analyticsLoaderHtml,
   normalizeWebsiteId,
@@ -11,6 +12,7 @@ describe('analytics config', () => {
   it('pins the analytics origin and script URL', () => {
     expect(ANALYTICS_ORIGIN).toBe('https://analytics.waytoai.cn')
     expect(ANALYTICS_SCRIPT_URL).toBe('https://analytics.waytoai.cn/script.js')
+    expect(ANALYTICS_RECORDER_URL).toBe('https://analytics.waytoai.cn/recorder.js')
   })
 
   it('normalizes blank website ids to null', () => {
@@ -38,5 +40,15 @@ describe('analytics config', () => {
     expect(html).toContain('abc-123')
     expect(html).toContain(ANALYTICS_SCRIPT_URL)
     expect(html).toContain('data-website-id')
+  })
+
+  it('emits tracker then recorder, both hostname-gated', () => {
+    const html = analyticsLoaderHtml({ websiteId: 'abc-123' })
+    expect(html).toContain('if (location.hostname !== "waytoai.cn") return;')
+    expect(html).toContain(ANALYTICS_SCRIPT_URL)
+    expect(html).toContain(ANALYTICS_RECORDER_URL)
+    expect(html.indexOf(ANALYTICS_SCRIPT_URL)).toBeLessThan(html.indexOf(ANALYTICS_RECORDER_URL))
+    expect((html.match(/data-website-id/g) || []).length).toBe(2)
+    expect(html).not.toContain('umami.track')
   })
 })

@@ -69,9 +69,12 @@ running:
 
 1. In Settings, disable any option that stores or displays raw IP.
 2. Do not turn on features that persist raw addresses.
-3. Keep the site privacy page (`/privacy`) aligned with what this version
-   actually does: Umami reports do not store raw IPs; collector access logs
-   are off; ops overview only; no ad profiles.
+3. Replay and heatmaps record clicks, scrolls, and DOM (inputs masked at
+   `moderate`). They stay off until Website → 回放 & 热图 is enabled and
+   the site loader injects `https://analytics.waytoai.cn/recorder.js` next
+   to `script.js`. Defaults: sample `0.15`, heatmap sample `0.15`,
+   `maskLevel` `moderate`, `maxDuration` `300000`. Public share links stay
+   off. Do not restore a site `/privacy` page in this setup.
 
 ## 6. Site build (GitHub Actions)
 
@@ -87,3 +90,14 @@ Redeploy `main` after the variable is set.
 - A localhost / preview build must not report (hostname gate).
 - Logged-out `https://analytics.waytoai.cn` must not show stats.
 - `rsync` of `dist/` must not remove the Docker volume.
+- `GET /api/websites/<id>/recorder` returning `"enabled": true` only
+  means Website → 回放 & 热图 is on. It does not prove collection.
+- After dist deploy, production `https://waytoai.cn/` HTML contains
+  both `script.js` and `recorder.js` inside the hostname-gated loader.
+- Apply [docs/deploy.md §1.1](../../docs/deploy.md#11-安装--重装-nginx-配置)
+  and confirm `curl -sI https://waytoai.cn` includes
+  `frame-ancestors 'self' https://analytics.waytoai.cn` before expecting
+  「热图」preview. Collection can start from HTML alone; the iframe
+  preview cannot.
+- Replays and heatmaps only include ~15% of sessions that start after
+  both the settings toggle and `recorder.js` are live.

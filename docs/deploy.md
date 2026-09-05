@@ -55,7 +55,9 @@ sudo ufw enable   # 仅在尚未启用时执行
 `/etc/nginx/sites-available/waytoai-pro` 必须与它逐字一致；两者不一致就是 bug，
 以仓库为准。下面这套命令**幂等**，首次初始化和事后修复漂移都用它。
 
-> **2026-09-01 已按 §1.1 装上。** 缓存策略：
+> **2026-09-01 已按 §1.1 装上当时的缓存和头部。2026-09-05 仓库把
+> `frame-ancestors` 扩到 `https://analytics.waytoai.cn`（热图预览要嵌站点）；
+> 线上要再跑一遍下面命令才生效。** 缓存策略：
 > `/assets/`（文件名带内容哈希，URL 天然不可变）→
 > `public, max-age=31536000, immutable`；HTML（每次部署原地覆盖）→ `no-cache`，
 > 允许缓存但每次必须回源校验；图片图标（文件名手写，同样原地覆盖）→
@@ -65,7 +67,7 @@ sudo ufw enable   # 仅在尚未启用时执行
 > `Referrer-Policy`、HSTS、`Permissions-Policy`（关掉 camera / geolocation /
 > microphone / payment / usb / interest-cohort / browsing-topics 等本站不用的
 > 能力；保留 clipboard-write，灵感绘与 Vole 的复制按钮要用）与这条 CSP：
-> `frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://analytics.waytoai.cn; frame-src 'none'; worker-src 'none'; media-src 'none'`
+> `frame-ancestors 'self' https://analytics.waytoai.cn; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://analytics.waytoai.cn; frame-src 'none'; worker-src 'none'; media-src 'none'`
 > （nginx 的 `add_header` 不跨层继承）。`script-src` / `style-src` /
 > `default-src` 故意不写：产品页有内联 `<script>`，页脚、会员弹窗和
 > design-system 有 `style="…"`，收紧它们需要 nonce 或 hash 改造。
@@ -300,7 +302,7 @@ URL 清单直接从线上 `sitemap.xml` 读取（它由 `src/seo/sitemap.js` 在
 6. [x] 打开站点与 `/design-system.html` 确认页面
 7. [x] 域名 `waytoai.cn` / `www` 已绑 HTTPS
 8. [ ] GitHub Secret `SSH_KNOWN_HOSTS` 已配置（[§2.3](#23-服务器主机公钥放到-github-secretsssh_known_hosts)）——**未配置则 Deploy 必失败**
-9. [x] 线上 vhost 已与当时的仓库副本对齐（[§1.1](#11-安装--重装-nginx-配置)）——2026-09-01 重装：去掉重复的 `gzip on`（Ubuntu `nginx.conf` 已有），保留 `gzip_vary` / `gzip_types`，并装上缓存策略与 `nosniff` / Referrer-Policy / HSTS / `frame-ancestors`。`Permissions-Policy` 与更完整的 CSP 只在仓库里，下一次 §1.1 才会装上线上
+9. [ ] 线上 vhost 已与仓库副本对齐（[§1.1](#11-安装--重装-nginx-配置)）——2026-09-01 重装过缓存/`nosniff`/HSTS；**2026-09-05 还需再跑 §1.1**，把 `frame-ancestors` 扩到 `https://analytics.waytoai.cn`，热图预览才能嵌 `waytoai.cn`
 10. [x] `npm run smoke:deploy` 全绿
 
 ---
