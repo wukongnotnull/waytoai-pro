@@ -69,9 +69,12 @@ running:
 
 1. In Settings, disable any option that stores or displays raw IP.
 2. Do not turn on features that persist raw addresses.
-3. Keep the site privacy page (`/privacy`) aligned with what this version
-   actually does: Umami reports do not store raw IPs; collector access logs
-   are off; ops overview only; no ad profiles.
+3. Replay and heatmaps record clicks, scrolls, and DOM (inputs masked at
+   `moderate`). They stay off until Website → 回放 & 热图 is enabled and
+   the site loader injects `https://analytics.waytoai.cn/recorder.js` next
+   to `script.js`. Defaults: sample `0.15`, heatmap sample `0.15`,
+   `maskLevel` `moderate`, `maxDuration` `300000`. Public share links stay
+   off. Do not restore a site `/privacy` page in this setup.
 
 ## 6. Site build (GitHub Actions)
 
@@ -87,3 +90,7 @@ Redeploy `main` after the variable is set.
 - A localhost / preview build must not report (hostname gate).
 - Logged-out `https://analytics.waytoai.cn` must not show stats.
 - `rsync` of `dist/` must not remove the Docker volume.
+- After Website 回放 & 热图 is on and `recorder.js` is on production HTML,
+  a new `waytoai.cn` visit should make `GET /api/websites/<id>/recorder`
+  return `"enabled": true`. Replays and heatmaps only include sessions
+  that start after that.

@@ -39,6 +39,10 @@ describe('umami deploy assets', () => {
     expect(readme).not.toContain('…/waytoai-pro/deploy/umami')
     expect(readme).toMatch(/certbot certonly[\s\S]*§1\.1|Issue the cert \*\*before\*\*/)
     expect(readme).toContain('before')
+    expect(readme).toContain('recorder.js')
+    expect(readme).toMatch(/回放|replay/i)
+    expect(readme).toContain('0.15')
+    expect(readme).toContain('moderate')
   })
 
   it('passes PUBLIC_UMAMI_WEBSITE_ID into both CI builds', () => {
