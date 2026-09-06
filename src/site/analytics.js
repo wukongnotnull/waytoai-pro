@@ -32,6 +32,7 @@ export function analyticsLoaderHtml({ websiteId }) {
   s.defer = true;
   s.src = ${srcLit};
   s.setAttribute('data-website-id', ${idLit});
+  s.setAttribute('data-performance', 'true');
   document.head.appendChild(s);
   var r = document.createElement('script');
   r.defer = true;

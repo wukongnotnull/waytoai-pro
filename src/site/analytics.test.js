@@ -51,4 +51,11 @@ describe('analytics config', () => {
     expect((html.match(/data-website-id/g) || []).length).toBe(2)
     expect(html).not.toContain('umami.track')
   })
+
+  it('enables Web Vitals on the tracker only', () => {
+    const html = analyticsLoaderHtml({ websiteId: 'abc-123' })
+    expect(html).toContain("s.setAttribute('data-performance', 'true')")
+    expect(html).not.toContain("r.setAttribute('data-performance'")
+    expect((html.match(/data-performance/g) || []).length).toBe(1)
+  })
 })
