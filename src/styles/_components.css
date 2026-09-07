@@ -867,6 +867,77 @@ a.product-card:focus-visible {
     background: var(--card-faded-hover);
 }
 
+/* NiukX: five ink nodes, terracotta edges */
+.product-spotlight-constellation {
+    position: relative;
+    min-height: 3.25rem;
+    background: var(--surface);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.product-spotlight-constellation i {
+    position: absolute;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--text);
+}
+
+.product-spotlight-constellation i::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: var(--border-w);
+    background: var(--accent);
+    transform-origin: 0 50%;
+}
+
+.product-spotlight-constellation i:nth-child(1) { left: 18%; top: 38%; }
+.product-spotlight-constellation i:nth-child(2) { left: 38%; top: 22%; }
+.product-spotlight-constellation i:nth-child(3) { left: 56%; top: 42%; }
+.product-spotlight-constellation i:nth-child(4) { left: 72%; top: 28%; }
+.product-spotlight-constellation i:nth-child(5) { left: 48%; top: 68%; }
+
+.product-spotlight-constellation i:nth-child(1)::before {
+    width: 2.1rem;
+    transform: rotate(-32deg);
+}
+.product-spotlight-constellation i:nth-child(2)::before {
+    width: 2.15rem;
+    transform: rotate(38deg);
+}
+.product-spotlight-constellation i:nth-child(3)::before {
+    width: 1.9rem;
+    transform: rotate(-28deg);
+}
+.product-spotlight-constellation i:nth-child(3)::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1.7rem;
+    height: var(--border-w);
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: rotate(112deg);
+}
+.product-spotlight-constellation i:nth-child(5)::before {
+    width: 1.55rem;
+    transform: rotate(-18deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .product-spotlight-constellation i {
+        transition: transform var(--dur-base) var(--ease);
+    }
+
+    .chronobee-spotlight:hover .product-spotlight-constellation i:nth-child(odd) {
+        transform: translateY(-0.12rem);
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .psp-arrow,
     .psv-arrow,
@@ -936,7 +1007,8 @@ a.product-card:focus-visible {
 
     .product-spotlight-notch,
     .product-spotlight-pipeline,
-    .product-spotlight-board {
+    .product-spotlight-board,
+    .product-spotlight-constellation {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         min-height: 0;
     }

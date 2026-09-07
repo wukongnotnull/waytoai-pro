@@ -67,6 +67,13 @@ function renderEngineeringPipelineVisual() {
                 </div>`
 }
 
+/** Decorative ink nodes and terracotta edges for NiukX. */
+function renderConstellationVisual() {
+  return `<div class="product-spotlight-constellation" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i>
+  </div>`
+}
+
 /** Decorative 2×2 prompt-case mosaic for Image Inspirer. */
 function renderPromptBoardVisual() {
   return `<div class="product-spotlight-board" aria-hidden="true">
@@ -83,6 +90,7 @@ function renderSpotlightVisual(visual = 'tape') {
   if (visual === 'engineering-pipeline') return renderEngineeringPipelineVisual()
   if (visual === 'notch-hover') return renderNotchHoverVisual()
   if (visual === 'prompt-board') return renderPromptBoardVisual()
+  if (visual === 'constellation') return renderConstellationVisual()
   return renderTapeVisual()
 }
 

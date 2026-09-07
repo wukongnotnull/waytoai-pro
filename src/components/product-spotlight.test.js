@@ -101,6 +101,21 @@ describe('renderProductSpotlight', () => {
     expect(html).not.toContain('product-spotlight-pipeline')
   })
 
+  it('renders a constellation visual for NiukX', () => {
+    const html = renderProductSpotlight({
+      href: '/niukx',
+      kicker: '新品',
+      title: 'NiukX',
+      description: '连接 1000 位牛人',
+      cta: '了解NiukX →',
+      visual: 'constellation',
+    })
+    expect(html).toContain('product-spotlight-constellation')
+    expect(html).toContain('href="/niukx"')
+    expect(html).not.toContain('chronobee-spotlight-tape')
+    expect(html).not.toContain('product-spotlight-board')
+  })
+
   it('tags the spotlight link with data-umami-event', () => {
     const html = renderProductSpotlight({
       href: '/qnoto/',

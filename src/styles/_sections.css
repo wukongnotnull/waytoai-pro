@@ -173,6 +173,10 @@
     --nav-product-tone: var(--tape-kraft);
 }
 
+.navbar .nav-product-item[data-tone="niukx"] {
+    --nav-product-tone: var(--accent);
+}
+
 /* 左侧色条：默认收窄，hover/focus 铺开 */
 .navbar .nav-product-item::before {
     content: "";

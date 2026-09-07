@@ -2,7 +2,7 @@ export const home = {
   meta: {
     title: 'WayToAI — AI learning and products for fans | by WuKongNotNull',
     description:
-      'Fan-focused AI learning and membership from WuKongNotNull, plus Qnoto, Chrono Bee, Vole, Wukong Code, and Image Inspirer',
+      'Fan-focused AI learning and membership from WuKongNotNull, plus Qnoto, Chrono Bee, Vole, Wukong Code, Image Inspirer, and NiukX',
   },
   brand: 'WayToAI',
   nav: [
@@ -40,6 +40,12 @@ export const home = {
           label: 'Image Inspirer',
           description: '1,538 image-prompt cases',
           tone: 'inspirer',
+        },
+        {
+          path: '/niukx/',
+          label: 'NiukX',
+          description: 'Let everyone have their own social network',
+          tone: 'niukx',
         },
       ],
     },
@@ -160,6 +166,14 @@ export const home = {
         cta: 'Learn about Image Inspirer →',
         path: '/image-inspirer/',
         visual: 'prompt-board',
+      },
+      {
+        kicker: 'New',
+        title: 'NiukX',
+        description: 'Connecting 1,000 capable people is the aim. Join the community, or run your own network.',
+        cta: 'See NiukX →',
+        path: '/niukx/',
+        visual: 'constellation',
       },
     ],
     items: [

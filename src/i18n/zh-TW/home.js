@@ -2,7 +2,7 @@ export const home = {
   meta: {
     title: 'AI之道｜悟空非空也粉絲專享的AI學習與產品',
     description:
-      '悟空非空也出品：AI學習與會員服務，以及Qnoto、Chrono Bee、Vole、Wukong Code與靈感繪',
+      '悟空非空也出品：AI學習與會員服務，以及Qnoto、Chrono Bee、Vole、Wukong Code、靈感繪與NiukX',
   },
   brand: 'AI之道',
   nav: [
@@ -40,6 +40,12 @@ export const home = {
           label: '靈感繪',
           description: '1538個圖片提示詞案例',
           tone: 'inspirer',
+        },
+        {
+          path: '/niukx/',
+          label: 'NiukX',
+          description: '讓每個人擁有自己的社交網路',
+          tone: 'niukx',
         },
       ],
     },
@@ -158,6 +164,14 @@ export const home = {
         cta: '了解靈感繪 →',
         path: '/image-inspirer/',
         visual: 'prompt-board',
+      },
+      {
+        kicker: '新品',
+        title: 'NiukX',
+        description: '連接 1000 位牛人是願景。進入社群，或自己跑一份社交網路。',
+        cta: '了解NiukX →',
+        path: '/niukx/',
+        visual: 'constellation',
       },
     ],
     items: [

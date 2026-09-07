@@ -7,7 +7,7 @@ import { home as tw } from './zh-TW/home.js'
 import { home as en } from './en/home.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
-const PRODUCTS = ['Qnoto', 'Chrono Bee', 'Vole', 'Wukong Code', '灵感绘']
+const PRODUCTS = ['Qnoto', 'Chrono Bee', 'Vole', 'Wukong Code', '灵感绘', 'NiukX']
 
 const HYPE = /全网最强|全网最牛|全網最強|全網最牛/
 
@@ -29,15 +29,15 @@ describe('home meta', () => {
   it('locks titles that name every shipped product and drop hype', () => {
     expect(zh.meta.title).toBe('AI之道｜悟空非空也粉丝专享的AI学习与产品')
     expect(zh.meta.description).toBe(
-      '悟空非空也出品：AI学习与会员服务，以及Qnoto、Chrono Bee、Vole、Wukong Code与灵感绘'
+      '悟空非空也出品：AI学习与会员服务，以及Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘与NiukX'
     )
     expect(tw.meta.title).toBe('AI之道｜悟空非空也粉絲專享的AI學習與產品')
     expect(tw.meta.description).toBe(
-      '悟空非空也出品：AI學習與會員服務，以及Qnoto、Chrono Bee、Vole、Wukong Code與靈感繪'
+      '悟空非空也出品：AI學習與會員服務，以及Qnoto、Chrono Bee、Vole、Wukong Code、靈感繪與NiukX'
     )
     expect(en.meta.title).toBe('WayToAI — AI learning and products for fans | by WuKongNotNull')
     expect(en.meta.description).toBe(
-      'Fan-focused AI learning and membership from WuKongNotNull, plus Qnoto, Chrono Bee, Vole, Wukong Code, and Image Inspirer'
+      'Fan-focused AI learning and membership from WuKongNotNull, plus Qnoto, Chrono Bee, Vole, Wukong Code, Image Inspirer, and NiukX'
     )
   })
 
@@ -61,6 +61,9 @@ describe('home meta', () => {
       'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=17fu40ee-44f2-4bf1-bddd-cc76cce37296'
     expect(zh.nav[2].children.map((c) => c.path)).toContain('/image-inspirer/')
     expect(zh.products.spotlights.map((s) => s.path)).toContain('/image-inspirer/')
+    expect(zh.nav[2].children.map((c) => c.path)).toContain('/niukx/')
+    expect(zh.products.spotlights.map((s) => s.path)).toContain('/niukx/')
+    expect(zh.nav[2].children.find((c) => c.path === '/niukx/').tone).toBe('niukx')
     expect(zh.products.items[0].href).toBe(wiki)
     expect(tw.products.items[0].href).toBe(wiki)
     expect(en.products.items[0].href).toBe(wiki)
