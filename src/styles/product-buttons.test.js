@@ -12,6 +12,7 @@ const landingFiles = [
   'vole-landing.css',
   'wukong-code-landing.css',
   'image-inspirer-landing.css',
+  'niukx-landing.css',
 ]
 
 const retiredButtonSelectors =

@@ -1,2 +1,368 @@
-/* NiukX landing skin — filled in Task 4 */
-body.nx-landing { --shell: var(--shell-landing); }
+/* NiukX — constellation masthead on the paper product landing */
+
+body.nx-landing {
+  --shell: var(--shell-landing);
+  color: var(--text);
+  background-color: var(--background);
+}
+
+body.nx-landing .doc-brand {
+  font-size: var(--fs-display-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-tight);
+  color: var(--text);
+}
+
+body.nx-landing .doc-product {
+  color: var(--text-muted);
+}
+
+.nx-hero {
+  box-sizing: border-box;
+  padding: var(--space-9) 0 var(--space-10);
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.nx-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.nx-hero-eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+}
+
+.nx-hero h1 {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-sans);
+  font-size: var(--fs-display-l);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.nx-hero-lead,
+.nx-lede,
+.nx-pain ol p,
+.nx-capability-list p,
+.nx-paths p,
+.nx-howto p,
+.nx-trust li,
+.nx-install-hint {
+  font-family: var(--font-serif);
+  text-wrap: pretty;
+}
+
+.nx-hero-lead {
+  max-width: 36em;
+  margin: 0;
+  font-size: var(--fs-para-m);
+  line-height: var(--lh-normal);
+  color: var(--text);
+}
+
+.nx-hero-trust {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  line-height: var(--lh-normal);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.nx-constellation {
+  display: block;
+  max-width: min(36rem, 100%);
+  height: auto;
+  margin-inline: auto;
+}
+
+.theme-dark .nx-constellation {
+  opacity: 0.35;
+}
+
+.nx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: center;
+}
+
+.nx-hero-copy .nx-actions,
+.nx-close .nx-actions {
+  margin-top: var(--space-1);
+}
+
+.nx-section,
+.nx-install {
+  padding: var(--section-sm) 0;
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.nx-section h2,
+.nx-install h2,
+.nx-close h2 {
+  margin: 0 0 var(--space-3);
+  max-width: none;
+  font-family: var(--font-sans);
+  font-size: var(--fs-display-m);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.nx-section h3 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-display-xs);
+  line-height: var(--lh-snug);
+}
+
+.nx-lede {
+  margin: 0 0 var(--space-6);
+  max-width: 40em;
+  font-size: var(--fs-para-s);
+  line-height: var(--lh-loose);
+  color: var(--text);
+}
+
+.nx-pain {
+  background: var(--surface);
+}
+
+.nx-pain ol,
+.nx-capability-list,
+.nx-howto ol,
+.nx-trust ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nx-pain ol li {
+  padding: var(--space-4) 0;
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.nx-pain ol li:last-child {
+  border-bottom: 0;
+}
+
+.nx-pain ol span,
+.nx-capability-number,
+.nx-howto ol span {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+}
+
+.nx-pain ol p,
+.nx-capability-list p,
+.nx-howto p {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-para-s);
+  line-height: var(--lh-loose);
+  color: var(--text);
+}
+
+.nx-capability-layout {
+  display: flex;
+  align-items: start;
+  gap: var(--space-6);
+}
+
+.nx-capability-layout > :first-child {
+  flex: 0 0 16rem;
+}
+
+.nx-capability-list {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nx-capability-list li {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.nx-capability-list li:first-child {
+  padding-top: 0;
+}
+
+.nx-capability-list li:last-child {
+  border-bottom: 0;
+}
+
+.nx-paths article {
+  padding: var(--space-4);
+  border-inline-start: var(--border-w) solid var(--border);
+}
+
+.nx-paths article:first-child {
+  border-inline-start: 0;
+  padding-inline-start: 0;
+}
+
+.nx-howto-note {
+  margin: var(--space-5) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.nx-code {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-4);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-s);
+  line-height: var(--lh-normal);
+  background: var(--card-faded);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.nx-install .nx-actions {
+  justify-content: flex-start;
+}
+
+.nx-install-hint {
+  margin: var(--space-4) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-para-xs);
+  line-height: var(--lh-loose);
+}
+
+.nx-install-hint a {
+  color: var(--text);
+}
+
+.nx-trust li {
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-w) solid var(--border);
+  font-size: var(--fs-para-s);
+  line-height: var(--lh-loose);
+}
+
+.nx-trust li:last-child {
+  border-bottom: 0;
+}
+
+.nx-faq .ds-faq {
+  margin-top: var(--space-6);
+}
+
+.nx-close.theme-dark {
+  padding: var(--section-sm) 0;
+  color: var(--text);
+  background: var(--background);
+}
+
+.nx-close .nx-actions {
+  justify-content: flex-start;
+}
+
+.nx-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-top: 0;
+  padding: var(--space-4) 0 var(--space-6);
+  border-top: var(--border-w) solid var(--border);
+}
+
+.nx-footer a {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-detail-s);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+}
+
+.nx-footer a:hover,
+.nx-footer a:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.nx-footer p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@media (max-width: 760px) {
+  .nx-hero {
+    padding: var(--space-8) 0 var(--space-9);
+  }
+
+  .nx-hero-copy .nx-actions,
+  .nx-install .nx-actions,
+  .nx-close .nx-actions {
+    flex-wrap: wrap;
+  }
+
+  .nx-capability-layout {
+    display: block;
+  }
+
+  .nx-capability-layout > :first-child {
+    flex: none;
+  }
+
+  .nx-capability-list {
+    margin-top: var(--space-6);
+  }
+
+  .nx-paths article {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    border-top: var(--border-w) solid var(--border);
+  }
+
+  .nx-paths article:first-child {
+    border-top: 0;
+  }
+
+  .nx-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.nx-landing *,
+  body.nx-landing *::before,
+  body.nx-landing *::after {
+    animation: none;
+    transition: none;
+  }
+}

@@ -17,6 +17,7 @@ const pageColumnSkins = [
   'vole-landing.css',
   'wukong-code-landing.css',
   'image-inspirer-landing.css',
+  'niukx-landing.css',
 ]
 
 describe.each(pageColumnSkins)('%s page columns', (skin) => {
