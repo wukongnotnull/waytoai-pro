@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { getNiukxMessages } from '../../i18n/get-niukx-messages.js'
 import { buildNiukxLanding } from './build-landing.js'
@@ -94,5 +96,9 @@ describe('buildNiukxLanding', () => {
     expect(en).toContain('Back to WayToAI')
     expect(tw).toContain('href="/zh-TW/niukx"')
     expect(tw).toContain('連接 1000 位牛人')
+  })
+
+  it('ships a standalone constellation raster', () => {
+    expect(existsSync(resolve(process.cwd(), 'public/images/niukx/constellation.png'))).toBe(true)
   })
 })
