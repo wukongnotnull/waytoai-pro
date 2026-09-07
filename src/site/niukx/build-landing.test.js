@@ -19,8 +19,8 @@ describe('getNiukxMessages', () => {
     const tw = getNiukxMessages('zh-TW').niukxLanding
     const en = getNiukxMessages('en').niukxLanding
 
-    expect(zh.hero.title).toBe('连接 1000 位牛人')
-    expect(tw.hero.title).toBe('連接 1000 位牛人')
+    expect(zh.hero.title).toBe('连接1000位牛人')
+    expect(tw.hero.title).toBe('連接1000位牛人')
     expect(en.hero.title).toBe('Connect 1,000 capable people')
     expect(zh.hero.lead).toBe('让每个人拥有自己的社交网络')
     expect(zh.pain.items).toHaveLength(3)
@@ -43,7 +43,7 @@ describe('getNiukxMessages', () => {
 
   it('falls back to zh-CN for an unknown locale', () => {
     const { niukxLanding } = getNiukxMessages('fr')
-    expect(niukxLanding.hero.title).toBe('连接 1000 位牛人')
+    expect(niukxLanding.hero.title).toBe('连接1000位牛人')
   })
 })
 
@@ -53,7 +53,7 @@ describe('buildNiukxLanding', () => {
     expect(html).toContain('lang="zh-CN"')
     expect(html).toContain('class="ds-product nx-landing theme-light"')
     expect(html.match(/<h1>/g)).toHaveLength(1)
-    expect(html).toContain('<h1>连接 1000 位牛人</h1>')
+    expect(html).toContain('<h1>连接1000位牛人</h1>')
     expect(html).toContain('让每个人拥有自己的社交网络')
     expect(html).toContain('SELF-HOSTED SOCIAL')
     expect(html).toContain('id="install"')
@@ -89,6 +89,15 @@ describe('buildNiukxLanding', () => {
     expect((html.match(/<h1>/g) || []).length).toBe(1)
   })
 
+  it('places the trust line above the constellation', () => {
+    const html = buildNiukxLanding('zh-CN')
+    const trust = html.indexOf('class="nx-hero-trust"')
+    const constellation = html.indexOf('class="nx-constellation"')
+    expect(trust).toBeGreaterThan(-1)
+    expect(constellation).toBeGreaterThan(-1)
+    expect(trust).toBeLessThan(constellation)
+  })
+
   it('renders locale-prefixed product links', () => {
     const en = buildNiukxLanding('en')
     const tw = buildNiukxLanding('zh-TW')
@@ -96,7 +105,7 @@ describe('buildNiukxLanding', () => {
     expect(en).toContain('Connect 1,000 capable people')
     expect(en).toContain('Back to WayToAI')
     expect(tw).toContain('href="/zh-TW/niukx"')
-    expect(tw).toContain('連接 1000 位牛人')
+    expect(tw).toContain('連接1000位牛人')
   })
 
   it('ships a standalone constellation raster', () => {

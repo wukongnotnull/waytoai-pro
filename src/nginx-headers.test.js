@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { buildChronoBeeLanding } from './site/chronobee/build-landing.js'
 import { buildImageInspirerLanding } from './site/image-inspirer/build-landing.js'
+import { buildNiukxLanding } from './site/niukx/build-landing.js'
 import { buildQnotoLanding } from './site/qnoto/build-landing.js'
 import { buildVoleLanding } from './site/vole/build-landing.js'
 import { ANALYTICS_ORIGIN } from './site/analytics.js'
@@ -205,6 +206,7 @@ describe('measured page markup stays compatible with the CSP we can ship', () =>
     home: read('src/pages/index.astro'),
     designSystem: read('src/pages/design-system.html.astro'),
     imageInspirer: buildImageInspirerLanding('zh-CN'),
+    niukx: buildNiukxLanding('zh-CN'),
     vole: buildVoleLanding('zh-CN'),
     chronobee: buildChronoBeeLanding('zh-CN'),
     qnoto: buildQnotoLanding('zh-CN'),
@@ -255,7 +257,7 @@ describe('measured page markup stays compatible with the CSP we can ship', () =>
   })
 
   it('still uses inline executable scripts and style attributes', () => {
-    const inlinePages = ['imageInspirer', 'vole', 'chronobee', 'qnoto', 'wukongCode']
+    const inlinePages = ['imageInspirer', 'niukx', 'vole', 'chronobee', 'qnoto', 'wukongCode']
     for (const name of inlinePages) {
       const inline = executableScripts(pages[name]).filter(
         (match) => !/\bsrc=/.test(match[1]) && match[2].trim().length > 0,
@@ -264,7 +266,7 @@ describe('measured page markup stays compatible with the CSP we can ship', () =>
     }
     expect(read('src/site/home-client.js')).not.toMatch(/<script(?![^>]*src=)[^>]*>/)
     expect(read('src/pages/index.astro')).not.toContain('bootstrap.bundle.min.js')
-    expect(buildImageInspirerLanding('zh-CN') + buildVoleLanding('zh-CN')).toContain(
+    expect(buildNiukxLanding('zh-CN') + buildVoleLanding('zh-CN')).toContain(
       'navigator.clipboard',
     )
     expect(read('src/components/footer.js')).toContain('class="u-mt-3"')

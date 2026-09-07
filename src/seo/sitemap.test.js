@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { listIndexableEntries, toSitemapXml } from './sitemap.js'
 
 describe('sitemap', () => {
-  it('lists 24 indexable URLs', () => {
+  it('lists 27 indexable URLs', () => {
     const entries = listIndexableEntries()
-    expect(entries).toHaveLength(24)
+    expect(entries).toHaveLength(27)
     expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/')
     expect(entries.map((e) => e.url)).not.toContain('https://waytoai.cn/privacy')
     expect(entries.map((e) => e.url)).not.toContain('https://waytoai.cn/en/privacy')
@@ -23,6 +23,9 @@ describe('sitemap', () => {
     expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/image-inspirer')
     expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/en/image-inspirer')
     expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/zh-TW/image-inspirer')
+    expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/niukx')
+    expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/en/niukx')
+    expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/zh-TW/niukx')
     expect(entries.map((e) => e.url)).not.toContain('https://waytoai.cn/design-system.html')
   })
 
@@ -48,7 +51,7 @@ describe('sitemap', () => {
   })
 
   it('emits no lastmod at all', () => {
-    // A build-time `new Date()` claimed all 24 URLs changed today, every build.
+    // A build-time `new Date()` claimed all 27 URLs changed today, every build.
     // Absent beats wrong; see the note in sitemap.js for why the git-derived
     // alternative does not survive CI's shallow checkout.
     const xml = toSitemapXml()

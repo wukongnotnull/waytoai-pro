@@ -142,8 +142,8 @@ export function renderNiukxBody(locale = DEFAULT_LOCALE) {
             ${communityLink(t, 'btn btn-lg btn-primary', t.actions.enter)}
             ${hostLink('btn btn-lg btn-outline-light', t.actions.selfHost)}
           </div>
-          <img class="nx-constellation" src="/images/niukx/constellation.png" alt="" aria-hidden="true">
           <p class="nx-hero-trust">${escapeHtml(t.hero.trust)}</p>
+          <img class="nx-constellation" src="/images/niukx/constellation.png" alt="" aria-hidden="true">
         </div>
       </div>
     </section>

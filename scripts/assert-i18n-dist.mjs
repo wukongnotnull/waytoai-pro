@@ -42,6 +42,9 @@ const sitemapLocs = [
   'https://waytoai.cn/image-inspirer',
   'https://waytoai.cn/zh-TW/image-inspirer',
   'https://waytoai.cn/en/image-inspirer',
+  'https://waytoai.cn/niukx',
+  'https://waytoai.cn/zh-TW/niukx',
+  'https://waytoai.cn/en/niukx',
 ]
 
 const checks = [
@@ -148,6 +151,32 @@ const checks = [
     include: [
       '看得見、學得會、改得了',
       'og:url" content="https://waytoai.cn/zh-TW/image-inspirer"',
+    ],
+  },
+  { file: 'niukx/index.html', exclude: ['href="/privacy"'] },
+  {
+    file: 'niukx/index.html',
+    include: [
+      '连接1000位牛人',
+      'id="install"',
+      'wukongnotnull/sns:latest',
+      'niukx.waytoai.cn',
+      'FAQPage',
+      'og:url" content="https://waytoai.cn/niukx"',
+    ],
+  },
+  {
+    file: 'en/niukx/index.html',
+    include: [
+      'Connect 1,000 capable people',
+      'og:url" content="https://waytoai.cn/en/niukx"',
+    ],
+  },
+  {
+    file: 'zh-TW/niukx/index.html',
+    include: [
+      '連接1000位牛人',
+      'og:url" content="https://waytoai.cn/zh-TW/niukx"',
     ],
   },
   {

@@ -1,7 +1,7 @@
 export const niukxLanding = {
   meta: {
     title: 'NiukX — 讓每個人擁有自己的社交網路',
-    description: '連接 1000 位牛人是願景。進入社群，或用 Docker 在自己的機器上跑起一份社交網路。',
+    description: '連接1000位牛人是願景。進入社群，或用Docker在自己的機器上跑起一份社交網路。',
   },
   brandHomeLabel: 'AI之道',
   productLabel: 'NiukX',
@@ -11,7 +11,7 @@ export const niukxLanding = {
     goInstall: '去安裝',
     copyCommand: '複製命令',
     copied: '已複製',
-    openGithub: '打開 GitHub',
+    openGithub: '打開GitHub',
     openDockerHub: 'Docker Hub',
   },
   links: {
@@ -30,7 +30,7 @@ export const niukxLanding = {
   wukongnotnull/sns:latest`,
   hero: {
     eyebrow: 'SELF-HOSTED SOCIAL',
-    title: '連接 1000 位牛人',
+    title: '連接1000位牛人',
     lead: '讓每個人擁有自己的社交網路',
     trust: 'Docker · 2核4G · 資料在你的機器上',
     constellationAlt: '',
@@ -68,23 +68,23 @@ export const niukxLanding = {
   howto: {
     kicker: '用法',
     title: '三步，把社群跑在自己的機器上',
-    note: 'Docker 20+，2 核 / 4GB / 20GB，放行 80。',
+    note: 'Docker 20+，2核 / 4GB / 20GB，放行80。',
     steps: [
-      { strong: '跑起來', text: '執行安裝區的 docker run。' },
-      { strong: '拿帳號', text: 'docker logs sns 裡找「自託管初始帳號」，或讀 /data/initial-admin.txt。會有 admin 與 super_admin。' },
-      { strong: '打開', text: '前台 http://<公網IP>/ ，後台 http://<公網IP>/admin/ 。首次約 1–2 分鐘。' },
+      { strong: '跑起來', text: '執行安裝區的docker run。' },
+      { strong: '拿帳號', text: 'docker logs sns裡找「自託管初始帳號」，或讀/data/initial-admin.txt。會有admin與super_admin。' },
+      { strong: '打開', text: '前台http://<公網IP>/ ，後台http://<公網IP>/admin/ 。首次約1–2分鐘。' },
     ],
   },
   install: {
     kicker: '安裝',
     title: '一條命令，跑起你的網路',
-    hint: '更完整的環境變數、升級與備份見 Docker Hub。檢查更新走公開 latest.json。',
+    hint: '更完整的環境變數、升級與備份見Docker Hub。檢查更新走公開latest.json。',
   },
   trust: {
     kicker: '信任',
     title: '資料在你的機器上',
     items: [
-      '自託管寫進你掛的 Docker 卷。',
+      '自託管寫進你掛的Docker卷。',
       '官網社群與自託管實例分開，互不冒充。',
       '更新清單公開可查。本頁不編造授權或付費套餐。',
     ],
@@ -93,13 +93,13 @@ export const niukxLanding = {
     kicker: 'FAQ',
     title: '常見問題',
     items: [
-      { q: '必須自己有伺服器嗎？', a: '進入社群不用。自託管需要一台能跑 Docker 的機器：20+，2 核 / 4GB / 20GB，放行 80。' },
-      { q: '「1000 位牛人」是現在的人數嗎？', a: '不是。那是願景，不是統計。' },
-      { q: '資料在哪裡？', a: '自託管在你掛載的卷裡。進入社群則使用 niukx.waytoai.cn 上的官方實例。' },
-      { q: '初始帳號怎麼拿？', a: '看 docker logs sns 或容器內 /data/initial-admin.txt。' },
-      { q: '怎麼升級？', a: '按 Docker Hub 與公開 latest.json 換鏡像。頁面不承諾無人值守升級。' },
+      { q: '必須自己有伺服器嗎？', a: '進入社群不用。自託管需要一台能跑Docker的機器：20+，2核 / 4GB / 20GB，放行80。' },
+      { q: '「1000位牛人」是現在的人數嗎？', a: '不是。那是願景，不是統計。' },
+      { q: '資料在哪裡？', a: '自託管在你掛載的卷裡。進入社群則使用niukx.waytoai.cn上的官方實例。' },
+      { q: '初始帳號怎麼拿？', a: '看docker logs sns或容器內/data/initial-admin.txt。' },
+      { q: '怎麼升級？', a: '按Docker Hub與公開latest.json換鏡像。頁面不承諾無人值守升級。' },
       { q: '和微信群有什麼不同？', a: '你擁有實例和資料，規則在你這邊。' },
-      { q: '收費嗎？', a: '公開安裝路徑按倉庫說明使用。本頁不承諾商業 SLA、不編造價格。' },
+      { q: '收費嗎？', a: '公開安裝路徑按倉庫說明使用。本頁不承諾商業SLA、不編造價格。' },
     ],
   },
   close: {
