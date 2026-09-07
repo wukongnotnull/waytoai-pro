@@ -73,6 +73,7 @@ describe('buildNiukxLanding', () => {
     expect(html).toContain('<details>')
     expect(html).toContain('SocialNetworkingApplication')
     expect(html).toContain('FAQPage')
+    expect(html).toContain('property="og:image" content="https://waytoai.cn/og/niukx.png"')
     expect(html).toContain('data-umami-event="cta-community-niukx"')
     expect(html).toContain('data-umami-event="cta-install-niukx"')
     expect(html).toContain('data-umami-event="cta-github-niukx"')

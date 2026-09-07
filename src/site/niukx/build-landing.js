@@ -4,6 +4,7 @@ import { getNiukxMessages } from '../../i18n/get-niukx-messages.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
 import { buildFaqPageLd, buildSoftwareApplicationLd } from '../../seo/json-ld.js'
+import { ogImageUrl } from '../../seo/og-image.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderDocument } from '../document.js'
 import { renderNiukxFooter, renderNiukxTopbar } from './chrome.js'
@@ -98,6 +99,7 @@ export function niukxSeo(locale = DEFAULT_LOCALE) {
     path,
     title: t.meta.title,
     description: t.meta.description,
+    ogImage: ogImageUrl('niukx'),
     jsonLd: [
       buildSoftwareApplicationLd({
         locale,

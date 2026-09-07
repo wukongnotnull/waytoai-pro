@@ -89,6 +89,66 @@ function galleryCard(x, y, size) {
   ${tiles}`
 }
 
+/** Paper constellation: ink nodes, terracotta edges, no wordmark. */
+function constellationCard(x, y, size) {
+  const nodes = [
+    [0.18, 0.28, 9],
+    [0.38, 0.2, 7],
+    [0.58, 0.3, 11],
+    [0.78, 0.24, 7],
+    [0.26, 0.52, 6],
+    [0.48, 0.48, 10],
+    [0.7, 0.56, 8],
+    [0.36, 0.74, 6],
+    [0.6, 0.76, 7],
+  ]
+  const edges = [
+    [0, 1],
+    [1, 2],
+    [2, 3],
+    [0, 4],
+    [1, 5],
+    [2, 5],
+    [2, 6],
+    [4, 5],
+    [5, 6],
+    [4, 7],
+    [5, 8],
+    [6, 8],
+    [7, 8],
+  ]
+  const point = ([fx, fy]) => [x + fx * size, y + fy * size]
+  const lines = edges
+    .map(([a, b]) => {
+      const [x1, y1] = point(nodes[a])
+      const [x2, y2] = point(nodes[b])
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ACCENT}" stroke-width="2"/>`
+    })
+    .join('\n  ')
+  const dots = nodes
+    .map(([fx, fy, r]) => {
+      const [cx, cy] = point([fx, fy])
+      return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${INK}"/>`
+    })
+    .join('\n  ')
+  const dust = [
+    [0.14, 0.42],
+    [0.86, 0.4],
+    [0.2, 0.82],
+    [0.82, 0.7],
+    [0.5, 0.16],
+  ]
+    .map(([fx, fy]) => {
+      const [cx, cy] = point([fx, fy])
+      return `<circle cx="${cx}" cy="${cy}" r="3" fill="${INK}"/>`
+    })
+    .join('\n  ')
+  return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="20" fill="${CARD}" stroke="${RULE}" stroke-width="2"/>
+  ${lines}
+  ${dots}
+  ${dust}`
+}
+
 /** A rounded-card motif for the one product with no artwork of its own. */
 function terminalCard(x, y, size) {
   const lines = ['discover', 'design', 'tdd', 'review', 'verify']
@@ -126,17 +186,33 @@ function cardSvg(card, artHref) {
   const art =
     card.motif === 'gallery'
       ? galleryCard(90, 115, 400)
-      : card.motif
-        ? terminalCard(90, 115, 400)
-        : `<image href="${artHref}" x="${card.artX ?? 90}" y="${card.artY ?? 115}" width="${card.artSize}" height="${card.artSize}" preserveAspectRatio="xMidYMid meet"/>`
+      : card.motif === 'constellation'
+        ? constellationCard(90, 115, 400)
+        : card.motif
+          ? terminalCard(90, 115, 400)
+          : `<image href="${artHref}" x="${card.artX ?? 90}" y="${card.artY ?? 115}" width="${card.artSize}" height="${card.artSize}" preserveAspectRatio="xMidYMid meet"/>`
+
+  const subSize = card.subSize ?? 44
+  const wrapAt = card.subtitle.lastIndexOf(' ', 32)
+  const subLines =
+    card.subtitle.length > 36 && wrapAt > 12
+      ? [card.subtitle.slice(0, wrapAt), card.subtitle.slice(wrapAt + 1)]
+      : [card.subtitle]
+  const subtitleMarkup = subLines
+    .map(
+      (line, i) =>
+        `<text x="${TEXT_X}" y="${subY + i * (subSize + 8)}" font-family="${SANS}" font-weight="700" font-size="${subSize}" fill="${INK}">${esc(line)}</text>`
+    )
+    .join('\n  ')
+  const stackedMetaY = subLines.length > 1 ? metaY + 28 : metaY
 
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <rect width="${W}" height="${H}" fill="${PAPER}"/>
   ${art}
   <text x="${TEXT_X}" y="152" font-family="${SANS}" font-weight="700" font-size="34" letter-spacing="4" fill="${ACCENT}">${esc(card.eyebrow)}</text>
   ${titleMarkup(card.title, titleSize, titleTop)}
-  <text x="${TEXT_X}" y="${subY}" font-family="${SANS}" font-weight="700" font-size="${card.subSize ?? 44}" fill="${INK}">${esc(card.subtitle)}</text>
-  <text x="${TEXT_X}" y="${metaY}" font-family="${SANS}" font-size="30" fill="${MUTED}">${esc(card.meta)}</text>
+  ${subtitleMarkup}
+  <text x="${TEXT_X}" y="${stackedMetaY}" font-family="${SANS}" font-size="30" fill="${MUTED}">${esc(card.meta)}</text>
   <line x1="${TEXT_X}" y1="546" x2="${TEXT_RIGHT}" y2="546" stroke="${RULE}" stroke-width="2"/>
   <text x="${TEXT_X}" y="586" font-family="${MONO}" font-size="26" letter-spacing="2" fill="${MUTED}">waytoai.cn</text>
 </svg>`
@@ -152,7 +228,7 @@ const CARDS = [
     title: [{ text: 'AI之道' }],
     subtitle: 'AI learning, tools, membership',
     subSize: 40,
-    meta: 'Chrono Bee · Vole · Qnoto · Wukong Code',
+    meta: 'Chrono Bee · Vole · Qnoto · Wukong Code · NiukX',
   },
   {
     file: 'chronobee.png',
@@ -203,6 +279,15 @@ const CARDS = [
     subtitle: 'See it. Learn it. Adapt it.',
     subSize: 38,
     meta: '1538 cases · 13 categories · GPT-Image2',
+  },
+  {
+    file: 'niukx.png',
+    motif: 'constellation',
+    eyebrow: 'SELF-HOSTED SOCIAL',
+    title: [{ text: 'NiukX' }],
+    subtitle: 'Let everyone have their own social network',
+    subSize: 30,
+    meta: 'Join the community · or run Docker',
   },
 ]
 
