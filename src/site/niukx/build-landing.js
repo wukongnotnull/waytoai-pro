@@ -87,7 +87,7 @@ function renderFaq(items) {
 
 function renderInstallHint(hint, links) {
   const docker = `<a href="${escapeAttr(links.dockerHub)}" rel="noopener noreferrer" target="_blank">Docker Hub</a>`
-  const latest = `<a href="${escapeAttr(links.latestJson)}">latest.json</a>`
+  const latest = `<a href="${escapeAttr(links.latestJson)}" rel="noopener noreferrer" target="_blank">latest.json</a>`
   return escapeHtml(hint).replaceAll('Docker Hub', docker).replaceAll('latest.json', latest)
 }
 
@@ -143,7 +143,7 @@ export function renderNiukxBody(locale = DEFAULT_LOCALE) {
             ${hostLink('btn btn-lg btn-outline-light', t.actions.selfHost)}
           </div>
           <p class="nx-hero-trust">${escapeHtml(t.hero.trust)}</p>
-          <img class="nx-constellation" src="/images/niukx/constellation.png" alt="" aria-hidden="true">
+          <img class="nx-constellation" src="/images/niukx/constellation.png" width="1106" height="348" alt="" aria-hidden="true">
         </div>
       </div>
     </section>

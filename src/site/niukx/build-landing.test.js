@@ -64,9 +64,14 @@ describe('buildNiukxLanding', () => {
     expect(html).toContain('github.com/wukongnotnull/NiukX')
     expect(html).toContain('hub.docker.com/r/wukongnotnull/sns')
     expect(html).toContain('raw.githubusercontent.com/wukongnotnull/NiukX/main/latest.json')
+    expect(html).toMatch(
+      /<a href="https:\/\/raw\.githubusercontent\.com\/wukongnotnull\/NiukX\/main\/latest\.json" rel="noopener noreferrer" target="_blank">latest\.json<\/a>/
+    )
     expect(html).toContain('data-copy="')
     expect(html).toContain('wukongnotnull/sns:latest')
     expect(html).toContain('src="/images/niukx/constellation.png"')
+    expect(html).toContain('width="1106"')
+    expect(html).toContain('height="348"')
     expect(html).toContain('alt=""')
     expect(html).toContain('aria-hidden="true"')
     expect(html).toContain('class="ds-faq"')

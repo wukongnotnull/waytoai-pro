@@ -21,6 +21,11 @@ describe('NiukX landing CSS', () => {
     expect(declarations.every((value) => /^var\(--font-(sans|serif|mono)\)$/.test(value))).toBe(true)
   })
 
+  it('keeps pain separators consistent in desktop 3-up', () => {
+    expect(css).toMatch(/@media\s*\(min-width:\s*768px\)\s*\{[^}]*\.nx-pain ol li\s*\{[^}]*border-top:/s)
+    expect(css).toMatch(/\.nx-pain ol li:last-child\s*\{[^}]*border-bottom:\s*0/s)
+  })
+
   it('defines centered hero, capability track, install overflow, and reduced motion', () => {
     expect(css).toContain('--shell: var(--shell-landing)')
     expect(css).toMatch(/\.nx-hero-copy\s*\{[^}]*text-align:\s*center/s)

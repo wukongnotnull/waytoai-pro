@@ -166,6 +166,14 @@ body.nx-landing .doc-product {
   border-bottom: 0;
 }
 
+@media (min-width: 768px) {
+  .nx-pain ol li {
+    border-bottom: 0;
+    border-top: var(--border-w) solid var(--border);
+    padding-top: var(--space-4);
+  }
+}
+
 .nx-pain ol span,
 .nx-capability-number,
 .nx-howto ol span {
