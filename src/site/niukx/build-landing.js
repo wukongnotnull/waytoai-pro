@@ -36,9 +36,11 @@ function renderPain(items) {
   return items
     .map(
       (item, index) => `<li class="col-12 col-md-4">
-            <span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
-            <h3>${escapeHtml(item.title)}</h3>
-            <p>${escapeHtml(item.body)}</p>
+            <article class="card-base nx-card">
+              <span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.body)}</p>
+            </article>
           </li>`
     )
     .join('\n          ')
@@ -47,31 +49,27 @@ function renderPain(items) {
 function renderCapabilities(items) {
   return items
     .map(
-      (item, index) => `<li>
-        <span class="nx-capability-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
-        <div>
-          <h3>${escapeHtml(item.title)}</h3>
-          <p>${escapeHtml(item.body)}</p>
-        </div>
-      </li>`
-    )
-    .join('\n')
-}
-
-function renderHowto(steps) {
-  return steps
-    .map(
-      (step, index) => `<li class="col-12 col-md-4">
-            <span aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
-            <strong>${escapeHtml(step.strong)}</strong>
-            <p>${escapeHtml(step.text)}</p>
+      (item, index) => `<li class="col-12 col-md-6 col-lg-4">
+            <article class="card-base nx-card">
+              <span class="nx-capability-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.body)}</p>
+            </article>
           </li>`
     )
     .join('\n          ')
 }
 
 function renderTrust(items) {
-  return items.map((item) => `<li>${escapeHtml(item)}</li>`).join('\n          ')
+  return items
+    .map(
+      (item) => `<li class="col-12 col-md-4">
+            <article class="card-base nx-card">
+              <p>${escapeHtml(item)}</p>
+            </article>
+          </li>`
+    )
+    .join('\n          ')
 }
 
 function renderFaq(items) {
@@ -132,19 +130,28 @@ export function renderNiukxBody(locale = DEFAULT_LOCALE) {
     bodyClass: 'ds-product nx-landing theme-light',
     html: `${topbar}
   <main>
-    <section class="nx-hero" id="top" aria-label="${escapeAttr(t.productLabel)}">
+    <section class="nx-hero" id="top" aria-labelledby="nx-brand">
       <div class="nx-shell ds-shell">
         <div class="nx-hero-copy">
-          <p class="nx-hero-eyebrow">${escapeHtml(t.hero.eyebrow)}</p>
+          <p class="nx-hero-brand" id="nx-brand">${escapeHtml(t.hero.eyebrow)}</p>
           <h1>${escapeHtml(t.hero.title)}</h1>
           <p class="nx-hero-lead">${escapeHtml(t.hero.lead)}</p>
           <div class="nx-actions">
             ${communityLink(t, 'btn btn-lg btn-primary', t.actions.enter)}
             ${hostLink('btn btn-lg btn-outline-light', t.actions.selfHost)}
           </div>
-          <p class="nx-hero-trust">${escapeHtml(t.hero.trust)}</p>
           <img class="nx-constellation" src="/images/niukx/constellation.png" width="1106" height="348" alt="" aria-hidden="true">
         </div>
+      </div>
+    </section>
+
+    <section class="nx-section nx-capabilities" id="capabilities" aria-labelledby="nx-capabilities-title">
+      <div class="nx-shell ds-shell">
+        <p class="nx-kicker ds-kicker">${escapeHtml(t.capabilities.kicker)}</p>
+        <h2 id="nx-capabilities-title">${escapeHtml(t.capabilities.title)}</h2>
+        <ol class="row g-4 list-unstyled nx-card-grid">
+          ${renderCapabilities(t.capabilities.items)}
+        </ol>
       </div>
     </section>
 
@@ -153,51 +160,9 @@ export function renderNiukxBody(locale = DEFAULT_LOCALE) {
         <p class="nx-kicker ds-kicker">${escapeHtml(t.pain.kicker)}</p>
         <h2 id="nx-pain-title">${escapeHtml(t.pain.title)}</h2>
         <p class="nx-lede ds-lede">${escapeHtml(t.pain.lede)}</p>
-        <ol class="row g-4 list-unstyled">
+        <ol class="row g-4 list-unstyled nx-card-grid">
           ${renderPain(t.pain.items)}
         </ol>
-      </div>
-    </section>
-
-    <section class="nx-section nx-capabilities" id="capabilities" aria-labelledby="nx-capabilities-title">
-      <div class="nx-shell ds-shell">
-        <div class="row g-4 nx-capability-layout">
-        <div class="col-12 col-lg-5">
-          <p class="nx-kicker ds-kicker">${escapeHtml(t.capabilities.kicker)}</p>
-          <h2 id="nx-capabilities-title">${escapeHtml(t.capabilities.title)}</h2>
-        </div>
-        <ol class="col-12 col-lg-7 nx-capability-list">${renderCapabilities(t.capabilities.items)}</ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="nx-section nx-paths" id="paths" aria-labelledby="nx-paths-title">
-      <div class="nx-shell ds-shell">
-        <p class="nx-kicker ds-kicker">${escapeHtml(t.paths.kicker)}</p>
-        <h2 id="nx-paths-title">${escapeHtml(t.paths.title)}</h2>
-        <div class="row g-4">
-          <article class="col-12 col-md-6">
-            <h3>${escapeHtml(t.paths.joinTitle)}</h3>
-            <p>${escapeHtml(t.paths.joinBody)}</p>
-            ${communityLink(t, 'btn btn-lg btn-primary', t.actions.enter)}
-          </article>
-          <article class="col-12 col-md-6">
-            <h3>${escapeHtml(t.paths.hostTitle)}</h3>
-            <p>${escapeHtml(t.paths.hostBody)}</p>
-            ${hostLink('btn btn-lg btn-outline-light', t.actions.goInstall)}
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="nx-section nx-howto" id="howto" aria-labelledby="nx-howto-title">
-      <div class="nx-shell ds-shell">
-        <p class="nx-kicker ds-kicker">${escapeHtml(t.howto.kicker)}</p>
-        <h2 id="nx-howto-title">${escapeHtml(t.howto.title)}</h2>
-        <ol class="row g-4 list-unstyled">
-          ${renderHowto(t.howto.steps)}
-        </ol>
-        <p class="nx-howto-note">${escapeHtml(t.howto.note)}</p>
       </div>
     </section>
 
@@ -219,7 +184,7 @@ export function renderNiukxBody(locale = DEFAULT_LOCALE) {
       <div class="nx-shell ds-shell">
         <p class="nx-kicker ds-kicker">${escapeHtml(t.trust.kicker)}</p>
         <h2 id="nx-trust-title">${escapeHtml(t.trust.title)}</h2>
-        <ul>
+        <ul class="row g-4 list-unstyled nx-card-grid">
           ${renderTrust(t.trust.items)}
         </ul>
       </div>

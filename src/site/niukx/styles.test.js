@@ -21,14 +21,40 @@ describe('NiukX landing CSS', () => {
     expect(declarations.every((value) => /^var\(--font-(sans|serif|mono)\)$/.test(value))).toBe(true)
   })
 
-  it('keeps pain separators consistent in desktop 3-up', () => {
-    expect(css).toMatch(/@media\s*\(min-width:\s*768px\)\s*\{[^}]*\.nx-pain ol li\s*\{[^}]*border-top:/s)
-    expect(css).toMatch(/\.nx-pain ol li:last-child\s*\{[^}]*border-bottom:\s*0/s)
+  it('styles paper cards with token fill and border, not separators', () => {
+    expect(css).toMatch(/\.nx-card\s*\{[^}]*background(?:-color)?:\s*var\(--card\)/s)
+    expect(css).toMatch(/\.nx-card\s*\{[^}]*border:\s*var\(--border-w\)\s+solid\s+var\(--border\)/s)
+    expect(css).not.toMatch(/\.nx-pain ol li:last-child\s*\{[^}]*border-bottom:\s*0/s)
+  })
+
+  it('keeps the first screen compact so cards can enter the fold', () => {
+    expect(css).toMatch(/\.nx-hero\s*\{[^}]*padding:\s*var\(--space-7\)\s+0\s+var\(--space-8\)/s)
+    expect(css).toMatch(/\.nx-hero-copy\s*\{[^}]*gap:\s*var\(--space-4\)/s)
+    expect(css).toMatch(/\.nx-constellation\s*\{[^}]*max-width:\s*min\(\s*36rem/s)
+  })
+
+  it('nudges the constellation down with extra space above', () => {
+    expect(css).toMatch(/\.nx-constellation\s*\{[^}]*margin-block-start:\s*var\(--space-5\)/s)
+  })
+
+  it('tightens section and card rhythm without adding shadows', () => {
+    expect(css).toMatch(/\.nx-section,\s*\.nx-install\s*\{[^}]*padding:\s*var\(--space-8\)\s+0/s)
+    expect(css).toMatch(/\.nx-lede\s*\{[^}]*margin:\s*0\s+0\s+var\(--space-4\)/s)
+    expect(css).toMatch(/\.nx-card\s*\{[^}]*padding:\s*var\(--space-4\)/s)
+    expect(css).toMatch(/\.nx-card h3\s*\{[^}]*margin:\s*0/s)
+    expect(css).not.toMatch(/box-shadow\s*:/)
   })
 
   it('defines centered hero, capability track, install overflow, and reduced motion', () => {
     expect(css).toContain('--shell: var(--shell-landing)')
+    expect(css).toMatch(/\.nx-hero-copy\s*\{[^}]*align-items:\s*center/s)
     expect(css).toMatch(/\.nx-hero-copy\s*\{[^}]*text-align:\s*center/s)
+    expect(css).not.toMatch(/\.nx-hero-brand-row\s*\{/)
+    expect(css).not.toMatch(/\.nx-hero-logo\s*\{/)
+    expect(css).toMatch(/\.nx-hero-brand\s*\{[^}]*text-align:\s*center/s)
+    expect(css).toMatch(/\.nx-hero-brand\s*\{[^}]*font-family:\s*var\(--font-sans\)/s)
+    expect(css).toMatch(/\.nx-hero-brand\s*\{[^}]*font-size:\s*var\(--fs-display-xxl\)/s)
+    expect(css).not.toMatch(/\.nx-hero-eyebrow\s*\{/)
     expect(css).toMatch(/\.nx-constellation\s*\{/)
     expect(css).toMatch(/@media\s*\(max-width:\s*760px\)/)
     expect(css).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)/)

@@ -7,9 +7,8 @@ export const niukxLanding = {
   brandHomeLabel: 'WayToAI',
   productLabel: 'NiukX',
   actions: {
-    enter: 'Enter the community',
+    enter: 'Official community',
     selfHost: 'Self-host in one command',
-    goInstall: 'Go to install',
     copyCommand: 'Copy command',
     copied: 'Copied',
     openGithub: 'Open GitHub',
@@ -30,25 +29,24 @@ export const niukxLanding = {
   --restart unless-stopped \\
   wukongnotnull/sns:latest`,
   hero: {
-    eyebrow: 'SELF-HOSTED SOCIAL',
+    eyebrow: 'NiukX',
     title: 'Connect 1,000 capable people',
     lead: 'Let everyone have their own social network',
-    trust: 'Docker · 2 cores / 4 GB · data on your machine',
     constellationAlt: '',
   },
   pain: {
     kicker: 'Pain',
     title: 'Relationships should not be locked on someone else’s platform',
-    lede: 'Fans, students, and peers live in other people’s products. When the rules change, the ties snap. You should have a network you can take with you.',
+    lede: 'Fans, students, and peers live in other people’s products. When the rules change, the ties snap. You can join the official community, or start your own.',
     items: [
-      { title: 'People live in someone else’s house', body: 'The relationships sit in another account system. You cannot take them.' },
+      { title: 'People live in someone else’s house', body: 'The relationships sit in another account system. One rule change and they are gone.' },
       { title: 'Rules flip overnight', body: 'Feeds, cuts, and bans move, and the community sways with them.' },
-      { title: 'Running your own is too heavy', body: 'Building a community from zero costs more than it is worth.' },
+      { title: 'Running your own is too heavy', body: 'Building from zero is too heavy. The official community needs no server; self-host runs in one command.' },
     ],
   },
   capabilities: {
     kicker: 'Capabilities',
-    title: 'What a community needs, on a network you own',
+    title: 'What a community needs, all in this stack',
     items: [
       { title: 'Private community', body: 'Give members a space that is yours. People stay, and so do the ties.' },
       { title: 'Paid knowledge', body: 'Courses, columns, and tips. Content can become income.' },
@@ -58,24 +56,6 @@ export const niukxLanding = {
       { title: 'Instant messaging', body: 'Messages, groups, and mentions keep the community alive.' },
     ],
   },
-  paths: {
-    kicker: 'Two paths',
-    title: 'Look around first, or run your own',
-    joinTitle: 'Enter the community',
-    joinBody: 'Visit the hosted community first.',
-    hostTitle: 'Own your network',
-    hostBody: 'One command starts your instance.',
-  },
-  howto: {
-    kicker: 'How',
-    title: 'Three steps to run the community on your machine',
-    note: 'Docker 20+, 2 cores / 4 GB / 20 GB, port 80 open.',
-    steps: [
-      { strong: 'Run it', text: 'Use the docker run command in the install block.' },
-      { strong: 'Get accounts', text: 'Find the self-host bootstrap accounts in docker logs sns, or read /data/initial-admin.txt. You get admin and super_admin.' },
-      { strong: 'Open it', text: 'Front door http://<public-ip>/ , admin http://<public-ip>/admin/ . First boot takes about 1–2 minutes.' },
-    ],
-  },
   install: {
     kicker: 'Install',
     title: 'One command, your network',
@@ -83,7 +63,7 @@ export const niukxLanding = {
   },
   trust: {
     kicker: 'Trust',
-    title: 'The data stays on your machine',
+    title: 'Two paths, neither pretends',
     items: [
       'Self-host writes into the Docker volume you mount.',
       'The hosted community and your instance stay separate. Neither pretends to be the other.',
@@ -99,14 +79,14 @@ export const niukxLanding = {
       { q: 'Where is the data?', a: 'Self-host data lives on your volume. Entering the community uses the official instance at niukx.waytoai.cn.' },
       { q: 'How do I get the first accounts?', a: 'Read docker logs sns or /data/initial-admin.txt inside the container.' },
       { q: 'How do I upgrade?', a: 'Replace the image using Docker Hub and the public latest.json. This page does not promise unattended upgrades.' },
-      { q: 'How is this different from a WeChat group?', a: 'You own the instance and the data. The rules sit with you.' },
+      { q: 'How is this different from a WeChat group?', a: 'Self-hosting puts the instance and data on your side. Entering the community joins the official instance; it does not move WeChat relationships over.' },
       { q: 'Does it cost money?', a: 'Use the public install path as the repo describes. This page does not promise a commercial SLA or invent a price.' },
     ],
   },
   close: {
     kicker: 'Next',
     title: 'A social network can be yours.',
-    lead: 'Walk the community first, or run a copy on your machine.',
+    lead: 'Want people? Enter the community. Want your own instance? Run one on your machine.',
   },
   footer: {
     backHome: 'Back to WayToAI',
