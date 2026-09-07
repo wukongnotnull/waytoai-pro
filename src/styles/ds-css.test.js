@@ -26,6 +26,7 @@ describe('ds-css registry', () => {
       'vole-landing',
       'wukong-code-landing',
       'image-inspirer-landing',
+      'niukx-landing',
     ])
   })
 

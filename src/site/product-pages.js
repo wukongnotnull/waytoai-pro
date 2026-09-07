@@ -6,6 +6,7 @@ import { renderQnotoBody, qnotoSeo } from './qnoto/build-landing.js'
 import { renderVoleBody, voleSeo } from './vole/build-landing.js'
 import { renderWukongCodeBody, wukongCodeSeo } from './wukong-code/build-landing.js'
 import { renderImageInspirerBody, imageInspirerSeo } from './image-inspirer/build-landing.js'
+import { renderNiukxBody, niukxSeo } from './niukx/build-landing.js'
 
 /** Astro `[...slug]` renderers for registry pages with `emit: 'builder'`. */
 export const PRODUCT = {
@@ -43,6 +44,11 @@ export const PRODUCT = {
     seo: imageInspirerSeo,
     body: renderImageInspirerBody,
     cssNames: ['ds-core', 'image-inspirer-landing'],
+  },
+  'niukx-landing': {
+    seo: niukxSeo,
+    body: renderNiukxBody,
+    cssNames: ['ds-core', 'niukx-landing'],
   },
 }
 

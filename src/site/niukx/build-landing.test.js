@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { getNiukxMessages } from '../../i18n/get-niukx-messages.js'
+import { buildNiukxLanding } from './build-landing.js'
 
 const INSTALL = `docker run -d \\
   --name sns \\
@@ -41,5 +42,57 @@ describe('getNiukxMessages', () => {
   it('falls back to zh-CN for an unknown locale', () => {
     const { niukxLanding } = getNiukxMessages('fr')
     expect(niukxLanding.hero.title).toBe('连接 1000 位牛人')
+  })
+})
+
+describe('buildNiukxLanding', () => {
+  it('renders semantic zh-CN content and dual CTAs', () => {
+    const html = buildNiukxLanding('zh-CN')
+    expect(html).toContain('lang="zh-CN"')
+    expect(html).toContain('class="ds-product nx-landing theme-light"')
+    expect(html.match(/<h1>/g)).toHaveLength(1)
+    expect(html).toContain('<h1>连接 1000 位牛人</h1>')
+    expect(html).toContain('让每个人拥有自己的社交网络')
+    expect(html).toContain('SELF-HOSTED SOCIAL')
+    expect(html).toContain('id="install"')
+    expect(html).toContain('href="https://niukx.waytoai.cn"')
+    expect(html).toContain('rel="noopener noreferrer"')
+    expect(html).toContain('target="_blank"')
+    expect(html).toContain('href="#install"')
+    expect(html).toContain('github.com/wukongnotnull/NiukX')
+    expect(html).toContain('hub.docker.com/r/wukongnotnull/sns')
+    expect(html).toContain('raw.githubusercontent.com/wukongnotnull/NiukX/main/latest.json')
+    expect(html).toContain('data-copy="')
+    expect(html).toContain('wukongnotnull/sns:latest')
+    expect(html).toContain('src="/images/niukx/constellation.png"')
+    expect(html).toContain('alt=""')
+    expect(html).toContain('aria-hidden="true"')
+    expect(html).toContain('class="ds-faq"')
+    expect(html).toContain('<details>')
+    expect(html).toContain('SocialNetworkingApplication')
+    expect(html).toContain('FAQPage')
+    expect(html).toContain('data-umami-event="cta-community-niukx"')
+    expect(html).toContain('data-umami-event="cta-install-niukx"')
+    expect(html).toContain('data-umami-event="cta-github-niukx"')
+    expect(html).toContain('data-umami-event="cta-docker-niukx"')
+    expect(html).toContain('navigator.clipboard')
+    expect(html).toContain('AI之道')
+    expect(html).not.toContain('AI之道官网')
+    expect(html).toContain('返回首页')
+    expect(html).not.toContain('btn-secondary')
+    expect(html).toContain('btn-outline-light')
+    expect(html).not.toContain('现已在线')
+    expect(html).not.toContain('已有 1000')
+    expect((html.match(/<h1>/g) || []).length).toBe(1)
+  })
+
+  it('renders locale-prefixed product links', () => {
+    const en = buildNiukxLanding('en')
+    const tw = buildNiukxLanding('zh-TW')
+    expect(en).toContain('href="/en/niukx"')
+    expect(en).toContain('Connect 1,000 capable people')
+    expect(en).toContain('Back to WayToAI')
+    expect(tw).toContain('href="/zh-TW/niukx"')
+    expect(tw).toContain('連接 1000 位牛人')
   })
 })

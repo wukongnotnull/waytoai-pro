@@ -1,0 +1,2 @@
+/* NiukX landing skin — filled in Task 4 */
+body.nx-landing { --shell: var(--shell-landing); }

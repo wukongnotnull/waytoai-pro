@@ -13,6 +13,11 @@ export const TRACK_EVENT = {
   productVole: 'cta-product-vole',
   productWukongCode: 'cta-product-wukong-code',
   productImageInspirer: 'cta-product-image-inspirer',
+  productNiukx: 'cta-product-niukx',
+  communityNiukx: 'cta-community-niukx',
+  githubNiukx: 'cta-github-niukx',
+  installNiukx: 'cta-install-niukx',
+  dockerHubNiukx: 'cta-docker-niukx',
   downloadQnoto: 'cta-download-qnoto',
   downloadChronobee: 'cta-download-chronobee',
   downloadVoleApp: 'cta-download-vole-app',
@@ -79,6 +84,7 @@ const SPOTLIGHT_EVENTS = {
   '/vole/': TRACK_EVENT.productVole,
   '/wukong-code/': TRACK_EVENT.productWukongCode,
   '/image-inspirer/': TRACK_EVENT.productImageInspirer,
+  '/niukx/': TRACK_EVENT.productNiukx,
 }
 
 export function homeSpotlightTrackEvent(path) {

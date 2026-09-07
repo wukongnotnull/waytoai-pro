@@ -14,6 +14,7 @@ const BUILDER_FILES = {
   'vole-landing': 'vole/build-landing.js',
   'wukong-code-landing': 'wukong-code/build-landing.js',
   'image-inspirer-landing': 'image-inspirer/build-landing.js',
+  'niukx-landing': 'niukx/build-landing.js',
 }
 
 function cssNamesFromBuilder(src) {
