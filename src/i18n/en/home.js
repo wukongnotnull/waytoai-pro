@@ -51,6 +51,7 @@ export const home = {
     },
     { href: '#services', label: 'Services' },
     { href: '#contact', label: 'Membership' },
+    { href: 'https://niukx.waytoai.cn/waytoai', label: 'Community' },
   ],
   hero: {
     titleHtml: 'Explore <span class="text-gradient">WayToAI</span>',

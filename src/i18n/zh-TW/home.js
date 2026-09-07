@@ -51,6 +51,7 @@ export const home = {
     },
     { href: '#services', label: '服務' },
     { href: '#contact', label: '會員' },
+    { href: 'https://niukx.waytoai.cn/waytoai', label: '社區' },
   ],
   hero: {
     titleHtml: '探索<span class="text-gradient">AI之道</span>',

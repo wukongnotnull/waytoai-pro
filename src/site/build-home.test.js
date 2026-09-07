@@ -85,6 +85,24 @@ describe('buildHomeHtml i18n', () => {
     expect(html.indexOf('id="services"')).toBeLessThan(html.indexOf('id="contact"'))
   })
 
+  it('places community after membership in the primary nav', () => {
+    const html = buildHomeHtml('zh-CN')
+    const membership = html.indexOf('href="#contact"')
+    const community = html.indexOf('href="https://niukx.waytoai.cn/waytoai"')
+    expect(html).toContain('<a class="nav-link" href="https://niukx.waytoai.cn/waytoai">社区</a>')
+    expect(membership).toBeGreaterThan(-1)
+    expect(community).toBeGreaterThan(membership)
+  })
+
+  it('labels the community nav link in Traditional Chinese and English', () => {
+    expect(buildHomeHtml('zh-TW')).toContain(
+      '<a class="nav-link" href="https://niukx.waytoai.cn/waytoai">社區</a>'
+    )
+    expect(buildHomeHtml('en')).toContain(
+      '<a class="nav-link" href="https://niukx.waytoai.cn/waytoai">Community</a>'
+    )
+  })
+
   it('never renders a literal undefined in any locale', () => {
     for (const locale of LOCALES) {
       expect(buildHomeHtml(locale), locale).not.toContain('undefined')
