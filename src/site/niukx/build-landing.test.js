@@ -47,39 +47,39 @@ describe('getNiukxMessages', () => {
     expect(zh.official.kicker).toBe('官方社区')
     expect(zh.official.title).toBe('官方社区平台')
     expect(zh.official.lede).toBe(
-      '不用自己备机器。加入niukx.waytoai.cn上的官方实例，先认识人，再决定要不要自己开一份。'
+      '不用自己备机器。在官方平台上，你可以新建社区，也可以加入别人的社区。'
     )
     expect(zh.official.items).toEqual([
-      { title: '打开就能进', body: '浏览器访问官方实例即可。不用备服务器，也不用跑Docker。' },
-      { title: '官方聚场', body: '连接1000+位牛人是愿景。这里是官方社区，不是你自己挂卷跑的那份。' },
-      { title: '与自托管分开', body: '官网社区和自托管实例互不冒充。人在官方，数据在官方；自己开的，写进你的卷。' },
+      { title: '打开就能用', body: '用浏览器打开即可。不用租云服务器，也不用自己安装。' },
+      { title: '新建或加入', body: '想自己办，就开一个社区。想进别人的，加入就行。' },
+      { title: '和自己搭的分开', body: '官方平台上的社区，和你在自己服务器上搭的，互不相通。' },
     ])
     expect(tw.official.title).toBe('官方社群平台')
     expect(en.official.title).toBe('Official community platform')
-    expect(zh.trust.title).toBe('两条路，互不冒充')
-    expect(zh.close.lead).toBe('要人，进社区。要自己的实例，在机器上跑一份。')
+    expect(zh.trust.title).toBe('两条路，互不相通')
+    expect(zh.close.lead).toBe('要开社区或加入别人的，用官方平台。要自己的平台，把软件装到你的云服务器上。')
     expect(zh.faq.items.find((item) => item.q === '和微信群有什么不同？')?.a).toBe(
-      '自托管时，实例和数据在你这边。进入社区则是加入官方实例，不是把微信关系搬过来。'
+      '官方平台上，社区开在这个平台里。自己搭的，平台和数据都在你的云服务器上。都不是把微信里的人搬过来。'
     )
     expect(zh.pain.title).toBe('社交关系不该锁在别人的平台里')
     expect(zh.pain.lede).toBe(
-      '粉丝、学员、同行散落在别人的产品里。规则一变，关系就断。你可以加入官方社区，也可以自己开一份。'
+      '粉丝、学员、同行散落在别人的产品里。规则一变，关系就断。你可以在官方平台上开社区或加入别人的，也可以自己搭一份平台。'
     )
     expect(zh.pain.items).toEqual([
       { title: '人在别人家里', body: '关系存在别人的账号体系里，一改规则就带走。' },
       { title: '规则说变就变', body: '平台改推荐、改分成、改封禁，社区跟着晃。' },
-      { title: '想自己办，又太重', body: '从零搭一套太重。官方社区不用备机器，自托管一条命令就能跑。' },
+      { title: '想自己办，又太重', body: '从零搭一套太重。官方平台不用备机器。要自己的平台，把软件装到你的云服务器上就行。' },
     ])
     expect(tw.pain.lede).toBe(
-      '粉絲、學員、同行散落在別人的產品裡。規則一變，關係就斷。你可以加入官方社群，也可以自己開一份。'
+      '粉絲、學員、同行散落在別人的產品裡。規則一變，關係就斷。你可以在官方平台上開社群或加入別人的，也可以自己搭一份平台。'
     )
     expect(tw.pain.items).toEqual([
       { title: '人在別人家裡', body: '關係存在別人的帳號體系裡，一改規則就帶走。' },
       { title: '規則說變就變', body: '平台改推薦、改分成、改封禁，社群跟著晃。' },
-      { title: '想自己辦，又太重', body: '從零搭一套太重。官方社群不用備機器，自託管一條命令就能跑。' },
+      { title: '想自己辦，又太重', body: '從零搭一套太重。官方平台不用備機器。要自己的平台，把軟體裝到你的雲伺服器上就行。' },
     ])
     expect(en.pain.lede).toBe(
-      'Fans, students, and peers live in other people’s products. When the rules change, the ties snap. You can join the official community, or start your own.'
+      'Fans, students, and peers live in other people’s products. When the rules change, the ties snap. On the official platform you can start a community or join someone else’s. You can also run your own platform.'
     )
     expect(en.pain.items).toEqual([
       {
@@ -92,62 +92,63 @@ describe('getNiukxMessages', () => {
       },
       {
         title: 'Running your own is too heavy',
-        body: 'Building from zero is too heavy. The official community needs no server; self-host runs in one command.',
+        body: 'Building from zero is too heavy. The official platform needs no server. Want your own platform? Put the software on your cloud server.',
       },
     ])
     expect(zh.pain.items).toHaveLength(3)
     expect(zh.capabilities.items).toEqual([
-      { title: '私域社区', body: '专属会员空间，沉淀高价值用户，建立品牌私域流量池。' },
-      { title: '知识付费', body: '课程、专栏、直播打赏，多种形式实现知识变现。' },
-      { title: '粉丝圈', body: 'KOL、创作者与粉丝深度互动，打造专属粉丝阵地。' },
-      { title: '垂直社区', body: '行业、兴趣、地域等多维度聚合，精准连接同路人。' },
-      { title: '轻电商', body: '社区内嵌商品、订单、支付，内容与交易无缝打通。' },
-      { title: '即时社交', body: '实时消息、群聊、@提醒，提升社区活跃与粘性。' },
+      { title: '私域社区', body: '专属会员空间。谁能进、谁能看，由你定。人留下，关系也留下。' },
+      { title: '知识付费', body: '课程、专栏、直播打赏都在社区里，内容可以直接卖给会员。' },
+      { title: '粉丝圈', body: '创作者开自己的圈子，粉丝关注、互动、打赏都在同一块阵地上。' },
+      { title: '垂直社区', body: '按行业、兴趣、地域建社区，同路人聚在一起。' },
+      { title: '轻电商', body: '商品上架、下单、收款都在社区里，不用把人赶到外面。' },
+      { title: '即时社交', body: '私信、群聊、@提醒，消息是实时的。' },
     ])
     expect(tw.capabilities.items).toEqual([
-      { title: '私域社群', body: '專屬會員空間，沉澱高價值用戶，建立品牌私域流量池。' },
-      { title: '知識付費', body: '課程、專欄、直播打賞，多種形式實現知識變現。' },
-      { title: '粉絲圈', body: 'KOL、創作者與粉絲深度互動，打造專屬粉絲陣地。' },
-      { title: '垂直社群', body: '行業、興趣、地域等多維度聚合，精準連接同路人。' },
-      { title: '輕電商', body: '社群內嵌商品、訂單、支付，內容與交易無縫打通。' },
-      { title: '即時社交', body: '即時訊息、群聊、@提醒，提升社群活躍與黏性。' },
+      { title: '私域社群', body: '專屬會員空間。誰能進、誰能看，由你定。人留下，關係也留下。' },
+      { title: '知識付費', body: '課程、專欄、直播打賞都在社群裡，內容可以直接賣給會員。' },
+      { title: '粉絲圈', body: '創作者開自己的圈子，粉絲關注、互動、打賞都在同一塊陣地上。' },
+      { title: '垂直社群', body: '按行業、興趣、地域建社群，同路人聚在一起。' },
+      { title: '輕電商', body: '商品上架、下單、收款都在社群裡，不用把人趕到外面。' },
+      { title: '即時社交', body: '私訊、群聊、@提醒，訊息是即時的。' },
     ])
     expect(en.capabilities.items).toEqual([
       {
         title: 'Private community',
-        body: 'A dedicated member space to keep high-value users and build a branded private pool.',
+        body: 'A members-only space. You decide who can enter and who can see. People stay, and so do the ties.',
       },
       {
         title: 'Paid knowledge',
-        body: 'Courses, columns, and live tips — multiple ways to turn knowledge into income.',
+        body: 'Courses, columns, and live tips live in the community. Content can be sold to members.',
       },
       {
         title: 'Fan circle',
-        body: 'KOLs and creators talk with fans in depth, on ground that is theirs.',
+        body: 'Creators open their own circle. Follows, talk, and tips stay on the same ground.',
       },
       {
         title: 'Vertical communities',
-        body: 'Gather by industry, interest, or place, and connect people on the same road.',
+        body: 'Start communities by trade, interest, or place, and gather people on the same road.',
       },
       {
         title: 'Light commerce',
-        body: 'Goods, orders, and payments sit inside the community so content and trade stay together.',
+        body: 'List goods, take orders, and get paid inside the community. No detour.',
       },
       {
         title: 'Instant messaging',
-        body: 'Real-time messages, group chat, and @mentions keep the community active.',
+        body: 'Direct messages, group chat, and @mentions. Messages are real-time.',
       },
     ])
     expect(zh.howto).toBeUndefined()
-    expect(zh.faq.items).toHaveLength(7)
+    expect(zh.faq.items).toHaveLength(6)
+    expect(zh.faq.items.some((item) => item.q.includes('1000'))).toBe(false)
     expect(zh.faq.items.find((item) => item.q === '必须自己有服务器吗？')?.a).toBe(
-      '进入社区不用。自托管需要一台能跑Docker的机器：Docker 20+，2核 / 2GB / 20GB（镜像约800MB），放行80。'
+      '在官方平台上开社区或加入别人的，不用。自己搭平台，需要一台云服务器，能跑Docker：2核 / 2GB / 20GB（软件包大约800MB），放行80端口。'
     )
     expect(zh.faq.items.find((item) => item.q === '初始账号怎么拿？')?.a).toBe(
-      '看docker logs sns里的「自托管初始账号」，或执行docker exec sns cat /data/initial-admin.txt。第一次会创建两个管理员：跨租户超级管理员superadmin，以及默认社区的admin。登录后请尽快改密码。'
+      '自己搭好后，第一次会有两个管理员账号：管整个平台的superadmin，以及默认社区的admin。登录后请马上改密码。看运行记录里的「自托管初始账号」，或执行docker exec sns cat /data/initial-admin.txt。'
     )
     expect(zh.faq.items.find((item) => item.q === '怎么升级？')?.a).toBe(
-      '数据在sns-data卷里，删容器不会丢。安装时带上docker.sock，可用超级管理员在「系统版本」一键升级，系统会自动选Docker Hub或阿里云更快的一边。也可以按Docker Hub的国内/海外命令手动升级。检查更新走公开latest.json。'
+      '自己搭的，人和数据还在。安装时如果带上了docker.sock，可在后台「系统版本」一键升级，系统会选更快的下载源。也可以按上面两条命令换新版本。'
     )
     expect(zh.installCommand).toBe(INSTALL)
     expect(tw.installCommand).toBe(INSTALL)
@@ -155,8 +156,8 @@ describe('getNiukxMessages', () => {
     expect(zh.installCommandCn).toBe(INSTALL_CN)
     expect(tw.installCommandCn).toBe(INSTALL_CN)
     expect(en.installCommandCn).toBe(INSTALL_CN)
-    expect(zh.install.hubCaption).toBe('海外或网络能顺畅访问Docker Hub时：')
-    expect(zh.install.cnCaption).toBe('国内服务器建议用阿里云镜像，通常更快：')
+    expect(zh.install.hubCaption).toBe('云服务器能顺畅访问Docker Hub时，用这条：')
+    expect(zh.install.cnCaption).toBe('国内云服务器建议用阿里云这条，通常更快：')
     expect(zh.install.hint).toBeUndefined()
     expect(tw.install.hint).toBeUndefined()
     expect(en.install.hint).toBeUndefined()
@@ -167,7 +168,10 @@ describe('getNiukxMessages', () => {
       'https://raw.githubusercontent.com/wukongnotnull/NiukX/main/latest.json'
     )
     expect(zh.meta.title).toBe('NiukX — 让每个人拥有自己的社交网络')
-    expect(zh.meta.description).toContain('愿景')
+    expect(zh.meta.description).toBe(
+      '想开社区，或加入别人的社区。也可以把NiukX装到自己的云服务器上，搭一份自己的社区平台。'
+    )
+    expect(zh.meta.description).not.toContain('愿景')
     expect(zh.meta.description).not.toMatch(/已有\s*1000|现已在线/)
   })
 
@@ -208,13 +212,15 @@ describe('buildNiukxLanding', () => {
     )
     expect(codeBlocks).toHaveLength(2)
     expect(codeBlocks.every((block) => block.includes('-m 2g') && !block.includes('-m 4g'))).toBe(true)
-    expect(html).toContain('海外或网络能顺畅访问Docker Hub时：')
-    expect(html).toContain('国内服务器建议用阿里云镜像，通常更快：')
-    expect(html).toContain('课程、专栏、直播打赏，多种形式实现知识变现。')
-    expect(html).toContain('实时消息、群聊、@提醒，提升社区活跃与粘性。')
-    expect(html).toContain('Docker 20+，2核 / 2GB / 20GB（镜像约800MB）')
-    expect(html).toContain('跨租户超级管理员superadmin')
-    expect(html).toContain('可用超级管理员在「系统版本」一键升级')
+    expect(html).toContain('云服务器能顺畅访问Docker Hub时，用这条：')
+    expect(html).toContain('国内云服务器建议用阿里云这条，通常更快：')
+    expect(html).toContain('课程、专栏、直播打赏都在社区里，内容可以直接卖给会员。')
+    expect(html).toContain('私信、群聊、@提醒，消息是实时的。')
+    expect(html).toContain('专属会员空间。谁能进、谁能看，由你定。')
+    expect(html).toContain('商品上架、下单、收款都在社区里')
+    expect(html).toContain('2核 / 2GB / 20GB（软件包大约800MB）')
+    expect(html).toContain('管整个平台的superadmin')
+    expect(html).toContain('可在后台「系统版本」一键升级')
     expect(html).not.toContain('2核 / 4GB')
     expect(html).toContain('src="/images/niukx/constellation.png"')
     expect(html).toContain('width="2000"')
@@ -238,11 +244,13 @@ describe('buildNiukxLanding', () => {
     expect(html).toContain('btn-outline-light')
     expect(html).not.toContain('现已在线')
     expect(html).not.toContain('已有 1000')
+    expect(html).not.toContain('愿景')
+    expect(html).not.toContain('不是统计')
     expect((html.match(/<h1>/g) || []).length).toBe(1)
     const pain = html.match(/id="pain"[\s\S]*?id="install"/)?.[0] ?? ''
-    expect(pain).toContain('你可以加入官方社区，也可以自己开一份。')
+    expect(pain).toContain('你可以在官方平台上开社区或加入别人的，也可以自己搭一份平台。')
     expect(pain).toContain('一改规则就带走')
-    expect(pain).toContain('官方社区不用备机器，自托管一条命令就能跑')
+    expect(pain).toContain('要自己的平台，把软件装到你的云服务器上就行')
     expect(pain).not.toContain('你该有一份自己能带走的网络')
     expect(pain).not.toContain('成本和运维都不值')
   })
@@ -300,10 +308,10 @@ describe('buildNiukxLanding', () => {
     expect(install).toContain(
       `data-copy="${INSTALL_CN.replaceAll('"', '&quot;')}"`
     )
-    expect(install.indexOf('海外或网络能顺畅访问Docker Hub时：')).toBeLessThan(
+    expect(install.indexOf('云服务器能顺畅访问Docker Hub时，用这条：')).toBeLessThan(
       install.indexOf('wukongnotnull/sns:latest')
     )
-    expect(install.indexOf('国内服务器建议用阿里云镜像，通常更快：')).toBeLessThan(
+    expect(install.indexOf('国内云服务器建议用阿里云这条，通常更快：')).toBeLessThan(
       install.indexOf('crpi-6hpz6udbnjhvzeit.cn-shanghai.personal.cr.aliyuncs.com')
     )
     expect(install).toContain('data-umami-event="cta-install-niukx"')
@@ -327,9 +335,10 @@ describe('buildNiukxLanding', () => {
     const official = html.match(/id="official"[\s\S]*?id="pain"/)?.[0] ?? ''
     expect(official).toContain('官方社区平台')
     expect(official).toContain('不用自己备机器')
-    expect(official).toContain('打开就能进')
-    expect(official).toContain('官方聚场')
-    expect(official).toContain('与自托管分开')
+    expect(official).toContain('打开就能用')
+    expect(official).toContain('新建或加入')
+    expect(official).toContain('和自己搭的分开')
+    expect(official).not.toContain('愿景')
     expect(official).toContain('href="https://niukx.waytoai.cn"')
     expect(official).toContain('data-umami-event="cta-community-niukx"')
     expect(official).not.toContain('现已在线')

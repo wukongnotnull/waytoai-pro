@@ -169,7 +169,7 @@ export const home = {
       {
         kicker: '新品',
         title: 'NiukX',
-        description: '連接1000位牛人是願景，進入社群，或自己跑一份社交網路',
+        description: '想開社群或加入別人的，也可以自己搭一份社群平台',
         cta: '了解NiukX →',
         path: '/niukx/',
         visual: 'constellation',
