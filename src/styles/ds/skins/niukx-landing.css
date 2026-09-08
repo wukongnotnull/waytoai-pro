@@ -60,8 +60,7 @@ body.nx-landing .doc-product {
 
 .nx-hero-lead,
 .nx-lede,
-.nx-card p,
-.nx-install-hint {
+.nx-card p {
   font-family: var(--font-serif);
   text-wrap: pretty;
 }
@@ -76,7 +75,8 @@ body.nx-landing .doc-product {
 
 .nx-constellation {
   display: block;
-  max-width: min(36rem, 100%);
+  width: 100%;
+  max-width: min(60rem, 100%);
   height: auto;
   margin-inline: auto;
   margin-block-start: var(--space-5);
@@ -134,6 +134,7 @@ body.nx-landing .doc-product {
   color: var(--text);
 }
 
+.nx-official,
 .nx-pain {
   background: var(--surface);
 }
@@ -183,8 +184,25 @@ body.nx-landing .doc-product {
   margin-top: auto;
 }
 
+.nx-install-block + .nx-install-block {
+  margin-block-start: var(--space-6);
+}
+
+.nx-install-caption {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-para-s);
+  line-height: var(--lh-normal);
+  color: var(--text);
+}
+
+.nx-code-frame {
+  position: relative;
+  margin: 0 0 var(--space-4);
+}
+
 .nx-code {
-  margin: 0 0 var(--space-5);
+  margin: 0;
   padding: var(--space-4);
   overflow-x: auto;
   font-family: var(--font-mono);
@@ -195,19 +213,32 @@ body.nx-landing .doc-product {
   border-radius: var(--radius-md);
 }
 
+.nx-code-copy {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 1;
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-detail-xs);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  cursor: pointer;
+}
+
+.nx-code-copy:hover,
+.nx-code-copy:focus-visible {
+  color: var(--text);
+  border-color: var(--border-hover);
+}
+
 .nx-install .nx-actions {
   justify-content: flex-start;
-}
-
-.nx-install-hint {
-  margin: var(--space-4) 0 0;
-  color: var(--text-muted);
-  font-size: var(--fs-para-xs);
-  line-height: var(--lh-loose);
-}
-
-.nx-install-hint a {
-  color: var(--text);
 }
 
 .nx-trust .nx-card p {

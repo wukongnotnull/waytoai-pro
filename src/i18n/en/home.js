@@ -171,7 +171,7 @@ export const home = {
       {
         kicker: 'New',
         title: 'NiukX',
-        description: 'Connecting 1,000 capable people is the aim. Join the community, or run your own network.',
+        description: 'Start a community or join someone else’s. Or run your own platform on a cloud server.',
         cta: 'See NiukX →',
         path: '/niukx/',
         visual: 'constellation',

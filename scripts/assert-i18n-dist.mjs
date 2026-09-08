@@ -157,8 +157,10 @@ const checks = [
   {
     file: 'niukx/index.html',
     include: [
-      '连接1000位牛人',
+      '连接1000+位牛人',
+      'id="official"',
       'id="install"',
+      '-m 2g',
       'wukongnotnull/sns:latest',
       'niukx.waytoai.cn',
       'FAQPage',
@@ -168,14 +170,14 @@ const checks = [
   {
     file: 'en/niukx/index.html',
     include: [
-      'Connect 1,000 capable people',
+      'Connect 1,000+ capable people',
       'og:url" content="https://waytoai.cn/en/niukx"',
     ],
   },
   {
     file: 'zh-TW/niukx/index.html',
     include: [
-      '連接1000位牛人',
+      '連接1000+位牛人',
       'og:url" content="https://waytoai.cn/zh-TW/niukx"',
     ],
   },

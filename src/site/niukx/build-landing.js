@@ -83,10 +83,14 @@ function renderFaq(items) {
     .join('\n        ')
 }
 
-function renderInstallHint(hint, links) {
-  const docker = `<a href="${escapeAttr(links.dockerHub)}" rel="noopener noreferrer" target="_blank">Docker Hub</a>`
-  const latest = `<a href="${escapeAttr(links.latestJson)}" rel="noopener noreferrer" target="_blank">latest.json</a>`
-  return escapeHtml(hint).replaceAll('Docker Hub', docker).replaceAll('latest.json', latest)
+function renderInstallCommand(command, caption, t) {
+  return `<div class="nx-install-block">
+          <p class="nx-install-caption">${escapeHtml(caption)}</p>
+          <div class="nx-code-frame">
+            <button type="button" class="nx-code-copy" data-copy="${escapeAttr(command)}" data-copied-label="${escapeAttr(t.actions.copied)}"${umamiEventAttr(TRACK_EVENT.installNiukx)}>${escapeHtml(t.actions.copyCommand)}</button>
+            <pre class="nx-code"><code>${escapeHtml(command)}</code></pre>
+          </div>
+        </div>`
 }
 
 export function niukxSeo(locale = DEFAULT_LOCALE) {
@@ -140,8 +144,8 @@ export function renderNiukxBody(locale = DEFAULT_LOCALE) {
             ${communityLink(t, 'btn btn-lg btn-primary', t.actions.enter)}
             ${hostLink('btn btn-lg btn-outline-light', t.actions.selfHost)}
           </div>
-          <img class="nx-constellation" src="/images/niukx/constellation.png" width="1106" height="348" alt="" aria-hidden="true">
         </div>
+        <img class="nx-constellation" src="/images/niukx/constellation.png" width="2000" height="780" alt="" aria-hidden="true">
       </div>
     </section>
 
@@ -151,6 +155,17 @@ export function renderNiukxBody(locale = DEFAULT_LOCALE) {
         <h2 id="nx-capabilities-title">${escapeHtml(t.capabilities.title)}</h2>
         <ol class="row g-4 list-unstyled nx-card-grid">
           ${renderCapabilities(t.capabilities.items)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="nx-section nx-official" id="official" aria-labelledby="nx-official-title">
+      <div class="nx-shell ds-shell">
+        <p class="nx-kicker ds-kicker">${escapeHtml(t.official.kicker)}</p>
+        <h2 id="nx-official-title">${escapeHtml(t.official.title)}</h2>
+        <p class="nx-lede ds-lede">${escapeHtml(t.official.lede)}</p>
+        <ol class="row g-4 list-unstyled nx-card-grid">
+          ${renderPain(t.official.items)}
         </ol>
       </div>
     </section>
@@ -170,13 +185,12 @@ export function renderNiukxBody(locale = DEFAULT_LOCALE) {
       <div class="nx-shell ds-shell">
         <p class="nx-kicker ds-kicker">${escapeHtml(t.install.kicker)}</p>
         <h2 id="nx-install-title">${escapeHtml(t.install.title)}</h2>
-        <pre class="nx-code"><code>${escapeHtml(t.installCommand)}</code></pre>
+        ${renderInstallCommand(t.installCommand, t.install.hubCaption, t)}
+        ${renderInstallCommand(t.installCommandCn, t.install.cnCaption, t)}
         <div class="nx-actions">
-          <button type="button" class="btn btn-lg btn-primary" data-copy="${escapeAttr(t.installCommand)}" data-copied-label="${escapeAttr(t.actions.copied)}"${umamiEventAttr(TRACK_EVENT.installNiukx)}>${escapeHtml(t.actions.copyCommand)}</button>
           <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.github)}" rel="noopener noreferrer" target="_blank"${umamiEventAttr(TRACK_EVENT.githubNiukx)}>${escapeHtml(t.actions.openGithub)}</a>
           <a class="btn btn-lg btn-outline-light" href="${escapeAttr(t.links.dockerHub)}" rel="noopener noreferrer" target="_blank"${umamiEventAttr(TRACK_EVENT.dockerHubNiukx)}>${escapeHtml(t.actions.openDockerHub)}</a>
         </div>
-        <p class="nx-install-hint">${renderInstallHint(t.install.hint, t.links)}</p>
       </div>
     </section>
 
