@@ -79,7 +79,6 @@ export const niukxLanding = {
     title: 'One command, your network',
     hubCaption: 'When Docker Hub is reachable (overseas or an open network):',
     cnCaption: 'On servers in China, the Alibaba Cloud image is usually faster:',
-    hint: 'Use -m 2g to cap memory; raise to -m 4g if the host has room. Keep docker.sock to one-click upgrade later; omit it and upgrade by hand from Docker Hub. Update checks use the public latest.json.',
   },
   trust: {
     kicker: 'Trust',

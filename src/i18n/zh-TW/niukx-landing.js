@@ -78,7 +78,6 @@ export const niukxLanding = {
     title: '一條命令，跑起你的網路',
     hubCaption: '海外或網路能順暢訪問Docker Hub時：',
     cnCaption: '國內伺服器建議用阿里雲鏡像，通常更快：',
-    hint: '限制容器記憶體用-m 2g，機器寬裕可改成-m 4g。帶上docker.sock，以後就能在後台一鍵升級；去掉也能用，按Docker Hub手動升級。檢查更新走公開latest.json。',
   },
   trust: {
     kicker: '信任',

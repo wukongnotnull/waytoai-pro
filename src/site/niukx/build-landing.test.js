@@ -157,9 +157,9 @@ describe('getNiukxMessages', () => {
     expect(en.installCommandCn).toBe(INSTALL_CN)
     expect(zh.install.hubCaption).toBe('海外或网络能顺畅访问Docker Hub时：')
     expect(zh.install.cnCaption).toBe('国内服务器建议用阿里云镜像，通常更快：')
-    expect(zh.install.hint).toBe(
-      '限制容器内存用-m 2g，机器宽裕可改成-m 4g。带上docker.sock，以后就能在后台一键升级；去掉也能用，按Docker Hub手动升级。检查更新走公开latest.json。'
-    )
+    expect(zh.install.hint).toBeUndefined()
+    expect(tw.install.hint).toBeUndefined()
+    expect(en.install.hint).toBeUndefined()
     expect(zh.links.community).toBe('https://niukx.waytoai.cn')
     expect(zh.links.github).toBe('https://github.com/wukongnotnull/NiukX')
     expect(zh.links.dockerHub).toBe('https://hub.docker.com/r/wukongnotnull/sns')
@@ -197,10 +197,8 @@ describe('buildNiukxLanding', () => {
     expect(html).toContain('href="#install"')
     expect(html).toContain('github.com/wukongnotnull/NiukX')
     expect(html).toContain('hub.docker.com/r/wukongnotnull/sns')
-    expect(html).toContain('raw.githubusercontent.com/wukongnotnull/NiukX/main/latest.json')
-    expect(html).toMatch(
-      /<a href="https:\/\/raw\.githubusercontent\.com\/wukongnotnull\/NiukX\/main\/latest\.json" rel="noopener noreferrer" target="_blank">latest\.json<\/a>/
-    )
+    expect(html).not.toContain('class="nx-install-hint"')
+    expect(html).not.toContain('限制容器内存用-m 2g')
     expect(html).toContain('data-copy="')
     expect(html).toContain('wukongnotnull/sns:latest')
     expect(html).toContain('crpi-6hpz6udbnjhvzeit.cn-shanghai.personal.cr.aliyuncs.com/wukongnotnull/sns:latest')
@@ -309,6 +307,17 @@ describe('buildNiukxLanding', () => {
       install.indexOf('crpi-6hpz6udbnjhvzeit.cn-shanghai.personal.cr.aliyuncs.com')
     )
     expect(install).toContain('data-umami-event="cta-install-niukx"')
+    expect(install).not.toContain('class="nx-install-hint"')
+    expect(install).not.toContain('限制容器内存用-m 2g')
+    expect(install).not.toContain('机器宽裕可改成-m 4g')
+    expect(install.match(/class="nx-code-copy"/g)).toHaveLength(2)
+    expect(install).not.toMatch(
+      /nx-install-block[\s\S]*btn btn-lg btn-primary[\s\S]*data-copy/
+    )
+    expect(install).toMatch(
+      /class="nx-code-frame"[\s\S]*?class="nx-code-copy"[\s\S]*?<pre class="nx-code">/
+    )
+    expect(install.indexOf('class="nx-code-copy"')).toBeLessThan(install.indexOf('<pre class="nx-code">'))
   })
 
   it('introduces the official community platform after capabilities', () => {

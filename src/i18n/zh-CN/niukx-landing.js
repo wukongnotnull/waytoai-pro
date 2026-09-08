@@ -78,7 +78,6 @@ export const niukxLanding = {
     title: '一条命令，跑起你的网络',
     hubCaption: '海外或网络能顺畅访问Docker Hub时：',
     cnCaption: '国内服务器建议用阿里云镜像，通常更快：',
-    hint: '限制容器内存用-m 2g，机器宽裕可改成-m 4g。带上docker.sock，以后就能在后台一键升级；去掉也能用，按Docker Hub手动升级。检查更新走公开latest.json。',
   },
   trust: {
     kicker: '信任',
