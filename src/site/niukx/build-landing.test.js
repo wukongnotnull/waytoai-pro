@@ -1,5 +1,6 @@
-import { existsSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { getNiukxMessages } from '../../i18n/get-niukx-messages.js'
 import { buildNiukxLanding } from './build-landing.js'
@@ -37,7 +38,7 @@ describe('getNiukxMessages', () => {
     expect(en.hero.eyebrow).toBe('NiukX')
     expect(zh.actions.enter).toBe('官方社区平台')
     expect(tw.actions.enter).toBe('官方社群平台')
-    expect(en.actions.enter).toBe('Official community')
+    expect(en.actions.enter).toBe('Official community platform')
     expect(zh.actions.selfHost).toBe('一键自托管')
     expect(zh.paths).toBeUndefined()
     expect(tw.paths).toBeUndefined()
@@ -56,6 +57,14 @@ describe('getNiukxMessages', () => {
     ])
     expect(tw.official.title).toBe('官方社群平台')
     expect(en.official.title).toBe('Official community platform')
+    expect(en.official.items).toEqual([
+      { title: 'Open and use it', body: 'Open it in a browser. No cloud server to rent, and nothing to install yourself.' },
+      {
+        title: 'Start or join',
+        body: 'Start a community on this platform. Want to walk in? Join one that is already there.',
+      },
+      { title: 'Kept apart from yours', body: 'Communities on the official platform and the platform you run on your server do not mix.' },
+    ])
     expect(zh.trust.title).toBe('两条路，互不相通')
     expect(zh.close.lead).toBe('要开社区或加入别人的，用官方平台。要自己的平台，把软件装到你的云服务器上。')
     expect(zh.faq.items.find((item) => item.q === '和微信群有什么不同？')?.a).toBe(
@@ -178,6 +187,21 @@ describe('getNiukxMessages', () => {
   it('falls back to zh-CN for an unknown locale', () => {
     const { niukxLanding } = getNiukxMessages('fr')
     expect(niukxLanding.hero.title).toBe('连接1000+位牛人')
+  })
+
+  it('keeps i18n-dist NiukX needles on the current hero titles', () => {
+    const src = readFileSync(
+      resolve(dirname(fileURLToPath(import.meta.url)), '../../../scripts/assert-i18n-dist.mjs'),
+      'utf8'
+    )
+    expect(src).toContain("'连接1000+位牛人'")
+    expect(src).toContain("'連接1000+位牛人'")
+    expect(src).toContain("'Connect 1,000+ capable people'")
+    expect(src).toContain("'id=\"official\"'")
+    expect(src).toContain("'-m 2g'")
+    expect(src).not.toContain("'连接1000位牛人'")
+    expect(src).not.toContain("'連接1000位牛人'")
+    expect(src).not.toContain("'Connect 1,000 capable people'")
   })
 })
 

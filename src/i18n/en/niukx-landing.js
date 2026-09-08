@@ -7,7 +7,7 @@ export const niukxLanding = {
   brandHomeLabel: 'WayToAI',
   productLabel: 'NiukX',
   actions: {
-    enter: 'Official community',
+    enter: 'Official community platform',
     selfHost: 'Self-host in one command',
     copyCommand: 'Copy command',
     copied: 'Copied',
@@ -58,7 +58,7 @@ export const niukxLanding = {
     lede: 'No server of your own. On the official platform you can start a community, or join one someone else already started.',
     items: [
       { title: 'Open and use it', body: 'Open it in a browser. No cloud server to rent, and nothing to install yourself.' },
-      { title: 'Start or join', body: 'Want your own? Start a community. Want to walk in? Join one that is already there.' },
+      { title: 'Start or join', body: 'Start a community on this platform. Want to walk in? Join one that is already there.' },
       { title: 'Kept apart from yours', body: 'Communities on the official platform and the platform you run on your server do not mix.' },
     ],
   },

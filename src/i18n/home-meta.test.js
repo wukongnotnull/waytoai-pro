@@ -64,6 +64,15 @@ describe('home meta', () => {
     expect(zh.nav[2].children.map((c) => c.path)).toContain('/niukx/')
     expect(zh.products.spotlights.map((s) => s.path)).toContain('/niukx/')
     expect(zh.nav[2].children.find((c) => c.path === '/niukx/').tone).toBe('niukx')
+    expect(zh.products.spotlights.find((s) => s.path === '/niukx/')?.description).toBe(
+      '想开社区或加入别人的，也可以自己搭一份社区平台'
+    )
+    expect(tw.products.spotlights.find((s) => s.path === '/niukx/')?.description).toBe(
+      '想開社群或加入別人的，也可以自己搭一份社群平台'
+    )
+    expect(en.products.spotlights.find((s) => s.path === '/niukx/')?.description).toBe(
+      'Start a community or join someone else’s. Or run your own platform on a cloud server.'
+    )
     expect(zh.products.items[0].href).toBe(wiki)
     expect(tw.products.items[0].href).toBe(wiki)
     expect(en.products.items[0].href).toBe(wiki)
