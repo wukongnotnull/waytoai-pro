@@ -177,6 +177,10 @@
     --nav-product-tone: var(--accent);
 }
 
+.navbar .nav-product-item[data-tone="pangu"] {
+    --nav-product-tone: var(--accent-strong);
+}
+
 /* 左侧色条：默认收窄，hover/focus 铺开 */
 .navbar .nav-product-item::before {
     content: "";

@@ -10,6 +10,7 @@ import voleLandingSkin from '../styles/ds/skins/vole-landing.css?url'
 import wukongCodeLandingSkin from '../styles/ds/skins/wukong-code-landing.css?url'
 import imageInspirerLandingSkin from '../styles/ds/skins/image-inspirer-landing.css?url'
 import niukxLandingSkin from '../styles/ds/skins/niukx-landing.css?url'
+import panguDistillLandingSkin from '../styles/ds/skins/pangu-distill-landing.css?url'
 
 const TABLE = {
   'fonts-sc': fontsSc,
@@ -24,6 +25,7 @@ const TABLE = {
   'wukong-code-landing': wukongCodeLandingSkin,
   'image-inspirer-landing': imageInspirerLandingSkin,
   'niukx-landing': niukxLandingSkin,
+  'pangu-distill-landing': panguDistillLandingSkin,
 }
 
 export function assetUrl(name) {

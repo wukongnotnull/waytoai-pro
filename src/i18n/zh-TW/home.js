@@ -2,7 +2,7 @@ export const home = {
   meta: {
     title: 'AI之道｜悟空非空也粉絲專享的AI學習與產品',
     description:
-      '悟空非空也出品：AI學習與會員服務，以及Qnoto、Chrono Bee、Vole、Wukong Code、靈感繪與NiukX',
+      '悟空非空也出品：AI學習與會員服務，以及Qnoto、Chrono Bee、Vole、Wukong Code、靈感繪、NiukX與盤古蒸餾',
   },
   brand: 'AI之道',
   nav: [
@@ -46,6 +46,12 @@ export const home = {
           label: 'NiukX',
           description: '讓每個人擁有自己的社交網路',
           tone: 'niukx',
+        },
+        {
+          path: '/pangu-distill/',
+          label: '盤古蒸餾',
+          description: '從任意對象，提取可運行的思維框架',
+          tone: 'pangu',
         },
       ],
     },
@@ -173,6 +179,14 @@ export const home = {
         cta: '了解NiukX →',
         path: '/niukx/',
         visual: 'constellation',
+      },
+      {
+        kicker: '新品',
+        title: '盤古蒸餾',
+        description: '從任意對象，提取可運行的思維框架',
+        cta: '了解盤古蒸餾 →',
+        path: '/pangu-distill/',
+        visual: 'distill-layers',
       },
     ],
     items: [

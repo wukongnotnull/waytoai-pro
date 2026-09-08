@@ -8,7 +8,7 @@ const site = resolve(dirname(fileURLToPath(import.meta.url)), '../site')
 describe('product builders use ds buttons', () => {
   it('emits no product-btn classes', () => {
     const files = []
-    for (const dir of ['chronobee', 'qnoto', 'vole', 'wukong-code', 'image-inspirer', 'niukx']) {
+    for (const dir of ['chronobee', 'qnoto', 'vole', 'wukong-code', 'image-inspirer', 'niukx', 'pangu-distill']) {
       for (const f of readdirSync(resolve(site, dir))) {
         if (f.endsWith('.js') && !f.endsWith('.test.js')) files.push(resolve(site, dir, f))
       }
@@ -28,6 +28,7 @@ describe('product builders use ds buttons', () => {
       'wukong-code/build-landing.js',
       'image-inspirer/build-landing.js',
       'niukx/build-landing.js',
+      'pangu-distill/build-landing.js',
     ]) {
       const src = readFileSync(resolve(site, rel), 'utf8')
       expect(src, rel).toMatch(/btn-outline-light/)

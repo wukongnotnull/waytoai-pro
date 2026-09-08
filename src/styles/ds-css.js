@@ -17,6 +17,7 @@ export const DS_SKIN_NAMES = [
   'wukong-code-landing',
   'image-inspirer-landing',
   'niukx-landing',
+  'pangu-distill-landing',
 ]
 
 export const ALL_DS_CSS_NAMES = [DS_CORE_NAME, ...DS_SKIN_NAMES]

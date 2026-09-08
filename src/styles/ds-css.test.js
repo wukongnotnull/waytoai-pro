@@ -27,6 +27,7 @@ describe('ds-css registry', () => {
       'wukong-code-landing',
       'image-inspirer-landing',
       'niukx-landing',
+      'pangu-distill-landing',
     ])
   })
 

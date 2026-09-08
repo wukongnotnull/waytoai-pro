@@ -867,6 +867,30 @@ a.product-card:focus-visible {
     background: var(--card-faded-hover);
 }
 
+/* Pangu Distill: five output-layer chips */
+.product-spotlight-distill {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 3.25rem;
+    padding: var(--space-2);
+    background: var(--surface);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.product-spotlight-distill span {
+    font-family: var(--font-mono);
+    font-size: var(--fs-detail-xs);
+    letter-spacing: var(--ls-caps);
+    color: var(--text-muted);
+}
+
+.product-spotlight-distill .psd-bound {
+    color: var(--accent);
+}
+
 /* NiukX: five ink nodes, terracotta edges */
 .product-spotlight-constellation {
     position: relative;

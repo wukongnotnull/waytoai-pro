@@ -116,6 +116,22 @@ describe('renderProductSpotlight', () => {
     expect(html).not.toContain('product-spotlight-board')
   })
 
+  it('renders a distill-layers visual for Pangu Distill', () => {
+    const html = renderProductSpotlight({
+      href: '/pangu-distill',
+      kicker: '新品',
+      title: '盘古蒸馏',
+      description: '从任意对象，提取可运行的思维框架',
+      cta: '了解盘古蒸馏 →',
+      visual: 'distill-layers',
+    })
+    expect(html).toContain('product-spotlight-distill')
+    expect(html).toContain('BOUND')
+    expect(html).toContain('href="/pangu-distill"')
+    expect(html).not.toContain('chronobee-spotlight-tape')
+    expect(html).not.toContain('product-spotlight-constellation')
+  })
+
   it('tags the spotlight link with data-umami-event', () => {
     const html = renderProductSpotlight({
       href: '/qnoto/',

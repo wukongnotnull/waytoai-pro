@@ -14,6 +14,9 @@ export const TRACK_EVENT = {
   productWukongCode: 'cta-product-wukong-code',
   productImageInspirer: 'cta-product-image-inspirer',
   productNiukx: 'cta-product-niukx',
+  productPanguDistill: 'cta-product-pangu-distill',
+  installPanguDistill: 'cta-install-pangu-distill',
+  githubPanguDistill: 'cta-github-pangu-distill',
   communityNiukx: 'cta-community-niukx',
   githubNiukx: 'cta-github-niukx',
   installNiukx: 'cta-install-niukx',
@@ -85,6 +88,7 @@ const SPOTLIGHT_EVENTS = {
   '/wukong-code/': TRACK_EVENT.productWukongCode,
   '/image-inspirer/': TRACK_EVENT.productImageInspirer,
   '/niukx/': TRACK_EVENT.productNiukx,
+  '/pangu-distill/': TRACK_EVENT.productPanguDistill,
 }
 
 export function homeSpotlightTrackEvent(path) {

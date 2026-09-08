@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="AI之道：悟空非空也出品的会员学习站，以及 Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX产品页">
+  <img src="./assets/readme/hero.svg" width="100%" alt="AI之道：悟空非空也出品的会员学习站，以及 Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX、盘古蒸馏产品页">
 </p>
 
 <p align="center">
@@ -7,12 +7,12 @@
 </p>
 
 <p align="center">
-  <img src="./assets/readme/showcase.png" width="100%" alt="官网首页，以及 Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX产品页截图">
+  <img src="./assets/readme/showcase.png" width="100%" alt="官网首页，以及 Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX、盘古蒸馏产品页截图">
 </p>
 
 ## 这是什么
 
-悟空非空也的 **AI之道** 官网源码。生产站 [waytoai.cn](https://waytoai.cn) 是粉丝会员的学习入口，也是 Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘与 NiukX 的产品页。
+悟空非空也的 **AI之道** 官网源码。生产站 [waytoai.cn](https://waytoai.cn) 是粉丝会员的学习入口，也是 Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX 与盘古蒸馏的产品页。
 
 Astro 静态站，路径式三语（简 / 繁 / EN），不会按浏览器语言自动跳转。
 
@@ -24,6 +24,7 @@ Astro 静态站，路径式三语（简 / 繁 / EN），不会按浏览器语言
 - **[Wukong Code](https://waytoai.cn/wukong-code)** — 让编程智能体按设计、TDD、评审与验证完成交付。
 - **[灵感绘](https://waytoai.cn/image-inspirer)** — 1538 个图片提示词案例，看得见、学得会、改得了。
 - **[NiukX](https://waytoai.cn/niukx)** — 让每个人拥有自己的社交网络。
+- **[盘古蒸馏](https://waytoai.cn/pangu-distill)** — 从任意对象，提取可运行的思维框架。
 
 官网首页还有知识库、社群与会员入会说明。
 

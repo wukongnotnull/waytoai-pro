@@ -8,6 +8,7 @@ import { buildVoleLanding } from './vole/build-landing.js'
 import { buildWukongCodeLanding } from './wukong-code/build-landing.js'
 import { buildImageInspirerLanding } from './image-inspirer/build-landing.js'
 import { buildNiukxLanding } from './niukx/build-landing.js'
+import { buildPanguDistillLanding } from './pangu-distill/build-landing.js'
 import { buildQnotoLanding } from './qnoto/build-landing.js'
 
 export function redirectStubHtml(to) {
@@ -89,6 +90,13 @@ export const PAGES = [
     path: '/niukx/',
     emit: 'builder',
     build: buildNiukxLanding,
+    indexable: true,
+  },
+  {
+    id: 'pangu-distill-landing',
+    path: '/pangu-distill/',
+    emit: 'builder',
+    build: buildPanguDistillLanding,
     indexable: true,
   },
   // Legacy URL kept alive for inbound links; a redirect stub must never be indexed.

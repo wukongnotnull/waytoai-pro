@@ -2,7 +2,7 @@ export const home = {
   meta: {
     title: 'WayToAI — AI learning and products for fans | by WuKongNotNull',
     description:
-      'Fan-focused AI learning and membership from WuKongNotNull, plus Qnoto, Chrono Bee, Vole, Wukong Code, Image Inspirer, and NiukX',
+      'Fan-focused AI learning and membership from WuKongNotNull, plus Qnoto, Chrono Bee, Vole, Wukong Code, Image Inspirer, NiukX, and Pangu Distill',
   },
   brand: 'WayToAI',
   nav: [
@@ -46,6 +46,12 @@ export const home = {
           label: 'NiukX',
           description: 'Let everyone have their own social network',
           tone: 'niukx',
+        },
+        {
+          path: '/pangu-distill/',
+          label: 'Pangu Distill',
+          description: 'Extract runnable thinking frameworks from anything',
+          tone: 'pangu',
         },
       ],
     },
@@ -175,6 +181,14 @@ export const home = {
         cta: 'See NiukX →',
         path: '/niukx/',
         visual: 'constellation',
+      },
+      {
+        kicker: 'New',
+        title: 'Pangu Distill',
+        description: 'Extract runnable thinking frameworks from anything',
+        cta: 'Learn about Pangu Distill →',
+        path: '/pangu-distill/',
+        visual: 'distill-layers',
       },
     ],
     items: [

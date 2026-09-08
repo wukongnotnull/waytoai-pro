@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
   <title id="title">AI之道</title>
-  <desc id="desc">悟空非空也出品的品牌官网：会员学习站，以及 Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX产品页。生产站 waytoai.cn，支持简体、繁体与英语。</desc>
+  <desc id="desc">悟空非空也出品的品牌官网：会员学习站，以及 Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX、盘古蒸馏产品页。生产站 waytoai.cn，支持简体、繁体与英语。</desc>
 
   <rect width="1200" height="400" rx="26" fill="#faf9f5"/>
   <rect x="1" y="1" width="1198" height="398" rx="25" fill="none" stroke="#e8e6dc"/>
@@ -15,7 +15,7 @@
   <g id="title-block" transform="translate(128 44)">
     <text x="0" y="22" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', sans-serif" font-size="18" font-weight="500" fill="#87867f">悟空非空也出品 · 品牌官网</text>
     <text x="0" y="100" font-family="Georgia, 'Songti SC', serif" font-size="64" font-weight="700" fill="#141413">AI之道</text>
-    <text x="0" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', sans-serif" font-size="22" fill="#3d3d3a">Qnoto · Chrono Bee · Vole · Wukong Code · 灵感绘 · NiukX</text>
+    <text x="0" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', sans-serif" font-size="22" fill="#3d3d3a">Qnoto · Chrono Bee · Vole · Wukong Code · 灵感绘 · NiukX · 盘古蒸馏</text>
     <text x="0" y="204" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#87867f">waytoai.cn · 简 / 繁 / EN</text>
   </g>
 

@@ -30,6 +30,7 @@ const EXPECTED_INVENTORY = [
   ['/qnoto/', true],
   ['/image-inspirer/', true],
   ['/niukx/', true],
+  ['/pangu-distill/', true],
   ['/vole-macos/', false],
   ['/design-system.html', false],
 ]

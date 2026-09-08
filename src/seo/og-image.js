@@ -24,6 +24,7 @@ export const OG_IMAGES = {
   'wukong-code': '/og/wukong-code.png',
   'image-inspirer': '/og/image-inspirer.png',
   niukx: '/og/niukx.png',
+  'pangu-distill': '/og/pangu-distill.png',
 }
 
 /** Absolute URL, because relative og:image is unreliable across scrapers. */

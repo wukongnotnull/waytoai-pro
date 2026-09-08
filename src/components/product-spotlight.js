@@ -74,6 +74,17 @@ function renderConstellationVisual() {
   </div>`
 }
 
+/** Decorative 5-layer strip for Pangu Distill. */
+function renderDistillLayersVisual() {
+  return `<div class="product-spotlight-distill" aria-hidden="true">
+                    <span>ID</span>
+                    <span>MODEL</span>
+                    <span>DNA</span>
+                    <span>DECIDE</span>
+                    <span class="psd-bound">BOUND</span>
+                </div>`
+}
+
 /** Decorative 2×2 prompt-case mosaic for Image Inspirer. */
 function renderPromptBoardVisual() {
   return `<div class="product-spotlight-board" aria-hidden="true">
@@ -91,6 +102,7 @@ function renderSpotlightVisual(visual = 'tape') {
   if (visual === 'notch-hover') return renderNotchHoverVisual()
   if (visual === 'prompt-board') return renderPromptBoardVisual()
   if (visual === 'constellation') return renderConstellationVisual()
+  if (visual === 'distill-layers') return renderDistillLayersVisual()
   return renderTapeVisual()
 }
 

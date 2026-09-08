@@ -7,6 +7,7 @@ import { renderVoleBody, voleSeo } from './vole/build-landing.js'
 import { renderWukongCodeBody, wukongCodeSeo } from './wukong-code/build-landing.js'
 import { renderImageInspirerBody, imageInspirerSeo } from './image-inspirer/build-landing.js'
 import { renderNiukxBody, niukxSeo } from './niukx/build-landing.js'
+import { renderPanguDistillBody, panguDistillSeo } from './pangu-distill/build-landing.js'
 
 /** Astro `[...slug]` renderers for registry pages with `emit: 'builder'`. */
 export const PRODUCT = {
@@ -49,6 +50,11 @@ export const PRODUCT = {
     seo: niukxSeo,
     body: renderNiukxBody,
     cssNames: ['ds-core', 'niukx-landing'],
+  },
+  'pangu-distill-landing': {
+    seo: panguDistillSeo,
+    body: renderPanguDistillBody,
+    cssNames: ['ds-core', 'pangu-distill-landing'],
   },
 }
 

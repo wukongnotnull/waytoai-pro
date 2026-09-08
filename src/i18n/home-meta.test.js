@@ -7,7 +7,7 @@ import { home as tw } from './zh-TW/home.js'
 import { home as en } from './en/home.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
-const PRODUCTS = ['Qnoto', 'Chrono Bee', 'Vole', 'Wukong Code', '灵感绘', 'NiukX']
+const PRODUCTS = ['Qnoto', 'Chrono Bee', 'Vole', 'Wukong Code', '灵感绘', 'NiukX', '盘古蒸馏']
 
 const HYPE = /全网最强|全网最牛|全網最強|全網最牛/
 
@@ -29,15 +29,15 @@ describe('home meta', () => {
   it('locks titles that name every shipped product and drop hype', () => {
     expect(zh.meta.title).toBe('AI之道｜悟空非空也粉丝专享的AI学习与产品')
     expect(zh.meta.description).toBe(
-      '悟空非空也出品：AI学习与会员服务，以及Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘与NiukX'
+      '悟空非空也出品：AI学习与会员服务，以及Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX与盘古蒸馏'
     )
     expect(tw.meta.title).toBe('AI之道｜悟空非空也粉絲專享的AI學習與產品')
     expect(tw.meta.description).toBe(
-      '悟空非空也出品：AI學習與會員服務，以及Qnoto、Chrono Bee、Vole、Wukong Code、靈感繪與NiukX'
+      '悟空非空也出品：AI學習與會員服務，以及Qnoto、Chrono Bee、Vole、Wukong Code、靈感繪、NiukX與盤古蒸餾'
     )
     expect(en.meta.title).toBe('WayToAI — AI learning and products for fans | by WuKongNotNull')
     expect(en.meta.description).toBe(
-      'Fan-focused AI learning and membership from WuKongNotNull, plus Qnoto, Chrono Bee, Vole, Wukong Code, Image Inspirer, and NiukX'
+      'Fan-focused AI learning and membership from WuKongNotNull, plus Qnoto, Chrono Bee, Vole, Wukong Code, Image Inspirer, NiukX, and Pangu Distill'
     )
   })
 
@@ -72,6 +72,18 @@ describe('home meta', () => {
     )
     expect(en.products.spotlights.find((s) => s.path === '/niukx/')?.description).toBe(
       'Start a community or join someone else’s. Or run your own platform on a cloud server.'
+    )
+    expect(zh.nav[2].children.map((c) => c.path)).toContain('/pangu-distill/')
+    expect(zh.products.spotlights.map((s) => s.path)).toContain('/pangu-distill/')
+    expect(zh.nav[2].children.find((c) => c.path === '/pangu-distill/').tone).toBe('pangu')
+    expect(zh.products.spotlights.find((s) => s.path === '/pangu-distill/')?.description).toBe(
+      '从任意对象，提取可运行的思维框架'
+    )
+    expect(tw.products.spotlights.find((s) => s.path === '/pangu-distill/')?.description).toBe(
+      '從任意對象，提取可運行的思維框架'
+    )
+    expect(en.products.spotlights.find((s) => s.path === '/pangu-distill/')?.description).toBe(
+      'Extract runnable thinking frameworks from anything'
     )
     expect(zh.products.items[0].href).toBe(wiki)
     expect(tw.products.items[0].href).toBe(wiki)

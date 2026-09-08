@@ -60,8 +60,8 @@ describe('every indexable page carries a large share card', () => {
     }
   }
 
-  it('covers all 27 indexable URLs', () => {
-    expect(rendered).toHaveLength(9 * LOCALES.length)
+  it('covers all 30 indexable URLs', () => {
+    expect(rendered).toHaveLength(10 * LOCALES.length)
   })
 
   it.each(rendered.map((r) => r.id))('%s has an absolute og:image', (id) => {
@@ -110,5 +110,11 @@ describe('the card generator uses the real palette', () => {
     expect(generator).toContain("file: 'niukx.png'")
     expect(generator).toContain('Let everyone have their own social network')
     expect(generator).toMatch(/motif:\s*'constellation'/)
+  })
+
+  it('includes a Pangu Distill card', () => {
+    expect(generator).toContain("file: 'pangu-distill.png'")
+    expect(generator).toContain('Extract runnable thinking frameworks from anything')
+    expect(generator).toMatch(/motif:\s*'terminal'/)
   })
 })

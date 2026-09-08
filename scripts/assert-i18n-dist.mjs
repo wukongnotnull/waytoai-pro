@@ -45,6 +45,9 @@ const sitemapLocs = [
   'https://waytoai.cn/niukx',
   'https://waytoai.cn/zh-TW/niukx',
   'https://waytoai.cn/en/niukx',
+  'https://waytoai.cn/pangu-distill',
+  'https://waytoai.cn/zh-TW/pangu-distill',
+  'https://waytoai.cn/en/pangu-distill',
 ]
 
 const checks = [
@@ -154,6 +157,7 @@ const checks = [
     ],
   },
   { file: 'niukx/index.html', exclude: ['href="/privacy"'] },
+  { file: 'pangu-distill/index.html', exclude: ['href="/privacy"', 'git clone', 'npx skills'] },
   {
     file: 'niukx/index.html',
     include: [
@@ -179,6 +183,30 @@ const checks = [
     include: [
       '連接1000+位牛人',
       'og:url" content="https://waytoai.cn/zh-TW/niukx"',
+    ],
+  },
+  {
+    file: 'pangu-distill/index.html',
+    include: [
+      '从任意对象，提取可运行的思维框架',
+      'id="demo"',
+      'id="install"',
+      'FAQPage',
+      'og:url" content="https://waytoai.cn/pangu-distill"',
+    ],
+  },
+  {
+    file: 'en/pangu-distill/index.html',
+    include: [
+      'Extract runnable thinking frameworks from anything',
+      'og:url" content="https://waytoai.cn/en/pangu-distill"',
+    ],
+  },
+  {
+    file: 'zh-TW/pangu-distill/index.html',
+    include: [
+      '從任意對象，提取可運行的思維框架',
+      'og:url" content="https://waytoai.cn/zh-TW/pangu-distill"',
     ],
   },
   {

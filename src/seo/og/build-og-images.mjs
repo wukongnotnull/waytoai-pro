@@ -289,6 +289,15 @@ const CARDS = [
     subSize: 30,
     meta: 'Join the community · or run Docker',
   },
+  {
+    file: 'pangu-distill.png',
+    motif: 'terminal',
+    eyebrow: 'AGENT SKILL',
+    title: [{ text: 'Pangu' }, { text: 'Distill', accent: true }],
+    subtitle: 'Extract runnable thinking frameworks from anything',
+    subSize: 28,
+    meta: 'idea · self · conversation',
+  },
 ]
 
 const tmp = mkdtempSync(resolve(tmpdir(), 'og-'))
