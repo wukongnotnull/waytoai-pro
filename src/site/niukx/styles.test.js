@@ -30,7 +30,7 @@ describe('NiukX landing CSS', () => {
   it('keeps the first screen compact so cards can enter the fold', () => {
     expect(css).toMatch(/\.nx-hero\s*\{[^}]*padding:\s*var\(--space-7\)\s+0\s+var\(--space-8\)/s)
     expect(css).toMatch(/\.nx-hero-copy\s*\{[^}]*gap:\s*var\(--space-4\)/s)
-    expect(css).toMatch(/\.nx-constellation\s*\{[^}]*max-width:\s*min\(\s*36rem/s)
+    expect(css).toMatch(/\.nx-constellation\s*\{[^}]*max-width:\s*min\(\s*60rem/s)
   })
 
   it('nudges the constellation down with extra space above', () => {
@@ -56,9 +56,12 @@ describe('NiukX landing CSS', () => {
     expect(css).toMatch(/\.nx-hero-brand\s*\{[^}]*font-size:\s*var\(--fs-display-xxl\)/s)
     expect(css).not.toMatch(/\.nx-hero-eyebrow\s*\{/)
     expect(css).toMatch(/\.nx-constellation\s*\{/)
+    expect(css).toMatch(/\.nx-official,\s*\.nx-pain\s*\{[^}]*background:\s*var\(--surface\)/s)
     expect(css).toMatch(/@media\s*\(max-width:\s*760px\)/)
     expect(css).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)/)
     expect(css).toContain('overflow-x: auto')
+    expect(css).toMatch(/\.nx-install-caption\s*\{[^}]*font-family:\s*var\(--font-sans\)/s)
+    expect(css).toMatch(/\.nx-install-block \+ \.nx-install-block\s*\{[^}]*margin-block-start:\s*var\(--space-6\)/s)
     expect(css).not.toMatch(/grid-template-columns\s*:\s*repeat\s*\(\s*[3-9]\s*,/)
   })
 })

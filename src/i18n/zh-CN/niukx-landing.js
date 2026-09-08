@@ -22,14 +22,22 @@ export const niukxLanding = {
   installCommand: `docker run -d \\
   --name sns \\
   -p 80:80 \\
-  -m 4g \\
+  -m 2g \\
   -v sns-data:/data \\
   -v /var/run/docker.sock:/var/run/docker.sock \\
   --restart unless-stopped \\
   wukongnotnull/sns:latest`,
+  installCommandCn: `docker run -d \\
+  --name sns \\
+  -p 80:80 \\
+  -m 2g \\
+  -v sns-data:/data \\
+  -v /var/run/docker.sock:/var/run/docker.sock \\
+  --restart unless-stopped \\
+  crpi-6hpz6udbnjhvzeit.cn-shanghai.personal.cr.aliyuncs.com/wukongnotnull/sns:latest`,
   hero: {
     eyebrow: 'NiukX',
-    title: '连接1000位牛人',
+    title: '连接1000+位牛人',
     lead: '让每个人拥有自己的社交网络',
     constellationAlt: '',
   },
@@ -43,22 +51,34 @@ export const niukxLanding = {
       { title: '想自己办，又太重', body: '从零搭一套太重。官方社区不用备机器，自托管一条命令就能跑。' },
     ],
   },
+  official: {
+    kicker: '官方社区',
+    title: '官方社区平台',
+    lede: '不用自己备机器。加入niukx.waytoai.cn上的官方实例，先认识人，再决定要不要自己开一份。',
+    items: [
+      { title: '打开就能进', body: '浏览器访问官方实例即可。不用备服务器，也不用跑Docker。' },
+      { title: '官方聚场', body: '连接1000+位牛人是愿景。这里是官方社区，不是你自己挂卷跑的那份。' },
+      { title: '与自托管分开', body: '官网社区和自托管实例互不冒充。人在官方，数据在官方；自己开的，写进你的卷。' },
+    ],
+  },
   capabilities: {
     kicker: '能力',
     title: '社区该有的事，都在这一套里',
     items: [
-      { title: '私域社区', body: '给会员一个只属于你们的空间。人留下，关系也留下。' },
-      { title: '知识付费', body: '课程、专栏、打赏，内容可以直接变成收入。' },
-      { title: '粉丝圈', body: '创作者和粉丝在同一块阵地上说话，不用绕去别的应用。' },
-      { title: '垂直社区', body: '按行业、兴趣或地域聚在一起，找得到同路人。' },
-      { title: '轻电商', body: '商品、订单、支付就在社区里，不用把人赶到外面。' },
-      { title: '即时社交', body: '消息、群聊、提醒，让社区是活的。' },
+      { title: '私域社区', body: '专属会员空间，沉淀高价值用户，建立品牌私域流量池。' },
+      { title: '知识付费', body: '课程、专栏、直播打赏，多种形式实现知识变现。' },
+      { title: '粉丝圈', body: 'KOL、创作者与粉丝深度互动，打造专属粉丝阵地。' },
+      { title: '垂直社区', body: '行业、兴趣、地域等多维度聚合，精准连接同路人。' },
+      { title: '轻电商', body: '社区内嵌商品、订单、支付，内容与交易无缝打通。' },
+      { title: '即时社交', body: '实时消息、群聊、@提醒，提升社区活跃与粘性。' },
     ],
   },
   install: {
     kicker: '安装',
     title: '一条命令，跑起你的网络',
-    hint: '更完整的环境变量、升级与备份见Docker Hub。检查更新走公开latest.json。',
+    hubCaption: '海外或网络能顺畅访问Docker Hub时：',
+    cnCaption: '国内服务器建议用阿里云镜像，通常更快：',
+    hint: '限制容器内存用-m 2g，机器宽裕可改成-m 4g。带上docker.sock，以后就能在后台一键升级；去掉也能用，按Docker Hub手动升级。检查更新走公开latest.json。',
   },
   trust: {
     kicker: '信任',
@@ -73,11 +93,11 @@ export const niukxLanding = {
     kicker: 'FAQ',
     title: '常见问题',
     items: [
-      { q: '必须自己有服务器吗？', a: '进入社区不用。自托管需要一台能跑Docker的机器：20+，2核 / 4GB / 20GB，放行80。' },
+      { q: '必须自己有服务器吗？', a: '进入社区不用。自托管需要一台能跑Docker的机器：Docker 20+，2核 / 2GB / 20GB（镜像约800MB），放行80。' },
       { q: '「1000位牛人」是现在的人数吗？', a: '不是。那是愿景，不是统计。' },
       { q: '数据在哪里？', a: '自托管在你挂载的卷里。进入社区则使用niukx.waytoai.cn上的官方实例。' },
-      { q: '初始账号怎么拿？', a: '看docker logs sns或容器内/data/initial-admin.txt。' },
-      { q: '怎么升级？', a: '按Docker Hub与公开latest.json换镜像。页面不承诺无人值守升级。' },
+      { q: '初始账号怎么拿？', a: '看docker logs sns里的「自托管初始账号」，或执行docker exec sns cat /data/initial-admin.txt。第一次会创建两个管理员：跨租户超级管理员superadmin，以及默认社区的admin。登录后请尽快改密码。' },
+      { q: '怎么升级？', a: '数据在sns-data卷里，删容器不会丢。安装时带上docker.sock，可用超级管理员在「系统版本」一键升级，系统会自动选Docker Hub或阿里云更快的一边。也可以按Docker Hub的国内/海外命令手动升级。检查更新走公开latest.json。' },
       { q: '和微信群有什么不同？', a: '自托管时，实例和数据在你这边。进入社区则是加入官方实例，不是把微信关系搬过来。' },
       { q: '收费吗？', a: '公开安装路径按仓库说明使用。本页不承诺商业SLA、不编造价格。' },
     ],

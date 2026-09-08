@@ -7,11 +7,20 @@ import { buildNiukxLanding } from './build-landing.js'
 const INSTALL = `docker run -d \\
   --name sns \\
   -p 80:80 \\
-  -m 4g \\
+  -m 2g \\
   -v sns-data:/data \\
   -v /var/run/docker.sock:/var/run/docker.sock \\
   --restart unless-stopped \\
   wukongnotnull/sns:latest`
+
+const INSTALL_CN = `docker run -d \\
+  --name sns \\
+  -p 80:80 \\
+  -m 2g \\
+  -v sns-data:/data \\
+  -v /var/run/docker.sock:/var/run/docker.sock \\
+  --restart unless-stopped \\
+  crpi-6hpz6udbnjhvzeit.cn-shanghai.personal.cr.aliyuncs.com/wukongnotnull/sns:latest`
 
 describe('getNiukxMessages', () => {
   it('returns complete localized NiukX catalogs', () => {
@@ -19,9 +28,9 @@ describe('getNiukxMessages', () => {
     const tw = getNiukxMessages('zh-TW').niukxLanding
     const en = getNiukxMessages('en').niukxLanding
 
-    expect(zh.hero.title).toBe('连接1000位牛人')
-    expect(tw.hero.title).toBe('連接1000位牛人')
-    expect(en.hero.title).toBe('Connect 1,000 capable people')
+    expect(zh.hero.title).toBe('连接1000+位牛人')
+    expect(tw.hero.title).toBe('連接1000+位牛人')
+    expect(en.hero.title).toBe('Connect 1,000+ capable people')
     expect(zh.hero.lead).toBe('让每个人拥有自己的社交网络')
     expect(zh.hero.eyebrow).toBe('NiukX')
     expect(tw.hero.eyebrow).toBe('NiukX')
@@ -35,6 +44,18 @@ describe('getNiukxMessages', () => {
     expect(en.paths).toBeUndefined()
     expect(zh.actions.goInstall).toBeUndefined()
     expect(zh.capabilities.title).toBe('社区该有的事，都在这一套里')
+    expect(zh.official.kicker).toBe('官方社区')
+    expect(zh.official.title).toBe('官方社区平台')
+    expect(zh.official.lede).toBe(
+      '不用自己备机器。加入niukx.waytoai.cn上的官方实例，先认识人，再决定要不要自己开一份。'
+    )
+    expect(zh.official.items).toEqual([
+      { title: '打开就能进', body: '浏览器访问官方实例即可。不用备服务器，也不用跑Docker。' },
+      { title: '官方聚场', body: '连接1000+位牛人是愿景。这里是官方社区，不是你自己挂卷跑的那份。' },
+      { title: '与自托管分开', body: '官网社区和自托管实例互不冒充。人在官方，数据在官方；自己开的，写进你的卷。' },
+    ])
+    expect(tw.official.title).toBe('官方社群平台')
+    expect(en.official.title).toBe('Official community platform')
     expect(zh.trust.title).toBe('两条路，互不冒充')
     expect(zh.close.lead).toBe('要人，进社区。要自己的实例，在机器上跑一份。')
     expect(zh.faq.items.find((item) => item.q === '和微信群有什么不同？')?.a).toBe(
@@ -75,12 +96,70 @@ describe('getNiukxMessages', () => {
       },
     ])
     expect(zh.pain.items).toHaveLength(3)
-    expect(zh.capabilities.items).toHaveLength(6)
+    expect(zh.capabilities.items).toEqual([
+      { title: '私域社区', body: '专属会员空间，沉淀高价值用户，建立品牌私域流量池。' },
+      { title: '知识付费', body: '课程、专栏、直播打赏，多种形式实现知识变现。' },
+      { title: '粉丝圈', body: 'KOL、创作者与粉丝深度互动，打造专属粉丝阵地。' },
+      { title: '垂直社区', body: '行业、兴趣、地域等多维度聚合，精准连接同路人。' },
+      { title: '轻电商', body: '社区内嵌商品、订单、支付，内容与交易无缝打通。' },
+      { title: '即时社交', body: '实时消息、群聊、@提醒，提升社区活跃与粘性。' },
+    ])
+    expect(tw.capabilities.items).toEqual([
+      { title: '私域社群', body: '專屬會員空間，沉澱高價值用戶，建立品牌私域流量池。' },
+      { title: '知識付費', body: '課程、專欄、直播打賞，多種形式實現知識變現。' },
+      { title: '粉絲圈', body: 'KOL、創作者與粉絲深度互動，打造專屬粉絲陣地。' },
+      { title: '垂直社群', body: '行業、興趣、地域等多維度聚合，精準連接同路人。' },
+      { title: '輕電商', body: '社群內嵌商品、訂單、支付，內容與交易無縫打通。' },
+      { title: '即時社交', body: '即時訊息、群聊、@提醒，提升社群活躍與黏性。' },
+    ])
+    expect(en.capabilities.items).toEqual([
+      {
+        title: 'Private community',
+        body: 'A dedicated member space to keep high-value users and build a branded private pool.',
+      },
+      {
+        title: 'Paid knowledge',
+        body: 'Courses, columns, and live tips — multiple ways to turn knowledge into income.',
+      },
+      {
+        title: 'Fan circle',
+        body: 'KOLs and creators talk with fans in depth, on ground that is theirs.',
+      },
+      {
+        title: 'Vertical communities',
+        body: 'Gather by industry, interest, or place, and connect people on the same road.',
+      },
+      {
+        title: 'Light commerce',
+        body: 'Goods, orders, and payments sit inside the community so content and trade stay together.',
+      },
+      {
+        title: 'Instant messaging',
+        body: 'Real-time messages, group chat, and @mentions keep the community active.',
+      },
+    ])
     expect(zh.howto).toBeUndefined()
     expect(zh.faq.items).toHaveLength(7)
+    expect(zh.faq.items.find((item) => item.q === '必须自己有服务器吗？')?.a).toBe(
+      '进入社区不用。自托管需要一台能跑Docker的机器：Docker 20+，2核 / 2GB / 20GB（镜像约800MB），放行80。'
+    )
+    expect(zh.faq.items.find((item) => item.q === '初始账号怎么拿？')?.a).toBe(
+      '看docker logs sns里的「自托管初始账号」，或执行docker exec sns cat /data/initial-admin.txt。第一次会创建两个管理员：跨租户超级管理员superadmin，以及默认社区的admin。登录后请尽快改密码。'
+    )
+    expect(zh.faq.items.find((item) => item.q === '怎么升级？')?.a).toBe(
+      '数据在sns-data卷里，删容器不会丢。安装时带上docker.sock，可用超级管理员在「系统版本」一键升级，系统会自动选Docker Hub或阿里云更快的一边。也可以按Docker Hub的国内/海外命令手动升级。检查更新走公开latest.json。'
+    )
     expect(zh.installCommand).toBe(INSTALL)
     expect(tw.installCommand).toBe(INSTALL)
     expect(en.installCommand).toBe(INSTALL)
+    expect(zh.installCommandCn).toBe(INSTALL_CN)
+    expect(tw.installCommandCn).toBe(INSTALL_CN)
+    expect(en.installCommandCn).toBe(INSTALL_CN)
+    expect(zh.install.hubCaption).toBe('海外或网络能顺畅访问Docker Hub时：')
+    expect(zh.install.cnCaption).toBe('国内服务器建议用阿里云镜像，通常更快：')
+    expect(zh.install.hint).toBe(
+      '限制容器内存用-m 2g，机器宽裕可改成-m 4g。带上docker.sock，以后就能在后台一键升级；去掉也能用，按Docker Hub手动升级。检查更新走公开latest.json。'
+    )
     expect(zh.links.community).toBe('https://niukx.waytoai.cn')
     expect(zh.links.github).toBe('https://github.com/wukongnotnull/NiukX')
     expect(zh.links.dockerHub).toBe('https://hub.docker.com/r/wukongnotnull/sns')
@@ -94,7 +173,7 @@ describe('getNiukxMessages', () => {
 
   it('falls back to zh-CN for an unknown locale', () => {
     const { niukxLanding } = getNiukxMessages('fr')
-    expect(niukxLanding.hero.title).toBe('连接1000位牛人')
+    expect(niukxLanding.hero.title).toBe('连接1000+位牛人')
   })
 })
 
@@ -104,7 +183,7 @@ describe('buildNiukxLanding', () => {
     expect(html).toContain('lang="zh-CN"')
     expect(html).toContain('class="ds-product nx-landing theme-light"')
     expect(html.match(/<h1>/g)).toHaveLength(1)
-    expect(html).toContain('<h1>连接1000位牛人</h1>')
+    expect(html).toContain('<h1>连接1000+位牛人</h1>')
     expect(html).toContain('让每个人拥有自己的社交网络')
     expect(html).toMatch(/<p class="nx-hero-brand" id="nx-brand">NiukX<\/p>/)
     expect(html).not.toContain('class="nx-hero-eyebrow"')
@@ -124,9 +203,24 @@ describe('buildNiukxLanding', () => {
     )
     expect(html).toContain('data-copy="')
     expect(html).toContain('wukongnotnull/sns:latest')
+    expect(html).toContain('crpi-6hpz6udbnjhvzeit.cn-shanghai.personal.cr.aliyuncs.com/wukongnotnull/sns:latest')
+    expect(html).toContain('-m 2g')
+    const codeBlocks = [...html.matchAll(/<pre class="nx-code"><code>([\s\S]*?)<\/code><\/pre>/g)].map(
+      (match) => match[1]
+    )
+    expect(codeBlocks).toHaveLength(2)
+    expect(codeBlocks.every((block) => block.includes('-m 2g') && !block.includes('-m 4g'))).toBe(true)
+    expect(html).toContain('海外或网络能顺畅访问Docker Hub时：')
+    expect(html).toContain('国内服务器建议用阿里云镜像，通常更快：')
+    expect(html).toContain('课程、专栏、直播打赏，多种形式实现知识变现。')
+    expect(html).toContain('实时消息、群聊、@提醒，提升社区活跃与粘性。')
+    expect(html).toContain('Docker 20+，2核 / 2GB / 20GB（镜像约800MB）')
+    expect(html).toContain('跨租户超级管理员superadmin')
+    expect(html).toContain('可用超级管理员在「系统版本」一键升级')
+    expect(html).not.toContain('2核 / 4GB')
     expect(html).toContain('src="/images/niukx/constellation.png"')
-    expect(html).toContain('width="1106"')
-    expect(html).toContain('height="348"')
+    expect(html).toContain('width="2000"')
+    expect(html).toContain('height="780"')
     expect(html).toContain('alt=""')
     expect(html).toContain('aria-hidden="true"')
     expect(html).toContain('class="ds-faq"')
@@ -172,7 +266,7 @@ describe('buildNiukxLanding', () => {
       html.match(
         /<a class="btn btn-lg btn-primary"[^>]*data-umami-event="cta-community-niukx"[^>]*>[\s\S]*?<\/a>/g
       ) ?? []
-    expect(communityButtons).toHaveLength(2)
+    expect(communityButtons).toHaveLength(3)
     expect(communityButtons.every((btn) => btn.includes('官方社区平台'))).toBe(true)
   })
 
@@ -188,7 +282,7 @@ describe('buildNiukxLanding', () => {
     expect(hero).not.toContain('class="nx-hero-eyebrow"')
     expect((hero.match(/src="\/images\/niukx\/constellation\.png"/g) || []).length).toBe(1)
     expect(hero).toMatch(
-      /<div class="nx-actions">[\s\S]*<\/div>\s*<img class="nx-constellation" src="\/images\/niukx\/constellation\.png"/
+      /<div class="nx-actions">[\s\S]*<\/div>\s*<\/div>\s*<img class="nx-constellation" src="\/images\/niukx\/constellation\.png"/
     )
   })
 
@@ -197,6 +291,41 @@ describe('buildNiukxLanding', () => {
     expect(html).not.toContain('class="nx-hero-trust"')
     expect(html).not.toContain('2核4G')
     expect(html).toContain('class="nx-constellation"')
+  })
+
+  it('renders overseas and China install commands with their own copy buttons', () => {
+    const html = buildNiukxLanding('zh-CN')
+    const install = html.match(/id="install"[\s\S]*?id="trust"/)?.[0] ?? ''
+    expect(install.match(/<pre class="nx-code"><code>/g)).toHaveLength(2)
+    expect((install.match(/data-copy="/g) || []).length).toBe(2)
+    expect(install).toContain(`data-copy="${INSTALL.replaceAll('"', '&quot;')}"`)
+    expect(install).toContain(
+      `data-copy="${INSTALL_CN.replaceAll('"', '&quot;')}"`
+    )
+    expect(install.indexOf('海外或网络能顺畅访问Docker Hub时：')).toBeLessThan(
+      install.indexOf('wukongnotnull/sns:latest')
+    )
+    expect(install.indexOf('国内服务器建议用阿里云镜像，通常更快：')).toBeLessThan(
+      install.indexOf('crpi-6hpz6udbnjhvzeit.cn-shanghai.personal.cr.aliyuncs.com')
+    )
+    expect(install).toContain('data-umami-event="cta-install-niukx"')
+  })
+
+  it('introduces the official community platform after capabilities', () => {
+    const html = buildNiukxLanding('zh-CN')
+    expect(html).toContain('id="official"')
+    expect(html).toMatch(/id="capabilities"[\s\S]*id="official"[\s\S]*id="pain"/)
+    const official = html.match(/id="official"[\s\S]*?id="pain"/)?.[0] ?? ''
+    expect(official).toContain('官方社区平台')
+    expect(official).toContain('不用自己备机器')
+    expect(official).toContain('打开就能进')
+    expect(official).toContain('官方聚场')
+    expect(official).toContain('与自托管分开')
+    expect(official).toContain('href="https://niukx.waytoai.cn"')
+    expect(official).toContain('data-umami-event="cta-community-niukx"')
+    expect(official).not.toContain('现已在线')
+    expect(official).not.toContain('已有 1000')
+    expect(official.match(/class="[^"]*\bcard-base\b[^"]*\bnx-card\b/g)).toHaveLength(3)
   })
 
   it('omits the howto section', () => {
@@ -210,10 +339,10 @@ describe('buildNiukxLanding', () => {
     const en = buildNiukxLanding('en')
     const tw = buildNiukxLanding('zh-TW')
     expect(en).toContain('href="/en/niukx"')
-    expect(en).toContain('Connect 1,000 capable people')
+    expect(en).toContain('Connect 1,000+ capable people')
     expect(en).toContain('Back to WayToAI')
     expect(tw).toContain('href="/zh-TW/niukx"')
-    expect(tw).toContain('連接1000位牛人')
+    expect(tw).toContain('連接1000+位牛人')
   })
 
   it('ships a standalone constellation raster', () => {
@@ -232,9 +361,10 @@ describe('buildNiukxLanding', () => {
   it('renders paper cards for pain, capabilities, and trust', () => {
     const html = buildNiukxLanding('zh-CN')
     const cards = html.match(/class="[^"]*\bcard-base\b[^"]*\bnx-card\b/g) ?? []
-    expect(cards).toHaveLength(12)
+    expect(cards).toHaveLength(15)
     expect(html).toContain('class="row g-4 list-unstyled nx-card-grid"')
-    expect(html).toMatch(/id="capabilities"[\s\S]*nx-card-grid[\s\S]*id="pain"/)
+    expect(html).toMatch(/id="capabilities"[\s\S]*nx-card-grid[\s\S]*id="official"/)
+    expect(html).toMatch(/id="official"[\s\S]*nx-card-grid[\s\S]*id="pain"/)
     expect(html).toMatch(/id="pain"[\s\S]*nx-card-grid[\s\S]*id="install"/)
     expect(html).toMatch(/id="trust"[\s\S]*nx-card-grid[\s\S]*id="faq"/)
     expect(html).not.toMatch(/id="top"[\s\S]*nx-card[\s\S]*id="capabilities"/)

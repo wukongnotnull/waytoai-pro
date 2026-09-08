@@ -76,7 +76,8 @@ body.nx-landing .doc-product {
 
 .nx-constellation {
   display: block;
-  max-width: min(36rem, 100%);
+  width: 100%;
+  max-width: min(60rem, 100%);
   height: auto;
   margin-inline: auto;
   margin-block-start: var(--space-5);
@@ -134,8 +135,14 @@ body.nx-landing .doc-product {
   color: var(--text);
 }
 
+.nx-official,
 .nx-pain {
   background: var(--surface);
+}
+
+.nx-official .nx-actions {
+  justify-content: flex-start;
+  margin-top: var(--space-5);
 }
 
 .nx-card-grid {
@@ -183,8 +190,20 @@ body.nx-landing .doc-product {
   margin-top: auto;
 }
 
+.nx-install-block + .nx-install-block {
+  margin-block-start: var(--space-6);
+}
+
+.nx-install-caption {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-para-s);
+  line-height: var(--lh-normal);
+  color: var(--text);
+}
+
 .nx-code {
-  margin: 0 0 var(--space-5);
+  margin: 0 0 var(--space-4);
   padding: var(--space-4);
   overflow-x: auto;
   font-family: var(--font-mono);
