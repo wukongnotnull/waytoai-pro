@@ -272,7 +272,7 @@ describe('buildNiukxLanding', () => {
       html.match(
         /<a class="btn btn-lg btn-primary"[^>]*data-umami-event="cta-community-niukx"[^>]*>[\s\S]*?<\/a>/g
       ) ?? []
-    expect(communityButtons).toHaveLength(3)
+    expect(communityButtons).toHaveLength(2)
     expect(communityButtons.every((btn) => btn.includes('官方社区平台'))).toBe(true)
   })
 
@@ -339,8 +339,9 @@ describe('buildNiukxLanding', () => {
     expect(official).toContain('新建或加入')
     expect(official).toContain('和自己搭的分开')
     expect(official).not.toContain('愿景')
-    expect(official).toContain('href="https://niukx.waytoai.cn"')
-    expect(official).toContain('data-umami-event="cta-community-niukx"')
+    expect(official).not.toContain('class="nx-actions"')
+    expect(official).not.toContain('href="https://niukx.waytoai.cn"')
+    expect(official).not.toContain('data-umami-event="cta-community-niukx"')
     expect(official).not.toContain('现已在线')
     expect(official).not.toContain('已有 1000')
     expect(official.match(/class="[^"]*\bcard-base\b[^"]*\bnx-card\b/g)).toHaveLength(3)

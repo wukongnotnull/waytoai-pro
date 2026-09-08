@@ -139,11 +139,6 @@ body.nx-landing .doc-product {
   background: var(--surface);
 }
 
-.nx-official .nx-actions {
-  justify-content: flex-start;
-  margin-top: var(--space-5);
-}
-
 .nx-card-grid {
   list-style: none;
   margin: 0;

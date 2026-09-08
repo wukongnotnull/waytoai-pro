@@ -167,9 +167,6 @@ export function renderNiukxBody(locale = DEFAULT_LOCALE) {
         <ol class="row g-4 list-unstyled nx-card-grid">
           ${renderPain(t.official.items)}
         </ol>
-        <div class="nx-actions">
-          ${communityLink(t, 'btn btn-lg btn-primary', t.actions.enter)}
-        </div>
       </div>
     </section>
 
