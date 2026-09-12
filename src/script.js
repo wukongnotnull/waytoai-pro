@@ -6,11 +6,40 @@
 import Collapse from 'bootstrap/js/dist/collapse'
 import { renderIcon } from './components/icon.js'
 
+const NAVBAR_SCROLL_OFFSET_PX = 70
+
 export function initSite(options = {}) {
     initNavbar();
     initScrollAnimations();
     initBackToTop(options.backToTopLabel);
     initScrollProgress();
+}
+
+function sectionFromHash(hash) {
+    if (!hash || hash === '#') return null;
+    try {
+        return document.querySelector(hash);
+    } catch {
+        return null;
+    }
+}
+
+function scrollToSection(section, { smooth = true } = {}) {
+    window.scrollTo({
+        top: section.offsetTop - NAVBAR_SCROLL_OFFSET_PX,
+        behavior: smooth ? 'smooth' : 'auto'
+    });
+}
+
+function writeLocationHash(hash) {
+    if (location.hash === hash) return;
+    history.pushState(null, '', hash);
+}
+
+function scrollToLocationHash({ smooth = false } = {}) {
+    const section = sectionFromHash(location.hash);
+    if (!section) return;
+    scrollToSection(section, { smooth });
 }
 
 /**
@@ -38,11 +67,8 @@ function initNavbar() {
         if (!targetSection) return;
 
         event.preventDefault();
-        const offsetTop = targetSection.offsetTop - 70;
-        window.scrollTo({
-            top: offsetTop,
-            behavior: 'smooth'
-        });
+        scrollToSection(targetSection);
+        writeLocationHash(targetId);
 
         // 移动端关闭菜单
         const navbarCollapse = document.querySelector('.navbar-collapse');
@@ -53,6 +79,11 @@ function initNavbar() {
             }
         }
     });
+
+    window.addEventListener('popstate', () => {
+        scrollToLocationHash({ smooth: true });
+    });
+    scrollToLocationHash({ smooth: false });
 }
 
 const STAGGER_CLASSES = ['service-card', 'product-card', 'step-card'];

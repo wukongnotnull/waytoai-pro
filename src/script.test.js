@@ -91,6 +91,7 @@ beforeEach(() => {
 afterEach(() => {
   document.body.innerHTML = ''
   delete window.pageYOffset
+  window.location.hash = ''
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })
@@ -99,12 +100,38 @@ describe('initSite navbar', () => {
   it('scrolls a nav link hash into view below the navbar instead of navigating', () => {
     document.body.innerHTML = NAV_HTML
     setOffsetTop(document.querySelector('#products'), 500)
+    const pushState = vi.spyOn(history, 'pushState')
     initSite()
 
     const event = click(document.querySelector('#hash-link'))
 
     expect(event.defaultPrevented).toBe(true)
     expect(scrollTo).toHaveBeenCalledTimes(1)
+    expect(scrollTo).toHaveBeenCalledWith({ top: 430, behavior: 'smooth' })
+    expect(pushState).toHaveBeenCalledWith(null, '', '#products')
+  })
+
+  it('scrolls a hash already in the URL so a shared products link lands below the navbar', () => {
+    document.body.innerHTML = NAV_HTML
+    setOffsetTop(document.querySelector('#products'), 500)
+    window.location.hash = '#products'
+    initSite()
+
+    expect(scrollTo).toHaveBeenCalledTimes(1)
+    expect(scrollTo).toHaveBeenCalledWith({ top: 430, behavior: 'auto' })
+  })
+
+  it('does not push another history entry when the hash is already in the URL', () => {
+    document.body.innerHTML = NAV_HTML
+    setOffsetTop(document.querySelector('#products'), 500)
+    window.location.hash = '#products'
+    const pushState = vi.spyOn(history, 'pushState')
+    initSite()
+    pushState.mockClear()
+
+    click(document.querySelector('#hash-link'))
+
+    expect(pushState).not.toHaveBeenCalled()
     expect(scrollTo).toHaveBeenCalledWith({ top: 430, behavior: 'smooth' })
   })
 
