@@ -8,53 +8,7 @@ export const home = {
   nav: [
     { href: '#home', label: 'Home' },
     { href: '#about', label: 'About' },
-    {
-      label: 'Products',
-      children: [
-        {
-          path: '/qnoto/',
-          label: 'Qnoto',
-          description: 'Jot it down, Fast',
-          tone: 'qnoto',
-        },
-        {
-          path: '/chronobee/',
-          label: 'Chrono Bee',
-          description: 'Time tracking & review',
-          tone: 'chrono',
-        },
-        {
-          path: '/vole/',
-          label: 'Vole',
-          description: 'macOS cleanup: CLI and App',
-          tone: 'vole',
-        },
-        {
-          path: '/wukong-code/',
-          label: 'Wukong Code',
-          description: 'Engineering workflow for coding agents',
-          tone: 'wukong',
-        },
-        {
-          path: '/image-inspirer/',
-          label: 'Image Inspirer',
-          description: '1,538 image-prompt cases',
-          tone: 'inspirer',
-        },
-        {
-          path: '/niukx/',
-          label: 'NiukX',
-          description: 'Let everyone have their own social network',
-          tone: 'niukx',
-        },
-        {
-          path: '/pangu-distill/',
-          label: 'Pangu Distill',
-          description: 'Extract runnable thinking frameworks from anything',
-          tone: 'pangu',
-        },
-      ],
-    },
+    { href: '#products', label: 'Products' },
     { href: '#services', label: 'Services' },
     { href: '#contact', label: 'Membership' },
     { href: 'https://niukx.waytoai.cn/waytoai', label: 'Community' },

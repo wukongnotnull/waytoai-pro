@@ -59,11 +59,11 @@ describe('home meta', () => {
     const wiki = 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf'
     const community =
       'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=17fu40ee-44f2-4bf1-bddd-cc76cce37296'
-    expect(zh.nav[2].children.map((c) => c.path)).toContain('/image-inspirer/')
+    expect(zh.nav[2]).toEqual({ href: '#products', label: '产品' })
+    expect(tw.nav[2]).toEqual({ href: '#products', label: '產品' })
+    expect(en.nav[2]).toEqual({ href: '#products', label: 'Products' })
     expect(zh.products.spotlights.map((s) => s.path)).toContain('/image-inspirer/')
-    expect(zh.nav[2].children.map((c) => c.path)).toContain('/niukx/')
     expect(zh.products.spotlights.map((s) => s.path)).toContain('/niukx/')
-    expect(zh.nav[2].children.find((c) => c.path === '/niukx/').tone).toBe('niukx')
     expect(zh.products.spotlights.find((s) => s.path === '/niukx/')?.description).toBe(
       '想开社区或加入别人的，也可以自己搭一份社区平台'
     )
@@ -73,9 +73,7 @@ describe('home meta', () => {
     expect(en.products.spotlights.find((s) => s.path === '/niukx/')?.description).toBe(
       'Start a community or join someone else’s. Or run your own platform on a cloud server.'
     )
-    expect(zh.nav[2].children.map((c) => c.path)).toContain('/pangu-distill/')
     expect(zh.products.spotlights.map((s) => s.path)).toContain('/pangu-distill/')
-    expect(zh.nav[2].children.find((c) => c.path === '/pangu-distill/').tone).toBe('pangu')
     expect(zh.products.spotlights.find((s) => s.path === '/pangu-distill/')?.description).toBe(
       '从任意对象，提取可运行的思维框架'
     )

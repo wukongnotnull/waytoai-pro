@@ -8,53 +8,7 @@ export const home = {
   nav: [
     { href: '#home', label: '首页' },
     { href: '#about', label: '关于' },
-    {
-      label: '产品',
-      children: [
-        {
-          path: '/qnoto/',
-          label: 'Qnoto',
-          description: '随手记，快速记',
-          tone: 'qnoto',
-        },
-        {
-          path: '/chronobee/',
-          label: 'Chrono Bee',
-          description: '时间记录与复盘',
-          tone: 'chrono',
-        },
-        {
-          path: '/vole/',
-          label: 'Vole',
-          description: 'macOS清理：CLI与App',
-          tone: 'vole',
-        },
-        {
-          path: '/wukong-code/',
-          label: 'Wukong Code',
-          description: '编程智能体工程工作流',
-          tone: 'wukong',
-        },
-        {
-          path: '/image-inspirer/',
-          label: '灵感绘',
-          description: '1538个图片提示词案例',
-          tone: 'inspirer',
-        },
-        {
-          path: '/niukx/',
-          label: 'NiukX',
-          description: '让每个人拥有自己的社交网络',
-          tone: 'niukx',
-        },
-        {
-          path: '/pangu-distill/',
-          label: '盘古蒸馏',
-          description: '从任意对象，提取可运行的思维框架',
-          tone: 'pangu',
-        },
-      ],
-    },
+    { href: '#products', label: '产品' },
     { href: '#services', label: '服务' },
     { href: '#contact', label: '会员' },
     { href: 'https://niukx.waytoai.cn/waytoai', label: '社区' },
