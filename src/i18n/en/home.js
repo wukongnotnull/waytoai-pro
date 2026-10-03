@@ -31,7 +31,7 @@ export const home = {
     title: 'About WayToAI',
     subtitle: 'Focused on learning and applying AI',
     missionTitle: 'Mission',
-    missionHtml: 'Master AI, empower the workplace',
+    missionHtml: 'Master AI, empower the workplace and life',
     visionTitle: 'Vision',
     visionHtml: 'Own the future, start with <strong>WayToAI</strong>',
   },

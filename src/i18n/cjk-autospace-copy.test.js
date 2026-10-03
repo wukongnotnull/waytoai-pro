@@ -71,8 +71,8 @@ describe('中文文案：去 CJK–Latin 手工空格', () => {
   })
 
   it('使命句修掉标点前空格与尾空格', () => {
-    expect(zh.about.missionHtml).toBe('畅学AI，为职场赋能')
-    expect(tw.about.missionHtml).toBe('暢學AI，為職場賦能')
+    expect(zh.about.missionHtml).toBe('畅学AI，为职场和生活赋能')
+    expect(tw.about.missionHtml).toBe('暢學AI，為職場和生活賦能')
     expect(zh.about.visionHtml).toBe('掌控未来，从<strong>AI之道</strong>开始')
     expect(tw.about.visionHtml).toBe('掌控未來，從<strong>AI之道</strong>開始')
   })
