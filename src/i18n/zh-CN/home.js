@@ -31,7 +31,7 @@ export const home = {
     title: '关于AI之道',
     subtitle: '专注人工智能技术学习与应用',
     missionTitle: '使命',
-    missionHtml: '畅学AI，为职场赋能',
+    missionHtml: '畅学AI，为职场和生活赋能',
     visionTitle: '愿景',
     visionHtml: '掌控未来，从<strong>AI之道</strong>开始',
   },
