@@ -36,6 +36,7 @@ const CORE_PATHS = [
   '/qnoto',
   '/image-inspirer',
   '/niukx',
+  '/pangu-distill',
 ]
 const LOCALE_PREFIXES = ['', '/zh-TW', '/en']
 const MIN_SITEMAP_URLS = CORE_PATHS.length * LOCALE_PREFIXES.length

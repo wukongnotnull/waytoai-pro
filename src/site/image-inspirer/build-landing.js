@@ -3,7 +3,7 @@ import { TRACK_EVENT, umamiEventAttr } from '../../components/umami-event.js'
 import { getImageInspirerMessages } from '../../i18n/get-image-inspirer-messages.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
-import { buildFaqPageLd, buildSoftwareApplicationLd } from '../../seo/json-ld.js'
+import { buildProductPageLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderDocument } from '../document.js'
 import { renderImageInspirerFooter, renderImageInspirerTopbar } from './chrome.js'
@@ -90,17 +90,17 @@ export function imageInspirerSeo(locale = DEFAULT_LOCALE) {
     title: t.meta.title,
     description: t.meta.description,
     ogImage: ogImageUrl('image-inspirer'),
-    jsonLd: [
-      buildSoftwareApplicationLd({
-        locale,
-        path,
-        name: 'Image Inspirer',
-        description: t.meta.description,
-        applicationCategory: 'DeveloperApplication',
-        operatingSystem: 'Cross-platform',
-      }),
-      buildFaqPageLd(t.faq.items),
-    ],
+    jsonLd: buildProductPageLd({
+      locale,
+      path,
+      name: 'Image Inspirer',
+      description: t.meta.description,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Cross-platform',
+      brandHomeLabel: t.brandHomeLabel,
+      productLabel: t.productLabel,
+      faqItems: t.faq.items,
+    }),
     extraHead: SEO_VERIFICATION_COMMENT,
   })
 }

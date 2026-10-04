@@ -1,6 +1,6 @@
 export const qnotoLanding = {
   meta: {
-    title: 'Qnoto — Jot it down, Fast',
+    title: 'Qnoto — Jot it fast',
     description:
       'Hover the MacBook notch and the note drops in. Local Markdown, no account, works offline',
   },

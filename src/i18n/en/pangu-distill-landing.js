@@ -1,6 +1,6 @@
 export const panguDistillLanding = {
   meta: {
-    title: 'Pangu Distill — Extract runnable thinking frameworks from anything',
+    title: 'Pangu Distill — Extract runnable thinking frameworks',
     description:
       'A distillation skill for coding agents. Pull a runnable thinking framework from an idea, yourself, or a conversation. Install from the repository.',
   },

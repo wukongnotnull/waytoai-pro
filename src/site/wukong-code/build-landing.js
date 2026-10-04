@@ -3,7 +3,7 @@ import { TRACK_EVENT, umamiEventAttr } from '../../components/umami-event.js'
 import { getWukongCodeMessages } from '../../i18n/get-wukong-code-messages.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
-import { buildSoftwareApplicationLd } from '../../seo/json-ld.js'
+import { buildProductPageLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderDocument } from '../document.js'
 import { renderWukongCodeFooter, renderWukongCodeTopbar } from './chrome.js'
@@ -91,13 +91,15 @@ export function wukongCodeSeo(locale = DEFAULT_LOCALE) {
     title: t.meta.title,
     description: t.meta.description,
     ogImage: ogImageUrl('wukong-code'),
-    jsonLd: buildSoftwareApplicationLd({
+    jsonLd: buildProductPageLd({
       locale,
       path,
       name: 'Wukong Code',
       description: t.meta.description,
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Cross-platform',
+      brandHomeLabel: t.brandHomeLabel,
+      productLabel: t.productLabel,
     }),
     extraHead: SEO_VERIFICATION_COMMENT,
   })}`

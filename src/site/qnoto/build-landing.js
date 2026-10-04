@@ -3,7 +3,7 @@ import { TRACK_EVENT, umamiHitSpan } from '../../components/umami-event.js'
 import { getQnotoMessages } from '../../i18n/get-qnoto-messages.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
-import { buildFaqPageLd, buildSoftwareApplicationLd } from '../../seo/json-ld.js'
+import { buildProductPageLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { QNOTO_DOWNLOAD_FILENAME, QNOTO_PUBLIC_DMG_HREF } from '../../qnoto/latest-dmg.js'
 import { renderDocument } from '../document.js'
@@ -25,17 +25,17 @@ export function qnotoSeo(locale = DEFAULT_LOCALE) {
     title: t.meta.title,
     description: t.meta.description,
     ogImage: ogImageUrl('qnoto'),
-    jsonLd: [
-      buildSoftwareApplicationLd({
-        locale,
-        path,
-        description: t.meta.description,
-        name: 'Qnoto',
-        applicationCategory: 'UtilitiesApplication',
-        operatingSystem: 'macOS',
-      }),
-      buildFaqPageLd(t.faq.items),
-    ],
+    jsonLd: buildProductPageLd({
+      locale,
+      path,
+      description: t.meta.description,
+      name: 'Qnoto',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'macOS',
+      brandHomeLabel: t.brandHomeLabel,
+      productLabel: t.productLabel,
+      faqItems: t.faq.items,
+    }),
     extraHead: SEO_VERIFICATION_COMMENT,
   })
 }

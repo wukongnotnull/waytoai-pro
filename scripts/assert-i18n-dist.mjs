@@ -11,7 +11,7 @@ const dist = resolve(process.cwd(), 'dist')
 const requiredPageFiles = listPageInstances().map((entry) => entry.distFile)
 
 // Artifacts no page declares.
-const required = [...requiredPageFiles, 'downloads/qnoto.dmg', 'robots.txt', 'sitemap.xml']
+const required = [...requiredPageFiles, 'downloads/qnoto.dmg', 'robots.txt', 'sitemap.xml', '404.html']
 
 // Deliberately hand-written, NOT derived. sitemap.xml is produced by
 // listIndexableEntries(); generating these expectations from the same function
@@ -57,6 +57,8 @@ const checks = [
       '粉丝专享',
       'og:url" content="https://waytoai.cn/"',
       'name="twitter:card"',
+      'name="twitter:site" content="@wukongnotnull"',
+      'og:image:alt',
     ],
     exclude: ['href="/privacy"'],
   },
@@ -113,6 +115,7 @@ const checks = [
       '随手记，快速记',
       'Qnoto',
       'og:url" content="https://waytoai.cn/qnoto"',
+      'BreadcrumbList',
       'href="/downloads/qnoto.dmg"',
       'download="Qnoto.dmg"',
     ],
@@ -211,7 +214,24 @@ const checks = [
   },
   {
     file: 'robots.txt',
-    include: ['Disallow: /design-system.html', 'Sitemap: https://waytoai.cn/sitemap.xml'],
+    include: [
+      'Disallow: /design-system.html',
+      'Disallow: /vole-macos',
+      'Disallow: /en/vole-macos',
+      'Disallow: /zh-TW/vole-macos',
+      'Sitemap: https://waytoai.cn/sitemap.xml',
+    ],
+  },
+  {
+    file: '404.html',
+    include: [
+      'noindex, follow',
+      '页面不存在',
+      'href="/"',
+      'href="/en"',
+      'href="/zh-TW"',
+    ],
+    exclude: ['hreflang='],
   },
 ]
 
@@ -267,6 +287,10 @@ if (existsSync(sitemapPath)) {
   }
   if (xml.includes('vole-macos')) {
     console.error('dist/sitemap.xml must not include vole-macos')
+    failed = true
+  }
+  if (xml.includes('404.html') || xml.includes('waytoai.cn/404')) {
+    console.error('dist/sitemap.xml must not include the 404 page')
     failed = true
   }
   if (xml.includes('waytoai.cn/privacy') || xml.includes('waytoai.cn/en/privacy') || xml.includes('waytoai.cn/zh-TW/privacy')) {
