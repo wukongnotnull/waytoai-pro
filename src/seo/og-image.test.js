@@ -71,6 +71,8 @@ describe('every indexable page carries a large share card', () => {
     expect(url, 'og:image is absolute').toMatch(/^https:\/\/waytoai\.cn\/og\/[a-z-]+\.png$/)
     expect(html).toContain('name="twitter:card" content="summary_large_image"')
     expect(html).toContain(`property="og:image:width" content="${OG_IMAGE_WIDTH}"`)
+    expect(html).toContain('property="og:image:alt"')
+    expect(html).toContain('name="twitter:image:alt"')
   })
 
   it.each(rendered.map((r) => r.id))('%s points at a file on disk', (id) => {

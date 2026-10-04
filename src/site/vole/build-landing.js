@@ -3,7 +3,7 @@ import { TRACK_EVENT, umamiEventAttr } from '../../components/umami-event.js'
 import { getVoleMessages } from '../../i18n/get-vole-messages.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
-import { buildFaqPageLd, buildSoftwareApplicationLd } from '../../seo/json-ld.js'
+import { buildProductPageLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderDocument } from '../document.js'
 import { renderVoleFooter, renderVoleTopbar } from './chrome.js'
@@ -18,17 +18,17 @@ export function voleSeo(locale = DEFAULT_LOCALE) {
     title: t.meta.title,
     description: t.meta.description,
     ogImage: ogImageUrl('vole'),
-    jsonLd: [
-      buildSoftwareApplicationLd({
-        locale,
-        path,
-        description: t.meta.description,
-        name: t.productLabel,
-        applicationCategory: 'UtilitiesApplication',
-        operatingSystem: 'macOS',
-      }),
-      buildFaqPageLd(t.faq.items),
-    ],
+    jsonLd: buildProductPageLd({
+      locale,
+      path,
+      description: t.meta.description,
+      name: t.productLabel,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'macOS',
+      brandHomeLabel: t.brandHomeLabel,
+      productLabel: t.productLabel,
+      faqItems: t.faq.items,
+    }),
     extraHead: SEO_VERIFICATION_COMMENT,
   })
 }

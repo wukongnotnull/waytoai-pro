@@ -148,6 +148,12 @@ function scriptSrcs(html) {
     .filter(Boolean)
 }
 
+describe('nginx 404 handling', () => {
+  it('serves the Astro 404 page instead of the default stub', () => {
+    expect(apexHttpsServer(vhost)).toContain('error_page 404 /404.html;')
+  })
+})
+
 describe('nginx security headers on location / and /assets/', () => {
   const htmlHeaders = securityHeaders('/')
   const assetHeaders = securityHeaders('/assets/')

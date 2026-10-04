@@ -2,7 +2,7 @@ import { escapeHtml } from '../../components/html.js'
 import { getChronoBeeMessages } from '../../i18n/get-chronobee-messages.js'
 import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
-import { buildWebPageLd } from '../../seo/json-ld.js'
+import { buildDocPageLd, faqItemsFromDetailsHtml } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderDocument } from '../document.js'
 import { renderChronoBeeTopbar, renderDocFooter } from './chrome.js'
@@ -18,11 +18,15 @@ export function chronobeeSupportSeo(locale = DEFAULT_LOCALE) {
     title: t.meta.title,
     description: t.meta.description,
     ogImage: ogImageUrl('chronobee'),
-    jsonLd: buildWebPageLd({
+    jsonLd: buildDocPageLd({
       locale,
       path,
       title: t.meta.title,
       description: t.meta.description,
+      brandHomeLabel: t.brandHomeLabel,
+      productLabel: t.productLabel,
+      productPath: '/chronobee/',
+      faqItems: faqItemsFromDetailsHtml(t.articleHtml),
     }),
     extraHead: SEO_VERIFICATION_COMMENT,
   })

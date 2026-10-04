@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /design-system.html
+Disallow: /vole-macos
+Disallow: /en/vole-macos
+Disallow: /zh-TW/vole-macos
 
 Sitemap: https://waytoai.cn/sitemap.xml
