@@ -176,6 +176,26 @@ function titleMarkup(lines, size, firstBaseline) {
     .join('\n  ')
 }
 
+/** Split a middot list so a seven-product home line does not clip at TEXT_RIGHT. */
+function wrapOnSeparator(text, maxLen, sep = ' · ') {
+  if (text.length <= maxLen) return [text]
+  const parts = text.split(sep)
+  if (parts.length < 2) return [text]
+  let best = 1
+  let bestScore = Infinity
+  for (let i = 1; i < parts.length; i++) {
+    const a = parts.slice(0, i).join(sep)
+    const b = parts.slice(i).join(sep)
+    const overflow = Math.max(0, a.length - maxLen) + Math.max(0, b.length - maxLen)
+    const score = overflow * 1000 + Math.abs(a.length - b.length)
+    if (score < bestScore) {
+      bestScore = score
+      best = i
+    }
+  }
+  return [parts.slice(0, best).join(sep), parts.slice(best).join(sep)]
+}
+
 function cardSvg(card, artHref) {
   const two = card.title.length > 1
   const titleSize = two ? 112 : 150
@@ -205,6 +225,13 @@ function cardSvg(card, artHref) {
     )
     .join('\n  ')
   const stackedMetaY = subLines.length > 1 ? metaY + 28 : metaY
+  const metaLines = wrapOnSeparator(card.meta, 44)
+  const metaMarkup = metaLines
+    .map(
+      (line, i) =>
+        `<text x="${TEXT_X}" y="${stackedMetaY + i * 36}" font-family="${SANS}" font-size="30" fill="${MUTED}">${esc(line)}</text>`
+    )
+    .join('\n  ')
 
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <rect width="${W}" height="${H}" fill="${PAPER}"/>
@@ -212,7 +239,7 @@ function cardSvg(card, artHref) {
   <text x="${TEXT_X}" y="152" font-family="${SANS}" font-weight="700" font-size="34" letter-spacing="4" fill="${ACCENT}">${esc(card.eyebrow)}</text>
   ${titleMarkup(card.title, titleSize, titleTop)}
   ${subtitleMarkup}
-  <text x="${TEXT_X}" y="${stackedMetaY}" font-family="${SANS}" font-size="30" fill="${MUTED}">${esc(card.meta)}</text>
+  ${metaMarkup}
   <line x1="${TEXT_X}" y1="546" x2="${TEXT_RIGHT}" y2="546" stroke="${RULE}" stroke-width="2"/>
   <text x="${TEXT_X}" y="586" font-family="${MONO}" font-size="26" letter-spacing="2" fill="${MUTED}">waytoai.cn</text>
 </svg>`
@@ -228,7 +255,7 @@ const CARDS = [
     title: [{ text: 'AI之道' }],
     subtitle: 'AI learning, tools, membership',
     subSize: 40,
-    meta: 'Chrono Bee · Vole · Qnoto · Wukong Code · NiukX',
+    meta: 'Chrono Bee · Vole · Qnoto · Wukong Code · Image Inspirer · NiukX · Pangu Distill',
   },
   {
     file: 'chronobee.png',

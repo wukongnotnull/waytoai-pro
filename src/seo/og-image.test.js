@@ -102,6 +102,13 @@ describe('the card generator uses the real palette', () => {
     expect(inGenerator, `${constName} is defined`).toBe(inTokens)
   })
 
+  it('lists Image Inspirer and Pangu Distill on the home card', () => {
+    const home = generator.match(/file: 'home\.png'[\s\S]*?meta: '([^']+)'/)?.[1]
+    expect(home).toContain('Image Inspirer')
+    expect(home).toContain('Pangu Distill')
+    expect(home).toContain('NiukX')
+  })
+
   it('includes an Image Inspirer card with an English one-liner', () => {
     expect(generator).toContain("file: 'image-inspirer.png'")
     expect(generator).toContain('See it. Learn it. Adapt it.')
