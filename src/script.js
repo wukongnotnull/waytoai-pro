@@ -11,8 +11,16 @@ const NAVBAR_SCROLL_OFFSET_PX = 70
 export function initSite(options = {}) {
     initNavbar();
     initScrollAnimations();
-    initBackToTop(options.backToTopLabel);
-    initScrollProgress();
+    bindPageScroll(options.backToTopLabel);
+}
+
+function prefersReducedMotion() {
+    const media = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    return Boolean(media?.matches);
+}
+
+function scrollBehavior() {
+    return prefersReducedMotion() ? 'auto' : 'smooth';
 }
 
 function sectionFromHash(hash) {
@@ -25,9 +33,10 @@ function sectionFromHash(hash) {
 }
 
 function scrollToSection(section, { smooth = true } = {}) {
+    const behavior = smooth && !prefersReducedMotion() ? 'smooth' : 'auto';
     window.scrollTo({
         top: section.offsetTop - NAVBAR_SCROLL_OFFSET_PX,
-        behavior: smooth ? 'smooth' : 'auto'
+        behavior
     });
 }
 
@@ -144,22 +153,56 @@ function initScrollAnimations() {
         rootMargin: '0px 0px -50px 0px'
     });
 
-    animatedElements.forEach(el => observer.observe(el));
+    animatedElements.forEach((el) => {
+        if (revealedOnLoad(el)) {
+            el.classList.add('is-visible');
+            return;
+        }
+        observer.observe(el);
+    });
 }
 
 /**
- * 返回顶部按钮
+ * 已经在视口里的卡片同步标成可见。
+ * IntersectionObserver 的回调要等下一帧，先加上 animate-on-scroll
+ * 会让首屏内容闪一下透明。
+ */
+function revealedOnLoad(el) {
+    const rect = el.getBoundingClientRect();
+    if (!rect.height || !rect.width) return false;
+    const viewBottom = (window.innerHeight || 0) - 50;
+    const top = Math.max(rect.top, 0);
+    const bottom = Math.min(rect.bottom, viewBottom);
+    return bottom - top >= rect.height * 0.1;
+}
+
+/**
+ * 返回顶部和进度条共用一个 passive 监听。
+ * 状态没变时不写 style，避免每次滚动都触发布局。
  *
- * aria-label 必须由调用方按当前语言传入。缺失时宁可不渲染这个便利按钮，
+ * 返回顶部的 aria-label 必须由调用方按当前语言传入。缺失时宁可不渲染这个便利按钮，
  * 也不能给出语言不符或没有标签的无障碍控件——按钮没了还有 Home 键，
  * 但读屏用户听到一句异语言标签是无法自行补救的。
  */
-function initBackToTop(ariaLabel) {
+function bindPageScroll(backToTopLabel) {
+    const tasks = [];
+    const backToTop = watchBackToTop(backToTopLabel);
+    if (backToTop) tasks.push(backToTop);
+    const progress = watchScrollProgress();
+    if (progress) tasks.push(progress);
+    if (!tasks.length) return;
+
+    window.addEventListener('scroll', () => {
+        for (const task of tasks) task();
+    }, { passive: true });
+}
+
+function watchBackToTop(ariaLabel) {
     const label = typeof ariaLabel === 'string' ? ariaLabel.trim() : '';
 
     if (!label) {
         console.warn('[initSite] 缺少 backToTopLabel，已跳过返回顶部按钮');
-        return;
+        return null;
     }
 
     const btn = document.createElement('button');
@@ -193,22 +236,11 @@ function initBackToTop(ariaLabel) {
 
     document.body.appendChild(btn);
 
-    // 滚动显示/隐藏
-    window.addEventListener('scroll', () => {
-        if (window.pageYOffset > 300) {
-            btn.style.opacity = '1';
-            btn.style.visibility = 'visible';
-        } else {
-            btn.style.opacity = '0';
-            btn.style.visibility = 'hidden';
-        }
-    });
-
-    // 点击返回顶部
+    let shown = false;
     btn.addEventListener('click', () => {
         window.scrollTo({
             top: 0,
-            behavior: 'smooth'
+            behavior: scrollBehavior()
         });
     });
 
@@ -222,21 +254,33 @@ function initBackToTop(ariaLabel) {
         btn.style.background = 'var(--button-primary-bg)';
         btn.style.borderColor = 'var(--button-primary-border)';
     });
+
+    return () => {
+        const next = window.pageYOffset > 300;
+        if (next === shown) return;
+        shown = next;
+        btn.style.opacity = next ? '1' : '0';
+        btn.style.visibility = next ? 'visible' : 'hidden';
+    };
 }
 
 /**
  * 滚动进度指示器
  */
-function initScrollProgress() {
+function watchScrollProgress() {
     const progressBar = document.getElementById('scrollProgress');
 
-    if (!progressBar) return;
+    if (!progressBar) return null;
 
-    window.addEventListener('scroll', () => {
+    let last = '';
+    return () => {
         // 页面不比视口高时 docHeight 为 0，除法会得到 NaN；NaN% 是非法 CSS，
         // 浏览器会保留上一次的宽度，进度条就卡在旧值上。
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const scrollPercent = docHeight > 0 ? (window.pageYOffset / docHeight) * 100 : 0;
-        progressBar.style.width = `${Math.min(Math.max(scrollPercent, 0), 100)}%`;
-    });
+        const next = `${Math.min(Math.max(scrollPercent, 0), 100)}%`;
+        if (next === last) return;
+        last = next;
+        progressBar.style.width = next;
+    };
 }

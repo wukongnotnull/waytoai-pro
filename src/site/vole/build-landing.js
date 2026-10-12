@@ -5,7 +5,9 @@ import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
 import { buildProductPageLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
+import { renderCopyButtonScript } from '../copy-button.js'
 import { renderDocument } from '../document.js'
+import { renderHeroCarouselScript } from '../hero-carousel.js'
 import { renderVoleFooter, renderVoleTopbar } from './chrome.js'
 import { ogImageUrl } from '../../seo/og-image.js'
 
@@ -144,10 +146,10 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
         <aside class="col-12 vl-hero-shots" aria-label="${escapeAttr(t.heroH1)}" data-hero-carousel>
           <div class="vl-hero-track">
             <figure class="is-active" data-hero-slide>
-              <img src="${escapeAttr(t.heroShots.cli.src)}" alt="${escapeAttr(t.heroShots.cli.alt)}" width="1024" height="768">
+              <img src="${escapeAttr(t.heroShots.cli.src)}" alt="${escapeAttr(t.heroShots.cli.alt)}" width="1024" height="768" fetchpriority="high" decoding="async">
             </figure>
             <figure data-hero-slide>
-              <img src="${escapeAttr(t.heroShots.app.src)}" alt="${escapeAttr(t.heroShots.app.alt)}" width="1024" height="768">
+              <img src="${escapeAttr(t.heroShots.app.src)}" alt="${escapeAttr(t.heroShots.app.alt)}" width="1024" height="768" fetchpriority="low" decoding="async">
             </figure>
           </div>
           <div class="vl-hero-dots" role="tablist" aria-label="${escapeAttr(t.heroShots.switcher)}">
@@ -334,57 +336,8 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
     </div>
   </main>
   <script>
-document.addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-copy]');
-  if (!btn) return;
-  const text = btn.getAttribute('data-copy');
-  if (!navigator.clipboard?.writeText) return;
-  navigator.clipboard.writeText(text).then(() => {
-    const done = btn.getAttribute('data-copied-label') || 'Copied';
-    const prev = btn.textContent;
-    btn.textContent = done;
-    setTimeout(() => { btn.textContent = prev; }, 1600);
-  }).catch(() => {});
-});
-(function () {
-  const root = document.querySelector('[data-hero-carousel]');
-  if (!root) return;
-  const slides = [...root.querySelectorAll('[data-hero-slide]')];
-  const dots = [...root.querySelectorAll('[data-hero-dot]')];
-  if (slides.length < 2) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i = 0;
-  let timer = 0;
-  function show(n) {
-    i = (n + slides.length) % slides.length;
-    slides.forEach((el, idx) => el.classList.toggle('is-active', idx === i));
-    dots.forEach((el, idx) => {
-      const on = idx === i;
-      el.classList.toggle('is-active', on);
-      el.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-  }
-  function stop() {
-    clearInterval(timer);
-    timer = 0;
-  }
-  function play() {
-    if (reduce) return;
-    stop();
-    timer = setInterval(() => show(i + 1), 4000);
-  }
-  dots.forEach((dot, idx) => {
-    dot.addEventListener('click', () => {
-      show(idx);
-      play();
-    });
-  });
-  root.addEventListener('mouseenter', stop);
-  root.addEventListener('mouseleave', play);
-  root.addEventListener('focusin', stop);
-  root.addEventListener('focusout', play);
-  play();
-})();
+${renderCopyButtonScript()}
+${renderHeroCarouselScript()}
   </script>`,
   }
 }

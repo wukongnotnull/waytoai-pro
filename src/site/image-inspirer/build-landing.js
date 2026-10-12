@@ -5,6 +5,7 @@ import { DEFAULT_LOCALE } from '../../i18n/locales.js'
 import { renderSeoHead } from '../../seo/head.js'
 import { buildProductPageLd } from '../../seo/json-ld.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
+import { renderCopyButtonScript } from '../copy-button.js'
 import { renderDocument } from '../document.js'
 import { renderImageInspirerFooter, renderImageInspirerTopbar } from './chrome.js'
 import { ogImageUrl } from '../../seo/og-image.js'
@@ -250,18 +251,7 @@ export function renderImageInspirerBody(locale = DEFAULT_LOCALE) {
     <div class="ii-shell ds-shell">${footer}</div>
   </main>
   <script>
-document.addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-copy]');
-  if (!btn) return;
-  const text = btn.getAttribute('data-copy');
-  if (!navigator.clipboard?.writeText) return;
-  navigator.clipboard.writeText(text).then(() => {
-    const done = btn.getAttribute('data-copied-label') || 'Copied';
-    const prev = btn.textContent;
-    btn.textContent = done;
-    setTimeout(() => { btn.textContent = prev; }, 1600);
-  }).catch(() => {});
-});
+${renderCopyButtonScript()}
   </script>`,
   }
 }

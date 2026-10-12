@@ -133,6 +133,8 @@ describe('buildVoleLanding', () => {
     expect(hero).toContain('/images/vole/tui-home.webp')
     expect(hero).toContain('/images/vole-macos/clean-idle.webp')
     expect((hero.match(/width="1024" height="768"/g) || []).length).toBe(2)
+    expect(hero).toContain('fetchpriority="high"')
+    expect(hero).toContain('fetchpriority="low"')
     expect(html).toContain('4000')
     expect(html).toContain('prefers-reduced-motion')
     expect(html).not.toContain('class="vl-plan-pane"')
