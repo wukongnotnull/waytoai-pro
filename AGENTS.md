@@ -58,15 +58,6 @@
 
 若无法确定仓库，或 GitHub 权限与工具不可用：明确说明尚未创建或更新 issue，以及原因。不要声称已完成记录。
 
-## Grilling 共识：记 Issue，不落盘 spec
-
-当 grilling（或同等的逐题问清楚）与人类伙伴达成共识后：
-
-- 把共识记到本仓库 GitHub issue：背景、已做决定、未决问题、后续跟进。用户已授权创建或更新 issue，无需每次再确认。先搜索 open 和 closed issues；已有对应项则补充，不重复开。
-- 不要把该共识落盘成 spec 作为系统记录。禁止新建 `docs/wukong-code/specs/` 下的文件，禁止新建 spec markdown，禁止以 design spec 文件作为共识的权威来源。已有带日期的 specs 与 plans 只作历史参考。
-- 本仓库目前没有 `docs/prd.md`。若以后出现，把它当作产品快照：不要为 grilling 结论再写一份 spec，也不要用新 spec 去同步或替代 PRD。grilling 结论仍然写进对应 issue。
-- 其他 skill 里若有「写入 spec 并提交」的交接步骤，对本仓库不适用。共识的系统记录是 GitHub issue，不是 spec 文件。本文件优先于那一步。
-
 ## GitHub Projects
 
 先查询本仓库是否关联 GitHub Project。未查到看板时：不要编造项目名、列名、board ID，也不要写「已自动入板」。继续只在 issue 中记录。
