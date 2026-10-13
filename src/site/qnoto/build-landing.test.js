@@ -142,6 +142,8 @@ describe('buildQnotoLanding', () => {
     expect(hero).toContain('qn-demo-mac')
     expect(hero).toContain('qn-demo-photo')
     expect(hero).toContain('/images/qnoto/hero-macbook.webp')
+    expect(hero).toContain('fetchpriority="high"')
+    expect(hero).toContain('decoding="async"')
     expect(hero).not.toContain('/images/qnoto/hero-macbook.png')
     expect(hero).toContain('qn-demo-lcd')
     expect(hero).toContain('/images/qnoto/hero-wallpaper.webp')

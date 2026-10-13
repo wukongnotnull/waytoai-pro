@@ -152,6 +152,7 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
         pathname: localePath(locale, '/'),
         labels: common.langSwitcher,
       }),
+      menuLabel: common.navMenu,
     })}
     ${renderHero({
       ...home.hero,

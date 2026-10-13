@@ -8,6 +8,7 @@ export const common = {
     ],
   },
   backToTop: '返回顶部',
+  navMenu: '打开菜单',
   footer: {
     wechatModalTitle: '微信公众号',
     wechatModalBody: '微信公众号：wukongnotnull',

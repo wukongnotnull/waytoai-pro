@@ -21,6 +21,9 @@ describe('layout factories', () => {
     expect(html).toContain('首页')
     expect(html).toContain('navbarNav')
     expect(html).toContain('navbar-toggler-icon')
+    expect(html).toContain('aria-controls="navbarNav"')
+    expect(html).toContain('aria-expanded="false"')
+    expect(html).toContain('aria-label="菜单"')
   })
 
   it('renderNavbar dropdown', () => {

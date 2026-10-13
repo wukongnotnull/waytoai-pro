@@ -8,6 +8,7 @@ export const common = {
     ],
   },
   backToTop: '返回頂部',
+  navMenu: '打開選單',
   footer: {
     wechatModalTitle: '微信公眾號',
     wechatModalBody: '微信公眾號：wukongnotnull',

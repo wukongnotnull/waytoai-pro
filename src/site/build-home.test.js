@@ -6,6 +6,7 @@ describe('buildHomeHtml i18n', () => {
   it('renders Simplified Chinese by default', () => {
     const html = buildHomeHtml('zh-CN')
     expect(html).toContain('成为会员')
+    expect(html).toContain('aria-label="打开菜单"')
     expect(html).toContain('membership-steps')
     expect(html).not.toContain('membership-contacts')
     expect(html).toContain('关于')
@@ -35,6 +36,7 @@ describe('buildHomeHtml i18n', () => {
   it('renders English', () => {
     const html = buildHomeHtml('en')
     expect(html).toContain('Become a Member')
+    expect(html).toContain('aria-label="Open menu"')
     expect(html).toContain('About')
     expect(html).toContain('<a class="nav-link" href="#products">Products</a>')
     expect(html).not.toContain('dropdown-toggle')
@@ -56,6 +58,7 @@ describe('buildHomeHtml i18n', () => {
   it('renders Traditional Chinese', () => {
     const html = buildHomeHtml('zh-TW')
     expect(html).toContain('成為會員')
+    expect(html).toContain('aria-label="打開選單"')
     expect(html).toContain('<a class="nav-link" href="#products">產品</a>')
     expect(html).not.toContain('dropdown-toggle')
     expect(html).toContain('href="/zh-TW/chronobee"')

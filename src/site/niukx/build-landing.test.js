@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
@@ -246,7 +246,9 @@ describe('buildNiukxLanding', () => {
     expect(html).toContain('管整个平台的superadmin')
     expect(html).toContain('可在后台「系统版本」一键升级')
     expect(html).not.toContain('2核 / 4GB')
-    expect(html).toContain('src="/images/niukx/constellation.png"')
+    expect(html).toContain('src="/images/niukx/constellation.webp"')
+    expect(html).toContain('fetchpriority="high"')
+    expect(html).toContain('decoding="async"')
     expect(html).toContain('width="2000"')
     expect(html).toContain('height="780"')
     expect(html).toContain('alt=""')
@@ -310,9 +312,9 @@ describe('buildNiukxLanding', () => {
     expect(hero).toMatch(/<p class="nx-hero-brand" id="nx-brand">NiukX<\/p>/)
     expect(hero.indexOf('id="nx-brand"')).toBeLessThan(hero.indexOf('<h1>'))
     expect(hero).not.toContain('class="nx-hero-eyebrow"')
-    expect((hero.match(/src="\/images\/niukx\/constellation\.png"/g) || []).length).toBe(1)
+    expect((hero.match(/src="\/images\/niukx\/constellation\.webp"/g) || []).length).toBe(1)
     expect(hero).toMatch(
-      /<div class="nx-actions">[\s\S]*<\/div>\s*<\/div>\s*<img class="nx-constellation" src="\/images\/niukx\/constellation\.png"/
+      /<div class="nx-actions">[\s\S]*<\/div>\s*<\/div>\s*<img class="nx-constellation" src="\/images\/niukx\/constellation\.webp"/
     )
   })
 
@@ -389,7 +391,11 @@ describe('buildNiukxLanding', () => {
   })
 
   it('ships a standalone constellation raster', () => {
-    expect(existsSync(resolve(process.cwd(), 'public/images/niukx/constellation.png'))).toBe(true)
+    const webp = resolve(process.cwd(), 'public/images/niukx/constellation.webp')
+    const png = resolve(process.cwd(), 'public/images/niukx/constellation.png')
+    expect(existsSync(webp)).toBe(true)
+    expect(existsSync(png)).toBe(false)
+    expect(statSync(webp).size).toBeLessThan(200_000)
   })
 
   it('omits the paths section', () => {

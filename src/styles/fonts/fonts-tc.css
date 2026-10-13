@@ -1,6 +1,45 @@
 @import './fonts-latin.css';
-@import '@fontsource/noto-sans-tc/chinese-traditional-400.css';
-@import '@fontsource/noto-sans-tc/chinese-traditional-500.css';
-@import '@fontsource/noto-sans-tc/chinese-traditional-700.css';
-@import '@fontsource/noto-serif-tc/chinese-traditional-400.css';
-@import '@fontsource/noto-serif-tc/chinese-traditional-600.css';
+
+/*
+ * 繁体页面用到的 Noto 子集。字形按繁体地区规范，不能复用简体子集。
+ * 许可见 ./cjk/OFL.txt。重新生成：npm run fonts:subset
+ */
+@font-face {
+  font-family: 'Noto Sans TC';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./cjk/noto-sans-tc-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Sans TC';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./cjk/noto-sans-tc-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Sans TC';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./cjk/noto-sans-tc-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Serif TC';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./cjk/noto-serif-tc-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Serif TC';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./cjk/noto-serif-tc-600.woff2') format('woff2');
+}

@@ -324,6 +324,36 @@ describe('initSite scroll reveal', () => {
     expect(delaysOf('.product-card')).toEqual(['0ms', '80ms'])
   })
 
+  it('reveals an element already in the viewport before the observer can hide it', () => {
+    document.body.innerHTML = `<div class="about-content">about</div>
+      <div class="service-card">later</div>`
+    window.innerHeight = 800
+    const about = document.querySelector('.about-content')
+    const card = document.querySelector('.service-card')
+    about.getBoundingClientRect = () => ({
+      top: 80,
+      bottom: 280,
+      left: 0,
+      right: 200,
+      width: 200,
+      height: 200,
+    })
+    card.getBoundingClientRect = () => ({
+      top: 900,
+      bottom: 1100,
+      left: 0,
+      right: 200,
+      width: 200,
+      height: 200,
+    })
+
+    initSite()
+
+    expect(about.classList.contains('is-visible')).toBe(true)
+    expect(card.classList.contains('is-visible')).toBe(false)
+    expect(observers[0].observed).toEqual([card])
+  })
+
   it('leaves a card with no peers of its kind undelayed', () => {
     // Nothing to cascade against, so the lookup must give up rather than climb
     // to the body and line the card up behind unrelated sections.
@@ -407,6 +437,20 @@ describe('initSite back-to-top button', () => {
     backToTopButton().click()
 
     expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' })
+  })
+
+  it('jumps to the top when the user prefers reduced motion', () => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: true,
+      media: '(prefers-reduced-motion: reduce)',
+      addEventListener() {},
+      removeEventListener() {},
+    }))
+    initSite({ backToTopLabel: 'Back to top' })
+
+    backToTopButton().click()
+
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'auto' })
   })
 
   it('only recolors on hover, never moving or shadowing the button', () => {

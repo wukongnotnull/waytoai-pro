@@ -7,22 +7,8 @@ import { buildProductPageLd } from '../../seo/json-ld.js'
 import { ogImageUrl } from '../../seo/og-image.js'
 import { SEO_VERIFICATION_COMMENT } from '../../seo/site.js'
 import { renderDocument } from '../document.js'
+import { renderCopyButtonScript } from '../copy-button.js'
 import { renderNiukxFooter, renderNiukxTopbar } from './chrome.js'
-
-const COPY_SCRIPT = `
-document.addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-copy]');
-  if (!btn) return;
-  const text = btn.getAttribute('data-copy');
-  if (!navigator.clipboard?.writeText) return;
-  navigator.clipboard.writeText(text).then(() => {
-    const done = btn.getAttribute('data-copied-label') || 'Copied';
-    const prev = btn.textContent;
-    btn.textContent = done;
-    setTimeout(() => { btn.textContent = prev; }, 1600);
-  }).catch(() => {});
-});
-`
 
 function communityLink(t, className, label) {
   return `<a class="${className}" href="${escapeAttr(t.links.community)}" rel="noopener noreferrer" target="_blank"${umamiEventAttr(TRACK_EVENT.communityNiukx)}>${escapeHtml(label)}</a>`
@@ -145,7 +131,7 @@ export function renderNiukxBody(locale = DEFAULT_LOCALE) {
             ${hostLink('btn btn-lg btn-outline-light', t.actions.selfHost)}
           </div>
         </div>
-        <img class="nx-constellation" src="/images/niukx/constellation.png" width="2000" height="780" alt="" aria-hidden="true">
+        <img class="nx-constellation" src="/images/niukx/constellation.webp" width="2000" height="780" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
       </div>
     </section>
 
@@ -227,7 +213,9 @@ export function renderNiukxBody(locale = DEFAULT_LOCALE) {
     </section>
     <div class="nx-shell ds-shell">${footer}</div>
   </main>
-  <script>${COPY_SCRIPT}</script>`,
+  <script>
+${renderCopyButtonScript()}
+  </script>`,
   }
 }
 

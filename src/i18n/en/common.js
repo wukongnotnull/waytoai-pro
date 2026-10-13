@@ -8,6 +8,7 @@ export const common = {
     ],
   },
   backToTop: 'Back to top',
+  navMenu: 'Open menu',
   footer: {
     wechatModalTitle: 'WeChat Official Account',
     wechatModalBody: 'WeChat Official Account: wukongnotnull',
