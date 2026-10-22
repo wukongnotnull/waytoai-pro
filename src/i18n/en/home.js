@@ -50,7 +50,7 @@ export const home = {
         },
         {
           path: '/pangu-distill/',
-          label: 'Pangu Distill, and Wukong Git Graph',
+          label: 'Pangu Distill',
           description: 'Extract runnable thinking frameworks from anything',
           tone: 'pangu',
         },
@@ -186,7 +186,7 @@ export const home = {
       },
       {
         kicker: 'New',
-        title: 'Pangu Distill, and Wukong Git Graph',
+        title: 'Pangu Distill',
         description: 'Extract runnable thinking frameworks from anything',
         cta: 'Learn about Pangu Distill →',
         path: '/pangu-distill/',

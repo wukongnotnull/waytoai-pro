@@ -110,3 +110,16 @@ describe('home meta', () => {
     }
   })
 })
+
+describe('separate product identities', () => {
+  for (const [locale, catalog, panguName] of [['zh-CN', zh, '盘古蒸馏'], ['zh-TW', tw, '盤古蒸餾'], ['en', en, 'Pangu Distill']]) {
+    it(`preserves Pangu and Git Graph names independently in ${locale}`, () => {
+      const navigation = catalog.nav.flatMap(item => item.children ?? [])
+      expect(navigation.find(item => item.path === '/pangu-distill/').label).toBe(panguName)
+      expect(catalog.products.spotlights.find(item => item.path === '/pangu-distill/').title).toBe(panguName)
+      expect(navigation.find(item => item.path === '/wukong-git-graph/').label).toBe('Wukong Git Graph')
+      expect(catalog.products.spotlights.find(item => item.path === '/wukong-git-graph/').title).toBe('Wukong Git Graph')
+      expect(catalog.meta.description).toContain('Wukong Git Graph')
+    })
+  }
+})

@@ -50,7 +50,7 @@ export const home = {
         },
         {
           path: '/pangu-distill/',
-          label: '盘古蒸馏、Wukong Git Graph',
+          label: '盘古蒸馏',
           description: '从任意对象，提取可运行的思维框架',
           tone: 'pangu',
         },
@@ -184,7 +184,7 @@ export const home = {
       },
       {
         kicker: '新品',
-        title: '盘古蒸馏、Wukong Git Graph',
+        title: '盘古蒸馏',
         description: '从任意对象，提取可运行的思维框架',
         cta: '了解盘古蒸馏 →',
         path: '/pangu-distill/',
