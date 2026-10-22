@@ -27,7 +27,7 @@
 
 四条决策定义了整套视觉：
 
-1. **纸感底色 + 墨黑文字**。主背景 `#f0eee6`（ivory-medium），文字 `#141413`（非纯黑）。所有中性色都带暖偏移（R > G > B），没有一个真正的冷灰——这是纸质观感的来源。
+1. **纸感底色 + 墨黑文字**。主背景 `#f9f8f2`（ivory-medium），文字 `#141413`（非纯黑）。浅色页面采用截图暖白，次级分区用纯白 `#ffffff`；文字和描边保持暖中性色。
 2. **无衬线做标题，衬线做正文**。标题 Inter，正文 Source Serif 4。正文用衬线体是刻意的：它让页面读起来像出版物而不是 SaaS 控制台。中文排印只认这三套角色（Sans / Serif / Mono），详见 §4.1。
 3. **等宽体只做元数据**。JetBrains Mono 仅用于标签、日期、技术关键词，常配 `uppercase`。
 4. **零阴影**。层级完全由「暖中性背景色差 + 1px 半透明描边」表达，不使用 `box-shadow`、不使用渐变填充。
@@ -74,8 +74,8 @@ L1 原语              L2 语义（主题作用域）        L3 组件契约
 | Token | 值 | 用途 |
 |---|---|---|
 | `--swatch-ivory-light` | `#faf9f5` | 深色主题文字、卡片层级用浅阶 |
-| `--swatch-ivory-medium` | `#f0eee6` | 页面底 |
-| `--swatch-ivory-dark` | `#e8e6dc` | 次级表面 |
+| `--swatch-ivory-medium` | `#f9f8f2` | 页面底 |
+| `--swatch-ivory-dark` | `#e8e6dc` | 保留的浅中性色阶 |
 | `--swatch-ivory-a10` | `rgba(250,249,245,.10)` | 深色主题描边 |
 | `--swatch-ivory-a20` | `rgba(250,249,245,.20)` | 深色主题描边 hover |
 
@@ -137,7 +137,7 @@ L1 原语              L2 语义（主题作用域）        L3 组件契约
 
 | 类名 | background | text | card | 用途 |
 |---|---|---|---|---|
-| `.theme-light` | ivory-medium | slate-dark | white | 默认（`--surface` → ivory-dark；`--surface-hover` → cloud-light） |
+| `.theme-light` | ivory-medium | slate-dark | white | 默认（`--surface` → white；`--surface-hover` → cloud-light） |
 | `.theme-dark` | slate-dark | ivory-light | slate-medium | 反转深色区块；官网 `#about` 已挂 |
 | `.theme-tinted` | oat | slate-dark | ivory-light | 暖色调区块（次级表面用半透明黑） |
 | `.theme-clay` | clay | ivory-light | ivory-a10 | 品牌色强调区块 |
@@ -602,7 +602,7 @@ html[lang="zh-TW"] {
 
 | 主题 | `--text` / `--background` | `--text-muted` / `--background` |
 |---|---|---|
-| `.theme-light` | 17.5:1 | 6.3:1 |
+| `.theme-light` | 17.33:1 | 6.20:1 |
 | `.theme-dark` | 17.5:1 | 11.8:1 |
 | `.theme-tinted` | 13.3:1 | 4.8:1 |
 | `.theme-clay` | 5.9:1 | 同 `--text` |
@@ -611,7 +611,7 @@ html[lang="zh-TW"] {
 
 - **`.theme-clay` 只有 AA（5.9:1），不得承载长正文**，且饱和底上不设弱化文字层级（`slate-medium` 在 clay 上仅 3.5:1）。链接 hover 靠下划线而非换色。
 - **`--swatch-cloud-dark` / `cloud-medium` 不得用于小字号文字**。`cloud-dark` 在 ivory 底上只有 3.5:1。它们只用于分隔线与装饰。参照系统把 `cloud-medium` 用作 `text-agate`，直接照搬会不可读。
-- `--accent-strong`（`#c6613f`）在 ivory 底上为 3.8:1，**仅可用于大字号**（≥ 24px 或 ≥ 19px 粗体），如 Hero 的 `.text-gradient` 强调词。`--accent`（clay）为 2.96:1，**只做装饰，绝不承载文字**。
+- `--accent-strong`（`#c6613f`）在 `#f9f8f2` 底上为 3.81:1，**仅可用于大字号**（≥ 24px 或 ≥ 19px 粗体），如 Hero 的 `.text-gradient` 强调词。`--accent`（clay）**只做装饰，绝不承载文字**。
 - 图标社交链接保留 `title`；模态关闭按钮保留 `aria-label`。
 - 装饰性元素一律 `aria-hidden="true"` 且不承载信息。
 - 语言切换器 `role="navigation"` + `aria-label`，当前项 `aria-current="true"`。

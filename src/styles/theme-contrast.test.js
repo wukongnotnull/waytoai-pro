@@ -80,7 +80,7 @@ const FLOORS = {
 describe('theme contrast', () => {
   it('reads the palette out of _variables.css', () => {
     expect(Object.keys(swatches).length).toBeGreaterThan(15)
-    expect(swatches['--swatch-ivory-medium']).toBe('#f0eee6')
+    expect(swatches['--swatch-ivory-medium']).toBe('#f9f8f2')
   })
 
   it('keeps .theme-tinted and .theme-clay out of the shared token file', () => {

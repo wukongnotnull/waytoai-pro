@@ -28,7 +28,7 @@ const outDir = resolve(root, 'public/og')
 // Straight from src/styles/_variables.css. Kept as literals because rsvg has no
 // notion of custom properties; the test in src/seo/og-image.test.js checks they
 // still match the token file.
-const PAPER = '#f0eee6'
+const PAPER = '#f9f8f2'
 const CARD = '#faf9f5'
 const INK = '#141413'
 const MUTED = '#5e5d59'
