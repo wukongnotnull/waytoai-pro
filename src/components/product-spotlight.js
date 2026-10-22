@@ -95,8 +95,29 @@ function renderPromptBoardVisual() {
                 </div>`
 }
 
+/** A compact history preview: ink mainline, clay feature branch, commit rows. */
+function renderGitGraphVisual(label) {
+  return `<div class="product-spotlight-git" aria-hidden="true">
+    <div class="psg-legend"><code><i></i>main</code><code><i></i>feature</code></div>
+    <svg viewBox="0 0 360 160" fill="none">
+      <path class="psg-main" d="M28 20V140"/>
+      <path class="psg-branch" d="M28 20C28 36 70 34 70 50V110C70 126 28 124 28 140"/>
+      <g class="psg-commits">
+        <path d="M110 20H242M110 50H276M110 80H222M110 110H254M110 140H206"/>
+      </g>
+      <g class="psg-meta"><path d="M258 20H316M292 50H332M238 80H300M270 110H324M222 140H280"/></g>
+      <circle class="psg-node psg-main" cx="28" cy="20" r="6"/>
+      <circle class="psg-node psg-branch" cx="70" cy="50" r="5"/>
+      <circle class="psg-node psg-branch" cx="70" cy="80" r="5"/>
+      <circle class="psg-node psg-branch" cx="70" cy="110" r="5"/>
+      <circle class="psg-node psg-main" cx="28" cy="140" r="6"/>
+    </svg>
+    <span class="psg-caption">${escapeHtml(label)}</span>
+  </div>`
+}
+
 function renderSpotlightVisual(visual = 'tape', label = '') {
-  if (visual === 'git-graph') return `<div class="product-spotlight-git" aria-hidden="true"><svg viewBox="0 0 140 120" fill="none"><path d="M35 10V110M35 10C35 40 100 20 100 55V75C100 105 35 80 35 110"/><circle cx="35" cy="10" r="5"/><circle cx="100" cy="55" r="5"/><circle cx="100" cy="75" r="5"/><circle cx="35" cy="110" r="5"/></svg><span>${escapeHtml(label)}</span></div>`
+  if (visual === 'git-graph') return renderGitGraphVisual(label)
   if (visual === 'plan-apply') return renderPlanApplyVisual()
   if (visual === 'preview-select') return renderPreviewSelectVisual()
   if (visual === 'engineering-pipeline') return renderEngineeringPipelineVisual()

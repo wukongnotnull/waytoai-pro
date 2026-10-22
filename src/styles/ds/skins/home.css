@@ -2,7 +2,63 @@
 @import '../../_sections.css';
 @import '../../_responsive.css';
 
-.product-spotlight-git { display:flex; align-items:center; justify-content:center; gap:1.5rem; padding:1.5rem; min-height:10rem; }
-.product-spotlight-git svg { width:7rem; height:7rem; stroke:var(--accent); stroke-width:2; flex-shrink:0; }
-.product-spotlight-git circle { fill:var(--background); }
-.product-spotlight-git span { font-family:var(--font-mono); color:var(--text-muted); font-size:.75rem; max-width:12em; }
+.product-spotlight-git {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.psg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.psg-legend code {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+}
+
+.psg-legend i {
+  width: .4rem;
+  height: .4rem;
+  border-radius: var(--radius-round);
+  background: var(--text);
+}
+
+.psg-legend code:last-child i { background: var(--accent); }
+
+.product-spotlight-git svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.product-spotlight-git .psg-main { stroke: var(--text); }
+.product-spotlight-git .psg-branch { stroke: var(--accent); }
+.product-spotlight-git .psg-node { fill: var(--surface); }
+.psg-commits { stroke: var(--text-muted); stroke-width: 5; opacity: .45; }
+.psg-meta { stroke: var(--text-muted); stroke-width: 3; opacity: .2; }
+
+.psg-caption {
+  padding-top: var(--space-3);
+  border-top: var(--border-w) solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  line-height: var(--lh-normal);
+}
