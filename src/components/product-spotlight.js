@@ -99,17 +99,17 @@ function renderPromptBoardVisual() {
 function renderGitGraphVisual(label) {
   return `<div class="product-spotlight-git" aria-hidden="true">
     <div class="psg-legend"><code><i></i>main</code><code><i></i>feature</code></div>
-    <svg viewBox="0 0 360 100" fill="none">
-      <path class="psg-main" d="M20 62H340"/>
-      <path class="psg-branch" d="M20 62C58 62 62 24 100 24H260C298 24 302 62 340 62"/>
+    <svg viewBox="0 0 360 64" fill="none">
+      <path class="psg-main" d="M20 38H340"/>
+      <path class="psg-branch" d="M20 38C58 38 62 12 100 12H260C298 12 302 38 340 38"/>
       <g class="psg-commits">
-        <path d="M8 86H34M86 46H114M166 46H194M246 46H274M326 86H352"/>
+        <path d="M8 56H34M86 28H114M166 28H194M246 28H274M326 56H352"/>
       </g>
-      <circle class="psg-node psg-main" cx="20" cy="62" r="6"/>
-      <circle class="psg-node psg-branch" cx="100" cy="24" r="5"/>
-      <circle class="psg-node psg-branch" cx="180" cy="24" r="5"/>
-      <circle class="psg-node psg-branch" cx="260" cy="24" r="5"/>
-      <circle class="psg-node psg-main" cx="340" cy="62" r="6"/>
+      <circle class="psg-node psg-main" cx="20" cy="38" r="5"/>
+      <circle class="psg-node psg-branch" cx="100" cy="12" r="4"/>
+      <circle class="psg-node psg-branch" cx="180" cy="12" r="4"/>
+      <circle class="psg-node psg-branch" cx="260" cy="12" r="4"/>
+      <circle class="psg-node psg-main" cx="340" cy="38" r="5"/>
     </svg>
     <span class="psg-caption">${escapeHtml(label)}</span>
   </div>`
