@@ -2,7 +2,7 @@ export const home = {
   meta: {
     title: 'AI之道｜悟空非空也粉丝专享的AI学习与产品',
     description:
-      '悟空非空也出品：AI学习与会员服务，以及Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX与盘古蒸馏',
+      '悟空非空也出品：AI学习与会员服务，以及Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX与盘古蒸馏、Wukong Git Graph',
   },
   brand: 'AI之道',
   nav: [
@@ -11,6 +11,7 @@ export const home = {
     {
       label: '产品',
       children: [
+        {"path": "/wukong-git-graph/", "label": "Wukong Git Graph", "description": "AI编程中的只读Git图", "tone": "git-graph"},
         {
           path: '/qnoto/',
           label: 'Qnoto',
@@ -49,7 +50,7 @@ export const home = {
         },
         {
           path: '/pangu-distill/',
-          label: '盘古蒸馏',
+          label: '盘古蒸馏、Wukong Git Graph',
           description: '从任意对象，提取可运行的思维框架',
           tone: 'pangu',
         },
@@ -132,6 +133,7 @@ export const home = {
     title: '核心产品',
     subtitle: '创新AI产品矩阵',
     spotlights: [
+      {"kicker": "Codex · Claude Code", "title": "Wukong Git Graph", "description": "在Codex或Claude Code里，把提交、分支与变更文件连成一张清晰的Git图", "cta": "了解Wukong Git Graph →", "path": "/wukong-git-graph/", "visual": "git-graph", "visualLabel": "AI编程中的只读Git图"},
       {
         kicker: '新品',
         title: 'Qnoto',
@@ -182,7 +184,7 @@ export const home = {
       },
       {
         kicker: '新品',
-        title: '盘古蒸馏',
+        title: '盘古蒸馏、Wukong Git Graph',
         description: '从任意对象，提取可运行的思维框架',
         cta: '了解盘古蒸馏 →',
         path: '/pangu-distill/',

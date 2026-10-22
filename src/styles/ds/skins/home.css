@@ -1,3 +1,8 @@
 /* Home skin — page sections and home breakpoints. */
 @import '../../_sections.css';
 @import '../../_responsive.css';
+
+.product-spotlight-git { display:flex; align-items:center; justify-content:center; gap:1.5rem; padding:1.5rem; min-height:10rem; }
+.product-spotlight-git svg { width:7rem; height:7rem; stroke:var(--accent); stroke-width:2; flex-shrink:0; }
+.product-spotlight-git circle { fill:var(--background); }
+.product-spotlight-git span { font-family:var(--font-mono); color:var(--text-muted); font-size:.75rem; max-width:12em; }

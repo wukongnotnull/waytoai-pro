@@ -95,7 +95,8 @@ function renderPromptBoardVisual() {
                 </div>`
 }
 
-function renderSpotlightVisual(visual = 'tape') {
+function renderSpotlightVisual(visual = 'tape', label = '') {
+  if (visual === 'git-graph') return `<div class="product-spotlight-git" aria-hidden="true"><svg viewBox="0 0 140 120" fill="none"><path d="M35 10V110M35 10C35 40 100 20 100 55V75C100 105 35 80 35 110"/><circle cx="35" cy="10" r="5"/><circle cx="100" cy="55" r="5"/><circle cx="100" cy="75" r="5"/><circle cx="35" cy="110" r="5"/></svg><span>${escapeHtml(label)}</span></div>`
   if (visual === 'plan-apply') return renderPlanApplyVisual()
   if (visual === 'preview-select') return renderPreviewSelectVisual()
   if (visual === 'engineering-pipeline') return renderEngineeringPipelineVisual()
@@ -106,9 +107,9 @@ function renderSpotlightVisual(visual = 'tape') {
   return renderTapeVisual()
 }
 
-export function renderProductSpotlight({ href, kicker, title, description, cta, visual = 'tape', trackEvent }) {
+export function renderProductSpotlight({ href, kicker, title, description, cta, visual = 'tape', visualLabel, trackEvent }) {
   return `<a class="chronobee-spotlight" href="${escapeAttr(href)}"${umamiEventAttr(trackEvent)}>
-                ${renderSpotlightVisual(visual)}
+                ${renderSpotlightVisual(visual, visualLabel)}
                 <div class="chronobee-spotlight-copy">
                     <p class="chronobee-spotlight-kicker">${escapeHtml(kicker)}</p>
                     <h3>${escapeHtml(title)}</h3>

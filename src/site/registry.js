@@ -11,6 +11,8 @@ import { buildNiukxLanding } from './niukx/build-landing.js'
 import { buildPanguDistillLanding } from './pangu-distill/build-landing.js'
 import { buildQnotoLanding } from './qnoto/build-landing.js'
 
+import { buildWukongGitGraphLanding } from './wukong-git-graph/build-landing.js'
+
 export function redirectStubHtml(to) {
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0;url=${to}"><link rel="canonical" href="${SITE_ORIGIN}${to}"><title>Redirecting</title></head><body><p><a href="${to}">Continue</a></p></body></html>`
 }
@@ -35,6 +37,7 @@ export function redirectStubHtml(to) {
  * - `localized`  omit (or `true`) for one page per locale; `false` for root-only pages
  */
 export const PAGES = [
+  { id: 'wukong-git-graph-landing', path: '/wukong-git-graph/', emit: 'builder', build: buildWukongGitGraphLanding, indexable: true },
   { id: 'home', path: '/', emit: 'html-input', indexable: true },
   {
     id: 'chronobee-landing',

@@ -29,15 +29,15 @@ describe('home meta', () => {
   it('locks titles that name every shipped product and drop hype', () => {
     expect(zh.meta.title).toBe('AI之道｜悟空非空也粉丝专享的AI学习与产品')
     expect(zh.meta.description).toBe(
-      '悟空非空也出品：AI学习与会员服务，以及Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX与盘古蒸馏'
+      '悟空非空也出品：AI学习与会员服务，以及Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX与盘古蒸馏、Wukong Git Graph'
     )
     expect(tw.meta.title).toBe('AI之道｜悟空非空也粉絲專享的AI學習與產品')
     expect(tw.meta.description).toBe(
-      '悟空非空也出品：AI學習與會員服務，以及Qnoto、Chrono Bee、Vole、Wukong Code、靈感繪、NiukX與盤古蒸餾'
+      '悟空非空也出品：AI學習與會員服務，以及Qnoto、Chrono Bee、Vole、Wukong Code、靈感繪、NiukX與盤古蒸餾、Wukong Git Graph'
     )
     expect(en.meta.title).toBe('WayToAI — AI learning and products for fans | by WuKongNotNull')
     expect(en.meta.description).toBe(
-      'Fan-focused AI learning and membership from WuKongNotNull, plus Qnoto, Chrono Bee, Vole, Wukong Code, Image Inspirer, NiukX, and Pangu Distill'
+      'Fan-focused AI learning and membership from WuKongNotNull, plus Qnoto, Chrono Bee, Vole, Wukong Code, Image Inspirer, NiukX, Pangu Distill, and Wukong Git Graph'
     )
   })
 

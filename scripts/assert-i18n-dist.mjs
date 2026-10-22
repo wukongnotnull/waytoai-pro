@@ -18,6 +18,9 @@ const required = [...requiredPageFiles, 'downloads/qnoto.dmg', 'robots.txt', 'si
 // would only prove the file matches itself. Kept as an independent statement of
 // what must stay indexed, so a page dropped from the registry still fails here.
 const sitemapLocs = [
+  'https://waytoai.cn/wukong-git-graph',
+  'https://waytoai.cn/en/wukong-git-graph',
+  'https://waytoai.cn/zh-TW/wukong-git-graph',
   'https://waytoai.cn/',
   'https://waytoai.cn/chronobee',
   'https://waytoai.cn/chronobee/privacy',
@@ -51,6 +54,7 @@ const sitemapLocs = [
 ]
 
 const checks = [
+  ...['', 'en/', 'zh-TW/'].map(prefix => ({file: prefix + 'wukong-git-graph/index.html', include: ['Wukong Git Graph', 'SoftwareApplication', 'FAQPage', '/og/wukong-git-graph.png', 'id="install"', '/git-graph'], exclude: ['git clone', 'npx skills']})),
   {
     file: 'index.html',
     include: [

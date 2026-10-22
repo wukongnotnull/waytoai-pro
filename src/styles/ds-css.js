@@ -8,6 +8,7 @@
 export const DS_CORE_NAME = 'ds-core'
 
 export const DS_SKIN_NAMES = [
+  'wukong-git-graph-landing',
   'home',
   'showcase',
   'product-chrome',
