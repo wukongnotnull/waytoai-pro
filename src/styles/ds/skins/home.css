@@ -5,9 +5,9 @@
 .product-spotlight-git {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-2);
   min-width: 0;
-  padding: var(--space-5);
+  padding: var(--space-4);
   border: var(--border-w) solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -52,10 +52,9 @@
 .product-spotlight-git .psg-branch { stroke: var(--accent); }
 .product-spotlight-git .psg-node { fill: var(--surface); }
 .psg-commits { stroke: var(--text-muted); stroke-width: 5; opacity: .45; }
-.psg-meta { stroke: var(--text-muted); stroke-width: 3; opacity: .2; }
 
 .psg-caption {
-  padding-top: var(--space-3);
+  padding-top: var(--space-2);
   border-top: var(--border-w) solid var(--border);
   color: var(--text-muted);
   font-family: var(--font-mono);

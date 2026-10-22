@@ -95,22 +95,21 @@ function renderPromptBoardVisual() {
                 </div>`
 }
 
-/** A compact history preview: ink mainline, clay feature branch, commit rows. */
+/** A landscape history preview: ink mainline and clay feature branch. */
 function renderGitGraphVisual(label) {
   return `<div class="product-spotlight-git" aria-hidden="true">
     <div class="psg-legend"><code><i></i>main</code><code><i></i>feature</code></div>
-    <svg viewBox="0 0 360 160" fill="none">
-      <path class="psg-main" d="M28 20V140"/>
-      <path class="psg-branch" d="M28 20C28 36 70 34 70 50V110C70 126 28 124 28 140"/>
+    <svg viewBox="0 0 360 100" fill="none">
+      <path class="psg-main" d="M20 62H340"/>
+      <path class="psg-branch" d="M20 62C58 62 62 24 100 24H260C298 24 302 62 340 62"/>
       <g class="psg-commits">
-        <path d="M110 20H242M110 50H276M110 80H222M110 110H254M110 140H206"/>
+        <path d="M8 86H34M86 46H114M166 46H194M246 46H274M326 86H352"/>
       </g>
-      <g class="psg-meta"><path d="M258 20H316M292 50H332M238 80H300M270 110H324M222 140H280"/></g>
-      <circle class="psg-node psg-main" cx="28" cy="20" r="6"/>
-      <circle class="psg-node psg-branch" cx="70" cy="50" r="5"/>
-      <circle class="psg-node psg-branch" cx="70" cy="80" r="5"/>
-      <circle class="psg-node psg-branch" cx="70" cy="110" r="5"/>
-      <circle class="psg-node psg-main" cx="28" cy="140" r="6"/>
+      <circle class="psg-node psg-main" cx="20" cy="62" r="6"/>
+      <circle class="psg-node psg-branch" cx="100" cy="24" r="5"/>
+      <circle class="psg-node psg-branch" cx="180" cy="24" r="5"/>
+      <circle class="psg-node psg-branch" cx="260" cy="24" r="5"/>
+      <circle class="psg-node psg-main" cx="340" cy="62" r="6"/>
     </svg>
     <span class="psg-caption">${escapeHtml(label)}</span>
   </div>`
