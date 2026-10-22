@@ -2,7 +2,7 @@ export const home = {
   meta: {
     title: 'AI之道｜悟空非空也粉絲專享的AI學習與產品',
     description:
-      '悟空非空也出品：AI學習與會員服務，以及Qnoto、Chrono Bee、Vole、Wukong Code、靈感繪、NiukX與盤古蒸餾',
+      '悟空非空也出品：AI學習與會員服務，以及Qnoto、Chrono Bee、Vole、Wukong Code、靈感繪、NiukX與盤古蒸餾、Wukong Git Graph',
   },
   brand: 'AI之道',
   nav: [
@@ -86,6 +86,7 @@ export const home = {
     title: '核心產品',
     subtitle: '創新AI產品矩陣',
     spotlights: [
+      {"kicker": "Codex · Claude Code", "title": "Wukong Git Graph", "description": "在Codex或Claude Code裡，把提交、分支與變更檔案連成一張清晰的Git圖", "cta": "認識Wukong Git Graph →", "path": "/wukong-git-graph/", "visual": "git-graph", "visualLabel": "AI開發中的唯讀Git圖"},
       {
         kicker: '新品',
         title: 'Qnoto',

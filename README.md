@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="AI之道：悟空非空也出品的会员学习站，以及 Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX、盘古蒸馏产品页">
+  <img src="./assets/readme/hero.svg" width="100%" alt="AI之道：悟空非空也出品的会员学习站，以及 Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX、盘古蒸馏、Wukong Git Graph 产品页">
 </p>
 
 <p align="center">
@@ -12,11 +12,13 @@
 
 ## 这是什么
 
-悟空非空也的 **AI之道** 官网源码。生产站 [waytoai.cn](https://waytoai.cn) 是粉丝会员的学习入口，也是 Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX 与盘古蒸馏的产品页。
+悟空非空也的 **AI之道** 官网源码。生产站 [waytoai.cn](https://waytoai.cn) 是粉丝会员的学习入口，也是 Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX、盘古蒸馏与 Wukong Git Graph 的产品页。
 
 Astro 静态站，路径式三语（简 / 繁 / EN），不会按浏览器语言自动跳转。
 
 ## 产品
+
+- **[Wukong Git Graph](https://waytoai.cn/wukong-git-graph)** — 在 Codex 或 Claude Code 中只读查看提交、分支与变更文件。
 
 - **[Qnoto](https://waytoai.cn/qnoto)** — 鼠标移到 MacBook 刘海，笔记立刻展开。本机 Markdown，不必账号。
 - **[Chrono Bee](https://waytoai.cn/chronobee)** — 跨 iPhone、iPad 与 Mac 的时间记录与复盘，本地优先。另有 [隐私政策](https://waytoai.cn/chronobee/privacy) 与 [技术支持](https://waytoai.cn/chronobee/support)。

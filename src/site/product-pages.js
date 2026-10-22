@@ -9,8 +9,11 @@ import { renderImageInspirerBody, imageInspirerSeo } from './image-inspirer/buil
 import { renderNiukxBody, niukxSeo } from './niukx/build-landing.js'
 import { renderPanguDistillBody, panguDistillSeo } from './pangu-distill/build-landing.js'
 
+import { renderWukongGitGraphBody, wukongGitGraphSeo } from './wukong-git-graph/build-landing.js'
+
 /** Astro `[...slug]` renderers for registry pages with `emit: 'builder'`. */
 export const PRODUCT = {
+  'wukong-git-graph-landing': { seo: wukongGitGraphSeo, body: renderWukongGitGraphBody, cssNames: ['ds-core', 'product-chrome', 'wukong-git-graph-landing'] },
   'chronobee-landing': {
     seo: chronobeeSeo,
     body: renderChronoBeeBody,

@@ -165,6 +165,11 @@ function terminalCard(x, y, size) {
   ${rows}`
 }
 
+function gitGraphCard(x, y, size) {
+  return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="20" fill="${CARD}" stroke="${RULE}"/>
+  <g transform="translate(${x + 60} ${y + 65})" fill="none" stroke="${ACCENT}" stroke-width="5"><path d="M40 0V260M40 0C40 80 160 30 160 100V170C160 230 40 190 40 260"/><circle cx="40" cy="0" r="12" fill="${CARD}"/><circle cx="160" cy="100" r="12" fill="${CARD}"/><circle cx="160" cy="170" r="12" fill="${CARD}"/><circle cx="40" cy="260" r="12" fill="${CARD}"/></g>`
+}
+
 function titleMarkup(lines, size, firstBaseline) {
   return lines
     .map(
@@ -198,13 +203,15 @@ function wrapOnSeparator(text, maxLen, sep = ' · ') {
 
 function cardSvg(card, artHref) {
   const two = card.title.length > 1
-  const titleSize = two ? 112 : 150
+  const titleSize = card.file === 'wukong-git-graph.png' ? 100 : two ? 112 : 150
   const titleTop = two ? 268 : 312
   const subY = two ? 452 : 398
   const metaY = two ? 502 : 455
 
   const art =
-    card.motif === 'gallery'
+    card.motif === 'git-graph'
+      ? gitGraphCard(90, 115, 400)
+      : card.motif === 'gallery'
       ? galleryCard(90, 115, 400)
       : card.motif === 'constellation'
         ? constellationCard(90, 115, 400)
@@ -246,6 +253,7 @@ function cardSvg(card, artHref) {
 }
 
 const CARDS = [
+  { file: 'wukong-git-graph.png', motif: 'git-graph', eyebrow: 'CODEX / CLAUDE CODE', title: [{text: 'Wukong'}, {text: 'Git Graph', accent: true}], subtitle: 'See the story behind every commit.', subSize: 30, meta: 'Read-only · No project upload' },
   {
     file: 'home.png',
     art: 'public/favicon.svg',
@@ -329,7 +337,7 @@ const CARDS = [
 
 const tmp = mkdtempSync(resolve(tmpdir(), 'og-'))
 try {
-  for (const card of CARDS) {
+  for (const card of CARDS.filter(card => !process.argv[2] || card.file === process.argv[2] || card.file === process.argv[2] + '.png')) {
     const artHref = card.art ? decodeArt(card.art, tmp, card.artSize) : null
     const svgPath = resolve(tmp, `${card.file}.svg`)
     writeFileSync(svgPath, cardSvg(card, artHref))

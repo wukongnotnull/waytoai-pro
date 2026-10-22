@@ -21,6 +21,7 @@ import {
  * sitemap.xml. Do not regenerate it from PAGES — that would defeat the point.
  */
 const EXPECTED_INVENTORY = [
+  ['/wukong-git-graph/', true],
   ['/', true],
   ['/chronobee/', true],
   ['/chronobee/privacy/', true],

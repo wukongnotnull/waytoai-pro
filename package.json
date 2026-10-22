@@ -1,7 +1,7 @@
 {
   "name": "waytoai-pro",
   "version": "1.0.0",
-  "description": "悟空非空也出品：AI学习与会员服务，以及Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX与盘古蒸馏",
+  "description": "悟空非空也出品：AI学习与会员服务，以及Qnoto、Chrono Bee、Vole、Wukong Code、灵感绘、NiukX与盘古蒸馏、Wukong Git Graph",
   "private": true,
   "scripts": {
     "sync:qnoto-dmg": "node scripts/sync-qnoto-dmg.mjs",

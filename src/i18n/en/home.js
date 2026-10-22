@@ -2,7 +2,7 @@ export const home = {
   meta: {
     title: 'WayToAI — AI learning and products for fans | by WuKongNotNull',
     description:
-      'Fan-focused AI learning and membership from WuKongNotNull, plus Qnoto, Chrono Bee, Vole, Wukong Code, Image Inspirer, NiukX, and Pangu Distill',
+      'Fan-focused AI learning and membership from WuKongNotNull, plus Qnoto, Chrono Bee, Vole, Wukong Code, Image Inspirer, NiukX, Pangu Distill, and Wukong Git Graph',
   },
   brand: 'WayToAI',
   nav: [
@@ -86,6 +86,7 @@ export const home = {
     title: 'Core Products',
     subtitle: 'An innovative AI product lineup',
     spotlights: [
+      {"kicker": "Codex · Claude Code", "title": "Wukong Git Graph", "description": "Explore commits, branches, and changed files in a clear Git graph, inside Codex or Claude Code.", "cta": "Explore Wukong Git Graph →", "path": "/wukong-git-graph/", "visual": "git-graph", "visualLabel": "A read-only Git graph for AI coding"},
       {
         kicker: 'New',
         title: 'Qnoto',

@@ -3,6 +3,9 @@ import { escapeAttr } from './html.js'
 const EVENT_NAME = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
 
 export const TRACK_EVENT = {
+  productWukongGitGraph: 'cta-product-wukong-git-graph',
+  installWukongGitGraph: 'cta-install-wukong-git-graph',
+  githubWukongGitGraph: 'cta-github-wukong-git-graph',
   membership: 'cta-membership',
   feishuWiki: 'cta-feishu-wiki',
   feishuCommunity: 'cta-feishu-community',
@@ -82,6 +85,7 @@ export function homeProductCardTrackEvent(product) {
 }
 
 const SPOTLIGHT_EVENTS = {
+  '/wukong-git-graph/': TRACK_EVENT.productWukongGitGraph,
   '/qnoto/': TRACK_EVENT.productQnoto,
   '/chronobee/': TRACK_EVENT.productChronobee,
   '/vole/': TRACK_EVENT.productVole,

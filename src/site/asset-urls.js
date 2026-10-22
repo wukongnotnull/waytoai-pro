@@ -12,7 +12,10 @@ import imageInspirerLandingSkin from '../styles/ds/skins/image-inspirer-landing.
 import niukxLandingSkin from '../styles/ds/skins/niukx-landing.css?url'
 import panguDistillLandingSkin from '../styles/ds/skins/pangu-distill-landing.css?url'
 
+import wukongGitGraphSkin from '../styles/ds/skins/wukong-git-graph-landing.css?url'
+
 const TABLE = {
+  'wukong-git-graph-landing': wukongGitGraphSkin,
   'fonts-sc': fontsSc,
   'fonts-tc': fontsTc,
   'ds-core': dsCore,

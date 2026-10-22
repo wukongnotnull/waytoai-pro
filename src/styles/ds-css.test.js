@@ -18,6 +18,7 @@ describe('ds-css registry', () => {
   it('exposes ds-core and the approved skins', () => {
     expect(DS_CORE_NAME).toBe('ds-core')
     expect(DS_SKIN_NAMES).toEqual([
+      'wukong-git-graph-landing',
       'home',
       'showcase',
       'product-chrome',

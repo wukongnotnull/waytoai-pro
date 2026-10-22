@@ -95,7 +95,28 @@ function renderPromptBoardVisual() {
                 </div>`
 }
 
-function renderSpotlightVisual(visual = 'tape') {
+/** A landscape history preview: ink mainline and clay feature branch. */
+function renderGitGraphVisual(label) {
+  return `<div class="product-spotlight-git" aria-hidden="true">
+    <div class="psg-legend"><code><i></i>main</code><code><i></i>feature</code></div>
+    <svg viewBox="0 0 360 64" fill="none">
+      <path class="psg-main" d="M20 38H340"/>
+      <path class="psg-branch" d="M20 38C58 38 62 12 100 12H260C298 12 302 38 340 38"/>
+      <g class="psg-commits">
+        <path d="M8 56H34M86 28H114M166 28H194M246 28H274M326 56H352"/>
+      </g>
+      <circle class="psg-node psg-main" cx="20" cy="38" r="5"/>
+      <circle class="psg-node psg-branch" cx="100" cy="12" r="4"/>
+      <circle class="psg-node psg-branch" cx="180" cy="12" r="4"/>
+      <circle class="psg-node psg-branch" cx="260" cy="12" r="4"/>
+      <circle class="psg-node psg-main" cx="340" cy="38" r="5"/>
+    </svg>
+    <span class="psg-caption">${escapeHtml(label)}</span>
+  </div>`
+}
+
+function renderSpotlightVisual(visual = 'tape', label = '') {
+  if (visual === 'git-graph') return renderGitGraphVisual(label)
   if (visual === 'plan-apply') return renderPlanApplyVisual()
   if (visual === 'preview-select') return renderPreviewSelectVisual()
   if (visual === 'engineering-pipeline') return renderEngineeringPipelineVisual()
@@ -106,9 +127,9 @@ function renderSpotlightVisual(visual = 'tape') {
   return renderTapeVisual()
 }
 
-export function renderProductSpotlight({ href, kicker, title, description, cta, visual = 'tape', trackEvent }) {
+export function renderProductSpotlight({ href, kicker, title, description, cta, visual = 'tape', visualLabel, trackEvent }) {
   return `<a class="chronobee-spotlight" href="${escapeAttr(href)}"${umamiEventAttr(trackEvent)}>
-                ${renderSpotlightVisual(visual)}
+                ${renderSpotlightVisual(visual, visualLabel)}
                 <div class="chronobee-spotlight-copy">
                     <p class="chronobee-spotlight-kicker">${escapeHtml(kicker)}</p>
                     <h3>${escapeHtml(title)}</h3>

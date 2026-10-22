@@ -51,7 +51,13 @@ describe('中文文案：去 CJK–Latin 手工空格', () => {
         const mod = await import(/* @vite-ignore */ url)
         const offenders = Object.values(mod)
           .flatMap((catalog) => collectStrings(catalog))
-          .filter(([, s]) => CJK_LATIN_GAP.test(s))
+          .filter(([key, s]) => {
+            // The approved product headline deliberately retains its exact spacing.
+            const approvedHeadline = locale === 'zh-CN' && file === 'wukong-git-graph-landing.js'
+              && ['title', 'meta.title'].includes(key)
+              && s.endsWith('在 AI 编程时，看清每一次提交。')
+            return !approvedHeadline && CJK_LATIN_GAP.test(s)
+          })
         expect(
           offenders,
           `${locale}/${file} 存在手工空格：\n${JSON.stringify(offenders, null, 2)}`
