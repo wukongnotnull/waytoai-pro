@@ -26,8 +26,8 @@ function graph(t) {
     <figcaption><span>Wukong Git Graph</span><span>${e(t.example)}</span></figcaption>
     <div class="gg-graph-workspace">
       <div class="gg-history">
-        <svg class="gg-tracks" viewBox="0 0 110 280" preserveAspectRatio="none" aria-hidden="true" fill="none"><path d="M30 10V235"/><path class="gg-branch" d="M30 10C30 50 80 40 80 85V160C80 205 30 195 30 235"/><circle cx="30" cy="10" r="7"/><circle class="gg-branch" cx="80" cy="85" r="7"/><circle class="gg-branch" cx="80" cy="160" r="7"/><circle cx="30" cy="235" r="7"/></svg>
-        <ol>${t.commits.map((caption, i) => `<li><div><strong>${e(caption)}</strong>${i === 0 ? '<span class="gg-ref">main</span>' : i === 1 ? '<span class="gg-ref gg-ref-branch">feature/nav</span>' : ''}</div><code>${hashes[i]}</code></li>`).join('')}</ol>
+
+        <ol>${t.commits.map((caption, i) => `<li><span class="gg-row-track" aria-hidden="true">${i < 3 ? `<svg viewBox="0 0 110 100" preserveAspectRatio="none" fill="none"><path d="M30 0V100"/><path class="gg-branch" d="${['M30 0C30 50 80 50 80 100', 'M80 0V100', 'M80 0C80 50 30 50 30 100'][i]}"/></svg>` : ''}<i class="gg-node ${i === 1 || i === 2 ? 'gg-node-branch' : ''}"></i></span><div><strong>${e(caption)}</strong>${i === 0 ? '<span class="gg-ref">main</span>' : i === 1 ? '<span class="gg-ref gg-ref-branch">feature/nav</span>' : ''}</div><code>${hashes[i]}</code></li>`).join('')}</ol>
       </div>
       <aside class="gg-files"><p class="ds-kicker">${e(t.files)}</p><code>e8f0a21</code><ul><li><span>src/navigation.js</span><b>+12 −4</b></li><li><span>src/layout.css</span><b>+8 −2</b></li><li><span>README.md</span><b>+3 −1</b></li></ul><div class="gg-diff" aria-hidden="true"><span> navigation</span><span>+ mobile layout</span><span>+ responsive menu</span><span>− legacy styles</span></div></aside>
     </div>

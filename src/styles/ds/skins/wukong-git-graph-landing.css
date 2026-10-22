@@ -18,11 +18,13 @@ body.gg-landing { --shell: var(--shell-landing); color: var(--text); background:
 .gg-graph figcaption span:first-child { color:var(--text); font-weight:600; }
 .gg-graph-workspace { display:grid; grid-template-columns:1.5fr 1fr; }
 .gg-history { position:relative; padding:1.7rem var(--space-5) var(--space-5) 7rem; }
-.gg-tracks { position:absolute; left:.8rem; top:1.7rem; width:6rem; height:17.5rem; stroke:var(--text); stroke-width:2; }
-.gg-tracks circle { fill:var(--surface); stroke-width:3; }
-.gg-tracks .gg-branch { stroke:var(--accent); }
+.gg-row-track { position:absolute; left:-6.2rem; top:0; width:6rem; height:100%; pointer-events:none; }
+.gg-row-track svg { position:absolute; top:var(--space-3); width:100%; height:100%; stroke:var(--text); stroke-width:2; }
+.gg-row-track .gg-branch { stroke:var(--accent); }
+.gg-node { position:absolute; left:27.2727%; top:var(--space-3); width:var(--space-3); height:var(--space-3); transform:translate(-50%,-50%); border:3px solid var(--text); border-radius:50%; background:var(--surface); }
+.gg-node-branch { left:72.7273%; border-color:var(--accent); }
 .gg-history ol { list-style:none; padding:0; margin:0; }
-.gg-history li { min-height:4.7rem; display:flex; flex-direction:column; justify-content:flex-start; gap:var(--space-2); }
+.gg-history li { position:relative; min-height:4.7rem; display:flex; flex-direction:column; justify-content:flex-start; gap:var(--space-2); }
 .gg-history li>div { display:flex; align-items:center; flex-wrap:wrap; gap:var(--space-2); }
 .gg-history strong { font-family:var(--font-sans); font-weight:500; font-size:var(--fs-detail-m); }
 .gg-history code,.gg-files>code { color:var(--text-muted); font-size:var(--fs-detail-xs); }
@@ -50,7 +52,7 @@ body.gg-landing { --shell: var(--shell-landing); color: var(--text); background:
 .gg-install-steps h3 { color:var(--text-muted); margin-bottom:var(--space-5); }
 .gg-install-steps a { display:block; width:fit-content; color:var(--text); margin:var(--space-3) 0; text-underline-offset:.3em; }
 .gg-install-steps p { display:flex; justify-content:space-between; gap:var(--space-4); font-size:var(--fs-detail-s); }
-.gg-install-steps code { font-size:var(--fs-detail-s); overflow-wrap:anywhere; }
+.gg-install-steps code { color:var(--text); font-size:var(--fs-detail-s); overflow-wrap:anywhere; }
 .gg-faq>div { max-width:50rem; margin-top:var(--space-6); }
 .gg-faq details { border-top:1px solid var(--border); padding:var(--space-5) 0; }
 .gg-faq summary { cursor:pointer; font-family:var(--font-sans); font-size:var(--fs-detail-l); }
@@ -67,7 +69,7 @@ body.gg-landing { --shell: var(--shell-landing); color: var(--text); background:
  .gg-graph figcaption { flex-direction:column; gap:var(--space-2); padding:var(--space-4); }
  .gg-graph-workspace { grid-template-columns:1fr; }
  .gg-history { padding-left:5.8rem; padding-right:.7rem; }
- .gg-tracks { left:0; width:5.5rem; }
+ .gg-row-track { left:-5.8rem; width:5.5rem; }
  .gg-files { border-left:0; border-top:1px solid var(--border); padding:var(--space-5); }
  .gg-diff { display:none; }
  .gg-graph-caption { gap:var(--space-4); padding-bottom:var(--space-8); }

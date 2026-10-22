@@ -64,3 +64,15 @@ describe('Wukong Git Graph content contract', () => {
     expect(html).toContain('data-umami-event="cta-product-wukong-git-graph"')
   })
 })
+
+
+it('binds every graph node to its own history row so wrapped captions retain alignment', () => {
+  for (const locale of ['zh-CN', 'zh-TW', 'en']) {
+    const html = renderWukongGitGraphBody(locale).html
+    const history = html.match(/<div class="gg-history">([\s\S]*?)<\/ol>/)[1]
+    expect(history.match(/class="gg-row-track"/g)).toHaveLength(4)
+    expect(history.match(/class="gg-node /g)).toHaveLength(4)
+    expect(history.match(/preserveAspectRatio="none"/g)).toHaveLength(3)
+    expect(history).not.toContain('class="gg-tracks"')
+  }
+})
