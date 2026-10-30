@@ -484,6 +484,10 @@ section.hero-section {
     margin-top: var(--space-4);
 }
 
+.portrait-controls[hidden] {
+    display: none;
+}
+
 .portrait-controls button {
     padding: var(--space-1) var(--space-2);
     border: var(--border-w) solid var(--border);

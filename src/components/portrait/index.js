@@ -8,8 +8,15 @@ const labels=JSON.parse(root.dataset.portraitLabels);
 const canvas=root.querySelector('canvas'), status=root.querySelector('[data-portrait-status]');
 const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!gl){status.textContent=labels.fallback;canvas.hidden=true;}
-else start().catch(error=>{console.error(error);status.textContent=labels.fallback;canvas.hidden=true;});
+function showFallback(){
+ status.textContent=labels.fallback;canvas.hidden=true;root.querySelector('img').hidden=false;
+ root.querySelector('[data-portrait-tip]').hidden=true;
+ const controls=root.querySelector('.portrait-controls');controls.hidden=true;
+ controls.querySelectorAll('button').forEach(button=>{button.disabled=true;});
+ root.querySelector('[data-portrait-gaze]').setAttribute('aria-pressed','false');
+}
+if(!gl)showFallback();
+else start().catch(error=>{console.error(error);showFallback();});
 async function start(){
  const image=new Image();image.src='/images/portrait/portrait-comic.webp';await image.decode();
  // Assets already contain the calibrated background and bust alpha mask.
@@ -62,7 +69,8 @@ async function start(){
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
  const gazeUniform=gl.getUniformLocation(program,'gaze'),blinkUniform=gl.getUniformLocation(program,'blink');
  let lastPointer=null,pointerType='mouse',rendered=skin.positions(),lastExpression='rest';
- let hand=null,armed=null,mouse={x:0,y:0},gaze={x:0,y:0},follow=true,lastMove=0,nextBlink=performance.now()+2800,blinkAt=-10000,last=performance.now(),active=true;
+ let hand=null,armed=null,mouse={x:0,y:0},gaze={x:0,y:0},follow=true,lastMove=0,nextBlink=performance.now()+2800,blinkAt=-10000,last=performance.now(),active=false;
+ let frameId=null,visible=typeof IntersectionObserver==='undefined';
  const pos=e=>{const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};};
  function occupied(p){
   if(p.x<0||p.y<0||p.x>1||p.y>1)return false;
@@ -85,8 +93,19 @@ async function start(){
  root.querySelector('[data-portrait-reset]').addEventListener('click',()=>{release();skin.reset();mood.reset();fromFace=toFace='rest';faceMix=1;lastPointer=null;gaze={x:0,y:0};mouse={x:0,y:0};lastMove=0;status.textContent=labels.reset;root.querySelector('[data-portrait-tip]').style.opacity='1';});
  root.querySelector('[data-portrait-gaze]').addEventListener('click',e=>{follow=!follow;e.currentTarget.setAttribute('aria-pressed',String(follow));status.textContent=follow?labels.gazeOn:labels.gazeOff;});
  canvas.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();blinkAt=performance.now();}if(e.key==='Escape')root.querySelector('[data-portrait-reset]').click();});
- document.addEventListener('visibilitychange',()=>{active=!document.hidden;last=performance.now();});
- function frame(now){requestAnimationFrame(frame);if(!active)return;const elapsed=Math.min(.05,(now-last)/1000);last=now;const steps=Math.max(1,Math.ceil(elapsed*120));for(let k=0;k<steps;k++)skin.step(elapsed/steps,hand);
+ function updateActivity(){
+  const next=visible&&!document.hidden;if(next===active)return;active=next;
+  if(active){last=performance.now();frameId=requestAnimationFrame(frame);}
+  else{cancelAnimationFrame(frameId);frameId=null;release({type:'pointercancel'});lastPointer=null;lastMove=0;}
+ }
+ document.addEventListener('visibilitychange',updateActivity);
+ if(typeof IntersectionObserver!=='undefined'){
+  const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.target===root){visible=entry.isIntersecting;updateActivity();}
+  });
+  observer.observe(root);
+ }
+ function frame(now){frameId=null;if(!active)return;const elapsed=Math.min(.05,(now-last)/1000);last=now;const steps=Math.max(1,Math.ceil(elapsed*120));for(let k=0;k<steps;k++)skin.step(elapsed/steps,hand);
  rendered=skin.positions();
  const wasRecovering=!!mood.pending;
  const expression=mood.update(now,{settled:skin.settled(),hover:pointerType==='mouse'&&lastPointer!==null&&occupied(lastPointer),held:!!hand,pull:hand?Math.hypot(hand.dx,hand.dy):0});
@@ -105,8 +124,9 @@ async function start(){
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,textures[fromFace]);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,textures[toFace]);
  gl.uniform1f(expressionMixUniform,faceMix);gl.uniform2f(exprOnUniform,fromFace==='rest'?0:1,toFace==='rest'?0:1);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);if(faceMix===1)fromFace=toFace;
+ frameId=requestAnimationFrame(frame);
  }
- canvas.dataset.ready='true';root.querySelector('img').hidden=true;requestAnimationFrame(frame);
+ canvas.dataset.ready='true';root.querySelector('img').hidden=true;updateActivity();
 }
 
 }
