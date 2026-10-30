@@ -14,6 +14,22 @@ export const home = {
     { href: 'https://niukx.waytoai.cn/waytoai', label: '社區' },
   ],
   hero: {
+    portrait: {
+      title: "悟空的互動頭像，可以拖曳臉部，眼睛會跟隨滑鼠",
+      tip: "試著拉拉我的臉",
+      resetButton: "恢復原狀",
+      gazeButton: "眼神跟隨",
+      fallback: "悟空的肖像",
+      pulling: "輕一點，我有點彈性！",
+      reset: "恢復原狀，重新打個招呼",
+      gazeOn: "眼神跟隨已開啟",
+      gazeOff: "眼神跟隨已暫停",
+      rest: "正在和你對視",
+      angry: "哼，再盯著我就生氣啦",
+      shock: "咦？你抓住我了！",
+      ouch: "輕一點，臉被你拉長啦！",
+      dizzy: "略略略，暈乎乎～",
+    },
     titleHtml: '探索<span class="text-gradient">AI之道</span>',
     subtitle: '粉絲專享的AI學習與產品站',
     actions: [

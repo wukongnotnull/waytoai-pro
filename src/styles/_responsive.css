@@ -9,6 +9,16 @@
 
 /* ---- ≤767.98px：多列降列、Hero 按钮转纵向 ---- */
 @media (max-width: 767.98px) {
+    .hero-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-portrait {
+        width: 90%;
+        max-width: 360px;
+        justify-self: center;
+    }
+
     .tech-grid {
         grid-template-columns: repeat(2, 1fr);
     }

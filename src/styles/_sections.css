@@ -351,7 +351,7 @@
 }
 
 /* ============================================
-   Hero — 大标题 + 缩进衬线段落，无装饰层
+   Hero — 左侧文案，右侧互动肖像
    ============================================ */
 /* 提升到与 :where(body:not(.ds-product)) section:nth-child(even) 同特异性
    并后置声明，避免首屏被交替背景规则命中后与导航栏之间出现色缝 */
@@ -364,10 +364,150 @@ section.hero-section {
     padding-bottom: var(--section-main);
 }
 
+.hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-8);
+}
+
 .hero-content {
-    max-width: var(--measure-body);
-    margin-inline: auto;
-    text-align: center;
+    min-width: 0;
+    text-align: left;
+}
+
+.hero-portrait {
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    justify-self: end;
+}
+
+.portrait-stage {
+    position: relative;
+    aspect-ratio: 1;
+    isolation: isolate;
+    touch-action: pan-y;
+}
+
+.portrait-orb {
+    position: absolute;
+    inset: 15% 10% 5%;
+    border-radius: 50%;
+    background: #f46943;
+    z-index: -2;
+}
+
+.portrait-orbit {
+    position: absolute;
+    inset: 12% 6% 3%;
+    border: var(--border-w) solid var(--border-hover);
+    border-radius: 50%;
+    transform: rotate(-22deg);
+    z-index: -3;
+}
+
+.portrait-orbit-alt {
+    inset: 9% 12% 1%;
+    transform: rotate(22deg);
+}
+
+.portrait-canvas,
+.portrait-fallback {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    transform: scale(1.1);
+    transform-origin: 50% 55%;
+    object-fit: contain;
+}
+
+.portrait-canvas {
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+.portrait-canvas.dragging {
+    cursor: grabbing;
+    touch-action: none;
+}
+
+.portrait-hello {
+    position: absolute;
+    top: 7%;
+    right: 7%;
+    font-size: var(--fs-detail-xs);
+    letter-spacing: var(--ls-caps);
+    color: var(--text-muted);
+    transform: rotate(8deg);
+}
+
+.portrait-drag-tip {
+    position: absolute;
+    top: 49%;
+    right: 0;
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--card);
+    color: var(--text);
+    font-size: var(--fs-detail-xs);
+    transform: rotate(7deg);
+    pointer-events: none;
+}
+
+.portrait-drag-tip span {
+    color: var(--accent-strong);
+    margin-right: var(--space-1);
+}
+
+.portrait-status {
+    position: absolute;
+    bottom: 2%;
+    left: 5%;
+    max-width: 90%;
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-round);
+    background: var(--background);
+    color: var(--text-muted);
+    font-size: var(--fs-detail-xs);
+    pointer-events: none;
+}
+
+.portrait-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+}
+
+.portrait-controls[hidden] {
+    display: none;
+}
+
+.portrait-controls button {
+    padding: var(--space-1) var(--space-2);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: var(--fs-detail-xs);
+    cursor: pointer;
+}
+
+.portrait-controls button[aria-pressed="true"] {
+    border-color: var(--accent-strong);
+    color: var(--accent-strong);
+}
+
+.portrait-canvas:focus-visible,
+.portrait-controls button:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 4px;
 }
 
 .hero-title {
@@ -399,7 +539,7 @@ section.hero-section {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: var(--gap-s);
 }
 
