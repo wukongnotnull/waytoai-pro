@@ -51,7 +51,7 @@ describe('hero renders without decorative geometry', () => {
   it('emits only content, no floating decoration layers', () => {
     const hero = renderHero({
       titleHtml: '探索<span class="text-gradient">AI之道</span>',
-      subtitle: '副标题',
+      paragraphs: ['副标题'],
       actions: [
         {
           variant: 'primary',

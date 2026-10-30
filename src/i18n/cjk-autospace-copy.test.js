@@ -16,6 +16,29 @@ const CJK_LATIN_GAP =
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ZH_LOCALES = ['zh-CN', 'zh-TW']
 
+// Q8/Q11/Q12 explicitly approved this narrative, including punctuation and spacing.
+// Keep the old hygiene rules on every other homepage field.
+const APPROVED_HERO = {
+  'zh-CN': {
+    'hero.titleHtml': '你好，我是<br><span class="text-gradient">悟空非空也。</span>',
+    'hero.paragraphs[0]': '我是一名 AI 实践者、独立开发者，也是 AI之道的创始人。喜欢探索新技术，更关心它们能解决什么实际问题。',
+    'hero.paragraphs[1]': '我做笔记、时间记录、AI 编程等方向的工具，也把实践中的方法和经验整理成内容。做出实用的东西，把方法讲清楚，是我想持续做的事。',
+    'hero.paragraphs[2]': '如果你也想把 AI 用到工作和生活中，可以从 AI之道的课程、文档和案例开始。想进一步交流，也可以了解社群和答疑服务。',
+    'hero.actions[1].label': '浏览 AI 知识库',
+  },
+  'zh-TW': {
+    'hero.titleHtml': '你好，我是<br><span class="text-gradient">悟空非空也。</span>',
+    'hero.paragraphs[0]': '我是一名 AI 實踐者、獨立開發者，也是 AI之道的創始人。喜歡探索新技術，更關心它們能解決什麼實際問題。',
+    'hero.paragraphs[1]': '我做筆記、時間記錄、AI 程式設計等方向的工具，也把實踐中的方法和經驗整理成內容。做出實用的東西，把方法講清楚，是我想持續做的事。',
+    'hero.paragraphs[2]': '如果你也想把 AI 用到工作和生活中，可以從 AI之道的課程、文件和案例開始。想進一步交流，也可以了解社群和答疑服務。',
+    'hero.actions[1].label': '瀏覽 AI 知識庫',
+  },
+}
+
+function isApprovedHero(locale, key, text) {
+  return APPROVED_HERO[locale]?.[key] === text
+}
+
 /** 目录清单从文件系统读取，新增文案文件自动纳入护栏。 */
 function catalogFiles(locale) {
   return fs
@@ -56,7 +79,8 @@ describe('中文文案：去 CJK–Latin 手工空格', () => {
             const approvedHeadline = locale === 'zh-CN' && file === 'wukong-git-graph-landing.js'
               && ['title', 'meta.title'].includes(key)
               && s.endsWith('在 AI 编程时，看清每一次提交。')
-            return !approvedHeadline && CJK_LATIN_GAP.test(s)
+            const approvedHero = file === 'home.js' && isApprovedHero(locale, key, s)
+            return !approvedHeadline && !approvedHero && CJK_LATIN_GAP.test(s)
           })
         expect(
           offenders,
@@ -66,13 +90,18 @@ describe('中文文案：去 CJK–Latin 手工空格', () => {
     }
   }
 
-  it('中文首页文案没有句号', () => {
+  it('中文首页仅已批准的个人介绍使用句号', () => {
     for (const [locale, catalog] of [
       ['zh-CN', zh],
       ['zh-TW', tw],
     ]) {
-      const offenders = collectStrings(catalog).filter(([, s]) => s.includes('。'))
+      const offenders = collectStrings(catalog).filter(([key, s]) =>
+        s.includes('。') && !isApprovedHero(locale, key, s))
       expect(offenders, `${locale} ${JSON.stringify(offenders, null, 2)}`).toEqual([])
+      const actual = Object.fromEntries(collectStrings(catalog))
+      for (const [key, value] of Object.entries(APPROVED_HERO[locale])) {
+        expect(actual[key], `${locale} ${key}`).toBe(value)
+      }
     }
   })
 

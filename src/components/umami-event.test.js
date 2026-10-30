@@ -62,6 +62,7 @@ describe('umamiEventAttr', () => {
 
 describe('home mappers', () => {
   it('maps hero membership and wiki actions', () => {
+    expect(homeHeroTrackEvent({ href: '#products' })).toBe('cta-products')
     expect(homeHeroTrackEvent({ href: '#contact' })).toBe('cta-membership')
     expect(
       homeHeroTrackEvent({

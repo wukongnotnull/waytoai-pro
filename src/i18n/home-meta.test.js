@@ -15,7 +15,7 @@ function copySurfaces(catalog) {
   return [
     catalog.meta.title,
     catalog.meta.description,
-    catalog.hero.subtitle,
+    ...catalog.hero.paragraphs,
     ...catalog.nav.flatMap((item) => [
       item.description,
       ...(item.children ?? []).map((child) => child.description),
@@ -51,8 +51,8 @@ describe('home meta', () => {
         expect(text, `${locale}: ${text}`).not.toMatch(HYPE)
       }
     }
-    expect(zh.hero.subtitle).toBe('粉丝专享的AI学习与产品站')
-    expect(tw.hero.subtitle).toBe('粉絲專享的AI學習與產品站')
+    expect(zh.hero.paragraphs).toHaveLength(3)
+    expect(tw.hero.paragraphs).toHaveLength(3)
   })
 
   it('lists Image Inspirer and links the knowledge card', () => {

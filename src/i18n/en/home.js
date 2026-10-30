@@ -30,14 +30,18 @@ export const home = {
       ouch: "Easy, you are stretching my face!",
       dizzy: "Bleh! Feeling a little dizzy!",
     },
-    titleHtml: 'Explore <span class="text-gradient">WayToAI</span>',
-    subtitle: 'A fan-focused site for AI learning and products',
+    titleHtml: 'Hi, I’m<br><span class="text-gradient">WuKongNotNull.</span>',
+    paragraphs: [
+      'I’m an AI practitioner, independent developer, and the founder of WayToAI. I enjoy exploring new technology, with a focus on the practical problems it can solve.',
+      'I build tools for notes, time tracking, and AI coding, and share what I learn along the way. Making useful things and explaining how they work is what I want to keep doing.',
+      'If you want to use AI in your work and everyday life, start with the courses, guides, and examples on WayToAI. You can also explore the community and Q&A services for further support.',
+    ],
     actions: [
-      { variant: 'primary', href: '#contact', label: 'Become a Member', size: 'lg' },
+      { variant: 'primary', href: '#products', label: 'Explore my work', size: 'lg' },
       {
         variant: 'outline',
         href: 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
-        label: 'Feishu Knowledge Base',
+        label: 'Browse the AI knowledge base',
         size: 'lg',
         target: '_blank',
       },

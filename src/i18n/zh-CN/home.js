@@ -30,14 +30,18 @@ export const home = {
       ouch: "轻一点，脸被你拉长啦！",
       dizzy: "略略略，晕乎乎～",
     },
-    titleHtml: '探索<span class="text-gradient">AI之道</span>',
-    subtitle: '粉丝专享的AI学习与产品站',
+    titleHtml: '你好，我是<br><span class="text-gradient">悟空非空也。</span>',
+    paragraphs: [
+      '我是一名 AI 实践者、独立开发者，也是 AI之道的创始人。喜欢探索新技术，更关心它们能解决什么实际问题。',
+      '我做笔记、时间记录、AI 编程等方向的工具，也把实践中的方法和经验整理成内容。做出实用的东西，把方法讲清楚，是我想持续做的事。',
+      '如果你也想把 AI 用到工作和生活中，可以从 AI之道的课程、文档和案例开始。想进一步交流，也可以了解社群和答疑服务。',
+    ],
     actions: [
-      { variant: 'primary', href: '#contact', label: '成为会员', size: 'lg' },
+      { variant: 'primary', href: '#products', label: '看看我的作品', size: 'lg' },
       {
         variant: 'outline',
         href: 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
-        label: '飞书端知识库',
+        label: '浏览 AI 知识库',
         size: 'lg',
         target: '_blank',
       },
