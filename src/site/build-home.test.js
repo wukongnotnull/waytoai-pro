@@ -117,7 +117,7 @@ describe('buildHomeHtml i18n', () => {
 
   it('tags homepage conversion CTAs with Umami event names', () => {
     const html = buildHomeHtml('zh-CN')
-    expect(html).toContain('data-umami-event="cta-membership"')
+    expect(html).toContain('data-umami-event="cta-products"')
     expect(html).toContain('data-umami-event="cta-feishu-wiki"')
     expect(html).toContain('data-umami-event="cta-feishu-community"')
     expect(html).toContain('data-umami-event="cta-consult"')
@@ -134,7 +134,7 @@ describe('buildHomeHtml i18n', () => {
 
   it('keeps the same event names on English home', () => {
     const html = buildHomeHtml('en')
-    expect(html).toContain('data-umami-event="cta-membership"')
+    expect(html).toContain('data-umami-event="cta-products"')
     expect(html).toContain('data-umami-event="cta-product-image-inspirer"')
     expect(html).toContain('data-umami-event="cta-membership-terms"')
   })

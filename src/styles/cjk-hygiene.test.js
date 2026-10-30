@@ -99,8 +99,8 @@ describe('CJK hygiene: Hero / 关于区引文统一衬线', () => {
     expect(variables).not.toMatch(/@font-face/)
   })
 
-  it('hero 副标用衬线栈；about 描述用更小字号并提高对比', () => {
-    const sub = sections.match(/\.hero-subtitle\s*\{([^}]+)\}/)?.[1] ?? ''
+  it('hero 介绍用衬线栈；about 描述用更小字号并提高对比', () => {
+    const sub = sections.match(/\.hero-copy\s*\{([^}]+)\}/)?.[1] ?? ''
     const about = components.match(/\.about-content p\s*\{([^}]+)\}/)?.[1] ?? ''
     const product = components.match(/\.product-lede\s*\{([^}]+)\}/)?.[1] ?? ''
     expect(sub).toMatch(/font-family:\s*var\(--font-serif\)/)

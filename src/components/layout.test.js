@@ -68,7 +68,7 @@ describe('layout factories', () => {
   it('renderHero uses buttons', () => {
     const html = renderHero({
       titleHtml: '探索<span class="text-gradient">AI之道</span>',
-      subtitle: '副标题',
+      paragraphs: ['副标题'],
       actions: [
         { variant: 'primary', href: 'https://example.com', label: '飞书端知识库', size: 'lg', target: '_blank' },
         { variant: 'outline', href: '#contact', label: '成为会员', size: 'lg' },
@@ -118,7 +118,7 @@ describe('layout factories', () => {
   })
 
   it('omitted raw-HTML params render empty, never a literal undefined', () => {
-    const hero = renderHero({ subtitle: '副标题' })
+    const hero = renderHero({ paragraphs: ['副标题'] })
     expect(hero).not.toContain('undefined')
     expect(hero).toContain('<h1 class="hero-title"></h1>')
 

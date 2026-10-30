@@ -360,27 +360,32 @@ section.hero-section {
     display: flex;
     align-items: center;
     background: var(--background);
-    padding-top: var(--section-top);
-    padding-bottom: var(--section-main);
+    padding-top: calc(var(--nav-height) + var(--space-8));
+    padding-bottom: var(--space-8);
 }
 
 .hero-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-8);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "title portrait" "content portrait";
+    align-items: start;
+    column-gap: var(--space-8);
+    row-gap: var(--space-6);
 }
 
 .hero-content {
+    grid-area: content;
     min-width: 0;
     text-align: left;
 }
 
 .hero-portrait {
+    grid-area: portrait;
     width: 100%;
-    max-width: 440px;
+    max-width: 560px;
     min-width: 0;
     justify-self: end;
+    align-self: center;
 }
 
 .portrait-stage {
@@ -396,20 +401,6 @@ section.hero-section {
     border-radius: 50%;
     background: #f46943;
     z-index: -2;
-}
-
-.portrait-orbit {
-    position: absolute;
-    inset: 12% 6% 3%;
-    border: var(--border-w) solid var(--border-hover);
-    border-radius: 50%;
-    transform: rotate(-22deg);
-    z-index: -3;
-}
-
-.portrait-orbit-alt {
-    inset: 9% 12% 1%;
-    transform: rotate(22deg);
 }
 
 .portrait-canvas,
@@ -433,16 +424,6 @@ section.hero-section {
     touch-action: none;
 }
 
-.portrait-hello {
-    position: absolute;
-    top: 7%;
-    right: 7%;
-    font-size: var(--fs-detail-xs);
-    letter-spacing: var(--ls-caps);
-    color: var(--text-muted);
-    transform: rotate(8deg);
-}
-
 .portrait-drag-tip {
     position: absolute;
     top: 49%;
@@ -464,16 +445,14 @@ section.hero-section {
 
 .portrait-status {
     position: absolute;
-    bottom: 2%;
-    left: 5%;
-    max-width: 90%;
-    padding: var(--space-2) var(--space-3);
-    border: var(--border-w) solid var(--border);
-    border-radius: var(--radius-round);
-    background: var(--background);
-    color: var(--text-muted);
-    font-size: var(--fs-detail-xs);
-    pointer-events: none;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
 }
 
 .portrait-controls {
@@ -511,13 +490,15 @@ section.hero-section {
 }
 
 .hero-title {
+    grid-area: title;
+    container-type: inline-size;
     font-family: var(--font-sans);
     font-size: var(--fs-display-xxl);
     font-weight: var(--fw-bold);
     line-height: var(--lh-tight);
     letter-spacing: var(--ls-tighter);
     color: var(--text);
-    margin-bottom: var(--space-6);
+    margin-bottom: 0;
     text-wrap: balance;
 }
 
@@ -526,13 +507,23 @@ section.hero-section {
     color: var(--accent-strong);
 }
 
-.hero-subtitle {
+.hero-title:lang(en) .text-gradient {
+    font-size: min(1em, 12cqi);
+}
+
+.hero-copy {
+    display: grid;
+    gap: var(--space-5);
     font-family: var(--font-serif);
     font-size: var(--fs-para-m);
     font-weight: var(--fw-regular);
     line-height: var(--lh-normal);
-    color: var(--text-muted);
-    margin-bottom: var(--space-9);
+    color: var(--text);
+    margin-bottom: var(--space-6);
+}
+
+.hero-copy p {
+    margin: 0;
 }
 
 .hero-buttons {

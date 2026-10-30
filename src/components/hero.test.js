@@ -1,0 +1,36 @@
+// @vitest-environment jsdom
+import { describe, expect, it } from 'vitest'
+import { renderHero } from './hero.js'
+import { home as zh } from '../i18n/zh-CN/home.js'
+import { home as tw } from '../i18n/zh-TW/home.js'
+import { home as en } from '../i18n/en/home.js'
+
+describe('personal introduction hero', () => {
+  for (const [locale, home] of [['zh-CN', zh], ['zh-TW', tw], ['en', en]]) {
+    it(`introduces the creator and offers products and learning in ${locale}`, () => {
+      document.body.innerHTML = renderHero(home.hero)
+      const hero = document.querySelector('#home')
+      expect(hero.querySelector('h1 br')).not.toBeNull()
+      expect(hero.querySelector('h1 .text-gradient').textContent).toMatch(/悟空非空也|WuKongNotNull/)
+      expect([...hero.querySelectorAll('.hero-copy p')].map(p => p.textContent)).toEqual(home.hero.paragraphs)
+      expect(hero.querySelectorAll('.hero-copy p')).toHaveLength(3)
+      expect(hero.querySelector('.btn-primary').getAttribute('href')).toBe('#products')
+      expect(hero.querySelector('.btn-outline-light').getAttribute('href')).toBe(
+        'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
+      )
+      // Source order also gives mobile and screen-reader users title → portrait → copy/actions.
+      expect([...hero.querySelector('.hero-layout').children].map(node => node.className)).toEqual([
+        'hero-title', 'hero-portrait', 'hero-content',
+      ])
+      expect(hero.querySelector('.portrait-orbit, .portrait-hello')).toBeNull()
+      expect(hero.querySelector('[data-portrait-status]').getAttribute('aria-live')).toBe('polite')
+      expect(hero.querySelectorAll('.portrait-controls button')).toHaveLength(2)
+    })
+  }
+
+  it('escapes each introduction paragraph as text', () => {
+    document.body.innerHTML = renderHero({ paragraphs: ['<img src=x onerror=alert(1)>'] })
+    expect(document.querySelector('.hero-copy p').textContent).toBe('<img src=x onerror=alert(1)>')
+    expect(document.querySelector('.hero-copy img')).toBeNull()
+  })
+})

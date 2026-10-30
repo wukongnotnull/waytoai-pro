@@ -3,6 +3,7 @@ import { escapeAttr } from './html.js'
 const EVENT_NAME = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
 
 export const TRACK_EVENT = {
+  products: 'cta-products',
   productWukongGitGraph: 'cta-product-wukong-git-graph',
   installWukongGitGraph: 'cta-install-wukong-git-graph',
   githubWukongGitGraph: 'cta-github-wukong-git-graph',
@@ -60,6 +61,7 @@ export function umamiHitSpan(name) {
 const HOME_WIKI = 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf'
 
 export function homeHeroTrackEvent(action) {
+  if (action?.href === '#products') return TRACK_EVENT.products
   if (action?.href === '#contact') return TRACK_EVENT.membership
   if (action?.href === HOME_WIKI) return TRACK_EVENT.feishuWiki
   return undefined
