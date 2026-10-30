@@ -20,6 +20,6 @@ it('keeps the latest static portrait visible when WebGL is unavailable', () => {
 
   expect(root.querySelector('canvas').hidden).toBe(true)
   expect(root.querySelector('img').hidden).toBe(false)
-  expect(root.querySelector('img').getAttribute('src')).toBe('/images/portrait/portrait-comic.png')
+  expect(root.querySelector('img').getAttribute('src')).toBe('/images/portrait/portrait-comic.webp')
   expect(root.querySelector('[data-portrait-status]').textContent).toBe(home.hero.portrait.fallback)
 })

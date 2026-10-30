@@ -18,7 +18,7 @@ export function renderHero({ titleHtml = '', subtitle, actions = [], portrait = 
                     <div class="portrait-orbit" aria-hidden="true"></div>
                     <div class="portrait-orbit portrait-orbit-alt" aria-hidden="true"></div>
                     <span class="portrait-hello" aria-hidden="true">HELLO, HUMAN.</span>
-                    <img class="portrait-fallback" src="/images/portrait/portrait-comic.png" width="1254" height="1254" alt="${escapeHtml(portrait.fallback)}" fetchpriority="high">
+                    <img class="portrait-fallback" src="/images/portrait/portrait-comic.webp" width="1254" height="1254" alt="${escapeHtml(portrait.fallback)}" fetchpriority="high">
                     <canvas class="portrait-canvas" aria-label="${escapeHtml(portrait.title)}" tabindex="0"></canvas>
                     <div class="portrait-drag-tip" data-portrait-tip aria-hidden="true"><span>↔</span> ${escapeHtml(portrait.tip)}</div>
                     <div class="portrait-status" data-portrait-status aria-live="polite">${escapeHtml(portrait.rest)}</div>

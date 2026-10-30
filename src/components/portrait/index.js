@@ -11,16 +11,11 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!gl){status.textContent=labels.fallback;canvas.hidden=true;}
 else start().catch(error=>{console.error(error);status.textContent=labels.fallback;canvas.hidden=true;});
 async function start(){
- const image=new Image();image.src='/images/portrait/portrait-comic.png';await image.decode();
- // Remove only the near-white background connected to the image boundary.
- // The source crop remains intact on disk; the mask is made in the browser.
+ const image=new Image();image.src='/images/portrait/portrait-comic.webp';await image.decode();
+ // Assets already contain the calibrated background and bust alpha mask.
  const cut=document.createElement('canvas');cut.width=image.width;cut.height=image.height;
  const ctx=cut.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
- const pixels=ctx.getImageData(0,0,cut.width,cut.height),{data}=pixels,w=cut.width,h=cut.height;
- const visited=new Uint8Array(w*h),queue=new Int32Array(w*h);let head=0,tail=0;
- function add(i){if(i<0||i>=w*h||visited[i])return;visited[i]=1;const k=i*4;const garment=Math.floor(i/w)/h>.70+.70*((i%w)/w-.5)**2;if(!garment&&Math.min(data[k],data[k+1],data[k+2])>244){queue[tail++]=i;data[k+3]=0;}}
- for(let x=0;x<w;x++){add(x);add((h-1)*w+x);}for(let y=0;y<h;y++){add(y*w);add(y*w+w-1);}
- while(head<tail){const i=queue[head++];if(i%w)add(i-1);if(i%w<w-1)add(i+1);add(i-w);add(i+w);}ctx.putImageData(pixels,0,0);
+ const {data}=ctx.getImageData(0,0,cut.width,cut.height),w=cut.width,h=cut.height;
  const vert=`attribute vec2 home;attribute vec2 offset;varying vec2 uv;varying float strain;void main(){uv=(home-vec2(.01,-.04))/vec2(.98,.98);strain=length(offset);vec2 p=home+offset;gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0.,1.);}`;
  const frag=`precision highp float;uniform sampler2D photo;uniform sampler2D exprA;uniform sampler2D exprB;uniform vec2 exprOn;uniform float expressionMix;uniform vec2 gaze;uniform float blink;varying vec2 uv;varying float strain;
  // Recompose only the iris inside a fixed eye opening. Eyelids and glasses
@@ -49,13 +44,12 @@ async function start(){
  vec3 faceA=mix(color.rgb,texture2D(exprA,uv).rgb,exprOn.x);
  vec3 faceB=mix(color.rgb,texture2D(exprB,uv).rgb,exprOn.y);
  color.rgb=mix(color.rgb,mix(faceA,faceB,expressionMix),faceMask);
- vec2 original=vec2(.01,-.04)+uv*vec2(.98,.98);if(original.y>.55)color.a*=1.-smoothstep(.397,.401,distance(original,vec2(.5,.54)));
  color.rgb*=1.+min(strain*.3,.09);if(color.a<.01)discard;gl_FragColor=color;}`;
  function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
  const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vert));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
  function makeTexture(source){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);return t;}
- const texture=makeTexture(cut),textures={rest:texture};
- const assetLoad=Promise.all(['angry','shock','ouch','dizzy'].map(async name=>{const img=new Image();img.src=`/images/portrait/comic-${name}.png`;try{await img.decode();textures[name]=makeTexture(img);}catch(error){console.error(`Expression ${name} unavailable`,error);}}));
+ const texture=makeTexture(image),textures={rest:texture};
+ const assetLoad=Promise.all(['angry','shock','ouch','dizzy'].map(async name=>{const img=new Image();img.src=`/images/portrait/comic-${name}.webp`;try{await img.decode();textures[name]=makeTexture(img);}catch(error){console.error(`Expression ${name} unavailable`,error);}}));
  assetLoad.then(()=>{canvas.dataset.expressions=Object.keys(textures).length===5?'ready':'partial';});
  gl.uniform1i(gl.getUniformLocation(program,'photo'),0);gl.uniform1i(gl.getUniformLocation(program,'exprA'),1);gl.uniform1i(gl.getUniformLocation(program,'exprB'),2);
  const expressionMixUniform=gl.getUniformLocation(program,'expressionMix'),exprOnUniform=gl.getUniformLocation(program,'exprOn');
