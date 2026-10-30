@@ -14,6 +14,22 @@ export const home = {
     { href: 'https://niukx.waytoai.cn/waytoai', label: 'Community' },
   ],
   hero: {
+    portrait: {
+      title: "Wukong's interactive portrait. Drag the face; the eyes follow your pointer.",
+      tip: "Give my face a little pull",
+      resetButton: "Reset",
+      gazeButton: "Eye tracking",
+      fallback: "Portrait of Wukong",
+      pulling: "Easy there, I am a little elastic!",
+      reset: "Reset. Say hello again!",
+      gazeOn: "Eye tracking on",
+      gazeOff: "Eye tracking paused",
+      rest: "Looking at you",
+      angry: "Hey, stop staring!",
+      shock: "Oh! You caught me!",
+      ouch: "Easy, you are stretching my face!",
+      dizzy: "Bleh! Feeling a little dizzy!",
+    },
     titleHtml: 'Explore <span class="text-gradient">WayToAI</span>',
     subtitle: 'A fan-focused site for AI learning and products',
     actions: [
