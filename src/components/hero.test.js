@@ -16,7 +16,7 @@ describe('personal introduction hero', () => {
       expect(hero.querySelectorAll('.hero-copy p')).toHaveLength(3)
       expect(hero.querySelector('.hero-copy p strong')).not.toBeNull()
       expect(hero.querySelector('.hero-copy p strong').textContent).toBe(home.hero.introEmphasis)
-      expect(hero.querySelector('.btn-primary').getAttribute('href')).toBe('#products')
+      expect(hero.querySelector('.btn-primary').getAttribute('href')).toBe('#work')
       expect(hero.querySelector('.btn-outline-light').getAttribute('href')).toBe(
         'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
       )

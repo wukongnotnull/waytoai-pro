@@ -26,7 +26,7 @@ describe('Wukong Git Graph product integration', () => {
     it(`exposes the product on home in ${locale}`, () => {
       const { home } = getHomeMessages(locale)
       expect(home.products.spotlights.some(p => p.path === '/wukong-git-graph/')).toBe(true)
-      expect(home.nav.some(item => item.href === '#products')).toBe(true)
+      expect(home.nav.some(item => item.href === '#work')).toBe(true)
     })
   }
 })

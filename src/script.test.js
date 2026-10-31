@@ -41,20 +41,20 @@ const NAV_HTML = `<nav class="navbar navbar-expand-lg">
   <div class="collapse navbar-collapse" id="navbarNav">
     <ul class="navbar-nav">
       <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" id="toggle-link" href="#products" role="button" data-bs-toggle="dropdown" aria-expanded="false">产品</a>
+        <a class="nav-link dropdown-toggle" id="toggle-link" href="#work" role="button" data-bs-toggle="dropdown" aria-expanded="false">产品</a>
         <ul class="dropdown-menu nav-products-menu">
           <li><a class="dropdown-item" href="/qnoto/">Qnoto</a></li>
         </ul>
       </li>
-      <li class="nav-item"><a class="nav-link dropdown-toggle" id="plain-toggle-link" href="#products">无 data-bs-toggle</a></li>
-      <li class="nav-item"><a class="nav-link" id="hash-link" href="#products">产品矩阵</a></li>
+      <li class="nav-item"><a class="nav-link dropdown-toggle" id="plain-toggle-link" href="#work">无 data-bs-toggle</a></li>
+      <li class="nav-item"><a class="nav-link" id="hash-link" href="#work">产品矩阵</a></li>
       <li class="nav-item"><a class="nav-link" id="bare-hash-link" href="#">占位</a></li>
       <li class="nav-item"><a class="nav-link" id="missing-link" href="#nowhere">缺失锚点</a></li>
       <li class="nav-item"><a class="nav-link" id="no-href-link">无 href</a></li>
     </ul>
   </div>
 </nav>
-<section id="products"></section>`
+<section id="work"></section>`
 
 function click(el) {
   const event = new MouseEvent('click', { bubbles: true, cancelable: true })
@@ -99,7 +99,7 @@ afterEach(() => {
 describe('initSite navbar', () => {
   it('scrolls a nav link hash into view below the navbar instead of navigating', () => {
     document.body.innerHTML = NAV_HTML
-    setOffsetTop(document.querySelector('#products'), 500)
+    setOffsetTop(document.querySelector('#work'), 500)
     const pushState = vi.spyOn(history, 'pushState')
     initSite()
 
@@ -108,13 +108,13 @@ describe('initSite navbar', () => {
     expect(event.defaultPrevented).toBe(true)
     expect(scrollTo).toHaveBeenCalledTimes(1)
     expect(scrollTo).toHaveBeenCalledWith({ top: 430, behavior: 'smooth' })
-    expect(pushState).toHaveBeenCalledWith(null, '', '#products')
+    expect(pushState).toHaveBeenCalledWith(null, '', '#work')
   })
 
   it('scrolls a hash already in the URL so a shared products link lands below the navbar', () => {
     document.body.innerHTML = NAV_HTML
-    setOffsetTop(document.querySelector('#products'), 500)
-    window.location.hash = '#products'
+    setOffsetTop(document.querySelector('#work'), 500)
+    window.location.hash = '#work'
     initSite()
 
     expect(scrollTo).toHaveBeenCalledTimes(1)
@@ -123,8 +123,8 @@ describe('initSite navbar', () => {
 
   it('does not push another history entry when the hash is already in the URL', () => {
     document.body.innerHTML = NAV_HTML
-    setOffsetTop(document.querySelector('#products'), 500)
-    window.location.hash = '#products'
+    setOffsetTop(document.querySelector('#work'), 500)
+    window.location.hash = '#work'
     const pushState = vi.spyOn(history, 'pushState')
     initSite()
     pushState.mockClear()
@@ -137,7 +137,7 @@ describe('initSite navbar', () => {
 
   it('lets the product dropdown open instead of scrolling to its hash', () => {
     document.body.innerHTML = NAV_HTML
-    setOffsetTop(document.querySelector('#products'), 500)
+    setOffsetTop(document.querySelector('#work'), 500)
     initSite()
 
     click(document.querySelector('#toggle-link'))
@@ -151,7 +151,7 @@ describe('initSite navbar', () => {
     // No data-bs-toggle, so bootstrap ignores this link and only script.js can
     // preventDefault — isolating the guard from bootstrap's own handling.
     document.body.innerHTML = NAV_HTML
-    setOffsetTop(document.querySelector('#products'), 500)
+    setOffsetTop(document.querySelector('#work'), 500)
     initSite()
 
     const event = click(document.querySelector('#plain-toggle-link'))
@@ -162,7 +162,7 @@ describe('initSite navbar', () => {
 
   it('does not stack duplicate navbar listeners when initSite runs again', () => {
     document.body.innerHTML = NAV_HTML
-    setOffsetTop(document.querySelector('#products'), 500)
+    setOffsetTop(document.querySelector('#work'), 500)
     initSite()
     initSite()
 

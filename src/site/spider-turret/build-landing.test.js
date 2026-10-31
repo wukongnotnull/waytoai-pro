@@ -4,7 +4,7 @@ import { PAGES } from '../registry.js'
 import { getHomeMessages } from '../../i18n/get-home-messages.js'
 import { localePath } from '../../i18n/paths.js'
 
-const labels = { 'zh-CN': ['行走', '线框', '虚构'], 'zh-TW': ['行走', '線框', '虛構'], en: ['Walk', 'Wireframe', 'Fictional'] }
+const labels = { 'zh-CN': ['行走', '线框'], 'zh-TW': ['行走', '線框'], en: ['Walk', 'Wireframe'] }
 describe('Spider Turret product', () => {
   for (const locale of Object.keys(labels)) {
     it(`ships a localized interactive landing page in ${locale}`, () => {
@@ -15,6 +15,7 @@ describe('Spider Turret product', () => {
       expect(doc.querySelectorAll('h1')).toHaveLength(1)
       expect(doc.querySelector('h1').textContent).toBe('Spider Turret')
       expect(doc.querySelector('#stage')).not.toBeNull()
+      expect(doc.querySelector('footer')).toBeNull()
       expect(doc.querySelectorAll('[data-gait]')).toHaveLength(5)
       expect(doc.querySelectorAll('[data-view]')).toHaveLength(6)
       expect(doc.querySelectorAll('[data-view="top"]')).toHaveLength(1)

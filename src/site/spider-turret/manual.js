@@ -4,7 +4,7 @@ export function initializeManual(root) {
   const layer = root.querySelector('#spiderManualLayer')
   if (!button || !dialog || !layer) return
   const closeButtons = [...dialog.querySelectorAll('[data-manual-close]')]
-  const background = [...root.ownerDocument.querySelectorAll('.doc-topbar, .spider-footer, .spider-experience > .app')]
+  const background = [...root.ownerDocument.querySelectorAll('.doc-topbar, .spider-experience > .app')]
   let previousInert = []
 
   function close() {

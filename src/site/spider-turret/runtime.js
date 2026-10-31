@@ -2,7 +2,7 @@ import { showFailure } from './failure.js'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { translateSpiderText } from './messages.js'
-import { readAudioPreference, saveAudioPreference } from './preferences.js'
+import { readAudioPreference } from './preferences.js'
 
 
 export function initializeSpiderTurret(root) {
@@ -378,7 +378,6 @@ export function initializeSpiderTurret(root) {
   function createAudio() {
     const AC = window.AudioContext || window.webkitAudioContext;
     const pref = readAudioPreference();
-    const save = () => saveAudioPreference(pref);
 
     const BPM = 96, S16 = 60 / BPM / 4;
     const ROOTS = [38, 34, 41, 36];                 // D, Bb, F, C
@@ -532,11 +531,10 @@ export function initializeSpiderTurret(root) {
     return {
       supported: !!AC,
       pref,
-      // A gesture may resume only an explicitly saved audio choice.
+      // A gesture may resume only audio enabled during this visit.
       unlock() { if (pref.sfx || pref.music) wake(); },
       async toggle(kind) {
         pref[kind] = !pref[kind];
-        save();
         if (!(await wake())) return pref[kind];
         if (kind === 'sfx') fadeBus(sfxBus, pref.sfx, 1);
         else { fadeBus(musicBus, pref.music, 0.5); if (pref.music) startMusic(); else setTimeout(() => { if (!pref.music) stopMusic(); }, 600); }
@@ -923,7 +921,7 @@ export function initializeSpiderTurret(root) {
     st.pitchT = Math.max(-20, Math.min(45, st.pitchT + map[e.key][1]));
   });
 
-  // Audio remains muted until explicitly enabled; restore only validated preferences.
+  // Every visit starts muted until audio is explicitly enabled.
   [['sfx', '#sfxBtn'], ['music', '#musicBtn']].forEach(([kind, sel]) => {
     const b = $(sel);
     if (!sfx.supported) { b.disabled = true; b.title = tr('Audio is not supported in this browser'); b.setAttribute('aria-pressed', 'false'); return; }

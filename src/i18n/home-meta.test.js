@@ -59,9 +59,9 @@ describe('home meta', () => {
     const wiki = 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf'
     const community =
       'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=17fu40ee-44f2-4bf1-bddd-cc76cce37296'
-    expect(zh.nav[2]).toEqual({ href: '#products', label: '作品' })
-    expect(tw.nav[2]).toEqual({ href: '#products', label: '作品' })
-    expect(en.nav[2]).toEqual({ href: '#products', label: 'Work' })
+    expect(zh.nav[2]).toEqual({ href: '#work', label: '作品' })
+    expect(tw.nav[2]).toEqual({ href: '#work', label: '作品' })
+    expect(en.nav[2]).toEqual({ href: '#work', label: 'Work' })
     expect(zh.products.spotlights.map((s) => s.path)).toContain('/image-inspirer/')
     expect(zh.products.spotlights.map((s) => s.path)).toContain('/niukx/')
     expect(zh.products.spotlights.find((s) => s.path === '/niukx/')?.description).toBe(
@@ -112,7 +112,7 @@ describe('home meta', () => {
 describe('separate product identities', () => {
   for (const [locale, catalog, panguName] of [['zh-CN', zh, '盘古蒸馏'], ['zh-TW', tw, '盤古蒸餾'], ['en', en, 'Pangu Distill']]) {
     it(`preserves Pangu and Git Graph names independently in ${locale}`, () => {
-      expect(catalog.nav[2].href).toBe('#products')
+      expect(catalog.nav[2].href).toBe('#work')
       expect(catalog.products.spotlights.find(item => item.path === '/pangu-distill/').title).toBe(panguName)
       expect(catalog.products.spotlights.find(item => item.path === '/wukong-git-graph/').title).toBe('Wukong Git Graph')
       expect(catalog.meta.description).toContain('Wukong Git Graph')

@@ -1,7 +1,6 @@
 import experience from './experience.js'
 import { getSpiderMessages } from './messages.js'
 import { escapeHtml } from '../../components/html.js'
-import { localePath } from '../../i18n/paths.js'
 import { renderSeoHead } from '../../seo/head.js'
 import { buildWebPageLd } from '../../seo/json-ld.js'
 import { ogImageUrl } from '../../seo/og-image.js'
@@ -19,8 +18,7 @@ export function renderSpiderTurretBody(locale = 'zh-CN') {
   const body = experience.replace(/\{\{(.*?)\}\}/g, (_, text) => escapeHtml(t(text)))
     .replace('<svg class="reticle"', `<p class="scene-loading" role="status">${escapeHtml(t('Loading the 3D scene…'))}</p><noscript><p class="gl-error">${escapeHtml(t('Enable JavaScript to use the interactive scene.'))}</p></noscript><svg class="reticle"`)
   return { bodyClass: 'ds-product spider-landing theme-light', html: `${renderProductTopbar({ locale: lang, productPath: PATH, shellClass: 'spider-shell', brandHomeLabel: lang === 'en' ? 'WayToAI' : 'AI之道', productLabel: 'Spider Turret', langSwitcher: common.langSwitcher })}
-  <main class="spider-experience" data-locale="${lang}"><p class="performance-note" role="status" hidden></p>${body}</main>
-  <footer class="spider-shell spider-footer"><a href="${localePath(lang, '/')}">${escapeHtml(t('Back to WayToAI'))}</a><p>${escapeHtml(t('Fictional design · all specifications are illustrative'))}</p></footer>` }
+  <main class="spider-experience" data-locale="${lang}"><p class="performance-note" role="status" hidden></p>${body}</main>` }
 }
 export function buildSpiderTurretLanding(locale = 'zh-CN') {
   const { bodyClass, html } = renderSpiderTurretBody(locale)

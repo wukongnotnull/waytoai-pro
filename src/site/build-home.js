@@ -156,7 +156,7 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
       })),
     })}
     ${renderSectionShell({ id: 'about', className: 'theme-dark', innerHtml: aboutInner })}
-    ${renderSectionShell({ id: 'products', innerHtml: productsInner })}
+    ${renderSectionShell({ id: 'work', innerHtml: productsInner })}
     ${renderSectionShell({ id: 'services', innerHtml: servicesInner })}
     ${renderSectionShell({ id: 'contact', innerHtml: contactInner })}
     ${renderQrModal({

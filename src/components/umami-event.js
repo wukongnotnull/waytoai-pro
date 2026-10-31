@@ -61,7 +61,7 @@ export function umamiHitSpan(name) {
 const HOME_WIKI = 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf'
 
 export function homeHeroTrackEvent(action) {
-  if (action?.href === '#products') return TRACK_EVENT.products
+  if (action?.href === '#work') return TRACK_EVENT.products
   if (action?.href === '#contact') return TRACK_EVENT.membership
   if (action?.href === HOME_WIKI) return TRACK_EVENT.feishuWiki
   return undefined

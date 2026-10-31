@@ -8,7 +8,7 @@ export const home = {
   nav: [
     { href: '#home', label: 'Home' },
     { href: '#about', label: 'About' },
-    { href: '#products', label: 'Work' },
+    { href: '#work', label: 'Work' },
     { href: '#services', label: 'Services' },
     { href: '#contact', label: 'Membership' },
     { href: 'https://niukx.waytoai.cn/waytoai', label: 'Community' },
@@ -33,7 +33,7 @@ export const home = {
       'If you want to use AI in your work and everyday life, start with the courses, guides, and examples on WayToAI. You can also explore the community and Q&A services for further support.',
     ],
     actions: [
-      { variant: 'primary', href: '#products', label: 'Explore my work', size: 'lg' },
+      { variant: 'primary', href: '#work', label: 'Explore my work', size: 'lg' },
       {
         variant: 'outline',
         href: 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',

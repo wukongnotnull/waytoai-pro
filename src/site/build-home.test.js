@@ -44,7 +44,7 @@ describe('buildHomeHtml i18n', () => {
     expect(html).not.toContain('WayToAI Assistant')
     expect(html).toContain('My Work')
     expect(html).toContain('Bringing ideas to life with AI')
-    expect(html).toContain('<a class="nav-link" href="#products">Work</a>')
+    expect(html).toContain('<a class="nav-link" href="#work">Work</a>')
     expect(html).not.toContain('dropdown-toggle')
     expect(html).toContain('href="/en/chronobee"')
     expect(html).toContain('href="/en/vole"')
@@ -68,7 +68,7 @@ describe('buildHomeHtml i18n', () => {
     expect(html).toContain('我的作品')
     expect(html).toContain('用 AI 把想法做出來')
     expect(html).toContain('aria-label="打開選單"')
-    expect(html).toContain('<a class="nav-link" href="#products">作品</a>')
+    expect(html).toContain('<a class="nav-link" href="#work">作品</a>')
     expect(html).not.toContain('dropdown-toggle')
     expect(html).toContain('href="/zh-TW/chronobee"')
     expect(html).toContain('href="/zh-TW/vole"')
@@ -87,16 +87,16 @@ describe('buildHomeHtml i18n', () => {
 
   it('places products before services in nav and page', () => {
     const html = buildHomeHtml('zh-CN')
-    const navProducts = html.indexOf('href="#products"')
+    const navProducts = html.indexOf('href="#work"')
     const navServices = html.indexOf('href="#services"')
-    expect(html).toContain('<a class="nav-link" href="#products">作品</a>')
+    expect(html).toContain('<a class="nav-link" href="#work">作品</a>')
     expect(html).not.toContain('dropdown-toggle')
     expect(navProducts).toBeGreaterThan(-1)
     expect(navServices).toBeGreaterThan(-1)
     expect(navProducts).toBeLessThan(navServices)
     expect(html).toContain('about-pillars')
-    expect(html.indexOf('id="about"')).toBeLessThan(html.indexOf('id="products"'))
-    expect(html.indexOf('id="products"')).toBeLessThan(html.indexOf('id="services"'))
+    expect(html.indexOf('id="about"')).toBeLessThan(html.indexOf('id="work"'))
+    expect(html.indexOf('id="work"')).toBeLessThan(html.indexOf('id="services"'))
     expect(html.indexOf('id="services"')).toBeLessThan(html.indexOf('id="contact"'))
   })
 
@@ -148,3 +148,13 @@ describe('buildHomeHtml i18n', () => {
     expect(html).toContain('data-umami-event="cta-membership-terms"')
   })
 })
+
+for (const locale of LOCALES) {
+  it(`uses only the work anchor in ${locale}`, () => {
+    const html = buildHomeHtml(locale)
+    expect(html).toContain('id="work"')
+    expect(html).toContain('href="#work"')
+    expect(html).not.toContain('#products')
+    expect(html).not.toContain('id="products"')
+  })
+}

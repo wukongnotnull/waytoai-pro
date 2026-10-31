@@ -79,7 +79,7 @@ describe('buildHomeHtml smoke', () => {
     expect(html).toContain('id="about"')
     expect(html).toMatch(/id="about"[^>]*class="[^"]*\btheme-dark\b/)
     expect(html).toContain('id="services"')
-    expect(html).toContain('id="products"')
+    expect(html).toContain('id="work"')
     expect(html).toContain('id="contact"')
     expect(html).toContain('id="wechatModal"')
     expect((html.match(/service-card/g) ?? []).length).toBe(6)

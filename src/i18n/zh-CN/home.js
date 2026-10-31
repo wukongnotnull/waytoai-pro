@@ -8,7 +8,7 @@ export const home = {
   nav: [
     { href: '#home', label: '首页' },
     { href: '#about', label: '关于' },
-    { href: '#products', label: '作品' },
+    { href: '#work', label: '作品' },
     { href: '#services', label: '服务' },
     { href: '#contact', label: '会员' },
     { href: 'https://niukx.waytoai.cn/waytoai', label: '社区' },
@@ -33,7 +33,7 @@ export const home = {
       '如果你也想把 AI 用到工作和生活中，可以从 AI之道的课程、文档和案例开始。想进一步交流，也可以了解社群和答疑服务。',
     ],
     actions: [
-      { variant: 'primary', href: '#products', label: '看看我的作品', size: 'lg' },
+      { variant: 'primary', href: '#work', label: '看看我的作品', size: 'lg' },
       {
         variant: 'outline',
         href: 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
