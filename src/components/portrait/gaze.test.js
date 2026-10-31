@@ -41,11 +41,60 @@ test('gaze eases continuously without overshoot and independently of frame rate'
  const twice=smoothGaze(half,target,1/60),once=smoothGaze(start,target,1/30);
  assert.ok(Math.abs(twice.x-once.x)<1e-12);
  const reversed=smoothGaze(half,{x:-.8,y:0},1/120);
- assert.ok(Math.abs(reversed.x-half.x)<.1);
+ assert.ok(Math.abs(reversed.x-half.x)<.15);
 });
 
 test('small movements across former direction boundaries stay continuous',()=>{
  const a=gazeTarget({x:centre.x+.3,y:centre.y+.123});
  const b=gazeTarget({x:centre.x+.3,y:centre.y+.125});
  assert.ok(Math.hypot(a.x-b.x,a.y-b.y)<.01);
+});
+
+test('tracking reaches 95 percent in 180ms and recentering in 300ms',async()=>{
+ const {smoothGaze}=await import('./gaze.mjs');
+ const following=smoothGaze({x:0,y:0},{x:1,y:0},.18);
+ assert.ok(following.x>=.95&&following.x<.99);
+ const returning=smoothGaze({x:1,y:0},{x:0,y:0},.3,true);
+ assert.ok(returning.x<=.05&&returning.x>.01);
+ const partial=smoothGaze({x:1,y:0},{x:0,y:0},.18,true);
+ assert.ok(partial.x>.1);
+});
+
+test('layered gaze keeps the registered motion range and stays continuous around every direction',async()=>{
+ const {layeredGazeOffset}=await import('./gaze.mjs');
+ assert.equal(typeof layeredGazeOffset,'function');
+ assert.deepEqual(layeredGazeOffset({x:0,y:0}),{x:0,y:0});
+ for(let i=0;i<360;i++){
+  const a=i*Math.PI/180;
+  const full=layeredGazeOffset({x:Math.cos(a),y:Math.sin(a)});
+  const half=layeredGazeOffset({x:Math.cos(a)*.5,y:Math.sin(a)*.5});
+  const next=layeredGazeOffset({x:Math.cos(a+.0001),y:Math.sin(a+.0001)});
+  assert.ok(Math.abs(full.x)<=12&&Math.abs(full.y)<=4);
+  assert.ok(Math.abs(half.x-full.x*.5)<1e-9&&Math.abs(half.y-full.y*.5)<1e-9);
+  assert.ok(Math.hypot(next.x-full.x,next.y-full.y)<.02);
+ }
+});
+
+test('nearby mouse movement produces a clearly visible gaze response',()=>{
+ const look=gazeTarget({x:centre.x+.1,y:centre.y});
+ assert.ok(look.x>.5&&look.x<.8);
+ assert.equal(look.y,0);
+});
+
+test('lateral gaze uses more of the unchanged eye opening without shrinking the iris',async()=>{
+ const {layeredGazeOffset}=await import('./gaze.mjs');
+ const left=layeredGazeOffset({x:-1,y:0});
+ const right=layeredGazeOffset({x:1,y:0});
+ assert.ok(left.x<=-6);
+ assert.ok(right.x>=6);
+ assert.ok(Math.abs(left.y)<2&&Math.abs(right.y)<2);
+});
+
+test('up and down glances are visible while keeping the original iris texture scale',async()=>{
+ const {layeredGazeOffset}=await import('./gaze.mjs');
+ const up=layeredGazeOffset({x:0,y:-1}),down=layeredGazeOffset({x:0,y:1});
+ assert.ok(up.y<=-3.9&&down.y>=3.9);
+ assert.ok(Math.abs(up.x)<1e-8&&Math.abs(down.x)<1e-8);
+ const right=layeredGazeOffset({x:1,y:0});
+ assert.ok(right.x>=11.9&&Math.abs(right.y)<1e-8);
 });

@@ -1,34 +1,50 @@
+import calibration from './eye-layer-calibration.json';
+
 // A shared fixation keeps the eyes aligned, including close to the face.
 export function gazeTarget(p,centre={x:.488,y:.387}){
  const dx=p.x-centre.x,dy=p.y-centre.y,d=Math.hypot(dx,dy);
  if(!d)return {x:0,y:0};
- const extent=Math.tanh(d*2.6);
+ const extent=Math.tanh(d*6.);
  return {x:dx/d*extent,y:dy/d*extent};
 }
 
 // Exponential easing takes the same time at different display frame rates.
-export function smoothGaze(current,target,elapsed){
- const amount=1-Math.exp(-Math.max(0,elapsed)/.12);
+export function smoothGaze(current,target,elapsed,returning=false){
+ // About 95% of the movement completes in 180ms (tracking) or 300ms (return).
+ const amount=1-Math.exp(-Math.max(0,elapsed)/(returning ? .1 : .06));
  return {x:current.x+(target.x-current.x)*amount,y:current.y+(target.y-current.y)*amount};
 }
 
+// Fixed-size irises move behind the unchanged aperture; normal lid occlusion is allowed.
+export function layeredGazeOffset(gaze){
+ const magnitude=Math.min(1,Math.hypot(gaze.x,gaze.y));
+ if(!magnitude)return {x:0,y:0};
+ const limits=calibration.motionLimits,n=limits.length;
+ const angle=(Math.atan2(gaze.y,gaze.x)+Math.PI*2)%(Math.PI*2);
+ const position=angle*n/(Math.PI*2),index=Math.floor(position),fraction=position-index;
+ const a=limits[index],b=limits[(index+1)%n];
+ return {x:(a[0]+(b[0]-a[0])*fraction)*magnitude,y:(a[1]+(b[1]-a[1])*fraction)*magnitude};
+}
+
 export const gazeShader=`
-vec3 poseEye(vec2 at,vec2 center,float side,vec3 original,float height){
+vec3 poseEye(vec2 at,vec2 center,float side,vec3 original){
  vec2 q=(at-center)*1254.;
- float mask=1.-smoothstep(.88,1.,length(q/vec2(60.,height*1.55)));
- if(mask<=0.)return original;
- // Sample only the original forward-looking eyes. Move the eye interior
- // continuously while keeping the corners and lids fixed; never blend pupils.
- float interior=(1.-smoothstep(0.,58.,abs(q.x)))*(1.-smoothstep(7.,25.,abs(q.y)));
- vec2 patch=(q-gaze*vec2(5.,2.5)*interior)/vec2(160.,80.)+.5;
- vec2 cell=vec2(1.);
- vec2 sampleAt=(cell+vec2((side+patch.x)*.5,patch.y))/3.;
- return mix(original,texture2D(gazeAtlas,sampleAt).rgb,mask);
+ if(abs(q.x)>=79.||abs(q.y)>=39.)return original;
+ vec2 patch=q/vec2(160.,80.)+.5;
+ vec2 uv=(vec2(side,0.)+patch)/vec2(2.,1.);
+ float aperture=texture2D(eyeMask,uv).r;
+ if(aperture<=0.)return original;
+ vec2 irisUv=(vec2(side,0.)+(q-irisMotion)/vec2(160.,80.)+.5)/vec2(2.,1.);
+ vec4 iris=texture2D(irisLayer,irisUv);
+ vec3 eye=mix(texture2D(scleraLayer,uv).rgb,iris.rgb,iris.a);
+ return mix(original,eye,aperture*smoothstep(0.,.08,length(gaze)));
 }
 vec3 followEyes(vec2 at,vec3 original,float height){
- if(height<=0.||gazeReady<.5)return original;
- vec3 color=poseEye(at,vec2(509.,547.)/1254.,0.,original,height);
- return poseEye(at,vec2(714.,545.)/1254.,1.,color,height);
+ // The registered layers belong to the resting photo. Other expressions keep
+ // their own photographed eyelids until their transition back to rest finishes.
+ if(height!=17.||gazeReady<.5)return original;
+ vec3 color=poseEye(at,vec2(${calibration.centres[0][0]}.,${calibration.centres[0][1]}.)/1254.,0.,original);
+ return poseEye(at,vec2(${calibration.centres[1][0]}.,${calibration.centres[1][1]}.)/1254.,1.,color);
 }`;
 
 export function eyeHeight(expression){

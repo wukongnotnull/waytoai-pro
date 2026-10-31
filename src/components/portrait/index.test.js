@@ -30,7 +30,7 @@ it('keeps the latest static portrait visible when WebGL is unavailable', () => {
   expect(root.querySelector('[data-portrait-tip]')).toBeNull()
 })
 
-function browserHarness({ decodeFails = false, hasObserver = true, navHeight = 0, gazeFails = false } = {}) {
+function browserHarness({ decodeFails = false, hasObserver = true, navHeight = 0, gazeFails = false, layerFails = null, reduced = false } = {}) {
   document.body.innerHTML = renderHero(home.hero)
   const root = document.querySelector('.hero-portrait')
   const hero = root.closest('section')
@@ -38,20 +38,21 @@ function browserHarness({ decodeFails = false, hasObserver = true, navHeight = 0
   nav.className = 'navbar fixed-top'
   document.body.prepend(nav)
   const area = { left: 0, top: 0, width: 1200, height: 900 }
+  const portraitArea = { left: 700, top: 200, width: 400, height: 400 }
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function () {
     const rect = this === nav ? { left: 0, top: 0, width: 1200, height: navHeight } : this === hero ? area : this.matches('.portrait-frame')
-      ? { left: 700, top: 200, width: 400, height: 400 }
+      ? portraitArea
       : { left: 720, top: 240, width: 355, height: 355 }
     return { ...rect, right: rect.left + rect.width, bottom: rect.top + rect.height }
   })
   let hidden = false
   vi.spyOn(document, 'hidden', 'get').mockImplementation(() => hidden)
-  vi.stubGlobal('matchMedia', () => ({ matches: false }))
+  vi.stubGlobal('matchMedia', () => ({ matches: reduced }))
   vi.stubGlobal('devicePixelRatio', 1)
   vi.stubGlobal('Image', class {
     width = 2
     height = 2
-    decode() { return (decodeFails || (gazeFails && this.src.includes('gaze-atlas'))) ? Promise.reject(new Error('decode failed')) : Promise.resolve() }
+    decode() { return (decodeFails || (gazeFails && this.src.includes('eye-iris')) || (layerFails && this.src.includes(layerFails))) ? Promise.reject(new Error('decode failed')) : Promise.resolve() }
   })
   const gl = { getShaderParameter: () => true, getProgramParameter: () => true }
   for (const name of ['createShader', 'shaderSource', 'compileShader', 'createProgram',
@@ -76,7 +77,7 @@ function browserHarness({ decodeFails = false, hasObserver = true, navHeight = 0
   vi.stubGlobal('cancelAnimationFrame', id => frames.delete(id))
   let intersect
   vi.stubGlobal('IntersectionObserver', hasObserver ? class {
-    constructor(callback) { intersect = visible => callback([{ target: hero, isIntersecting: visible }]) }
+    constructor(callback) { intersect = visible => callback([{ target: root, isIntersecting: visible }]) }
     observe() {}
   } : undefined)
   // Remove document/window handlers installed by each isolated instance.
@@ -89,7 +90,7 @@ function browserHarness({ decodeFails = false, hasObserver = true, navHeight = 0
   }
   initPortrait(root)
   return {
-    root, hero, area, gl, frames,
+    root, hero, area, portraitArea, gl, frames,
     enter: () => intersect?.(true),
     leave: () => intersect?.(false),
     hide(value) { hidden = value; document.dispatchEvent(new Event('visibilitychange')) },
@@ -271,7 +272,7 @@ it('keeps looking at a stationary mouse instead of returning to centre after a t
   expect(browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]).toBeLessThan(held)
 })
 
-it('continues looking toward the mouse while the hover expression is angry', async () => {
+it('keeps the eye opening neutral while following a mouse hovering over the face', async () => {
   vi.spyOn(performance, 'now').mockReturnValue(1000)
   const browser = browserHarness()
   browser.gl.getUniformLocation.mockImplementation((program, name) => name)
@@ -284,18 +285,20 @@ it('continues looking toward the mouse while the hover expression is angry', asy
   browser.frame(1400)
   browser.frame(1600)
   browser.frame(1800)
-  expect(browser.root.querySelector('canvas').dataset.expression).toBe('angry')
+  expect(browser.root.querySelector('canvas').dataset.expression).toBe('rest')
   expect(browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]).toBeGreaterThan(0)
-  expect(browser.gl.uniform2f).toHaveBeenCalledWith('eyeHeights', 12, 12)
+  expect(browser.gl.uniform2f).toHaveBeenCalledWith('eyeHeights', 17, 17)
 })
 
-it('loads a complete eye-pose atlas into its own texture unit', async () => {
+it('loads the registered iris, sclera and eyelid mask as an atomic set', async () => {
   const browser = browserHarness()
   browser.gl.getUniformLocation.mockImplementation((program, name) => name)
   await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.gaze).toBe('ready'))
   browser.enter()
   browser.frame()
-  expect(browser.gl.uniform1i).toHaveBeenCalledWith('gazeAtlas', 4)
+  expect(browser.gl.uniform1i).toHaveBeenCalledWith('irisLayer', 4)
+  expect(browser.gl.uniform1i).toHaveBeenCalledWith('scleraLayer', 5)
+  expect(browser.gl.uniform1i).toHaveBeenCalledWith('eyeMask', 6)
   expect(browser.gl.uniform1f).toHaveBeenCalledWith('gazeReady', 1)
 })
 
@@ -304,6 +307,113 @@ it('keeps the original eyes when the eye atlas cannot load', async () => {
   browser.gl.getUniformLocation.mockImplementation((program, name) => name)
   await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.gaze).toBe('unavailable'))
   expect(browser.root.querySelector('canvas').dataset.ready).toBe('true')
+  browser.enter()
+  browser.frame()
+  expect(browser.gl.uniform1f).toHaveBeenCalledWith('gazeReady', 0)
+  expect(browser.root.querySelector('canvas').hidden).toBe(false)
+})
+
+function movePointer(x, y, type = 'mouse') {
+  const event = new MouseEvent('pointermove', { clientX: x, clientY: y })
+  Object.defineProperty(event, 'pointerType', { value: type })
+  window.dispatchEvent(event)
+}
+const latestGaze = browser => browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1).slice(1)
+async function gazeBrowser(options) {
+  vi.spyOn(performance, 'now').mockReturnValue(1000)
+  const browser = browserHarness(options)
+  browser.gl.getUniformLocation.mockImplementation((program, name) => name)
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.ready).toBe('true'))
+  browser.enter()
+  return browser
+}
+function advanceGaze(browser, start = 1000, count = 12) {
+  for (let i = 1; i <= count; i++) browser.frame(start + i * 16)
+}
+
+it('recentres during a drag and resumes tracking after release', async () => {
+  const browser = await gazeBrowser()
+  movePointer(1100, 355)
+  advanceGaze(browser)
+  const before = latestGaze(browser)[0]
+  browser.root.querySelector('.portrait-stage').dispatchEvent(new MouseEvent('pointerdown', {
+    bubbles: true, button: 0, clientX: 900, clientY: 360,
+  }))
+  movePointer(1100, 355)
+  advanceGaze(browser, 1200, 20)
+  expect(Math.abs(latestGaze(browser)[0])).toBeLessThan(before * .05)
+  window.dispatchEvent(new MouseEvent('pointerup'))
+  advanceGaze(browser, 1520)
+  expect(latestGaze(browser)[0]).toBeGreaterThan(.1)
+})
+
+it('recalculates a stationary mouse direction after scrolling or resizing the portrait', async () => {
+  const browser = await gazeBrowser()
+  movePointer(1100, 355)
+  advanceGaze(browser)
+  expect(latestGaze(browser)[0]).toBeGreaterThan(0)
+  browser.portraitArea.left = 1200
+  window.dispatchEvent(new Event('scroll'))
+  advanceGaze(browser, 1200, 20)
+  expect(latestGaze(browser)[0]).toBeLessThan(0)
+})
+
+it('resumes from forward gaze toward the last stationary mouse after becoming visible', async () => {
+  const browser = await gazeBrowser()
+  movePointer(1100, 355)
+  advanceGaze(browser)
+  const before = latestGaze(browser)[0]
+  browser.leave()
+  browser.enter()
+  browser.frame(1016)
+  expect(latestGaze(browser)[0]).toBeGreaterThan(0)
+  expect(latestGaze(browser)[0]).toBeLessThan(before / 2)
+  advanceGaze(browser, 1016)
+  expect(latestGaze(browser)[0]).toBeGreaterThan(before * .9)
+})
+
+it('keeps mouse tracking and dragging with reduced motion while suppressing automatic blinks', async () => {
+  const browser = await gazeBrowser({ reduced: true })
+  movePointer(1100, 355)
+  advanceGaze(browser)
+  expect(latestGaze(browser)[0]).toBeGreaterThan(.5)
+  browser.frame(3900)
+  browser.frame(4000)
+  expect(browser.gl.uniform1f.mock.calls.filter(([name]) => name === 'blink').at(-1)).toEqual(['blink', 0])
+  browser.root.querySelector('.portrait-stage').dispatchEvent(new MouseEvent('pointerdown', {
+    bubbles: true, button: 0, clientX: 900, clientY: 360,
+  }))
+  expect(browser.root.querySelector('canvas').classList.contains('dragging')).toBe(true)
+})
+
+it('keeps a forward gaze for touch input', async () => {
+  const browser = await gazeBrowser()
+  movePointer(1100, 355, 'touch')
+  advanceGaze(browser)
+  expect(latestGaze(browser)).toEqual([0, 0])
+})
+
+it('still allows a deliberate keyboard blink with reduced motion', async () => {
+  const browser = await gazeBrowser({ reduced: true })
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.expressions).toBe('ready'))
+  browser.root.querySelector('canvas').dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }))
+  browser.frame(1100)
+  expect(browser.gl.uniform1f).toHaveBeenCalledWith('blink', 1)
+})
+
+it('recentres when the browser window loses focus', async () => {
+  const browser = await gazeBrowser()
+  movePointer(1100, 355)
+  advanceGaze(browser)
+  window.dispatchEvent(new Event('blur'))
+  advanceGaze(browser, 1200, 20)
+  expect(Math.abs(latestGaze(browser)[0])).toBeLessThan(.05)
+})
+
+it.each(['eye-sclera', 'eye-aperture'])('keeps the original eyes when the %s layer fails', async layerFails => {
+  const browser = browserHarness({ layerFails })
+  browser.gl.getUniformLocation.mockImplementation((program, name) => name)
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.gaze).toBe('unavailable'))
   browser.enter()
   browser.frame()
   expect(browser.gl.uniform1f).toHaveBeenCalledWith('gazeReady', 0)

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="80" viewBox="0 0 320 80">
+  <rect width="320" height="80" fill="black"/>
+  <!-- Traced inside the original lid margin; leave the canthi and crease in the photo. -->
+  <path fill="white" transform="translate(1 1)" d="M45 43 C55 30 68 24 80 25 C95 26 106 34 119 47 C108 51 95 55 80 56 C65 56 51 50 45 43Z"/>
+  <path fill="white" transform="translate(159 0)" d="M43 46 C54 34 67 27 80 27 C94 26 106 32 117 42 C110 53 95 58 80 57 C65 57 52 52 43 46Z"/>
+</svg>

@@ -30,3 +30,7 @@ Edit target: Image 1, the registered 3x3 eye-pose sprite atlas. Image 2 is the o
 ```text
 Precise edit of IMAGE 1 only: one eye closeup. Image 2 is the original man's portrait for natural eye proportions. Keep the EXACT rectangular crop, skin, eyelids, eye-opening shape, eyeglasses and all framing unchanged. The current side glance is too extreme with too much white on the right. Make this a RELAXED mild glance toward IMAGE LEFT, not a wide glaring side-eye: shift the brown iris/pupil toward the middle of the eye opening by roughly 8 percent of opening width (to IMAGE RIGHT from its current position) and slightly downward, and increase the brown iris diameter by about 20 percent so its full round diameter is about 44 percent of the horizontal eye-opening width. Upper/lower eyelids naturally occlude the iris. Preserve exactly one crisp dark-brown iris, pupil and catchlight. The iris must remain recognizably round, not a small squashed dot. Cut the visible bright sclera area by about half compared with Image 1 and retain natural soft eyelid shadows; avoid the large glaring white triangle currently on the right. Do not enlarge the eye opening or change the outer/inner eye corners. Preserve the original photo/portrait style and skin tones. No new reflections, ghosting, duplicates or retouching of anything outside the eyeball. Output the same 2:1 landscape crop with no text or border.
 ```
+
+## 独立分层版本
+
+当前首页已改用独立虹膜透明层、眼白底图及固定眼皮遮罩，详见 [layers/README.md](layers/README.md)。上面的九姿态图集保留为历史素材，不再作为当前跟随渲染的输入。
