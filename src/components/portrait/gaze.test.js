@@ -39,3 +39,11 @@ test('chooses one complete eye pose for each direction instead of blending displ
  }
  assert.equal(gazePose({x:.9,y:.03}),5);
 });
+
+test('nearby pointers keep a relaxed forward gaze before peripheral glances',async()=>{
+ const {gazePose}=await import('./gaze.mjs');
+ for(const [dx,dy] of [[.03,0],[-.03,.03],[0,-.03]]){
+  assert.equal(gazePose(gazeTarget({x:centre.x+dx,y:centre.y+dy})),4);
+ }
+ assert.equal(gazePose(gazeTarget({x:centre.x+.4,y:centre.y})),5);
+});
