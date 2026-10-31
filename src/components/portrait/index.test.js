@@ -93,10 +93,10 @@ function browserHarness({ decodeFails = false, hasObserver = true, navHeight = 0
     enter: () => intersect?.(true),
     leave: () => intersect?.(false),
     hide(value) { hidden = value; document.dispatchEvent(new Event('visibilitychange')) },
-    frame() {
+    frame(at = performance.now() + 17) {
       const callbacks = [...frames.values()]
       frames.clear()
-      for (const callback of callbacks) callback(performance.now() + 17)
+      for (const callback of callbacks) callback(at)
     },
   }
 }
@@ -236,4 +236,18 @@ it('applies the final hand movement when a quick swipe ends before the next fram
   expect(step).toHaveBeenCalled()
   expect(step.mock.calls.some(([, hand]) => hand && hand.dx > .2)).toBe(true)
   expect(browser.root.querySelector('canvas').classList.contains('dragging')).toBe(false)
+})
+
+it('uses a real closed-eye texture and reaches full closure during a blink', async () => {
+  vi.spyOn(performance, 'now').mockReturnValue(1000)
+  const browser = browserHarness()
+  browser.gl.getUniformLocation.mockImplementation((program, name) => name)
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.expressions).toBe('ready'))
+  browser.root.querySelector('canvas').dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }))
+  browser.enter()
+  browser.frame(1100)
+  expect(browser.gl.uniform1i).toHaveBeenCalledWith('closedEyes', 3)
+  expect(browser.gl.uniform1f).toHaveBeenCalledWith('blink', 1)
+  browser.frame(1400)
+  expect(browser.gl.uniform1f.mock.calls.filter(([name]) => name === 'blink').at(-1)).toEqual(['blink', 0])
 })

@@ -1,6 +1,7 @@
 import {Skin} from './physics.mjs';
 import {Mood} from './mood.mjs';
 import {gazeTarget} from './gaze.mjs';
+import {blinkAmount,blinkShader} from './blink.mjs';
 export function initPortrait(root) {
 if (!root || root.dataset.initialized) return;
 root.dataset.initialized='true';
@@ -22,7 +23,7 @@ async function start(){
  const ctx=cut.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
  const {data}=ctx.getImageData(0,0,cut.width,cut.height),w=cut.width,h=cut.height;
  const vert=`attribute vec2 home;attribute vec2 offset;uniform vec4 portraitRect;varying vec2 uv;varying float strain;void main(){uv=(home-vec2(.01,-.04))/vec2(.98,.98);strain=length(offset);vec2 p=portraitRect.xy+(home+offset)*portraitRect.zw;gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0.,1.);}`;
- const frag=`precision highp float;uniform sampler2D photo;uniform sampler2D exprA;uniform sampler2D exprB;uniform vec2 exprOn;uniform float expressionMix;uniform vec2 gaze;uniform float blink;varying vec2 uv;varying float strain;
+ const frag=`precision highp float;uniform sampler2D photo;uniform sampler2D closedEyes;uniform sampler2D exprA;uniform sampler2D exprB;uniform vec2 exprOn;uniform float expressionMix;uniform vec2 gaze;uniform float blink;varying vec2 uv;varying float strain;
  // Recompose only the iris inside a fixed eye opening. Eyelids and glasses
  // keep their original UVs, so moving the gaze cannot squeeze them into a slit.
  vec3 iris(vec2 at,vec2 center,vec3 original){
@@ -38,13 +39,12 @@ async function start(){
   vec3 result=mix(cleaned,pupil,newIris);
   return mix(original,result,aperture*smoothstep(.02,.12,length(gaze)));
  }
+ ${blinkShader}
  void main(){if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)discard;vec4 color=texture2D(photo,uv);
  color.rgb=iris(uv,vec2(509./1254.,547./1254.),color.rgb);
  color.rgb=iris(uv,vec2(714./1254.,545./1254.),color.rgb);
- float lids=max(1.-smoothstep(.7,1.,length((uv-vec2(.4059,.4362))/vec2(.032,.011))),1.-smoothstep(.7,1.,length((uv-vec2(.5694,.4346))/vec2(.032,.011))));
- vec4 skin=texture2D(photo,vec2(uv.x,.413));color.rgb=mix(color.rgb,skin.rgb,blink*lids);
- // A fine lid crease keeps the blink from becoming a flat patch.
- float crease=exp(-pow((uv.y-.4354)/.0018,2.))*lids*blink;color.rgb=mix(color.rgb,vec3(.37,.23,.19),crease*.58);
+ color.rgb=closeEye(uv,vec2(509./1254.,547./1254.),color.rgb);
+ color.rgb=closeEye(uv,vec2(714./1254.,545./1254.),color.rgb);
  float faceMask=1.-smoothstep(.82,1.,length((uv-vec2(.494,.5))/vec2(.225,.235)));
  vec3 faceA=mix(color.rgb,texture2D(exprA,uv).rgb,exprOn.x);
  vec3 faceB=mix(color.rgb,texture2D(exprB,uv).rgb,exprOn.y);
@@ -57,6 +57,7 @@ async function start(){
  const assetLoad=Promise.all(['angry','shock','ouch','dizzy'].map(async name=>{const img=new Image();img.src=`/images/portrait/comic-${name}.webp`;try{await img.decode();textures[name]=makeTexture(img);}catch(error){console.error(`Expression ${name} unavailable`,error);}}));
  assetLoad.then(()=>{canvas.dataset.expressions=Object.keys(textures).length===5?'ready':'partial';});
  gl.uniform1i(gl.getUniformLocation(program,'photo'),0);gl.uniform1i(gl.getUniformLocation(program,'exprA'),1);gl.uniform1i(gl.getUniformLocation(program,'exprB'),2);
+ gl.uniform1i(gl.getUniformLocation(program,'closedEyes'),3);
  const expressionMixUniform=gl.getUniformLocation(program,'expressionMix'),exprOnUniform=gl.getUniformLocation(program,'exprOn');
  let fromFace='rest',toFace='rest',faceMix=1,transitionAt=0;
  const mood=new Mood();
@@ -132,10 +133,11 @@ async function start(){
  if(expression!==lastExpression){status.textContent=labels[expression];lastExpression=expression;}
  const calm=fromFace==='rest'&&toFace==='rest';
  const watching=calm&&!mood.pending&&now-lastMove<1800,goal=watching?mouse:{x:0,y:0};const ease=1-Math.exp(-elapsed*(watching?22:7));gaze.x+=(goal.x-gaze.x)*ease;gaze.y+=(goal.y-gaze.y)*ease;
- if(now>nextBlink){blinkAt=now;nextBlink=now+2600+Math.random()*3200;}const t=(now-blinkAt)/210;const blink=t>=0&&t<=1?Math.sin(t*Math.PI):0;
- gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,dynamic);gl.bufferSubData(gl.ARRAY_BUFFER,0,rendered);gl.uniform2f(gazeUniform,calm?gaze.x:0,calm?gaze.y:0);gl.uniform1f(blinkUniform,reduced||!calm?0:blink);
+ if(now>nextBlink){blinkAt=now;nextBlink=now+2600+Math.random()*3200;}const blink=blinkAmount(now-blinkAt);
+ gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,dynamic);gl.bufferSubData(gl.ARRAY_BUFFER,0,rendered);gl.uniform2f(gazeUniform,calm?gaze.x:0,calm?gaze.y:0);gl.uniform1f(blinkUniform,reduced||!calm||!textures.ouch?0:blink);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,textures[fromFace]);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,textures[toFace]);
+ gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,textures.ouch||texture);
  gl.uniform1f(expressionMixUniform,faceMix);gl.uniform2f(exprOnUniform,fromFace==='rest'?0:1,toFace==='rest'?0:1);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);if(faceMix===1)fromFace=toFace;
  frameId=requestAnimationFrame(frame);
  }
