@@ -164,6 +164,7 @@ export const home = {
     items: [
       {
         icon: 'database',
+        cta: '浏览知识库 →',
         title: 'AI之道知识库',
         description: '粉丝专享的AI / AGI知识库',
         href: 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
@@ -171,6 +172,7 @@ export const home = {
       },
       {
         icon: 'users',
+        cta: '加入社群 →',
         title: 'AI之道社群',
         description: '汇聚一堂探讨AI前沿技术、行业应用、发展趋势',
         href: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=17fu40ee-44f2-4bf1-bddd-cc76cce37296',

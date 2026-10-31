@@ -166,6 +166,7 @@ export const home = {
     items: [
       {
         icon: 'database',
+        cta: 'Browse the knowledge base →',
         title: 'WayToAI Knowledge Base',
         description: 'A fan-exclusive knowledge base for AI / AGI literacy',
         href: 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
@@ -173,6 +174,7 @@ export const home = {
       },
       {
         icon: 'users',
+        cta: 'Join the community →',
         title: 'WayToAI Community',
         description: 'Discuss frontier AI, industry use cases, and trends together',
         href: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=17fu40ee-44f2-4bf1-bddd-cc76cce37296',

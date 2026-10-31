@@ -891,6 +891,14 @@ a.product-card:focus-visible {
     color: var(--accent);
 }
 
+.product-spotlight-features {
+    gap: var(--space-3);
+}
+
+.product-spotlight-features span {
+    letter-spacing: normal;
+}
+
 /* NiukX: five ink nodes, terracotta edges */
 .product-spotlight-constellation {
     position: relative;

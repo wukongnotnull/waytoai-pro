@@ -118,14 +118,8 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
                 })
               )
               .join('\n')}
-            </div>
-            <div class="row g-3">
                 ${home.products.items
-                  .map(
-                    (product) => `<div class="col-lg-4">
-                    ${renderProductCard({ ...product, trackEvent: homeProductCardTrackEvent(product) })}
-                </div>`
-                  )
+                  .map((product) => renderProductCard({ ...product, trackEvent: homeProductCardTrackEvent(product) }))
                   .join('\n')}
             </div>
         </div>`

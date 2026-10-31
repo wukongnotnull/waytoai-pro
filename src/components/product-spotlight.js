@@ -115,7 +115,10 @@ function renderGitGraphVisual(label) {
   </div>`
 }
 
-function renderSpotlightVisual(visual = 'tape', label = '') {
+function renderSpotlightVisual(visual = 'tape', label = '', features = []) {
+  if (visual === 'features') {
+    return `<div class="product-spotlight-distill product-spotlight-features">${features.map(feature => `<span>${escapeHtml(feature)}</span>`).join('')}</div>`
+  }
   if (visual === 'spider-turret') return `<svg class="product-spotlight-spider" viewBox="0 0 360 120" aria-hidden="true" fill="none"><g stroke="currentColor" stroke-width="3"><path d="M155 60L115 34 72 65 58 100M155 70L124 83 112 108M205 60L245 34 288 65 302 100M205 70L236 83 248 108"/><circle cx="180" cy="54" r="30" fill="var(--accent-strong)"/><path d="M169 36H195M178 54H254V64H178Z"/><circle cx="167" cy="50" r="4"/></g></svg>`
   if (visual === 'git-graph') return renderGitGraphVisual(label)
   if (visual === 'plan-apply') return renderPlanApplyVisual()
@@ -128,14 +131,16 @@ function renderSpotlightVisual(visual = 'tape', label = '') {
   return renderTapeVisual()
 }
 
-export function renderProductSpotlight({ href, kicker, title, description, cta, visual = 'tape', visualLabel, trackEvent }) {
-  return `<a class="chronobee-spotlight" href="${escapeAttr(href)}"${umamiEventAttr(trackEvent)}>
-                ${renderSpotlightVisual(visual, visualLabel)}
+export function renderProductSpotlight({ href, kicker, title, description, cta, visual = 'tape', visualLabel, trackEvent, features = [] }) {
+  const tag = href ? 'a' : 'article'
+  const linkAttrs = href ? ` href="${escapeAttr(href)}"${/^https?:\/\//.test(href) ? ' target="_blank" rel="noopener noreferrer"' : ''}${umamiEventAttr(trackEvent)}` : ''
+  return `<${tag} class="chronobee-spotlight"${linkAttrs}>
+                ${renderSpotlightVisual(visual, visualLabel, features)}
                 <div class="chronobee-spotlight-copy">
-                    <p class="chronobee-spotlight-kicker">${escapeHtml(kicker)}</p>
+                    ${kicker ? `<p class="chronobee-spotlight-kicker">${escapeHtml(kicker)}</p>` : ''}
                     <h3>${escapeHtml(title)}</h3>
                     <p>${escapeHtml(description)}</p>
-                    <span class="chronobee-spotlight-cta">${escapeHtml(cta)}</span>
+                    ${cta ? `<span class="chronobee-spotlight-cta">${escapeHtml(cta)}</span>` : ''}
                 </div>
-            </a>`
+            </${tag}>`
 }
