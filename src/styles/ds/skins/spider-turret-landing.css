@@ -91,6 +91,7 @@
   transition: background-color 160ms, color 160ms, transform 120ms;
 }
 .spider-experience .act:hover { background: var(--card-2); }
+.spider-experience #manualBtn { border: 1px solid var(--line); }
 .spider-experience .act:active { transform: scale(.96); }
 .spider-experience .act svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .spider-experience .act[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
