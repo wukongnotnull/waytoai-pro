@@ -184,7 +184,14 @@ function revealedOnLoad(el) {
  * 也不能给出语言不符或没有标签的无障碍控件——按钮没了还有 Home 键，
  * 但读屏用户听到一句异语言标签是无法自行补救的。
  */
+// Keep the active binding across HMR module evaluation, not only repeated calls.
+const PAGE_SCROLL_HANDLER = Symbol.for('waytoai.pageScrollHandler');
+
 function bindPageScroll(backToTopLabel) {
+    const previous = window[PAGE_SCROLL_HANDLER];
+    if (previous) window.removeEventListener('scroll', previous);
+    delete window[PAGE_SCROLL_HANDLER];
+
     const tasks = [];
     const backToTop = watchBackToTop(backToTopLabel);
     if (backToTop) tasks.push(backToTop);
@@ -192,9 +199,11 @@ function bindPageScroll(backToTopLabel) {
     if (progress) tasks.push(progress);
     if (!tasks.length) return;
 
-    window.addEventListener('scroll', () => {
+    const handler = () => {
         for (const task of tasks) task();
-    }, { passive: true });
+    };
+    window[PAGE_SCROLL_HANDLER] = handler;
+    window.addEventListener('scroll', handler, { passive: true });
 }
 
 function watchBackToTop(ariaLabel) {
@@ -203,6 +212,12 @@ function watchBackToTop(ariaLabel) {
     if (!label) {
         console.warn('[initSite] 缺少 backToTopLabel，已跳过返回顶部按钮');
         return null;
+    }
+
+    const existing = document.querySelector('.back-to-top');
+    if (existing) {
+        existing.setAttribute('aria-label', label);
+        return watchBackToTopVisibility(existing);
     }
 
     const btn = document.createElement('button');
@@ -236,7 +251,6 @@ function watchBackToTop(ariaLabel) {
 
     document.body.appendChild(btn);
 
-    let shown = false;
     btn.addEventListener('click', () => {
         window.scrollTo({
             top: 0,
@@ -255,6 +269,11 @@ function watchBackToTop(ariaLabel) {
         btn.style.borderColor = 'var(--button-primary-border)';
     });
 
+    return watchBackToTopVisibility(btn);
+}
+
+function watchBackToTopVisibility(btn) {
+    let shown = btn.style.visibility === 'visible';
     return () => {
         const next = window.pageYOffset > 300;
         if (next === shown) return;

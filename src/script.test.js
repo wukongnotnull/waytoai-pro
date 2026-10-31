@@ -527,3 +527,66 @@ describe('initSite scroll progress', () => {
     expect(bar.style.width).toBe('0%')
   })
 })
+
+
+describe('initSite repeated initialization and HMR', () => {
+  function fixture() {
+    document.body.innerHTML = '<div id="scrollProgress"></div>'
+    Object.defineProperty(document.documentElement, 'scrollHeight', { value: 3000, configurable: true })
+    window.innerHeight = 1000
+  }
+
+  it('reuses one back-to-top button, updates its label and keeps scrolling functional', () => {
+    fixture()
+    initSite({ backToTopLabel: 'Back to top' })
+    const button = backToTopButton()
+    scrollWindowTo(500)
+    expect(button.style.visibility).toBe('visible')
+
+    initSite({ backToTopLabel: '返回顶部' })
+    expect(document.querySelectorAll('.back-to-top')).toHaveLength(1)
+    expect(backToTopButton()).toBe(button)
+    expect(button.getAttribute('aria-label')).toBe('返回顶部')
+    scrollWindowTo(0)
+    expect(button.style.visibility).toBe('hidden')
+    button.click()
+    expect(scrollTo).toHaveBeenCalledTimes(1)
+  })
+
+  it('stops updating the old progress bar after replacing the page controls', () => {
+    fixture()
+    initSite()
+    const oldBar = document.querySelector('#scrollProgress')
+    scrollWindowTo(500)
+    fixture()
+    initSite()
+    scrollWindowTo(1000)
+    expect(oldBar.style.width).toBe('25%')
+    expect(document.querySelector('#scrollProgress').style.width).toBe('50%')
+  })
+
+  it('removes the old scroll binding when the next page has no controls', () => {
+    fixture()
+    initSite()
+    const oldBar = document.querySelector('#scrollProgress')
+    scrollWindowTo(500)
+    document.body.innerHTML = ''
+    initSite()
+    scrollWindowTo(1000)
+    expect(oldBar.style.width).toBe('25%')
+  })
+
+  it('replaces the scroll binding even after the script module is evaluated again', async () => {
+    fixture()
+    initSite()
+    const oldBar = document.querySelector('#scrollProgress')
+    scrollWindowTo(500)
+    fixture()
+    vi.resetModules()
+    const reloaded = await import('./script.js')
+    reloaded.initSite()
+    scrollWindowTo(1000)
+    expect(oldBar.style.width).toBe('25%')
+    expect(document.querySelector('#scrollProgress').style.width).toBe('50%')
+  })
+})
