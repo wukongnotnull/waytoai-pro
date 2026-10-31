@@ -6,27 +6,28 @@ export function gazeTarget(p,centre={x:.488,y:.387}){
  return {x:dx/d*extent,y:dy/d*extent};
 }
 
-// Move iris pixels only inside the eye opening. The photograph's eyelids,
-// glasses and eyebrows keep their original coordinates.
-export const gazeShader=`
-vec3 iris(sampler2D source,vec2 at,vec2 center,vec3 original,float height){
- if(height<=0.)return original;
- vec2 size=vec2(1254.);vec2 q=(at-center)*size;
- float aperture=1.-smoothstep(.9,1.,length(vec2(q.x/48.,(q.y-2.)/height)));
- if(aperture<.001)return original;
- vec2 move=gaze*vec2(12.,7.);
- float oldIris=1.-smoothstep(.95,1.12,length(q/vec2(24.,24.)));
- float newIris=1.-smoothstep(.85,1.12,length((q-move)/vec2(19.,19.)));
- vec2 whiteAt=center+vec2(q.x<0.?-30.:30.,q.y*.4)/size;
- vec3 sclera=texture2D(source,whiteAt).rgb;
- vec3 cleaned=mix(original,sclera,oldIris);
- vec3 pupil=texture2D(source,at-move/size).rgb;
- vec3 result=mix(cleaned,pupil,newIris);
- return mix(original,result,aperture*smoothstep(0.,.06,length(gaze)));
+// One complete registered pose per direction. Never blend shifted copies of
+// an iris: doing so leaves both the old pupil and the replacement visible.
+export function gazePose(direction){
+ if(!direction.x&&!direction.y)return 4;
+ const sector=(Math.round(Math.atan2(direction.y,direction.x)/(Math.PI/4))+8)%8;
+ return [5,8,7,6,3,0,1,2][sector];
 }
-vec3 followEyes(sampler2D source,vec2 at,vec3 original,float height){
- vec3 color=iris(source,at,vec2(509.,547.)/1254.,original,height);
- return iris(source,at,vec2(714.,545.)/1254.,color,height);
+
+export const gazeShader=`
+vec3 poseEye(vec2 at,vec2 center,float side,vec3 original,float height){
+ vec2 q=(at-center)*1254.;
+ float mask=1.-smoothstep(.88,1.,length(q/vec2(60.,height*1.55)));
+ if(mask<=0.)return original;
+ vec2 patch=q/vec2(160.,80.)+.5;
+ vec2 cell=vec2(mod(gazePose,3.),floor(gazePose/3.));
+ vec2 sampleAt=(cell+vec2((side+patch.x)*.5,patch.y))/3.;
+ return mix(original,texture2D(gazeAtlas,sampleAt).rgb,mask);
+}
+vec3 followEyes(vec2 at,vec3 original,float height){
+ if(height<=0.||gazeReady<.5||gazePose==4.)return original;
+ vec3 color=poseEye(at,vec2(509.,547.)/1254.,0.,original,height);
+ return poseEye(at,vec2(714.,545.)/1254.,1.,color,height);
 }`;
 
 export function eyeHeight(expression){

@@ -30,3 +30,12 @@ test('open expressions track while closed expressions keep their lids shut',()=>
  for(const expression of ['rest','angry','shock'])assert.ok(eyeHeight(expression)>0);
  for(const expression of ['ouch','dizzy'])assert.equal(eyeHeight(expression),0);
 });
+
+test('chooses one complete eye pose for each direction instead of blending displaced irises', async()=>{
+ const {gazePose}=await import('./gaze.mjs');
+ assert.equal(typeof gazePose,'function','eye-pose selection must exist');
+ for(const [x,y,pose] of [[-1,-1,0],[0,-1,1],[1,-1,2],[-1,0,3],[0,0,4],[1,0,5],[-1,1,6],[0,1,7],[1,1,8]]){
+  assert.equal(gazePose({x,y}),pose);
+ }
+ assert.equal(gazePose({x:.9,y:.03}),5);
+});

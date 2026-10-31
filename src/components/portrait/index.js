@@ -1,6 +1,6 @@
 import {Skin} from './physics.mjs';
 import {Mood} from './mood.mjs';
-import {gazeTarget,gazeShader,eyeHeight} from './gaze.mjs';
+import {gazeTarget,gazePose,gazeShader,eyeHeight} from './gaze.mjs';
 import {blinkAmount,blinkShader} from './blink.mjs';
 export function initPortrait(root) {
 if (!root || root.dataset.initialized) return;
@@ -23,26 +23,30 @@ async function start(){
  const ctx=cut.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
  const {data}=ctx.getImageData(0,0,cut.width,cut.height),w=cut.width,h=cut.height;
  const vert=`attribute vec2 home;attribute vec2 offset;uniform vec4 portraitRect;varying vec2 uv;varying float strain;void main(){uv=(home-vec2(.01,-.04))/vec2(.98,.98);strain=length(offset);vec2 p=portraitRect.xy+(home+offset)*portraitRect.zw;gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0.,1.);}`;
- const frag=`precision highp float;uniform sampler2D photo;uniform sampler2D closedEyes;uniform sampler2D exprA;uniform sampler2D exprB;uniform vec2 exprOn;uniform float expressionMix;uniform vec2 gaze;uniform vec2 eyeHeights;uniform float blink;varying vec2 uv;varying float strain;
+ const frag=`precision highp float;uniform sampler2D photo;uniform sampler2D closedEyes;uniform sampler2D exprA;uniform sampler2D exprB;uniform vec2 exprOn;uniform float expressionMix;uniform sampler2D gazeAtlas;uniform float gazePose;uniform float gazeReady;uniform vec2 eyeHeights;uniform float blink;varying vec2 uv;varying float strain;
  ${gazeShader}
  ${blinkShader}
  void main(){if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)discard;vec4 color=texture2D(photo,uv);
- color.rgb=followEyes(photo,uv,color.rgb,17.);
+ color.rgb=followEyes(uv,color.rgb,17.);
  color.rgb=closeEye(uv,vec2(509./1254.,547./1254.),color.rgb);
  color.rgb=closeEye(uv,vec2(714./1254.,545./1254.),color.rgb);
  float faceMask=1.-smoothstep(.82,1.,length((uv-vec2(.494,.5))/vec2(.225,.235)));
- vec3 faceA=mix(color.rgb,followEyes(exprA,uv,texture2D(exprA,uv).rgb,eyeHeights.x),exprOn.x);
- vec3 faceB=mix(color.rgb,followEyes(exprB,uv,texture2D(exprB,uv).rgb,eyeHeights.y),exprOn.y);
+ vec3 faceA=mix(color.rgb,followEyes(uv,texture2D(exprA,uv).rgb,eyeHeights.x),exprOn.x);
+ vec3 faceB=mix(color.rgb,followEyes(uv,texture2D(exprB,uv).rgb,eyeHeights.y),exprOn.y);
  color.rgb=mix(color.rgb,mix(faceA,faceB,expressionMix),faceMask);
  color.rgb*=1.+min(strain*.3,.09);if(color.a<.01)discard;gl_FragColor=color;}`;
  function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
  const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vert));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
  function makeTexture(source){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);return t;}
  const texture=makeTexture(image),textures={rest:texture};
+ let gazeTexture=null;
+ const eyeImage=new Image();eyeImage.src='/images/portrait/gaze-atlas.webp';
+ eyeImage.decode().then(()=>{gazeTexture=makeTexture(eyeImage);canvas.dataset.gaze='ready';},()=>{canvas.dataset.gaze='unavailable';});
  const assetLoad=Promise.all(['angry','shock','ouch','dizzy'].map(async name=>{const img=new Image();img.src=`/images/portrait/comic-${name}.webp`;try{await img.decode();textures[name]=makeTexture(img);}catch(error){console.error(`Expression ${name} unavailable`,error);}}));
  assetLoad.then(()=>{canvas.dataset.expressions=Object.keys(textures).length===5?'ready':'partial';});
  gl.uniform1i(gl.getUniformLocation(program,'photo'),0);gl.uniform1i(gl.getUniformLocation(program,'exprA'),1);gl.uniform1i(gl.getUniformLocation(program,'exprB'),2);
  gl.uniform1i(gl.getUniformLocation(program,'closedEyes'),3);
+ gl.uniform1i(gl.getUniformLocation(program,'gazeAtlas'),4);
  const expressionMixUniform=gl.getUniformLocation(program,'expressionMix'),exprOnUniform=gl.getUniformLocation(program,'exprOn');
  let fromFace='rest',toFace='rest',faceMix=1,transitionAt=0;
  const mood=new Mood();
@@ -53,9 +57,9 @@ async function start(){
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
  const portraitRectUniform=gl.getUniformLocation(program,'portraitRect');
  const eyeHeightsUniform=gl.getUniformLocation(program,'eyeHeights');
- const gazeUniform=gl.getUniformLocation(program,'gaze'),blinkUniform=gl.getUniformLocation(program,'blink');
+ const gazePoseUniform=gl.getUniformLocation(program,'gazePose'),gazeReadyUniform=gl.getUniformLocation(program,'gazeReady'),blinkUniform=gl.getUniformLocation(program,'blink');
  let lastPointer=null,pointerType='mouse',rendered=skin.positions(),lastExpression='rest';
- let hand=null,armed=null,mouse={x:0,y:0},gaze={x:0,y:0},nextBlink=performance.now()+2800,blinkAt=-10000,last=performance.now(),active=false;
+ let hand=null,armed=null,mouse={x:0,y:0},nextBlink=performance.now()+2800,blinkAt=-10000,last=performance.now(),active=false;
  let frameId=null,visible=typeof IntersectionObserver==='undefined';
  const pos=e=>{const r=portraitFrame.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};};
  function occupied(p){
@@ -75,7 +79,7 @@ async function start(){
  window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);
  hero.addEventListener('touchmove',e=>{if(hand&&e.cancelable)e.preventDefault();},{passive:false});
  document.documentElement.addEventListener('pointerleave',()=>{lastPointer=null;});
- function resetPortrait(){release();skin.reset();mood.reset();fromFace=toFace='rest';faceMix=1;lastPointer=null;gaze={x:0,y:0};mouse={x:0,y:0};status.textContent=labels.reset;}
+ function resetPortrait(){release();skin.reset();mood.reset();fromFace=toFace='rest';faceMix=1;lastPointer=null;mouse={x:0,y:0};status.textContent=labels.reset;}
 
  canvas.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();blinkAt=performance.now();}if(e.key==='Escape')resetPortrait();});
  function updateActivity(){
@@ -118,12 +122,13 @@ async function start(){
 
  if(expression!==lastExpression){status.textContent=labels[expression];lastExpression=expression;}
  const calm=fromFace==='rest'&&toFace==='rest';
- const watching=lastPointer!==null&&pointerType!=='touch',goal=watching?mouse:{x:0,y:0};const ease=1-Math.exp(-elapsed*(watching?22:7));gaze.x+=(goal.x-gaze.x)*ease;gaze.y+=(goal.y-gaze.y)*ease;
+ const watching=lastPointer!==null&&pointerType!=='touch',pose=watching?gazePose(mouse):4;
  if(now>nextBlink){blinkAt=now;nextBlink=now+2600+Math.random()*3200;}const blink=blinkAmount(now-blinkAt);
- gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,dynamic);gl.bufferSubData(gl.ARRAY_BUFFER,0,rendered);gl.uniform2f(gazeUniform,gaze.x,gaze.y);gl.uniform1f(blinkUniform,reduced||!calm||!textures.ouch?0:blink);
+ gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,dynamic);gl.bufferSubData(gl.ARRAY_BUFFER,0,rendered);gl.uniform1f(gazePoseUniform,pose);gl.uniform1f(gazeReadyUniform,gazeTexture?1:0);gl.uniform1f(blinkUniform,reduced||!calm||!textures.ouch?0:blink);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,textures[fromFace]);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,textures[toFace]);
  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,textures.ouch||texture);
+ gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,gazeTexture||texture);
  gl.uniform2f(eyeHeightsUniform,eyeHeight(fromFace),eyeHeight(toFace));
  gl.uniform1f(expressionMixUniform,faceMix);gl.uniform2f(exprOnUniform,fromFace==='rest'?0:1,toFace==='rest'?0:1);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);if(faceMix===1)fromFace=toFace;
  frameId=requestAnimationFrame(frame);

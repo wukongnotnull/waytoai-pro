@@ -30,7 +30,7 @@ it('keeps the latest static portrait visible when WebGL is unavailable', () => {
   expect(root.querySelector('[data-portrait-tip]')).toBeNull()
 })
 
-function browserHarness({ decodeFails = false, hasObserver = true, navHeight = 0 } = {}) {
+function browserHarness({ decodeFails = false, hasObserver = true, navHeight = 0, gazeFails = false } = {}) {
   document.body.innerHTML = renderHero(home.hero)
   const root = document.querySelector('.hero-portrait')
   const hero = root.closest('section')
@@ -51,7 +51,7 @@ function browserHarness({ decodeFails = false, hasObserver = true, navHeight = 0
   vi.stubGlobal('Image', class {
     width = 2
     height = 2
-    decode() { return decodeFails ? Promise.reject(new Error('decode failed')) : Promise.resolve() }
+    decode() { return (decodeFails || (gazeFails && this.src.includes('gaze-atlas'))) ? Promise.reject(new Error('decode failed')) : Promise.resolve() }
   })
   const gl = { getShaderParameter: () => true, getProgramParameter: () => true }
   for (const name of ['createShader', 'shaderSource', 'compileShader', 'createProgram',
@@ -260,14 +260,14 @@ it('keeps looking at a stationary mouse instead of returning to centre after a t
   window.dispatchEvent(new MouseEvent('pointermove', { clientX: 1100, clientY: 355 }))
   browser.enter()
   browser.frame(1100)
-  const first = browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]
+  const first = browser.gl.uniform1f.mock.calls.filter(([name]) => name === 'gazePose').at(-1)[1]
   browser.frame(4000)
-  const held = browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]
-  expect(first).toBeGreaterThan(0)
-  expect(held).toBeGreaterThanOrEqual(first)
+  const held = browser.gl.uniform1f.mock.calls.filter(([name]) => name === 'gazePose').at(-1)[1]
+  expect(first).toBe(5)
+  expect(held).toBe(5)
   document.documentElement.dispatchEvent(new Event('pointerleave'))
   browser.frame(4100)
-  expect(browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]).toBeLessThan(held)
+  expect(browser.gl.uniform1f.mock.calls.filter(([name]) => name === 'gazePose').at(-1)[1]).toBeLessThan(held)
 })
 
 it('continues looking toward the mouse while the hover expression is angry', async () => {
@@ -284,6 +284,27 @@ it('continues looking toward the mouse while the hover expression is angry', asy
   browser.frame(1600)
   browser.frame(1800)
   expect(browser.root.querySelector('canvas').dataset.expression).toBe('angry')
-  expect(browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]).toBeGreaterThan(0)
+  expect(browser.gl.uniform1f.mock.calls.filter(([name]) => name === 'gazePose').at(-1)[1]).toBe(5)
   expect(browser.gl.uniform2f).toHaveBeenCalledWith('eyeHeights', 12, 12)
+})
+
+it('loads a complete eye-pose atlas into its own texture unit', async () => {
+  const browser = browserHarness()
+  browser.gl.getUniformLocation.mockImplementation((program, name) => name)
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.gaze).toBe('ready'))
+  browser.enter()
+  browser.frame()
+  expect(browser.gl.uniform1i).toHaveBeenCalledWith('gazeAtlas', 4)
+  expect(browser.gl.uniform1f).toHaveBeenCalledWith('gazeReady', 1)
+})
+
+it('keeps the original eyes when the eye atlas cannot load', async () => {
+  const browser = browserHarness({ gazeFails: true })
+  browser.gl.getUniformLocation.mockImplementation((program, name) => name)
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.gaze).toBe('unavailable'))
+  expect(browser.root.querySelector('canvas').dataset.ready).toBe('true')
+  browser.enter()
+  browser.frame()
+  expect(browser.gl.uniform1f).toHaveBeenCalledWith('gazeReady', 0)
+  expect(browser.root.querySelector('canvas').hidden).toBe(false)
 })
