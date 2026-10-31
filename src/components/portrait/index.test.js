@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { renderHero } from '../hero.js'
 import { home } from '../../i18n/zh-CN/home.js'
 import { initPortrait } from './index.js'
+import { Skin } from './physics.mjs'
 
 const cleanups = []
 
@@ -25,10 +26,7 @@ it('keeps the latest static portrait visible when WebGL is unavailable', () => {
   expect(root.querySelector('img').hidden).toBe(false)
   expect(root.querySelector('img').getAttribute('src')).toBe('/images/portrait/portrait-comic.webp')
   expect(root.querySelector('[data-portrait-status]').textContent).toBe(home.hero.portrait.fallback)
-  expect(root.querySelector('.portrait-controls').hidden).toBe(true)
-  expect(root.querySelector('[data-portrait-gaze]').disabled).toBe(true)
-  expect(root.querySelector('[data-portrait-reset]').disabled).toBe(true)
-  expect(root.querySelector('[data-portrait-gaze]').getAttribute('aria-pressed')).toBe('false')
+  expect(root.querySelector('.portrait-controls')).toBeNull()
   expect(root.querySelector('[data-portrait-tip]').hidden).toBe(true)
 })
 
@@ -138,7 +136,18 @@ it('hides misleading controls when portrait initialization fails', async () => {
   const browser = browserHarness({ decodeFails: true })
   await vi.waitFor(() => expect(browser.root.querySelector('canvas').hidden).toBe(true))
   expect(browser.root.querySelector('img').hidden).toBe(false)
-  expect(browser.root.querySelector('.portrait-controls').hidden).toBe(true)
+  expect(browser.root.querySelector('.portrait-controls')).toBeNull()
   expect(browser.root.querySelector('[data-portrait-tip]').hidden).toBe(true)
   expect(browser.frames.size).toBe(0)
+})
+
+it('resets with Escape without visible portrait controls', async () => {
+  const reset = vi.spyOn(Skin.prototype, 'reset')
+  const browser = browserHarness()
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.ready).toBe('true'))
+  const calls = reset.mock.calls.length
+  browser.root.querySelector('canvas').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+  expect(reset).toHaveBeenCalledTimes(calls + 1)
+  expect(browser.root.querySelector('[data-portrait-status]').textContent).toBe(home.hero.portrait.reset)
+  expect(browser.root.querySelector('.portrait-controls')).toBeNull()
 })

@@ -11,9 +11,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function showFallback(){
  status.textContent=labels.fallback;canvas.hidden=true;root.querySelector('img').hidden=false;
  root.querySelector('[data-portrait-tip]').hidden=true;
- const controls=root.querySelector('.portrait-controls');controls.hidden=true;
- controls.querySelectorAll('button').forEach(button=>{button.disabled=true;});
- root.querySelector('[data-portrait-gaze]').setAttribute('aria-pressed','false');
+
 }
 if(!gl)showFallback();
 else start().catch(error=>{console.error(error);showFallback();});
@@ -69,7 +67,7 @@ async function start(){
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
  const gazeUniform=gl.getUniformLocation(program,'gaze'),blinkUniform=gl.getUniformLocation(program,'blink');
  let lastPointer=null,pointerType='mouse',rendered=skin.positions(),lastExpression='rest';
- let hand=null,armed=null,mouse={x:0,y:0},gaze={x:0,y:0},follow=true,lastMove=0,nextBlink=performance.now()+2800,blinkAt=-10000,last=performance.now(),active=false;
+ let hand=null,armed=null,mouse={x:0,y:0},gaze={x:0,y:0},lastMove=0,nextBlink=performance.now()+2800,blinkAt=-10000,last=performance.now(),active=false;
  let frameId=null,visible=typeof IntersectionObserver==='undefined';
  const pos=e=>{const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};};
  function occupied(p){
@@ -90,9 +88,9 @@ async function start(){
  window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);
  canvas.addEventListener('touchmove',e=>{if(hand&&e.cancelable)e.preventDefault();},{passive:false});
  document.documentElement.addEventListener('pointerleave',()=>{lastMove=0;lastPointer=null;});
- root.querySelector('[data-portrait-reset]').addEventListener('click',()=>{release();skin.reset();mood.reset();fromFace=toFace='rest';faceMix=1;lastPointer=null;gaze={x:0,y:0};mouse={x:0,y:0};lastMove=0;status.textContent=labels.reset;root.querySelector('[data-portrait-tip]').style.opacity='1';});
- root.querySelector('[data-portrait-gaze]').addEventListener('click',e=>{follow=!follow;e.currentTarget.setAttribute('aria-pressed',String(follow));status.textContent=follow?labels.gazeOn:labels.gazeOff;});
- canvas.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();blinkAt=performance.now();}if(e.key==='Escape')root.querySelector('[data-portrait-reset]').click();});
+ function resetPortrait(){release();skin.reset();mood.reset();fromFace=toFace='rest';faceMix=1;lastPointer=null;gaze={x:0,y:0};mouse={x:0,y:0};lastMove=0;status.textContent=labels.reset;root.querySelector('[data-portrait-tip]').style.opacity='1';}
+
+ canvas.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();blinkAt=performance.now();}if(e.key==='Escape')resetPortrait();});
  function updateActivity(){
   const next=visible&&!document.hidden;if(next===active)return;active=next;
   if(active){last=performance.now();frameId=requestAnimationFrame(frame);}
@@ -118,7 +116,7 @@ async function start(){
 
  if(expression!==lastExpression){status.textContent=labels[expression];lastExpression=expression;}
  const calm=fromFace==='rest'&&toFace==='rest';
- const watching=calm&&!mood.pending&&follow&&now-lastMove<1800,goal=watching?mouse:{x:0,y:0};const ease=1-Math.exp(-elapsed*(watching?22:7));gaze.x+=(goal.x-gaze.x)*ease;gaze.y+=(goal.y-gaze.y)*ease;
+ const watching=calm&&!mood.pending&&now-lastMove<1800,goal=watching?mouse:{x:0,y:0};const ease=1-Math.exp(-elapsed*(watching?22:7));gaze.x+=(goal.x-gaze.x)*ease;gaze.y+=(goal.y-gaze.y)*ease;
  if(now>nextBlink){blinkAt=now;nextBlink=now+2600+Math.random()*3200;}const t=(now-blinkAt)/210;const blink=t>=0&&t<=1?Math.sin(t*Math.PI):0;
  const size=Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2));if(canvas.width!==size||canvas.height!==size){canvas.width=canvas.height=size;gl.viewport(0,0,size,size);}gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,dynamic);gl.bufferSubData(gl.ARRAY_BUFFER,0,rendered);gl.uniform2f(gazeUniform,calm?gaze.x:0,calm?gaze.y:0);gl.uniform1f(blinkUniform,reduced||!calm?0:blink);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);

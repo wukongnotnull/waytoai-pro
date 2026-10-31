@@ -19,10 +19,6 @@ export function renderHero({ titleHtml = '', paragraphs = [], introEmphasis = ''
                     <div class="portrait-drag-tip" data-portrait-tip aria-hidden="true"><span>↔</span> ${escapeHtml(portrait.tip)}</div>
                     <div class="portrait-status" data-portrait-status aria-live="polite">${escapeHtml(portrait.rest)}</div>
                 </div>
-                <div class="portrait-controls">
-                    <button type="button" data-portrait-reset>${escapeHtml(portrait.resetButton)} <span aria-hidden="true">↻</span></button>
-                    <button type="button" data-portrait-gaze aria-pressed="true">${escapeHtml(portrait.gazeButton)}</button>
-                </div>
             </div>
             <div class="hero-content">
                 <div class="hero-copy">
