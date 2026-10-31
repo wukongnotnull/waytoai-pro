@@ -14,6 +14,9 @@
 # only send files whose checksums changed.
 set -euo pipefail
 
+# Inspect the actual payload before any SSH or rsync, including manual runs.
+node scripts/check-artifact-safety.mjs dist
+
 : "${DEPLOY_HOST:?DEPLOY_HOST is required}"
 : "${DEPLOY_USER:?DEPLOY_USER is required}"
 : "${DEPLOY_PATH:?DEPLOY_PATH is required}"

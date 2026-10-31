@@ -48,7 +48,7 @@ describe('Astro layouts pick fonts through fontAssetName', () => {
 
   it('document shells call fontAssetName or fonts-sc, not a font CDN', () => {
     const base = read('layouts/BaseLayout.astro')
-    const designSystem = read('pages/design-system.html.astro')
+    const designSystem = read('dev/design-system.astro')
     expect(base).toContain('fontAssetName')
     expect(base).toContain('assetUrl(fontAssetName(locale))')
     expect(designSystem).toContain("assetUrl('fonts-sc')")

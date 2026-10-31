@@ -10,7 +10,6 @@ export function pathFromSlug(slug) {
 }
 
 function registryBare(path) {
-  if (path === '/design-system.html') return '/design-system.html'
   return path.replace(/\/+$/, '') || '/'
 }
 
@@ -25,7 +24,7 @@ export function matchPage(pathname) {
 
 export function astroStaticPaths() {
   return listPageInstances()
-    .filter((entry) => entry.page.id !== 'design-system' && entry.path !== '/')
+    .filter((entry) => entry.path !== '/')
     .map((entry) => ({
       params: { slug: entry.path.replace(/^\//, '') },
       props: { pageId: entry.page.id, locale: entry.locale },
