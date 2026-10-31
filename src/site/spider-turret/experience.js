@@ -12,34 +12,6 @@ export default `<div class="app" id="app">
     </div>
   </header>
 
-  <nav class="views" aria-label="{{Camera}}">
-    <div class="group">
-      <button class="pill" data-view="studio" aria-pressed="true">{{3/4 Studio}}</button>
-      <button class="pill" data-view="front" aria-pressed="false">{{Front}}</button>
-      <button class="pill" data-view="side" aria-pressed="false">{{Side}}</button>
-      <button class="pill" data-view="rear" aria-pressed="false">{{Rear}}</button>
-      <button class="pill" data-view="top" aria-pressed="false">{{Top}}</button>
-      <button class="pill" data-view="low" aria-pressed="false">{{Low}}</button>
-    </div>
-    <div class="group">
-      <button class="pill solid" id="orbitBtn" aria-pressed="true">{{360° Orbit}}</button>
-      <button class="pill solid" id="liveBtn" aria-pressed="false" title="{{Aim the head with the pointer, click the stage to fire}}">{{Live control}}</button>
-    </div>
-  </nav>
-  </div>
-
-  <section class="stage" id="stage" aria-label="{{3D model of the spider turret. Drag to orbit, scroll to zoom.}}">
-    <svg class="reticle" viewBox="-500 -500 1000 1000" aria-hidden="true">
-      <circle r="470"/>
-      <circle r="380" class="dash"/>
-      <circle r="250"/>
-      <g id="ticks"></g>
-      <path d="M-560 0H-440M440 0H560M0 -560V-440M0 440V560"/>
-    </svg>
-    <div class="heat" id="heat" aria-hidden="true"></div>
-    <p class="bore" id="boreTxt">{{000° N · Turret bore axis}}</p>
-  </section>
-
   <section class="panel kin" aria-labelledby="kinH">
     <div class="panel-head">
       <h2 class="label" id="kinH">{{Kinematics & rotor}}</h2>
@@ -74,6 +46,34 @@ export default `<div class="app" id="app">
       <div class="tile"><strong id="aimTxt">0° / 0°</strong><span>{{Gimbal aim}}</span></div>
       <div class="tile"><strong id="clearTxt">560 mm</strong><span>{{Clearance}}</span></div>
     </div>
+  </section>
+
+  <nav class="views" aria-label="{{Camera}}">
+    <div class="group">
+      <button class="pill" data-view="studio" aria-pressed="true">{{3/4 Studio}}</button>
+      <button class="pill" data-view="front" aria-pressed="false">{{Front}}</button>
+      <button class="pill" data-view="side" aria-pressed="false">{{Side}}</button>
+      <button class="pill" data-view="rear" aria-pressed="false">{{Rear}}</button>
+      <button class="pill" data-view="top" aria-pressed="false">{{Top}}</button>
+      <button class="pill" data-view="low" aria-pressed="false">{{Low}}</button>
+    </div>
+    <div class="group">
+      <button class="pill solid" id="orbitBtn" aria-pressed="true">{{360° Orbit}}</button>
+      <button class="pill solid" id="liveBtn" aria-pressed="false" title="{{Aim the head with the pointer, click the stage to fire}}">{{Live control}}</button>
+    </div>
+  </nav>
+  </div>
+
+  <section class="stage" id="stage" aria-label="{{3D model of the spider turret. Drag to orbit, scroll to zoom.}}">
+    <svg class="reticle" viewBox="-500 -500 1000 1000" aria-hidden="true">
+      <circle r="470"/>
+      <circle r="380" class="dash"/>
+      <circle r="250"/>
+      <g id="ticks"></g>
+      <path d="M-560 0H-440M440 0H560M0 -560V-440M0 440V560"/>
+    </svg>
+    <div class="heat" id="heat" aria-hidden="true"></div>
+    <p class="bore" id="boreTxt">{{000° N · Turret bore axis}}</p>
   </section>
 
   <div class="dock" role="toolbar" aria-label="{{Turret controls}}">

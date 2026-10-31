@@ -22,6 +22,7 @@ describe('Spider Turret product', () => {
       expect(doc.querySelector('.eyebrow')).toBeNull()
       expect(doc.querySelector('.dims')).toBeNull()
       expect(doc.querySelector('.bp')).toBeNull()
+      expect(doc.querySelector('.spider-header .kin')).not.toBeNull()
       for (const id of ['wireBtn', 'explodeBtn', 'resetBtn', 'liveBtn', 'fireBtn', 'orbitBtn', 'dial']) expect(doc.getElementById(id)).not.toBeNull()
       expect(doc.querySelector('#sfxBtn').getAttribute('aria-pressed')).toBe('false')
       expect(doc.querySelector('#musicBtn').getAttribute('aria-pressed')).toBe('false')
