@@ -12,7 +12,6 @@
 .spider-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 20px; border-top: 1px solid var(--border); font-size: 13px; }
 .spider-footer p { margin: 0; }
 .spider-experience [hidden] { display: none; }
-.spider-experience .fiction-note { color: var(--muted); margin: 0; font-size: 12px; }
 .spider-experience .performance-note { padding: 12px 20px; border-bottom: 1px solid var(--line); }
 
 .spider-experience button { font: inherit; color: inherit; }
@@ -37,8 +36,6 @@
 }
 .spider-experience .gl-error { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--muted); padding: 24px; }/* ---------- masthead ---------- */
 .spider-experience .masthead { position: absolute; left: 28px; top: 24px; display: grid; gap: 6px; }
-.spider-experience .eyebrow { margin: 0; display: flex; align-items: center; gap: 8px; color: var(--muted); letter-spacing: .16em; text-transform: uppercase; font-size: 11px; }
-.spider-experience .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent);  }
 .spider-experience h1 { margin: 0; font: 700 clamp(26px, 2.3vw, 36px)/1 var(--f-display); letter-spacing: .02em; text-transform: uppercase; text-wrap: balance; }
 .spider-experience .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
 .spider-experience .chip { border: 1px solid var(--line); background: var(--card); border-radius: 5px; padding: 3px 8px; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; font-variant-numeric: tabular-nums; }
@@ -79,39 +76,7 @@
 .spider-experience .tile { border: 1px solid var(--line); border-radius: var(--r-tile); padding: 10px 12px; background: var(--card); }
 .spider-experience .tile strong { display: block; font: 600 20px/1.1 var(--f-display); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
 .spider-experience .tile span { display: block; margin-top: 2px; color: var(--muted); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; }
-.spider-experience .tile.is-hot strong { color: var(--accent); }/* ---------- dimensions ---------- */
-.spider-experience .dims { position: absolute; left: 28px; bottom: 118px; display: grid; gap: 14px; }
-.spider-experience .measure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0; }
-.spider-experience .measure b { font: 600 25px/1 var(--f-display); font-variant-numeric: tabular-nums; }
-.spider-experience .measure small { color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-left: 4px; }
-.spider-experience .measure i { color: var(--muted); font-style: normal; }
-/* ---------- blueprints ---------- */
-.spider-experience .bp { position: absolute; right: 28px; top: 96px; bottom: 118px; width: clamp(340px, 23vw, 440px); display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-top: 4px solid var(--ink); }
-.spider-experience .bp > .panel-head { padding: 14px 16px; border-bottom: 1px solid var(--line); }
-.spider-experience .bp h2 { margin: 0; display: flex; align-items: center; gap: 10px; font: 700 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
-.spider-experience .tag { background: var(--ink); color: var(--on-ink); border-radius: 4px; padding: 3px 6px; font-size: 9.5px; letter-spacing: .06em; }
-.spider-experience .tag.accent { background: var(--accent); color: #fff; }
-.spider-experience .count { border: 1px solid var(--line); border-radius: 4px; padding: 2px 7px; color: var(--muted); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; }
-.spider-experience .bp-list { overflow-y: auto; padding: 12px; display: grid; gap: 12px; align-content: start; }
-.spider-experience .bp-card { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); }
-.spider-experience .bp-card header { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-bottom: 1px solid var(--line); }
-.spider-experience .bp-card h3 { margin: 0; flex: 1; font: 700 11px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
-.spider-experience .readout { border: 1px solid var(--line); color: var(--accent); border-radius: 4px; padding: 1px 7px; font-size: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.spider-experience .bp-fig {
-  --c: var(--accent);
-  margin: 0; padding: 18px 20px; aspect-ratio: 2.25 / 1;
-  background: var(--paper);
-}
-.spider-experience .bp-fig svg { width: 100%; height: 100%; display: block; }
-.spider-experience .bp-fig .ln { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linejoin: round; }
-.spider-experience .bp-fig .fl { fill: var(--bp-fill); stroke: var(--ink); stroke-width: 1.1; stroke-linejoin: round; }
-.spider-experience .bp-fig .dim { fill: none; stroke: var(--accent); stroke-width: .9; }
-.spider-experience .bp-fig text { fill: var(--accent); font: 500 8px var(--f-mono); letter-spacing: .06em; }
-.spider-experience .specs { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: 1px solid var(--line); }
-.spider-experience .specs div { padding: 7px 10px; min-width: 0; }
-.spider-experience .specs div + div { border-left: 1px solid var(--line); }
-.spider-experience .specs dt { color: var(--muted); font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; }
-.spider-experience .specs dd { margin: 2px 0 0; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }/* ---------- dock ---------- */
+.spider-experience .tile.is-hot strong { color: var(--accent); }/* ---------- dock ---------- */
 .spider-experience .dock {
   position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
   max-width: calc(100% - 32px); overflow-x: auto;
@@ -164,14 +129,11 @@
 /* ---------- narrow screens: stack the instruments under the stage ---------- */
 @media (max-width: 1380px), (max-height: 719px) {
 .spider-experience .app { height: auto; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding-block: 18px 28px; }
-.spider-experience .masthead, .spider-experience .views, .spider-experience .kin, .spider-experience .dims, .spider-experience .bp, .spider-experience .dock { position: static; transform: none; width: auto; max-width: 100%; }
+.spider-experience .masthead, .spider-experience .views, .spider-experience .kin, .spider-experience .dock { position: static; transform: none; width: auto; max-width: 100%; }
 .spider-experience .views { order: 2; overflow-x: auto; border-radius: 16px; align-self: flex-start; }
 .spider-experience .stage { order: 3; position: relative; height: min(68vh, 560px); min-height: 360px; border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; }
 .spider-experience .dock { order: 4; border-radius: 18px; align-self: stretch; }
 .spider-experience .kin { order: 5; }
-.spider-experience .dims { order: 6; }
-.spider-experience .bp { order: 7; display: block; }
-.spider-experience .bp-list { overflow: visible; }
 .spider-experience .reticle { width: min(92%, 520px); }
 .spider-experience .bore { top: 14px; }
 .spider-experience .kin .diagrams { max-width: 420px; }
@@ -183,21 +145,16 @@
 
 .spider-experience h1 { text-transform: none; letter-spacing: -.04em; font-size: clamp(30px, 3vw, 44px); }
 .spider-experience button { min-height: 44px; }
-.spider-experience .tile strong, .spider-experience .readout, .spider-experience .measure b { font-family: var(--font-mono); }
-.spider-experience .bp h2, .spider-experience .bp-card h3 { line-height: 1.5; letter-spacing: 0; font-family: var(--font-sans); }
+.spider-experience .tile strong { font-family: var(--font-mono); }
 .spider-experience .masthead { max-width: 420px; }
 .spider-experience .kin { top: 210px; width: 300px; }
-.spider-experience .dims { bottom: 130px; }
 .spider-experience .dock { flex-wrap: wrap; justify-content: center; width: max-content; max-width: calc(100% - 40px); border-radius: 4px; }
 .spider-experience .views { border-radius: 4px; flex-wrap: wrap; }
-.spider-experience .bp { width: 310px; }
 .spider-experience .bore { top: 150px; letter-spacing: .03em; }
-.spider-experience .specs { grid-template-columns: repeat(3, minmax(0,1fr)); }
-.spider-experience .specs dd { overflow-wrap: anywhere; }
 .spider-experience .badge { flex-shrink: 0; }
 @media (max-width: 1380px), (max-height: 719px) {
   .spider-experience .app { padding: 24px 20px; }
-  .spider-experience .masthead, .spider-experience .kin, .spider-experience .dims, .spider-experience .bp { width: auto; max-width: 100%; }
+  .spider-experience .masthead, .spider-experience .kin { width: auto; max-width: 100%; }
   .spider-experience .dock { width: auto; max-width: 100%; overflow: visible; }
   .spider-experience .dock .group { flex-wrap: wrap; justify-content: center; }
   .spider-experience .views { align-self: stretch; overflow: visible; }
@@ -210,27 +167,19 @@
   .spider-experience .stage { min-height: 340px; height: 52svh; }
   .spider-experience .panel-head { flex-wrap: wrap; }
   .spider-experience .views .group + .group { border-left: 0; padding-left: 0; }
-  .spider-experience .bp-card header { flex-wrap: wrap; }
-  .spider-experience .specs dt { font-size: 11px; letter-spacing: 0; }
-  .spider-experience .specs dd { font-size: 12px; }
 }
 
 .spider-experience .scene-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
 
 /* The site section defaults are for prose; this instrument has its own spacing. */
-.spider-experience .stage, .spider-experience .dims { padding: 0; }
+.spider-experience .stage { padding: 0; }
 .spider-experience .masthead, .spider-experience .views { z-index: 2; }
-.spider-experience .dims { max-width: 320px; }
-.spider-experience .measure b { font-size: 20px; }
 .spider-experience .tile strong { font-size: 16px; line-height: 1.5; }
 .spider-experience #tempTile { font-family: var(--font-sans); }
 .spider-experience .fire { background: var(--ink); color: var(--on-ink); }
-.spider-experience .pill[aria-pressed="true"], .spider-experience .readout,
+.spider-experience .pill[aria-pressed="true"],
 .spider-experience .tile.is-hot strong, .spider-experience .badge { color: var(--ink); }
 .spider-landing .doc-topbar-inner { max-width: none; }
-@media (max-width: 1380px), (max-height: 719px) {
-  .spider-experience .dims { max-width: 100%; }
-}
 .spider-experience .gl-error { background: var(--paper); z-index: 3; }
 
 /* Desktop instrument: share the available viewport, without clipping controls. */
@@ -250,15 +199,15 @@
     width: min(100%, 1720px);
     margin-inline: auto;
     display: grid;
-    grid-template-columns: 250px 170px minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) clamp(170px, 20dvh, 220px) auto;
-    grid-template-areas: "header header header" "stage stage stage" "kin dims bp" "dock dock dock";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "header" "stage" "dock";
     gap: 10px;
     padding: 12px 20px;
   }
   .spider-experience .masthead, .spider-experience .views,
-  .spider-experience .kin, .spider-experience .dims,
-  .spider-experience .bp, .spider-experience .dock {
+  .spider-experience .kin,
+  .spider-experience .dock {
     position: static; transform: none; order: initial;
     width: auto; max-width: 100%; min-width: 0;
   }
@@ -275,7 +224,7 @@
   }
   .spider-experience .reticle { width: auto; height: 92%; max-width: 95%; max-height: none; }
   .spider-experience .bore { top: 10px; }
-  .spider-experience .kin { grid-area: kin; min-height: 0; grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; padding: 6px; }
+  .spider-experience .kin { grid-area: stage; align-self: end; justify-self: start; z-index: 1; width: 250px; height: clamp(170px, 20dvh, 220px); margin: 12px; min-height: 0; grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; padding: 6px; }
   .spider-experience .diagrams, .spider-experience .tiles { gap: 6px; min-height: 0; }
   .spider-experience .diagram { aspect-ratio: auto; height: auto; padding: 2px; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
   .spider-experience .diagram svg { min-height: 0; }
@@ -283,23 +232,6 @@
   .spider-experience .tile strong { font-size: 14px; line-height: 1.2; }
   .spider-experience .tile span { font-size: 9px; line-height: 1.2; letter-spacing: 0; }
   .spider-experience .diagram figcaption { font-size: 9px; line-height: 1.3; letter-spacing: .02em; }
-  .spider-experience .dims { grid-area: dims; align-content: center; gap: 6px; }
-  .spider-experience .fiction-note { font-size: 10px; }
-  .spider-experience .measure { gap: 4px 6px; }
-  .spider-experience .measure b { font-size: 16px; }
-  .spider-experience .measure small { font-size: 9px; letter-spacing: 0; }
-  .spider-experience .bp { grid-area: bp; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
-  .spider-experience .bp > .panel-head { padding: 6px 8px; gap: 6px; }
-  .spider-experience .bp h2 { font-size: 11px; text-transform: none; }
-  .spider-experience .bp .tag, .spider-experience .count { flex-shrink: 0; white-space: nowrap; }
-  .spider-experience .bp-list { min-height: 0; overflow: visible; padding: 6px; gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
-  .spider-experience .bp-card { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; }
-  .spider-experience .bp-card header { padding: 4px 6px; gap: 4px; }
-  .spider-experience .bp-card h3 { font-size: 10px; line-height: 1.2; text-transform: none; }
-  .spider-experience .bp-fig { aspect-ratio: auto; min-height: 32px; padding: 4px 10px; }
-  .spider-experience .specs div { padding: 3px 5px; }
-  .spider-experience .specs dt { line-height: 1.2; letter-spacing: .03em; }
-  .spider-experience .specs dd { font-size: 10px; line-height: 1.2; letter-spacing: 0; text-transform: none; }
   .spider-experience .dock { grid-area: dock; justify-self: center; align-self: stretch; overflow: visible; }
   .spider-experience .act { padding: 7px 9px; font-size: 12px; }
   .spider-experience .fire { padding: 12px 16px; }

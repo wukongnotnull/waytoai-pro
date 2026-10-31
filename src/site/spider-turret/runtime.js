@@ -741,7 +741,7 @@ export function initializeSpiderTurret(root) {
   /* ---------------- HUD ---------------- */
   const ui = {
     state: $('#stateTxt'), fired: $('#firedTxt'), badge: $('#gaitBadge'), rpm: $('#rpmTxt'), temp: $('#tempTxt'),
-    aim: $('#aimTxt'), clear: $('#clearTxt'), bpRpm: $('#bpRpm'), bpAim: $('#bpAim'), bpClear: $('#bpClear'),
+    aim: $('#aimTxt'), clear: $('#clearTxt'),
     dial: $('#dialTxt'), dialHand: $('#dialHand'), dialEl: $('#dial'), bore: $('#boreTxt'), fireLbl: $('#fireLbl'),
     fireBtn: $('#fireBtn'), yawLine: $('#yawLine'), yawWedge: $('#yawWedge'), rotor: $('#rotor'),
   };
@@ -797,13 +797,13 @@ export function initializeSpiderTurret(root) {
     setText(ui.badge, g.badge);
     setText(ui.fired, Math.floor(st.rounds).toLocaleString('en-US'));
     const rpm = `${Math.round(st.rpm).toLocaleString('en-US')} RPM`;
-    setText(ui.rpm, rpm); setText(ui.bpRpm, rpm);
+    setText(ui.rpm, rpm);
     const t = st.temp, tLabel = t < 60 ? 'Cold' : t < 220 ? 'Warm' : 'Hot';
     setText(ui.temp, `${Math.round(t)}°C ${tr(tLabel)}`);
     const aim = `${Math.round(st.yaw)}° / ${Math.round(st.pitch)}°`;
-    setText(ui.aim, aim); setText(ui.bpAim, aim); setText(ui.dial, aim);
+    setText(ui.aim, aim); setText(ui.dial, aim);
     const clear = `${Math.round(st.clearance)} mm`;
-    setText(ui.clear, clear); setText(ui.bpClear, clear);
+    setText(ui.clear, clear);
     setText(ui.fireLbl, shooting ? 'Firing…' : 'Fire gatling');
     ui.fireBtn.classList.toggle('is-firing', shooting && !reduceMotion);
     ui.dialHand.setAttribute('transform', `rotate(${st.yaw.toFixed(1)})`);

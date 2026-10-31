@@ -2,7 +2,6 @@
 export default `<div class="app" id="app">
   <div class="spider-header">
   <header class="masthead">
-    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{{Interactive 3D artwork}}</p>
     <div class="title-row">
     <h1>Spider Turret</h1>
     <ul class="chips">
@@ -76,90 +75,6 @@ export default `<div class="app" id="app">
       <div class="tile"><strong id="clearTxt">560 mm</strong><span>{{Clearance}}</span></div>
     </div>
   </section>
-
-  <section class="dims" aria-label="{{Dimensions}}">
-    <p class="fiction-note">{{Fictional design · all specifications are illustrative}}</p>
-    <p class="measure">
-      <span><b>1.97m</b><small>{{Height}}</small></span><i>×</i>
-      <span><b>1.86m</b><small>{{Length}}</small></span><i>·</i>
-      <span><b>420kg</b><small>{{148 parts}}</small></span>
-    </p>
-  </section>
-
-  <aside class="panel bp" aria-labelledby="bpH">
-    <div class="panel-head">
-      <h2 id="bpH"><span class="tag">DWG-06</span>{{Sub-assembly CAD blueprints}}</h2>
-      <span class="count">{{3 modules}}</span>
-    </div>
-    <div class="bp-list">
-      <article class="bp-card">
-        <header><span class="tag accent">01</span><h3>{{6-barrel gatling cannon}}</h3><span class="readout" id="bpRpm">0 RPM</span></header>
-        <figure class="bp-fig">
-          <svg viewBox="0 0 360 150" aria-label="{{Side elevation of the gatling cannon}}">
-            <path class="fl" d="M118 42V24h56v18"/>
-            <path class="ln" d="M126 42V32h40v10"/>
-            <rect class="fl" x="26" y="50" width="18" height="62" rx="5"/>
-            <rect class="fl" x="40" y="40" width="130" height="82" rx="16"/>
-            <path class="ln" d="M70 40v82M106 40v82M140 40v82"/>
-            <circle class="ln" cx="88" cy="81" r="20"/><circle class="ln" cx="88" cy="81" r="12"/><circle class="ln" cx="88" cy="81" r="4"/>
-            <rect class="fl" x="170" y="48" width="12" height="66" rx="3"/>
-            <rect class="fl" x="182" y="53" width="148" height="8"/>
-            <rect class="fl" x="182" y="64" width="148" height="8"/>
-            <rect class="fl" x="182" y="75" width="148" height="12"/>
-            <rect class="fl" x="182" y="90" width="148" height="8"/>
-            <rect class="fl" x="182" y="101" width="148" height="8"/>
-            <rect class="fl" x="214" y="47" width="9" height="68" rx="2"/>
-            <rect class="fl" x="296" y="49" width="8" height="64" rx="2"/>
-            <rect class="fl" x="328" y="51" width="6" height="60" rx="1"/>
-            <path class="dim" d="M26 134H334M26 130v8M334 130v8M182 128v10"/>
-            <text x="94" y="146">520</text><text x="246" y="146">700</text>
-          </svg>
-        </figure>
-        <dl class="specs"><div><dt>{{Caliber}}</dt><dd>6× 28mm</dd></div><div><dt>{{Breech}}</dt><dd>{{Rotary drum}}</dd></div><div><dt>{{Max feed}}</dt><dd>3,600 RPM</dd></div></dl>
-      </article>
-
-      <article class="bp-card">
-        <header><span class="tag">02</span><h3>{{Spherical head & exhausts}}</h3><span class="readout" id="bpAim">0° / 0°</span></header>
-        <figure class="bp-fig">
-          <svg viewBox="0 0 360 150" aria-label="{{Elevation of the spherical head}}">
-            <rect class="fl" x="150" y="8" width="64" height="18" rx="4"/>
-            <path class="ln" d="M162 8V3h40v5"/>
-            <rect class="fl" x="168" y="26" width="28" height="16"/>
-            <path class="fl" d="M108 64l28-8v10l-28 8zM104 78l30-7v10l-30 7zM104 93l30-6v10l-30 6zM108 108l28-5v10l-28 5zM114 122l24-4v9l-24 4z"/>
-            <circle class="fl" cx="182" cy="92" r="52"/>
-            <path class="ln" d="M132 108c30 12 70 12 100 0"/>
-            <circle class="ln" cx="190" cy="92" r="30"/><circle class="ln" cx="190" cy="92" r="18"/><circle class="ln" cx="190" cy="92" r="5"/>
-            <rect class="fl" x="230" y="70" width="16" height="42" rx="3"/>
-            <path class="ln" d="M230 84h16M230 98h16"/>
-            <rect class="fl" x="160" y="140" width="44" height="8"/>
-            <path class="dim" d="M120 146H116V38h4M260 40v104"/>
-            <text x="264" y="95">840</text>
-          </svg>
-        </figure>
-        <dl class="specs"><div><dt>{{Optics}}</dt><dd>{{T-visor + cam}}</dd></div><div><dt>{{Manifold}}</dt><dd>{{6× exhausts}}</dd></div><div><dt>{{Gimbal}}</dt><dd>360° / +45°</dd></div></dl>
-      </article>
-
-      <article class="bp-card">
-        <header><span class="tag">03</span><h3>{{Articulated spider limb}}</h3><span class="readout" id="bpClear">560 mm</span></header>
-        <figure class="bp-fig">
-          <svg viewBox="0 0 360 150" aria-label="{{Elevation of one spider limb}}">
-            <g transform="rotate(-6 210 64)">
-              <rect class="fl" x="150" y="54" width="114" height="20" rx="2"/>
-              <path class="ln" d="M154 59H260M154 69H260"/>
-              <path class="ln" d="M170 50h70" stroke-dasharray="3 3"/>
-            </g>
-            <circle class="fl" cx="268" cy="58" r="14"/><circle class="ln" cx="268" cy="58" r="6"/>
-            <path class="fl" d="M140 72C126 98 116 120 126 146C136 126 152 102 162 78Z"/>
-            <path class="ln" d="M138 92c-6 14-9 28-8 42"/>
-            <circle class="fl" cx="150" cy="70" r="12"/><circle class="ln" cx="150" cy="70" r="4"/>
-            <path class="dim" d="M150 36H268M150 32v8M268 32v8M104 70v76M100 70h8M100 146h8"/>
-            <text x="196" y="31">310</text><text x="66" y="112">355</text>
-          </svg>
-        </figure>
-        <dl class="specs"><div><dt>{{Femur L1}}</dt><dd>{{310mm I-beam}}</dd></div><div><dt>{{Tibia L2}}</dt><dd>{{355mm shin}}</dd></div><div><dt>{{Anchor}}</dt><dd>{{2-pad pincer}}</dd></div></dl>
-      </article>
-    </div>
-  </aside>
 
   <div class="dock" role="toolbar" aria-label="{{Turret controls}}">
     <div class="group" role="group" aria-label="{{Gait}}">
