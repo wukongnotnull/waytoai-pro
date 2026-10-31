@@ -17,9 +17,9 @@ describe('ds-core hub load', () => {
   })
 
   it('design-system page loads ds-core + showcase', () => {
-    const html = read('pages/design-system.html.astro')
+    const html = read('dev/design-system.astro')
     expect(html).toContain("assetUrl('ds-core')")
-    expect(html).toContain("assetUrl('showcase')")
+    expect(html).toContain("showcaseSkin")
     expect(html).not.toContain("assetUrl('vendor')")
     expect(html).not.toContain("assetUrl('styles')")
   })

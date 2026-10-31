@@ -3,7 +3,6 @@ import fontsSc from '../styles/fonts/fonts-sc.css?url'
 import fontsTc from '../styles/fonts/fonts-tc.css?url'
 import dsCore from '../styles/ds-core.css?url'
 import homeSkin from '../styles/ds/skins/home.css?url'
-import showcaseSkin from '../styles/ds/skins/showcase.css?url'
 import productChromeSkin from '../styles/ds/skins/product-chrome.css?url'
 import chronobeeLandingSkin from '../styles/ds/skins/chronobee-landing.css?url'
 import qnotoLandingSkin from '../styles/ds/skins/qnoto-landing.css?url'
@@ -22,7 +21,6 @@ const TABLE = {
   'fonts-tc': fontsTc,
   'ds-core': dsCore,
   home: homeSkin,
-  showcase: showcaseSkin,
   'product-chrome': productChromeSkin,
   'chronobee-landing': chronobeeLandingSkin,
   'qnoto-landing': qnotoLandingSkin,

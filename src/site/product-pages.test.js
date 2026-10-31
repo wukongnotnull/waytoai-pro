@@ -45,7 +45,7 @@ describe('Astro product page coverage', () => {
 
   it('lists every PRODUCT stylesheet plus shared chrome in the asset-urls table', () => {
     const src = readFileSync(resolve(here, 'asset-urls.js'), 'utf8')
-    const names = new Set(['fonts-sc', 'fonts-tc', 'ds-core', 'home', 'showcase'])
+    const names = new Set(['fonts-sc', 'fonts-tc', 'ds-core', 'home'])
     for (const product of Object.values(PRODUCT)) {
       for (const name of product.cssNames) names.add(name)
     }

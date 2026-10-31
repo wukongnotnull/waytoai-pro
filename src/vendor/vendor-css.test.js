@@ -14,7 +14,7 @@ const read = (rel) => readFileSync(resolve(srcDir, rel), 'utf8')
  */
 const ASTRO_ENTRIES = [
   'layouts/HomeLayout.astro',
-  'pages/design-system.html.astro',
+  'dev/design-system.astro',
 ]
 
 describe('vendor CSS is bundled, not fetched from a CDN', () => {
@@ -86,7 +86,7 @@ describe('Font Awesome is gone, not merely unused', () => {
 })
 
 describe('design-system page gets Bootstrap JS from npm', () => {
-  const html = read('pages/design-system.html.astro')
+  const html = read('dev/design-system.astro')
 
   it('loads the bundled Bootstrap entry instead of a CDN <script>', () => {
     expect(html).toContain("import '../vendor/bootstrap-bundle.js'")

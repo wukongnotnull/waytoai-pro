@@ -34,7 +34,6 @@ const EXPECTED_INVENTORY = [
   ['/niukx/', true],
   ['/pangu-distill/', true],
   ['/vole-macos/', false],
-  ['/design-system.html', false],
 ]
 
 describe('page registry', () => {

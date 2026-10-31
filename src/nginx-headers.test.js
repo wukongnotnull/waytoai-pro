@@ -210,7 +210,7 @@ describe('docs/deploy.md §1.1 lists the headers the next apply must install', (
 describe('measured page markup stays compatible with the CSP we can ship', () => {
   const pages = {
     home: read('src/pages/index.astro'),
-    designSystem: read('src/pages/design-system.html.astro'),
+    designSystem: read('src/dev/design-system.astro'),
     imageInspirer: buildImageInspirerLanding('zh-CN'),
     niukx: buildNiukxLanding('zh-CN'),
     vole: buildVoleLanding('zh-CN'),
@@ -239,7 +239,7 @@ describe('measured page markup stays compatible with the CSP we can ship', () =>
       'src/layouts/BaseLayout.astro',
       'src/layouts/HomeLayout.astro',
       'src/layouts/ProductLayout.astro',
-      'src/pages/design-system.html.astro',
+      'src/dev/design-system.astro',
     ]
     for (const rel of shells) {
       const html = read(rel)

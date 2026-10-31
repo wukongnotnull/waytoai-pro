@@ -29,7 +29,7 @@ export function redirectStubHtml(to) {
  * - `id`         unique, stable key
  * - `path`       locale-agnostic path template; `localePath` prefixes it per locale
  * - `emit`       how the page is produced:
- *                `html-input` → Astro route (home, design-system)
+ *                `html-input` → Astro route (home)
  *                `builder`    → product/doc body from `build(locale)` / `PRODUCT`
  *                `redirect`   → meta-refresh stub to `redirectTo`
  * - `indexable`  REQUIRED explicit boolean. `true` puts every locale variant in
@@ -110,14 +110,6 @@ export const PAGES = [
     path: '/vole-macos/',
     emit: 'redirect',
     redirectTo: '/vole/',
-    indexable: false,
-  },
-  // Internal component gallery; also disallowed in robots.txt.
-  {
-    id: 'design-system',
-    path: '/design-system.html',
-    emit: 'html-input',
-    localized: false,
     indexable: false,
   },
 ]
