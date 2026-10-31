@@ -304,3 +304,32 @@
     letter-spacing: 0; white-space: normal;
   }
 }
+
+/* The manual scrolls independently of the scene. */
+.spider-manual {
+  display: flex; flex-direction: column; width: min(760px, 100%); max-height: 85dvh; padding: 0;
+  border: 1px solid var(--border); border-radius: 12px;
+  color: var(--text); background: var(--background);
+}
+.spider-manual-layer { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgb(20 20 20 / .45); backdrop-filter: blur(3px); }
+.spider-manual .manual-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.spider-manual h2 { margin: 0; font: 700 22px/1.3 var(--font-sans); }
+.spider-manual h3 { margin: 0 0 8px; font: 600 15px/1.4 var(--font-sans); }
+.spider-manual .manual-body { min-height: 0; overflow-y: auto; padding: 20px; font: 400 14px/1.7 var(--font-sans); }
+.spider-manual p { margin: 0; color: var(--text-muted); }
+.spider-manual .manual-intro { margin-bottom: 24px; }
+.spider-manual .manual-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.spider-manual section { padding: 0; }
+.spider-manual .manual-play { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.spider-manual ul { padding-left: 20px; margin: 0; }
+.spider-manual li + li { margin-top: 8px; }
+.spider-manual form { margin: 0; }
+.spider-manual .manual-close { min-height: 44px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 4px; color: var(--text); background: var(--background); cursor: pointer; }
+.spider-manual .manual-close:hover { background: var(--surface-hover); }
+.spider-manual .manual-close:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.spider-manual .manual-end { margin-top: 24px; }
+body.spider-landing:has(.spider-manual-layer:not([hidden])) { overflow: hidden; }
+@media (max-width: 600px) {
+  .spider-manual .manual-sections { grid-template-columns: minmax(0, 1fr); }
+  .spider-manual .manual-head, .spider-manual .manual-body { padding: 16px; }
+}

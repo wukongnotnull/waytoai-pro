@@ -96,7 +96,27 @@ Loading the 3D scene…|正在加载三维场景…|正在載入三維場景…
 Enable JavaScript to use the interactive scene.|请启用 JavaScript 以体验交互场景|請啟用 JavaScript 以體驗互動場景
 Drag to rotate · scroll or pinch to zoom · choose a motion below|拖动旋转 · 滚轮或双指缩放 · 在下方选择动作|拖曳旋轉 · 滾輪或雙指縮放 · 在下方選擇動作
 Back to WayToAI|返回 AI 之道|返回 AI 之道
-Explore a fictional quadruped robot in your browser: motion, aiming, wireframe and exploded views.|在浏览器中探索虚构四足机器人，体验动作、瞄准、线框与爆炸图|在瀏覽器中探索虛構四足機器人，體驗動作、瞄準、線框與爆炸圖`
+Explore a fictional quadruped robot in your browser: motion, aiming, wireframe and exploded views.|在浏览器中探索虚构四足机器人，体验动作、瞄准、线框与爆炸图|在瀏覽器中探索虛構四足機器人，體驗動作、瞄準、線框與爆炸圖
+User manual|操作手册|操作手冊
+Close|关闭|關閉
+Start exploring|开始探索|開始探索
+Explore the model, combine motions and views, and watch the live instruments respond.|切换镜头与动作，组合瞄准、线框和爆炸图，观察实时参数的变化。|切換鏡頭與動作，組合瞄準、線框和爆炸圖，觀察即時參數的變化。
+Views and zoom|视角与缩放|視角與縮放
+Drag the scene to rotate the camera; scroll or pinch to zoom. Choose a fixed view at the top. Turn off 360° Orbit to hold the camera still.|拖动场景旋转镜头，用滚轮或双指缩放。顶部可选择固定视角；想让镜头停住，请关闭“360°环绕”。|拖曳場景旋轉鏡頭，用滾輪或雙指縮放。頂部可選擇固定視角；想讓鏡頭停住，請關閉「360°環繞」。
+Motions|动作与步态|動作與步態
+Use Stand, Walk, Sprint, Turn or Sit in the bottom bar. Watch the gait diagram and clearance change. Motions can be combined with camera and display modes.|在底部选择站立、行走、奔跑、转向或坐下，观察步态图示和离地高度。动作可以与镜头和显示模式组合使用。|在底部選擇站立、行走、奔跑、轉向或坐下，觀察步態圖示和離地高度。動作可以與鏡頭和顯示模式組合使用。
+Aim and fire|瞄准与开火|瞄準與開火
+Enable Live control, move the pointer over the scene to aim, and click the scene to fire. This mode turns off orbit and camera dragging; switch it off to rotate the camera again. Hold Fire gatling for continuous fire, or focus the button and press Enter or Space for a burst.|开启“实时瞄准”，在场景中移动指针瞄准，点击场景开火。此模式会关闭自动环绕和拖动镜头，关闭后可再次拖动旋转。按住底部“开火”持续射击，或聚焦按钮后按 Enter、空格发射一轮。|開啟「即時瞄準」，在場景中移動指標瞄準，點擊場景開火。此模式會關閉自動環繞和拖曳鏡頭，關閉後可再次拖曳旋轉。按住底部「開火」持續射擊，或聚焦按鈕後按 Enter、空白鍵發射一輪。
+Precise aiming|精细调整云台|精細調整雲台
+Drag the round Head dial to change yaw. Focus the dial with Tab: Left and Right adjust yaw, Up and Down adjust pitch. Hold Shift with Left or Right for larger turns.|拖动底部圆形转盘调整头部方向。用 Tab 聚焦转盘后，左右方向键调整水平转向，上下方向键调整俯仰；按住 Shift 再按左右键可加大转向幅度。|拖曳底部圓形轉盤調整頭部方向。用 Tab 聚焦轉盤後，左右方向鍵調整水平轉向，上下方向鍵調整俯仰；按住 Shift 再按左右鍵可加大轉向幅度。
+Wireframe and exploded view|线框与爆炸图|線框與爆炸圖
+Wireframe reveals the mesh. Explode separates the components. Both can be enabled together, including while the robot moves. Click either button again to turn that mode off.|“线框”显示模型网格，“爆炸图”展开组件结构。两者可以同时开启，也可配合动作观察机械联动；再次点击对应按钮即可关闭。|「線框」顯示模型網格，「爆炸圖」展開組件結構。兩者可以同時開啟，也可配合動作觀察機械連動；再次點擊對應按鈕即可關閉。
+Sound and reset|声音与重置|聲音與重設
+Sound effects and Music switch independently. Reset returns to Stand and the studio view, clears the shot count, and turns off Live control, Wireframe and Explode. Your audio choices are kept.|音效与背景音乐可分别开关。“重置”恢复站立和斜侧视角，清空发射计数，并关闭实时瞄准、线框和爆炸图；声音选择会保留。|音效與背景音樂可分別開關。「重設」恢復站立和斜側視角，清空發射計數，並關閉即時瞄準、線框和爆炸圖；聲音選擇會保留。
+Try these combinations|试试这些玩法|試試這些玩法
+Sprint + Low view + 360° Orbit: watch the gait from every angle.|奔跑＋低视角＋360°环绕：从不同角度观察四足步态。|奔跑＋低視角＋360°環繞：從不同角度觀察四足步態。
+Stand + Live control + Fire: practice aiming with the pointer.|站立＋实时瞄准＋开火：体验指针瞄准与连续射击。|站立＋即時瞄準＋開火：體驗指標瞄準與連續射擊。
+Side view + Wireframe + Explode: inspect the joints and rotor.|侧面＋线框＋爆炸图：观察关节、转子和组件结构。|側面＋線框＋爆炸圖：觀察關節、轉子和組件結構。`
 const dictionaries = { 'zh-CN': {}, 'zh-TW': {} }
 for (const row of rows.split('\n')) {
   const [key, cn, tw] = row.split('|')

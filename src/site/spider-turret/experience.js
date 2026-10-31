@@ -98,7 +98,24 @@ export default `<div class="app" id="app">
       <button class="act hot" id="explodeBtn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M4 4l5 5M20 4l-5 5M4 20l5-5M20 20l-5-5"/></svg>{{Explode}}</button>
       <button class="act icon-only" id="resetBtn" aria-label="{{Reset turret}}"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg></button>
     </div>
+    <button class="act" id="manualBtn" aria-haspopup="dialog" aria-controls="spiderManual" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1zM12 5v15"/></svg>{{User manual}}</button>
   </div>
+</div>
+<div class="spider-manual-layer" id="spiderManualLayer" hidden>
+<section class="spider-manual" id="spiderManual" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="manualTitle" aria-describedby="manualIntro">
+  <header class="manual-head"><h2 id="manualTitle">{{User manual}}</h2><div><button type="button" class="manual-close" data-manual-close>{{Close}}</button></div></header>
+  <div class="manual-body">
+    <p class="manual-intro" id="manualIntro">{{Explore the model, combine motions and views, and watch the live instruments respond.}}</p>
+    <div class="manual-sections"><section><h3>{{Views and zoom}}</h3><p>{{Drag the scene to rotate the camera; scroll or pinch to zoom. Choose a fixed view at the top. Turn off 360° Orbit to hold the camera still.}}</p></section>
+<section><h3>{{Motions}}</h3><p>{{Use Stand, Walk, Sprint, Turn or Sit in the bottom bar. Watch the gait diagram and clearance change. Motions can be combined with camera and display modes.}}</p></section>
+<section><h3>{{Aim and fire}}</h3><p>{{Enable Live control, move the pointer over the scene to aim, and click the scene to fire. This mode turns off orbit and camera dragging; switch it off to rotate the camera again. Hold Fire gatling for continuous fire, or focus the button and press Enter or Space for a burst.}}</p></section>
+<section><h3>{{Precise aiming}}</h3><p>{{Drag the round Head dial to change yaw. Focus the dial with Tab: Left and Right adjust yaw, Up and Down adjust pitch. Hold Shift with Left or Right for larger turns.}}</p></section>
+<section><h3>{{Wireframe and exploded view}}</h3><p>{{Wireframe reveals the mesh. Explode separates the components. Both can be enabled together, including while the robot moves. Click either button again to turn that mode off.}}</p></section>
+<section><h3>{{Sound and reset}}</h3><p>{{Sound effects and Music switch independently. Reset returns to Stand and the studio view, clears the shot count, and turns off Live control, Wireframe and Explode. Your audio choices are kept.}}</p></section></div>
+    <section class="manual-play"><h3>{{Try these combinations}}</h3><ul><li>{{Sprint + Low view + 360° Orbit: watch the gait from every angle.}}</li><li>{{Stand + Live control + Fire: practice aiming with the pointer.}}</li><li>{{Side view + Wireframe + Explode: inspect the joints and rotor.}}</li></ul></section>
+    <div class="manual-end"><button type="button" class="manual-close" data-manual-close>{{Start exploring}}</button></div>
+  </div>
+</section>
 </div>
 
 `
