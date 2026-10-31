@@ -105,7 +105,7 @@ export const home = {
       {"kicker": "Interactive 3D artwork", "title": "Spider Turret", "description": "Explore a fictional quadruped robot with mechanical motion, live aiming and exploded views.", "cta": "Experience Spider Turret →", "path": "/spider-turret/", "visual": "spider-turret"},
       {"kicker": "Codex · Claude Code", "title": "Wukong Git Graph", "description": "Explore commits, branches, and changed files in a clear Git graph, inside Codex or Claude Code.", "cta": "Explore Wukong Git Graph →", "path": "/wukong-git-graph/", "visual": "git-graph", "visualLabel": "A read-only Git graph for AI coding"},
       {
-        kicker: 'New',
+        kicker: 'Quick notes',
         title: 'Qnoto',
         description: 'Hover the notch and the note drops in, local Markdown capture',
         cta: 'Learn about Qnoto →',
@@ -113,7 +113,7 @@ export const home = {
         visual: 'notch-hover',
       },
       {
-        kicker: 'New',
+        kicker: 'Time tracking',
         title: 'Chrono Bee',
         description:
           'See where your time goes, review every day, a local-first, cross-device time tracker',
@@ -122,7 +122,7 @@ export const home = {
         visual: 'tape',
       },
       {
-        kicker: 'New',
+        kicker: 'File organization',
         title: 'Vole',
         description: 'See first, then act, macOS CLI and App, wherever you work',
         cta: 'Learn about Vole →',
@@ -130,7 +130,7 @@ export const home = {
         visual: 'plan-apply',
       },
       {
-        kicker: 'New',
+        kicker: 'AI coding workflow',
         title: 'Wukong Code',
         description:
           'Guide coding agents through design, TDD, review, and verification for reliable software delivery',
@@ -139,7 +139,7 @@ export const home = {
         visual: 'engineering-pipeline',
       },
       {
-        kicker: 'New',
+        kicker: 'Image prompts',
         title: 'Image Inspirer',
         description: '1,538 cases. See it. Learn it. Adapt it',
         cta: 'Learn about Image Inspirer →',
@@ -147,7 +147,7 @@ export const home = {
         visual: 'prompt-board',
       },
       {
-        kicker: 'New',
+        kicker: 'Community platform',
         title: 'NiukX',
         description: 'Start a community or join someone else’s. Or run your own platform on a cloud server.',
         cta: 'See NiukX →',
@@ -155,7 +155,7 @@ export const home = {
         visual: 'constellation',
       },
       {
-        kicker: 'New',
+        kicker: 'Thinking frameworks',
         title: 'Pangu Distill',
         description: 'Extract runnable thinking frameworks from anything',
         cta: 'Learn about Pangu Distill →',
@@ -166,6 +166,7 @@ export const home = {
     items: [
       {
         icon: 'database',
+        kicker: 'AI learning resources',
         cta: 'Browse the knowledge base →',
         title: 'WayToAI Knowledge Base',
         description: 'A fan-exclusive knowledge base for AI / AGI literacy',
@@ -174,6 +175,7 @@ export const home = {
       },
       {
         icon: 'users',
+        kicker: 'Discussion & Q&A',
         cta: 'Join the community →',
         title: 'WayToAI Community',
         description: 'Discuss frontier AI, industry use cases, and trends together',

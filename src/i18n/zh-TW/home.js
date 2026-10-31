@@ -105,7 +105,7 @@ export const home = {
       {"kicker": "互動式3D創意作品", "title": "Spider Turret", "description": "在瀏覽器中探索四足機器人，體驗機械動作、即時瞄準與爆炸圖", "cta": "體驗Spider Turret →", "path": "/spider-turret/", "visual": "spider-turret"},
       {"kicker": "Codex · Claude Code", "title": "Wukong Git Graph", "description": "在Codex或Claude Code裡，把提交、分支與變更檔案連成一張清晰的Git圖", "cta": "認識Wukong Git Graph →", "path": "/wukong-git-graph/", "visual": "git-graph", "visualLabel": "AI開發中的唯讀Git圖"},
       {
-        kicker: '新品',
+        kicker: '隨手筆記',
         title: 'Qnoto',
         description: '滑鼠移到瀏海，筆記立刻展開，本機Markdown速記',
         cta: '了解Qnoto →',
@@ -113,7 +113,7 @@ export const home = {
         visual: 'notch-hover',
       },
       {
-        kicker: '新品',
+        kicker: '時間記錄',
         title: 'Chrono Bee',
         description: '記錄時間去向，複盤每一天，本地優先的跨端時間記錄工具',
         cta: '了解Chrono Bee →',
@@ -121,7 +121,7 @@ export const home = {
         visual: 'tape',
       },
       {
-        kicker: '新品',
+        kicker: '檔案整理',
         title: 'Vole',
         description: '先看清，再動手，macOS CLI與App哪裡都能用',
         cta: '了解Vole →',
@@ -129,7 +129,7 @@ export const home = {
         visual: 'plan-apply',
       },
       {
-        kicker: '新品',
+        kicker: 'AI程式設計工作流程',
         title: 'Wukong Code',
         description: '讓程式設計智能體遵循設計、TDD、評審與驗證，完成可靠的軟體工程交付',
         cta: '了解Wukong Code →',
@@ -137,7 +137,7 @@ export const home = {
         visual: 'engineering-pipeline',
       },
       {
-        kicker: '新品',
+        kicker: '圖像提示詞',
         title: '靈感繪',
         description: '1538個案例，看得見、學得會、改得了',
         cta: '了解靈感繪 →',
@@ -145,7 +145,7 @@ export const home = {
         visual: 'prompt-board',
       },
       {
-        kicker: '新品',
+        kicker: '社群平台',
         title: 'NiukX',
         description: '想開社群或加入別人的，也可以自己搭一份社群平台',
         cta: '了解NiukX →',
@@ -153,7 +153,7 @@ export const home = {
         visual: 'constellation',
       },
       {
-        kicker: '新品',
+        kicker: '思維框架',
         title: '盤古蒸餾',
         description: '從任意對象，提取可運行的思維框架',
         cta: '了解盤古蒸餾 →',
@@ -164,6 +164,7 @@ export const home = {
     items: [
       {
         icon: 'database',
+        kicker: 'AI學習資源',
         cta: '瀏覽知識庫 →',
         title: 'AI之道知識庫',
         description: '粉絲專享的AI / AGI知識庫',
@@ -172,6 +173,7 @@ export const home = {
       },
       {
         icon: 'users',
+        kicker: '交流與答疑',
         cta: '加入社群 →',
         title: 'AI之道社群',
         description: '匯聚一堂探討AI前沿技術、行業應用、發展趨勢',
