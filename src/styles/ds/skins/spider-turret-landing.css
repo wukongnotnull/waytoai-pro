@@ -186,7 +186,7 @@
 .spider-experience .kin .diagrams { max-width: 420px; }
 }
 @media (max-width: 520px) {
-.spider-experience .diagrams, .spider-experience .tiles { gap: 8px; }
+.spider-experience .diagrams, .spider-experience .tiles { gap: 6px; min-height: 0; }
 .spider-experience .tile strong { font-size: 17px; }
 .spider-experience .thumbs { flex-wrap: wrap; }
 .spider-experience .thumb { width: calc(25% - 8px); min-width: 64px; }
@@ -263,9 +263,9 @@
     width: min(100%, 1720px);
     margin-inline: auto;
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr) 260px;
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
-    grid-template-areas: "header header header" "kin stage bp" "dims stage bp" "dock dock dock";
+    grid-template-columns: 250px 170px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) clamp(170px, 20dvh, 220px) auto;
+    grid-template-areas: "header header header" "stage stage stage" "kin dims bp" "dock dock dock";
     gap: 10px;
     padding: 12px 20px;
   }
@@ -286,29 +286,29 @@
     height: auto; min-height: 0; border: 1px solid var(--line);
     border-radius: var(--r-card); overflow: hidden;
   }
-  .spider-experience .reticle { width: 90%; max-height: 95%; }
+  .spider-experience .reticle { width: auto; height: 92%; max-width: 95%; max-height: none; }
   .spider-experience .bore { top: 10px; }
-  .spider-experience .kin { grid-area: kin; align-self: start; gap: 8px; padding: 10px; }
-  .spider-experience .diagrams, .spider-experience .tiles { gap: 8px; }
-  .spider-experience .diagram { aspect-ratio: auto; height: clamp(64px, 9dvh, 100px); padding: 4px; min-height: 0; }
+  .spider-experience .kin { grid-area: kin; min-height: 0; grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; padding: 6px; }
+  .spider-experience .diagrams, .spider-experience .tiles { gap: 6px; min-height: 0; }
+  .spider-experience .diagram { aspect-ratio: auto; height: auto; padding: 2px; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
   .spider-experience .diagram svg { min-height: 0; }
-  .spider-experience .tile { padding: 5px 6px; }
-  .spider-experience .tile strong { font-size: 14px; }
-  .spider-experience .tile span { font-size: 9px; letter-spacing: .04em; }
+  .spider-experience .tile { padding: 3px 6px; }
+  .spider-experience .tile strong { font-size: 14px; line-height: 1.2; }
+  .spider-experience .tile span { font-size: 9px; line-height: 1.2; letter-spacing: 0; }
   .spider-experience .diagram figcaption { font-size: 9px; line-height: 1.3; letter-spacing: .02em; }
-  .spider-experience .dims { grid-area: dims; gap: 6px; }
+  .spider-experience .dims { grid-area: dims; align-content: center; gap: 6px; }
   .spider-experience .fiction-note { font-size: 10px; }
   .spider-experience .measure { gap: 4px 6px; }
   .spider-experience .measure b { font-size: 16px; }
   .spider-experience .measure small { font-size: 9px; letter-spacing: 0; }
   .spider-experience .thumbs { gap: 6px; }
-  .spider-experience .thumb { width: calc((100% - 18px) / 4); padding: 4px; }
-  .spider-experience .thumb img { width: 32px; height: 32px; }
+  .spider-experience .thumb { width: calc((100% - 18px) / 4); padding: 3px; font-size: 9px; letter-spacing: 0; }
+  .spider-experience .thumb img { width: 24px; height: 24px; }
   .spider-experience .bp { grid-area: bp; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
   .spider-experience .bp > .panel-head { padding: 6px 8px; gap: 6px; }
   .spider-experience .bp h2 { font-size: 11px; text-transform: none; }
   .spider-experience .bp .tag, .spider-experience .count { flex-shrink: 0; white-space: nowrap; }
-  .spider-experience .bp-list { min-height: 0; overflow: visible; padding: 6px; gap: 6px; grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  .spider-experience .bp-list { min-height: 0; overflow: visible; padding: 6px; gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
   .spider-experience .bp-card { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; }
   .spider-experience .bp-card header { padding: 4px 6px; gap: 4px; }
   .spider-experience .bp-card h3 { font-size: 10px; line-height: 1.2; text-transform: none; }

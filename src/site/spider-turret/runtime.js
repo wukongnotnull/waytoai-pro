@@ -971,8 +971,8 @@ export function initializeSpiderTurret(root) {
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // keep the whole unit in frame on tall, narrow stages
-    camera.fov = w / h < 1 ? 40 + (1 - w / h) * 16 : 40;
+    // Keep the unit in frame on narrow stages and prominent on the wide stage.
+    camera.fov = w / h < 1 ? 40 + (1 - w / h) * 16 : w / h >= 1.6 ? 32 : 40;
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(stage);
