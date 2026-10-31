@@ -223,3 +223,17 @@ it('allows vertical touch scrolling instead of starting an accidental drag', asy
     vi.useRealTimers()
   }
 })
+
+it('applies the final hand movement when a quick swipe ends before the next frame', async () => {
+  const step = vi.spyOn(Skin.prototype, 'step')
+  const browser = browserHarness()
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.ready).toBe('true'))
+  browser.root.querySelector('.portrait-stage').dispatchEvent(new MouseEvent('pointerdown', {
+    bubbles: true, button: 0, clientX: 900, clientY: 360,
+  }))
+  window.dispatchEvent(new MouseEvent('pointermove', { clientX: 1050, clientY: 360 }))
+  window.dispatchEvent(new MouseEvent('pointerup', { clientX: 1050, clientY: 360 }))
+  expect(step).toHaveBeenCalled()
+  expect(step.mock.calls.some(([, hand]) => hand && hand.dx > .2)).toBe(true)
+  expect(browser.root.querySelector('canvas').classList.contains('dragging')).toBe(false)
+})

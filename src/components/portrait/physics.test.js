@@ -100,11 +100,30 @@ test('strong drags allow folding and sharp compression while still recovering',(
  assert.ok(minimum<0,'strong pulls should be allowed to fold and compress the portrait');
 });
 
-test('sideways pulls allow pronounced whole-portrait rotation in either direction',()=>{
+test('sideways pulls retain a supporting lean without overwhelming the local stretch',()=>{
  for(const dx of [-.65,.65]){
   const skin=new module.Skin(32);
   for(let t=0;t<180;t++)skin.step(1/120,{x:.5,y:.4,dx,dy:0});
-  assert.ok(Math.abs(skin.head[2])>.4,'whole-portrait rotation should not be artificially damped');
+  assert.ok(Math.abs(skin.head[2])>.12&&Math.abs(skin.head[2])<.35,'reference-style lean should remain visible while local stretching dominates');
   assert.equal(Math.sign(skin.head[2]),Math.sign(dx));
  }
+});
+
+test('a travelling grip carries the grabbed material farther than the opposite cheek',()=>{
+ const skin=new module.Skin(64);
+ for(let t=1;t<=90;t++)skin.step(1/120,{x:.5,y:.45,dx:-.5*t/90,dy:0});
+ const grabbed=(29*skin.s+32)*2,opposite=(29*skin.s+52)*2;
+ assert.ok(skin.u[grabbed]<-.32,'the grabbed material should follow the moving hand');
+ assert.ok(Math.abs(skin.u[grabbed])>2.2*Math.abs(skin.u[opposite]),'a cheek should stretch locally rather than carry the whole face sideways');
+});
+
+test('a quick large swipe retains its grip along the swept path and then settles',()=>{
+ const skin=new module.Skin(64),grabbed=(29*skin.s+32)*2;
+ skin.step(1/120,{x:.5,y:.45,dx:-.5,dy:0});
+ for(let t=0;t<60;t++)skin.step(1/120,{x:.5,y:.45,dx:-.5,dy:0});
+ const out=skin.positions({left:-1.5,top:-.6,right:1.5,bottom:1.8});
+ assert.ok(out[grabbed]<-.35,'a fast swipe must carry the visible material along its path');
+ for(let t=0;t<2400;t++)skin.step(1/120,null);
+ assert.ok(skin.settled());
+ assert.ok(skin.energy()<.00001);
 });
