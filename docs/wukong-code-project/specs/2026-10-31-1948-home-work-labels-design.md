@@ -3,6 +3,7 @@
 Status: Confirmed
 Date: 2026-10-31
 Source: grilling
+Amendment: 2026-10-31，用户明确追加移除首页小助手卡片，三语言同步
 
 ## 问题与目标
 
@@ -20,11 +21,13 @@ Source: grilling
 | `home.products.title` | 我的作品 | 我的作品 | My Work |
 | `home.products.subtitle` | 用 AI 把想法做出来 | 用 AI 把想法做出來 | Bringing ideas to life with AI |
 
+移除三语言 `home.products.items` 中的小助手卡片（AI之道小助手 / WayToAI Assistant），保留知识库与社群卡片及其相对顺序。
+
 保留导航及首屏 CTA 的 `#products` 目标、区块 ID、数据键和统计事件。首屏 CTA 文案保持原样。
 
 ## 约束、兼容性与非目标
 
-- 卡片内容、排序、链接及交互保持不变。
+- 除移除小助手卡片外，其余卡片内容、排序、链接及交互保持不变。
 - SEO 标题、描述及其他元数据保持不变。
 - 不调整品牌定位、内容结构、路由、内部标识、统计事件或视觉布局。
 - 英文采用表中的自然译法；没有待定事项。
@@ -37,6 +40,6 @@ Source: grilling
 
 1. 三种语言的导航、区块标题和副标题均与表格逐字一致。
 2. 导航及首屏作品 CTA 仍指向 `#products`，页面中存在对应区块。
-3. 卡片内容、排序、链接、SEO、内部标识、统计事件及布局保持不变。
+3. 三语言首页不再展示小助手卡片；除该删除外，其余卡片内容、排序、链接、SEO、内部标识、统计事件及布局保持不变。
 4. 更新受影响的现有断言，运行 `npm test -- src/i18n/home-meta.test.js src/site/build-home.test.js` 验证三语言文案与生成页面。
 5. 实施后运行项目测试及构建检查；本次 spec 文档提交不包含实现，也不代表上述代码检查已经运行。

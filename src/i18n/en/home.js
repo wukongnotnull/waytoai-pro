@@ -172,12 +172,6 @@ export const home = {
         features: ['Guest zone', 'Member zone', 'More zones'],
       },
       {
-        icon: 'robot',
-        title: 'WayToAI Assistant',
-        description: 'Companion assistant for smart search and AI explainers',
-        features: ['Latest AI news', 'Search knowledge base', 'Smart summaries'],
-      },
-      {
         icon: 'users',
         title: 'WayToAI Community',
         description: 'Discuss frontier AI, industry use cases, and trends together',

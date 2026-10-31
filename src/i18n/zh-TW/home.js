@@ -170,12 +170,6 @@ export const home = {
         features: ['遊客專區', '會員專區', '其他專區'],
       },
       {
-        icon: 'robot',
-        title: 'AI之道小助手',
-        description: 'AI之道知識庫配套小助手，智慧檢索和AI科普',
-        features: ['最新AI資訊', '檢索知識庫', '智慧分析總結'],
-      },
-      {
         icon: 'users',
         title: 'AI之道社群',
         description: '匯聚一堂探討AI前沿技術、行業應用、發展趨勢',

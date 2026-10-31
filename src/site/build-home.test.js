@@ -10,6 +10,7 @@ describe('buildHomeHtml i18n', () => {
     expect(html).toContain('membership-steps')
     expect(html).not.toContain('membership-contacts')
     expect(html).toContain('关于')
+    expect(html).not.toContain('AI之道小助手')
     expect(html).toContain('我的作品')
     expect(html).toContain('用 AI 把想法做出来')
     expect(html).toContain('href="/chronobee"')
@@ -40,6 +41,7 @@ describe('buildHomeHtml i18n', () => {
     expect(html).toContain('Become a Member')
     expect(html).toContain('aria-label="Open menu"')
     expect(html).toContain('About')
+    expect(html).not.toContain('WayToAI Assistant')
     expect(html).toContain('My Work')
     expect(html).toContain('Bringing ideas to life with AI')
     expect(html).toContain('<a class="nav-link" href="#products">Work</a>')
@@ -62,6 +64,7 @@ describe('buildHomeHtml i18n', () => {
   it('renders Traditional Chinese', () => {
     const html = buildHomeHtml('zh-TW')
     expect(html).toContain('成為會員')
+    expect(html).not.toContain('AI之道小助手')
     expect(html).toContain('我的作品')
     expect(html).toContain('用 AI 把想法做出來')
     expect(html).toContain('aria-label="打開選單"')

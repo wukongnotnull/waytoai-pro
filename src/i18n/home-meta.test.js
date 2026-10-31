@@ -86,9 +86,9 @@ describe('home meta', () => {
     expect(zh.products.items[0].href).toBe(wiki)
     expect(tw.products.items[0].href).toBe(wiki)
     expect(en.products.items[0].href).toBe(wiki)
-    expect(zh.products.items[2].href).toBe(community)
-    expect(tw.products.items[2].href).toBe(community)
-    expect(en.products.items[2].href).toBe(community)
+    expect(zh.products.items[1].href).toBe(community)
+    expect(tw.products.items[1].href).toBe(community)
+    expect(en.products.items[1].href).toBe(community)
   })
 
   it('keeps package.json description aligned with locked home meta and free of hype', () => {
