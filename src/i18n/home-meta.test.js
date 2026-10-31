@@ -59,9 +59,9 @@ describe('home meta', () => {
     const wiki = 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf'
     const community =
       'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=17fu40ee-44f2-4bf1-bddd-cc76cce37296'
-    expect(zh.nav[2]).toEqual({ href: '#products', label: '产品' })
-    expect(tw.nav[2]).toEqual({ href: '#products', label: '產品' })
-    expect(en.nav[2]).toEqual({ href: '#products', label: 'Products' })
+    expect(zh.nav[2]).toEqual({ href: '#products', label: '作品' })
+    expect(tw.nav[2]).toEqual({ href: '#products', label: '作品' })
+    expect(en.nav[2]).toEqual({ href: '#products', label: 'Work' })
     expect(zh.products.spotlights.map((s) => s.path)).toContain('/image-inspirer/')
     expect(zh.products.spotlights.map((s) => s.path)).toContain('/niukx/')
     expect(zh.products.spotlights.find((s) => s.path === '/niukx/')?.description).toBe(
@@ -86,9 +86,9 @@ describe('home meta', () => {
     expect(zh.products.items[0].href).toBe(wiki)
     expect(tw.products.items[0].href).toBe(wiki)
     expect(en.products.items[0].href).toBe(wiki)
-    expect(zh.products.items[2].href).toBe(community)
-    expect(tw.products.items[2].href).toBe(community)
-    expect(en.products.items[2].href).toBe(community)
+    expect(zh.products.items[1].href).toBe(community)
+    expect(tw.products.items[1].href).toBe(community)
+    expect(en.products.items[1].href).toBe(community)
   })
 
   it('keeps package.json description aligned with locked home meta and free of hype', () => {

@@ -8,7 +8,7 @@ export const home = {
   nav: [
     { href: '#home', label: 'Home' },
     { href: '#about', label: 'About' },
-    { href: '#products', label: 'Products' },
+    { href: '#products', label: 'Work' },
     { href: '#services', label: 'Services' },
     { href: '#contact', label: 'Membership' },
     { href: 'https://niukx.waytoai.cn/waytoai', label: 'Community' },
@@ -99,13 +99,13 @@ export const home = {
     ],
   },
   products: {
-    title: 'Core Products',
-    subtitle: 'An innovative AI product lineup',
+    title: 'My Work',
+    subtitle: 'Bringing ideas to life with AI',
     spotlights: [
       {"kicker": "Interactive 3D artwork", "title": "Spider Turret", "description": "Explore a fictional quadruped robot with mechanical motion, live aiming and exploded views.", "cta": "Experience Spider Turret →", "path": "/spider-turret/", "visual": "spider-turret"},
       {"kicker": "Codex · Claude Code", "title": "Wukong Git Graph", "description": "Explore commits, branches, and changed files in a clear Git graph, inside Codex or Claude Code.", "cta": "Explore Wukong Git Graph →", "path": "/wukong-git-graph/", "visual": "git-graph", "visualLabel": "A read-only Git graph for AI coding"},
       {
-        kicker: 'New',
+        kicker: 'Quick notes',
         title: 'Qnoto',
         description: 'Hover the notch and the note drops in, local Markdown capture',
         cta: 'Learn about Qnoto →',
@@ -113,7 +113,7 @@ export const home = {
         visual: 'notch-hover',
       },
       {
-        kicker: 'New',
+        kicker: 'Time tracking',
         title: 'Chrono Bee',
         description:
           'See where your time goes, review every day, a local-first, cross-device time tracker',
@@ -122,7 +122,7 @@ export const home = {
         visual: 'tape',
       },
       {
-        kicker: 'New',
+        kicker: 'File organization',
         title: 'Vole',
         description: 'See first, then act, macOS CLI and App, wherever you work',
         cta: 'Learn about Vole →',
@@ -130,7 +130,7 @@ export const home = {
         visual: 'plan-apply',
       },
       {
-        kicker: 'New',
+        kicker: 'AI coding workflow',
         title: 'Wukong Code',
         description:
           'Guide coding agents through design, TDD, review, and verification for reliable software delivery',
@@ -139,7 +139,7 @@ export const home = {
         visual: 'engineering-pipeline',
       },
       {
-        kicker: 'New',
+        kicker: 'Image prompts',
         title: 'Image Inspirer',
         description: '1,538 cases. See it. Learn it. Adapt it',
         cta: 'Learn about Image Inspirer →',
@@ -147,7 +147,7 @@ export const home = {
         visual: 'prompt-board',
       },
       {
-        kicker: 'New',
+        kicker: 'Community platform',
         title: 'NiukX',
         description: 'Start a community or join someone else’s. Or run your own platform on a cloud server.',
         cta: 'See NiukX →',
@@ -155,7 +155,7 @@ export const home = {
         visual: 'constellation',
       },
       {
-        kicker: 'New',
+        kicker: 'Thinking frameworks',
         title: 'Pangu Distill',
         description: 'Extract runnable thinking frameworks from anything',
         cta: 'Learn about Pangu Distill →',
@@ -166,19 +166,17 @@ export const home = {
     items: [
       {
         icon: 'database',
+        kicker: 'AI learning resources',
+        cta: 'Browse the knowledge base →',
         title: 'WayToAI Knowledge Base',
         description: 'A fan-exclusive knowledge base for AI / AGI literacy',
         href: 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
         features: ['Guest zone', 'Member zone', 'More zones'],
       },
       {
-        icon: 'robot',
-        title: 'WayToAI Assistant',
-        description: 'Companion assistant for smart search and AI explainers',
-        features: ['Latest AI news', 'Search knowledge base', 'Smart summaries'],
-      },
-      {
         icon: 'users',
+        kicker: 'Discussion & Q&A',
+        cta: 'Join the community →',
         title: 'WayToAI Community',
         description: 'Discuss frontier AI, industry use cases, and trends together',
         href: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=17fu40ee-44f2-4bf1-bddd-cc76cce37296',

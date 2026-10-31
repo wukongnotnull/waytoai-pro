@@ -13,6 +13,7 @@ export function showFailure(root, message) {
   }
   notice.textContent = translateSpiderText(root.dataset.locale, message)
   root.querySelectorAll('button, #dial').forEach(control => {
+    if (control.id === 'manualBtn' || control.closest('#spiderManual')) return
     control.setAttribute('aria-disabled', 'true')
     if (control.tagName === 'BUTTON') control.disabled = true
     else control.setAttribute('tabindex', '-1')

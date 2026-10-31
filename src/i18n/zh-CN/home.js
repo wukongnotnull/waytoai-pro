@@ -8,7 +8,7 @@ export const home = {
   nav: [
     { href: '#home', label: '首页' },
     { href: '#about', label: '关于' },
-    { href: '#products', label: '产品' },
+    { href: '#products', label: '作品' },
     { href: '#services', label: '服务' },
     { href: '#contact', label: '会员' },
     { href: 'https://niukx.waytoai.cn/waytoai', label: '社区' },
@@ -99,13 +99,13 @@ export const home = {
     ],
   },
   products: {
-    title: '核心产品',
-    subtitle: '创新AI产品矩阵',
+    title: '我的作品',
+    subtitle: '用 AI 把想法做出来',
     spotlights: [
       {"kicker": "交互式3D创意作品", "title": "Spider Turret", "description": "在浏览器中探索四足机器人，体验机械动作、实时瞄准与爆炸图", "cta": "体验Spider Turret →", "path": "/spider-turret/", "visual": "spider-turret"},
       {"kicker": "Codex · Claude Code", "title": "Wukong Git Graph", "description": "在Codex或Claude Code里，把提交、分支与变更文件连成一张清晰的Git图", "cta": "了解Wukong Git Graph →", "path": "/wukong-git-graph/", "visual": "git-graph", "visualLabel": "AI编程中的只读Git图"},
       {
-        kicker: '新品',
+        kicker: '随手笔记',
         title: 'Qnoto',
         description: '鼠标移到刘海，笔记立刻展开，本机Markdown速记',
         cta: '了解Qnoto →',
@@ -113,7 +113,7 @@ export const home = {
         visual: 'notch-hover',
       },
       {
-        kicker: '新品',
+        kicker: '时间记录',
         title: 'Chrono Bee',
         description: '记录时间去向，复盘每一天，本地优先的跨端时间记录工具',
         cta: '了解Chrono Bee →',
@@ -121,7 +121,7 @@ export const home = {
         visual: 'tape',
       },
       {
-        kicker: '新品',
+        kicker: '文件整理',
         title: 'Vole',
         description: '先看清，再动手，macOS CLI与App哪里都能用',
         cta: '了解Vole →',
@@ -129,7 +129,7 @@ export const home = {
         visual: 'plan-apply',
       },
       {
-        kicker: '新品',
+        kicker: 'AI编程工作流',
         title: 'Wukong Code',
         description: '让编程智能体遵循设计、TDD、评审与验证，完成可靠的软件工程交付',
         cta: '了解Wukong Code →',
@@ -137,7 +137,7 @@ export const home = {
         visual: 'engineering-pipeline',
       },
       {
-        kicker: '新品',
+        kicker: '图像提示词',
         title: '灵感绘',
         description: '1538个案例，看得见、学得会、改得了',
         cta: '了解灵感绘 →',
@@ -145,7 +145,7 @@ export const home = {
         visual: 'prompt-board',
       },
       {
-        kicker: '新品',
+        kicker: '社区平台',
         title: 'NiukX',
         description: '想开社区或加入别人的，也可以自己搭一份社区平台',
         cta: '了解NiukX →',
@@ -153,7 +153,7 @@ export const home = {
         visual: 'constellation',
       },
       {
-        kicker: '新品',
+        kicker: '思维框架',
         title: '盘古蒸馏',
         description: '从任意对象，提取可运行的思维框架',
         cta: '了解盘古蒸馏 →',
@@ -164,19 +164,17 @@ export const home = {
     items: [
       {
         icon: 'database',
+        kicker: 'AI学习资源',
+        cta: '浏览知识库 →',
         title: 'AI之道知识库',
         description: '粉丝专享的AI / AGI知识库',
         href: 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
         features: ['游客专区', '会员专区', '其他专区'],
       },
       {
-        icon: 'robot',
-        title: 'AI之道小助手',
-        description: 'AI之道知识库配套小助手，智能检索和AI科普',
-        features: ['最新AI资讯', '检索知识库', '智能分析总结'],
-      },
-      {
         icon: 'users',
+        kicker: '交流与答疑',
+        cta: '加入社群 →',
         title: 'AI之道社群',
         description: '汇聚一堂探讨AI前沿技术、行业应用、发展趋势',
         href: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=17fu40ee-44f2-4bf1-bddd-cc76cce37296',

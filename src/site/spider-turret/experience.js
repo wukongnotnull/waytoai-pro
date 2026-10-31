@@ -1,46 +1,17 @@
 // Migrated artwork markup; labels are localized by the page builder.
 export default `<div class="app" id="app">
+  <div class="spider-header">
   <header class="masthead">
-    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{{Interactive 3D artwork}}</p>
-    <h1>Spider Turret</h1>
+    <h1 class="spider-page-title">Spider Turret</h1>
     <ul class="chips">
-      <li class="chip">{{State:}} <b class="hot" id="stateTxt">{{Idle}}</b></li>
-      <li class="chip">{{Fired:}} <b id="firedTxt">0</b> {{rds}}</li>
-      <li class="chip chip-quiet">{{19 active joints}}</li>
+      <li class="chip"><b class="hot" id="stateTxt">{{Idle}}</b><span>{{State}}</span></li>
+      <li class="chip"><b><span id="firedTxt">0</span> {{rds}}</b><span>{{Fired}}</span></li>
+      <li class="chip"><b>19</b><span>{{Active joints}}</span></li>
     </ul>
   </header>
 
-  <nav class="views" aria-label="{{Camera}}">
-    <div class="group">
-      <button class="pill" data-view="studio" aria-pressed="true">{{3/4 Studio}}</button>
-      <button class="pill" data-view="front" aria-pressed="false">{{Front}}</button>
-      <button class="pill" data-view="side" aria-pressed="false">{{Side}}</button>
-      <button class="pill" data-view="rear" aria-pressed="false">{{Rear}}</button>
-      <button class="pill" data-view="low" aria-pressed="false">{{Low}}</button>
-    </div>
-    <div class="group">
-      <button class="pill solid" id="orbitBtn" aria-pressed="true">{{360° Orbit}}</button>
-      <button class="pill solid" id="liveBtn" aria-pressed="false" title="{{Aim the head with the pointer, click the stage to fire}}">{{Live control}}</button>
-    </div>
-  </nav>
-
-  <section class="stage" id="stage" aria-label="{{3D model of the spider turret. Drag to orbit, scroll to zoom.}}">
-    <svg class="reticle" viewBox="-500 -500 1000 1000" aria-hidden="true">
-      <circle r="470"/>
-      <circle r="380" class="dash"/>
-      <circle r="250"/>
-      <g id="ticks"></g>
-      <path d="M-560 0H-440M440 0H560M0 -560V-440M0 440V560"/>
-    </svg>
-    <div class="heat" id="heat" aria-hidden="true"></div>
-    <p class="bore" id="boreTxt">{{000° N · Turret bore axis}}</p>
-  </section>
-
   <section class="panel kin" aria-labelledby="kinH">
-    <div class="panel-head">
-      <h2 class="label" id="kinH">{{Kinematics & rotor}}</h2>
-      <span class="badge" id="gaitBadge">{{Standing}}</span>
-    </div>
+    <h2 class="spider-page-title" id="kinH">{{Kinematics & rotor}}</h2>
     <div class="diagrams">
       <figure class="diagram">
         <svg viewBox="-60 -60 120 120" aria-hidden="true">
@@ -72,95 +43,33 @@ export default `<div class="app" id="app">
     </div>
   </section>
 
-  <section class="dims" aria-label="{{Dimensions and quick views}}">
-    <p class="fiction-note">{{Fictional design · all specifications are illustrative}}</p>
-    <p class="measure">
-      <span><b>1.97m</b><small>{{Height}}</small></span><i>×</i>
-      <span><b>1.86m</b><small>{{Length}}</small></span><i>·</i>
-      <span><b>420kg</b><small>{{148 parts}}</small></span>
-    </p>
-    <div class="thumbs">
-      <button class="thumb" data-thumb="side" aria-pressed="false"><img alt="" width="56" height="56">{{Side}}</button>
-      <button class="thumb" data-thumb="front" aria-pressed="false"><img alt="" width="56" height="56">{{Front}}</button>
-      <button class="thumb" data-thumb="top" aria-pressed="false"><img alt="" width="56" height="56">{{Top}}</button>
-      <button class="thumb" data-thumb="rear" aria-pressed="false"><img alt="" width="56" height="56">{{Rear}}</button>
+  <nav class="views" aria-label="{{Camera}}">
+    <div class="group">
+      <button class="pill" data-view="studio" aria-pressed="true">{{3/4 Studio}}</button>
+      <button class="pill" data-view="front" aria-pressed="false">{{Front}}</button>
+      <button class="pill" data-view="side" aria-pressed="false">{{Side}}</button>
+      <button class="pill" data-view="rear" aria-pressed="false">{{Rear}}</button>
+      <button class="pill" data-view="top" aria-pressed="false">{{Top}}</button>
+      <button class="pill" data-view="low" aria-pressed="false">{{Low}}</button>
     </div>
+    <div class="group">
+      <button class="pill solid" id="orbitBtn" aria-pressed="true">{{360° Orbit}}</button>
+      <button class="pill solid" id="liveBtn" aria-pressed="false" title="{{Aim the head with the pointer, click the stage to fire}}">{{Live control}}</button>
+    </div>
+  </nav>
+  </div>
+
+  <section class="stage" id="stage" aria-label="{{3D model of the spider turret. Drag to orbit, scroll to zoom.}}">
+    <svg class="reticle" viewBox="-500 -500 1000 1000" aria-hidden="true">
+      <circle r="470"/>
+      <circle r="380" class="dash"/>
+      <circle r="250"/>
+      <g id="ticks"></g>
+      <path d="M-560 0H-440M440 0H560M0 -560V-440M0 440V560"/>
+    </svg>
+    <div class="heat" id="heat" aria-hidden="true"></div>
+    <p class="bore" id="boreTxt">{{000° N · Turret bore axis}}</p>
   </section>
-
-  <aside class="panel bp" aria-labelledby="bpH">
-    <div class="panel-head">
-      <h2 id="bpH"><span class="tag">DWG-06</span>{{Sub-assembly CAD blueprints}}</h2>
-      <span class="count">{{3 modules}}</span>
-    </div>
-    <div class="bp-list">
-      <article class="bp-card">
-        <header><span class="tag accent">01</span><h3>{{6-barrel gatling cannon}}</h3><span class="readout" id="bpRpm">0 RPM</span></header>
-        <figure class="bp-fig">
-          <svg viewBox="0 0 360 150" aria-label="{{Side elevation of the gatling cannon}}">
-            <path class="fl" d="M118 42V24h56v18"/>
-            <path class="ln" d="M126 42V32h40v10"/>
-            <rect class="fl" x="26" y="50" width="18" height="62" rx="5"/>
-            <rect class="fl" x="40" y="40" width="130" height="82" rx="16"/>
-            <path class="ln" d="M70 40v82M106 40v82M140 40v82"/>
-            <circle class="ln" cx="88" cy="81" r="20"/><circle class="ln" cx="88" cy="81" r="12"/><circle class="ln" cx="88" cy="81" r="4"/>
-            <rect class="fl" x="170" y="48" width="12" height="66" rx="3"/>
-            <rect class="fl" x="182" y="53" width="148" height="8"/>
-            <rect class="fl" x="182" y="64" width="148" height="8"/>
-            <rect class="fl" x="182" y="75" width="148" height="12"/>
-            <rect class="fl" x="182" y="90" width="148" height="8"/>
-            <rect class="fl" x="182" y="101" width="148" height="8"/>
-            <rect class="fl" x="214" y="47" width="9" height="68" rx="2"/>
-            <rect class="fl" x="296" y="49" width="8" height="64" rx="2"/>
-            <rect class="fl" x="328" y="51" width="6" height="60" rx="1"/>
-            <path class="dim" d="M26 134H334M26 130v8M334 130v8M182 128v10"/>
-            <text x="94" y="146">520</text><text x="246" y="146">700</text>
-          </svg>
-        </figure>
-        <dl class="specs"><div><dt>{{Caliber}}</dt><dd>6× 28mm</dd></div><div><dt>{{Breech}}</dt><dd>{{Rotary drum}}</dd></div><div><dt>{{Max feed}}</dt><dd>3,600 RPM</dd></div></dl>
-      </article>
-
-      <article class="bp-card">
-        <header><span class="tag">02</span><h3>{{Spherical head & exhausts}}</h3><span class="readout" id="bpAim">0° / 0°</span></header>
-        <figure class="bp-fig">
-          <svg viewBox="0 0 360 150" aria-label="{{Elevation of the spherical head}}">
-            <rect class="fl" x="150" y="8" width="64" height="18" rx="4"/>
-            <path class="ln" d="M162 8V3h40v5"/>
-            <rect class="fl" x="168" y="26" width="28" height="16"/>
-            <path class="fl" d="M108 64l28-8v10l-28 8zM104 78l30-7v10l-30 7zM104 93l30-6v10l-30 6zM108 108l28-5v10l-28 5zM114 122l24-4v9l-24 4z"/>
-            <circle class="fl" cx="182" cy="92" r="52"/>
-            <path class="ln" d="M132 108c30 12 70 12 100 0"/>
-            <circle class="ln" cx="190" cy="92" r="30"/><circle class="ln" cx="190" cy="92" r="18"/><circle class="ln" cx="190" cy="92" r="5"/>
-            <rect class="fl" x="230" y="70" width="16" height="42" rx="3"/>
-            <path class="ln" d="M230 84h16M230 98h16"/>
-            <rect class="fl" x="160" y="140" width="44" height="8"/>
-            <path class="dim" d="M120 146H116V38h4M260 40v104"/>
-            <text x="264" y="95">840</text>
-          </svg>
-        </figure>
-        <dl class="specs"><div><dt>{{Optics}}</dt><dd>{{T-visor + cam}}</dd></div><div><dt>{{Manifold}}</dt><dd>{{6× exhausts}}</dd></div><div><dt>{{Gimbal}}</dt><dd>360° / +45°</dd></div></dl>
-      </article>
-
-      <article class="bp-card">
-        <header><span class="tag">03</span><h3>{{Articulated spider limb}}</h3><span class="readout" id="bpClear">560 mm</span></header>
-        <figure class="bp-fig">
-          <svg viewBox="0 0 360 150" aria-label="{{Elevation of one spider limb}}">
-            <g transform="rotate(-6 210 64)">
-              <rect class="fl" x="150" y="54" width="114" height="20" rx="2"/>
-              <path class="ln" d="M154 59H260M154 69H260"/>
-              <path class="ln" d="M170 50h70" stroke-dasharray="3 3"/>
-            </g>
-            <circle class="fl" cx="268" cy="58" r="14"/><circle class="ln" cx="268" cy="58" r="6"/>
-            <path class="fl" d="M140 72C126 98 116 120 126 146C136 126 152 102 162 78Z"/>
-            <path class="ln" d="M138 92c-6 14-9 28-8 42"/>
-            <circle class="fl" cx="150" cy="70" r="12"/><circle class="ln" cx="150" cy="70" r="4"/>
-            <path class="dim" d="M150 36H268M150 32v8M268 32v8M104 70v76M100 70h8M100 146h8"/>
-            <text x="196" y="31">310</text><text x="66" y="112">355</text>
-          </svg>
-        </figure>
-        <dl class="specs"><div><dt>{{Femur L1}}</dt><dd>{{310mm I-beam}}</dd></div><div><dt>{{Tibia L2}}</dt><dd>{{355mm shin}}</dd></div><div><dt>{{Anchor}}</dt><dd>{{2-pad pincer}}</dd></div></dl>
-      </article>
-    </div>
-  </aside>
 
   <div class="dock" role="toolbar" aria-label="{{Turret controls}}">
     <div class="group" role="group" aria-label="{{Gait}}">
@@ -189,7 +98,24 @@ export default `<div class="app" id="app">
       <button class="act hot" id="explodeBtn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M4 4l5 5M20 4l-5 5M4 20l5-5M20 20l-5-5"/></svg>{{Explode}}</button>
       <button class="act icon-only" id="resetBtn" aria-label="{{Reset turret}}"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg></button>
     </div>
+    <button class="act" id="manualBtn" aria-haspopup="dialog" aria-controls="spiderManual" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1zM12 5v15"/></svg>{{User manual}}</button>
   </div>
+</div>
+<div class="spider-manual-layer" id="spiderManualLayer" hidden>
+<section class="spider-manual" id="spiderManual" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="manualTitle" aria-describedby="manualIntro">
+  <header class="manual-head"><h2 id="manualTitle">{{User manual}}</h2><div><button type="button" class="manual-close" data-manual-close>{{Close}}</button></div></header>
+  <div class="manual-body">
+    <p class="manual-intro" id="manualIntro">{{Explore the model, combine motions and views, and watch the live instruments respond.}}</p>
+    <div class="manual-sections"><section><h3>{{Views and zoom}}</h3><p>{{Drag the scene to rotate the camera; scroll or pinch to zoom. Choose a fixed view at the top. Turn off 360° Orbit to hold the camera still.}}</p></section>
+<section><h3>{{Motions}}</h3><p>{{Use Stand, Walk, Sprint, Turn or Sit in the bottom bar. Watch the gait diagram and clearance change. Motions can be combined with camera and display modes.}}</p></section>
+<section><h3>{{Aim and fire}}</h3><p>{{Enable Live control, move the pointer over the scene to aim, and click the scene to fire. This mode turns off orbit and camera dragging; switch it off to rotate the camera again. Hold Fire gatling for continuous fire, or focus the button and press Enter or Space for a burst.}}</p></section>
+<section><h3>{{Precise aiming}}</h3><p>{{Drag the round Head dial to change yaw. Focus the dial with Tab: Left and Right adjust yaw, Up and Down adjust pitch. Hold Shift with Left or Right for larger turns.}}</p></section>
+<section><h3>{{Wireframe and exploded view}}</h3><p>{{Wireframe reveals the mesh. Explode separates the components. Both can be enabled together, including while the robot moves. Click either button again to turn that mode off.}}</p></section>
+<section><h3>{{Sound and reset}}</h3><p>{{Sound effects and Music switch independently. Reset returns to Stand and the studio view, clears the shot count, and turns off Live control, Wireframe and Explode. Your audio choices are kept.}}</p></section></div>
+    <section class="manual-play"><h3>{{Try these combinations}}</h3><ul><li>{{Sprint + Low view + 360° Orbit: watch the gait from every angle.}}</li><li>{{Stand + Live control + Fire: practice aiming with the pointer.}}</li><li>{{Side view + Wireframe + Explode: inspect the joints and rotor.}}</li></ul></section>
+    <div class="manual-end"><button type="button" class="manual-close" data-manual-close>{{Start exploring}}</button></div>
+  </div>
+</section>
 </div>
 
 `

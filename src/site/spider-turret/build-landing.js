@@ -17,7 +17,6 @@ export function spiderTurretSeo(locale = 'zh-CN') {
 export function renderSpiderTurretBody(locale = 'zh-CN') {
   const { t, common, locale: lang } = getSpiderMessages(locale)
   const body = experience.replace(/\{\{(.*?)\}\}/g, (_, text) => escapeHtml(t(text)))
-    .replace('</h1>', `</h1><p class="help">${escapeHtml(t('Drag to rotate · scroll or pinch to zoom · choose a motion below'))}</p>`)
     .replace('<svg class="reticle"', `<p class="scene-loading" role="status">${escapeHtml(t('Loading the 3D scene…'))}</p><noscript><p class="gl-error">${escapeHtml(t('Enable JavaScript to use the interactive scene.'))}</p></noscript><svg class="reticle"`)
   return { bodyClass: 'ds-product spider-landing theme-light', html: `${renderProductTopbar({ locale: lang, productPath: PATH, shellClass: 'spider-shell', brandHomeLabel: lang === 'en' ? 'WayToAI' : 'AI之道', productLabel: 'Spider Turret', langSwitcher: common.langSwitcher })}
   <main class="spider-experience" data-locale="${lang}"><p class="performance-note" role="status" hidden></p>${body}</main>

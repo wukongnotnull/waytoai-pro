@@ -44,17 +44,17 @@ describe('card factories', () => {
     expect(html).toContain('1v1咨询答疑服务')
   })
 
-  it('renderProductCard lists features as editorial folio', () => {
+  it('renderProductCard reuses the spotlight layout with readable feature labels', () => {
     const html = renderProductCard({
       icon: 'database',
       title: 'AI之道知识库',
       description: '粉丝专享知识库。',
       features: ['游客专区', '会员专区'],
     })
-    expect(html).toContain('product-card')
+    expect(html).toContain('chronobee-spotlight')
     expect(html).not.toContain('product-spine')
-    expect(html).toContain('product-folio')
-    expect(html).toContain('product-folio-label')
+    expect(html).toContain('product-spotlight-features')
+    expect(html).not.toContain('product-folio-leader')
     expect(html).toContain('游客专区')
     expect(html).toContain('会员专区')
     expect(html).not.toContain('product-image')
@@ -67,7 +67,7 @@ describe('card factories', () => {
       description: '说明',
       href: 'https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf',
     })
-    expect(html).toContain('<a class="product-card" href="https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf"')
+    expect(html).toContain('<a class="chronobee-spotlight" href="https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf"')
     expect(html).toContain('target="_blank" rel="noopener noreferrer"')
     expect(html).toContain('知识库')
     expect(html).not.toContain('<article class="product-card">')
