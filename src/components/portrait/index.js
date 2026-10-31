@@ -1,6 +1,6 @@
 import {Skin} from './physics.mjs';
 import {Mood} from './mood.mjs';
-import {gazeTarget} from './gaze.mjs';
+import {gazeTarget,gazeShader,eyeHeight} from './gaze.mjs';
 import {blinkAmount,blinkShader} from './blink.mjs';
 export function initPortrait(root) {
 if (!root || root.dataset.initialized) return;
@@ -23,31 +23,16 @@ async function start(){
  const ctx=cut.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
  const {data}=ctx.getImageData(0,0,cut.width,cut.height),w=cut.width,h=cut.height;
  const vert=`attribute vec2 home;attribute vec2 offset;uniform vec4 portraitRect;varying vec2 uv;varying float strain;void main(){uv=(home-vec2(.01,-.04))/vec2(.98,.98);strain=length(offset);vec2 p=portraitRect.xy+(home+offset)*portraitRect.zw;gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0.,1.);}`;
- const frag=`precision highp float;uniform sampler2D photo;uniform sampler2D closedEyes;uniform sampler2D exprA;uniform sampler2D exprB;uniform vec2 exprOn;uniform float expressionMix;uniform vec2 gaze;uniform float blink;varying vec2 uv;varying float strain;
- // Recompose only the iris inside a fixed eye opening. Eyelids and glasses
- // keep their original UVs, so moving the gaze cannot squeeze them into a slit.
- vec3 iris(vec2 at,vec2 center,vec3 original){
-  vec2 size=vec2(1254.,1254.);vec2 q=(at-center)*size;
-  float aperture=1.-smoothstep(.78,1.,length(q/vec2(42.,13.)));
-  vec2 move=gaze*vec2(5.5,2.);
-  float oldIris=1.-smoothstep(.83,1.05,length(q/vec2(17.5,18.)));
-  float newIris=1.-smoothstep(.83,1.05,length((q-move)/vec2(17.5,18.)));
-  vec2 whiteAt=center+vec2(q.x<0.?-25.:25.,q.y*.6)/size;
-  vec3 sclera=texture2D(photo,whiteAt).rgb;
-  vec3 cleaned=mix(original,sclera,oldIris);
-  vec3 pupil=texture2D(photo,at-move/size).rgb;
-  vec3 result=mix(cleaned,pupil,newIris);
-  return mix(original,result,aperture*smoothstep(.02,.12,length(gaze)));
- }
+ const frag=`precision highp float;uniform sampler2D photo;uniform sampler2D closedEyes;uniform sampler2D exprA;uniform sampler2D exprB;uniform vec2 exprOn;uniform float expressionMix;uniform vec2 gaze;uniform vec2 eyeHeights;uniform float blink;varying vec2 uv;varying float strain;
+ ${gazeShader}
  ${blinkShader}
  void main(){if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)discard;vec4 color=texture2D(photo,uv);
- color.rgb=iris(uv,vec2(509./1254.,547./1254.),color.rgb);
- color.rgb=iris(uv,vec2(714./1254.,545./1254.),color.rgb);
+ color.rgb=followEyes(photo,uv,color.rgb,17.);
  color.rgb=closeEye(uv,vec2(509./1254.,547./1254.),color.rgb);
  color.rgb=closeEye(uv,vec2(714./1254.,545./1254.),color.rgb);
  float faceMask=1.-smoothstep(.82,1.,length((uv-vec2(.494,.5))/vec2(.225,.235)));
- vec3 faceA=mix(color.rgb,texture2D(exprA,uv).rgb,exprOn.x);
- vec3 faceB=mix(color.rgb,texture2D(exprB,uv).rgb,exprOn.y);
+ vec3 faceA=mix(color.rgb,followEyes(exprA,uv,texture2D(exprA,uv).rgb,eyeHeights.x),exprOn.x);
+ vec3 faceB=mix(color.rgb,followEyes(exprB,uv,texture2D(exprB,uv).rgb,eyeHeights.y),exprOn.y);
  color.rgb=mix(color.rgb,mix(faceA,faceB,expressionMix),faceMask);
  color.rgb*=1.+min(strain*.3,.09);if(color.a<.01)discard;gl_FragColor=color;}`;
  function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
@@ -67,9 +52,10 @@ async function start(){
  attribute('home',home,gl.STATIC_DRAW);const dynamic=attribute('offset',skin.u,gl.DYNAMIC_DRAW),elements=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
  const portraitRectUniform=gl.getUniformLocation(program,'portraitRect');
+ const eyeHeightsUniform=gl.getUniformLocation(program,'eyeHeights');
  const gazeUniform=gl.getUniformLocation(program,'gaze'),blinkUniform=gl.getUniformLocation(program,'blink');
  let lastPointer=null,pointerType='mouse',rendered=skin.positions(),lastExpression='rest';
- let hand=null,armed=null,mouse={x:0,y:0},gaze={x:0,y:0},lastMove=0,nextBlink=performance.now()+2800,blinkAt=-10000,last=performance.now(),active=false;
+ let hand=null,armed=null,mouse={x:0,y:0},gaze={x:0,y:0},nextBlink=performance.now()+2800,blinkAt=-10000,last=performance.now(),active=false;
  let frameId=null,visible=typeof IntersectionObserver==='undefined';
  const pos=e=>{const r=portraitFrame.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};};
  function occupied(p){
@@ -80,7 +66,7 @@ async function start(){
   if(u<0||v<0||u>=1||v>=1)return false;
   return data[(Math.floor(v*h)*w+Math.floor(u*w))*4+3]>30;
  }
- window.addEventListener('pointermove',e=>{const p=pos(e);lastPointer=p;pointerType=e.pointerType;mouse=gazeTarget(p,{x:.488,y:.387});lastMove=performance.now();
+ window.addEventListener('pointermove',e=>{const p=pos(e);lastPointer=p;pointerType=e.pointerType;mouse=gazeTarget(p);
  if(armed&&e.pointerId===armed.id){const distance=Math.hypot(e.clientX-armed.cx,e.clientY-armed.cy);if(distance>7&&!hand){if(Math.abs(e.clientY-armed.cy)>Math.abs(e.clientX-armed.cx)*1.4){armed=null;return;}begin(armed);}}
  if(hand&&hand.id===e.pointerId){const dx=p.x-hand.x,dy=p.y-hand.y,d=Math.hypot(dx,dy),limit=.8,scale=d?limit*Math.tanh(d/limit)/d:1;hand.dx=dx*scale;hand.dy=dy*scale;}});
  function begin(p){hand={...p,dx:0,dy:0};armed=null;canvas.classList.add('dragging');stage.classList.add('dragging');try{canvas.setPointerCapture(p.id);}catch{}status.textContent=labels.pulling;}
@@ -88,14 +74,14 @@ async function start(){
  function release(event){if(hand&&event?.pointerId!==undefined&&event.pointerId!==hand.id)return;if(hand){const pull=Math.hypot(hand.dx,hand.dy);const cancelled=!!event&&event.type!=='pointerup';if(!cancelled)skin.step(1/120,hand);mood.release(performance.now(),pull,cancelled);hand=null;canvas.classList.remove('dragging');stage.classList.remove('dragging');}armed=null;}
  window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);
  hero.addEventListener('touchmove',e=>{if(hand&&e.cancelable)e.preventDefault();},{passive:false});
- document.documentElement.addEventListener('pointerleave',()=>{lastMove=0;lastPointer=null;});
- function resetPortrait(){release();skin.reset();mood.reset();fromFace=toFace='rest';faceMix=1;lastPointer=null;gaze={x:0,y:0};mouse={x:0,y:0};lastMove=0;status.textContent=labels.reset;}
+ document.documentElement.addEventListener('pointerleave',()=>{lastPointer=null;});
+ function resetPortrait(){release();skin.reset();mood.reset();fromFace=toFace='rest';faceMix=1;lastPointer=null;gaze={x:0,y:0};mouse={x:0,y:0};status.textContent=labels.reset;}
 
  canvas.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();blinkAt=performance.now();}if(e.key==='Escape')resetPortrait();});
  function updateActivity(){
   const next=visible&&!document.hidden;if(next===active)return;active=next;
   if(active){last=performance.now();frameId=requestAnimationFrame(frame);}
-  else{cancelAnimationFrame(frameId);frameId=null;release({type:'pointercancel'});lastPointer=null;lastMove=0;}
+  else{cancelAnimationFrame(frameId);frameId=null;release({type:'pointercancel'});lastPointer=null;}
  }
  document.addEventListener('visibilitychange',updateActivity);
  if(typeof IntersectionObserver!=='undefined'){
@@ -132,12 +118,13 @@ async function start(){
 
  if(expression!==lastExpression){status.textContent=labels[expression];lastExpression=expression;}
  const calm=fromFace==='rest'&&toFace==='rest';
- const watching=calm&&!mood.pending&&now-lastMove<1800,goal=watching?mouse:{x:0,y:0};const ease=1-Math.exp(-elapsed*(watching?22:7));gaze.x+=(goal.x-gaze.x)*ease;gaze.y+=(goal.y-gaze.y)*ease;
+ const watching=lastPointer!==null&&pointerType!=='touch',goal=watching?mouse:{x:0,y:0};const ease=1-Math.exp(-elapsed*(watching?22:7));gaze.x+=(goal.x-gaze.x)*ease;gaze.y+=(goal.y-gaze.y)*ease;
  if(now>nextBlink){blinkAt=now;nextBlink=now+2600+Math.random()*3200;}const blink=blinkAmount(now-blinkAt);
- gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,dynamic);gl.bufferSubData(gl.ARRAY_BUFFER,0,rendered);gl.uniform2f(gazeUniform,calm?gaze.x:0,calm?gaze.y:0);gl.uniform1f(blinkUniform,reduced||!calm||!textures.ouch?0:blink);
+ gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,dynamic);gl.bufferSubData(gl.ARRAY_BUFFER,0,rendered);gl.uniform2f(gazeUniform,gaze.x,gaze.y);gl.uniform1f(blinkUniform,reduced||!calm||!textures.ouch?0:blink);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,textures[fromFace]);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,textures[toFace]);
  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,textures.ouch||texture);
+ gl.uniform2f(eyeHeightsUniform,eyeHeight(fromFace),eyeHeight(toFace));
  gl.uniform1f(expressionMixUniform,faceMix);gl.uniform2f(exprOnUniform,fromFace==='rest'?0:1,toFace==='rest'?0:1);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);if(faceMix===1)fromFace=toFace;
  frameId=requestAnimationFrame(frame);
  }

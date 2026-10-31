@@ -1,24 +1,32 @@
 import {test} from 'vitest';
 import assert from 'node:assert/strict';
-const m=await import('./gaze.mjs').catch(()=>({}));
-test('gaze looks straight at nearby pointers and stays within a circular range',()=>{
- assert.equal(typeof m.gazeTarget,'function','bounded gaze mapping must exist');
- assert.deepEqual(m.gazeTarget({x:.5,y:.359}),{x:0,y:0});
- assert.deepEqual(m.gazeTarget({x:.6,y:.359}),{x:0,y:0});
- for(const p of [{x:100,y:100},{x:-100,y:-10},{x:2,y:.359}]){
-  const t=m.gazeTarget(p);assert.ok(Math.hypot(t.x,t.y)<=1);
+import {gazeTarget,eyeHeight} from './gaze.mjs';
+const centre={x:.488,y:.387};
+test('gaze responds to nearby pointers without a dead zone',()=>{
+ assert.deepEqual(gazeTarget(centre),{x:0,y:0});
+ for(const [dx,dy] of [[.03,0],[-.03,0],[0,.03],[0,-.03]]){
+  const look=gazeTarget({x:centre.x+dx,y:centre.y+dy});
+  assert.equal(Math.sign(look.x),Math.sign(dx));
+  assert.equal(Math.sign(look.y),Math.sign(dy));
+  assert.ok(Math.hypot(look.x,look.y)>0);
  }
 });
-test('right and left glances remain symmetric, with smaller vertical travel',()=>{
- assert.equal(typeof m.gazeTarget,'function');
- const right=m.gazeTarget({x:1.5,y:.359}),left=m.gazeTarget({x:-.5,y:.359});
- assert.ok(right.x>0);assert.ok(left.x<0);assert.ok(Math.abs(right.x+left.x)<1e-9);
- assert.equal(right.y,0);
- const down=m.gazeTarget({x:.5,y:1.359});assert.ok(down.y>0&&down.y<right.x);
+test('all eight directions follow the pointer and remain within the eye range',()=>{
+ for(const dx of [-1,0,1])for(const dy of [-1,0,1]){
+  if(!dx&&!dy)continue;
+  const look=gazeTarget({x:centre.x+dx*10,y:centre.y+dy*10});
+  assert.equal(Math.sign(look.x),Math.sign(dx));assert.equal(Math.sign(look.y),Math.sign(dy));
+  assert.ok(Math.hypot(look.x,look.y)<=1+1e-9);
+  if(dx&&dy)assert.ok(Math.abs(Math.abs(look.x)-Math.abs(look.y))<1e-9);
+ }
 });
-test('gaze uses the replacement portrait eye centre rather than the old image centre',()=>{
- const centre={x:.488,y:.387};
- assert.deepEqual(m.gazeTarget(centre,centre),{x:0,y:0});
- const right=m.gazeTarget({x:centre.x+1,y:centre.y},centre);
- assert.equal(right.y,0);assert.ok(right.x>0);
+test('the fixation can use a custom eye centre',()=>{
+ const shifted={x:.2,y:.6};
+ assert.deepEqual(gazeTarget(shifted,shifted),{x:0,y:0});
+ assert.ok(gazeTarget({x:.25,y:.6},shifted).x>0);
+});
+
+test('open expressions track while closed expressions keep their lids shut',()=>{
+ for(const expression of ['rest','angry','shock'])assert.ok(eyeHeight(expression)>0);
+ for(const expression of ['ouch','dizzy'])assert.equal(eyeHeight(expression),0);
 });
