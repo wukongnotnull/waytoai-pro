@@ -1,4 +1,5 @@
 ---
+import SpiderTurretRuntime from '../site/spider-turret/Runtime.astro'
 import HomePage from '../layouts/HomePage.astro'
 import ProductLayout from '../layouts/ProductLayout.astro'
 import { astroStaticPaths, matchPage, pathFromSlug } from '../site/routes.js'
@@ -32,6 +33,7 @@ const rendered = product ? product.body(locale) : null
     cssNames={product.cssNames}
   >
     <Fragment set:html={rendered.html} />
+    {page.id === 'spider-turret-landing' && <SpiderTurretRuntime />}
   </ProductLayout>
 ) : (
   <Fragment set:html={redirectStubHtml(redirectTargetFor(page, locale))} />

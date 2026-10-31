@@ -106,6 +106,7 @@ export const home = {
     title: '核心产品',
     subtitle: '创新AI产品矩阵',
     spotlights: [
+      {"kicker": "交互式3D创意作品", "title": "Spider Turret", "description": "在浏览器中探索四足机器人，体验机械动作、实时瞄准与爆炸图", "cta": "体验Spider Turret →", "path": "/spider-turret/", "visual": "spider-turret"},
       {"kicker": "Codex · Claude Code", "title": "Wukong Git Graph", "description": "在Codex或Claude Code里，把提交、分支与变更文件连成一张清晰的Git图", "cta": "了解Wukong Git Graph →", "path": "/wukong-git-graph/", "visual": "git-graph", "visualLabel": "AI编程中的只读Git图"},
       {
         kicker: '新品',
