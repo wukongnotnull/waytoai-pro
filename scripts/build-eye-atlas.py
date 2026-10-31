@@ -10,7 +10,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageStat
 ROOT = Path(__file__).resolve().parents[1]
 PATCH = (160, 80)
 # Source eye canthi registered to the original eye corners, not moving irises.
-EYES = [(509, 547, 83, 219, .78, .78), (714, 545, 318, 220, 1.03, .78)]
+EYES = [(509, 547, 83, 219, .78, .78), (714, 545, 322, 220, .86, .78)]
 
 
 def build_atlas():
@@ -43,6 +43,11 @@ def build_atlas():
                 eye = Image.merge('RGB', [channel.point([max(0, min(255, value + shift)) for value in range(256)])
                     for channel, shift in zip(eye.split(), corrections)])
             atlas.paste(eye, (cell % 3 * PATCH[0] * 2 + side * PATCH[0], cell // 3 * PATCH[1]))
+    # Registered local refinement for the right eye's relaxed left glance.
+    with Image.open(ROOT / 'assets/portrait/right-eye-look-left.webp') as refined:
+        if refined.size != PATCH:
+            raise ValueError('Refined eye patch must be 160x80')
+        atlas.paste(refined.convert('RGB'), (PATCH[0], PATCH[1]))
     output = ROOT / 'public/images/portrait/gaze-atlas.webp'
     atlas.save(output, 'WEBP', lossless=True, method=6)
     print(f'{output}: {atlas.width}x{atlas.height}, {output.stat().st_size:,} bytes')
