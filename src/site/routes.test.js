@@ -32,11 +32,11 @@ describe('matchPage', () => {
 })
 
 describe('astroStaticPaths', () => {
-  it('emits every registry HTML page except / and design-system', () => {
+  it('emits every registry HTML page except /', () => {
     const paths = astroStaticPaths()
     const slugs = paths.map((p) => p.params.slug).sort()
     const expected = listPageInstances()
-      .filter((e) => e.page.id !== 'design-system' && e.path !== '/')
+      .filter((e) => e.path !== '/')
       .map((e) => e.path.replace(/^\//, ''))
       .sort()
     expect(slugs).toEqual(expected)
@@ -45,7 +45,7 @@ describe('astroStaticPaths', () => {
   })
 
   it('covers every locale the registry claims', () => {
-    for (const page of PAGES.filter((p) => p.id !== 'design-system' && p.path !== '/')) {
+    for (const page of PAGES.filter((p) => p.path !== '/')) {
       for (const locale of page.localized === false ? [DEFAULT_LOCALE] : LOCALES) {
         const slug = localePath(locale, page.path).replace(/^\//, '')
         expect(astroStaticPaths().some((p) => p.params.slug === slug)).toBe(true)

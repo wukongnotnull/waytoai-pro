@@ -1,17 +1,5 @@
-import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'astro/config'
-import { flattenLegacyHtmlPage } from './src/site/preserve-legacy-html-page.js'
-
-function preserveLegacyHtmlPage() {
-  return {
-    name: 'preserve-legacy-html-page',
-    hooks: {
-      'astro:build:done': ({ dir }) => {
-        flattenLegacyHtmlPage(fileURLToPath(dir))
-      },
-    },
-  }
-}
+import { buildSafety } from './src/site/build-safety.js'
 
 export default defineConfig({
   site: 'https://waytoai.cn',
@@ -25,5 +13,6 @@ export default defineConfig({
     assets: 'assets',
     inlineStylesheets: 'never',
   },
-  integrations: [preserveLegacyHtmlPage()],
+  vite: { build: { sourcemap: false } },
+  integrations: [buildSafety()],
 })

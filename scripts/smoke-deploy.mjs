@@ -259,6 +259,34 @@ async function checkWwwRedirect(base) {
   )
 }
 
+// A missing file and an explicit deny are both safe. Redirects (including a
+// redirect to a login page) are not proof that the resource is inaccessible.
+async function checkPrivatePaths(base) {
+  const paths = [
+    '/.git/config', '/.git/HEAD', '/.env', '/.env.production', '/.DS_Store',
+    '/assets/.env', '/package.json', '/package-lock.json', '/astro.config.mjs',
+    '/src/pages/index.astro', '/backup.zip', '/assets/source-probe.js.map',
+    '/design-system.html', '/design-system.html/', '/design-system.html/index.html',
+  ]
+  const results = await mapLimit(paths, CONCURRENCY, async path => ({
+    path, ...(await request(`${base}${path}`)),
+  }))
+  for (const result of results) {
+    if (result.status !== 403 && result.status !== 404) {
+      fail(`${result.path} is not denied`, `expected 403/404, got ${describe(result)}`)
+    }
+  }
+  if (results.every(result => result.status === 403 || result.status === 404)) {
+    pass(`all ${paths.length} private/development paths return 403/404`)
+  }
+  const download = await request(`${base}/downloads/qnoto.dmg`)
+  if (download.status !== 200) {
+    fail('Qnoto download is not available', `expected 200, got ${describe(download)}`)
+  } else {
+    pass('public Qnoto download still returns 200')
+  }
+}
+
 function report(base) {
   const summary = failures.length
     ? `${failures.length} smoke check(s) failed against ${base}`
@@ -280,8 +308,8 @@ function report(base) {
 
   if (failures.length) {
     console.error('')
-    console.error('The build artifact deployed fine; the live site is serving the wrong URLs.')
-    console.error('Fix is server-side, not a rebuild: see docs/deploy.md § Nginx 配置漂移.')
+    console.error('Live checks failed. Check the deployed artifact and nginx configuration.')
+    console.error('See docs/deploy.md for the deployment and nginx drift procedures.')
     process.exitCode = 1
   }
 }
@@ -300,6 +328,7 @@ async function main() {
   }
   await checkRobots(base)
   await checkWwwRedirect(base)
+  await checkPrivatePaths(base)
 
   report(base)
 }

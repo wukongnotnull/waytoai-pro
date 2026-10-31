@@ -13,6 +13,7 @@
     "test": "vitest run",
     "fonts:subset": "python3 scripts/subset-cjk-fonts.py",
     "test:i18n-dist": "npm run build && node scripts/assert-i18n-dist.mjs",
+    "check:artifact": "node scripts/check-artifact-safety.mjs",
     "smoke:deploy": "node scripts/smoke-deploy.mjs"
   },
   "engines": {
