@@ -382,6 +382,7 @@ section.hero-section {
 
 .hero-portrait {
     grid-area: portrait;
+    z-index: 1;
     width: 100%;
     max-width: 560px;
     min-width: 0;
