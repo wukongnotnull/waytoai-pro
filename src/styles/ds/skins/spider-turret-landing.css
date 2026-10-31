@@ -18,7 +18,7 @@
 
 .spider-experience button { font: inherit; color: inherit; }
 .spider-experience button:focus-visible, .spider-experience [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.spider-experience .app { position: relative; height: max(940px, calc(100svh - 140px)); min-height: 940px; }/* ---------- stage ---------- */
+.spider-experience .app { position: relative; }/* ---------- stage ---------- */
 .spider-experience .stage { position: absolute; inset: 0; }
 .spider-experience .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 .spider-experience .stage.live canvas { cursor: crosshair; }
@@ -172,7 +172,7 @@
 }
 
 /* ---------- narrow screens: stack the instruments under the stage ---------- */
-@media (max-width: 1380px) {
+@media (max-width: 1380px), (max-height: 719px) {
 .spider-experience .app { height: auto; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding-block: 18px 28px; }
 .spider-experience .masthead, .spider-experience .views, .spider-experience .kin, .spider-experience .dims, .spider-experience .bp, .spider-experience .dock { position: static; transform: none; width: auto; max-width: 100%; }
 .spider-experience .views { order: 2; overflow-x: auto; border-radius: 16px; align-self: flex-start; }
@@ -208,7 +208,7 @@
 .spider-experience .specs dd { overflow-wrap: anywhere; }
 .spider-experience .thumb { width: 64px; }
 .spider-experience .badge { flex-shrink: 0; }
-@media (max-width: 1380px) {
+@media (max-width: 1380px), (max-height: 719px) {
   .spider-experience .app { padding: 24px 20px; }
   .spider-experience .masthead, .spider-experience .kin, .spider-experience .dims, .spider-experience .bp { width: auto; max-width: 100%; }
   .spider-experience .dock { width: auto; max-width: 100%; overflow: visible; }
@@ -242,7 +242,80 @@
 .spider-experience .pill[aria-pressed="true"], .spider-experience .readout,
 .spider-experience .tile.is-hot strong, .spider-experience .badge { color: var(--ink); }
 .spider-landing .doc-topbar-inner { max-width: none; }
-@media (max-width: 1380px) {
+@media (max-width: 1380px), (max-height: 719px) {
   .spider-experience .dims { max-width: 100%; }
 }
 .spider-experience .gl-error { background: var(--paper); z-index: 3; }
+
+/* Desktop instrument: share the available viewport, without clipping controls. */
+@media (min-width: 1100px) and (min-height: 720px) {
+  body.spider-landing {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: 100dvh;
+    min-height: 0;
+  }
+  .spider-experience { display: flex; flex-direction: column; min-height: 0; }
+  .spider-footer { padding-block: 6px; font-size: 11px; }
+  .spider-experience .app {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    width: min(100%, 1720px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr) 290px;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "masthead views views" "kin stage bp" "dims stage bp" "dock dock dock";
+    gap: 10px;
+    padding: 12px 20px;
+  }
+  .spider-experience .masthead, .spider-experience .views,
+  .spider-experience .kin, .spider-experience .dims,
+  .spider-experience .bp, .spider-experience .dock {
+    position: static; transform: none; order: initial;
+    width: auto; max-width: 100%; min-width: 0;
+  }
+  .spider-experience .masthead { grid-area: masthead; gap: 4px; }
+  .spider-experience h1 { font-size: 30px; }
+  .spider-experience .help { font-size: 12px; line-height: 1.4; }
+  .spider-experience .chips { gap: 4px; }
+  .spider-experience .chip { font-size: 10px; padding: 2px 5px; }
+  .spider-experience .views { grid-area: views; align-self: start; justify-self: end; }
+  .spider-experience .stage {
+    grid-area: stage; order: initial; position: relative;
+    height: auto; min-height: 0; border: 1px solid var(--line);
+    border-radius: var(--r-card); overflow: hidden;
+  }
+  .spider-experience .reticle { width: 90%; max-height: 95%; }
+  .spider-experience .bore { top: 10px; }
+  .spider-experience .kin { grid-area: kin; align-self: start; gap: 8px; padding: 10px; }
+  .spider-experience .diagrams, .spider-experience .tiles { gap: 8px; }
+  .spider-experience .diagram { aspect-ratio: auto; height: clamp(64px, 9dvh, 100px); padding: 4px; min-height: 0; }
+  .spider-experience .diagram svg { min-height: 0; }
+  .spider-experience .tile { padding: 5px 8px; }
+  .spider-experience .tile span { font-size: 9px; letter-spacing: .04em; }
+  .spider-experience .diagram figcaption { font-size: 9px; line-height: 1.3; letter-spacing: .02em; }
+  .spider-experience .dims { grid-area: dims; gap: 6px; }
+  .spider-experience .fiction-note { font-size: 10px; }
+  .spider-experience .measure { gap: 4px 8px; }
+  .spider-experience .measure b { font-size: 18px; }
+  .spider-experience .thumbs { gap: 6px; }
+  .spider-experience .thumb { width: 58px; padding: 4px; }
+  .spider-experience .thumb img { width: 32px; height: 32px; }
+  .spider-experience .bp { grid-area: bp; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .spider-experience .bp > .panel-head { padding: 6px 8px; gap: 6px; }
+  .spider-experience .bp h2 { font-size: 11px; text-transform: none; }
+  .spider-experience .bp .tag, .spider-experience .count { flex-shrink: 0; white-space: nowrap; }
+  .spider-experience .bp-list { min-height: 0; overflow: visible; padding: 6px; gap: 6px; grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  .spider-experience .bp-card { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; }
+  .spider-experience .bp-card header { padding: 4px 6px; gap: 4px; }
+  .spider-experience .bp-card h3 { font-size: 10px; line-height: 1.2; text-transform: none; }
+  .spider-experience .bp-fig { aspect-ratio: auto; min-height: 32px; padding: 4px 10px; }
+  .spider-experience .specs div { padding: 3px 5px; }
+  .spider-experience .specs dt { line-height: 1.2; letter-spacing: .03em; }
+  .spider-experience .specs dd { font-size: 10px; line-height: 1.2; letter-spacing: 0; text-transform: none; }
+  .spider-experience .dock { grid-area: dock; justify-self: center; align-self: stretch; overflow: visible; }
+  .spider-experience .act { padding: 7px 9px; font-size: 12px; }
+  .spider-experience .fire { padding: 12px 16px; }
+}
