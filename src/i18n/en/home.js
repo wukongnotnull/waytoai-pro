@@ -16,7 +16,6 @@ export const home = {
   hero: {
     portrait: {
       title: "Wukong's interactive portrait. Drag the face; the eyes follow your pointer.",
-      tip: "Give my face a little pull",
       fallback: "Portrait of Wukong",
       pulling: "Easy there, I am a little elastic!",
       reset: "Reset. Say hello again!",

@@ -11,7 +11,6 @@ const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function showFallback(){
  status.textContent=labels.fallback;canvas.hidden=true;root.querySelector('img').hidden=false;
- root.querySelector('[data-portrait-tip]').hidden=true;
 
 }
 if(!gl)showFallback();
@@ -83,13 +82,13 @@ async function start(){
  window.addEventListener('pointermove',e=>{const p=pos(e);lastPointer=p;pointerType=e.pointerType;mouse=gazeTarget(p,{x:.488,y:.387});lastMove=performance.now();
  if(armed&&e.pointerId===armed.id){const distance=Math.hypot(e.clientX-armed.cx,e.clientY-armed.cy);if(distance>7&&!hand){if(Math.abs(e.clientY-armed.cy)>Math.abs(e.clientX-armed.cx)*1.4){armed=null;return;}begin(armed);}}
  if(hand&&hand.id===e.pointerId){const dx=p.x-hand.x,dy=p.y-hand.y,d=Math.hypot(dx,dy),limit=.8,scale=d?limit*Math.tanh(d/limit)/d:1;hand.dx=dx*scale;hand.dy=dy*scale;}});
- function begin(p){hand={...p,dx:0,dy:0};armed=null;canvas.classList.add('dragging');stage.classList.add('dragging');try{canvas.setPointerCapture(p.id);}catch{}root.querySelector('[data-portrait-tip]').style.opacity='0';status.textContent=labels.pulling;}
+ function begin(p){hand={...p,dx:0,dy:0};armed=null;canvas.classList.add('dragging');stage.classList.add('dragging');try{canvas.setPointerCapture(p.id);}catch{}status.textContent=labels.pulling;}
  hero.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('a,button,input,textarea,select,label,summary'))return;const p=pos(e);if(!occupied(p))return;if(e.pointerType!=='touch')e.preventDefault();lastPointer=p;pointerType=e.pointerType;const grab={...p,id:e.pointerId,cx:e.clientX,cy:e.clientY};if(e.pointerType==='touch'){armed=grab;setTimeout(()=>{if(armed===grab)begin(grab);},340);}else begin(grab);});
  function release(event){if(hand&&event?.pointerId!==undefined&&event.pointerId!==hand.id)return;if(hand){const pull=Math.hypot(hand.dx,hand.dy);const cancelled=!!event&&event.type!=='pointerup';mood.release(performance.now(),pull,cancelled);hand=null;canvas.classList.remove('dragging');stage.classList.remove('dragging');}armed=null;}
  window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);
  hero.addEventListener('touchmove',e=>{if(hand&&e.cancelable)e.preventDefault();},{passive:false});
  document.documentElement.addEventListener('pointerleave',()=>{lastMove=0;lastPointer=null;});
- function resetPortrait(){release();skin.reset();mood.reset();fromFace=toFace='rest';faceMix=1;lastPointer=null;gaze={x:0,y:0};mouse={x:0,y:0};lastMove=0;status.textContent=labels.reset;root.querySelector('[data-portrait-tip]').style.opacity='1';}
+ function resetPortrait(){release();skin.reset();mood.reset();fromFace=toFace='rest';faceMix=1;lastPointer=null;gaze={x:0,y:0};mouse={x:0,y:0};lastMove=0;status.textContent=labels.reset;}
 
  canvas.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();blinkAt=performance.now();}if(e.key==='Escape')resetPortrait();});
  function updateActivity(){

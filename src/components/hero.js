@@ -17,7 +17,6 @@ export function renderHero({ titleHtml = '', paragraphs = [], introEmphasis = ''
                     <img class="portrait-fallback" src="/images/portrait/portrait-comic.webp" width="1254" height="1254" alt="${escapeHtml(portrait.fallback)}" fetchpriority="high">
                     <div class="portrait-frame" aria-hidden="true"></div>
                     <canvas class="portrait-canvas" aria-label="${escapeHtml(portrait.title)}" tabindex="0"></canvas>
-                    <div class="portrait-drag-tip" data-portrait-tip aria-hidden="true"><span>↔</span> ${escapeHtml(portrait.tip)}</div>
                     <div class="portrait-status" data-portrait-status aria-live="polite">${escapeHtml(portrait.rest)}</div>
                 </div>
             </div>

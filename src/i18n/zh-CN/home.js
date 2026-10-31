@@ -16,7 +16,6 @@ export const home = {
   hero: {
     portrait: {
       title: "悟空的互动头像，可以拖拽脸部，眼睛会跟随鼠标",
-      tip: "试着拉拉我的脸",
       fallback: "悟空的肖像",
       pulling: "轻一点，我有点弹性！",
       reset: "恢复原状，重新打个招呼",

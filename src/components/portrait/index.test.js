@@ -27,7 +27,7 @@ it('keeps the latest static portrait visible when WebGL is unavailable', () => {
   expect(root.querySelector('img').getAttribute('src')).toBe('/images/portrait/portrait-comic.webp')
   expect(root.querySelector('[data-portrait-status]').textContent).toBe(home.hero.portrait.fallback)
   expect(root.querySelector('.portrait-controls')).toBeNull()
-  expect(root.querySelector('[data-portrait-tip]').hidden).toBe(true)
+  expect(root.querySelector('[data-portrait-tip]')).toBeNull()
 })
 
 function browserHarness({ decodeFails = false, hasObserver = true, navHeight = 0 } = {}) {
@@ -148,7 +148,7 @@ it('hides misleading controls when portrait initialization fails', async () => {
   await vi.waitFor(() => expect(browser.root.querySelector('canvas').hidden).toBe(true))
   expect(browser.root.querySelector('img').hidden).toBe(false)
   expect(browser.root.querySelector('.portrait-controls')).toBeNull()
-  expect(browser.root.querySelector('[data-portrait-tip]').hidden).toBe(true)
+  expect(browser.root.querySelector('[data-portrait-tip]')).toBeNull()
   expect(browser.frames.size).toBe(0)
 })
 

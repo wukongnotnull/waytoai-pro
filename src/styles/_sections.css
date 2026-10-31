@@ -435,25 +435,6 @@ section.hero-section {
     touch-action: none;
 }
 
-.portrait-drag-tip {
-    position: absolute;
-    top: 49%;
-    right: 0;
-    padding: var(--space-2) var(--space-3);
-    border: var(--border-w) solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--card);
-    color: var(--text);
-    font-size: var(--fs-detail-xs);
-    transform: rotate(7deg);
-    pointer-events: none;
-}
-
-.portrait-drag-tip span {
-    color: var(--accent-strong);
-    margin-right: var(--space-1);
-}
-
 .portrait-status {
     position: absolute;
     width: 1px;

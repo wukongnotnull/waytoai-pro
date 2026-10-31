@@ -27,6 +27,7 @@ describe('personal introduction hero', () => {
       expect(hero.querySelector('.portrait-orbit, .portrait-hello')).toBeNull()
       expect(hero.querySelector('[data-portrait-status]').getAttribute('aria-live')).toBe('polite')
       expect(hero.querySelector('.portrait-controls')).toBeNull()
+      expect(hero.querySelector('[data-portrait-tip]')).toBeNull()
       expect(hero.querySelector('h1 .text-gradient').textContent).not.toMatch(/[。.]/)
     })
   }
