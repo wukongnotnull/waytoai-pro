@@ -77,10 +77,11 @@ test('a sideways cheek pull also elastically stretches the crown',()=>{
  assert.ok(skin.u[crown]<-.025,'hair should deform locally rather than only following rigid head rotation');
 });
 
-test('strong drags and rebounds preserve triangle orientation and usable area',()=>{
+test('strong drags allow folding and sharp compression while still recovering',()=>{
  const skin=new module.Skin(24),bounds={left:-1.5,top:-.6,right:1.5,bottom:1.8};
  const point=(out,x,y)=>{const i=(y*skin.s+x)*2;return [x/skin.n+out[i],y/skin.n+out[i+1]];};
  const area=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ let minimum=Infinity;
  for(const [x,y,dx,dy] of [[.6,.43,-.8,0],[.4,.43,.8,0],[.5,.15,0,-.8],[.5,.89,-.6,.3]]){
   skin.reset();
   for(let t=0;t<360;t++){
@@ -89,8 +90,21 @@ test('strong drags and rebounds preserve triangle orientation and usable area',(
    const out=skin.positions(bounds);
    for(let gy=0;gy<skin.n;gy++)for(let gx=0;gx<skin.n;gx++){
     const a=point(out,gx,gy),b=point(out,gx+1,gy),c=point(out,gx,gy+1),d=point(out,gx+1,gy+1);
-    assert.ok(Math.min(area(a,b,c),area(b,d,c))>.08/(skin.n*skin.n),'mesh must not fold over or collapse into a line');
+    minimum=Math.min(minimum,area(a,b,c),area(b,d,c));
+    assert.ok([...a,...b,...c,...d].every(Number.isFinite),'exaggerated deformation must stay finite');
    }
   }
+  for(let t=0;t<2400;t++)skin.step(1/120,null);
+  assert.ok(skin.settled(),'even a folded portrait should recover on release');
+ }
+ assert.ok(minimum<0,'strong pulls should be allowed to fold and compress the portrait');
+});
+
+test('sideways pulls allow pronounced whole-portrait rotation in either direction',()=>{
+ for(const dx of [-.65,.65]){
+  const skin=new module.Skin(32);
+  for(let t=0;t<180;t++)skin.step(1/120,{x:.5,y:.4,dx,dy:0});
+  assert.ok(Math.abs(skin.head[2])>.4,'whole-portrait rotation should not be artificially damped');
+  assert.equal(Math.sign(skin.head[2]),Math.sign(dx));
  }
 });

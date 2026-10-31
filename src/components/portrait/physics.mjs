@@ -21,27 +21,11 @@ export class Skin {
    out[i]=boundedOffset(x/n,u[i]+weight*(ct*rx-st*ry-rx+head[0]),bounds.left,bounds.right);
    out[i+1]=boundedOffset(y/n,u[i+1]+weight*(st*rx+ct*ry-ry+head[1]),bounds.top,bounds.bottom);
   }
-  // Reduce excessive strain before triangles fold or squeeze into a thin line.
-  // Blending toward home keeps the continuous deformation and canvas bounds.
-  const h=1/n,minArea=.12*h*h;
-  const valid=scale=>{
-   const area=(i,j,k,bx,by,cx,cy)=>(bx+scale*(out[j]-out[i]))*(cy+scale*(out[k+1]-out[i+1]))-(by+scale*(out[j+1]-out[i+1]))*(cx+scale*(out[k]-out[i]));
-   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-    const a=(y*s+x)*2,b=a+2,c=a+2*s,d=c+2;
-    if(area(a,b,c,h,0,0,h)<minArea||area(b,d,c,0,h,-h,h)<minArea)return false;
-   }
-   return true;
-  };
-  if(!valid(1)){
-   let low=0,high=1;
-   for(let i=0;i<10;i++){const middle=(low+high)/2;if(valid(middle))low=middle;else high=middle;}
-   for(let i=0;i<out.length;i++)out[i]*=low;
-  }
   return out;
  }
  step(dt,hand){
   const {n,s,u,v,a,head}=this;dt=Math.min(dt,1/120);
-  const targets=hand?[hand.dx*.38,hand.dy*.24,hand.dx*.22]:[0,0,0];
+  const targets=hand?[hand.dx*.38,hand.dy*.24,hand.dx*.8]:[0,0,0];
   for(let i=0;i<3;i++){head[i+3]+=(62*(targets[i]-head[i])-5.5*head[i+3])*dt;head[i]+=head[i+3]*dt;}
   for(let y=0;y<=n;y++)for(let x=0;x<=n;x++){
    const k=(y*s+x)*2;
