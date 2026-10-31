@@ -714,7 +714,6 @@ export function initializeSpiderTurret(root) {
   const sphA = new THREE.Spherical(), sphB = new THREE.Spherical();
   function goView(name, dur = 0.95) {
     setPressed('[data-view]', (b) => b.dataset.view === name);
-    setPressed('[data-thumb]', (b) => b.dataset.thumb === name);
     const to = new THREE.Vector3(...VIEWS[name]).sub(TARGET);
     sfx.whoosh(true, 0.4);
     if (reduceMotion) { camera.position.copy(TARGET).add(to); controls.update(); return; }
@@ -834,33 +833,11 @@ export function initializeSpiderTurret(root) {
     ui.rotor.setAttribute('transform', `rotate(${((st.barrelA * DEG) % 360).toFixed(1)})`);
   }
 
-  /* ---------------- thumbnails ---------------- */
-  function captureThumbs() {
-    const saved = camera.position.clone();
-    const c = document.createElement('canvas');
-    c.width = c.height = 168;
-    const g = c.getContext('2d');
-    ['side', 'front', 'top', 'rear'].forEach((v) => {
-      camera.position.set(...VIEWS[v]);
-      camera.lookAt(TARGET);
-      renderer.render(scene, camera);
-      const src = renderer.domElement;
-      const s = Math.min(src.width, src.height) * 0.86;
-      g.clearRect(0, 0, 168, 168);
-      g.drawImage(src, (src.width - s) / 2, (src.height - s) / 2 - s * 0.03, s, s, 0, 0, 168, 168);
-      $(`[data-thumb="${v}"] img`).src = c.toDataURL('image/png');
-    });
-    camera.position.copy(saved);
-    camera.lookAt(TARGET);
-  }
-
   /* ---------------- controls wiring ---------------- */
   $$('[data-view]').forEach((b) => b.addEventListener('click', () => goView(b.dataset.view)));
-  $$('[data-thumb]').forEach((b) => b.addEventListener('click', () => goView(b.dataset.thumb)));
   controls.addEventListener('start', () => {
     tween = null;
     setPressed('[data-view]', () => false);
-    setPressed('[data-thumb]', () => false);
   });
 
   const orbitBtn = $('#orbitBtn');
@@ -989,7 +966,6 @@ export function initializeSpiderTurret(root) {
   }
 
   step(1 / 60);
-  captureThumbs();
   root.dataset.ready = 'true';
 
   // power-on: the unit rises from its crouch while the camera sweeps in from wide

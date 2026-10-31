@@ -30,7 +30,7 @@ Rotary cadence|转子转速|轉子轉速
 Barrel core|炮管温度|炮管溫度
 Gimbal aim|云台角度|雲台角度
 Clearance|离地高度|離地高度
-Dimensions and quick views|设定尺寸与快捷视角|設定尺寸與快捷視角
+Dimensions|设定尺寸|設定尺寸
 Fictional design · all specifications are illustrative|虚构设计 · 所有参数均为作品设定|虛構設計 · 所有參數均為作品設定
 Height|高度|高度
 Length|长度|長度

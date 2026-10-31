@@ -79,22 +79,13 @@
 .spider-experience .tile { border: 1px solid var(--line); border-radius: var(--r-tile); padding: 10px 12px; background: var(--card); }
 .spider-experience .tile strong { display: block; font: 600 20px/1.1 var(--f-display); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
 .spider-experience .tile span { display: block; margin-top: 2px; color: var(--muted); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; }
-.spider-experience .tile.is-hot strong { color: var(--accent); }/* ---------- dimensions + thumbs ---------- */
+.spider-experience .tile.is-hot strong { color: var(--accent); }/* ---------- dimensions ---------- */
 .spider-experience .dims { position: absolute; left: 28px; bottom: 118px; display: grid; gap: 14px; }
 .spider-experience .measure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0; }
 .spider-experience .measure b { font: 600 25px/1 var(--f-display); font-variant-numeric: tabular-nums; }
 .spider-experience .measure small { color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-left: 4px; }
 .spider-experience .measure i { color: var(--muted); font-style: normal; }
-.spider-experience .thumbs { display: flex; gap: 10px; }
-.spider-experience .thumb {
-  width: 84px; display: grid; justify-items: center; gap: 4px; padding: 6px 4px 8px;
-  border: 1px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer;
-  font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
-  transition: border-color 160ms, transform 160ms;
-}
-.spider-experience .thumb:hover { transform: translateY(-2px); }
-.spider-experience .thumb img { width: 56px; height: 56px; object-fit: contain; filter: grayscale(1) contrast(1.05); opacity: .85; }
-.spider-experience .thumb[aria-pressed="true"] { border-color: var(--accent); color: var(--accent);  }/* ---------- blueprints ---------- */
+/* ---------- blueprints ---------- */
 .spider-experience .bp { position: absolute; right: 28px; top: 96px; bottom: 118px; width: clamp(340px, 23vw, 440px); display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-top: 4px solid var(--ink); }
 .spider-experience .bp > .panel-head { padding: 14px 16px; border-bottom: 1px solid var(--line); }
 .spider-experience .bp h2 { margin: 0; display: flex; align-items: center; gap: 10px; font: 700 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
@@ -188,8 +179,6 @@
 @media (max-width: 520px) {
 .spider-experience .diagrams, .spider-experience .tiles { gap: 6px; min-height: 0; }
 .spider-experience .tile strong { font-size: 17px; }
-.spider-experience .thumbs { flex-wrap: wrap; }
-.spider-experience .thumb { width: calc(25% - 8px); min-width: 64px; }
 }
 
 .spider-experience h1 { text-transform: none; letter-spacing: -.04em; font-size: clamp(30px, 3vw, 44px); }
@@ -205,7 +194,6 @@
 .spider-experience .bore { top: 150px; letter-spacing: .03em; }
 .spider-experience .specs { grid-template-columns: repeat(3, minmax(0,1fr)); }
 .spider-experience .specs dd { overflow-wrap: anywhere; }
-.spider-experience .thumb { width: 64px; }
 .spider-experience .badge { flex-shrink: 0; }
 @media (max-width: 1380px), (max-height: 719px) {
   .spider-experience .app { padding: 24px 20px; }
@@ -215,7 +203,6 @@
   .spider-experience .views { align-self: stretch; overflow: visible; }
   .spider-experience .views .group { flex-wrap: wrap; }
   .spider-experience .bore { top: 14px; }
-  .spider-experience .thumb { width: 72px; }
 }
 @media (max-width: 520px) {
   .spider-shell { width: calc(100% - 32px); }
@@ -301,9 +288,6 @@
   .spider-experience .measure { gap: 4px 6px; }
   .spider-experience .measure b { font-size: 16px; }
   .spider-experience .measure small { font-size: 9px; letter-spacing: 0; }
-  .spider-experience .thumbs { gap: 6px; }
-  .spider-experience .thumb { width: calc((100% - 18px) / 4); padding: 3px; font-size: 9px; letter-spacing: 0; }
-  .spider-experience .thumb img { width: 24px; height: 24px; }
   .spider-experience .bp { grid-area: bp; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
   .spider-experience .bp > .panel-head { padding: 6px 8px; gap: 6px; }
   .spider-experience .bp h2 { font-size: 11px; text-transform: none; }

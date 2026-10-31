@@ -19,6 +19,7 @@ export default `<div class="app" id="app">
       <button class="pill" data-view="front" aria-pressed="false">{{Front}}</button>
       <button class="pill" data-view="side" aria-pressed="false">{{Side}}</button>
       <button class="pill" data-view="rear" aria-pressed="false">{{Rear}}</button>
+      <button class="pill" data-view="top" aria-pressed="false">{{Top}}</button>
       <button class="pill" data-view="low" aria-pressed="false">{{Low}}</button>
     </div>
     <div class="group">
@@ -76,19 +77,13 @@ export default `<div class="app" id="app">
     </div>
   </section>
 
-  <section class="dims" aria-label="{{Dimensions and quick views}}">
+  <section class="dims" aria-label="{{Dimensions}}">
     <p class="fiction-note">{{Fictional design · all specifications are illustrative}}</p>
     <p class="measure">
       <span><b>1.97m</b><small>{{Height}}</small></span><i>×</i>
       <span><b>1.86m</b><small>{{Length}}</small></span><i>·</i>
       <span><b>420kg</b><small>{{148 parts}}</small></span>
     </p>
-    <div class="thumbs">
-      <button class="thumb" data-thumb="side" aria-pressed="false"><img alt="" width="56" height="56">{{Side}}</button>
-      <button class="thumb" data-thumb="front" aria-pressed="false"><img alt="" width="56" height="56">{{Front}}</button>
-      <button class="thumb" data-thumb="top" aria-pressed="false"><img alt="" width="56" height="56">{{Top}}</button>
-      <button class="thumb" data-thumb="rear" aria-pressed="false"><img alt="" width="56" height="56">{{Rear}}</button>
-    </div>
   </section>
 
   <aside class="panel bp" aria-labelledby="bpH">
