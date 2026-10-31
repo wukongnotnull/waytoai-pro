@@ -39,3 +39,18 @@ test('extreme drags and release overshoot keep the mesh inside the canvas',()=>{
   }
  }
 });
+
+test('hero bounds allow pulling beyond the old portrait square without escaping the hero',()=>{
+ const skin=new module.Skin(32),bounds={left:-1.5,top:-.65,right:1.3,bottom:1.8};
+ let highest=1;
+ for(let t=0;t<360;t++){
+  skin.step(1/120,t<180?{x:.5,y:.1,dx:0,dy:-.8}:null);
+  const out=skin.positions(bounds);
+  for(let y=0;y<=skin.n;y++)for(let x=0;x<=skin.n;x++){
+   const i=(y*skin.s+x)*2,px=x/skin.n+out[i],py=y/skin.n+out[i+1];
+   highest=Math.min(highest,py);
+   assert.ok(px>=bounds.left&&px<=bounds.right&&py>=bounds.top&&py<=bounds.bottom);
+  }
+ }
+ assert.ok(highest<-.1,'the larger hero must provide usable stretch space above the portrait');
+});

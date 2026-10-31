@@ -30,9 +30,20 @@ it('keeps the latest static portrait visible when WebGL is unavailable', () => {
   expect(root.querySelector('[data-portrait-tip]').hidden).toBe(true)
 })
 
-function browserHarness({ decodeFails = false, hasObserver = true } = {}) {
+function browserHarness({ decodeFails = false, hasObserver = true, navHeight = 0 } = {}) {
   document.body.innerHTML = renderHero(home.hero)
   const root = document.querySelector('.hero-portrait')
+  const hero = root.closest('section')
+  const nav = document.createElement('nav')
+  nav.className = 'navbar fixed-top'
+  document.body.prepend(nav)
+  const area = { left: 0, top: 0, width: 1200, height: 900 }
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function () {
+    const rect = this === nav ? { left: 0, top: 0, width: 1200, height: navHeight } : this === hero ? area : this.matches('.portrait-frame')
+      ? { left: 700, top: 200, width: 400, height: 400 }
+      : { left: 720, top: 240, width: 355, height: 355 }
+    return { ...rect, right: rect.left + rect.width, bottom: rect.top + rect.height }
+  })
   let hidden = false
   vi.spyOn(document, 'hidden', 'get').mockImplementation(() => hidden)
   vi.stubGlobal('matchMedia', () => ({ matches: false }))
@@ -48,13 +59,13 @@ function browserHarness({ decodeFails = false, hasObserver = true } = {}) {
     'bindTexture', 'texParameteri', 'texImage2D', 'uniform1i', 'getUniformLocation',
     'createBuffer', 'bindBuffer', 'bufferData', 'getAttribLocation',
     'enableVertexAttribArray', 'vertexAttribPointer', 'enable', 'blendFunc',
-    'clearColor', 'viewport', 'clear', 'bufferSubData', 'uniform2f', 'uniform1f', 'drawElements']) {
+    'clearColor', 'viewport', 'clear', 'bufferSubData', 'uniform2f', 'uniform4f', 'uniform1f', 'drawElements']) {
     gl[name] = vi.fn(() => ({}))
   }
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(type =>
     type === 'webgl' ? gl : {
       drawImage() {},
-      getImageData: () => ({ data: new Uint8ClampedArray(16) }),
+      getImageData: () => ({ data: new Uint8ClampedArray(16).fill(255) }),
     })
   const frames = new Map()
   let sequence = 0
@@ -65,7 +76,7 @@ function browserHarness({ decodeFails = false, hasObserver = true } = {}) {
   vi.stubGlobal('cancelAnimationFrame', id => frames.delete(id))
   let intersect
   vi.stubGlobal('IntersectionObserver', hasObserver ? class {
-    constructor(callback) { intersect = visible => callback([{ target: root, isIntersecting: visible }]) }
+    constructor(callback) { intersect = visible => callback([{ target: hero, isIntersecting: visible }]) }
     observe() {}
   } : undefined)
   // Remove document/window handlers installed by each isolated instance.
@@ -78,7 +89,7 @@ function browserHarness({ decodeFails = false, hasObserver = true } = {}) {
   }
   initPortrait(root)
   return {
-    root, gl, frames,
+    root, hero, area, gl, frames,
     enter: () => intersect?.(true),
     leave: () => intersect?.(false),
     hide(value) { hidden = value; document.dispatchEvent(new Event('visibilitychange')) },
@@ -150,4 +161,65 @@ it('resets with Escape without visible portrait controls', async () => {
   expect(reset).toHaveBeenCalledTimes(calls + 1)
   expect(browser.root.querySelector('[data-portrait-status]').textContent).toBe(home.hero.portrait.reset)
   expect(browser.root.querySelector('.portrait-controls')).toBeNull()
+})
+
+it('renders across the whole hero and follows changes in its dimensions', async () => {
+  const browser = browserHarness()
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.ready).toBe('true'))
+  browser.enter()
+  browser.frame()
+  const canvas = browser.root.querySelector('canvas')
+  expect(canvas.style.width).toBe('1200px')
+  expect(canvas.style.height).toBe('900px')
+  expect(canvas.width).toBe(1200)
+  expect(canvas.height).toBe(900)
+  expect(browser.gl.uniform4f).toHaveBeenCalledWith(expect.anything(), 700 / 1200, 200 / 900, 400 / 1200, 400 / 900)
+  browser.area.width = 900
+  browser.area.height = 1100
+  browser.frame()
+  expect(canvas.width).toBe(900)
+  expect(canvas.height).toBe(1100)
+})
+
+it('starts drags on opaque portrait pixels without intercepting hero links', async () => {
+  const browser = browserHarness()
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.ready).toBe('true'))
+  const down = () => new MouseEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, clientX: 900, clientY: 360 })
+  browser.hero.querySelector('a').dispatchEvent(down())
+  expect(browser.root.querySelector('canvas').classList.contains('dragging')).toBe(false)
+  const portraitDown = down()
+  browser.root.querySelector('.portrait-stage').dispatchEvent(portraitDown)
+  expect(portraitDown.defaultPrevented).toBe(true)
+  expect(browser.root.querySelector('canvas').classList.contains('dragging')).toBe(true)
+})
+
+it('keeps stretched hair below the fixed navigation', async () => {
+  const positions = vi.spyOn(Skin.prototype, 'positions')
+  const browser = browserHarness({ navHeight: 80 })
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.ready).toBe('true'))
+  browser.enter()
+  browser.frame()
+  expect(positions).toHaveBeenLastCalledWith(expect.objectContaining({ top: (80 - 200) / 400 }))
+})
+
+it('allows vertical touch scrolling instead of starting an accidental drag', async () => {
+  const browser = browserHarness()
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.ready).toBe('true'))
+  vi.useFakeTimers()
+  try {
+    const pointer = (type, y) => {
+      const event = new MouseEvent(type, { bubbles: true, button: 0, clientX: 900, clientY: y })
+      Object.defineProperties(event, { pointerType: { value: 'touch' }, pointerId: { value: 1 } })
+      return event
+    }
+    browser.root.querySelector('.portrait-stage').dispatchEvent(pointer('pointerdown', 360))
+    window.dispatchEvent(pointer('pointermove', 410))
+    vi.advanceTimersByTime(400)
+    expect(browser.root.querySelector('canvas').classList.contains('dragging')).toBe(false)
+    const move = new Event('touchmove', { bubbles: true, cancelable: true })
+    browser.hero.dispatchEvent(move)
+    expect(move.defaultPrevented).toBe(false)
+  } finally {
+    vi.useRealTimers()
+  }
 })

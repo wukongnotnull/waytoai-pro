@@ -356,6 +356,7 @@
 /* 提升到与 :where(body:not(.ds-product)) section:nth-child(even) 同特异性
    并后置声明，避免首屏被交替背景规则命中后与导航栏之间出现色缝 */
 section.hero-section {
+    overflow: clip;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -403,7 +404,7 @@ section.hero-section {
     z-index: -2;
 }
 
-.portrait-canvas,
+.portrait-frame,
 .portrait-fallback {
     position: absolute;
     width: 100%;
@@ -416,11 +417,19 @@ section.hero-section {
 }
 
 .portrait-canvas {
-    cursor: grab;
-    touch-action: pan-y;
+    position: absolute;
+    pointer-events: none;
 }
 
-.portrait-canvas.dragging {
+.portrait-frame {
+    pointer-events: none;
+}
+
+.portrait-stage {
+    cursor: grab;
+}
+
+.portrait-stage.dragging {
     cursor: grabbing;
     touch-action: none;
 }

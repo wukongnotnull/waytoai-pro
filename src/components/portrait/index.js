@@ -6,6 +6,7 @@ if (!root || root.dataset.initialized) return;
 root.dataset.initialized='true';
 const labels=JSON.parse(root.dataset.portraitLabels);
 const canvas=root.querySelector('canvas'), status=root.querySelector('[data-portrait-status]');
+const stage=root.querySelector('.portrait-stage'),portraitFrame=root.querySelector('.portrait-frame'),hero=root.closest('section'),navbar=document.querySelector('.navbar.fixed-top');
 const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function showFallback(){
@@ -21,7 +22,7 @@ async function start(){
  const cut=document.createElement('canvas');cut.width=image.width;cut.height=image.height;
  const ctx=cut.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
  const {data}=ctx.getImageData(0,0,cut.width,cut.height),w=cut.width,h=cut.height;
- const vert=`attribute vec2 home;attribute vec2 offset;varying vec2 uv;varying float strain;void main(){uv=(home-vec2(.01,-.04))/vec2(.98,.98);strain=length(offset);vec2 p=home+offset;gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0.,1.);}`;
+ const vert=`attribute vec2 home;attribute vec2 offset;uniform vec4 portraitRect;varying vec2 uv;varying float strain;void main(){uv=(home-vec2(.01,-.04))/vec2(.98,.98);strain=length(offset);vec2 p=portraitRect.xy+(home+offset)*portraitRect.zw;gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0.,1.);}`;
  const frag=`precision highp float;uniform sampler2D photo;uniform sampler2D exprA;uniform sampler2D exprB;uniform vec2 exprOn;uniform float expressionMix;uniform vec2 gaze;uniform float blink;varying vec2 uv;varying float strain;
  // Recompose only the iris inside a fixed eye opening. Eyelids and glasses
  // keep their original UVs, so moving the gaze cannot squeeze them into a slit.
@@ -65,13 +66,13 @@ async function start(){
  function attribute(name,values,usage){const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,values,usage);const at=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);return buffer;}
  attribute('home',home,gl.STATIC_DRAW);const dynamic=attribute('offset',skin.u,gl.DYNAMIC_DRAW),elements=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
+ const portraitRectUniform=gl.getUniformLocation(program,'portraitRect');
  const gazeUniform=gl.getUniformLocation(program,'gaze'),blinkUniform=gl.getUniformLocation(program,'blink');
  let lastPointer=null,pointerType='mouse',rendered=skin.positions(),lastExpression='rest';
  let hand=null,armed=null,mouse={x:0,y:0},gaze={x:0,y:0},lastMove=0,nextBlink=performance.now()+2800,blinkAt=-10000,last=performance.now(),active=false;
  let frameId=null,visible=typeof IntersectionObserver==='undefined';
- const pos=e=>{const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};};
+ const pos=e=>{const r=portraitFrame.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};};
  function occupied(p){
-  if(p.x<0||p.y<0||p.x>1||p.y>1)return false;
   let best=Infinity,nearest=0;
   for(let i=0;i<home.length;i+=2){const d=(home[i]+rendered[i]-p.x)**2+(home[i+1]+rendered[i+1]-p.y)**2;if(d<best){best=d;nearest=i;}}
   if(best>.001)return false;
@@ -81,12 +82,12 @@ async function start(){
  }
  window.addEventListener('pointermove',e=>{const p=pos(e);lastPointer=p;pointerType=e.pointerType;mouse=gazeTarget(p,{x:.488,y:.387});lastMove=performance.now();
  if(armed&&e.pointerId===armed.id){const distance=Math.hypot(e.clientX-armed.cx,e.clientY-armed.cy);if(distance>7&&!hand){if(Math.abs(e.clientY-armed.cy)>Math.abs(e.clientX-armed.cx)*1.4){armed=null;return;}begin(armed);}}
- if(hand&&hand.id===e.pointerId){const dx=p.x-hand.x,dy=p.y-hand.y,d=Math.hypot(dx,dy),limit=.37,scale=d?limit*Math.tanh(d/limit)/d:1;hand.dx=dx*scale;hand.dy=dy*scale;}});
- function begin(p){hand={...p,dx:0,dy:0};armed=null;canvas.classList.add('dragging');try{canvas.setPointerCapture(p.id);}catch{}root.querySelector('[data-portrait-tip]').style.opacity='0';status.textContent=labels.pulling;}
- canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;const p=pos(e);if(!occupied(p))return;lastPointer=p;pointerType=e.pointerType;const grab={...p,id:e.pointerId,cx:e.clientX,cy:e.clientY};if(e.pointerType==='touch'){armed=grab;setTimeout(()=>{if(armed===grab)begin(grab);},340);}else begin(grab);});
- function release(event){if(hand&&event?.pointerId!==undefined&&event.pointerId!==hand.id)return;if(hand){const pull=Math.hypot(hand.dx,hand.dy);const cancelled=!!event&&event.type!=='pointerup';mood.release(performance.now(),pull,cancelled);hand=null;canvas.classList.remove('dragging');}armed=null;}
+ if(hand&&hand.id===e.pointerId){const dx=p.x-hand.x,dy=p.y-hand.y,d=Math.hypot(dx,dy),limit=.8,scale=d?limit*Math.tanh(d/limit)/d:1;hand.dx=dx*scale;hand.dy=dy*scale;}});
+ function begin(p){hand={...p,dx:0,dy:0};armed=null;canvas.classList.add('dragging');stage.classList.add('dragging');try{canvas.setPointerCapture(p.id);}catch{}root.querySelector('[data-portrait-tip]').style.opacity='0';status.textContent=labels.pulling;}
+ hero.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('a,button,input,textarea,select,label,summary'))return;const p=pos(e);if(!occupied(p))return;if(e.pointerType!=='touch')e.preventDefault();lastPointer=p;pointerType=e.pointerType;const grab={...p,id:e.pointerId,cx:e.clientX,cy:e.clientY};if(e.pointerType==='touch'){armed=grab;setTimeout(()=>{if(armed===grab)begin(grab);},340);}else begin(grab);});
+ function release(event){if(hand&&event?.pointerId!==undefined&&event.pointerId!==hand.id)return;if(hand){const pull=Math.hypot(hand.dx,hand.dy);const cancelled=!!event&&event.type!=='pointerup';mood.release(performance.now(),pull,cancelled);hand=null;canvas.classList.remove('dragging');stage.classList.remove('dragging');}armed=null;}
  window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);
- canvas.addEventListener('touchmove',e=>{if(hand&&e.cancelable)e.preventDefault();},{passive:false});
+ hero.addEventListener('touchmove',e=>{if(hand&&e.cancelable)e.preventDefault();},{passive:false});
  document.documentElement.addEventListener('pointerleave',()=>{lastMove=0;lastPointer=null;});
  function resetPortrait(){release();skin.reset();mood.reset();fromFace=toFace='rest';faceMix=1;lastPointer=null;gaze={x:0,y:0};mouse={x:0,y:0};lastMove=0;status.textContent=labels.reset;root.querySelector('[data-portrait-tip]').style.opacity='1';}
 
@@ -99,15 +100,30 @@ async function start(){
  document.addEventListener('visibilitychange',updateActivity);
  if(typeof IntersectionObserver!=='undefined'){
   const observer=new IntersectionObserver(entries=>{
-   for(const entry of entries)if(entry.target===root){visible=entry.isIntersecting;updateActivity();}
+   for(const entry of entries)if(entry.target===hero){visible=entry.isIntersecting;updateActivity();}
   });
-  observer.observe(root);
+  observer.observe(hero);
+ }
+ // The portrait keeps its calibrated square; only the render surface fills the hero.
+ function layout(){
+  const area=hero.getBoundingClientRect(),anchor=stage.getBoundingClientRect(),r=portraitFrame.getBoundingClientRect();
+  if(!area.width||!area.height||!r.width||!r.height)return null;
+  const left=`${area.left-anchor.left}px`,top=`${area.top-anchor.top}px`,width=`${area.width}px`,height=`${area.height}px`;
+  if(canvas.style.left!==left)canvas.style.left=left;
+  if(canvas.style.top!==top)canvas.style.top=top;
+  if(canvas.style.width!==width)canvas.style.width=width;
+  if(canvas.style.height!==height)canvas.style.height=height;
+  const ratio=Math.min(devicePixelRatio,2),cw=Math.round(area.width*ratio),ch=Math.round(area.height*ratio);
+  if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;gl.viewport(0,0,cw,ch);}
+  gl.uniform4f(portraitRectUniform,(r.left-area.left)/area.width,(r.top-area.top)/area.height,r.width/area.width,r.height/area.height);
+  const visibleTop=Math.max(area.top,navbar?.getBoundingClientRect().bottom||area.top);
+  return {left:(area.left-r.left)/r.width,top:(visibleTop-r.top)/r.height,right:(area.right-r.left)/r.width,bottom:(area.bottom-r.top)/r.height};
  }
  function frame(now){frameId=null;if(!active)return;const elapsed=Math.min(.05,(now-last)/1000);last=now;const steps=Math.max(1,Math.ceil(elapsed*120));for(let k=0;k<steps;k++)skin.step(elapsed/steps,hand);
- rendered=skin.positions();
+ const bounds=layout();rendered=skin.positions(bounds||undefined);
  const wasRecovering=!!mood.pending;
  const expression=mood.update(now,{settled:skin.settled(),hover:pointerType==='mouse'&&lastPointer!==null&&occupied(lastPointer),held:!!hand,pull:hand?Math.hypot(hand.dx,hand.dy):0});
- if(wasRecovering&&!mood.pending&&expression==='dizzy'){skin.reset();rendered=skin.positions();}
+ if(wasRecovering&&!mood.pending&&expression==='dizzy'){skin.reset();rendered=skin.positions(bounds||undefined);}
  canvas.dataset.recovering=String(!!mood.pending);
  const wanted=textures[expression]?expression:'rest';
  if(wanted!==toFace){fromFace=faceMix<.5?fromFace:toFace;toFace=wanted;transitionAt=now;faceMix=0;}
@@ -118,13 +134,13 @@ async function start(){
  const calm=fromFace==='rest'&&toFace==='rest';
  const watching=calm&&!mood.pending&&now-lastMove<1800,goal=watching?mouse:{x:0,y:0};const ease=1-Math.exp(-elapsed*(watching?22:7));gaze.x+=(goal.x-gaze.x)*ease;gaze.y+=(goal.y-gaze.y)*ease;
  if(now>nextBlink){blinkAt=now;nextBlink=now+2600+Math.random()*3200;}const t=(now-blinkAt)/210;const blink=t>=0&&t<=1?Math.sin(t*Math.PI):0;
- const size=Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2));if(canvas.width!==size||canvas.height!==size){canvas.width=canvas.height=size;gl.viewport(0,0,size,size);}gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,dynamic);gl.bufferSubData(gl.ARRAY_BUFFER,0,rendered);gl.uniform2f(gazeUniform,calm?gaze.x:0,calm?gaze.y:0);gl.uniform1f(blinkUniform,reduced||!calm?0:blink);
+ gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,dynamic);gl.bufferSubData(gl.ARRAY_BUFFER,0,rendered);gl.uniform2f(gazeUniform,calm?gaze.x:0,calm?gaze.y:0);gl.uniform1f(blinkUniform,reduced||!calm?0:blink);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,textures[fromFace]);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,textures[toFace]);
  gl.uniform1f(expressionMixUniform,faceMix);gl.uniform2f(exprOnUniform,fromFace==='rest'?0:1,toFace==='rest'?0:1);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);if(faceMix===1)fromFace=toFace;
  frameId=requestAnimationFrame(frame);
  }
- canvas.dataset.ready='true';root.querySelector('img').hidden=true;updateActivity();
+ layout();canvas.dataset.ready='true';root.querySelector('img').hidden=true;updateActivity();
 }
 
 }

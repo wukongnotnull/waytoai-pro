@@ -1,7 +1,7 @@
 // Independent damped elastic sheet in normalized stage coordinates.
 // Ease toward an inset boundary instead of letting WebGL clip stretched hair.
-function boundedOffset(home,offset){
- const room=Math.max(0,(offset<0?home:1-home)-.015);
+function boundedOffset(home,offset,min,max){
+ const room=Math.max(0,(offset<0?home-min:max-home)-.015);
  return room?room*Math.tanh(offset/room):0;
 }
 export class Skin {
@@ -12,13 +12,13 @@ export class Skin {
   for(let i=0;i<this.u.length;i++)if(Math.abs(this.u[i])>.002||Math.abs(this.v[i])>.02)return false;
   return Math.abs(this.head[0])<.002&&Math.abs(this.head[1])<.002&&Math.abs(this.head[2])<.006&&this.head.slice(3).every(v=>Math.abs(v)<.025);
  }
- positions(){
+ positions(bounds={left:0,top:0,right:1,bottom:1}){
   const {n,s,u,out,head}=this,ct=Math.cos(head[2]),st=Math.sin(head[2]);
   for(let y=0;y<=n;y++)for(let x=0;x<=n;x++){
    const i=(y*s+x)*2,rx=x/n-.5,ry=y/n-.61;
    const t=Math.max(0,Math.min(1,(.79-y/n)/.25)),weight=t*t*(3-2*t);
-   out[i]=boundedOffset(x/n,u[i]+weight*(ct*rx-st*ry-rx+head[0]));
-   out[i+1]=boundedOffset(y/n,u[i+1]+weight*(st*rx+ct*ry-ry+head[1]));
+   out[i]=boundedOffset(x/n,u[i]+weight*(ct*rx-st*ry-rx+head[0]),bounds.left,bounds.right);
+   out[i+1]=boundedOffset(y/n,u[i+1]+weight*(st*rx+ct*ry-ry+head[1]),bounds.top,bounds.bottom);
   }return out;
  }
  step(dt,hand){
