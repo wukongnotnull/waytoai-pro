@@ -31,19 +31,25 @@ test('open expressions track while closed expressions keep their lids shut',()=>
  for(const expression of ['ouch','dizzy'])assert.equal(eyeHeight(expression),0);
 });
 
-test('chooses one complete eye pose for each direction instead of blending displaced irises', async()=>{
- const {gazePose}=await import('./gaze.mjs');
- assert.equal(typeof gazePose,'function','eye-pose selection must exist');
- for(const [x,y,pose] of [[-1,-1,0],[0,-1,1],[1,-1,2],[-1,0,3],[0,0,4],[1,0,5],[-1,1,6],[0,1,7],[1,1,8]]){
-  assert.equal(gazePose({x,y}),pose);
+test('iris motion stays subtle and covers more of the fixed opening than sclera',async()=>{
+ const {irisMotion}=await import('./gaze.mjs');
+ assert.equal(typeof irisMotion,'function');
+ for(const x of [-1,0,1])for(const y of [-1,0,1]){
+  const eye=irisMotion({x,y});
+  assert.ok(Math.abs(eye.x)<=3.2&&Math.abs(eye.y)<=1.4);
+  let iris=0,white=0;
+  for(let px=-42;px<=42;px+=.5)for(let py=-15;py<=16;py+=.5){
+   const arc=Math.max(0,1-(px/42)**2);
+   if(py<=3-15*arc||py>=3+11*arc)continue;
+   if((px-eye.x)**2+(py-eye.y)**2<eye.radius**2)iris++;else white++;
+  }
+  assert.ok(iris>white,'iris should dominate the same fixed eye opening in every gaze direction');
  }
- assert.equal(gazePose({x:.9,y:.03}),5);
 });
 
-test('nearby pointers keep a relaxed forward gaze before peripheral glances',async()=>{
- const {gazePose}=await import('./gaze.mjs');
- for(const [dx,dy] of [[.03,0],[-.03,.03],[0,-.03]]){
-  assert.equal(gazePose(gazeTarget({x:centre.x+dx,y:centre.y+dy})),4);
- }
- assert.equal(gazePose(gazeTarget({x:centre.x+.4,y:centre.y})),5);
+test('iris movement is continuous across the former direction and centre boundaries',async()=>{
+ const {irisMotion}=await import('./gaze.mjs');
+ const samples=[0,.03,.06,.1,.2,.4].map(dx=>irisMotion(gazeTarget({x:centre.x+dx,y:centre.y})).x);
+ assert.equal(samples[0],0);
+ for(let i=1;i<samples.length;i++)assert.ok(samples[i]>samples[i-1]);
 });
