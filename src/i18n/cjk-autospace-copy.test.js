@@ -80,7 +80,10 @@ describe('中文文案：去 CJK–Latin 手工空格', () => {
               && ['title', 'meta.title'].includes(key)
               && s.endsWith('在 AI 编程时，看清每一次提交。')
             const approvedHero = file === 'home.js' && isApprovedHero(locale, key, s)
-            return !approvedHeadline && !approvedHero && CJK_LATIN_GAP.test(s)
+            // The approved work subtitle also retains its exact spacing.
+            const approvedWorkSubtitle = file === 'home.js' && key === 'products.subtitle'
+              && s === (locale === 'zh-CN' ? '用 AI 把想法做出来' : '用 AI 把想法做出來')
+            return !approvedHeadline && !approvedHero && !approvedWorkSubtitle && CJK_LATIN_GAP.test(s)
           })
         expect(
           offenders,

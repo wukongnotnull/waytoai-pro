@@ -8,7 +8,7 @@ export const home = {
   nav: [
     { href: '#home', label: '首頁' },
     { href: '#about', label: '關於' },
-    { href: '#products', label: '產品' },
+    { href: '#products', label: '作品' },
     { href: '#services', label: '服務' },
     { href: '#contact', label: '會員' },
     { href: 'https://niukx.waytoai.cn/waytoai', label: '社區' },
@@ -99,8 +99,8 @@ export const home = {
     ],
   },
   products: {
-    title: '核心產品',
-    subtitle: '創新AI產品矩陣',
+    title: '我的作品',
+    subtitle: '用 AI 把想法做出來',
     spotlights: [
       {"kicker": "互動式3D創意作品", "title": "Spider Turret", "description": "在瀏覽器中探索四足機器人，體驗機械動作、即時瞄準與爆炸圖", "cta": "體驗Spider Turret →", "path": "/spider-turret/", "visual": "spider-turret"},
       {"kicker": "Codex · Claude Code", "title": "Wukong Git Graph", "description": "在Codex或Claude Code裡，把提交、分支與變更檔案連成一張清晰的Git圖", "cta": "認識Wukong Git Graph →", "path": "/wukong-git-graph/", "visual": "git-graph", "visualLabel": "AI開發中的唯讀Git圖"},

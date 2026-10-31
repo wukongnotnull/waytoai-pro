@@ -8,7 +8,7 @@ export const home = {
   nav: [
     { href: '#home', label: 'Home' },
     { href: '#about', label: 'About' },
-    { href: '#products', label: 'Products' },
+    { href: '#products', label: 'Work' },
     { href: '#services', label: 'Services' },
     { href: '#contact', label: 'Membership' },
     { href: 'https://niukx.waytoai.cn/waytoai', label: 'Community' },
@@ -99,8 +99,8 @@ export const home = {
     ],
   },
   products: {
-    title: 'Core Products',
-    subtitle: 'An innovative AI product lineup',
+    title: 'My Work',
+    subtitle: 'Bringing ideas to life with AI',
     spotlights: [
       {"kicker": "Interactive 3D artwork", "title": "Spider Turret", "description": "Explore a fictional quadruped robot with mechanical motion, live aiming and exploded views.", "cta": "Experience Spider Turret →", "path": "/spider-turret/", "visual": "spider-turret"},
       {"kicker": "Codex · Claude Code", "title": "Wukong Git Graph", "description": "Explore commits, branches, and changed files in a clear Git graph, inside Codex or Claude Code.", "cta": "Explore Wukong Git Graph →", "path": "/wukong-git-graph/", "visual": "git-graph", "visualLabel": "A read-only Git graph for AI coding"},
