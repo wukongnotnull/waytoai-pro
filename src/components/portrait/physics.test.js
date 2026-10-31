@@ -15,13 +15,13 @@ test('reset returns every vertex to its home',()=>{
  const skin=new module.Skin(16);skin.step(1/120,{x:.5,y:.4,dx:.2,dy:0});skin.reset();
  assert.equal(skin.energy(),0);
 });
-test('a cheek tug moves the entire head but keeps the bust anchored',()=>{
+test('a cheek tug moves the head and also pulls the bust',()=>{
  const skin=new module.Skin(32);
  assert.equal(typeof skin.positions,'function','combined head displacement must be implemented');
  for(let t=0;t<100;t++)skin.step(1/120,{x:.62,y:.4,dx:.2,dy:0});
  const out=skin.positions();
  assert.ok(Math.abs(out[(10*33+10)*2])>.025,'opposite side of head should follow');
- assert.ok(Math.abs(out[(31*33+16)*2])<.005,'bottom of bust should stay anchored');
+ assert.ok(Math.abs(out[(29*33+16)*2])>.008,'the visible bust should follow the head instead of staying pinned');
  for(let t=0;t<2400;t++)skin.step(1/120,null);
  assert.ok(skin.energy()<.00001);
 });
@@ -54,3 +54,18 @@ test('hero bounds allow pulling beyond the old portrait square without escaping 
  }
  assert.ok(highest<-.1,'the larger hero must provide usable stretch space above the portrait');
 });
+
+for(const [name,x,y] of [['hair',.5,.15],['cheek',.62,.4],['chin',.5,.65],['shoulder',.25,.8],['shirt',.5,.89]]){
+ test(`a small ${name} pull deforms the grabbed area and couples the whole portrait`,()=>{
+  const skin=new module.Skin(32),bounds={left:-1,top:-.6,right:2,bottom:1.8};
+  for(let t=0;t<120;t++)skin.step(1/120,{x,y,dx:.08,dy:.02});
+  const at=(Math.round(y*32)*33+Math.round(x*32))*2;
+  assert.ok(skin.u[at]>.02,'every visible region needs a local elastic response');
+  const out=skin.positions(bounds);
+  const far=(Math.round((y>.7?.3:.89)*32)*33+16)*2;
+  assert.ok(Math.hypot(out[far],out[far+1])>.004,'the rest of the portrait should follow');
+  for(let t=0;t<2400;t++)skin.step(1/120,null);
+  assert.ok(skin.settled(),'all regions should recover after release');
+  assert.ok(skin.energy()<.00001);
+ });
+}
