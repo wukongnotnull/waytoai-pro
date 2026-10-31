@@ -25,3 +25,17 @@ test('a cheek tug moves the entire head but keeps the bust anchored',()=>{
  for(let t=0;t<2400;t++)skin.step(1/120,null);
  assert.ok(skin.energy()<.00001);
 });
+test('extreme drags and release overshoot keep the mesh inside the canvas',()=>{
+ const skin=new module.Skin(32),s=skin.s;
+ for(const [x,y,dx,dy] of [[.5,.1,0,-.37],[.2,.25,-.37,0],[.8,.25,.37,0],[.5,.7,0,.37],[.25,.15,-.26,-.26],[.75,.15,.26,-.26]]){
+  skin.reset();
+  for(let t=0;t<360;t++){
+   skin.step(1/120,t<180?{x,y,dx,dy}:null);
+   const out=skin.positions();
+   for(let gy=0;gy<=skin.n;gy++)for(let gx=0;gx<=skin.n;gx++){
+    const i=(gy*s+gx)*2,px=gx/skin.n+out[i],py=gy/skin.n+out[i+1];
+    assert.ok(px>=-1e-7&&px<=1+1e-7&&py>=-1e-7&&py<=1+1e-7,'rendered mesh must not escape the canvas');
+   }
+  }
+ }
+});
