@@ -41,6 +41,14 @@ def transparent_portrait(image):
     for y in range(height):
         add(y * width)
         add(y * width + width - 1)
+    # White background can be enclosed by crossing hair strands. Seed these
+    # crown-only islands too; leave face/glasses and grey hair highlights alone.
+    for y in range(math.ceil(height * .30)):
+        for x in range(width):
+            index = y * width + x
+            color = pixels[index * 4:index * 4 + 3]
+            if min(color) > 235 and max(color) - min(color) < 18:
+                add(index)
     while queue:
         index = queue.popleft()
         if index % width:
