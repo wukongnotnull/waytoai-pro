@@ -69,3 +69,28 @@ for(const [name,x,y] of [['hair',.5,.15],['cheek',.62,.4],['chin',.5,.65],['shou
   assert.ok(skin.energy()<.00001);
  });
 }
+
+test('a sideways cheek pull also elastically stretches the crown',()=>{
+ const skin=new module.Skin(32);
+ for(let t=0;t<160;t++)skin.step(1/120,{x:.6,y:.43,dx:-.45,dy:0});
+ const crown=(6*skin.s+16)*2;
+ assert.ok(skin.u[crown]<-.025,'hair should deform locally rather than only following rigid head rotation');
+});
+
+test('strong drags and rebounds preserve triangle orientation and usable area',()=>{
+ const skin=new module.Skin(24),bounds={left:-1.5,top:-.6,right:1.5,bottom:1.8};
+ const point=(out,x,y)=>{const i=(y*skin.s+x)*2;return [x/skin.n+out[i],y/skin.n+out[i+1]];};
+ const area=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ for(const [x,y,dx,dy] of [[.6,.43,-.8,0],[.4,.43,.8,0],[.5,.15,0,-.8],[.5,.89,-.6,.3]]){
+  skin.reset();
+  for(let t=0;t<360;t++){
+   skin.step(1/120,t<180?{x,y,dx,dy}:null);
+   if(t%4)continue;
+   const out=skin.positions(bounds);
+   for(let gy=0;gy<skin.n;gy++)for(let gx=0;gx<skin.n;gx++){
+    const a=point(out,gx,gy),b=point(out,gx+1,gy),c=point(out,gx,gy+1),d=point(out,gx+1,gy+1);
+    assert.ok(Math.min(area(a,b,c),area(b,d,c))>.08/(skin.n*skin.n),'mesh must not fold over or collapse into a line');
+   }
+  }
+ }
+});
