@@ -4,11 +4,11 @@ import { common as commonEN } from '../../i18n/en/common.js'
 
 // Original artwork labels are keys shared by server HTML and live telemetry.
 const rows = `Interactive 3D artwork|交互式 3D 创意作品|互動式 3D 創意作品
-State:|状态：|狀態：
+State|状态|狀態
 Idle|待机|待機
-Fired:|已发射：|已發射：
+Fired|已发射|已發射
 rds|发|發
-19 active joints|19 个活动关节|19 個活動關節
+Active joints|活动关节|活動關節
 Camera|镜头|鏡頭
 3/4 Studio|斜侧视角|斜側視角
 Front|正面|正面

@@ -225,9 +225,6 @@
   .spider-experience .reticle { width: auto; height: 92%; max-width: 95%; max-height: none; }
   .spider-experience .bore { top: 10px; }
   .spider-experience .kin { grid-area: telemetry; display: flex; align-items: center; gap: 8px; min-height: 0; margin: 0; padding: 6px; }
-  .spider-experience .kin .panel-head { display: grid; gap: 4px; flex: 0 0 95px; }
-  .spider-experience .kin .diagrams { flex: 0 0 108px; }
-  .spider-experience .kin .tiles { flex: 1; min-width: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .spider-experience .diagrams, .spider-experience .tiles { gap: 6px; min-height: 0; }
   .spider-experience .diagram { aspect-ratio: auto; height: 58px; padding: 2px; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
   .spider-experience .diagram svg { min-height: 0; }
@@ -240,21 +237,54 @@
   .spider-experience .fire { padding: 12px 16px; }
 }
 
-/* Keep live telemetry beside the title; wrap naturally on small screens. */
+/* Status and instruments share one aligned row above camera controls. */
 .spider-experience .spider-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .spider-experience .masthead { max-width: 100%; }
-.spider-experience .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.spider-experience .title-row h1 { white-space: nowrap; }
-.spider-experience .title-row .chips { margin: 0; }
-.spider-experience .chip { white-space: nowrap; }
-
 @media (min-width: 1100px) and (min-height: 720px) {
   .spider-experience .spider-header {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    grid-template-areas: "title telemetry" "views views";
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-areas: "status telemetry" "views views";
     gap: 8px 12px;
   }
-  .spider-experience .masthead { grid-area: title; }
-  .spider-experience .views { grid-area: views; justify-self: end; }
+  .spider-experience .masthead { grid-area: status; }
+  .spider-experience .views { grid-area: views; justify-self: stretch; }
+}
+
+.spider-experience .spider-page-title {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.spider-experience .spider-header .masthead { width: 100%; }
+.spider-experience .spider-header .chips {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0;
+}
+.spider-experience .spider-header .chip {
+  display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  height: 64px; padding: 8px; letter-spacing: 0; text-transform: none; white-space: normal;
+}
+.spider-experience .spider-header .chip b { font: 600 14px/1.2 var(--font-mono); }
+.spider-experience .spider-header .chip > span { color: var(--muted); font-size: 10px; }
+.spider-experience .spider-header .kin {
+  display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px;
+  margin: 0; padding: 0; border: 0; background: transparent;
+}
+.spider-experience .spider-header .diagrams { gap: 6px; }
+.spider-experience .spider-header .diagram {
+  height: 64px; min-height: 0; aspect-ratio: auto; padding: 2px;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.spider-experience .spider-header .diagram figcaption { font-size: 9px; line-height: 1.2; letter-spacing: 0; }
+.spider-experience .spider-header .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+.spider-experience .spider-header .tile { display: flex; flex-direction: column; justify-content: center; min-height: 64px; padding: 8px; }
+.spider-experience .spider-header .tile strong { font-size: 14px; line-height: 1.2; overflow-wrap: anywhere; }
+.spider-experience .spider-header .tile span { font-size: 10px; line-height: 1.2; letter-spacing: 0; text-transform: none; }
+.spider-experience .spider-header .views { gap: 6px; }
+.spider-experience .spider-header .views .group:first-child { flex: 3; }
+.spider-experience .spider-header .views .group + .group { flex: 1; }
+.spider-experience .spider-header .views .pill { flex: 1; }
+@media (max-width: 600px) {
+  .spider-experience .spider-header .kin { width: 100%; grid-template-columns: minmax(0, 1fr); }
+  .spider-experience .spider-header .diagrams { width: 120px; }
+  .spider-experience .spider-header .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

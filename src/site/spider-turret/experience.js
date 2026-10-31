@@ -2,21 +2,16 @@
 export default `<div class="app" id="app">
   <div class="spider-header">
   <header class="masthead">
-    <div class="title-row">
-    <h1>Spider Turret</h1>
+    <h1 class="spider-page-title">Spider Turret</h1>
     <ul class="chips">
-      <li class="chip">{{State:}} <b class="hot" id="stateTxt">{{Idle}}</b></li>
-      <li class="chip">{{Fired:}} <b id="firedTxt">0</b> {{rds}}</li>
-      <li class="chip chip-quiet">{{19 active joints}}</li>
+      <li class="chip"><b class="hot" id="stateTxt">{{Idle}}</b><span>{{State}}</span></li>
+      <li class="chip"><b><span id="firedTxt">0</span> {{rds}}</b><span>{{Fired}}</span></li>
+      <li class="chip"><b>19</b><span>{{Active joints}}</span></li>
     </ul>
-    </div>
   </header>
 
   <section class="panel kin" aria-labelledby="kinH">
-    <div class="panel-head">
-      <h2 class="label" id="kinH">{{Kinematics & rotor}}</h2>
-      <span class="badge" id="gaitBadge">{{Standing}}</span>
-    </div>
+    <h2 class="spider-page-title" id="kinH">{{Kinematics & rotor}}</h2>
     <div class="diagrams">
       <figure class="diagram">
         <svg viewBox="-60 -60 120 120" aria-hidden="true">

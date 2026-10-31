@@ -740,7 +740,7 @@ export function initializeSpiderTurret(root) {
 
   /* ---------------- HUD ---------------- */
   const ui = {
-    state: $('#stateTxt'), fired: $('#firedTxt'), badge: $('#gaitBadge'), rpm: $('#rpmTxt'), temp: $('#tempTxt'),
+    state: $('#stateTxt'), fired: $('#firedTxt'), rpm: $('#rpmTxt'), temp: $('#tempTxt'),
     aim: $('#aimTxt'), clear: $('#clearTxt'),
     dial: $('#dialTxt'), dialHand: $('#dialHand'), dialEl: $('#dial'), bore: $('#boreTxt'), fireLbl: $('#fireLbl'),
     fireBtn: $('#fireBtn'), yawLine: $('#yawLine'), yawWedge: $('#yawWedge'), rotor: $('#rotor'),
@@ -794,7 +794,6 @@ export function initializeSpiderTurret(root) {
   function updateHud(shooting) {
     const g = GAITS[st.gait];
     setText(ui.state, shooting ? 'Firing' : g.label);
-    setText(ui.badge, g.badge);
     setText(ui.fired, Math.floor(st.rounds).toLocaleString('en-US'));
     const rpm = `${Math.round(st.rpm).toLocaleString('en-US')} RPM`;
     setText(ui.rpm, rpm);
