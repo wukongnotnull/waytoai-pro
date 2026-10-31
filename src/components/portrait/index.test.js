@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { renderHero } from '../hero.js'
 import { home } from '../../i18n/zh-CN/home.js'
 import { initPortrait } from './index.js'
+import { Skin } from './physics.mjs'
 
 const cleanups = []
 
@@ -25,16 +26,24 @@ it('keeps the latest static portrait visible when WebGL is unavailable', () => {
   expect(root.querySelector('img').hidden).toBe(false)
   expect(root.querySelector('img').getAttribute('src')).toBe('/images/portrait/portrait-comic.webp')
   expect(root.querySelector('[data-portrait-status]').textContent).toBe(home.hero.portrait.fallback)
-  expect(root.querySelector('.portrait-controls').hidden).toBe(true)
-  expect(root.querySelector('[data-portrait-gaze]').disabled).toBe(true)
-  expect(root.querySelector('[data-portrait-reset]').disabled).toBe(true)
-  expect(root.querySelector('[data-portrait-gaze]').getAttribute('aria-pressed')).toBe('false')
-  expect(root.querySelector('[data-portrait-tip]').hidden).toBe(true)
+  expect(root.querySelector('.portrait-controls')).toBeNull()
+  expect(root.querySelector('[data-portrait-tip]')).toBeNull()
 })
 
-function browserHarness({ decodeFails = false, hasObserver = true } = {}) {
+function browserHarness({ decodeFails = false, hasObserver = true, navHeight = 0, gazeFails = false } = {}) {
   document.body.innerHTML = renderHero(home.hero)
   const root = document.querySelector('.hero-portrait')
+  const hero = root.closest('section')
+  const nav = document.createElement('nav')
+  nav.className = 'navbar fixed-top'
+  document.body.prepend(nav)
+  const area = { left: 0, top: 0, width: 1200, height: 900 }
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function () {
+    const rect = this === nav ? { left: 0, top: 0, width: 1200, height: navHeight } : this === hero ? area : this.matches('.portrait-frame')
+      ? { left: 700, top: 200, width: 400, height: 400 }
+      : { left: 720, top: 240, width: 355, height: 355 }
+    return { ...rect, right: rect.left + rect.width, bottom: rect.top + rect.height }
+  })
   let hidden = false
   vi.spyOn(document, 'hidden', 'get').mockImplementation(() => hidden)
   vi.stubGlobal('matchMedia', () => ({ matches: false }))
@@ -42,7 +51,7 @@ function browserHarness({ decodeFails = false, hasObserver = true } = {}) {
   vi.stubGlobal('Image', class {
     width = 2
     height = 2
-    decode() { return decodeFails ? Promise.reject(new Error('decode failed')) : Promise.resolve() }
+    decode() { return (decodeFails || (gazeFails && this.src.includes('gaze-atlas'))) ? Promise.reject(new Error('decode failed')) : Promise.resolve() }
   })
   const gl = { getShaderParameter: () => true, getProgramParameter: () => true }
   for (const name of ['createShader', 'shaderSource', 'compileShader', 'createProgram',
@@ -50,13 +59,13 @@ function browserHarness({ decodeFails = false, hasObserver = true } = {}) {
     'bindTexture', 'texParameteri', 'texImage2D', 'uniform1i', 'getUniformLocation',
     'createBuffer', 'bindBuffer', 'bufferData', 'getAttribLocation',
     'enableVertexAttribArray', 'vertexAttribPointer', 'enable', 'blendFunc',
-    'clearColor', 'viewport', 'clear', 'bufferSubData', 'uniform2f', 'uniform1f', 'drawElements']) {
+    'clearColor', 'viewport', 'clear', 'bufferSubData', 'uniform2f', 'uniform4f', 'uniform1f', 'drawElements']) {
     gl[name] = vi.fn(() => ({}))
   }
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(type =>
     type === 'webgl' ? gl : {
       drawImage() {},
-      getImageData: () => ({ data: new Uint8ClampedArray(16) }),
+      getImageData: () => ({ data: new Uint8ClampedArray(16).fill(255) }),
     })
   const frames = new Map()
   let sequence = 0
@@ -67,7 +76,7 @@ function browserHarness({ decodeFails = false, hasObserver = true } = {}) {
   vi.stubGlobal('cancelAnimationFrame', id => frames.delete(id))
   let intersect
   vi.stubGlobal('IntersectionObserver', hasObserver ? class {
-    constructor(callback) { intersect = visible => callback([{ target: root, isIntersecting: visible }]) }
+    constructor(callback) { intersect = visible => callback([{ target: hero, isIntersecting: visible }]) }
     observe() {}
   } : undefined)
   // Remove document/window handlers installed by each isolated instance.
@@ -80,14 +89,14 @@ function browserHarness({ decodeFails = false, hasObserver = true } = {}) {
   }
   initPortrait(root)
   return {
-    root, gl, frames,
+    root, hero, area, gl, frames,
     enter: () => intersect?.(true),
     leave: () => intersect?.(false),
     hide(value) { hidden = value; document.dispatchEvent(new Event('visibilitychange')) },
-    frame() {
+    frame(at = performance.now() + 17) {
       const callbacks = [...frames.values()]
       frames.clear()
-      for (const callback of callbacks) callback(performance.now() + 17)
+      for (const callback of callbacks) callback(at)
     },
   }
 }
@@ -138,7 +147,165 @@ it('hides misleading controls when portrait initialization fails', async () => {
   const browser = browserHarness({ decodeFails: true })
   await vi.waitFor(() => expect(browser.root.querySelector('canvas').hidden).toBe(true))
   expect(browser.root.querySelector('img').hidden).toBe(false)
-  expect(browser.root.querySelector('.portrait-controls').hidden).toBe(true)
-  expect(browser.root.querySelector('[data-portrait-tip]').hidden).toBe(true)
+  expect(browser.root.querySelector('.portrait-controls')).toBeNull()
+  expect(browser.root.querySelector('[data-portrait-tip]')).toBeNull()
   expect(browser.frames.size).toBe(0)
+})
+
+it('resets with Escape without visible portrait controls', async () => {
+  const reset = vi.spyOn(Skin.prototype, 'reset')
+  const browser = browserHarness()
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.ready).toBe('true'))
+  const calls = reset.mock.calls.length
+  browser.root.querySelector('canvas').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+  expect(reset).toHaveBeenCalledTimes(calls + 1)
+  expect(browser.root.querySelector('[data-portrait-status]').textContent).toBe(home.hero.portrait.reset)
+  expect(browser.root.querySelector('.portrait-controls')).toBeNull()
+})
+
+it('renders across the whole hero and follows changes in its dimensions', async () => {
+  const browser = browserHarness()
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.ready).toBe('true'))
+  browser.enter()
+  browser.frame()
+  const canvas = browser.root.querySelector('canvas')
+  expect(canvas.style.width).toBe('1200px')
+  expect(canvas.style.height).toBe('900px')
+  expect(canvas.width).toBe(1200)
+  expect(canvas.height).toBe(900)
+  expect(browser.gl.uniform4f).toHaveBeenCalledWith(expect.anything(), 700 / 1200, 200 / 900, 400 / 1200, 400 / 900)
+  browser.area.width = 900
+  browser.area.height = 1100
+  browser.frame()
+  expect(canvas.width).toBe(900)
+  expect(canvas.height).toBe(1100)
+})
+
+it('starts drags on opaque portrait pixels without intercepting hero links', async () => {
+  const browser = browserHarness()
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.ready).toBe('true'))
+  const down = () => new MouseEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, clientX: 900, clientY: 360 })
+  browser.hero.querySelector('a').dispatchEvent(down())
+  expect(browser.root.querySelector('canvas').classList.contains('dragging')).toBe(false)
+  const portraitDown = down()
+  browser.root.querySelector('.portrait-stage').dispatchEvent(portraitDown)
+  expect(portraitDown.defaultPrevented).toBe(true)
+  expect(browser.root.querySelector('canvas').classList.contains('dragging')).toBe(true)
+})
+
+it('keeps stretched hair below the fixed navigation', async () => {
+  const positions = vi.spyOn(Skin.prototype, 'positions')
+  const browser = browserHarness({ navHeight: 80 })
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.ready).toBe('true'))
+  browser.enter()
+  browser.frame()
+  expect(positions).toHaveBeenLastCalledWith(expect.objectContaining({ top: (80 - 200) / 400 }))
+})
+
+it('allows vertical touch scrolling instead of starting an accidental drag', async () => {
+  const browser = browserHarness()
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.ready).toBe('true'))
+  vi.useFakeTimers()
+  try {
+    const pointer = (type, y) => {
+      const event = new MouseEvent(type, { bubbles: true, button: 0, clientX: 900, clientY: y })
+      Object.defineProperties(event, { pointerType: { value: 'touch' }, pointerId: { value: 1 } })
+      return event
+    }
+    browser.root.querySelector('.portrait-stage').dispatchEvent(pointer('pointerdown', 360))
+    window.dispatchEvent(pointer('pointermove', 410))
+    vi.advanceTimersByTime(400)
+    expect(browser.root.querySelector('canvas').classList.contains('dragging')).toBe(false)
+    const move = new Event('touchmove', { bubbles: true, cancelable: true })
+    browser.hero.dispatchEvent(move)
+    expect(move.defaultPrevented).toBe(false)
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
+it('applies the final hand movement when a quick swipe ends before the next frame', async () => {
+  const step = vi.spyOn(Skin.prototype, 'step')
+  const browser = browserHarness()
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.ready).toBe('true'))
+  browser.root.querySelector('.portrait-stage').dispatchEvent(new MouseEvent('pointerdown', {
+    bubbles: true, button: 0, clientX: 900, clientY: 360,
+  }))
+  window.dispatchEvent(new MouseEvent('pointermove', { clientX: 1050, clientY: 360 }))
+  window.dispatchEvent(new MouseEvent('pointerup', { clientX: 1050, clientY: 360 }))
+  expect(step).toHaveBeenCalled()
+  expect(step.mock.calls.some(([, hand]) => hand && hand.dx > .2)).toBe(true)
+  expect(browser.root.querySelector('canvas').classList.contains('dragging')).toBe(false)
+})
+
+it('uses a real closed-eye texture and reaches full closure during a blink', async () => {
+  vi.spyOn(performance, 'now').mockReturnValue(1000)
+  const browser = browserHarness()
+  browser.gl.getUniformLocation.mockImplementation((program, name) => name)
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.expressions).toBe('ready'))
+  browser.root.querySelector('canvas').dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }))
+  browser.enter()
+  browser.frame(1100)
+  expect(browser.gl.uniform1i).toHaveBeenCalledWith('closedEyes', 3)
+  expect(browser.gl.uniform1f).toHaveBeenCalledWith('blink', 1)
+  browser.frame(1400)
+  expect(browser.gl.uniform1f.mock.calls.filter(([name]) => name === 'blink').at(-1)).toEqual(['blink', 0])
+})
+
+it('keeps looking at a stationary mouse instead of returning to centre after a timeout', async () => {
+  vi.spyOn(performance, 'now').mockReturnValue(1000)
+  const browser = browserHarness()
+  browser.gl.getUniformLocation.mockImplementation((program, name) => name)
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.ready).toBe('true'))
+  window.dispatchEvent(new MouseEvent('pointermove', { clientX: 1100, clientY: 355 }))
+  browser.enter()
+  browser.frame(1100)
+  const first = browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]
+  browser.frame(4000)
+  const held = browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]
+  expect(first).toBeGreaterThan(0)
+  expect(first).toBeLessThan(1)
+  expect(held).toBeGreaterThan(first)
+  document.documentElement.dispatchEvent(new Event('pointerleave'))
+  browser.frame(4100)
+  expect(browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]).toBeLessThan(held)
+})
+
+it('continues looking toward the mouse while the hover expression is angry', async () => {
+  vi.spyOn(performance, 'now').mockReturnValue(1000)
+  const browser = browserHarness()
+  browser.gl.getUniformLocation.mockImplementation((program, name) => name)
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.expressions).toBe('ready'))
+  const move = new MouseEvent('pointermove', { clientX: 1000, clientY: 360 })
+  Object.defineProperty(move, 'pointerType', { value: 'mouse' })
+  window.dispatchEvent(move)
+  browser.enter()
+  browser.frame(1100)
+  browser.frame(1400)
+  browser.frame(1600)
+  browser.frame(1800)
+  expect(browser.root.querySelector('canvas').dataset.expression).toBe('angry')
+  expect(browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]).toBeGreaterThan(0)
+  expect(browser.gl.uniform2f).toHaveBeenCalledWith('eyeHeights', 12, 12)
+})
+
+it('loads a complete eye-pose atlas into its own texture unit', async () => {
+  const browser = browserHarness()
+  browser.gl.getUniformLocation.mockImplementation((program, name) => name)
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.gaze).toBe('ready'))
+  browser.enter()
+  browser.frame()
+  expect(browser.gl.uniform1i).toHaveBeenCalledWith('gazeAtlas', 4)
+  expect(browser.gl.uniform1f).toHaveBeenCalledWith('gazeReady', 1)
+})
+
+it('keeps the original eyes when the eye atlas cannot load', async () => {
+  const browser = browserHarness({ gazeFails: true })
+  browser.gl.getUniformLocation.mockImplementation((program, name) => name)
+  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.gaze).toBe('unavailable'))
+  expect(browser.root.querySelector('canvas').dataset.ready).toBe('true')
+  browser.enter()
+  browser.frame()
+  expect(browser.gl.uniform1f).toHaveBeenCalledWith('gazeReady', 0)
+  expect(browser.root.querySelector('canvas').hidden).toBe(false)
 })

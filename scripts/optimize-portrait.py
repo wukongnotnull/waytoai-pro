@@ -14,7 +14,7 @@ import sys
 from collections import deque
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 
 def transparent_portrait(image):
@@ -31,7 +31,7 @@ def transparent_portrait(image):
         x, y = index % width, index // width
         garment = y / height > .70 + .70 * (x / width - .5) ** 2
         offset = index * 4
-        if not garment and min(pixels[offset:offset + 3]) > 244:
+        if not garment and min(pixels[offset:offset + 3]) > 210 and max(pixels[offset:offset + 3]) - min(pixels[offset:offset + 3]) < 35:
             pixels[offset + 3] = 0
             queue.append(index)
 
@@ -41,6 +41,14 @@ def transparent_portrait(image):
     for y in range(height):
         add(y * width)
         add(y * width + width - 1)
+    # White background can be enclosed by crossing hair strands. Seed these
+    # crown-only islands too; leave face/glasses and grey hair highlights alone.
+    for y in range(math.ceil(height * .30)):
+        for x in range(width):
+            index = y * width + x
+            color = pixels[index * 4:index * 4 + 3]
+            if min(color) > 235 and max(color) - min(color) < 18:
+                add(index)
     while queue:
         index = queue.popleft()
         if index % width:
@@ -49,6 +57,26 @@ def transparent_portrait(image):
             add(index + 1)
         add(index - width)
         add(index + width)
+
+    # Undo the white matte only within two pixels of the extracted silhouette.
+    # Nearby darker foreground estimates preserve thin hair without moving it.
+    extracted = Image.frombytes('RGBA', (width, height), bytes(pixels))
+    edge = extracted.getchannel('A').filter(ImageFilter.MinFilter(5)).tobytes()
+    foreground = extracted.convert('RGB').filter(ImageFilter.MinFilter(5)).tobytes()
+    for index in range(width * height):
+        offset = index * 4
+        if not pixels[offset + 3] or edge[index] == 255:
+            continue
+        x, y = index % width, index // width
+        if y / height > .70 + .70 * (x / width - .5) ** 2:
+            continue
+        color = pixels[offset:offset + 3]
+        dark = min(foreground[index * 3:index * 3 + 3])
+        alpha = max(0, min(1, (255 - min(color)) / max(1, 255 - dark)))
+        pixels[offset + 3] = round(pixels[offset + 3] * alpha)
+        if alpha > 0:
+            for channel in range(3):
+                pixels[offset + channel] = round(max(0, min(255, (color[channel] - 255 * (1 - alpha)) / alpha)))
 
     # Bake the original shader's circular bust crop into the alpha channel.
     for y in range(height):

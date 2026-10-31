@@ -356,6 +356,7 @@
 /* 提升到与 :where(body:not(.ds-product)) section:nth-child(even) 同特异性
    并后置声明，避免首屏被交替背景规则命中后与导航栏之间出现色缝 */
 section.hero-section {
+    overflow: clip;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -381,6 +382,7 @@ section.hero-section {
 
 .hero-portrait {
     grid-area: portrait;
+    z-index: 1;
     width: 100%;
     max-width: 560px;
     min-width: 0;
@@ -397,50 +399,40 @@ section.hero-section {
 
 .portrait-orb {
     position: absolute;
-    inset: 15% 10% 5%;
+    inset: 5%;
     border-radius: 50%;
     background: #f46943;
     z-index: -2;
 }
 
-.portrait-canvas,
+.portrait-frame,
 .portrait-fallback {
     position: absolute;
     width: 100%;
     height: 100%;
     inset: 0;
-    transform: scale(1.1);
+    /* Match the baked bust circle (center .54, radius .399) to the 90% orb. */
+    transform: translateY(-3.872%) scale(1.128);
     transform-origin: 50% 55%;
     object-fit: contain;
 }
 
 .portrait-canvas {
-    cursor: grab;
-    touch-action: pan-y;
-}
-
-.portrait-canvas.dragging {
-    cursor: grabbing;
-    touch-action: none;
-}
-
-.portrait-drag-tip {
     position: absolute;
-    top: 49%;
-    right: 0;
-    padding: var(--space-2) var(--space-3);
-    border: var(--border-w) solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--card);
-    color: var(--text);
-    font-size: var(--fs-detail-xs);
-    transform: rotate(7deg);
     pointer-events: none;
 }
 
-.portrait-drag-tip span {
-    color: var(--accent-strong);
-    margin-right: var(--space-1);
+.portrait-frame {
+    pointer-events: none;
+}
+
+.portrait-stage {
+    cursor: grab;
+}
+
+.portrait-stage.dragging {
+    cursor: grabbing;
+    touch-action: none;
 }
 
 .portrait-status {
@@ -455,36 +447,7 @@ section.hero-section {
     border: 0;
 }
 
-.portrait-controls {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-2);
-    margin-top: var(--space-4);
-}
-
-.portrait-controls[hidden] {
-    display: none;
-}
-
-.portrait-controls button {
-    padding: var(--space-1) var(--space-2);
-    border: var(--border-w) solid var(--border);
-    border-radius: var(--radius-md);
-    background: transparent;
-    color: var(--text-muted);
-    font: inherit;
-    font-size: var(--fs-detail-xs);
-    cursor: pointer;
-}
-
-.portrait-controls button[aria-pressed="true"] {
-    border-color: var(--accent-strong);
-    color: var(--accent-strong);
-}
-
-.portrait-canvas:focus-visible,
-.portrait-controls button:focus-visible {
+.portrait-canvas:focus-visible {
     outline: 2px solid var(--accent-strong);
     outline-offset: 4px;
 }
@@ -524,6 +487,11 @@ section.hero-section {
 
 .hero-copy p {
     margin: 0;
+}
+
+.hero-intro-emphasis {
+    font-weight: var(--fw-bold);
+    color: var(--accent-strong);
 }
 
 .hero-buttons {

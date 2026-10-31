@@ -20,15 +20,15 @@ const ZH_LOCALES = ['zh-CN', 'zh-TW']
 // Keep the old hygiene rules on every other homepage field.
 const APPROVED_HERO = {
   'zh-CN': {
-    'hero.titleHtml': '你好，我是<br><span class="text-gradient">悟空非空也。</span>',
-    'hero.paragraphs[0]': '我是一名 AI 实践者、独立开发者，也是 AI之道的创始人。喜欢探索新技术，更关心它们能解决什么实际问题。',
+    'hero.titleHtml': '你好，我是<br><span class="text-gradient">悟空非空也</span>',
+    'hero.paragraphs[0]': '我是AI之道创始人，也是一名 AI 实践者、独立开发者 。喜欢探索新技术，更关心它们能解决什么实际问题。',
     'hero.paragraphs[1]': '我做笔记、时间记录、AI 编程等方向的工具，也把实践中的方法和经验整理成内容。做出实用的东西，把方法讲清楚，是我想持续做的事。',
     'hero.paragraphs[2]': '如果你也想把 AI 用到工作和生活中，可以从 AI之道的课程、文档和案例开始。想进一步交流，也可以了解社群和答疑服务。',
     'hero.actions[1].label': '浏览 AI 知识库',
   },
   'zh-TW': {
-    'hero.titleHtml': '你好，我是<br><span class="text-gradient">悟空非空也。</span>',
-    'hero.paragraphs[0]': '我是一名 AI 實踐者、獨立開發者，也是 AI之道的創始人。喜歡探索新技術，更關心它們能解決什麼實際問題。',
+    'hero.titleHtml': '你好，我是<br><span class="text-gradient">悟空非空也</span>',
+    'hero.paragraphs[0]': '我是AI之道創始人，也是一名 AI 實踐者、獨立開發者 。喜歡探索新技術，更關心它們能解決什麼實際問題。',
     'hero.paragraphs[1]': '我做筆記、時間記錄、AI 程式設計等方向的工具，也把實踐中的方法和經驗整理成內容。做出實用的東西，把方法講清楚，是我想持續做的事。',
     'hero.paragraphs[2]': '如果你也想把 AI 用到工作和生活中，可以從 AI之道的課程、文件和案例開始。想進一步交流，也可以了解社群和答疑服務。',
     'hero.actions[1].label': '瀏覽 AI 知識庫',
