@@ -31,8 +31,9 @@ export const home = {
       dizzy: "Bleh! Feeling a little dizzy!",
     },
     titleHtml: 'Hi, I’m<br><span class="text-gradient">WuKongNotNull.</span>',
+    introEmphasis: 'founder of WayToAI',
     paragraphs: [
-      'I’m an AI practitioner, independent developer, and the founder of WayToAI. I enjoy exploring new technology, with a focus on the practical problems it can solve.',
+      'I’m the founder of WayToAI, as well as an AI practitioner and independent developer. I enjoy exploring new technology, with a focus on the practical problems it can solve.',
       'I build tools for notes, time tracking, and AI coding, and share what I learn along the way. Making useful things and explaining how they work is what I want to keep doing.',
       'If you want to use AI in your work and everyday life, start with the courses, guides, and examples on WayToAI. You can also explore the community and Q&A services for further support.',
     ],

@@ -526,6 +526,11 @@ section.hero-section {
     margin: 0;
 }
 
+.hero-intro-emphasis {
+    font-weight: var(--fw-bold);
+    color: var(--accent-strong);
+}
+
 .hero-buttons {
     display: flex;
     flex-wrap: wrap;
