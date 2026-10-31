@@ -87,6 +87,7 @@ export function homeProductCardTrackEvent(product) {
 }
 
 const SPOTLIGHT_EVENTS = {
+  '/spider-turret/': 'cta-product-spider-turret',
   '/wukong-git-graph/': TRACK_EVENT.productWukongGitGraph,
   '/qnoto/': TRACK_EVENT.productQnoto,
   '/chronobee/': TRACK_EVENT.productChronobee,

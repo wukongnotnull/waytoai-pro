@@ -116,6 +116,7 @@ function renderGitGraphVisual(label) {
 }
 
 function renderSpotlightVisual(visual = 'tape', label = '') {
+  if (visual === 'spider-turret') return `<svg class="product-spotlight-spider" viewBox="0 0 360 120" aria-hidden="true" fill="none"><g stroke="currentColor" stroke-width="3"><path d="M155 60L115 34 72 65 58 100M155 70L124 83 112 108M205 60L245 34 288 65 302 100M205 70L236 83 248 108"/><circle cx="180" cy="54" r="30" fill="var(--accent-strong)"/><path d="M169 36H195M178 54H254V64H178Z"/><circle cx="167" cy="50" r="4"/></g></svg>`
   if (visual === 'git-graph') return renderGitGraphVisual(label)
   if (visual === 'plan-apply') return renderPlanApplyVisual()
   if (visual === 'preview-select') return renderPreviewSelectVisual()

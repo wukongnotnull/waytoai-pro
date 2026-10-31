@@ -1,3 +1,4 @@
+import { renderSpiderTurretBody, spiderTurretSeo } from './spider-turret/build-landing.js'
 import { PAGES } from './registry.js'
 import { renderChronoBeeBody, chronobeeSeo } from './chronobee/build-landing.js'
 import { renderChronoBeePrivacyBody, chronobeePrivacySeo } from './chronobee/build-privacy.js'
@@ -13,6 +14,7 @@ import { renderWukongGitGraphBody, wukongGitGraphSeo } from './wukong-git-graph/
 
 /** Astro `[...slug]` renderers for registry pages with `emit: 'builder'`. */
 export const PRODUCT = {
+  'spider-turret-landing': { seo: spiderTurretSeo, body: renderSpiderTurretBody, cssNames: ['ds-core', 'product-chrome', 'spider-turret-landing'] },
   'wukong-git-graph-landing': { seo: wukongGitGraphSeo, body: renderWukongGitGraphBody, cssNames: ['ds-core', 'product-chrome', 'wukong-git-graph-landing'] },
   'chronobee-landing': {
     seo: chronobeeSeo,
