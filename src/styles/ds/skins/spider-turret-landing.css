@@ -13,7 +13,6 @@
 .spider-footer p { margin: 0; }
 .spider-experience [hidden] { display: none; }
 .spider-experience .fiction-note { color: var(--muted); margin: 0; font-size: 12px; }
-.spider-experience .help { margin: 0; max-width: 420px; color: var(--muted); font: 14px/1.6 var(--font-serif); }
 .spider-experience .performance-note { padding: 12px 20px; border-bottom: 1px solid var(--line); }
 
 .spider-experience button { font: inherit; color: inherit; }
@@ -264,9 +263,9 @@
     width: min(100%, 1720px);
     margin-inline: auto;
     display: grid;
-    grid-template-columns: 270px minmax(0, 1fr) 290px;
+    grid-template-columns: 220px minmax(0, 1fr) 260px;
     grid-template-rows: auto minmax(0, 1fr) auto auto;
-    grid-template-areas: "masthead views views" "kin stage bp" "dims stage bp" "dock dock dock";
+    grid-template-areas: "header header header" "kin stage bp" "dims stage bp" "dock dock dock";
     gap: 10px;
     padding: 12px 20px;
   }
@@ -276,12 +275,12 @@
     position: static; transform: none; order: initial;
     width: auto; max-width: 100%; min-width: 0;
   }
-  .spider-experience .masthead { grid-area: masthead; gap: 4px; }
+  .spider-experience .spider-header { grid-area: header; min-width: 0; }
+  .spider-experience .masthead { gap: 4px; }
   .spider-experience h1 { font-size: 30px; }
-  .spider-experience .help { font-size: 12px; line-height: 1.4; }
   .spider-experience .chips { gap: 4px; }
   .spider-experience .chip { font-size: 10px; padding: 2px 5px; }
-  .spider-experience .views { grid-area: views; align-self: start; justify-self: end; }
+  .spider-experience .views { align-self: center; }
   .spider-experience .stage {
     grid-area: stage; order: initial; position: relative;
     height: auto; min-height: 0; border: 1px solid var(--line);
@@ -293,15 +292,17 @@
   .spider-experience .diagrams, .spider-experience .tiles { gap: 8px; }
   .spider-experience .diagram { aspect-ratio: auto; height: clamp(64px, 9dvh, 100px); padding: 4px; min-height: 0; }
   .spider-experience .diagram svg { min-height: 0; }
-  .spider-experience .tile { padding: 5px 8px; }
+  .spider-experience .tile { padding: 5px 6px; }
+  .spider-experience .tile strong { font-size: 14px; }
   .spider-experience .tile span { font-size: 9px; letter-spacing: .04em; }
   .spider-experience .diagram figcaption { font-size: 9px; line-height: 1.3; letter-spacing: .02em; }
   .spider-experience .dims { grid-area: dims; gap: 6px; }
   .spider-experience .fiction-note { font-size: 10px; }
-  .spider-experience .measure { gap: 4px 8px; }
-  .spider-experience .measure b { font-size: 18px; }
+  .spider-experience .measure { gap: 4px 6px; }
+  .spider-experience .measure b { font-size: 16px; }
+  .spider-experience .measure small { font-size: 9px; letter-spacing: 0; }
   .spider-experience .thumbs { gap: 6px; }
-  .spider-experience .thumb { width: 58px; padding: 4px; }
+  .spider-experience .thumb { width: calc((100% - 18px) / 4); padding: 4px; }
   .spider-experience .thumb img { width: 32px; height: 32px; }
   .spider-experience .bp { grid-area: bp; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
   .spider-experience .bp > .panel-head { padding: 6px 8px; gap: 6px; }
@@ -319,3 +320,11 @@
   .spider-experience .act { padding: 7px 9px; font-size: 12px; }
   .spider-experience .fire { padding: 12px 16px; }
 }
+
+/* Keep live telemetry beside the title; wrap naturally on small screens. */
+.spider-experience .spider-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.spider-experience .masthead { max-width: 100%; }
+.spider-experience .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.spider-experience .title-row h1 { white-space: nowrap; }
+.spider-experience .title-row .chips { margin: 0; }
+.spider-experience .chip { white-space: nowrap; }

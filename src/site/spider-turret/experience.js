@@ -1,13 +1,16 @@
 // Migrated artwork markup; labels are localized by the page builder.
 export default `<div class="app" id="app">
+  <div class="spider-header">
   <header class="masthead">
     <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{{Interactive 3D artwork}}</p>
+    <div class="title-row">
     <h1>Spider Turret</h1>
     <ul class="chips">
       <li class="chip">{{State:}} <b class="hot" id="stateTxt">{{Idle}}</b></li>
       <li class="chip">{{Fired:}} <b id="firedTxt">0</b> {{rds}}</li>
       <li class="chip chip-quiet">{{19 active joints}}</li>
     </ul>
+    </div>
   </header>
 
   <nav class="views" aria-label="{{Camera}}">
@@ -23,6 +26,7 @@ export default `<div class="app" id="app">
       <button class="pill solid" id="liveBtn" aria-pressed="false" title="{{Aim the head with the pointer, click the stage to fire}}">{{Live control}}</button>
     </div>
   </nav>
+  </div>
 
   <section class="stage" id="stage" aria-label="{{3D model of the spider turret. Drag to orbit, scroll to zoom.}}">
     <svg class="reticle" viewBox="-500 -500 1000 1000" aria-hidden="true">
