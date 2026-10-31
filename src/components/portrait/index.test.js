@@ -260,14 +260,15 @@ it('keeps looking at a stationary mouse instead of returning to centre after a t
   window.dispatchEvent(new MouseEvent('pointermove', { clientX: 1100, clientY: 355 }))
   browser.enter()
   browser.frame(1100)
-  const first = browser.gl.uniform1f.mock.calls.filter(([name]) => name === 'gazePose').at(-1)[1]
+  const first = browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]
   browser.frame(4000)
-  const held = browser.gl.uniform1f.mock.calls.filter(([name]) => name === 'gazePose').at(-1)[1]
-  expect(first).toBe(5)
-  expect(held).toBe(5)
+  const held = browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]
+  expect(first).toBeGreaterThan(0)
+  expect(first).toBeLessThan(1)
+  expect(held).toBeGreaterThan(first)
   document.documentElement.dispatchEvent(new Event('pointerleave'))
   browser.frame(4100)
-  expect(browser.gl.uniform1f.mock.calls.filter(([name]) => name === 'gazePose').at(-1)[1]).toBeLessThan(held)
+  expect(browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]).toBeLessThan(held)
 })
 
 it('continues looking toward the mouse while the hover expression is angry', async () => {
@@ -284,7 +285,7 @@ it('continues looking toward the mouse while the hover expression is angry', asy
   browser.frame(1600)
   browser.frame(1800)
   expect(browser.root.querySelector('canvas').dataset.expression).toBe('angry')
-  expect(browser.gl.uniform1f.mock.calls.filter(([name]) => name === 'gazePose').at(-1)[1]).toBe(5)
+  expect(browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]).toBeGreaterThan(0)
   expect(browser.gl.uniform2f).toHaveBeenCalledWith('eyeHeights', 12, 12)
 })
 

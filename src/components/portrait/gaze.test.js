@@ -31,19 +31,21 @@ test('open expressions track while closed expressions keep their lids shut',()=>
  for(const expression of ['ouch','dizzy'])assert.equal(eyeHeight(expression),0);
 });
 
-test('chooses one complete eye pose for each direction instead of blending displaced irises', async()=>{
- const {gazePose}=await import('./gaze.mjs');
- assert.equal(typeof gazePose,'function','eye-pose selection must exist');
- for(const [x,y,pose] of [[-1,-1,0],[0,-1,1],[1,-1,2],[-1,0,3],[0,0,4],[1,0,5],[-1,1,6],[0,1,7],[1,1,8]]){
-  assert.equal(gazePose({x,y}),pose);
- }
- assert.equal(gazePose({x:.9,y:.03}),5);
+test('gaze eases continuously without overshoot and independently of frame rate',async()=>{
+ const {smoothGaze}=await import('./gaze.mjs');
+ assert.equal(typeof smoothGaze,'function');
+ const start={x:0,y:0},target={x:.8,y:-.2};
+ const half=smoothGaze(start,target,1/60);
+ assert.ok(half.x>0&&half.x<target.x);
+ assert.ok(half.y<0&&half.y>target.y);
+ const twice=smoothGaze(half,target,1/60),once=smoothGaze(start,target,1/30);
+ assert.ok(Math.abs(twice.x-once.x)<1e-12);
+ const reversed=smoothGaze(half,{x:-.8,y:0},1/120);
+ assert.ok(Math.abs(reversed.x-half.x)<.1);
 });
 
-test('nearby pointers keep a relaxed forward gaze before peripheral glances',async()=>{
- const {gazePose}=await import('./gaze.mjs');
- for(const [dx,dy] of [[.03,0],[-.03,.03],[0,-.03]]){
-  assert.equal(gazePose(gazeTarget({x:centre.x+dx,y:centre.y+dy})),4);
- }
- assert.equal(gazePose(gazeTarget({x:centre.x+.4,y:centre.y})),5);
+test('small movements across former direction boundaries stay continuous',()=>{
+ const a=gazeTarget({x:centre.x+.3,y:centre.y+.123});
+ const b=gazeTarget({x:centre.x+.3,y:centre.y+.125});
+ assert.ok(Math.hypot(a.x-b.x,a.y-b.y)<.01);
 });

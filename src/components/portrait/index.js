@@ -1,6 +1,6 @@
 import {Skin} from './physics.mjs';
 import {Mood} from './mood.mjs';
-import {gazeTarget,gazePose,gazeShader,eyeHeight} from './gaze.mjs';
+import {gazeTarget,smoothGaze,gazeShader,eyeHeight} from './gaze.mjs';
 import {blinkAmount,blinkShader} from './blink.mjs';
 export function initPortrait(root) {
 if (!root || root.dataset.initialized) return;
@@ -23,7 +23,7 @@ async function start(){
  const ctx=cut.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
  const {data}=ctx.getImageData(0,0,cut.width,cut.height),w=cut.width,h=cut.height;
  const vert=`attribute vec2 home;attribute vec2 offset;uniform vec4 portraitRect;varying vec2 uv;varying float strain;void main(){uv=(home-vec2(.01,-.04))/vec2(.98,.98);strain=length(offset);vec2 p=portraitRect.xy+(home+offset)*portraitRect.zw;gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0.,1.);}`;
- const frag=`precision highp float;uniform sampler2D photo;uniform sampler2D closedEyes;uniform sampler2D exprA;uniform sampler2D exprB;uniform vec2 exprOn;uniform float expressionMix;uniform sampler2D gazeAtlas;uniform float gazePose;uniform float gazeReady;uniform vec2 eyeHeights;uniform float blink;varying vec2 uv;varying float strain;
+ const frag=`precision highp float;uniform sampler2D photo;uniform sampler2D closedEyes;uniform sampler2D exprA;uniform sampler2D exprB;uniform vec2 exprOn;uniform float expressionMix;uniform sampler2D gazeAtlas;uniform vec2 gaze;uniform float gazeReady;uniform vec2 eyeHeights;uniform float blink;varying vec2 uv;varying float strain;
  ${gazeShader}
  ${blinkShader}
  void main(){if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)discard;vec4 color=texture2D(photo,uv);
@@ -57,9 +57,9 @@ async function start(){
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
  const portraitRectUniform=gl.getUniformLocation(program,'portraitRect');
  const eyeHeightsUniform=gl.getUniformLocation(program,'eyeHeights');
- const gazePoseUniform=gl.getUniformLocation(program,'gazePose'),gazeReadyUniform=gl.getUniformLocation(program,'gazeReady'),blinkUniform=gl.getUniformLocation(program,'blink');
+ const gazeUniform=gl.getUniformLocation(program,'gaze'),gazeReadyUniform=gl.getUniformLocation(program,'gazeReady'),blinkUniform=gl.getUniformLocation(program,'blink');
  let lastPointer=null,pointerType='mouse',rendered=skin.positions(),lastExpression='rest';
- let hand=null,armed=null,mouse={x:0,y:0},nextBlink=performance.now()+2800,blinkAt=-10000,last=performance.now(),active=false;
+ let hand=null,armed=null,mouse={x:0,y:0},look={x:0,y:0},nextBlink=performance.now()+2800,blinkAt=-10000,last=performance.now(),active=false;
  let frameId=null,visible=typeof IntersectionObserver==='undefined';
  const pos=e=>{const r=portraitFrame.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};};
  function occupied(p){
@@ -122,9 +122,10 @@ async function start(){
 
  if(expression!==lastExpression){status.textContent=labels[expression];lastExpression=expression;}
  const calm=fromFace==='rest'&&toFace==='rest';
- const watching=lastPointer!==null&&pointerType!=='touch',pose=watching?gazePose(mouse):4;
+ const watching=lastPointer!==null&&pointerType!=='touch',target=watching?mouse:{x:0,y:0};
+ look=smoothGaze(look,target,elapsed);
  if(now>nextBlink){blinkAt=now;nextBlink=now+2600+Math.random()*3200;}const blink=blinkAmount(now-blinkAt);
- gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,dynamic);gl.bufferSubData(gl.ARRAY_BUFFER,0,rendered);gl.uniform1f(gazePoseUniform,pose);gl.uniform1f(gazeReadyUniform,gazeTexture?1:0);gl.uniform1f(blinkUniform,reduced||!calm||!textures.ouch?0:blink);
+ gl.clear(gl.COLOR_BUFFER_BIT);gl.bindBuffer(gl.ARRAY_BUFFER,dynamic);gl.bufferSubData(gl.ARRAY_BUFFER,0,rendered);gl.uniform2f(gazeUniform,look.x,look.y);gl.uniform1f(gazeReadyUniform,gazeTexture?1:0);gl.uniform1f(blinkUniform,reduced||!calm||!textures.ouch?0:blink);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,textures[fromFace]);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,textures[toFace]);
  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,textures.ouch||texture);
