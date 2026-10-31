@@ -102,6 +102,7 @@ export const home = {
     title: 'Core Products',
     subtitle: 'An innovative AI product lineup',
     spotlights: [
+      {"kicker": "Interactive 3D artwork", "title": "Spider Turret", "description": "Explore a fictional quadruped robot with mechanical motion, live aiming and exploded views.", "cta": "Experience Spider Turret →", "path": "/spider-turret/", "visual": "spider-turret"},
       {"kicker": "Codex · Claude Code", "title": "Wukong Git Graph", "description": "Explore commits, branches, and changed files in a clear Git graph, inside Codex or Claude Code.", "cta": "Explore Wukong Git Graph →", "path": "/wukong-git-graph/", "visual": "git-graph", "visualLabel": "A read-only Git graph for AI coding"},
       {
         kicker: 'New',
