@@ -7,6 +7,25 @@ const { locale, seoHtml } = Astro.props
 <BaseLayout locale={locale} seoHtml={seoHtml} bodyClass="theme-light">
   <link slot="head" rel="stylesheet" href={assetUrl('ds-core')}>
   <link slot="head" rel="stylesheet" href={assetUrl('home')}>
+  <script is:inline slot="head">
+    (() => {
+      const isHome = () => ['', '#', '#home'].includes(window.location.hash);
+      const navigation = window.performance?.getEntriesByType?.('navigation')[0];
+      if (navigation?.type !== 'reload' || !isHome()) return;
+      const restoration = window.history.scrollRestoration;
+      window.history.scrollRestoration = 'manual';
+      const reset = () => {
+        if (isHome()) window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
+      };
+      reset();
+      window.addEventListener('pageshow', event => {
+        if (!event.persisted) reset();
+      }, { once: true });
+      window.addEventListener('pagehide', () => {
+        window.history.scrollRestoration = restoration;
+      }, { once: true });
+    })();
+  </script>
   <div class="scroll-progress" id="scrollProgress"></div>
   <slot />
   <script>

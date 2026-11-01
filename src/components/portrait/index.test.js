@@ -60,7 +60,7 @@ function browserHarness({ decodeFails = false, hasObserver = true, navHeight = 0
     'bindTexture', 'texParameteri', 'texImage2D', 'uniform1i', 'getUniformLocation',
     'createBuffer', 'bindBuffer', 'bufferData', 'getAttribLocation',
     'enableVertexAttribArray', 'vertexAttribPointer', 'enable', 'blendFunc',
-    'clearColor', 'viewport', 'clear', 'bufferSubData', 'uniform2f', 'uniform4f', 'uniform1f', 'drawElements']) {
+    'clearColor', 'viewport', 'clear', 'bufferSubData', 'uniform2f', 'uniform3f', 'uniform4f', 'uniform1f', 'drawElements']) {
     gl[name] = vi.fn(() => ({}))
   }
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(type =>
@@ -253,23 +253,71 @@ it('uses a real closed-eye texture and reaches full closure during a blink', asy
   expect(browser.gl.uniform1f.mock.calls.filter(([name]) => name === 'blink').at(-1)).toEqual(['blink', 0])
 })
 
-it('keeps looking at a stationary mouse instead of returning to centre after a timeout', async () => {
-  vi.spyOn(performance, 'now').mockReturnValue(1000)
-  const browser = browserHarness()
-  browser.gl.getUniformLocation.mockImplementation((program, name) => name)
-  await vi.waitFor(() => expect(browser.root.querySelector('canvas').dataset.ready).toBe('true'))
-  window.dispatchEvent(new MouseEvent('pointermove', { clientX: 1100, clientY: 355 }))
-  browser.enter()
-  browser.frame(1100)
-  const first = browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]
-  browser.frame(4000)
-  const held = browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]
-  expect(first).toBeGreaterThan(0)
-  expect(first).toBeLessThan(1)
-  expect(held).toBeGreaterThan(first)
-  document.documentElement.dispatchEvent(new Event('pointerleave'))
-  browser.frame(4100)
-  expect(browser.gl.uniform2f.mock.calls.filter(([name]) => name === 'gaze').at(-1)[1]).toBeLessThan(held)
+it('holds a stopped pointer for three seconds then returns over one second', async () => {
+  const browser = await gazeBrowser()
+  movePointer(1100, 355)
+  advanceGaze(browser)
+  advanceGaze(browser, 1200, 174)
+  expect(latestGaze(browser)[0]).toBeGreaterThan(.95)
+  advanceGaze(browser, 3984, 20)
+  expect(latestGaze(browser)[0]).toBeGreaterThan(.3)
+  expect(latestGaze(browser)[0]).toBeLessThan(.5)
+  advanceGaze(browser, 4304, 44)
+  expect(Math.abs(latestGaze(browser)[0])).toBeLessThan(.06)
+  advanceGaze(browser, 5008, 45)
+  expect(Math.abs(latestGaze(browser)[0])).toBeLessThan(.01)
+  performance.now.mockReturnValue(5800)
+  movePointer(700, 355)
+  advanceGaze(browser, 5800, 6)
+  expect(latestGaze(browser)[0]).toBeLessThan(-.5)
+})
+
+it.each([
+  ['holding', 2440],
+  ['returning', 4328],
+])('immediately follows fresh movement while %s and restarts the full three-second hold', async (phase, restartAt) => {
+  const browser = await gazeBrowser()
+  movePointer(1100, 355)
+  advanceGaze(browser, 1000, (restartAt - 1000) / 16)
+  const before = latestGaze(browser)[0]
+  expect(before).toBeGreaterThan(phase === 'holding' ? .95 : .3)
+  performance.now.mockReturnValue(restartAt)
+  movePointer(700, 355)
+  browser.frame(restartAt + 16)
+  expect(latestGaze(browser)[0]).toBeLessThan(before)
+  advanceGaze(browser, restartAt + 16, 12)
+  expect(latestGaze(browser)[0]).toBeLessThan(-.5)
+  advanceGaze(browser, restartAt + 208, 174)
+  expect(latestGaze(browser)[0]).toBeLessThan(-.95)
+  advanceGaze(browser, restartAt + 2992, 20)
+  expect(latestGaze(browser)[0]).toBeLessThan(-.3)
+  expect(latestGaze(browser)[0]).toBeGreaterThan(-.5)
+  advanceGaze(browser, restartAt + 3312, 80)
+  expect(Math.abs(latestGaze(browser)[0])).toBeLessThan(.01)
+})
+
+it('keeps following while real mouse movements continue', async () => {
+  const browser = await gazeBrowser()
+  for (let i = 0; i < 12; i++) {
+    const now = 1000 + i * 80
+    performance.now.mockReturnValue(now)
+    movePointer(1100 + i, 355)
+    advanceGaze(browser, now, 5)
+  }
+  expect(latestGaze(browser)[0]).toBeGreaterThan(.9)
+})
+
+it('does not extend attention for pointer events at the same screen coordinates', async () => {
+  const browser = await gazeBrowser()
+  movePointer(1100, 355)
+  advanceGaze(browser)
+  for (let i = 0; i < 300; i++) {
+    const now = 1200 + i * 16
+    performance.now.mockReturnValue(now)
+    movePointer(1100, 355)
+    browser.frame(now)
+  }
+  expect(Math.abs(latestGaze(browser)[0])).toBeLessThan(.01)
 })
 
 it('keeps the eye opening neutral while following a mouse hovering over the face', async () => {
@@ -331,7 +379,7 @@ function advanceGaze(browser, start = 1000, count = 12) {
   for (let i = 1; i <= count; i++) browser.frame(start + i * 16)
 }
 
-it('recentres during a drag and resumes tracking after release', async () => {
+it('recentres during a drag and follows new movement after release', async () => {
   const browser = await gazeBrowser()
   movePointer(1100, 355)
   advanceGaze(browser)
@@ -344,21 +392,25 @@ it('recentres during a drag and resumes tracking after release', async () => {
   expect(Math.abs(latestGaze(browser)[0])).toBeLessThan(before * .05)
   window.dispatchEvent(new MouseEvent('pointerup'))
   advanceGaze(browser, 1520)
+  expect(Math.abs(latestGaze(browser)[0])).toBeLessThan(.05)
+  performance.now.mockReturnValue(1800)
+  movePointer(1101, 355)
+  advanceGaze(browser, 1800)
   expect(latestGaze(browser)[0]).toBeGreaterThan(.1)
 })
 
-it('recalculates a stationary mouse direction after scrolling or resizing the portrait', async () => {
+it('does not renew stationary mouse attention after scrolling or resizing the portrait', async () => {
   const browser = await gazeBrowser()
   movePointer(1100, 355)
   advanceGaze(browser)
   expect(latestGaze(browser)[0]).toBeGreaterThan(0)
   browser.portraitArea.left = 1200
   window.dispatchEvent(new Event('scroll'))
-  advanceGaze(browser, 1200, 20)
-  expect(latestGaze(browser)[0]).toBeLessThan(0)
+  advanceGaze(browser, 1200, 300)
+  expect(Math.abs(latestGaze(browser)[0])).toBeLessThan(.05)
 })
 
-it('resumes from forward gaze toward the last stationary mouse after becoming visible', async () => {
+it('waits for fresh movement after becoming visible', async () => {
   const browser = await gazeBrowser()
   movePointer(1100, 355)
   advanceGaze(browser)
@@ -366,10 +418,10 @@ it('resumes from forward gaze toward the last stationary mouse after becoming vi
   browser.leave()
   browser.enter()
   browser.frame(1016)
-  expect(latestGaze(browser)[0]).toBeGreaterThan(0)
-  expect(latestGaze(browser)[0]).toBeLessThan(before / 2)
+  expect(before).toBeGreaterThan(.5)
+  expect(latestGaze(browser)).toEqual([0, 0])
   advanceGaze(browser, 1016)
-  expect(latestGaze(browser)[0]).toBeGreaterThan(before * .9)
+  expect(latestGaze(browser)).toEqual([0, 0])
 })
 
 it('keeps mouse tracking and dragging with reduced motion while suppressing automatic blinks', async () => {
@@ -419,3 +471,79 @@ it.each(['eye-sclera', 'eye-aperture'])('keeps the original eyes when the %s lay
   expect(browser.gl.uniform1f).toHaveBeenCalledWith('gazeReady', 0)
   expect(browser.root.querySelector('canvas').hidden).toBe(false)
 })
+
+it('tracks a butterfly on touch screens, prioritises it over the mouse and releases it after greeting', async () => {
+ const browser = await gazeBrowser()
+ movePointer(1100,355,'touch')
+ const pose=detail=>browser.root.dispatchEvent(new CustomEvent('butterfly-pose',{detail}))
+ pose({point:{clientX:750,clientY:250},humming:0})
+ advanceGaze(browser)
+ expect(latestGaze(browser)[0]).toBeLessThan(-.3)
+ expect(latestGaze(browser)[1]).toBeLessThan(-.3)
+ advanceGaze(browser, 1400, 30)
+ expect(latestGaze(browser)[0]).toBeLessThan(-.3)
+ pose(null)
+ advanceGaze(browser,1900,30)
+ expect(Math.abs(latestGaze(browser)[0])).toBeLessThan(.02)
+})
+
+it('uses the joyful singing face and gives dragging priority over the butterfly', async () => {
+ const browser = await gazeBrowser()
+ await vi.waitFor(()=>expect(browser.root.querySelector('canvas').dataset.expressions).toBe('ready'))
+ const drag=vi.fn();browser.root.addEventListener('portrait-drag',drag)
+ browser.root.dispatchEvent(new CustomEvent('butterfly-pose',{detail:{point:null,humming:.7,singing:1}}))
+ advanceGaze(browser)
+ expect(browser.gl.uniform1f.mock.calls.filter(([name])=>name==='singing').at(-1)).toEqual(['singing',1])
+ expect(browser.gl.uniform1f.mock.calls.filter(([name])=>name==='expressionMix').at(-1)).toEqual(['expressionMix',0])
+ browser.root.querySelector('.portrait-stage').dispatchEvent(new MouseEvent('pointerdown',{bubbles:true,button:0,clientX:900,clientY:360}))
+ expect(drag).toHaveBeenCalledTimes(1)
+ advanceGaze(browser,1200,30)
+ expect(Math.abs(latestGaze(browser)[0])).toBeLessThan(.02)
+ expect(browser.gl.uniform1f.mock.calls.filter(([name])=>name==='singing').at(-1)).toEqual(['singing',0])
+})
+
+it.each([false,true])('restores the original mouth after the song and respects reduced motion (%s)',async reduced=>{
+ const browser=await gazeBrowser({reduced});
+ const pose=detail=>browser.root.dispatchEvent(new CustomEvent('butterfly-pose',{detail}));
+ pose({point:null,humming:.8,singing:1});advanceGaze(browser);
+ expect(browser.gl.uniform1f.mock.calls.filter(([name])=>name==='singing').at(-1)).toEqual(['singing',reduced?0:1]);
+ pose(null);advanceGaze(browser,1200);
+ expect(browser.gl.uniform1f.mock.calls.filter(([name])=>name==='singing').at(-1)).toEqual(['singing',0]);
+});
+
+it('animates one puckered texture with independent eye and cheek rhythm',async()=>{
+ const browser=await gazeBrowser();
+ await vi.waitFor(()=>expect(browser.root.querySelector('canvas').dataset.song).toBe('ready'));
+ browser.root.dispatchEvent(new CustomEvent('butterfly-pose',{detail:{point:null,singing:1,humming:.1,motion:{mouth:.1,eyes:.4,cheeks:.6}}}));
+ advanceGaze(browser);
+ expect(browser.gl.uniform1f.mock.calls.filter(([name])=>name==='singing').at(-1)).toEqual(['singing',1]);
+ expect(browser.gl.uniform1f.mock.calls.filter(([name])=>name==='expressionMix').at(-1)).toEqual(['expressionMix',0]);
+ expect(browser.gl.uniform3f.mock.calls.filter(([name])=>name==='songMotion').at(-1)).toEqual(['songMotion',.1,.4,.6]);
+ expect(browser.gl.uniform2f.mock.calls.filter(([name])=>name==='eyeHeights').at(-1)).toEqual(['eyeHeights',0,0]);
+ browser.root.dispatchEvent(new CustomEvent('butterfly-pose',{detail:{point:null,singing:1,humming:.9,motion:{mouth:.9,eyes:.8,cheeks:.7}}}));advanceGaze(browser,1200);
+ expect(browser.gl.uniform1f.mock.calls.filter(([name])=>name==='expressionMix').at(-1)).toEqual(['expressionMix',0]);
+ expect(browser.gl.uniform3f.mock.calls.filter(([name])=>name==='songMotion').at(-1)).toEqual(['songMotion',.9,.8,.7]);
+});
+it.each(['singing-pucker','singing-closed'])('keeps the original face if %s cannot load',async layerFails=>{
+ const browser=await gazeBrowser({layerFails});
+ await vi.waitFor(()=>expect(browser.root.querySelector('canvas').dataset.song).toBe('unavailable'));
+ browser.root.dispatchEvent(new CustomEvent('butterfly-pose',{detail:{point:null,singing:1,humming:.8}}));advanceGaze(browser);
+ expect(browser.gl.uniform1f.mock.calls.filter(([name])=>name==='singing').at(-1)).toEqual(['singing',0]);
+ expect(browser.root.querySelector('canvas').hidden).toBe(false);
+});
+
+it('clears all three facial motions when the song ends',async()=>{
+ const browser=await gazeBrowser();await vi.waitFor(()=>expect(browser.root.querySelector('canvas').dataset.song).toBe('ready'));
+ browser.root.dispatchEvent(new CustomEvent('butterfly-pose',{detail:{point:null,singing:1,motion:{mouth:.8,eyes:.5,cheeks:.7}}}));advanceGaze(browser);
+ expect(browser.gl.uniform3f.mock.calls.filter(([name])=>name==='songMotion').at(-1)).toEqual(['songMotion',.8,.5,.7]);
+ browser.root.dispatchEvent(new CustomEvent('butterfly-pose',{detail:null}));advanceGaze(browser,1200);
+ expect(browser.gl.uniform3f.mock.calls.filter(([name])=>name==='songMotion').at(-1)).toEqual(['songMotion',0,0,0]);
+});
+
+it('passes separate lip, eye and cheek recovery to the renderer and clears it at rest',async()=>{
+ const browser=await gazeBrowser();await vi.waitFor(()=>expect(browser.root.querySelector('canvas').dataset.song).toBe('ready'));
+ browser.root.dispatchEvent(new CustomEvent('butterfly-pose',{detail:{point:null,singing:.8,settle:{mouth:1,rest:.25,eyes:.4,cheeks:.2}}}));advanceGaze(browser);
+ expect(browser.gl.uniform4f.mock.calls.filter(([name])=>name==='songRelax').at(-1)).toEqual(['songRelax',1,.25,.4,.2]);
+ browser.root.dispatchEvent(new CustomEvent('butterfly-pose',{detail:null}));advanceGaze(browser,1200);
+ expect(browser.gl.uniform4f.mock.calls.filter(([name])=>name==='songRelax').at(-1)).toEqual(['songRelax',0,0,0,0]);
+});

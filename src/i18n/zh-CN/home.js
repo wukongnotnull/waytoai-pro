@@ -15,6 +15,7 @@ export const home = {
   ],
   hero: {
     portrait: {
+      butterfly: '标题上的蝴蝶',
       title: "悟空的互动头像，可以拖拽脸部，眼睛会跟随鼠标",
       fallback: "悟空的肖像",
       pulling: "轻一点，我有点弹性！",
@@ -25,7 +26,7 @@ export const home = {
       ouch: "轻一点，脸被你拉长啦！",
       dizzy: "略略略，晕乎乎～",
     },
-    titleHtml: '你好，我是<br><span class="text-gradient">悟空非空也</span>',
+    titleHtml: '你<span data-butterfly-anchor>好</span>，我是<br><span class="text-gradient">悟空非空也</span>',
     introEmphasis: 'AI之道创始人',
     paragraphs: [
       '我是AI之道创始人，也是一名 AI 实践者、独立开发者 。喜欢探索新技术，更关心它们能解决什么实际问题。',
