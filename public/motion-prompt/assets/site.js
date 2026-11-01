@@ -88,6 +88,8 @@
   var detail = { canvas: $('#d-canvas'), ctx: null, scale: 1, dirty: false, el: null, broken: false, u: 0 };
   var STILL = 0.4; // paused views show this fraction of the loop, where most moves have something on screen
   var clock = 0, lastNow = 0;
+  if (window.MP_SCENE) window.MP_SCENE.ready.then(function () { markDirty(); });
+  if (window.MP_CHARACTER) window.MP_CHARACTER.ready.then(function () { markDirty(); });
 
   function paint(ctx, el, u, scale) {
     var reg = MP.packs[el.pack];
@@ -221,7 +223,7 @@
   }
 
   function chip(label, pressed, small, onClick) {
-    var b = h('button', { type: 'button', class: 'chip', 'aria-pressed': pressed ? 'true' : 'false', text: label });
+    var b = h('button', { type: 'button', class: 'chip', 'aria-pressed': pressed ? 'true' : 'false' }, [h('span', { class: 'chip-label', text: label })]);
     if (small) b.appendChild(h('small', { text: small }));
     b.addEventListener('click', onClick);
     return b;
@@ -249,15 +251,6 @@
       pathChip(host, t('allIn'), prefix, state.path.length === prefix.length, '');
       children.forEach(function (node) { pathChip(host, label(node), prefix.concat(node.slug), state.path[index + 1] === node.slug, ''); });
     });
-    var breadcrumb = $('#category-path'); breadcrumb.textContent = ''; breadcrumb.hidden = !nodes.length;
-    breadcrumb.setAttribute('aria-label', t('categoryPath'));
-    if (nodes.length) {
-      pathChip(breadcrumb, t('all'), [], false, '');
-      nodes.forEach(function (node, i) {
-        breadcrumb.appendChild(h('span', { text: ' / ', 'aria-hidden': 'true' }));
-        pathChip(breadcrumb, label(node), state.path.slice(0, i + 1), i === nodes.length - 1, '');
-      });
-    }
     if (active) $$('[data-filter-key]').some(function (b) { if (b.getAttribute('data-filter-key') !== active) return false; b.focus({ preventScroll: true }); return true; });
   }
   function saveFilters(replace) {

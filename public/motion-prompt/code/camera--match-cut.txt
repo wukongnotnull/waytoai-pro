@@ -1,3 +1,7 @@
+// Anime scene: load /motion-prompt/assets/scene.js and await MP_SCENE.ready.
+// Sky image: /motion-prompt/scenes/anime-sky.webp. Buildings and upright trees are drawn by the scene helper. Frame: 640x360 (16:9).
+// Site character layer: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Transparent six-view asset: /motion-prompt/characters/young-man-six-views.webp (owner-supplied, separate from code MIT).
 // Motion Prompt — Match cut · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#camera--match-cut
 //
 // Match cut / マッチカット
@@ -12,7 +16,7 @@
 //   - Top-right readout shows "SHOT 1" → "SHOT 2"; at 4.7 s it cuts straight back to SHOT 1
 // When to use it: To link two scenes far apart in time or place through a shared shape or motion.
 // Tags: match cut, graphic match, shape match, cut, transition, edit
-// Size: 539x208 px · Cycle: 9.4 s
+// Size: 640x360 px · Cycle: 9.4 s
 // Needs: kit camera -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/camera.js
 // Live demo: https://waytoai.cn/motion-prompt#camera--match-cut
 //

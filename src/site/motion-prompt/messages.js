@@ -125,9 +125,4 @@ export const messages = {
 }
 
 // Dedicated gallery taxonomy controls.
-const taxonomyMessages = {
-  'zh-CN': { categoryPath:'分类路径', },
-  'zh-TW': { categoryPath:'分類路徑', },
-  en: { categoryPath:'Category path', }
-}
-for (const locale of Object.keys(taxonomyMessages)) Object.assign(messages[locale], taxonomyMessages[locale], {packFilterLabel: locale==='en'?'Filter by object or scenario':locale==='zh-TW'?'依使用對象與場景篩選':'按使用对象与场景筛选'})
+for (const locale of ['zh-CN', 'zh-TW', 'en']) messages[locale].packFilterLabel = locale==='en'?'Filter by object or scenario':locale==='zh-TW'?'依使用對象與場景篩選':'按使用对象与场景筛选'

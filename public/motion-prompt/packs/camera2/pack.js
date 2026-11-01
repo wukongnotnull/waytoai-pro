@@ -3,7 +3,7 @@ MotionPrompt.pack('camera2', function () {
   // @kit
   // カメラワーク＆切り替え 第2弾 24（カード 539x208）。各コマは時間 u の純関数。第1弾（camera）と同じ3Dの世界・ファインダー・色。
   // 1つの動きは CYC=4.7秒。切り替え（19・20）は A→B の次に B→A と戻るので、パックの周期は CYC×2=9.4秒。
-  const CW = 539, CH = 208, FPS = 30;
+  const CW = 640, CH = 360, FPS = 30;
   const HOLD = 9.4, CYC = HOLD / 2;
   const C = {
     bg: '#F4F3F0', card: '#FFFFFF', border: '#E3E1DC', ink: '#1E1E21', sub: '#8E8E93', faint: '#C9C9CC',
@@ -30,7 +30,7 @@ MotionPrompt.pack('camera2', function () {
 
   // ============================== 3D SCENE ==============================
   // 世界座標: Y上・カメラは +Z を向く（yaw=0）。単位はメートル。焦点距離 f はピクセル。
-  const F0 = 330;  // = 24mm 表示
+  const F0 = 440;  // = 24mm 表示
   const mm = f => Math.round(f / F0 * 24) + 'mm';
   function cam(o) { return Object.assign({ x: 0, y: 1.5, z: 0, yaw: 0, pitch: 0, roll: 0, f: F0 }, o); }
   function proj(c, X, Y, Z) {
@@ -59,6 +59,7 @@ MotionPrompt.pack('camera2', function () {
     ctx.save(); ctx.translate(p.x, p.y); ctx.scale(p.s, -p.s); fn(ctx, p.s); ctx.restore();
   }
   function person(ctx, s, o = {}) {
+    if (window.MP_CHARACTER && window.MP_CHARACTER.draw(ctx, s, o)) return true;
     const col = o.col || C.blue, walk = o.walk || 0, face = o.face;
     ctx.fillStyle = col;
     const sw = Math.sin(walk) * 0.42;
@@ -72,11 +73,13 @@ MotionPrompt.pack('camera2', function () {
       ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(Math.sin(face) * -0.09, 1.65, 0.035, 0, 7); ctx.fill();
     }
   }
-  function tree(ctx, s, h = 4, col = C.g2) {
+  function tree(ctx, s, h = 4, col = C.g2, variant = 0) {
+    if (window.MP_SCENE) return window.MP_SCENE.tree(ctx, s, h, variant);
     ctx.fillStyle = C.g3; ctx.fillRect(-0.09 * h / 4, 0, 0.18 * h / 4, h * 0.55);
     ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, h * 0.68, h * 0.3, 0, 7); ctx.fill();
   }
-  function building(ctx, s, w, h, col = C.g1) {
+  function building(ctx, s, w, h, col = C.g1, variant = 0) {
+    if (window.MP_SCENE) return window.MP_SCENE.building(ctx, s, w, h, variant);
     ctx.fillStyle = col; ctx.fillRect(-w / 2, 0, w, h);
     ctx.strokeStyle = C.g3; ctx.lineWidth = 1.4 / s; ctx.strokeRect(-w / 2, 0, w, h);
     ctx.fillStyle = C.g2;
@@ -87,12 +90,14 @@ MotionPrompt.pack('camera2', function () {
   // scene presets
   const MTN_FAR = [[-420, 0], [-300, 22], [-230, 8], [-150, 30], [-80, 12], [-20, 34], [50, 14], [120, 28], [190, 6], [260, 26], [340, 10], [420, 0]];
   const MTN_NEAR = [[-260, 0], [-190, 12], [-140, 4], [-70, 18], [-20, 6], [30, 15], [95, 3], [160, 16], [230, 5], [300, 0]];
-  const BLD = [[-17, 4, 9], [-12, 3.2, 13], [-8, 2.6, 7], [11, 3.4, 11], [15.5, 4, 8], [20, 3, 15], [-24, 3.5, 10], [26, 4, 7]];
-  const CITY = [[-9, 3.4, 12], [-5.5, 3, 18], [-2, 3.6, 9], [1.8, 3, 22], [5.4, 3.6, 14], [9, 3, 10], [-13, 3.4, 15], [12.8, 3.6, 19]];
+  const BLD = [[-21,3.6,6.8,42],[-14,3.6,6.8,42],[-7,3.6,6.8,42],[7,3.6,6.8,42],[14,3.6,6.8,42],[21,3.6,6.8,42],[-21,3.6,6.8,66],[-14,3.6,6.8,66],[-7,3.6,6.8,66],[7,3.6,6.8,66],[14,3.6,6.8,66],[21,3.6,6.8,66]];
+  const CITY = BLD;
 
   function world(ctx, w, h, c, o = {}) {
     ctx.save();
     ctx.translate(w / 2, h / 2); ctx.rotate(c.roll || 0);
+    const animeScene = window.MP_SCENE;
+    if (animeScene) animeScene.backdrop(ctx, w, h, c, o, proj);
     const blurBg = o.blurBg || 0, blurFg = o.blurFg || 0;
     const setBlur = b => { ctx.filter = b > 0.05 ? `blur(${b.toFixed(2)}px)` : 'none'; };
     // sky tint
@@ -100,16 +105,16 @@ MotionPrompt.pack('camera2', function () {
     setBlur(blurBg);
     // sun / moon
     const sun = o.sun === undefined ? [30, 30, 170] : o.sun;
-    if (sun) { const p = proj(c, ...sun); if (p.z > NEAR) { ctx.fillStyle = o.sunCol || C.blueL; ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0, 5.5 * p.s * (o.sunScale || 1)), 0, 7); ctx.fill(); } }
-    if (o.clouds) o.clouds.forEach(([X, Y, Z, r]) => { const p = proj(c, X, Y, Z); if (p.z < NEAR) return; ctx.fillStyle = C.g1; ctx.beginPath(); ctx.ellipse(p.x, p.y, r * 2.2 * p.s, r * p.s, 0, 0, 7); ctx.ellipse(p.x + r * 1.2 * p.s, p.y + r * .2 * p.s, r * 1.4 * p.s, r * .8 * p.s, 0, 0, 7); ctx.fill(); });
+    if (sun && !animeScene) { const p = proj(c, ...sun); if (p.z > NEAR) { ctx.fillStyle = o.sunCol || C.blueL; ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0, 5.5 * p.s * (o.sunScale || 1)), 0, 7); ctx.fill(); } }
+    if (o.clouds && !animeScene) o.clouds.forEach(([X, Y, Z, r]) => { const p = proj(c, X, Y, Z); if (p.z < NEAR) return; ctx.fillStyle = C.g1; ctx.beginPath(); ctx.ellipse(p.x, p.y, r * 2.2 * p.s, r * p.s, 0, 0, 7); ctx.ellipse(p.x + r * 1.2 * p.s, p.y + r * .2 * p.s, r * 1.4 * p.s, r * .8 * p.s, 0, 0, 7); ctx.fill(); });
     // mountains (far planes)
-    if (o.mountains !== false) {
+    if (o.mountains !== false && !animeScene) {
       const off = o.mtnZ || 0;
       ctx.fillStyle = C.blueXL; poly(ctx, c, [...MTN_FAR.map(([x, y]) => [x, y, 175 + off])]); ctx.fill();
       ctx.fillStyle = C.blueL; poly(ctx, c, [...MTN_NEAR.map(([x, y]) => [x, y, 120 + off])]); ctx.fill();
     }
     // ground + grid
-    if (o.grid !== false) {
+    if (o.grid !== false && !animeScene) {
       ctx.save(); setBlur(blurBg * 0.6);
       ctx.strokeStyle = C.grid; ctx.lineWidth = 1.3; ctx.beginPath();
       const z0 = Math.floor(c.z / 2) * 2, xs = o.gridX || 40;
@@ -123,12 +128,12 @@ MotionPrompt.pack('camera2', function () {
     // sprites sorted by depth
     const list = [];
     const add = (X, Y, Z, fn, fg) => list.push({ z: camZ(c, X, Y, Z), X, Y, Z, fn, fg });
-    if (o.buildings !== false) (o.city ? CITY.map(([x, bw, bh]) => [x, bw, bh, 30]) : BLD.map(([x, bw, bh]) => [x, bw, bh, 48])).forEach(([x, bw, bh, z]) => add(x, 0, z, (k, s) => building(k, s, bw, bh)));
-    if (o.trees !== false) [[-7, 22], [6.5, 19], [9.5, 24], [-11, 26], [3, 30]].forEach(([x, z]) => add(x, 0, z, (k, s) => tree(k, s, 4)));
+    if (o.buildings !== false) (o.city ? CITY : BLD).forEach(([x, bw, bh, z], i) => add(x, 0, z, (k, s) => building(k, s, bw, bh, C.g1, i)));
+    if (o.trees !== false) [[-12, 24], [-8, 24], [-4, 24], [4, 24], [8, 24], [12, 24]].forEach(([x, z], i) => add(x, 0, z, (k, s) => tree(k, s, 2.8, C.g2, i)));
     if (o.tower) add(o.tower[0], 0, o.tower[1], (k, s) => { building(k, s, 6, 9.5, C.g1); k.fillStyle = C.g4; k.fillRect(-0.08, 9.5, 0.16, 2.2); k.fillStyle = C.blue; k.beginPath(); k.arc(0, 11.8, 0.3, 0, 7); k.fill(); });
-    if (o.ring) for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; add(o.ring[0] + Math.sin(a) * o.ring[2], 0, o.ring[1] + Math.cos(a) * o.ring[2], (k, s) => tree(k, s, 3.2, i % 3 ? C.g2 : C.blueXL)); }
+    if (o.ring) for (let i = 0; i < 6; i++) { add(o.ring[0] + (i - 2.5) * 4, 0, o.ring[1] + 15, (k, s) => tree(k, s, 2.8, C.g2, i)); }
     if (o.extra) o.extra.forEach(e => add(e[0], e[1], e[2], e[3], e[4]));
-    if (o.person) { const pp = o.person; add(pp.x || 0, pp.y || 0, pp.z === undefined ? 8 : pp.z, (k, s) => person(k, s, pp), pp.fg); }
+    if (o.person) { const pp = o.person, px = pp.x || 0, pz = pp.z === undefined ? 8 : pp.z; const viewAngle = pp.face === undefined ? Math.atan2(c.x - px, pz - c.z) - (pp.heading || 0) : pp.face; add(px, pp.y || 0, pz, (k, s) => person(k, s, Object.assign({}, pp, { viewAngle })), pp.fg); }
     if (o.fg) o.fg.forEach(([X, Z, kind]) => add(X, 0, Z, (k, s) => kind === 'rock' ? (k.fillStyle = C.g3, k.beginPath(), k.ellipse(0, 0.1, 0.55, 0.38, 0, 0, 7), k.fill()) : post(k, s), true));
     list.sort((a, b) => b.z - a.z);
     for (const it of list) { setBlur(it.fg ? blurFg : blurBg); sprite(ctx, c, it.X, it.Y, it.Z, it.fn); }
@@ -277,7 +282,7 @@ MotionPrompt.pack('camera2', function () {
   CELLS[5] = shot(camCell((k, w, h, p) => {
     const path = s => [1.8 * Math.sin(s * 2.2), 4 + s * 9];
     const [px, pz] = path(p), [cx, cz] = path(p - 0.4);
-    world(k, w, h, cam({ x: cx, z: cz, y: 1.5, yaw: Math.atan2(px - cx, pz - cz) }), { person: { x: px, z: pz, walk: p * 30 }, fg: [[-2.4, 7], [2.6, 9.5, 'rock'], [-1.5, 12]] });
+    world(k, w, h, cam({ x: cx, z: cz, y: 1.5, yaw: Math.atan2(px - cx, pz - cz) }), { person: { x: px, z: pz, walk: p * 30, heading: Math.PI }, fg: [[-2.4, 7], [2.6, 9.5, 'rock'], [-1.5, 12]] });
   }, p => `FOLLOW ${Math.hypot(1.8 * Math.sin(p * 2.2) - 1.8 * Math.sin((p - 0.4) * 2.2), 3.6).toFixed(1)}m`, 0.3, 4.2));
 
   // @element 07
@@ -391,7 +396,7 @@ MotionPrompt.pack('camera2', function () {
     world(k, w, h, cam({ f, x: -0.06, y: 1.66 }), {
       blurBg: 3, trees: true,
       extra: [[0, 0, 1.3, (kk) => {   // 目のある顔
-        person(kk, 1);
+        if (person(kk, 1)) return;
         [[-0.06, 1.66], [0.06, 1.66]].forEach(([x, y]) => { kk.fillStyle = '#fff'; kk.beginPath(); kk.ellipse(x, y, 0.045, 0.028, 0, 0, 7); kk.fill(); kk.fillStyle = C.ink; kk.beginPath(); kk.arc(x + 0.008, y, 0.016, 0, 7); kk.fill(); kk.fillStyle = '#fff'; kk.beginPath(); kk.arc(x + 0.014, y + 0.007, 0.005, 0, 7); kk.fill(); kk.strokeStyle = '#fff'; kk.lineWidth = 0.012; kk.beginPath(); kk.arc(x, y + 0.02, 0.05, Math.PI * 1.15, Math.PI * 1.85); kk.stroke(); });
       }]]
     });

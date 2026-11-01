@@ -1,3 +1,7 @@
+// Anime scene: load /motion-prompt/assets/scene.js and await MP_SCENE.ready.
+// Sky image: /motion-prompt/scenes/anime-sky.webp. Buildings and upright trees are drawn by the scene helper. Frame: 640x360 (16:9).
+// Site character layer: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Transparent six-view asset: /motion-prompt/characters/young-man-six-views.webp (owner-supplied, separate from code MIT).
 // Motion Prompt — Cross-cutting · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#camera2--cross-cutting
 //
 // Cross-cutting / クロスカッティング
@@ -12,7 +16,7 @@
 //   - Top-right readout shows "SCENE A" / "SCENE B"
 // When to use it: To build tension between things happening at once, such as a chase or a rescue.
 // Tags: cross-cutting, parallel editing, intercut, parallel action, chase, edit
-// Size: 539x208 px · Cycle: 9.4 s
+// Size: 640x360 px · Cycle: 9.4 s
 // Needs: kit camera2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/camera2.js
 // Live demo: https://waytoai.cn/motion-prompt#camera2--cross-cutting
 //

@@ -23,10 +23,11 @@ export default `
           </button>
         </div>
         <div class="chips" id="packs" role="group" aria-label="パックで絞り込む" data-t-attr="aria-label:packFilterLabel"></div>
-        <div class="chips chips-sub" id="cats" role="group" aria-label="カテゴリで絞り込む" data-t-attr="aria-label:catFilterLabel" hidden></div>
-        <div class="chips chips-sub" id="subcats" role="group" hidden></div>
-        <nav id="category-path" class="category-path" aria-label="Category path"></nav>
-        <p class="count" id="count" role="status" aria-live="polite"></p>
+        <div class="filter-meta">
+          <div class="chips chips-sub" id="cats" role="group" aria-label="カテゴリで絞り込む" data-t-attr="aria-label:catFilterLabel" hidden></div>
+          <div class="chips chips-sub" id="subcats" role="group" hidden></div>
+          <p class="count" id="count" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </div>
     <div class="wrap">

@@ -1,3 +1,7 @@
+// Anime scene: load /motion-prompt/assets/scene.js and await MP_SCENE.ready.
+// Sky image: /motion-prompt/scenes/anime-sky.webp. Buildings and upright trees are drawn by the scene helper. Frame: 640x360 (16:9).
+// Site character layer: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Transparent six-view asset: /motion-prompt/characters/young-man-six-views.webp (owner-supplied, separate from code MIT).
 // Motion Prompt — Dolly zoom (Vertigo) · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#camera--dolly-zoom-vertigo
 //
 // Dolly zoom (Vertigo) / ドリーズーム
@@ -12,7 +16,7 @@
 //   - Return: hold 3.4–4.2 s, then cross-fade back to the start over the last 0.5 s (one pass = 4.7 s)
 // When to use it: For a moment of realisation, or to show unease or shock visually.
 // Tags: dolly zoom, vertigo, zolly, push pull, background stretch, unease, camera move
-// Size: 539x208 px · Cycle: 9.4 s
+// Size: 640x360 px · Cycle: 9.4 s
 // Needs: kit camera -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/camera.js
 // Live demo: https://waytoai.cn/motion-prompt#camera--dolly-zoom-vertigo
 //

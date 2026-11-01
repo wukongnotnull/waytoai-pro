@@ -1,3 +1,7 @@
+// Anime scene: load /motion-prompt/assets/scene.js and await MP_SCENE.ready.
+// Sky image: /motion-prompt/scenes/anime-sky.webp. Buildings and upright trees are drawn by the scene helper. Frame: 640x360 (16:9).
+// Site character layer: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Transparent six-view asset: /motion-prompt/characters/young-man-six-views.webp (owner-supplied, separate from code MIT).
 // Motion Prompt — Extreme close-up · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#camera2--extreme-close-up
 //
 // Extreme close-up / エクストリームクローズアップ
@@ -11,7 +15,7 @@
 //   - Return: hold 3.4–4.2 s, then cross-fade back to the start over the last 0.5 s; top-right readout shows the focal length and the abbreviation (44mm CU → 148mm ECU)
 // When to use it: For the emotional peak, or to make the viewer notice one small detail.
 // Tags: extreme close-up, ecu, close-up, eye, detail, macro, framing
-// Size: 539x208 px · Cycle: 9.4 s
+// Size: 640x360 px · Cycle: 9.4 s
 // Needs: kit camera2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/camera2.js
 // Live demo: https://waytoai.cn/motion-prompt#camera2--extreme-close-up
 //
@@ -25,7 +29,7 @@ CELLS[15] = shot(camCell((k, w, h, p) => {
   world(k, w, h, cam({ f, x: -0.06, y: 1.66 }), {
     blurBg: 3, trees: true,
     extra: [[0, 0, 1.3, (kk) => {   // 目のある顔
-      person(kk, 1);
+      if (person(kk, 1)) return;
       [[-0.06, 1.66], [0.06, 1.66]].forEach(([x, y]) => { kk.fillStyle = '#fff'; kk.beginPath(); kk.ellipse(x, y, 0.045, 0.028, 0, 0, 7); kk.fill(); kk.fillStyle = C.ink; kk.beginPath(); kk.arc(x + 0.008, y, 0.016, 0, 7); kk.fill(); kk.fillStyle = '#fff'; kk.beginPath(); kk.arc(x + 0.014, y + 0.007, 0.005, 0, 7); kk.fill(); kk.strokeStyle = '#fff'; kk.lineWidth = 0.012; kk.beginPath(); kk.arc(x, y + 0.02, 0.05, Math.PI * 1.15, Math.PI * 1.85); kk.stroke(); });
     }]]
   });
