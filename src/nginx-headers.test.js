@@ -185,7 +185,7 @@ describe('nginx security headers on location / and /assets/', () => {
     for (const headers of [htmlHeaders, assetHeaders]) {
       const csp = parseCsp(headers['Content-Security-Policy'] ?? '')
       for (const [name, value] of Object.entries(CSP_DIRECTIVES)) {
-        expect(csp[name], name).toBe(value)
+        expect(csp[name], name).toBe(name === 'frame-src' && headers === htmlHeaders ? '$motion_prompt_frames' : value)
       }
       expect(csp['default-src']).toBeUndefined()
       expect(csp['script-src']).toBeUndefined()

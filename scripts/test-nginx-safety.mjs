@@ -41,10 +41,12 @@ const publicPaths = ['index.html', 'en/index.html', 'zh-TW/index.html', 'assets/
 for (const path of publicPaths) put(`public/${path}`)
 put('public/404.html', 'not found')
 put('acme/.well-known/acme-challenge/test-token', 'challenge')
+const frameMap = source.match(/map \$request_uri \$motion_prompt_frames\s*\{[\s\S]*?\}/)?.[0] || ''
 const config = join(root, 'nginx.conf')
 writeFileSync(config, `pid "${root}/nginx.pid";\nerror_log stderr;\nevents {}\nhttp {
 access_log off;
 map $sent_http_content_type $cache_control { default ""; }
+${frameMap}
 ${server}
 }`)
 let child

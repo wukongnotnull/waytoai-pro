@@ -385,3 +385,7 @@ npm run smoke:deploy   # 本机跑，确认 vhost 没被动过
 5. 首次登录改掉默认 `admin` / `umami` 密码；创建网站 `https://waytoai.cn`；关闭公开分享。
 6. 按 README 的 IP 清单确认报表不存原始 IP，再把 Website ID 写入 GitHub Actions 变量 `PUBLIC_UMAMI_WEBSITE_ID`，重新部署站点。
 7. 验收：未登录看不到报表；真实访问 `waytoai.cn` 后仪表盘有 PV；`curl -sI https://waytoai.cn` 的 CSP 含 `analytics.waytoai.cn`。
+
+## Motion Prompt 专用预览
+
+Motion Prompt三语HTML页使用`$motion_prompt_frames`映射，仅允许嵌入`https://waytoai.cn/motion-prompt/lucian/previews/`目录。其他页面及资源仍为`frame-src 'none'`。该功能发布需按§1.1安装权威Nginx配置，再验证三语页面的响应头；iframe限制并未扩大至全站。
