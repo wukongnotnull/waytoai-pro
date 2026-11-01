@@ -59,7 +59,7 @@ export const home = {
   ],
   techItems: ['AGI', 'LLM', 'Agents', 'AI Coding', 'AI Education', 'Custom AI'],
   services: {
-    title: 'Our Services',
+    title: 'My Services',
     subtitle: 'End-to-end AI solutions',
     items: [
       {

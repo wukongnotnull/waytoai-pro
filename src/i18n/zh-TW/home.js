@@ -59,7 +59,7 @@ export const home = {
   ],
   techItems: ['AGI', 'LLM', '智慧體', 'AI程式設計', 'AI教學', 'AI定製'],
   services: {
-    title: '我們的服務',
+    title: '我的服務',
     subtitle: '全方位AI解決方案',
     items: [
       {
