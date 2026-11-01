@@ -4,7 +4,7 @@
 
 固定版本：`7819d3879eb7d5a1475c11c001bedffb5cab64af`（MIT，© 2026 Shohei Ohtaki）。完整许可证：`public/motion-prompt/LICENSE.txt`。
 
-- `template.js`、`public/motion-prompt/assets/site.{js,css}` 基于上游，调整了本站导航、文字、路径与主题；保留原有画廊的搜索、筛选、详情、单项复制、键盘和动画管理逻辑。
+- `template.js`、`public/motion-prompt/assets/site.js` 基于上游，调整了本站导航、文字与路径；保留搜索、筛选、详情、单项复制与键盘逻辑。
 - `catalog.js`、`runtime.js`、`packs/*/pack.js` 与 `api/v1` 从该版本复制；无远程运行时资源。
 - `messages.js` 是本站三语界面文案。`adapter.js` 为目录增加本站 locale 别名并生成本地引用的提示词；原始技术规格保持英文。
 - 页面由本站 registry/ProductLayout 渲染。不会使用上游本机 agent callback；通过复制提示词交给 AI。
@@ -41,3 +41,13 @@ Readable filter state uses `category=text/headlines`, `motion=bounce,fade`, `tri
 ### Simplified filtering
 
 The technique/trigger checkbox panel was removed at the user's request. Only category, search and legacy source scope filter results. Old `motion` / `trigger` parameters are ignored and removed; taxonomy annotation metadata remains available to search and details. This supersedes the earlier facet interaction description above.
+
+## Rendering and visual ownership
+
+- `assets/playback.js` owns the animation request lifecycle, independently of the DOM. It coalesces invalidations, cancels hidden-page work and resets elapsed time after idle/background periods.
+- `assets/site.js` owns gallery/detail state, visibility, drawing, resource loading and history. `syncPreviews()` synchronizes both Canvas scheduling and sandboxed DOM previews. Canvas animation continues only for visible, unfiltered, ready samples; resource/font readiness and detail resizing explicitly invalidate paused drawings.
+- `assets/lucian.js` remains responsible for iframe mounting and playback messages. DOM-only views do not keep the parent Canvas loop running.
+- `src/styles/ds/skins/motion-prompt-landing.css` is the only gallery skin. It uses the site's design tokens, contains page-scoped selectors and does not import vendor resets. Keep preview frames at 16:9 with square corners; use site corner tokens only for controls and the detail dialog. Do not add upstream CSS as an override layer.
+- Language is owned by the localized route and shared product header; the controller does not maintain a second local-storage language/theme state.
+
+Run `npx vitest run src/site/motion-prompt` for drawing, localization, catalog, navigation and scheduling regressions; then `npm test`, `npm run build` and `node scripts/assert-i18n-dist.mjs`. Visually inspect desktop/mobile, a Canvas detail, a DOM detail, playback and sticky navigation after changing the skin.

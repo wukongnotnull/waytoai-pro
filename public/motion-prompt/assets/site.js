@@ -13,12 +13,7 @@
   var I18N = JSON.parse(document.getElementById("mp-messages").textContent);
 
   // ------------------------------------------------------------------ state
-  var store = {
-    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode etc. */ } },
-  };
   var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
   var state = {
     lang: root.lang,
     path: [], sources: [], q: '',
@@ -87,7 +82,24 @@
   var tiles = [];        // { el, a, canvas, ctx, visible, dirty, offset, broken }
   var detail = { canvas: $('#d-canvas'), ctx: null, scale: 1, dirty: false, el: null, broken: false, u: 0 };
   var STILL = 0.4; // paused views show this fraction of the loop, where most moves have something on screen
-  var clock = 0, lastNow = 0;
+  var clock = 0;
+  var playback = window.MP_PLAYBACK.create({
+    request: function (fn) { return requestAnimationFrame(fn); },
+    cancel: function (id) { cancelAnimationFrame(id); },
+    isVisible: function () { return !document.hidden; },
+    shouldAnimate: function () {
+      if (!state.playing) return false;
+      if (state.open) return drawableDetail();
+      return tiles.some(drawableTile);
+    },
+    draw: frame,
+  });
+  function drawableTile(tl) {
+    return tl.el.renderer !== 'dom' && tl.visible && !tl.box.hidden && !tl.broken && ready[tl.el.pack] === 'ok';
+  }
+  function drawableDetail() {
+    return detail.el && detail.el.renderer !== 'dom' && !detail.broken && ready[detail.el.pack] === 'ok';
+  }
   if (window.MP_SCENE) window.MP_SCENE.ready.then(function () { markDirty(); });
   if (window.MP_CHARACTER) window.MP_CHARACTER.ready.then(function () { markDirty(); });
   // Localized glyph subsets may finish loading after a paused preview was painted.
@@ -118,15 +130,13 @@
   function markDirty(pack) {
     tiles.forEach(function (tl) { if (!pack || tl.el.pack === pack) tl.dirty = true; });
     detail.dirty = true;
+    playback.invalidate();
   }
-  function frame(now) {
-    requestAnimationFrame(frame);
-    var dt = lastNow ? Math.min((now - lastNow) / 1000, 0.1) : 0;
-    lastNow = now;
+  function frame(dt) {
     if (state.playing) clock += dt;
     if (state.open) { // the gallery is covered: draw only the detail view
       var el = detail.el;
-      if (el && !detail.broken && ready[el.pack] === 'ok' && (state.playing || detail.dirty)) {
+      if (drawableDetail() && (state.playing || detail.dirty)) {
         detail.dirty = false;
         if (state.playing) detail.u = (detail.u + dt) % el.cycle;
         if (!paint(detail.ctx, el, detail.u, detail.scale)) detail.broken = true;
@@ -135,7 +145,7 @@
     }
     for (var i = 0; i < tiles.length; i++) {
       var tl = tiles[i];
-      if (!tl.visible || tl.broken || ready[tl.el.pack] !== 'ok') continue;
+      if (!drawableTile(tl)) continue;
       if (!state.playing && !tl.dirty) continue;
       tl.dirty = false;
       if (!paint(tl.ctx, tl.el, timeFor(tl.el, tl.offset), 1)) breakTile(tl);
@@ -148,10 +158,11 @@
       tl.visible = en.isIntersecting;
       if (tl.visible) tl.dirty = true;
     });
-    syncDomPreviews();
+    syncPreviews();
   }, { rootMargin: '120px 0px' }) : null;
 
-  function syncDomPreviews() {
+  function syncPreviews() {
+    playback.sync();
     if (!window.MP_DOM) return;
     tiles.forEach(function (tl) {
       if (tl.el.renderer !== 'dom') return;
@@ -162,7 +173,7 @@
       window.MP_DOM.update(stage, detail.el, true, state.playing && !document.hidden, true);
     } else window.MP_DOM.clear(stage);
   }
-  document.addEventListener('visibilitychange', syncDomPreviews);
+  document.addEventListener('visibilitychange', syncPreviews);
 
   // ------------------------------------------------------------------ gallery
   var grid = $('#grid');
@@ -220,7 +231,7 @@
     });
     $$('.pack', grid).forEach(function (sec) { sec.hidden = !$('.tile-box:not([hidden])', sec); });
     $('#empty').hidden = shown.length > 0;
-    syncDomPreviews();
+    syncPreviews();
     $('#count').textContent = shown.length === CAT.count ? t('count', { n: CAT.count }) : t('countOf', { n: shown.length, total: CAT.count });
   }
 
@@ -323,9 +334,10 @@
       detail.canvas.width = el.width * scale; detail.canvas.height = el.height * scale;
     }
     detail.scale = scale; detail.dirty = true;
+    playback.invalidate();
   }
   function fillDetail(el) {
-    var p = groupBy[el.group], nm = names(el), lang = state.lang;
+    var nm = names(el), lang = state.lang;
     var path = F.pathNodes(el.taxonomy.path);
     detail.el = el; detail.broken = false;
     detail.canvas.hidden = el.renderer === 'dom';
@@ -378,7 +390,7 @@
     }
     dlg.scrollTop = 0;
     sizeDetailCanvas();
-    syncDomPreviews();
+    syncPreviews();
   }
   function closeDetail(silent) {
     if (!state.open && !dlg.open) return;
@@ -387,7 +399,7 @@
     if (dlg.open) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
     root.classList.remove('modal-open');
     document.title = t('title');
-    markDirty(); syncDomPreviews();
+    markDirty(); syncPreviews();
     if (silent) return;
     var tile = id && $('.tile[data-id="' + id + '"]');
     var back = tile && !tile.parentNode.hidden ? tile : lastFocus;
@@ -442,7 +454,7 @@
   // Keep source-pack deep links as an explicit removable scope.
   function readParams() { Object.assign(state, F.parse(location.search)); saveFilters(true); }
 
-  // ------------------------------------------------------------------ language, theme, playback
+  // ------------------------------------------------------------------ route-localized text and playback
   function applyText() {
     var lang = state.lang;
     root.lang = lang;
@@ -453,36 +465,14 @@
         var kv = pair.split(':'); n.setAttribute(kv[0].trim(), t(kv[1].trim()));
       });
     });
-    $$('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
     $$('[data-href-' + lang + ']').forEach(function (a) { a.href = a.getAttribute('data-href-' + lang); });
     $('#d-prev').setAttribute('aria-label', t('prev'));
     $('#d-next').setAttribute('aria-label', t('next'));
     $('#d-close').setAttribute('aria-label', t('close'));
     $('#q').value = state.q;
     if (!state.open) document.title = t('title');
-    applyTheme(); applyPlay();
+    applyPlay();
   }
-  function setLang(lang) {
-    if (lang === state.lang) return;
-    state.lang = lang;
-    store.set('mp-lang', lang);
-    if (/[?&]lang=/.test(location.search)) { // keep an agent-supplied ?lang= in step with the choice
-      var q = new URLSearchParams(location.search); q.set('lang', lang);
-      history.replaceState(history.state, '', location.pathname + '?' + q.toString() + location.hash);
-    }
-    applyText(); buildChips(); buildGrid();
-    if (state.open) fillDetail(elBy[state.open]);
-  }
-  $$('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
-
-  function isDark() {
-    var a = root.getAttribute('data-theme');
-    return a ? a === 'dark' : darkQuery.matches;
-  }
-  function applyTheme() {}
-
-  if (darkQuery.addEventListener) darkQuery.addEventListener('change', applyTheme);
-
   function applyPlay() {
     var b = $('#play'), d = $('#d-play');
     b.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
@@ -490,7 +480,7 @@
     d.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
     d.setAttribute('aria-label', t(state.playing ? 'pause' : 'play'));
     $('#play-t').textContent = t(state.playing ? 'pause' : 'play');
-    syncDomPreviews();
+    syncPreviews();
   }
   function togglePlay() { state.playing = !state.playing; applyPlay(); }
   $('#play').addEventListener('click', togglePlay);
@@ -513,7 +503,7 @@
   buildChips();
   buildGrid();
   CAT.packs.forEach(loadPack);
-  requestAnimationFrame(frame);
+  playback.invalidate();
   syncFromHash();
   if ((state.path.length || state.sources.length) && !hashId()) $('#gallery').scrollIntoView({ block: 'start' }); // opened by an agent: go straight to the samples
 })();
