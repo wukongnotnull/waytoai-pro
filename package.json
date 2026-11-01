@@ -10,11 +10,12 @@
     "prebuild": "node scripts/sync-qnoto-dmg.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "vitest run",
+    "test": "vitest run && npm run test:blockhoops",
     "fonts:subset": "python3 scripts/subset-cjk-fonts.py",
     "test:i18n-dist": "npm run build && node scripts/assert-i18n-dist.mjs",
     "check:artifact": "node scripts/check-artifact-safety.mjs",
-    "smoke:deploy": "node scripts/smoke-deploy.mjs"
+    "smoke:deploy": "node scripts/smoke-deploy.mjs",
+    "test:blockhoops": "node --test scripts/blockhoops-tests/*.node.mjs"
   },
   "engines": {
     "node": ">=20.19.0"
@@ -40,6 +41,7 @@
     "@fontsource/noto-serif-tc": "^5.3.0",
     "@fontsource/source-serif-4": "^5.3.0",
     "bootstrap": "^5.3.0",
-    "three": "0.128.0"
+    "three": "0.128.0",
+    "three-blockhoops": "npm:three@0.160.0"
   }
 }

@@ -1,3 +1,4 @@
+import blockhoopsSkin from '../styles/ds/skins/blockhoops-landing.css?url'
 import spiderTurretSkin from '../styles/ds/skins/spider-turret-landing.css?url'
 import fontsSc from '../styles/fonts/fonts-sc.css?url'
 import fontsTc from '../styles/fonts/fonts-tc.css?url'
@@ -15,6 +16,7 @@ import panguDistillLandingSkin from '../styles/ds/skins/pangu-distill-landing.cs
 import wukongGitGraphSkin from '../styles/ds/skins/wukong-git-graph-landing.css?url'
 
 const TABLE = {
+  'blockhoops-landing': blockhoopsSkin,
   'spider-turret-landing': spiderTurretSkin,
   'wukong-git-graph-landing': wukongGitGraphSkin,
   'fonts-sc': fontsSc,

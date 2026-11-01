@@ -253,6 +253,7 @@ function cardSvg(card, artHref) {
 }
 
 const CARDS = [
+  { file: 'blockhoops.png', art: 'public/images/blockhoops/mark.svg', artSize: 400, artY: 130, eyebrow: 'INTERACTIVE 3D ARTWORK', title: [{ text: 'Block' }, { text: 'Hoops', accent: true }], subtitle: 'A city block. An endless game.', subSize: 32, meta: '4v4 basketball · In your browser' },
   { file: 'spider-turret.png', art: 'public/images/spider-turret/mark.svg', artSize: 400, artY: 130, eyebrow: 'INTERACTIVE 3D ARTWORK', title: [{ text: 'Spider' }, { text: 'Turret', accent: true }], subtitle: 'Explore motion. Look inside.', subSize: 34, meta: 'Fictional design · In your browser' },
   { file: 'wukong-git-graph.png', motif: 'git-graph', eyebrow: 'CODEX / CLAUDE CODE', title: [{text: 'Wukong'}, {text: 'Git Graph', accent: true}], subtitle: 'See the story behind every commit.', subSize: 30, meta: 'Read-only · No project upload' },
   {

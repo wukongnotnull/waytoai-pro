@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'astro/config'
 import { buildSafety } from './src/site/build-safety.js'
 
@@ -13,6 +14,17 @@ export default defineConfig({
     assets: 'assets',
     inlineStylesheets: 'never',
   },
-  vite: { build: { sourcemap: false } },
+  vite: {
+    build: { sourcemap: false },
+    plugins: [{
+      name: 'blockhoops-three-version',
+      enforce: 'pre',
+      resolveId(source, importer) {
+        if (source === 'three' && importer?.includes('/node_modules/three-blockhoops/')) {
+          return fileURLToPath(new URL('./node_modules/three-blockhoops/build/three.module.js', import.meta.url))
+        }
+      },
+    }],
+  },
   integrations: [buildSafety()],
 })

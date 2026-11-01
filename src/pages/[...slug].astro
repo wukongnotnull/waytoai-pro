@@ -1,4 +1,5 @@
 ---
+import BlockhoopsRuntime from '../site/blockhoops/Runtime.astro'
 import SpiderTurretRuntime from '../site/spider-turret/Runtime.astro'
 import HomePage from '../layouts/HomePage.astro'
 import ProductLayout from '../layouts/ProductLayout.astro'
@@ -33,6 +34,7 @@ const rendered = product ? product.body(locale) : null
     cssNames={product.cssNames}
   >
     <Fragment set:html={rendered.html} />
+    {page.id === 'blockhoops-landing' && <BlockhoopsRuntime />}
     {page.id === 'spider-turret-landing' && <SpiderTurretRuntime />}
   </ProductLayout>
 ) : (
