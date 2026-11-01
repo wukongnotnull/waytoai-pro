@@ -119,6 +119,7 @@ function renderSpotlightVisual(visual = 'tape', label = '', features = []) {
   if (visual === 'features') {
     return `<div class="product-spotlight-distill product-spotlight-features">${features.map(feature => `<span>${escapeHtml(feature)}</span>`).join('')}</div>`
   }
+  if (visual === 'blockhoops') return `<svg viewBox="0 0 360 120" aria-hidden="true" fill="none"><g stroke="currentColor" stroke-width="2"><path d="M45 25H315V100H45Z M180 25V100 M45 45H85V80H45 M315 45H275V80H315"/><circle cx="180" cy="62" r="22"/><circle cx="130" cy="60" r="18" fill="var(--accent-strong)"/><path d="M112 60H148 M130 42V78 M117 47Q138 60 117 73 M143 47Q122 60 143 73"/></g></svg>`
   if (visual === 'spider-turret') return `<svg class="product-spotlight-spider" viewBox="0 0 360 120" aria-hidden="true" fill="none"><g stroke="currentColor" stroke-width="3"><path d="M155 60L115 34 72 65 58 100M155 70L124 83 112 108M205 60L245 34 288 65 302 100M205 70L236 83 248 108"/><circle cx="180" cy="54" r="30" fill="var(--accent-strong)"/><path d="M169 36H195M178 54H254V64H178Z"/><circle cx="167" cy="50" r="4"/></g></svg>`
   if (visual === 'git-graph') return renderGitGraphVisual(label)
   if (visual === 'plan-apply') return renderPlanApplyVisual()

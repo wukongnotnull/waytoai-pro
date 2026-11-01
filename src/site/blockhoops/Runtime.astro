@@ -1,0 +1,7 @@
+<script>
+  const root = document.querySelector('.blockhoops-experience')
+  if (root) import('./main.js').catch(() => {
+    root.querySelector<HTMLElement>('.scene-loading')!.hidden = true
+    root.querySelector<HTMLElement>('#webgl-error')!.hidden = false
+  })
+</script>

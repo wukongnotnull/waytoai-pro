@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { listIndexableEntries, toSitemapXml } from './sitemap.js'
 
 describe('sitemap', () => {
-  it('lists 36 indexable URLs', () => {
+  it('lists 39 indexable URLs', () => {
     const entries = listIndexableEntries()
-    expect(entries).toHaveLength(36)
+    expect(entries).toHaveLength(39)
     expect(entries.map((e) => e.url)).toContain('https://waytoai.cn/')
     expect(entries.map((e) => e.url)).not.toContain('https://waytoai.cn/privacy')
     expect(entries.map((e) => e.url)).not.toContain('https://waytoai.cn/en/privacy')
