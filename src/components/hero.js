@@ -9,6 +9,18 @@ export function renderHero({ titleHtml = '', paragraphs = [], introEmphasis = ''
     return `<p>${escapeHtml(text.slice(0, at))}<strong class="hero-intro-emphasis">${escapeHtml(introEmphasis)}</strong>${escapeHtml(text.slice(at + introEmphasis.length))}</p>`
   }).join('\n                    ')
   return `<section id="home" class="hero-section">
+        <button class="hero-butterfly" data-butterfly type="button" disabled hidden aria-label="${escapeHtml(portrait.butterfly)}">
+            <span class="butterfly-art" aria-hidden="true">
+                <img class="butterfly-wing butterfly-wing-left" src="/images/portrait/butterfly.webp" width="320" height="320" alt="">
+                <img class="butterfly-wing butterfly-wing-right" src="/images/portrait/butterfly.webp" width="320" height="320" alt="">
+                <span class="butterfly-side">
+                    <img class="butterfly-side-body" src="/images/portrait/butterfly-side.webp" width="320" height="320" alt="">
+                    <img class="butterfly-side-wing" src="/images/portrait/butterfly-side.webp" width="320" height="320" alt="">
+                </span>
+                <img class="butterfly-body" src="/images/portrait/butterfly.webp" width="320" height="320" alt="">
+            </span>
+        </button>
+        <span class="portrait-music" data-portrait-music aria-hidden="true" hidden><span>♪</span><span>♫</span><span>♪</span></span>
         <div class="container hero-layout">
             <h1 class="hero-title">${titleHtml}</h1>
             <div class="hero-portrait" data-portrait-labels="${escapeHtml(JSON.stringify(portrait))}">

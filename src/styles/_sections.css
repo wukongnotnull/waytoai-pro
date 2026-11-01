@@ -356,6 +356,7 @@
 /* 提升到与 :where(body:not(.ds-product)) section:nth-child(even) 同特异性
    并后置声明，避免首屏被交替背景规则命中后与导航栏之间出现色缝 */
 section.hero-section {
+    position: relative;
     overflow: clip;
     min-height: 100vh;
     display: flex;
@@ -681,4 +682,103 @@ footer a:hover {
     background: var(--surface-hover);
     border-color: var(--border-hover);
     color: var(--text) !important;
+}
+
+/* Each wing uses the same transparent asset, hinged at the butterfly's body. */
+.hero-butterfly {
+    position: absolute;
+    z-index: 3;
+    width: 72px;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+}
+.hero-butterfly[hidden] { display: none; }
+.hero-butterfly[aria-disabled="true"] { cursor: default; }
+.hero-butterfly:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 6px; }
+.butterfly-art {
+    position: absolute;
+    inset: 0;
+    display: block;
+    perspective: 250px;
+    transform: rotate(var(--butterfly-bank, -14deg));
+    filter: drop-shadow(0 3px 3px rgb(56 44 100 / 15%));
+}
+.butterfly-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+    transform-origin: 50% 50%;
+}
+.butterfly-wing-left { clip-path: inset(0 50% 0 0); --wing-direction: 1; }
+.butterfly-wing-right { clip-path: inset(0 0 0 50%); --wing-direction: -1; }
+.butterfly-body { clip-path: inset(30% 47.5% 20% 47.5%); }
+.butterfly-wing { animation: butterfly-flight .32s ease-in-out infinite alternate; }
+.hero-butterfly[data-state="perched"] .butterfly-wing { animation: none; }
+.hero-butterfly[data-state="humming"] .butterfly-wing,
+.hero-butterfly[data-state="to-title"] .butterfly-wing { animation-duration: .65s; }
+.hero-butterfly[data-paused="true"] .butterfly-wing { animation-play-state: paused; }
+@keyframes butterfly-flight {
+    from { transform: rotateY(calc(var(--wing-direction) * (10deg + var(--butterfly-fold, 0) * 65deg))); }
+    to { transform: rotateY(calc(var(--wing-direction) * (66deg + var(--butterfly-fold, 0) * 9deg))); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .butterfly-wing { animation: none !important; }
+}
+
+.portrait-music {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    user-select: none;
+    color: #8b75be;
+    line-height: 1;
+}
+.portrait-music[hidden] { display: none; }
+.portrait-music > span { position: absolute; inset: 0 auto auto 0; }
+@media (prefers-reduced-motion: reduce) {
+    .portrait-music { display: none; }
+}
+
+.butterfly-wing, .butterfly-body {
+    opacity: calc(1 - var(--butterfly-opacity, 0));
+    translate: calc(var(--butterfly-turn, 0) * 36%) calc(var(--butterfly-turn, 0) * 25%);
+    scale: calc(1 - var(--butterfly-turn, 0) * .14);
+    rotate: calc(var(--butterfly-turn, 0) * -70deg);
+}
+.butterfly-art .butterfly-side {
+    position: absolute;
+    inset: 0;
+    opacity: var(--butterfly-opacity, 0);
+    transform: scale(-.86, .86) rotateY(calc((1 - var(--butterfly-side, 0)) * 18deg));
+    transform-origin: 78% 92%;
+}
+/* Split at the wing root so the legs and antennae stay still while perched. */
+.butterfly-side-body { clip-path: polygon(75% 0, 100% 0, 100% 100%, 55% 100%, 70% 75%, 73% 68%); }
+.butterfly-side-wing { clip-path: polygon(0 0, 75% 0, 73% 68%, 70% 75%, 55% 100%, 0 100%); }
+.butterfly-side .butterfly-side-wing { transform-origin: 72% 75%; }
+.hero-butterfly[data-state="perched"] .butterfly-side-wing { animation: butterfly-perch 29s cubic-bezier(.37, 0, .25, 1) infinite; }
+.hero-butterfly[data-paused="true"] .butterfly-side-wing { animation-play-state: paused; }
+.hero-butterfly[data-side="unavailable"][data-state="perched"] .butterfly-wing {
+    transform: rotateY(calc(var(--wing-direction) * 72deg));
+}
+@keyframes butterfly-perch {
+    0%, 7%, 15%, 27%, 34%, 53%, 63%, 72%, 79%, 90%, 97%, 100% { transform: rotateY(0); }
+    10% { transform: rotateY(22deg); }
+    30% { transform: rotateY(14deg); }
+    57% { transform: rotateY(26deg); }
+    75% { transform: rotateY(18deg); }
+    93% { transform: rotateY(10deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-butterfly .butterfly-side-wing { animation: none !important; }
 }

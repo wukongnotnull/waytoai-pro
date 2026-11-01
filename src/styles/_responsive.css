@@ -9,6 +9,11 @@
 
 /* ---- ≤767.98px：多列降列、Hero 按钮转纵向 ---- */
 @media (max-width: 767.98px) {
+    /* Leave room above the title for the perched butterfly's folded wings. */
+    section.hero-section {
+        padding-top: calc(var(--nav-height) + var(--space-8) + var(--space-5));
+    }
+
     .hero-layout {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: "title" "portrait" "content";

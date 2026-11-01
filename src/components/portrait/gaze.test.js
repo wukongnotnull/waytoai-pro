@@ -98,3 +98,15 @@ test('up and down glances are visible while keeping the original iris texture sc
  const right=layeredGazeOffset({x:1,y:0});
  assert.ok(right.x>=11.9&&Math.abs(right.y)<1e-8);
 });
+
+ test('idle pointer return retains a soft glance at 500ms and settles by one second',async()=>{
+ const {smoothGaze}=await import('./gaze.mjs');
+ const start={x:1,y:-.5},target={x:0,y:0};
+ const middle=smoothGaze(start,target,.5,true,1/3);
+ assert.ok(middle.x>.2&&middle.x<.24);
+ const settled=smoothGaze(start,target,1,true,1/3);
+ assert.ok(settled.x>.04&&settled.x<.051);
+ const twice=smoothGaze(middle,target,.5,true,1/3);
+ const once=smoothGaze(start,target,1,true,1/3);
+ assert.ok(Math.abs(twice.x-once.x)<1e-12);
+ });

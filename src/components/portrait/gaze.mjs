@@ -9,9 +9,9 @@ export function gazeTarget(p,centre={x:.488,y:.387}){
 }
 
 // Exponential easing takes the same time at different display frame rates.
-export function smoothGaze(current,target,elapsed,returning=false){
- // About 95% of the movement completes in 180ms (tracking) or 300ms (return).
- const amount=1-Math.exp(-Math.max(0,elapsed)/(returning ? .1 : .06));
+export function smoothGaze(current,target,elapsed,returning=false,returnSeconds=.1){
+ // Tracking reaches 95% in 180ms; callers can soften the return without slowing pursuit.
+ const amount=1-Math.exp(-Math.max(0,elapsed)/(returning ? returnSeconds : .06));
  return {x:current.x+(target.x-current.x)*amount,y:current.y+(target.y-current.y)*amount};
 }
 

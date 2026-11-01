@@ -15,6 +15,7 @@ export const home = {
   ],
   hero: {
     portrait: {
+      butterfly: 'Butterfly resting on the title',
       title: "Wukong's interactive portrait. Drag the face; the eyes follow your pointer.",
       fallback: "Portrait of Wukong",
       pulling: "Easy there, I am a little elastic!",
@@ -25,7 +26,7 @@ export const home = {
       ouch: "Easy, you are stretching my face!",
       dizzy: "Bleh! Feeling a little dizzy!",
     },
-    titleHtml: 'Hi, I’m<br><span class="text-gradient">WuKongNotNull</span>',
+    titleHtml: 'H<span data-butterfly-anchor>i</span>, I’m<br><span class="text-gradient">WuKongNotNull</span>',
     introEmphasis: 'founder of WayToAI',
     paragraphs: [
       'I’m the founder of WayToAI, as well as an AI practitioner and independent developer. I enjoy exploring new technology, with a focus on the practical problems it can solve.',
