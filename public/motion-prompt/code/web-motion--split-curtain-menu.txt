@@ -1,0 +1,152 @@
+<!-- Web Motion — Split-curtain menu · MIT License (c) 2026 Seokwoooo · https://waytoai.cn/motion-prompt#web-motion--split-curtain-menu -->
+<!--
+Element: Split-curtain menu
+Category: Navigation · Tags: text, menu, split, hover, navigation
+What it does: Hover a big menu word and it splits horizontally: the top half slides up, the bottom half slides down, and a line of description unfolds in the gap. The closer the cursor is to the middle of the word, the wider it opens, and moving keyboard focus opens it the same way.
+How to use it: Move the cursor up and down over a menu word
+Footprint: fixed size, square
+Needs: tokens.css (the --ux-* theme tokens and the .ux base). Map the tokens to the project's theme variables.
+Live demo: https://waytoai.cn/motion-prompt#web-motion--split-curtain-menu
+-->
+<style>/* example UI 요소 — 공통 테마 토큰 (라이트 / 다크)
+   라이트 기본값 → 시스템이 다크면 다크 → data-theme으로 명시하면 그 값을 우선합니다.
+   요소 CSS는 --ux-* 토큰만 참조하므로, 프로젝트 테마 변수에 이 값을 매핑하면 됩니다. */
+:root{
+  color-scheme:light;
+  --ux-page:#F4F2EE;
+  --ux-surface:#FFFFFF;
+  --ux-surface-2:#F5F3EF;
+  --ux-surface-3:#EAE7E1;
+  --ux-ink:#16151B;
+  --ux-ink-2:#57535F;
+  --ux-ink-3:#8E8A97;
+  --ux-line:rgba(22,21,27,.09);
+  --ux-line-2:rgba(22,21,27,.17);
+  --ux-accent:#6A57F2;
+  --ux-accent-2:#2F8FE0;
+  --ux-accent-soft:rgba(106,87,242,.12);
+  --ux-accent-ink:#FFFFFF;
+  --ux-mint:#119C72;
+  --ux-warn:#D6731E;
+  --ux-danger:#D93A55;
+  --ux-glass:rgba(255,255,255,.58);
+  --ux-glass-line:rgba(255,255,255,.85);
+  --ux-shadow:rgba(40,30,80,.14);
+  --ux-shadow-strong:rgba(40,30,80,.3);
+  --ux-grad:linear-gradient(120deg,#7B61FF,#3D8BFF 55%,#1FB89A);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ux-page:#07080D;
+    --ux-surface:#13141C;
+    --ux-surface-2:#1A1B25;
+    --ux-surface-3:#252632;
+    --ux-ink:#F4F0E8;
+    --ux-ink-2:rgba(244,240,232,.68);
+    --ux-ink-3:rgba(244,240,232,.42);
+    --ux-line:rgba(255,255,255,.08);
+    --ux-line-2:rgba(255,255,255,.16);
+    --ux-accent:#B7A4FF;
+    --ux-accent-2:#7DB4FF;
+    --ux-accent-soft:rgba(183,164,255,.15);
+    --ux-accent-ink:#0B0C12;
+    --ux-mint:#7EE8C0;
+    --ux-warn:#FFB26B;
+    --ux-danger:#FF7D8C;
+    --ux-glass:rgba(255,255,255,.07);
+    --ux-glass-line:rgba(255,255,255,.18);
+    --ux-shadow:rgba(0,0,0,.45);
+    --ux-shadow-strong:rgba(0,0,0,.72);
+    --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ux-page:#07080D;
+  --ux-surface:#13141C;
+  --ux-surface-2:#1A1B25;
+  --ux-surface-3:#252632;
+  --ux-ink:#F4F0E8;
+  --ux-ink-2:rgba(244,240,232,.68);
+  --ux-ink-3:rgba(244,240,232,.42);
+  --ux-line:rgba(255,255,255,.08);
+  --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#B7A4FF;
+  --ux-accent-2:#7DB4FF;
+  --ux-accent-soft:rgba(183,164,255,.15);
+  --ux-accent-ink:#0B0C12;
+  --ux-mint:#7EE8C0;
+  --ux-warn:#FFB26B;
+  --ux-danger:#FF7D8C;
+  --ux-glass:rgba(255,255,255,.07);
+  --ux-glass-line:rgba(255,255,255,.18);
+  --ux-shadow:rgba(0,0,0,.45);
+  --ux-shadow-strong:rgba(0,0,0,.72);
+  --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+}
+/* 요소 공통 베이스 — 루트에 .ux 클래스를 붙입니다 */
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+/* :where()로 명시도를 0으로 둬서, 요소 클래스가 버튼·입력의 색과 글꼴을 덮어쓸 수 있게 합니다 */
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+/* 모션 줄이기: 전환은 즉시 끝나고, 무한 반복은 한 번으로 줄여 최종 상태가 보이게 합니다 */
+@media (prefers-reduced-motion:reduce){
+  .ux,.ux *,.ux *::before,.ux *::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}
+</style>
+<style>
+.u312{position:relative;width:340px;height:330px;display:flex;flex-direction:column;justify-content:center;padding:14px 18px;border-radius:28px;background:var(--ux-ink);box-shadow:0 30px 60px -36px var(--ux-shadow-strong);overflow:hidden}
+.u312-it{position:relative;display:block;width:100%;height:96px;border:0;padding:0;background:none;text-align:left;color:var(--ux-page);cursor:pointer;--o:0}
+.u312-it+.u312-it{border-top:1px solid color-mix(in srgb,var(--ux-page) 14%,transparent)}
+.u312-h{position:absolute;left:0;right:0;top:50%;height:56px;margin-top:-28px;font-size:56px;line-height:56px;font-weight:900;letter-spacing:-.05em;white-space:nowrap;transition:transform .5s cubic-bezier(.3,1.3,.4,1)}
+.u312-h.t{clip-path:inset(0 0 50% 0);transform:translateY(calc(var(--o) * -1px))}
+.u312-h.b{clip-path:inset(50% 0 0 0);transform:translateY(calc(var(--o) * 1px))}
+.u312-it:nth-child(2) .u312-h{color:var(--ux-accent)}
+.u312-it:nth-child(2) .u312-h.t,.u312-it:nth-child(2) .u312-h.b{color:var(--ux-page)}
+.u312-d{position:absolute;left:0;right:0;top:50%;height:22px;margin-top:-11px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:-.01em;color:color-mix(in srgb,var(--ux-page) 80%,transparent);opacity:calc(var(--o) / 18);transform:scaleY(calc(.3 + var(--o) / 26));transition:transform .5s cubic-bezier(.3,1.3,.4,1),opacity .3s}
+.u312-d::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--ux-accent)}
+.u312-n{position:absolute;right:0;top:12px;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:color-mix(in srgb,var(--ux-page) 40%,transparent)}
+.u312-it:focus-visible{outline:2px solid var(--ux-accent);outline-offset:-2px;border-radius:12px}
+</style>
+<nav class="ux u312" aria-label="Main menu">
+  <button class="u312-it" type="button" data-d="Browse 24 projects">WORK</button>
+  <button class="u312-it" type="button" data-d="The story of a small studio">ABOUT</button>
+  <button class="u312-it" type="button" data-d="Let’s talk about a new project">CONTACT</button>
+</nav>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var its = Array.prototype.slice.call(root.querySelectorAll('.u312-it'));
+  its.forEach(function (it, i) {
+    var w = it.textContent.trim(), d = it.getAttribute('data-d');
+    it.textContent = '';
+    it.setAttribute('aria-label', w + ', ' + d);
+    it.innerHTML = '<span class="u312-d" aria-hidden="true"></span><span class="u312-h t" aria-hidden="true"></span><span class="u312-h b" aria-hidden="true"></span><span class="u312-n" aria-hidden="true">0' + (i + 1) + '</span>';
+    it.querySelector('.u312-d').textContent = d;
+    it.querySelectorAll('.u312-h').forEach(function (h) { h.textContent = w; });
+    it.addEventListener('pointermove', function (e) {
+      var r = it.getBoundingClientRect(), y = (e.clientY - r.top) / (r.height || 1);
+      open(it, 10 + 12 * (1 - Math.min(1, Math.abs(y - 0.5) * 2)));
+    });
+    it.addEventListener('pointerleave', function () { if (document.activeElement !== it) open(it, 0); });
+    it.addEventListener('focus', function () { open(it, 18); });
+    it.addEventListener('blur', function () { open(it, 0); });
+    it.addEventListener('click', function () { its.forEach(function (o) { if (o !== it) open(o, 0); }); open(it, 22); });
+  });
+  function open(it, o) { it.style.setProperty('--o', o.toFixed(1)); }
+})();
+</script>

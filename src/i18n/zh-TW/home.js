@@ -103,6 +103,7 @@ export const home = {
     title: '我的作品',
     subtitle: '用 AI 把想法做出來',
     spotlights: [
+      {"kicker": "動態靈感庫", "title": "Motion Prompt", "description": "392個動態範例，探索鏡頭語言、網頁特效與UI動效，複製提示詞交給AI", "cta": "探索Motion Prompt →", "path": "/motion-prompt/", "visual": "features", "features": ["392", "Canvas + DOM", "MIT"]},
       {"kicker": "互動式3D創意作品", "title": "Block Hoops", "description": "在懸浮街區觀看4v4籃球賽，調整球隊AI、比賽規則與晝夜天氣", "cta": "體驗Block Hoops →", "path": "/block-hoops/", "visual": "blockhoops"},
       {"kicker": "互動式3D創意作品", "title": "Spider Turret", "description": "在瀏覽器中探索四足機器人，體驗機械動作、即時瞄準與爆炸圖", "cta": "體驗Spider Turret →", "path": "/spider-turret/", "visual": "spider-turret"},
       {"kicker": "Codex · Claude Code", "title": "Wukong Git Graph", "description": "在Codex或Claude Code裡，把提交、分支與變更檔案連成一張清晰的Git圖", "cta": "認識Wukong Git Graph →", "path": "/wukong-git-graph/", "visual": "git-graph", "visualLabel": "AI開發中的唯讀Git圖"},

@@ -1,0 +1,187 @@
+<!-- Lucian UX/UI Prompt — Review filter by star bars · MIT License (c) 2026 Seokwoooo · https://waytoai.cn/motion-prompt#lucian--rating-breakdown -->
+<!--
+Element: Review filter by star bars
+Category: Social Proof · Tags: reviews, rating, histogram, filter, ecommerce
+What it does: In a product review summary, the average rating fills the stars down to the decimal, and bars for 5 down to 1 star grow to their share. Press a bar and only that row stays bold while the review list below switches to reviews with that rating; press it again to return to all reviews. Each review's Helpful button adds one when pressed.
+How to use it: Press a star bar to filter reviews, and try Helpful too
+Footprint: fixed size, square
+Needs: tokens.css (the --ux-* theme tokens and the .ux base). Map the tokens to the project's theme variables.
+Live demo: https://waytoai.cn/motion-prompt#lucian--rating-breakdown
+-->
+<style>/* lucianLabs UI 요소 — 공통 테마 토큰 (라이트 / 다크)
+   라이트 기본값 → 시스템이 다크면 다크 → data-theme으로 명시하면 그 값을 우선합니다.
+   요소 CSS는 --ux-* 토큰만 참조하므로, 프로젝트 테마 변수에 이 값을 매핑하면 됩니다. */
+:root{
+  color-scheme:light;
+  --ux-page:#F4F2EE;
+  --ux-surface:#FFFFFF;
+  --ux-surface-2:#F5F3EF;
+  --ux-surface-3:#EAE7E1;
+  --ux-ink:#16151B;
+  --ux-ink-2:#57535F;
+  --ux-ink-3:#8E8A97;
+  --ux-line:rgba(22,21,27,.09);
+  --ux-line-2:rgba(22,21,27,.17);
+  --ux-accent:#6A57F2;
+  --ux-accent-2:#2F8FE0;
+  --ux-accent-soft:rgba(106,87,242,.12);
+  --ux-accent-ink:#FFFFFF;
+  --ux-mint:#119C72;
+  --ux-warn:#D6731E;
+  --ux-danger:#D93A55;
+  --ux-glass:rgba(255,255,255,.58);
+  --ux-glass-line:rgba(255,255,255,.85);
+  --ux-shadow:rgba(40,30,80,.14);
+  --ux-shadow-strong:rgba(40,30,80,.3);
+  --ux-grad:linear-gradient(120deg,#7B61FF,#3D8BFF 55%,#1FB89A);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ux-page:#07080D;
+    --ux-surface:#13141C;
+    --ux-surface-2:#1A1B25;
+    --ux-surface-3:#252632;
+    --ux-ink:#F4F0E8;
+    --ux-ink-2:rgba(244,240,232,.68);
+    --ux-ink-3:rgba(244,240,232,.42);
+    --ux-line:rgba(255,255,255,.08);
+    --ux-line-2:rgba(255,255,255,.16);
+    --ux-accent:#B7A4FF;
+    --ux-accent-2:#7DB4FF;
+    --ux-accent-soft:rgba(183,164,255,.15);
+    --ux-accent-ink:#0B0C12;
+    --ux-mint:#7EE8C0;
+    --ux-warn:#FFB26B;
+    --ux-danger:#FF7D8C;
+    --ux-glass:rgba(255,255,255,.07);
+    --ux-glass-line:rgba(255,255,255,.18);
+    --ux-shadow:rgba(0,0,0,.45);
+    --ux-shadow-strong:rgba(0,0,0,.72);
+    --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ux-page:#07080D;
+  --ux-surface:#13141C;
+  --ux-surface-2:#1A1B25;
+  --ux-surface-3:#252632;
+  --ux-ink:#F4F0E8;
+  --ux-ink-2:rgba(244,240,232,.68);
+  --ux-ink-3:rgba(244,240,232,.42);
+  --ux-line:rgba(255,255,255,.08);
+  --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#B7A4FF;
+  --ux-accent-2:#7DB4FF;
+  --ux-accent-soft:rgba(183,164,255,.15);
+  --ux-accent-ink:#0B0C12;
+  --ux-mint:#7EE8C0;
+  --ux-warn:#FFB26B;
+  --ux-danger:#FF7D8C;
+  --ux-glass:rgba(255,255,255,.07);
+  --ux-glass-line:rgba(255,255,255,.18);
+  --ux-shadow:rgba(0,0,0,.45);
+  --ux-shadow-strong:rgba(0,0,0,.72);
+  --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+}
+/* 요소 공통 베이스 — 루트에 .ux 클래스를 붙입니다 */
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+/* :where()로 명시도를 0으로 둬서, 요소 클래스가 버튼·입력의 색과 글꼴을 덮어쓸 수 있게 합니다 */
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+/* 모션 줄이기: 전환은 즉시 끝나고, 무한 반복은 한 번으로 줄여 최종 상태가 보이게 합니다 */
+@media (prefers-reduced-motion:reduce){
+  .ux,.ux *,.ux *::before,.ux *::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}
+</style>
+<style>
+.u261{position:relative;width:340px;height:340px;border-radius:30px;overflow:hidden;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong);color:var(--ux-ink)}
+.u261-tp{position:absolute;left:18px;right:18px;top:18px;display:flex;gap:16px;align-items:center}
+.u261-av{flex:none;width:96px;text-align:center}
+.u261-av b{display:block;font-size:36px;line-height:1;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.u261-st{position:relative;display:inline-block;margin-top:5px;font-size:14px;letter-spacing:1px;line-height:1;color:var(--ux-line)}
+.u261-st i{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:#F59E0B;font-style:normal;width:0;transition:width 1s cubic-bezier(.3,.8,.3,1) .2s}
+.u261-av small{display:block;margin-top:5px;font-size:10px;font-weight:700;color:var(--ux-ink-3)}
+.u261-bs{flex:1;display:flex;flex-direction:column;gap:3px}
+.u261-br{display:flex;align-items:center;gap:7px;height:19px;padding:0 6px;margin:0 -6px;border:0;border-radius:7px;background:none;color:var(--ux-ink-2);font:inherit;font-size:10px;font-weight:800;cursor:pointer;transition:opacity .25s,background .2s}
+.u261-br:hover,.u261-br.g-hov{background:var(--ux-surface-2)}
+.u261-br:focus-visible{outline:2px solid var(--ux-accent);outline-offset:1px}
+.u261-br>span:first-child{width:22px;text-align:left;font-variant-numeric:tabular-nums}
+.u261-br em{flex:1;height:7px;border-radius:4px;background:var(--ux-surface-3);overflow:hidden}
+.u261-br em i{display:block;height:100%;border-radius:4px;background:#F59E0B;transform:scaleX(0);transform-origin:0 50%;transition:transform .8s cubic-bezier(.3,1.1,.4,1)}
+.u261-br>span:last-child{width:30px;text-align:right;color:var(--ux-ink-3);font-variant-numeric:tabular-nums}
+.u261.is-f .u261-br{opacity:.38}
+.u261.is-f .u261-br.is-on{opacity:1;background:var(--ux-surface-2)}
+.u261-hd{position:absolute;left:18px;right:18px;top:132px;display:flex;align-items:center;font-size:11.5px;font-weight:850}
+.u261-hd span{margin-left:6px;font-size:10px;color:var(--ux-ink-3);font-weight:750}
+.u261-ls{position:absolute;left:14px;right:14px;top:156px;bottom:12px;overflow:hidden}
+.u261-rv{padding:10px 11px;margin-bottom:7px;border-radius:13px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line);animation:u261-in .4s cubic-bezier(.3,1.2,.5,1) backwards}
+@keyframes u261-in{from{opacity:0;transform:translateY(10px)}}
+.u261-rv header{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;color:var(--ux-ink-3)}
+.u261-rv header i{font-style:normal;color:#F59E0B;letter-spacing:-.5px}
+.u261-rv p{margin:4px 0 0;font-size:11px;line-height:1.4;font-weight:650}
+.u261-hp{margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border:0;border-radius:999px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line);color:var(--ux-ink-2);font:inherit;font-size:9.5px;font-weight:800;cursor:pointer;transition:background .2s,color .2s}
+.u261-hp[aria-pressed="true"]{background:var(--ux-ink);color:var(--ux-surface);box-shadow:none}
+.u261-hp svg{width:10px;height:10px;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.u261-hp[aria-pressed="true"] svg{transform:rotate(-12deg) scale(1.2)}
+.u261-hp:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.u261-st i,.u261-br em i{transition:none}.u261-rv{animation:none}}
+</style>
+<div class="ux u261">
+  <div class="u261-tp"><div class="u261-av"><b>4.6</b><span class="u261-st" aria-hidden="true">★★★★★<i>★★★★★</i></span><small>1,248 reviews</small></div><div class="u261-bs"></div></div>
+  <div class="u261-hd"><span class="u261-tt"></span></div>
+  <div class="u261-ls" aria-live="polite"></div>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var bs = root.querySelector('.u261-bs'), ls = root.querySelector('.u261-ls'), tt = root.querySelector('.u261-tt'), star = root.querySelector('.u261-st i');
+  var N = [902, 228, 62, 32, 24], TOTAL = 1248;
+  var RV = [[5, 'K.', 'My second order. The color matches the photos exactly.'], [5, 'L.', 'Lighter than expected and very breathable.'], [4, 'P.', 'Runs a little large. Size down one.'], [4, 'C.', 'Fast shipping and neat packaging.'], [3, 'J.', 'Fine, but it wrinkles a bit easily.'], [2, 'H.', 'Shrank slightly after washing.'], [1, 'Y.', 'Arrived with a missing button.']];
+  var help = RV.map(function (r, i) { return [12, 8, 21, 3, 5, 9, 14][i]; }), mine = RV.map(function () { return false; });
+  var B = N.map(function (n, i) {
+    var s = 5 - i, b = document.createElement('button'); b.type = 'button'; b.className = 'u261-br'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span></span><em><i></i></em><span></span>';
+    b.firstChild.textContent = s + '★'; b.lastChild.textContent = Math.round(n / TOTAL * 100) + '%';
+    b.querySelector('i').style.transitionDelay = (0.15 + i * 0.07) + 's';
+    b.addEventListener('click', function () { pick(cur === s ? 0 : s); });
+    bs.appendChild(b); return b;
+  });
+  var cur = -1;
+  function stars(n) { return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
+  function pick(s) {
+    if (s === cur) return;
+    cur = s; root.classList.toggle('is-f', s > 0);
+    B.forEach(function (b, i) { var on = 5 - i === s; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+    tt.textContent = s ? s + '-star reviews' : 'All reviews';
+    ls.innerHTML = '';
+    RV.forEach(function (r, i) {
+      if (s && r[0] !== s) return;
+      var d = document.createElement('article'); d.className = 'u261-rv'; d.style.animationDelay = ls.children.length * 0.06 + 's';
+      d.innerHTML = '<header><i aria-label="' + r[0] + '/5">' + stars(r[0]) + '</i><span></span><button type="button" class="u261-hp"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 4.5h1.6v4H1.5zM3.1 8.5h3.8l1.5-3.4-.4-.8H5.6l.4-2.2-.6-.6L3.1 4.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg><span></span></button></header><p></p>';
+      d.querySelector('header>span').textContent = r[1]; d.querySelector('p').textContent = r[2];
+      var hb = d.querySelector('.u261-hp');
+      function hs() { hb.setAttribute('aria-pressed', mine[i]); hb.lastChild.textContent = 'Helpful ' + (help[i] + (mine[i] ? 1 : 0)); }
+      hb.addEventListener('click', function () { mine[i] = !mine[i]; hs(); });
+      hs(); ls.appendChild(d);
+    });
+  }
+  function fill() { star.style.width = (4.6 / 5 * 100) + '%'; B.forEach(function (b, i) { b.querySelector('i').style.transform = 'scaleX(' + (N[i] / N[0]).toFixed(3) + ')'; }); }
+  pick(0);
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); requestAnimationFrame(fill); } }); io.observe(root); } else fill();
+})();
+</script>

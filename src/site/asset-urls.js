@@ -1,3 +1,4 @@
+import motionPromptSkin from '../styles/ds/skins/motion-prompt-landing.css?url'
 import blockhoopsSkin from '../styles/ds/skins/blockhoops-landing.css?url'
 import spiderTurretSkin from '../styles/ds/skins/spider-turret-landing.css?url'
 import fontsSc from '../styles/fonts/fonts-sc.css?url'
@@ -16,6 +17,7 @@ import panguDistillLandingSkin from '../styles/ds/skins/pangu-distill-landing.cs
 import wukongGitGraphSkin from '../styles/ds/skins/wukong-git-graph-landing.css?url'
 
 const TABLE = {
+  'motion-prompt-landing': motionPromptSkin,
   'blockhoops-landing': blockhoopsSkin,
   'spider-turret-landing': spiderTurretSkin,
   'wukong-git-graph-landing': wukongGitGraphSkin,

@@ -18,6 +18,9 @@ const required = [...requiredPageFiles, 'downloads/qnoto.dmg', 'robots.txt', 'si
 // would only prove the file matches itself. Kept as an independent statement of
 // what must stay indexed, so a page dropped from the registry still fails here.
 const sitemapLocs = [
+  'https://waytoai.cn/motion-prompt',
+  'https://waytoai.cn/en/motion-prompt',
+  'https://waytoai.cn/zh-TW/motion-prompt',
   'https://waytoai.cn/wukong-git-graph',
   'https://waytoai.cn/en/wukong-git-graph',
   'https://waytoai.cn/zh-TW/wukong-git-graph',

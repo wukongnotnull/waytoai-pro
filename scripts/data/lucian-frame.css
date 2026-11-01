@@ -1,0 +1,8 @@
+/* WayToAI preview shell; original Lucian element styling remains scoped. */
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f5}
+:root{--ux-page:#faf9f5;--ux-surface:#fff;--ux-surface-2:#f9f8f2;--ux-ink:#141413;--ux-ink-2:#5e5d59;--ux-accent:#d97757;--ux-accent-soft:rgba(217,119,87,.12)}
+.g-tile,.g-stage{position:relative;width:100%;height:100%;overflow:hidden}
+.g-fit{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%);transform-origin:center}
+.g-fit.is-fluid{display:flex;align-items:center;justify-content:center;width:420px}
+.g-fit.is-fluid>.ux{flex-shrink:0}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}

@@ -1,3 +1,4 @@
+import { buildMotionPromptLanding } from './motion-prompt/build-landing.js'
 import { buildBlockhoopsLanding } from './blockhoops/build-landing.js'
 import { buildSpiderTurretLanding } from './spider-turret/build-landing.js'
 import { DEFAULT_LOCALE, LOCALES } from '../i18n/locales.js'
@@ -39,6 +40,7 @@ export function redirectStubHtml(to) {
  * - `localized`  omit (or `true`) for one page per locale; `false` for root-only pages
  */
 export const PAGES = [
+  { id: 'motion-prompt-landing', path: '/motion-prompt/', emit: 'builder', build: buildMotionPromptLanding, indexable: true },
   { id: 'blockhoops-landing', path: '/block-hoops/', emit: 'builder', build: buildBlockhoopsLanding, indexable: true },
   { id: 'spider-turret-landing', path: '/spider-turret/', emit: 'builder', build: buildSpiderTurretLanding, indexable: true },
   { id: 'wukong-git-graph-landing', path: '/wukong-git-graph/', emit: 'builder', build: buildWukongGitGraphLanding, indexable: true },

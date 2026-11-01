@@ -87,6 +87,7 @@ export function homeProductCardTrackEvent(product) {
 }
 
 const SPOTLIGHT_EVENTS = {
+  '/motion-prompt/': 'cta-product-motion-prompt',
   '/block-hoops/': 'cta-product-blockhoops',
   '/spider-turret/': 'cta-product-spider-turret',
   '/wukong-git-graph/': TRACK_EVENT.productWukongGitGraph,

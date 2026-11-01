@@ -8,6 +8,7 @@
 export const DS_CORE_NAME = 'ds-core'
 
 export const DS_SKIN_NAMES = [
+  'motion-prompt-landing',
   'blockhoops-landing',
   'spider-turret-landing',
   'wukong-git-graph-landing',
