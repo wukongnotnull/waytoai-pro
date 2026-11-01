@@ -74,30 +74,22 @@ body.motion-prompt-landing {
 .motion-prompt-landing .d-stage-dom .lucian-preview { width: 100%; height: 100%; }
 .motion-prompt-landing #d-canvas[hidden] { display: none; }
 
-/* Scenario navigation and independent motion/trigger facets. */
-.motion-prompt-landing .tools { position: relative; top: auto; }
+/* Scenario navigation and search conditions. */
+.motion-prompt-landing .tools { position: sticky; top: var(--mp-top-h); z-index: 20; }
 .motion-prompt-landing .category-path { display: flex; flex-wrap: wrap; align-items: center; color: var(--text-muted); font-size: 12px; gap: 4px; }
 .motion-prompt-landing .category-path .chip { border: 0; background: transparent; color: inherit; padding: 0; font-size: inherit; }
 .motion-prompt-landing .category-path .chip[aria-pressed="true"] { color: var(--text); }
-.motion-prompt-landing .category-path[hidden],
-.motion-prompt-landing .filter-status[hidden] { display: none; }
-.motion-prompt-landing .facet-panel { font-size: 13px; }
-.motion-prompt-landing .facet-panel summary { cursor: pointer; color: var(--text-muted); padding: 6px 0; width: fit-content; }
-.motion-prompt-landing .facet-body { padding: 12px 0; }
-.motion-prompt-landing .facet-help { color: var(--text-muted); margin: 0 0 16px; }
-.motion-prompt-landing .facet-body h3 { font-size: 13px; margin: 12px 0 8px; font-weight: 600; }
-.motion-prompt-landing .facet-group { border: 0; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
-.motion-prompt-landing .facet-group legend { color: var(--text-muted); font-size: 12px; margin-bottom: 7px; }
-.motion-prompt-landing .facet-option { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
-.motion-prompt-landing .facet-option input { accent-color: var(--accent); width: 14px; height: 14px; }
-.motion-prompt-landing .filter-status { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 12px; }
-.motion-prompt-landing .active-filters { display: flex; flex-wrap: wrap; gap: 6px; }
-.motion-prompt-landing .active-filter { color: var(--text); border: 0; background: color-mix(in srgb, var(--accent) 10%, transparent); border-radius: 4px; padding: 4px 8px; cursor: pointer; }
-.motion-prompt-landing .clear-filters { border: 0; background: transparent; color: var(--text-muted); text-decoration: underline; cursor: pointer; padding: 4px 0; }
+.motion-prompt-landing .category-path[hidden] { display: none; }
 @media (max-width: 600px) {
   .motion-prompt-landing .tools-in { gap: 10px; }
   .motion-prompt-landing #packs { gap: 6px; }
   .motion-prompt-landing #packs .chip { font-size: 12px; padding: 6px 8px; }
   .motion-prompt-landing .chips-sub { gap: 10px 14px; }
 }
-.motion-prompt-landing .facet-body { max-height: 50vh; overflow-y: auto; overscroll-behavior: contain; padding-right: 8px; }
+
+.motion-prompt-landing .tools .count { margin: 0; padding-top: 12px; min-height: 0; }
+
+/* Keep the result divider with the sticky count, including filtered groups. */
+.motion-prompt-landing .tools .count { padding-bottom: 10px; border-bottom: 1px solid var(--mp-line); }
+.motion-prompt-landing .pack { border-top: 0; }
+.motion-prompt-landing .pack:not([hidden]) ~ .pack:not([hidden]) { border-top: 1px solid var(--mp-line); }

@@ -126,8 +126,8 @@ export const messages = {
 
 // Dedicated gallery taxonomy controls.
 const taxonomyMessages = {
-  'zh-CN': { refine:'运动手法与触发方式', facetHelp:'同组多选匹配任一项；分类、搜索、运动手法和触发方式之间同时匹配。', techniques:'运动手法', triggers:'触发方式', clearFilters:'清除全部条件', categoryPath:'分类路径', sourceScope:'旧链接范围', searchCondition:'搜索：{q}', basic:'基础运动', reveal:'显隐与编排', visual:'形态与视觉', lettering:'文字与数字', spatial:'空间与交互', cinema:'镜头与时间' },
-  'zh-TW': { refine:'運動手法與觸發方式', facetHelp:'同組多選符合任一項；分類、搜尋、運動手法和觸發方式之間同時符合。', techniques:'運動手法', triggers:'觸發方式', clearFilters:'清除全部條件', categoryPath:'分類路徑', sourceScope:'舊連結範圍', searchCondition:'搜尋：{q}', basic:'基礎運動', reveal:'顯隱與編排', visual:'形態與視覺', lettering:'文字與數字', spatial:'空間與互動', cinema:'鏡頭與時間' },
-  en: { refine:'Motion techniques & triggers', facetHelp:'Match any selection within a group; match all of category, search, techniques and triggers.', techniques:'Motion techniques', triggers:'Triggers', clearFilters:'Clear all filters', categoryPath:'Category path', sourceScope:'Legacy link scope', searchCondition:'Search: {q}', basic:'Basic motion', reveal:'Reveal & choreography', visual:'Shape & appearance', lettering:'Text & numbers', spatial:'Space & interaction', cinema:'Camera & time' }
+  'zh-CN': { categoryPath:'分类路径', },
+  'zh-TW': { categoryPath:'分類路徑', },
+  en: { categoryPath:'Category path', }
 }
 for (const locale of Object.keys(taxonomyMessages)) Object.assign(messages[locale], taxonomyMessages[locale], {packFilterLabel: locale==='en'?'Filter by object or scenario':locale==='zh-TW'?'依使用對象與場景篩選':'按使用对象与场景筛选'})

@@ -21,7 +21,7 @@
   var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
   var state = {
     lang: root.lang,
-    path: [], techniques: [], triggers: [], sources: [], q: '',
+    path: [], sources: [], q: '',
     playing: !reduceMotion.matches,
     open: null,           // id shown in the detail view
     internalNav: 0,       // history entries this page pushed for the detail view
@@ -217,7 +217,6 @@
     $$('.pack', grid).forEach(function (sec) { sec.hidden = !$('.tile-box:not([hidden])', sec); });
     $('#empty').hidden = shown.length > 0;
     syncDomPreviews();
-    updateConditions();
     $('#count').textContent = shown.length === CAT.count ? t('count', { n: CAT.count }) : t('countOf', { n: shown.length, total: CAT.count });
   }
 
@@ -259,58 +258,13 @@
         pathChip(breadcrumb, label(node), state.path.slice(0, i + 1), i === nodes.length - 1, '');
       });
     }
-    buildFacets(); updateConditions();
     if (active) $$('[data-filter-key]').some(function (b) { if (b.getAttribute('data-filter-key') !== active) return false; b.focus({ preventScroll: true }); return true; });
-  }
-  function toggleFacet(key, slug) {
-    var at = state[key].indexOf(slug);
-    if (at < 0) state[key].push(slug); else state[key].splice(at, 1);
-    changeFilters();
-  }
-  function buildFacets() {
-    var groups = { '基础运动':'basic', '显隐与编排':'reveal', '形态与视觉':'visual', '文字与数字':'lettering', '空间与交互':'spatial', '镜头与时间':'cinema' };
-    ['techniques', 'triggers'].forEach(function (key) {
-      var host = $('#' + key); host.textContent = '';
-      if (key === 'techniques') host.appendChild(h('h3', { text: t(key) }));
-      var sections = key === 'techniques' ? Object.keys(groups) : [''];
-      sections.forEach(function (group) {
-        var field = h('fieldset', { class: 'facet-group' });
-        field.appendChild(h('legend', { text: group ? t(groups[group]) : t(key) }));
-        TAX[key].filter(function (n) { return !group || n.group === group; }).forEach(function (n) {
-          var input = h('input', { type: 'checkbox', value: n.slug, 'data-filter-key': key + ':' + n.slug });
-          input.checked = state[key].indexOf(n.slug) >= 0;
-          input.addEventListener('change', function () { toggleFacet(key, n.slug); });
-          field.appendChild(h('label', { class: 'facet-option' }, [input, h('span', { text: label(n) })]));
-        });
-        host.appendChild(field);
-      });
-    });
-    var n = state.techniques.length + state.triggers.length;
-    $('#facet-panel summary').textContent = t('refine') + (n ? ' · ' + n : '');
-  }
-  function updateConditions() {
-    var host = $('#active-filters'); host.textContent = '';
-    function removable(text, remove) {
-      var b = h('button', { type: 'button', class: 'active-filter', text: text + ' ×' });
-      b.addEventListener('click', function () { remove(); changeFilters(); }); host.appendChild(b);
-    }
-    var nodes = F.pathNodes(state.path);
-    if (nodes.length) removable(nodes.map(label).join(' / '), function () { state.path = []; });
-    if (state.q) removable(t('searchCondition', { q: state.q }), function () { state.q = ''; $('#q').value = ''; });
-    ['techniques', 'triggers'].forEach(function (key) {
-      TAX[key].forEach(function (n) { if (state[key].indexOf(n.slug) >= 0) removable(t(key) + ': ' + label(n), function () { state[key] = state[key].filter(function (s) { return s !== n.slug; }); }); });
-    });
-    if (state.sources.length) removable(t('sourceScope'), function () { state.sources = []; });
-    $('#filter-status').hidden = !host.childNodes.length;
   }
   function saveFilters(replace) {
     var url = location.pathname + F.serialize(state, location.search) + location.hash;
     if (url !== location.pathname + location.search + location.hash) history[replace ? 'replaceState' : 'pushState'](null, '', url);
   }
   function changeFilters(replace) { editingSearch = false; saveFilters(replace); buildChips(); applyFilter(); }
-  $('#clear-filters').addEventListener('click', function () {
-    Object.assign(state, F.parse('')); $('#q').value = ''; changeFilters();
-  });
 
   // ------------------------------------------------------------------ copy
   function copyText(text) {
@@ -491,7 +445,7 @@
   window.addEventListener('resize', function () { if (state.open) sizeDetailCanvas(); });
 
   // Keep source-pack deep links as an explicit removable scope.
-  function readParams() { Object.assign(state, F.parse(location.search)); }
+  function readParams() { Object.assign(state, F.parse(location.search)); saveFilters(true); }
 
   // ------------------------------------------------------------------ language, theme, playback
   function applyText() {

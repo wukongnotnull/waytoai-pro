@@ -21,12 +21,9 @@
     var a = el.taxonomy, path = s.path || [];
     if (!path.every(function (slug, i) { return a.path[i] === slug; })) return false;
     if (s.sources && s.sources.length && s.sources.indexOf(el.pack) < 0) return false;
-    if (s.techniques && s.techniques.length && !s.techniques.some(function (slug) { return a.techniques.indexOf(slug) >= 0; })) return false;
-    if (s.triggers && s.triggers.length && !s.triggers.some(function (slug) { return a.triggers.indexOf(slug) >= 0; })) return false;
     var hay = el._taxonomySearch || (el._taxonomySearch = searchText(el));
     return normalize(s.q).split(/\s+/).filter(Boolean).every(function (q) { return hay.indexOf(q) >= 0; });
   }
-  function known(raw, list) { return String(raw || '').split(',').filter(function (s, i, a) { return list.some(function (n) { return n.slug === s; }) && a.indexOf(s) === i; }); }
   function parse(query) {
     var p = new URLSearchParams(String(query || '').replace(/^\?/, ''));
     var path = pathNodes((p.get('category') || '').split('/').filter(Boolean)).map(function (n) { return n.slug; });
@@ -37,14 +34,12 @@
         if (C.packs.some(function (n) { return n.pack === id; }) && sources.indexOf(id) < 0) sources.push(id);
       });
     });
-    return { path: path, techniques: known(p.get('motion'), D.techniques), triggers: known(p.get('trigger'), D.triggers), q: p.get('q') || '', sources: sources };
+    return { path: path, q: p.get('q') || '', sources: sources };
   }
   function serialize(s, query) {
     var p = new URLSearchParams(String(query || '').replace(/^\?/, ''));
     ['category', 'motion', 'trigger', 'q', 'pack', 'source'].forEach(function (k) { p.delete(k); });
     if (s.path.length) p.set('category', s.path.join('/'));
-    if (s.techniques.length) p.set('motion', s.techniques.join(','));
-    if (s.triggers.length) p.set('trigger', s.triggers.join(','));
     if (s.q) p.set('q', s.q);
     if (s.sources.length) p.set('source', s.sources.join(','));
     return p.toString() ? '?' + p.toString() : '';

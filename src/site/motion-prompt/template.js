@@ -23,25 +23,13 @@ export default `
           </button>
         </div>
         <div class="chips" id="packs" role="group" aria-label="パックで絞り込む" data-t-attr="aria-label:packFilterLabel"></div>
-        <nav id="category-path" class="category-path" aria-label="Category path"></nav>
         <div class="chips chips-sub" id="cats" role="group" aria-label="カテゴリで絞り込む" data-t-attr="aria-label:catFilterLabel" hidden></div>
         <div class="chips chips-sub" id="subcats" role="group" hidden></div>
-        <details class="facet-panel" id="facet-panel">
-          <summary data-t="refine">按运动手法与触发方式筛选</summary>
-          <div class="facet-body">
-            <p class="facet-help" data-t="facetHelp">同组多选为“或”，不同组之间为“且”。</p>
-            <div id="techniques"></div>
-            <div id="triggers"></div>
-          </div>
-        </details>
-        <div class="filter-status" id="filter-status" hidden>
-          <div id="active-filters" class="active-filters"></div>
-          <button class="clear-filters" id="clear-filters" type="button" data-t="clearFilters">清除全部条件</button>
-        </div>
+        <nav id="category-path" class="category-path" aria-label="Category path"></nav>
+        <p class="count" id="count" role="status" aria-live="polite"></p>
       </div>
     </div>
     <div class="wrap">
-      <p class="count" id="count" role="status" aria-live="polite"></p>
       <div id="grid"></div>
       <p class="empty" id="empty" hidden data-t="empty">No matching samples. Try another name or tag.</p>
       <noscript><p class="empty">JavaScript is required for animated previews. <a href="/motion-prompt/api/v1/en/catalog.tsv">Download the catalog</a>.</p></noscript>

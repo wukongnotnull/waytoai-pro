@@ -37,3 +37,7 @@ Classify by the principal delivered object or complete feature purpose, not by t
 The controlled vocabulary contains 42 techniques in six groups and eight triggers. Synonyms are searchable aliases. Within a facet, selections use OR; category, search and the two facets use AND. Parent paths include descendants. Selecting a parent clears its descendants and old source scope, while preserving search/technique/trigger selections. Siblings sort by English name A–Z, including detail navigation.
 
 Readable filter state uses `category=text/headlines`, `motion=bounce,fade`, `trigger=click` and `q=...`. Refresh and history navigation restore all filters. Previous `pack` URLs are honored as a removable source scope and serialized as `source`; existing name hashes, legacy numeric hashes and dedicated code URLs remain compatible. Do not rename rendering packs when editing the taxonomy.
+
+### Simplified filtering
+
+The technique/trigger checkbox panel was removed at the user's request. Only category, search and legacy source scope filter results. Old `motion` / `trigger` parameters are ignored and removed; taxonomy annotation metadata remains available to search and details. This supersedes the earlier facet interaction description above.

@@ -15,6 +15,8 @@ for (const locale of ['zh-CN', 'zh-TW', 'en']) {
       expect(doc.querySelector('#gallery')).not.toBeNull()
       expect(doc.querySelector('#detail')).not.toBeNull()
       expect(doc.querySelector('#tray')).toBeNull()
+      expect(doc.querySelector('#facet-panel')).toBeNull()
+      expect(doc.querySelector('#filter-status')).toBeNull()
       expect(doc.querySelector('#d-pick')).toBeNull()
       expect(doc.querySelector('link[rel="canonical"]').href).toBe(`https://waytoai.cn${localePath(locale, '/motion-prompt/')}`)
       expect(doc.querySelector('.hero')).toBeNull()
