@@ -1,0 +1,179 @@
+<!-- Lucian UX/UI Prompt #350 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#350 -->
+<!--
+Element: Padlock toggle with lifting shackle
+ID: 350 · Category: Forms & Input · Tags: toggle, lock, privacy, share, icon
+What it does: Press the padlock and the keyhole turns sideways like a key, then the shackle pops up and opens with one leg free. Press again and the shackle drops back with a click as the body squashes slightly and the keyhole turns back. Once shared, the people who can see it appear one by one next to you, and the description and color change with it.
+How to use it: Press the padlock to share the document or lock it again
+Footprint: fixed size, square
+Needs: tokens.css (the --ux-* theme tokens and the .ux base). Map the tokens to the project's theme variables.
+Live demo: https://lucianlabs.dev/uxui-prompt/#350
+-->
+<style>/* lucianLabs UI 요소 — 공통 테마 토큰 (라이트 / 다크)
+   라이트 기본값 → 시스템이 다크면 다크 → data-theme으로 명시하면 그 값을 우선합니다.
+   요소 CSS는 --ux-* 토큰만 참조하므로, 프로젝트 테마 변수에 이 값을 매핑하면 됩니다. */
+:root{
+  color-scheme:light;
+  --ux-page:#F4F2EE;
+  --ux-surface:#FFFFFF;
+  --ux-surface-2:#F5F3EF;
+  --ux-surface-3:#EAE7E1;
+  --ux-ink:#16151B;
+  --ux-ink-2:#57535F;
+  --ux-ink-3:#8E8A97;
+  --ux-line:rgba(22,21,27,.09);
+  --ux-line-2:rgba(22,21,27,.17);
+  --ux-accent:#6A57F2;
+  --ux-accent-2:#2F8FE0;
+  --ux-accent-soft:rgba(106,87,242,.12);
+  --ux-accent-ink:#FFFFFF;
+  --ux-mint:#119C72;
+  --ux-warn:#D6731E;
+  --ux-danger:#D93A55;
+  --ux-glass:rgba(255,255,255,.58);
+  --ux-glass-line:rgba(255,255,255,.85);
+  --ux-shadow:rgba(40,30,80,.14);
+  --ux-shadow-strong:rgba(40,30,80,.3);
+  --ux-grad:linear-gradient(120deg,#7B61FF,#3D8BFF 55%,#1FB89A);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ux-page:#07080D;
+    --ux-surface:#13141C;
+    --ux-surface-2:#1A1B25;
+    --ux-surface-3:#252632;
+    --ux-ink:#F4F0E8;
+    --ux-ink-2:rgba(244,240,232,.68);
+    --ux-ink-3:rgba(244,240,232,.42);
+    --ux-line:rgba(255,255,255,.08);
+    --ux-line-2:rgba(255,255,255,.16);
+    --ux-accent:#B7A4FF;
+    --ux-accent-2:#7DB4FF;
+    --ux-accent-soft:rgba(183,164,255,.15);
+    --ux-accent-ink:#0B0C12;
+    --ux-mint:#7EE8C0;
+    --ux-warn:#FFB26B;
+    --ux-danger:#FF7D8C;
+    --ux-glass:rgba(255,255,255,.07);
+    --ux-glass-line:rgba(255,255,255,.18);
+    --ux-shadow:rgba(0,0,0,.45);
+    --ux-shadow-strong:rgba(0,0,0,.72);
+    --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ux-page:#07080D;
+  --ux-surface:#13141C;
+  --ux-surface-2:#1A1B25;
+  --ux-surface-3:#252632;
+  --ux-ink:#F4F0E8;
+  --ux-ink-2:rgba(244,240,232,.68);
+  --ux-ink-3:rgba(244,240,232,.42);
+  --ux-line:rgba(255,255,255,.08);
+  --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#B7A4FF;
+  --ux-accent-2:#7DB4FF;
+  --ux-accent-soft:rgba(183,164,255,.15);
+  --ux-accent-ink:#0B0C12;
+  --ux-mint:#7EE8C0;
+  --ux-warn:#FFB26B;
+  --ux-danger:#FF7D8C;
+  --ux-glass:rgba(255,255,255,.07);
+  --ux-glass-line:rgba(255,255,255,.18);
+  --ux-shadow:rgba(0,0,0,.45);
+  --ux-shadow-strong:rgba(0,0,0,.72);
+  --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+}
+/* 요소 공통 베이스 — 루트에 .ux 클래스를 붙입니다 */
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+/* :where()로 명시도를 0으로 둬서, 요소 클래스가 버튼·입력의 색과 글꼴을 덮어쓸 수 있게 합니다 */
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+/* 모션 줄이기: 전환은 즉시 끝나고, 무한 반복은 한 번으로 줄여 최종 상태가 보이게 합니다 */
+@media (prefers-reduced-motion:reduce){
+  .ux,.ux *,.ux *::before,.ux *::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}
+</style>
+<style>
+.u350{position:relative;width:340px;height:300px;display:flex;flex-direction:column;align-items:center;padding:22px 20px 24px;box-sizing:border-box;border-radius:28px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong);overflow:hidden;--c:var(--ux-ink)}
+.u350.is-open{--c:var(--ux-mint)}
+.u350-lk{position:relative;width:96px;height:112px;border:0;padding:0;background:none;border-radius:20px;cursor:pointer}
+.u350-lk:focus-visible{outline:2px solid var(--ux-accent);outline-offset:6px}
+.u350-lk svg{position:relative;width:100%;height:100%;overflow:visible}
+.u350-sh{fill:none;stroke:var(--c);stroke-width:9;stroke-linecap:round;transition:stroke .35s}
+.u350-bd{transform-box:view-box;transform-origin:48px 108px}
+.u350-bd>rect{fill:var(--c);transition:fill .35s}
+.u350-kh{transform-box:view-box;transform-origin:48px 80px}
+.u350-kh *{fill:var(--ux-surface)}
+
+.u350-ring{position:absolute;left:50%;top:72%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ux-mint) 35%,transparent),transparent 70%);opacity:0;pointer-events:none}
+.u350.is-pulse .u350-ring{animation:u350-ring .8s ease-out}
+@keyframes u350-ring{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(1.7)}}
+.u350-f{margin:14px 0 0;font-size:15px;font-weight:800}
+.u350-st{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:13px;font-weight:650;color:var(--ux-ink-3)}
+.u350-st i{font-style:normal;padding:3px 8px;border-radius:999px;background:var(--ux-surface-2);font-size:11.5px;font-weight:800;color:var(--ux-ink-2);transition:background-color .3s,color .3s}
+.u350.is-open .u350-st i{background:color-mix(in srgb,var(--ux-mint) 18%,transparent);color:var(--ux-mint)}
+.u350-ppl{display:flex;margin-top:auto;height:32px}
+.u350-av{width:32px;height:32px;margin-left:-8px;border-radius:50%;border:2.5px solid var(--ux-surface);box-sizing:border-box;background:linear-gradient(135deg,var(--a),var(--b));opacity:0;transform:translateX(-10px) scale(.5);transition:opacity .3s,transform .5s var(--ux-spring)}
+.u350-av:first-child{margin-left:0;opacity:1;transform:none}
+.u350.is-open .u350-av{opacity:1;transform:none;transition-delay:calc(var(--i) * 70ms + .35s)}
+@media (prefers-reduced-motion: reduce){.u350-av,.u350-sh,.u350-bd>rect{transition:none}.u350.is-pulse .u350-ring{animation:none}}
+</style>
+<div class="ux u350">
+  <button class="u350-lk" type="button" aria-label="Document lock" aria-pressed="true">
+    <span class="u350-ring" aria-hidden="true"></span>
+    <svg viewBox="0 0 96 112" aria-hidden="true">
+      <path class="u350-sh" d="M28 70 V40 a20 20 0 0 1 40 0 V60"/>
+      <g class="u350-bd"><rect x="12" y="52" width="72" height="56" rx="16"/><g class="u350-kh"><circle cx="48" cy="76" r="7"/><rect x="45" y="78" width="6" height="13" rx="3"/></g></g>
+    </svg>
+  </button>
+  <p class="u350-f">Q2 budget.pdf</p>
+  <p class="u350-st"><i class="u350-tag">Private</i><span class="u350-ds">Only you can view</span></p>
+  <div class="u350-ppl" aria-hidden="true">
+    <span class="u350-av" style="--i:0;--a:#8E95A8;--b:#5B6275"></span><span class="u350-av" style="--i:1;--a:#FF8A5B;--b:#FFD166"></span><span class="u350-av" style="--i:2;--a:#38D9A9;--b:#3D8BFF"></span><span class="u350-av" style="--i:3;--a:#B49CFF;--b:#FF6B9D"></span><span class="u350-av" style="--i:4;--a:#74C0FC;--b:#5C7CFA"></span>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var lk = root.querySelector('.u350-lk'), sh = root.querySelector('.u350-sh'), bd = root.querySelector('.u350-bd'), kh = root.querySelector('.u350-kh');
+  var tag = root.querySelector('.u350-tag'), ds = root.querySelector('.u350-ds');
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var open = false, A = [];
+  var UP = 'translateY(-15px)';
+  function play(el, frames, opt) { if (rm || !el.animate) { el.style.transform = frames[frames.length - 1].transform; return; } var a = el.animate(frames, Object.assign({ fill: 'forwards' }, opt)); A.push(a); }
+  lk.addEventListener('click', function () {
+    open = !open;
+    A.forEach(function (a) { a.commitStyles && a.commitStyles(); a.cancel(); }); A = [];
+    root.classList.toggle('is-open', open);
+    lk.setAttribute('aria-pressed', String(!open));
+    tag.textContent = open ? 'Shared' : 'Private';
+    ds.textContent = open ? 'Anyone with the link can view' : 'Only you can view';
+    if (open) {
+      play(kh, [{ transform: getComputedStyle(kh).transform === 'none' ? 'none' : getComputedStyle(kh).transform }, { transform: 'rotate(-90deg)' }], { duration: 220, easing: 'cubic-bezier(.4,0,.2,1)' });
+      play(sh, [{ transform: 'none' }, { transform: 'translateY(-19px)', offset: 0.55 }, { transform: UP }], { duration: 480, delay: 200, easing: 'cubic-bezier(.2,.9,.3,1)' });
+      play(bd, [{ transform: 'none' }, { transform: 'translateY(2px) scale(1.02,.97)', offset: 0.3 }, { transform: 'none' }], { duration: 360, delay: 200, easing: 'ease-out' });
+      if (!rm) { root.classList.remove('is-pulse'); void root.offsetWidth; root.classList.add('is-pulse'); }
+    } else {
+      play(sh, [{ transform: UP }, { transform: 'translateY(-21px)', offset: 0.25 }, { transform: 'translateY(1.5px)', offset: 0.75 }, { transform: 'none' }], { duration: 440, easing: 'cubic-bezier(.5,0,.4,1)' });
+      play(bd, [{ transform: 'none', offset: 0 }, { transform: 'none', offset: 0.62 }, { transform: 'translateY(2px) scale(1.04,.94)', offset: 0.78 }, { transform: 'none' }], { duration: 560 });
+      play(kh, [{ transform: 'rotate(-90deg)' }, { transform: 'none' }], { duration: 220, delay: 380, easing: 'cubic-bezier(.4,0,.2,1)' });
+    }
+  });
+  root.addEventListener('animationend', function () { root.classList.remove('is-pulse'); });
+})();
+</script>

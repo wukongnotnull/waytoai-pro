@@ -21,6 +21,7 @@ import {
  * sitemap.xml. Do not regenerate it from PAGES — that would defeat the point.
  */
 const EXPECTED_INVENTORY = [
+  ['/motion-prompt/', true],
   ['/block-hoops/', true],
   ['/spider-turret/', true],
   ['/wukong-git-graph/', true],

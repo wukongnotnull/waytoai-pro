@@ -7,6 +7,7 @@ import { PRODUCT } from './product-pages.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const BUILDER_FILES = {
+  'motion-prompt-landing': 'motion-prompt/build-landing.js',
   'blockhoops-landing': 'blockhoops/build-landing.js',
   'spider-turret-landing': 'spider-turret/build-landing.js',
   'wukong-git-graph-landing': 'wukong-git-graph/build-landing.js',

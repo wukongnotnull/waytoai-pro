@@ -1,0 +1,42 @@
+import template from './template.js'
+import { messages } from './messages.js'
+import { common as cn } from '../../i18n/zh-CN/common.js'
+import { common as tw } from '../../i18n/zh-TW/common.js'
+import { common as en } from '../../i18n/en/common.js'
+import { escapeHtml, escapeAttr } from '../../components/html.js'
+import { ogImageUrl } from '../../seo/og-image.js'
+import { renderSeoHead } from '../../seo/head.js'
+import { buildWebPageLd } from '../../seo/json-ld.js'
+import { renderDocument } from '../document.js'
+import { renderProductTopbar } from '../product-topbar.js'
+
+const PATH = '/motion-prompt/'
+export function motionPromptSeo(locale = 'zh-CN') {
+  const title = messages[locale].title
+  const description = locale === 'en' ? 'Explore 392 animated examples of motion graphics, camera moves, UI components, web effects and photo styles. Copy prompts and reference code for your AI.' : messages[locale].lead.replace('{n}', '392')
+  return renderSeoHead({ locale, path: PATH, title, description, ogImage: ogImageUrl('motion-prompt'), jsonLd: [buildWebPageLd({ locale, path: PATH, title, description })] })
+}
+export function renderMotionPromptBody(locale = 'zh-CN') {
+  const t = messages[locale]
+  const common = { 'zh-CN': cn, 'zh-TW': tw, en }[locale]
+  const body = template
+    .replace(/(<([a-z][a-z0-9]*)\b[^>]*\bdata-t="([^"]+)"[^>]*>)[\s\S]*?(<\/\2>)/g, (_, open, tag, key, close) => `${open}${escapeHtml((t[key] || key).replace('{n}', '392'))}${close}`)
+    .replace(/<[^>]+data-t-attr="[^"]+"[^>]*>/g, tag => {
+      const pairs = tag.match(/data-t-attr="([^"]+)"/)[1].split(',')
+      for (const pair of pairs) {
+        const [attr, key] = pair.trim().split(':')
+        const value = escapeAttr(t[key] || key)
+        const pattern = new RegExp(`\\b${attr}="[^"]*"`)
+        tag = pattern.test(tag) ? tag.replace(pattern, `${attr}="${value}"`) : tag.replace(/>$/, ` ${attr}="${value}">`)
+      }
+      return tag
+    })
+  const nav = renderProductTopbar({ locale, productPath: PATH, shellClass: 'mp-shell', brandHomeLabel: locale === 'en' ? 'WayToAI' : 'AI之道', productLabel: 'Motion Prompt', langSwitcher: common.langSwitcher })
+  const json = JSON.stringify(messages).replace(/</g, '\\u003c')
+  const scripts = ['canvas-i18n', 'runtime', 'character', 'scene', 'catalog', 'lucian-catalog', 'adapter', 'taxonomy-data', 'taxonomy', 'lucian', 'site'].map(name => `<script defer src="/motion-prompt/assets/${name}.js"></script>`).join('\n')
+  return { bodyClass: 'ds-product motion-prompt-landing theme-light', html: `${nav}${body}<script type="application/json" id="mp-messages">${json}</script>${scripts}` }
+}
+export function buildMotionPromptLanding(locale = 'zh-CN') {
+  const { bodyClass, html } = renderMotionPromptBody(locale)
+  return renderDocument({ locale, seo: motionPromptSeo(locale), cssNames: ['ds-core', 'product-chrome', 'motion-prompt-landing'], bodyClass, body: html })
+}

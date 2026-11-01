@@ -1,0 +1,116 @@
+@import url('/motion-prompt/assets/site.css');
+
+/* Gallery layout is adapted from Motion Prompt; color and type follow WayToAI. */
+body.motion-prompt-landing {
+  --mp-bg: var(--background);
+  --mp-surface: var(--card);
+  --mp-ink: var(--text);
+  --mp-muted: var(--text-muted);
+  --mp-line: var(--border);
+  --mp-line-strong: var(--border-hover);
+  --mp-accent: var(--text);
+  --mp-accent-ink: var(--background);
+  --mp-stage: var(--text);
+  --mp-shade: color-mix(in srgb, var(--text) 60%, transparent);
+  --mp-font: var(--font-sans);
+  --mp-mono: var(--font-mono);
+  --mp-top-h: 64px;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+.motion-prompt-landing .wrap,
+.motion-prompt-landing .mp-shell { max-width: 1280px; padding-inline: 32px; }
+/* Keep the header height and the sticky toolbar offset identical. */
+.motion-prompt-landing .doc-topbar { z-index: 25; height: var(--mp-top-h); }
+.motion-prompt-landing .doc-topbar-inner { height: 100%; }
+
+/* Override the shared section padding above the gallery toolbar. */
+.motion-prompt-landing #gallery { padding-top: 0; }
+.motion-prompt-landing .tools { background: var(--background); border: 0; }
+.motion-prompt-landing .tools-in { grid-template-columns: minmax(0, 1fr); }
+.motion-prompt-landing .tools-side { order: 0; }
+.motion-prompt-landing .search { flex: 1; width: auto; }
+.motion-prompt-landing .chip { border-radius: 7px; }
+.motion-prompt-landing .chips-sub { gap: 16px; }
+.motion-prompt-landing .chips-sub .chip {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 5px 0;
+  color: var(--text-muted);
+}
+.motion-prompt-landing .chips-sub .chip:hover { color: var(--text); }
+.motion-prompt-landing .chips-sub .chip[aria-pressed="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+}
+.motion-prompt-landing .tile,
+.motion-prompt-landing .tile-stage,
+.motion-prompt-landing .d-stage { border-radius: 0; }
+.motion-prompt-landing .tile-name { font-size: 15px; font-weight: 600; }
+.motion-prompt-landing .pack-h h3 { font-family: var(--font-serif); font-weight: 500; }
+.motion-prompt-landing .sec-h { font-family: var(--font-serif); font-weight: 500; }
+.motion-prompt-landing .foot { background: var(--background); padding-block: 24px; }
+.motion-prompt-landing .foot-in { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 20px; }
+.motion-prompt-landing dialog { margin: auto; background: var(--background); color: var(--text); }
+.motion-prompt-landing dialog::backdrop { background: var(--mp-shade); }
+
+@media (max-width: 600px) {
+  body.motion-prompt-landing { --mp-top-h: 96px; }
+  .motion-prompt-landing .wrap,
+  .motion-prompt-landing .mp-shell { padding-inline: 20px; }
+}
+
+/* Explicitly override the shared .btn foreground for gallery controls. */
+.motion-prompt-landing .btn { color: var(--text); }
+.motion-prompt-landing .btn-main { color: var(--background); }
+
+
+/* DOM-based samples remain isolated from the site and clickable through the tile. */
+.motion-prompt-landing .tile-stage-dom { position: relative; background: var(--background); }
+.motion-prompt-landing .lucian-preview { display: block; border: 0; width: 100%; height: 100%; background: var(--background); }
+.motion-prompt-landing .tile-stage-dom .lucian-preview { position: absolute; inset: 0; pointer-events: none; }
+.motion-prompt-landing .d-stage-dom { aspect-ratio: 4 / 3; }
+.motion-prompt-landing .d-stage-dom .lucian-preview { width: 100%; height: 100%; }
+.motion-prompt-landing #d-canvas[hidden] { display: none; }
+
+/* Scenario navigation and search conditions. */
+.motion-prompt-landing .tools { position: sticky; top: var(--mp-top-h); z-index: 20; }
+@media (max-width: 600px) {
+  .motion-prompt-landing .tools-in { gap: 10px; }
+  .motion-prompt-landing #packs { gap: 6px; }
+  .motion-prompt-landing #packs .chip { font-size: 12px; padding: 6px 8px; }
+  .motion-prompt-landing .chips-sub { gap: 10px 14px; }
+}
+
+
+
+/* Keep the result divider with the sticky count, including filtered groups. */
+
+.motion-prompt-landing .pack { border-top: 0; }
+.motion-prompt-landing .pack:not([hidden]) ~ .pack:not([hidden]) { border-top: 1px solid var(--mp-line); }
+
+/* Compact toolbar: search, regular category grid, then subcategories and count. */
+.motion-prompt-landing .tools-in { gap: 12px; padding-block: 14px 0; }
+.motion-prompt-landing .tools-side { gap: 10px; }
+.motion-prompt-landing .filter-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding-block: 2px 12px; border-bottom: 1px solid var(--mp-line); }
+.motion-prompt-landing .filter-meta #cats { flex: 1; min-width: 0; }
+.motion-prompt-landing .filter-meta #subcats { order: 2; flex-basis: 100%; }
+.motion-prompt-landing .tools .count { margin: 0 0 0 auto; min-height: 0; padding: 0; white-space: nowrap; font-size: 11.5px; }
+.motion-prompt-landing #packs { gap: 7px; }
+@media (min-width: 1021px) {
+  .motion-prompt-landing #packs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .motion-prompt-landing #packs .chip { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 40px; padding: 7px 10px; font-size: 12.5px; line-height: 1.3; white-space: normal; text-align: left; }
+  .motion-prompt-landing #packs .chip small { flex: none; margin: 0; font-size: 10.5px; }
+}
+@media (max-width: 767px) {
+  .motion-prompt-landing .filter-meta { gap: 10px; }
+  .motion-prompt-landing .filter-meta #cats { flex-basis: 100%; }
+  .motion-prompt-landing .tools .count { margin-left: 0; }
+}
+
+/* Uniform gallery frames; native 16:9 canvases fill the frame without cropping. */
+.motion-prompt-landing .tile-stage { position: relative; }
+.motion-prompt-landing .tile-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }

@@ -1,3 +1,4 @@
+import { renderMotionPromptBody, motionPromptSeo } from './motion-prompt/build-landing.js'
 import { renderBlockhoopsBody, blockhoopsSeo } from './blockhoops/build-landing.js'
 import { renderSpiderTurretBody, spiderTurretSeo } from './spider-turret/build-landing.js'
 import { PAGES } from './registry.js'
@@ -15,6 +16,7 @@ import { renderWukongGitGraphBody, wukongGitGraphSeo } from './wukong-git-graph/
 
 /** Astro `[...slug]` renderers for registry pages with `emit: 'builder'`. */
 export const PRODUCT = {
+  'motion-prompt-landing': { seo: motionPromptSeo, body: renderMotionPromptBody, cssNames: ['ds-core', 'product-chrome', 'motion-prompt-landing'] },
   'blockhoops-landing': { seo: blockhoopsSeo, body: renderBlockhoopsBody, cssNames: ['ds-core', 'product-chrome', 'blockhoops-landing'] },
   'spider-turret-landing': { seo: spiderTurretSeo, body: renderSpiderTurretBody, cssNames: ['ds-core', 'product-chrome', 'spider-turret-landing'] },
   'wukong-git-graph-landing': { seo: wukongGitGraphSeo, body: renderWukongGitGraphBody, cssNames: ['ds-core', 'product-chrome', 'wukong-git-graph-landing'] },

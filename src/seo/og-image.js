@@ -17,6 +17,7 @@ export const OG_IMAGE_WIDTH = 1200
 export const OG_IMAGE_HEIGHT = 630
 
 export const OG_IMAGES = {
+  'motion-prompt': '/og/motion-prompt.png',
   blockhoops: '/og/blockhoops.png',
   'spider-turret': '/og/spider-turret.png',
   'wukong-git-graph': '/og/wukong-git-graph.png',

@@ -1,0 +1,207 @@
+<!-- Lucian UX/UI Prompt — Hand-drawn annotations · MIT License (c) 2026 Seokwoooo · https://waytoai.cn/motion-prompt#lucian--hand-annotations -->
+<!--
+Element: Hand-drawn annotations
+Category: Text Motion · Tags: text, annotation, sketch, svg, emphasis
+What it does: Draw sketchy underlines, circles, boxes and strike-throughs onto the key words of a sentence. Each mark is drawn twice, slightly wobbly, so it feels like a pen, and the words are marked one after another. Pick another style and the old marks are erased in reverse before the new ones are drawn.
+How to use it: Pick a mark style below. Press the same style again to redraw it
+Footprint: fixed size, square
+Needs: tokens.css (the --ux-* theme tokens and the .ux base). Map the tokens to the project's theme variables.
+Live demo: https://waytoai.cn/motion-prompt#lucian--hand-annotations
+-->
+<style>/* lucianLabs UI 요소 — 공통 테마 토큰 (라이트 / 다크)
+   라이트 기본값 → 시스템이 다크면 다크 → data-theme으로 명시하면 그 값을 우선합니다.
+   요소 CSS는 --ux-* 토큰만 참조하므로, 프로젝트 테마 변수에 이 값을 매핑하면 됩니다. */
+:root{
+  color-scheme:light;
+  --ux-page:#F4F2EE;
+  --ux-surface:#FFFFFF;
+  --ux-surface-2:#F5F3EF;
+  --ux-surface-3:#EAE7E1;
+  --ux-ink:#16151B;
+  --ux-ink-2:#57535F;
+  --ux-ink-3:#8E8A97;
+  --ux-line:rgba(22,21,27,.09);
+  --ux-line-2:rgba(22,21,27,.17);
+  --ux-accent:#6A57F2;
+  --ux-accent-2:#2F8FE0;
+  --ux-accent-soft:rgba(106,87,242,.12);
+  --ux-accent-ink:#FFFFFF;
+  --ux-mint:#119C72;
+  --ux-warn:#D6731E;
+  --ux-danger:#D93A55;
+  --ux-glass:rgba(255,255,255,.58);
+  --ux-glass-line:rgba(255,255,255,.85);
+  --ux-shadow:rgba(40,30,80,.14);
+  --ux-shadow-strong:rgba(40,30,80,.3);
+  --ux-grad:linear-gradient(120deg,#7B61FF,#3D8BFF 55%,#1FB89A);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ux-page:#07080D;
+    --ux-surface:#13141C;
+    --ux-surface-2:#1A1B25;
+    --ux-surface-3:#252632;
+    --ux-ink:#F4F0E8;
+    --ux-ink-2:rgba(244,240,232,.68);
+    --ux-ink-3:rgba(244,240,232,.42);
+    --ux-line:rgba(255,255,255,.08);
+    --ux-line-2:rgba(255,255,255,.16);
+    --ux-accent:#B7A4FF;
+    --ux-accent-2:#7DB4FF;
+    --ux-accent-soft:rgba(183,164,255,.15);
+    --ux-accent-ink:#0B0C12;
+    --ux-mint:#7EE8C0;
+    --ux-warn:#FFB26B;
+    --ux-danger:#FF7D8C;
+    --ux-glass:rgba(255,255,255,.07);
+    --ux-glass-line:rgba(255,255,255,.18);
+    --ux-shadow:rgba(0,0,0,.45);
+    --ux-shadow-strong:rgba(0,0,0,.72);
+    --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ux-page:#07080D;
+  --ux-surface:#13141C;
+  --ux-surface-2:#1A1B25;
+  --ux-surface-3:#252632;
+  --ux-ink:#F4F0E8;
+  --ux-ink-2:rgba(244,240,232,.68);
+  --ux-ink-3:rgba(244,240,232,.42);
+  --ux-line:rgba(255,255,255,.08);
+  --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#B7A4FF;
+  --ux-accent-2:#7DB4FF;
+  --ux-accent-soft:rgba(183,164,255,.15);
+  --ux-accent-ink:#0B0C12;
+  --ux-mint:#7EE8C0;
+  --ux-warn:#FFB26B;
+  --ux-danger:#FF7D8C;
+  --ux-glass:rgba(255,255,255,.07);
+  --ux-glass-line:rgba(255,255,255,.18);
+  --ux-shadow:rgba(0,0,0,.45);
+  --ux-shadow-strong:rgba(0,0,0,.72);
+  --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+}
+/* 요소 공통 베이스 — 루트에 .ux 클래스를 붙입니다 */
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+/* :where()로 명시도를 0으로 둬서, 요소 클래스가 버튼·입력의 색과 글꼴을 덮어쓸 수 있게 합니다 */
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+/* 모션 줄이기: 전환은 즉시 끝나고, 무한 반복은 한 번으로 줄여 최종 상태가 보이게 합니다 */
+@media (prefers-reduced-motion:reduce){
+  .ux,.ux *,.ux *::before,.ux *::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}
+</style>
+<style>
+.u392{position:relative;width:340px;height:300px;display:flex;flex-direction:column;padding:22px 22px 16px;border-radius:28px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong);overflow:hidden}
+.u392-k{margin:0;font-size:12px;font-weight:750;color:var(--ux-ink-3)}
+.u392-bx{position:relative;margin-top:14px}
+.u392-p{position:relative;z-index:1;margin:0;font-size:20px;line-height:1.75;font-weight:700;letter-spacing:-.03em;color:var(--ux-ink)}
+.u392-p b{font-weight:850}
+.u392-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.u392-svg path{fill:none;stroke:var(--ux-danger);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.u392-svg path.b{stroke-width:1.6;opacity:.7}
+.u392-ft{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--ux-surface-2)}
+.u392-ty{height:34px;border:0;border-radius:10px;background:none;font-size:12.5px;font-weight:700;color:var(--ux-ink-3);transition:background-color .25s,color .25s}
+.u392-ty[aria-pressed="true"]{background:var(--ux-surface);color:var(--ux-ink);box-shadow:0 0 0 1px var(--ux-line),0 4px 10px -6px var(--ux-shadow-strong)}
+</style>
+<div class="ux u392">
+  <p class="u392-k">Quarter plan memo</p>
+  <div class="u392-bx">
+    <p class="u392-p">This quarter we want to <b>double</b> the <b>sign-up rate</b> and cut first-week <b>churn</b> in half.</p>
+    <svg class="u392-svg" aria-hidden="true"></svg>
+  </div>
+  <div class="u392-ft" role="group" aria-label="Mark style">
+    <button class="u392-ty" type="button" aria-pressed="true">Underline</button>
+    <button class="u392-ty" type="button" aria-pressed="false">Circle</button>
+    <button class="u392-ty" type="button" aria-pressed="false">Box</button>
+    <button class="u392-ty" type="button" aria-pressed="false">Strike</button>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var NS = 'http://www.w3.org/2000/svg';
+  var bx = root.querySelector('.u392-bx'), svg = root.querySelector('.u392-svg');
+  var words = Array.prototype.slice.call(root.querySelectorAll('.u392-p b'));
+  var tys = Array.prototype.slice.call(root.querySelectorAll('.u392-ty'));
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var kind = 0, run = 0;
+  function j(n) { return (Math.random() - 0.5) * 2 * n; }
+  function shape(r, type, pass) {
+    var x = r.x, y = r.y, w = r.w, h = r.h, d = '', s = pass ? 1.6 : 1;
+    if (type === 0) d = 'M' + (x - 2) + ' ' + (y + h - 1 + j(1.5)) + ' Q' + (x + w / 2) + ' ' + (y + h + 3 * s + j(2)) + ' ' + (x + w + 3) + ' ' + (y + h - 2 + j(1.5));
+    if (type === 3) d = 'M' + (x - 3) + ' ' + (y + h * 0.55 + j(2)) + ' Q' + (x + w / 2) + ' ' + (y + h * 0.45 + j(3)) + ' ' + (x + w + 3) + ' ' + (y + h * 0.52 + j(2));
+    if (type === 2) {
+      var pts = [[x - 4 + j(1.5), y - 1 + j(1.5)], [x + w + 4 + j(1.5), y - 2 + j(1.5)], [x + w + 3 + j(1.5), y + h + 2 + j(1.5)], [x - 3 + j(1.5), y + h + 1 + j(1.5)], [x - 4 + j(1), y - 3 + j(1)]];
+      d = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
+    }
+    if (type === 1) {
+      var cx = x + w / 2, cy = y + h / 2, rx = w / 2 + 9, ry = h / 2 + 5, a0 = -2.2 + j(0.3), out = [];
+      for (var i = 0; i <= 26; i++) {
+        var a = a0 + (i / 26) * (Math.PI * 2 + 0.6), k = 1 + j(0.05) + i * 0.004 * s;
+        out.push((cx + Math.cos(a) * rx * k).toFixed(1) + ' ' + (cy + Math.sin(a) * ry * k).toFixed(1));
+      }
+      d = 'M' + out.join(' L');
+    }
+    return d;
+  }
+  function rectOf(b) {
+    var br = bx.getBoundingClientRect(), k = bx.offsetWidth / (br.width || 1), rs = b.getClientRects()[0] || b.getBoundingClientRect();
+    return { x: (rs.left - br.left) * k, y: (rs.top - br.top) * k + 4, w: rs.width * k, h: rs.height * k - 8 };
+  }
+  function animate(p, from, to, dur, delay, done) {
+    if (rm || !p.animate) { p.style.strokeDashoffset = to; if (done) done(); return; }
+    var a = p.animate([{ strokeDashoffset: from }, { strokeDashoffset: to }], { duration: dur, delay: delay, easing: 'cubic-bezier(.55,.1,.35,1)', fill: 'both' });
+    a.onfinish = function () { p.style.strokeDashoffset = to; if (done) done(); };
+  }
+  function draw(type) {
+    run += 1;
+    var me = run;
+    var old = Array.prototype.slice.call(svg.querySelectorAll('path')), left = old.length;
+    var go = function () {
+      if (me !== run || !root.isConnected) return;
+      svg.textContent = '';
+      words.forEach(function (b, wi) {
+        var r = rectOf(b);
+        [0, 1].forEach(function (pass) {
+          var p = document.createElementNS(NS, 'path');
+          p.setAttribute('d', shape(r, type, pass));
+          if (pass) p.setAttribute('class', 'b');
+          svg.appendChild(p);
+          var len = p.getTotalLength();
+          p.style.strokeDasharray = len + ' ' + len;
+          p._len = len;
+          animate(p, len, 0, 380 + len * 1.4, wi * 420 + pass * 200);
+        });
+      });
+    };
+    if (!left) { go(); return; }
+    old.forEach(function (p) { animate(p, 0, p._len || 200, 260, 0, function () { if (--left === 0) go(); }); });
+  }
+  tys.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      kind = i;
+      tys.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      draw(i);
+    });
+  });
+  requestAnimationFrame(function () { draw(0); });
+})();
+</script>

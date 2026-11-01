@@ -1,0 +1,35 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
+// Anime scene: load /motion-prompt/assets/scene.js and await MP_SCENE.ready.
+// Sky image: /motion-prompt/scenes/anime-sky.webp. Buildings and upright trees are drawn by the scene helper. Frame: 640x360 (16:9).
+// Site character layer: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Transparent six-view asset: /motion-prompt/characters/young-man-six-views.webp (owner-supplied, separate from code MIT).
+// Motion Prompt — Handheld · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#camera--handheld
+//
+// Handheld / 手持ち
+// Pack: camera (Camera moves & transitions) · Category: Shooting Style & Time
+// What happens: Adds a small, irregular shake to the whole frame, as if the camera were held by hand instead of on a tripod.
+// Motion spec:
+//   - Camera: position almost fixed; yaw, pitch, roll and height each get a sum of sine waves with different periods (T = 2π×u/4.7)
+//   - Yaw (rad) = 0.016·sin(3T) + 0.008·sin(7T+1) + 0.004·sin(13T+2), at most about ±1.6°
+//   - Pitch (rad) = 0.012·sin(4T+2) + 0.006·sin(9T+0.5) + 0.003·sin(17T+1.2), at most about ±1.2°
+//   - Roll (rad) = 0.02·sin(5T+1) + 0.008·sin(11T+3), at most about ±1.6°; height = 1.5 + 0.03·sin(6T) m
+//   - Subject: a person stands still 6.5 m ahead; the shake runs continuously with no easing or hold
+//   - All multipliers are integers, so it loops seamlessly every 4.7 s; top-right readout shows mpText("HANDHELD")
+// When to use it: To give a documentary feel or the sense of being present in the scene.
+// Tags: handheld, camera shake, shaky, documentary, wobble, noise, realism
+// Size: 640x360 px · Cycle: 9.4 s
+// Needs: kit camera -> /motion-prompt/api/v1/kit/camera.js
+// Live demo: https://waytoai.cn/motion-prompt#camera--handheld
+//
+// cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
+// Element code starts here. CELLS, constants and helpers live in the kit.
+
+
+// 10 手持ち
+CELLS[9] = shot((k, w, h, u) => {
+  const T = u * 2 * Math.PI / CYC;   // 周期をサイクルに合わせて継ぎ目なし
+  const n = (a, b, c2) => Math.sin(T * a + b) * c2;
+  const yaw = n(3, 0, .016) + n(7, 1, .008) + n(13, 2, .004), pitch = n(4, 2, .012) + n(9, .5, .006) + n(17, 1.2, .003), roll = n(5, 1, .02) + n(11, 3, .008);
+  world(k, w, h, cam({ yaw, pitch, roll, y: 1.5 + n(6, 0, .03) }), { person: { z: 6.5 } });
+  return mpText('HANDHELD');
+});

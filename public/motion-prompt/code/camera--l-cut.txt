@@ -1,0 +1,29 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
+// Anime scene: load /motion-prompt/assets/scene.js and await MP_SCENE.ready.
+// Sky image: /motion-prompt/scenes/anime-sky.webp. Buildings and upright trees are drawn by the scene helper. Frame: 640x360 (16:9).
+// Site character layer: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Transparent six-view asset: /motion-prompt/characters/young-man-six-views.webp (owner-supplied, separate from code MIT).
+// Motion Prompt — L-cut · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#camera--l-cut
+//
+// L-cut / Lカット
+// Pack: camera (Camera moves & transitions) · Category: Transitions
+// What happens: The previous scene's audio carries on for a while after the picture has changed; the picture is shown on top with video and audio timelines below.
+// Motion spec:
+//   - Join: the picture is a straight cut; only the audio switches to the next scene (B) after the picture does. The offset is 20% of the timeline (0.72 s)
+//   - Playhead: moves left to right at constant speed over 3.6 s (0.4 s to 4.0 s); picture switches at 55% (about 2.38 s), audio at 75% (about 3.10 s)
+//   - In the offset section (55–75%) the picture is already B while the audio is still A; the section is marked with a pale blue band and two blue dashed lines
+//   - Layout: the top 134 px is the picture (fixed camera, subjects do not move); the bottom 74 px holds two timeline rows, video and audio (A grey, B pale blue, waveform on the audio row)
+//   - Labels: "映像A / 映像B" (video A / B) at bottom left of the picture; the audio now playing at bottom right (mpText("♪ Aの音") grey → mpText("♪ Bの音") blue)
+//   - Return: cross-fade back to the start over the last 0.5 s (one pass = 4.7 s)
+// When to use it: To keep a speaker's voice running while showing the listener's reaction or related footage.
+// Tags: l-cut, l cut, split edit, audio lag, sound carries over, audio transition, edit
+// Size: 640x360 px · Cycle: 9.4 s
+// Needs: kit camera -> /motion-prompt/api/v1/kit/camera.js
+// Live demo: https://waytoai.cn/motion-prompt#camera--l-cut
+//
+// cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
+// Element code starts here. CELLS, constants and helpers live in the kit.
+
+
+// 24 Lカット: 映像が先に次の場面（B）へ切り替わり、前の場面（A）の音が残る
+CELLS[23] = shot(splitCell(-0.2), 134);

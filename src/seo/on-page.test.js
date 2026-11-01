@@ -24,8 +24,8 @@ for (const page of PAGES.filter((p) => p.indexable)) {
 }
 
 describe('on-page SEO across 简 / 繁 / EN', () => {
-  it('covers all 39 indexable URLs', () => {
-    expect(rendered).toHaveLength(13 * LOCALES.length)
+  it('covers all 42 indexable URLs', () => {
+    expect(rendered).toHaveLength(14 * LOCALES.length)
   })
 
   it.each(rendered.map((r) => r.id))('%s has one H1, a named title, and a usable description', (id) => {

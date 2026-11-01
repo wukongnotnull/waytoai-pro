@@ -18,6 +18,8 @@ Astro 静态站，路径式三语（简 / 繁 / EN），不会按浏览器语言
 
 ## 产品
 
+- **[Motion Prompt](https://waytoai.cn/motion-prompt)** — 392 个动态与交互示例、分类搜索与 AI 提示词复制，整合 Shohei Ohtaki 的 Motion Prompt 与 Seokwoooo 的 Lucian Animation（均为 MIT）。
+
 - **[Wukong Git Graph](https://waytoai.cn/wukong-git-graph)** — 在 Codex 或 Claude Code 中只读查看提交、分支与变更文件。
 
 - **[Qnoto](https://waytoai.cn/qnoto)** — 鼠标移到 MacBook 刘海，笔记立刻展开。本机 Markdown，不必账号。
