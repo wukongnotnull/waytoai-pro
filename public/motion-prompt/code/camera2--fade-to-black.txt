@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Anime scene: load /motion-prompt/assets/scene.js and await MP_SCENE.ready.
 // Sky image: /motion-prompt/scenes/anime-sky.webp. Buildings and upright trees are drawn by the scene helper. Frame: 640x360 (16:9).
 // Site character layer: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
@@ -12,11 +13,11 @@
 //   - Black: fully black from 2.6 s to 3.1 s; at 2.9 s the incoming picture is swapped in unseen, with a straight cut
 //   - Fade in: from 3.1 s to 4.3 s (1.2 s) the black goes from 100% → 0 with the same easing
 //   - Camera: fixed in both pictures (A at height 1.4 m; B at height 1.6 m, pitch +0.1 rad); the subjects do not move either
-//   - Alternates A→B and B→A every 4.7 s (9.4 s for the round trip); top-right readout shows "FADE OUT" / "FADE IN"; the viewfinder marks stay over the black
+//   - Alternates A→B and B→A every 4.7 s (9.4 s for the round trip); top-right readout shows mpText("FADE OUT") / mpText("FADE IN"); the viewfinder marks stay over the black
 // When to use it: For a chapter break, a long passage of time, or the end of a story.
 // Tags: fade to black, fade out, fade in, black, ending, transition
 // Size: 640x360 px · Cycle: 9.4 s
-// Needs: kit camera2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/camera2.js
+// Needs: kit camera2 -> /motion-prompt/api/v1/kit/camera2.js
 // Live demo: https://waytoai.cn/motion-prompt#camera2--fade-to-black
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -29,4 +30,4 @@ CELLS[18] = shot(abCell((k, w, h, u, A, B) => {
   if (u < 2.9) A(k, w, h); else B(k, w, h);
   const a = u < 2.9 ? out : 1 - inn;
   if (a > 0) { k.fillStyle = `rgba(20,20,24,${a.toFixed(3)})`; k.fillRect(0, 0, w, h); }
-}, u => u < 2.9 ? 'FADE OUT' : 'FADE IN'));
+}, u => u < 2.9 ? mpText('FADE OUT') : mpText('FADE IN')));

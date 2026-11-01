@@ -1,29 +1,31 @@
+const mpText = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.text : s => s;
+  const mpFont = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.font : s => s;
 // Motion Prompt #097-120 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#097
 //
 // Kit for pack "photo" (Photo looks, lighting & styles / 写真の表現・光と画風): the constants and helpers its elements share.
-// Elements #097-120 · 539x208 px · cycle 5 s. Element code: https://showheyohtaki.github.io/motion-prompt/api/v1/en/e/<id>.txt (or /ja/).
+// Elements #097-120 · 576x324 px · cycle 5 s. Element code: https://showheyohtaki.github.io/motion-prompt/api/v1/en/e/<id>.txt (or /ja/).
 //
 // Run one element standalone in a browser:
 //   1. paste this file into a <script>,
 //   2. paste the element code below it (it assigns CELLS[n - 1], n = the element number inside the pack),
 //   3. then add:
-//        const c = document.createElement('canvas'); c.width = 539; c.height = 208; document.body.append(c);
+//        const c = document.createElement('canvas'); c.width = 576; c.height = 324; document.body.append(c);
 //        const k = c.getContext('2d'), cell = CELLS.find(Boolean), t0 = performance.now();
 //        (function loop() {
 //          const u = ((performance.now() - t0) / 1000) % 5;   // seconds, 0 <= u < 5
-//          k.setTransform(1, 0, 0, 1, 0, 0); k.clearRect(0, 0, 539, 208);
-//          k.save(); cell(k, 539, 208, u); k.restore();
+//          k.setTransform(1, 0, 0, 1, 0, 0); k.clearRect(0, 0, 576, 324);
+//          k.save(); cell(k, 576, 324, u); k.restore();
 //          requestAnimationFrame(loop);
 //        })();
 // Every cell is a pure function of u, so the same call renders video frames: u = frame / fps.
 
 // @kit
-// 写真の表現・光と画風 24（カード 539x208、1周 5秒）。各コマは時間 u の純関数。
+// 写真の表現・光と画風 24（カード 576x324、1周 5秒）。各コマは時間 u の純関数。
 // 絵は平らな図形だけで描く。場面は3つを全コマで使い回す: ①光＝地平線の前の胸像 ②レンズ＝街角 ③仕上げ＝胸像と風景。
 // 人物は顔・髪のない丸い頭のピクト。光はアンバー1色の面、影は一段濃い平らな面で表す。
 // 色が主役の効果（モノクロ・デュオトーンなど）は、同じ場面の色の割り当て（パレット）を差し替えて見せる。
 // 多くの見本は「効果なし → あり → なし」を env(u) で切り替える（0.4〜1.4秒で入り、4.0秒まで保ち、4.8秒までに戻る）。
-const CW = 539, CH = 208, CYC = 5;
+const CW = 576, CH = 324, CYC = 5;
 const TAU = Math.PI * 2;
 const MONO = '"SF Mono", ui-monospace, Menlo, monospace';
 
@@ -174,7 +176,7 @@ function stagePortrait(k, p, o = {}) {
   const D = pen(k);
   D.rect(0, 0, CW, CH, p.sky); D.rect(0, 92, CW, HZ - 92, p.sky2);
   if (o.sun) sun(D, o.sun[0], o.sun[1], o.sun[2], p, o.sun[3]);
-  D.poly([[0, HZ], [0, 134], [70, 124], [150, 136], [230, 126], [330, 134], [420, 122], [539, 132], [539, HZ]], p.far);
+  D.poly([[0, HZ], [0, 134], [70, 124], [150, 136], [230, 126], [330, 134], [420, 122], [CW, 132], [CW, HZ]], p.far);
   building(D, 34, HZ, 38, 50, p, 1); building(D, 76, HZ, 30, 32, p, 2);
   D.rect(0, HZ, CW, CH - HZ, p.ground);
   if (o.cast) { const L = o.cast; D.poly([[402, HZ], [405, HZ], [405 + L, HZ + 9], [402 + L, HZ + 9]], p.cast); D.poly([[452, HZ], [460, HZ], [460 + L * 0.9, HZ + 16], [452 + L * 0.9, HZ + 16]], p.cast); }
@@ -207,9 +209,9 @@ function stageLand(k, p, o = {}) {
   D.rect(0, 0, CW, CH, p.sky); D.rect(0, 100, CW, 60, p.sky2);
   if (o.sunOn !== false) sun(D, 432, 54, 15, p);
   if (o.land !== false) {
-    D.poly([[150, 162], [150, 130], [210, 116], [262, 124], [318, 100], [372, 114], [430, 104], [490, 120], [539, 110], [539, 162]], p.far);
+    D.poly([[150, 162], [150, 130], [210, 116], [262, 124], [318, 100], [372, 114], [430, 104], [490, 120], [CW, 110], [CW, 162]], p.far);
     building(D, 346, 134, 30, 24, p, 3);
-    D.poly([[150, 162], [150, 146], [226, 136], [300, 144], [368, 130], [440, 140], [500, 132], [539, 136], [539, 162]], p.mid);
+    D.poly([[150, 162], [150, 146], [226, 136], [300, 144], [368, 130], [440, 140], [500, 132], [CW, 136], [CW, 162]], p.mid);
     D.rect(0, 160, CW, CH - 160, p.ground);
     tree(D, 486, 162, 19, p); tree(D, 452, 162, 12, p);
   } else D.rect(0, 160, CW, CH - 160, p.ground);
@@ -221,9 +223,9 @@ function stageLand(k, p, o = {}) {
 // 右上の数値（camera パックと同じ控えめな札）
 function hud(k, s) {
   k.save(); k.globalAlpha = 1;
-  const m = 13, f = `600 15px ${MONO}`; k.font = f; const ww = k.measureText(s).width;
+  const m = 13, f = `600 15px ${MONO}`; k.font = mpFont(f); const ww = k.measureText(mpText(s)).width;
   k.fillStyle = 'rgba(255,255,255,.82)'; k.beginPath(); k.roundRect(CW - m - 14 - ww - 10, m + 6, ww + 20, 23, 6); k.fill();
-  k.fillStyle = '#6E6E73'; k.textAlign = 'right'; k.textBaseline = 'middle'; k.fillText(s, CW - m - 14, m + 18);
+  k.fillStyle = '#6E6E73'; k.textAlign = 'right'; k.textBaseline = 'middle'; k.fillText(mpText(s), CW - m - 14, m + 18);
   k.restore();
 }
 // 右下の、真上から見た配置図: 頭（下がカメラ側）と光の位置。lights = [[角度, 明るさ0..1]]、角度は 0 = カメラ側、+90° = 画面の左

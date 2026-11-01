@@ -46,7 +46,9 @@ body.motion-prompt-landing {
   color: var(--text);
   font-weight: 600;
 }
-.motion-prompt-landing .tile-stage { border-radius: 10px; }
+.motion-prompt-landing .tile,
+.motion-prompt-landing .tile-stage,
+.motion-prompt-landing .d-stage { border-radius: 0; }
 .motion-prompt-landing .tile-name { font-size: 15px; font-weight: 600; }
 .motion-prompt-landing .pack-h h3 { font-family: var(--font-serif); font-weight: 500; }
 .motion-prompt-landing .sec-h { font-family: var(--font-serif); font-weight: 500; }
@@ -108,3 +110,7 @@ body.motion-prompt-landing {
   .motion-prompt-landing .filter-meta #cats { flex-basis: 100%; }
   .motion-prompt-landing .tools .count { margin-left: 0; }
 }
+
+/* Uniform gallery frames; native 16:9 canvases fill the frame without cropping. */
+.motion-prompt-landing .tile-stage { position: relative; }
+.motion-prompt-landing .tile-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }

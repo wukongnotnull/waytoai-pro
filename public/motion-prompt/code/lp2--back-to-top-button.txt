@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Back-to-top button · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#lp2--back-to-top-button
 //
 // Back-to-top button / トップへ戻るボタン
@@ -10,8 +11,8 @@
 //   - After the click the scroll goes 300→0 over 2.66–3.26 s (0.6 s, cubic ease-in-out); below 80 px the button fades out by the same formula.
 // When to use it: Use it on long pages such as blog posts, long landing pages or product lists, so readers can get back to the menu at the top.
 // Tags: back-to-top, scroll-to-top, button, navigation, floating-button, smooth-scroll
-// Size: 539x208 px · Cycle: 9.4 s
-// Needs: kit lp2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/lp2.js
+// Size: 576x324 px · Cycle: 9.4 s
+// Needs: kit lp2 -> /motion-prompt/api/v1/kit/lp2.js
 // Live demo: https://waytoai.cn/motion-prompt#lp2--back-to-top-button
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -28,8 +29,8 @@ CELLS[6] = (k, w, h, u) => {
   const [cx, cy] = cur(u);
   view(k, () => {
     k.save(); k.translate(0, -y);
-    txt(k, 'BLOG', 70, 32, `800 11px ${EN}`, C.acc, 'left', 'alphabetic', '2px');
-    txt(k, '週末にできる、小さな旅', 70, 58, `800 19px ${JP}`, C.ink);
+    txt(k, mpText('BLOG'), 70, 32, `800 11px ${EN}`, C.acc, 'left', 'alphabetic', '2px');
+    txt(k, mpText('週末にできる、小さな旅'), 70, 58, `800 19px ${JP}`, C.ink);
     pic(k, 70, 72, 371, 100, 2, 8);
     for (let b = 0; b < 3; b++) { const y0 = 192 + b * 82; k.fillStyle = C.ink; rr(k, 70, y0, 150, 9, 4.5); k.fill(); bars(k, 70, y0 + 22, 371, 4, C.faint, 6, 12); }
     k.fillStyle = C.ink; k.fillRect(0, 438, VW, 80); logo(k, 70, 454, '#fff'); bars(k, 300, 451, 140, 1, 'rgba(255,255,255,.3)');

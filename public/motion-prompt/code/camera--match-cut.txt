@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Anime scene: load /motion-prompt/assets/scene.js and await MP_SCENE.ready.
 // Sky image: /motion-prompt/scenes/anime-sky.webp. Buildings and upright trees are drawn by the scene helper. Frame: 640x360 (16:9).
 // Site character layer: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
@@ -13,11 +14,11 @@
 //   - Ball: travels from above the person's head (2.3 m high) to the match point; radius 5 px → 17 px, on an arc bulging up to 30 px
 //   - Incoming shot (2.3–4.7 s): a different place (no buildings, height 1.2 m); the blue circle in the same spot is now the sun and sinks 14 px over 2.4 s
 //   - Marker: a blue dashed circle of radius 26 px fades in and out within 0.7 s either side of the cut
-//   - Top-right readout shows "SHOT 1" → "SHOT 2"; at 4.7 s it cuts straight back to SHOT 1
+//   - Top-right readout shows mpText("SHOT 1") → mpText("SHOT 2"); at 4.7 s it cuts straight back to SHOT 1
 // When to use it: To link two scenes far apart in time or place through a shared shape or motion.
 // Tags: match cut, graphic match, shape match, cut, transition, edit
 // Size: 640x360 px · Cycle: 9.4 s
-// Needs: kit camera -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/camera.js
+// Needs: kit camera -> /motion-prompt/api/v1/kit/camera.js
 // Live demo: https://waytoai.cn/motion-prompt#camera--match-cut
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -44,5 +45,5 @@ CELLS[17] = shot((k, w, h, u) => {
   // 形がそろっていることを示す点線の円
   const g = Math.max(0, 1 - Math.abs(u - cut) / 0.7);
   if (g > 0) { k.save(); k.translate(w / 2, h / 2); k.globalAlpha = g; k.strokeStyle = C.blue; k.lineWidth = 2; k.setLineDash([5, 4]); k.beginPath(); k.arc(BX, BY + (u > cut ? P(u, cut, CYC) * 14 : 0), BR + 9, 0, 7); k.stroke(); k.restore(); }
-  return u < cut ? 'SHOT 1' : 'SHOT 2';
+  return u < cut ? mpText('SHOT 1') : mpText('SHOT 2');
 });

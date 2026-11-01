@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Anime scene: load /motion-prompt/assets/scene.js and await MP_SCENE.ready.
 // Sky image: /motion-prompt/scenes/anime-sky.webp. Buildings and upright trees are drawn by the scene helper. Frame: 640x360 (16:9).
 // Site character layer: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
@@ -17,7 +18,7 @@
 // When to use it: To pull away from a person at the end of a scene or to reveal how large the location is.
 // Tags: crane, crane up, jib, boom up, rise, high angle, camera move
 // Size: 640x360 px · Cycle: 9.4 s
-// Needs: kit camera -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/camera.js
+// Needs: kit camera -> /motion-prompt/api/v1/kit/camera.js
 // Live demo: https://waytoai.cn/motion-prompt#camera--crane-up
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.

@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Repeater · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#motion2--repeater
 //
 // Repeater / リピーター
@@ -10,8 +11,8 @@
 //   - Colours go blue, coral, yellow, mint. The original copy has a white outline. A "×N" counter at the top right.
 // When to use it: Use it for loaders, background patterns, flowers or rays: anything built from one shape repeated.
 // Tags: repeater, duplicate, radial, array, clone, pattern, loader
-// Size: 539x208 px · Cycle: 4.7 s
-// Needs: kit motion2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/motion2.js
+// Size: 576x324 px · Cycle: 4.7 s
+// Needs: kit motion2 -> /motion-prompt/api/v1/kit/motion2.js
 // Live demo: https://waytoai.cn/motion-prompt#motion2--repeater
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -35,3 +36,6 @@ CELLS[13] = (k, w, h, u) => {
   }
   txt(k, '×' + Math.round(cnt), w - 34, 46, `800 40px ${DISP}`, C.yel, 'right', 'middle');
 };
+
+// Center the object layout in the expanded 16:9 canvas.
+CELLS[13] = centerGraphic(CELLS[13]);

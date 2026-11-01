@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Rim light · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#photo--rim-light
 //
 // Rim light / リムライト
@@ -11,8 +12,8 @@
 //   - Timing: the effect comes in from 0.4 s to 1.4 s, holds until 4.0 s and is gone again by 4.8 s (one pass = 5 s, cubic ease-in-out (about cubic-bezier(0.65,0,0.35,1)))
 // When to use it: To separate a person or product from a dark background and show its shape.
 // Tags: rim light, rim lighting, edge light, backlight, kicker, outline, studio
-// Size: 539x208 px · Cycle: 5 s
-// Needs: kit photo -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/photo.js
+// Size: 576x324 px · Cycle: 5 s
+// Needs: kit photo -> /motion-prompt/api/v1/kit/photo.js
 // Live demo: https://waytoai.cn/motion-prompt#photo--rim-light
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.

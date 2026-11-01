@@ -1,3 +1,5 @@
+const mpText = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.text : s => s;
+  const mpFont = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.font : s => s;
 // Anime environment: load /motion-prompt/assets/scene.js; await MP_SCENE.ready before capture.
 // Optional site character: load https://waytoai.cn/motion-prompt/assets/character.js before this kit.
 // Await window.MP_CHARACTER.ready before frame capture. Without it, the original vector figure is used.
@@ -5,7 +7,7 @@
 // Motion Prompt #025-048 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#025
 //
 // Kit for pack "camera" (Camera moves & transitions / カメラワークと切り替え): the constants and helpers its elements share.
-// Elements #025-048 · 539x208 px · cycle 9.4 s. Element code: https://showheyohtaki.github.io/motion-prompt/api/v1/en/e/<id>.txt (or /ja/).
+// Elements #025-048 · 640x360 px · cycle 9.4 s. Element code: https://showheyohtaki.github.io/motion-prompt/api/v1/en/e/<id>.txt (or /ja/).
 //
 // Run one element standalone in a browser:
 //   1. paste this file into a <script>,
@@ -22,7 +24,7 @@
 // Every cell is a pure function of u, so the same call renders video frames: u = frame / fps.
 
 // @kit
-// カメラワーク＆切り替え 24（カード 539x208）。各コマは時間 u の純関数。
+// カメラワーク＆切り替え 24（カード 640x360）。各コマは時間 u の純関数。
 // 1つの動きは CYC=4.7秒。切り替え（19〜21）は A→B の次に B→A と戻るので、パックの周期は CYC×2=9.4秒。
 const CW = 640, CH = 360, FPS = 30;
 const HOLD = 9.4, CYC = HOLD / 2;
@@ -45,9 +47,9 @@ const mod = (a, n) => ((a % n) + n) % n;
 function mkCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 function txt(ctx, s, x, y, font, col, align = 'left', base = 'alphabetic', ls = '0px') {
-  ctx.font = font; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = base; ctx.letterSpacing = ls; ctx.fillText(s, x, y); ctx.letterSpacing = '0px';
+  ctx.font = mpFont(font); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = base; ctx.letterSpacing = ls; ctx.fillText(mpText(s), x, y); ctx.letterSpacing = '0px';
 }
-function tw(ctx, s, font, ls = '0px') { ctx.font = font; ctx.letterSpacing = ls; const w = ctx.measureText(s).width; ctx.letterSpacing = '0px'; return w; }
+function tw(ctx, s, font, ls = '0px') { ctx.font = mpFont(font); ctx.letterSpacing = ls; const w = ctx.measureText(mpText(s)).width; ctx.letterSpacing = '0px'; return w; }
 
 // ============================== 3D SCENE ==============================
 // 世界座標: Y上・カメラは +Z を向く（yaw=0）。単位はメートル。焦点距離 f はピクセル。
@@ -188,6 +190,7 @@ function mblur(k, fn, s0, s1, n) {
 let _acc; function mkCanvasCached() { if (!_acc) _acc = mkCanvas(CW, CH); const k = _acc.getContext('2d'); k.globalAlpha = 1; k.fillStyle = '#fff'; k.fillRect(0, 0, CW, CH); return _acc; }
 
 function viewfinder(k, w, h, t, hud, hudCol) {
+  if (window.MP_SCENE && window.MP_SCENE.hud) hud = window.MP_SCENE.hud(hud);
   k.save();
   const m = 13, L = 20;
   k.strokeStyle = '#8F8F94'; k.lineWidth = 2.6; k.lineCap = 'round';
@@ -199,7 +202,7 @@ function viewfinder(k, w, h, t, hud, hudCol) {
   // REC (なめらかな明滅・9.4秒で9回＝ループの継ぎ目なし)
   const a = 0.55 + 0.45 * Math.cos(t * Math.PI * 2 * 9 / HOLD);
   k.fillStyle = C.blue; k.globalAlpha = a; k.beginPath(); k.arc(m + 16, m + 17, 5, 0, 7); k.fill(); k.globalAlpha = 1;
-  txt(k, 'REC', m + 27, m + 17, `600 14px ${MONO}`, '#7D7D82', 'left', 'middle');
+  txt(k, mpText('REC'), m + 27, m + 17, `600 14px ${MONO}`, '#7D7D82', 'left', 'middle');
   if (hud) {
     const f = `600 15px ${MONO}`, ww = tw(k, hud, f);
     k.fillStyle = 'rgba(255,255,255,.82)'; rr(k, w - m - 14 - ww - 10, m + 6, ww + 20, 23, 6); k.fill();
@@ -263,17 +266,17 @@ function splitCell(lead) {   // lead>0: 音が先（J） / lead<0: 音が後（L
       kk.save(); kk.beginPath(); kk.rect(0, 0, w, vh); kk.clip();
       (p < cutV ? sceneA : sceneB)(kk, w, vh, { cam: { pitch: p < cutV ? -0.13 : -0.06 } });
       // 今流れている音
-      const aB = p >= cutA, lab = aB ? '♪ Bの音' : '♪ Aの音', f = `700 15px ${JP}`;
+      const aB = p >= cutA, lab = aB ? mpText('♪ Bの音') : mpText('♪ Aの音'), f = `700 15px ${JP}`;
       const bw = tw(kk, lab, f) + 22;
       kk.fillStyle = aB ? C.blue : '#8E8E93'; rr(kk, w - 42 - bw, vh - 40, bw, 26, 13); kk.fill();
       txt(kk, lab, w - 42 - bw / 2, vh - 26.5, f, '#fff', 'center', 'middle');
       const sl = p < cutV ? 'A' : 'B';
       kk.fillStyle = 'rgba(255,255,255,.9)'; rr(kk, 42, vh - 40, 70, 26, 13); kk.fill();
-      txt(kk, '映像' + sl, 77, vh - 26.5, `700 15px ${JP}`, C.ink, 'center', 'middle');
+      txt(kk, mpText('映像') + sl, 77, vh - 26.5, `700 15px ${JP}`, C.ink, 'center', 'middle');
       kk.restore();
       kk.strokeStyle = C.border; kk.lineWidth = 1.5; kk.beginPath(); kk.moveTo(0, vh + .5); kk.lineTo(w, vh + .5); kk.stroke();
       // タイムライン
-      const tracks = [['映像', vh + 14, cutV], ['音', vh + 44, cutA]];
+      const tracks = [[mpText('映像'), vh + 14, cutV], [mpText('音'), vh + 44, cutA]];
       const xAt = q => lerp(X0, X1, q);
       tracks.forEach(([name, y, cut]) => {
         txt(kk, name, 18, y + 11, `600 15px ${JP}`, C.sub, 'left', 'middle');
@@ -281,7 +284,7 @@ function splitCell(lead) {   // lead>0: 音が先（J） / lead<0: 音が後（L
         kk.fillStyle = C.blueL; rr(kk, xAt(cut) + 2, y, X1 - xAt(cut) - 2, 22, 5); kk.fill();
         txt(kk, 'A', X0 + 10, y + 11.5, `700 14px ${EN}`, C.g4, 'left', 'middle');
         txt(kk, 'B', xAt(cut) + 12, y + 11.5, `700 14px ${EN}`, C.blue, 'left', 'middle');
-        if (name === '音') {   // 波形
+        if (name === mpText('音')) {   // 波形
           kk.strokeStyle = 'rgba(255,255,255,.95)'; kk.lineWidth = 1.6; kk.beginPath();
           for (let x = X0 + 26; x < X1 - 6; x += 5) { if (x < X0 + 24 || (x > xAt(cut) - 4 && x < xAt(cut) + 26)) continue; const a = 3 + 5 * Math.abs(Math.sin(x * 0.37) * Math.cos(x * 0.11)); kk.moveTo(x, y + 11 - a); kk.lineTo(x, y + 11 + a); }
           kk.stroke();

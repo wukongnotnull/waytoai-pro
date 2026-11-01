@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Hover lift · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#lp--hover-lift
 //
 // Hover lift / ホバーで浮き上がる
@@ -10,8 +11,8 @@
 //   - Light grey page, white cards, so the shadow reads.
 // When to use it: Use it to make cards and buttons look clickable.
 // Tags: hover, lift, float, card, shadow, translatey, interaction
-// Size: 539x208 px · Cycle: 4.8 s
-// Needs: kit lp -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/lp.js
+// Size: 576x324 px · Cycle: 4.8 s
+// Needs: kit lp -> /motion-prompt/api/v1/kit/lp.js
 // Live demo: https://waytoai.cn/motion-prompt#lp--hover-lift
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -31,7 +32,7 @@ CELLS[8] = (k, w, h, u) => {
       k.save(); k.shadowColor = `rgba(28,35,51,${0.08 + 0.14 * q})`; k.shadowBlur = 6 + 16 * q; k.shadowOffsetY = 2 + 10 * q;
       k.fillStyle = '#fff'; rr(k, x, y, CWD, CHT, 10); k.fill(); k.restore();
       pic(k, x + 8, y + 8, CWD - 16, 66, i, 6);
-      txt(k, ['山の宿', '海の宿', '星の宿'][i], x + 12, y + 96, `800 13px ${JP}`, C.ink); bars(k, x + 12, y + 106, 100, 1);
+      txt(k, [mpText('山の宿'), mpText('海の宿'), mpText('星の宿')][i], x + 12, y + 96, `800 13px ${JP}`, C.ink); bars(k, x + 12, y + 106, 100, 1);
     }
     const [cx, cy] = cur(u); cursor(k, cx, cy);
   });

@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Stacking cards · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#lp2--stacking-cards
 //
 // Stacking cards / スタッキングカード
@@ -11,8 +12,8 @@
 //   - Card shadow: 14 px blur, 2 px upward. The scrollbar thumb follows the scroll.
 // When to use it: Use it for steps, features or plans that should be shown one card at a time, in order.
 // Tags: stacking-cards, sticky, scroll, cards, position-sticky, steps
-// Size: 539x208 px · Cycle: 9.4 s
-// Needs: kit lp2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/lp2.js
+// Size: 576x324 px · Cycle: 9.4 s
+// Needs: kit lp2 -> /motion-prompt/api/v1/kit/lp2.js
 // Live demo: https://waytoai.cn/motion-prompt#lp2--stacking-cards
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -24,7 +25,7 @@ CELLS[2] = (k, w, h, u) => {
   u = snapU(u);
   frame(k);
   const s = steps([[0.3, 0], [1.1, 1], [1.6, 1], [2.4, 2], [3.2, 2], [4.4, 0]], u);
-  const CARDS = [[C.blueL, C.ink, C.acc, '01', '企画する', 0], [C.ink, '#fff', C.acc, '02', 'つくる', 2], [C.acc, '#fff', '#fff', '03', '届ける', 1]];
+  const CARDS = [[C.blueL, C.ink, C.acc, '01', mpText('企画する'), 0], [C.ink, '#fff', C.acc, '02', mpText('つくる'), 2], [C.acc, '#fff', '#fff', '03', mpText('届ける'), 1]];
   const X = 70, CWD = 371, CHT = 124, STEP = 170;
   view(k, () => {
     k.fillStyle = C.soft; k.fillRect(0, 0, VW, VH);

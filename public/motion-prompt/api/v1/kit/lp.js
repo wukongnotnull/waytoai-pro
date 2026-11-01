@@ -1,27 +1,29 @@
+const mpText = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.text : s => s;
+  const mpFont = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.font : s => s;
 // Motion Prompt #073-096 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#073
 //
 // Kit for pack "lp" (Landing page & web effects / LP・Webサイトの演出): the constants and helpers its elements share.
-// Elements #073-096 · 539x208 px · cycle 4.8 s. Element code: https://showheyohtaki.github.io/motion-prompt/api/v1/en/e/<id>.txt (or /ja/).
+// Elements #073-096 · 576x324 px · cycle 4.8 s. Element code: https://showheyohtaki.github.io/motion-prompt/api/v1/en/e/<id>.txt (or /ja/).
 //
 // Run one element standalone in a browser:
 //   1. paste this file into a <script>,
 //   2. paste the element code below it (it assigns CELLS[n - 1], n = the element number inside the pack),
 //   3. then add:
-//        const c = document.createElement('canvas'); c.width = 539; c.height = 208; document.body.append(c);
+//        const c = document.createElement('canvas'); c.width = 576; c.height = 324; document.body.append(c);
 //        const k = c.getContext('2d'), cell = CELLS.find(Boolean), t0 = performance.now();
 //        (function loop() {
 //          const u = ((performance.now() - t0) / 1000) % 4.8;   // seconds, 0 <= u < 4.8
-//          k.setTransform(1, 0, 0, 1, 0, 0); k.clearRect(0, 0, 539, 208);
-//          k.save(); cell(k, 539, 208, u); k.restore();
+//          k.setTransform(1, 0, 0, 1, 0, 0); k.clearRect(0, 0, 576, 324);
+//          k.save(); cell(k, 576, 324, u); k.restore();
 //          requestAnimationFrame(loop);
 //        })();
 // Every cell is a pure function of u, so the same call renders video frames: u = frame / fps.
 
 // @kit
-// LP・Webサイトの演出の名前 24（各カード 539x208・4.8秒周期。各コマは時間 u の純関数）
+// LP・Webサイトの演出の名前 24（各カード 576x324・4.8秒周期。各コマは時間 u の純関数）
 // カードの中にブラウザの窓を1つ描き、その中の簡略化したページで演出を見せる。
 // きっかけ（スクロールバー・カーソル・クリック）も一緒に描く。色は 地・文字・差し色（朱）＋写真用の青。
-const CW = 539, CH = 208;
+const CW = 576, CH = 324;
 const CYC = 4.8;                                   // 各カードは4.8秒周期（ループの継ぎ目なし）
 const C = {
   desk: '#E7EAF0', win: '#FFFFFF', bar: '#F3F5F8', rule: '#E2E6ED', ink: '#1C2333', sub: '#7D879B',
@@ -41,7 +43,7 @@ const mod = (a, n) => ((a % n) + n) % n;
 const eEl = x => x <= 0 ? 0 : x >= 1 ? 1 : Math.pow(2, -10 * x) * Math.sin((x - 0.075) * 2 * Math.PI / 0.3) + 1;
 function rr(k, x, y, w, h, r) { k.beginPath(); k.roundRect(x, y, w, h, r); }
 function txt(k, s, x, y, font, col, align = 'left', base = 'alphabetic', ls = '0px') {
-  k.font = font; k.fillStyle = col; k.textAlign = align; k.textBaseline = base; k.letterSpacing = ls; k.fillText(s, x, y); k.letterSpacing = '0px';
+  k.font = mpFont(font); k.fillStyle = col; k.textAlign = align; k.textBaseline = base; k.letterSpacing = ls; k.fillText(mpText(s), x, y); k.letterSpacing = '0px';
 }
 // キーフレーム [[秒, 値], …] を easeInOut（3乗）でつなぐ。u は周期で折り返す
 function steps(keys, u) {
@@ -64,7 +66,7 @@ function trans(on, u, dur, ease = eOut) {
   return s ? 1 : 0;
 }
 // ブラウザの窓。中のページは V（511x168）の座標で描く
-const WIN = { x: 14, y: 8, w: 511, h: 192, r: 10, bar: 24 };
+const WIN = { x: (CW - 511) / 2, y: (CH - 192) / 2, w: 511, h: 192, r: 10, bar: 24 };
 const VW = WIN.w, VH = WIN.h - WIN.bar;
 function frame(k, url = 'example.com') {
   k.fillStyle = C.desk; k.fillRect(0, 0, CW, CH);
@@ -106,14 +108,14 @@ function pic(k, x, y, w, h, v = 0, r = 6, z = 1) {
 function btn(k, x, y, w, h, label, col = C.acc, tcol = '#fff', fs = 12) {
   k.fillStyle = col; rr(k, x, y, w, h, h / 2); k.fill(); txt(k, label, x + w / 2, y + h / 2 + 0.5, `700 ${fs}px ${JP}`, tcol, 'center', 'middle');
 }
-function logo(k, x, y, col = C.ink) { k.fillStyle = C.acc; rr(k, x, y - 7, 14, 14, 4); k.fill(); txt(k, 'SAMPLE', x + 20, y + 0.5, `800 12px ${EN}`, col, 'left', 'middle', '1px'); }
+function logo(k, x, y, col = C.ink) { k.fillStyle = C.acc; rr(k, x, y - 7, 14, 14, 4); k.fill(); txt(k, mpText('SAMPLE'), x + 20, y + 0.5, `800 12px ${EN}`, col, 'left', 'middle', '1px'); }
 // ページのヘッダー（高さ34）
 const NAVX = [300, 346, 392];
 function header(k, y, active = -1) {
   k.fillStyle = '#fff'; k.fillRect(0, y, VW, 34); k.fillStyle = C.rule; k.fillRect(0, y + 33, VW, 1);
   logo(k, 18, y + 17);
-  ['特長', '料金', 'FAQ'].forEach((s, i) => txt(k, s, NAVX[i], y + 17.5, `600 12px ${JP}`, active === i ? C.acc : C.ink, 'left', 'middle'));
-  btn(k, 428, y + 7, 70, 20, '無料で試す', C.acc, '#fff', 10.5);
+  [mpText('特長'), mpText('料金'), mpText('FAQ')].forEach((s, i) => txt(k, s, NAVX[i], y + 17.5, `600 12px ${JP}`, active === i ? C.acc : C.ink, 'left', 'middle'));
+  btn(k, 428, y + 7, 70, 20, mpText('無料で試す'), C.acc, '#fff', 10.5);
 }
 // マウスのカーソル（矢印）。press で少し縮む
 function cursor(k, x, y, press = 0) {

@@ -28,7 +28,10 @@
   });
   catalog.groupForPack = groupForPack;
   catalog.elements.forEach(function (element) {
-    if (/^(camera|camera2)$/.test(element.pack)) { element.width = 640; element.height = 360; }
+    if (element.renderer !== 'dom') {
+      element.width = /^(camera|camera2)$/.test(element.pack) ? 640 : 576;
+      element.height = /^(camera|camera2)$/.test(element.pack) ? 360 : 324;
+    }
     element.group = groupForPack[element.pack];
     element.ref = element.pack + '--' + element.slug;
     element.codeUrl = '/motion-prompt/code/' + element.ref + '.txt';

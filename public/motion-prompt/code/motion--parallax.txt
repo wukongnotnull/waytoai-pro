@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Parallax · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#motion--parallax
 //
 // Parallax / パララックス
@@ -10,8 +11,8 @@
 //   - Every layer is drawn at least 200 px beyond both sides of the frame so its ends never show.
 // When to use it: Use it to give flat artwork or photos depth: backgrounds, landscapes, scrolling scenes.
 // Tags: parallax, depth, layers, pan, 2.5d, background, landscape
-// Size: 539x208 px · Cycle: 4.7 s
-// Needs: kit motion -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/motion.js
+// Size: 576x324 px · Cycle: 4.7 s
+// Needs: kit motion -> /motion-prompt/api/v1/kit/motion.js
 // Live demo: https://waytoai.cn/motion-prompt#motion--parallax
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.

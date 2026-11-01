@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Zoom on scroll · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#lp2--zoom-on-scroll
 //
 // Zoom on scroll / スクロールで拡大
@@ -10,8 +11,8 @@
 //   - While p goes 0.7→1, a white headline (26 px, 2 px letter spacing) fades in at the center of the photo. The scrollbar thumb follows the scroll.
 // When to use it: Use it on travel, real-estate or brand sites to pull the visitor into the photo.
 // Tags: zoom, scroll, image, scale, scroll-driven, hero, fullscreen
-// Size: 539x208 px · Cycle: 9.4 s
-// Needs: kit lp2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/lp2.js
+// Size: 576x324 px · Cycle: 9.4 s
+// Needs: kit lp2 -> /motion-prompt/api/v1/kit/lp2.js
 // Live demo: https://waytoai.cn/motion-prompt#lp2--zoom-on-scroll
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -27,12 +28,12 @@ CELLS[7] = (k, w, h, u) => {
   view(k, () => {
     const a = 1 - clamp(p * 2.2);
     k.save(); k.globalAlpha = a;
-    txt(k, '景色の中へ', VW / 2, 38, `800 19px ${JP}`, C.ink, 'center');
+    txt(k, mpText('景色の中へ'), VW / 2, 38, `800 19px ${JP}`, C.ink, 'center');
     bars(k, 34, 66, 120, 4, C.faint, 6, 14); bars(k, 357, 66, 120, 4, C.faint, 6, 14);
     k.restore();
     pic(k, x, y, ww, hh, 0, lerp(8, 0, p));
     const b = clamp((p - 0.7) / 0.3);
-    if (b > 0) { k.save(); k.globalAlpha = b; txt(k, '絶景へようこそ', VW / 2, VH / 2 + 2, `800 26px ${JP}`, '#fff', 'center', 'middle', '2px'); k.restore(); }
+    if (b > 0) { k.save(); k.globalAlpha = b; txt(k, mpText('絶景へようこそ'), VW / 2, VH / 2 + 2, `800 26px ${JP}`, '#fff', 'center', 'middle', '2px'); k.restore(); }
     sbar(k, p * 0.6, 0.4);
   });
 };

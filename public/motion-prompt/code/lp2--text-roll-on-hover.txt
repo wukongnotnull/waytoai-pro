@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Text roll on hover · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#lp2--text-roll-on-hover
 //
 // Text roll on hover / テキストロール
@@ -10,8 +11,8 @@
 //   - On leave the letters roll back down with the same stagger and timing.
 // When to use it: Use it on header menus or buttons to give short text links a tactile response.
 // Tags: text-roll, hover, menu, link, stagger, typography
-// Size: 539x208 px · Cycle: 9.4 s
-// Needs: kit lp2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/lp2.js
+// Size: 576x324 px · Cycle: 9.4 s
+// Needs: kit lp2 -> /motion-prompt/api/v1/kit/lp2.js
 // Live demo: https://waytoai.cn/motion-prompt#lp2--text-roll-on-hover
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -22,12 +23,12 @@
 CELLS[11] = (k, w, h, u) => {
   u = snapU(u);
   frame(k);
-  const LINKS = ['WORKS', 'ABOUT', 'CONTACT'], F = `800 30px ${EN}`, GAP = 44, LY = 100, LH = 40;
+  const LINKS = [mpText('WORKS'), mpText('ABOUT'), mpText('CONTACT')], F = `800 30px ${EN}`, GAP = 44, LY = 100, LH = 40;
   const cur = t => path([[0, 110, 200], [0.4, 120, 92], [1.25, 140, 96], [1.5, 252, 92], [2.35, 268, 96], [2.6, 380, 92], [3.45, 400, 96], [3.9, 450, 200], [4.7, 110, 200]], t);
   view(k, () => {
     k.fillStyle = '#FFF3EA'; k.fillRect(0, 0, VW, VH);
-    logo(k, 24, 28); txt(k, 'MENU', VW - 26, 28.5, `800 11px ${EN}`, C.sub, 'right', 'middle', '2px');
-    k.font = F; k.letterSpacing = '1px'; const ws = LINKS.map(s => k.measureText(s).width); k.letterSpacing = '0px';
+    logo(k, 24, 28); txt(k, mpText('MENU'), VW - 26, 28.5, `800 11px ${EN}`, C.sub, 'right', 'middle', '2px');
+    k.font = mpFont(F); k.letterSpacing = '1px'; const ws = LINKS.map(s => k.measureText(s).width); k.letterSpacing = '0px';
     let x = (VW - ws.reduce((a, b) => a + b, 0) - GAP * (LINKS.length - 1)) / 2;
     LINKS.forEach((s, i) => {
       const x0 = x, x1 = x + ws[i], inside = t => { const [a, b] = cur(t); return a > x0 - 6 && a < x1 + 6 && b > LY - 30 && b < LY + 10; };
@@ -36,7 +37,7 @@ CELLS[11] = (k, w, h, u) => {
       let cxp = x0;
       [...s].forEach((ch, j) => {
         const f = tc === null ? (on ? 1 : 0) : eIO(P(u, tc + 0.035 * j, tc + 0.035 * j + 0.36)), q = on ? f : 1 - f;
-        k.font = F; k.letterSpacing = '1px'; const cw = k.measureText(ch).width; k.letterSpacing = '0px';
+        k.font = mpFont(F); k.letterSpacing = '1px'; const cw = k.measureText(ch).width; k.letterSpacing = '0px';
         txt(k, ch, cxp, LY - LH * q, F, C.ink, 'left', 'alphabetic', '1px');
         txt(k, ch, cxp, LY + LH - LH * q, F, C.acc, 'left', 'alphabetic', '1px');
         cxp += cw;

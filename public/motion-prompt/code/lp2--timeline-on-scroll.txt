@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Timeline on scroll · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#lp2--timeline-on-scroll
 //
 // Timeline on scroll / タイムラインアニメーション
@@ -11,8 +12,8 @@
 //   - Scrolling back shrinks the line and hides the items by the same formula. The scrollbar thumb on the right follows the scroll.
 // When to use it: Use it for company history, milestones or a step-by-step process that reads in time order.
 // Tags: timeline, scroll, history, milestones, scroll-driven, progress-line
-// Size: 539x208 px · Cycle: 9.4 s
-// Needs: kit lp2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/lp2.js
+// Size: 576x324 px · Cycle: 9.4 s
+// Needs: kit lp2 -> /motion-prompt/api/v1/kit/lp2.js
 // Live demo: https://waytoai.cn/motion-prompt#lp2--timeline-on-scroll
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -24,12 +25,12 @@ CELLS[0] = (k, w, h, u) => {
   u = snapU(u);
   frame(k);
   const y = steps([[0.3, 0], [2.3, 190], [3.0, 190], [4.3, 0]], u);
-  const ROWS = [[72, '2018', '創業'], [126, '2020', '1号店オープン'], [180, '2022', '会員1万人'], [234, '2024', 'アプリ公開'], [288, '2026', '海外へ']];
+  const ROWS = [[72, '2018', mpText('創業')], [126, '2020', mpText('1号店オープン')], [180, '2022', mpText('会員1万人')], [234, '2024', mpText('アプリ公開')], [288, '2026', mpText('海外へ')]];
   const LX = 168, L = y + 126;                         // 線の先（画面の下から 42px の所までページと一緒に伸びる）
   view(k, () => {
     k.save(); k.translate(0, -y);
-    txt(k, 'HISTORY', 34, 34, `800 11px ${EN}`, C.acc, 'left', 'alphabetic', '2px');
-    txt(k, 'あゆみ', 34, 60, `800 20px ${JP}`, C.ink);
+    txt(k, mpText('HISTORY'), 34, 34, `800 11px ${EN}`, C.acc, 'left', 'alphabetic', '2px');
+    txt(k, mpText('あゆみ'), 34, 60, `800 20px ${JP}`, C.ink);
     pic(k, 34, 76, 100, 62, 0, 6); bars(k, 34, 148, 90, 2);
     k.fillStyle = C.faint; rr(k, LX - 1.5, 52, 3, 248, 1.5); k.fill();
     k.fillStyle = C.acc; rr(k, LX - 1.5, 52, 3, clamp(L - 52, 0, 248), 1.5); k.fill();

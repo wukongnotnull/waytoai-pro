@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Easing · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#motion--easing
 //
 // Easing / イージング
@@ -12,8 +13,8 @@
 //   - Each rail shows 12 dots marking positions at equal time intervals (evenly spaced on top, bunched at both ends below).
 // When to use it: Use it on any move, scale or rotation so the motion accelerates and decelerates instead of looking mechanical.
 // Tags: easing, ease-in-out, cubic-bezier, linear, timing, curve, acceleration
-// Size: 539x208 px · Cycle: 4.7 s
-// Needs: kit motion -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/motion.js
+// Size: 576x324 px · Cycle: 4.7 s
+// Needs: kit motion -> /motion-prompt/api/v1/kit/motion.js
 // Live demo: https://waytoai.cn/motion-prompt#motion--easing
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -32,8 +33,8 @@ CELLS[8] = (k, w, h, u) => {
   const ez = mv === 1 ? EZ(pp) : mv === -1 ? 1 - EZ(pp) : lin;
   const vel = mv ? (EZ(Math.min(1, pp + 0.01)) - EZ(Math.max(0, pp - 0.01))) / 0.02 : 0, vn = clamp(vel / 3.6);
   // ラベル
-  txt(k, '一定', 24, y1 + 1, `700 34px ${JP}`, C.dim, 'left', 'middle');
-  txt(k, '緩急', 24, y2 + 1, `700 34px ${JP}`, C.yel, 'left', 'middle');
+  txt(k, mpText('一定'), 24, y1 + 1, `700 34px ${JP}`, C.dim, 'left', 'middle');
+  txt(k, mpText('緩急'), 24, y2 + 1, `700 34px ${JP}`, C.yel, 'left', 'middle');
   // レール＋0.1秒ごとの位置
   [[y1, x => x, '#34489A'], [y2, EZ, '#34489A']].forEach(([y, f, col]) => {
     k.strokeStyle = C.navy2; k.lineWidth = 6; k.lineCap = 'round'; k.beginPath(); k.moveTo(x0, y); k.lineTo(x1, y); k.stroke();
@@ -53,3 +54,6 @@ CELLS[8] = (k, w, h, u) => {
   const sx = 1 + 0.5 * vn, sy = 1 - 0.2 * vn;
   k.save(); k.translate(X, y2); k.scale(sx, sy); k.fillStyle = C.coral; rr(k, -S / 2, -S / 2, S, S, 16); k.fill(); k.fillStyle = 'rgba(255,255,255,.9)'; k.beginPath(); k.arc(S / 2 - 18, -S / 2 + 18, 6, 0, 7); k.fill(); k.restore();
 };
+
+// Center the object layout in the expanded 16:9 canvas.
+CELLS[8] = centerGraphic(CELLS[8]);

@@ -1,9 +1,11 @@
 /* Motion Prompt · pack "motion2" · MIT License (c) 2026 Shohei Ohtaki · https://github.com/showheyohtaki/motion-prompt */
 MotionPrompt.pack('motion2', function () {
   // @kit
+  const mpText = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.text : s => s;
+  const mpFont = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.font : s => s;
   // モーショングラフィックスの演出の名前 第2弾 24（各カード 539x208・4.7秒周期。各コマは時間 u の純関数）
   // カードの中だけ共通パレット（濃紺の地＋青・コーラル・黄・ミント）。第1弾（motion）と同じ見た目。
-  const CW = 539, CH = 208;
+  const CW = 576, CH = 324;
   const CYC = 4.7;                          // 各カードは4.7秒周期（ループの継ぎ目なし）
   const C = {
     navy: '#0F1A3D', navy2: '#1B2A5E', navy3: '#2A3D80', dim: '#7F90C4',
@@ -28,9 +30,9 @@ MotionPrompt.pack('motion2', function () {
   function mkCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
   function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
   function txt(ctx, s, x, y, font, col, align = 'left', base = 'alphabetic', ls = '0px') {
-    ctx.font = font; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = base; ctx.letterSpacing = ls; ctx.fillText(s, x, y); ctx.letterSpacing = '0px';
+    ctx.font = mpFont(font); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = base; ctx.letterSpacing = ls; ctx.fillText(mpText(s), x, y); ctx.letterSpacing = '0px';
   }
-  function tw(ctx, s, font, ls = '0px') { ctx.font = font; ctx.letterSpacing = ls; const w = ctx.measureText(s).width; ctx.letterSpacing = '0px'; return w; }
+  function tw(ctx, s, font, ls = '0px') { ctx.font = mpFont(font); ctx.letterSpacing = ls; const w = ctx.measureText(mpText(s)).width; ctx.letterSpacing = '0px'; return w; }
   function rand(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
   function hex(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
   function mix(a, b, t) { const A = hex(a), B = hex(b); return `rgb(${Math.round(lerp(A[0], B[0], t))},${Math.round(lerp(A[1], B[1], t))},${Math.round(lerp(A[2], B[2], t))})`; }
@@ -41,8 +43,17 @@ MotionPrompt.pack('motion2', function () {
   const snapU = u => mod(Math.round(u * 1e6) / 1e6, CYC);
   function H01(n) { n = Math.imul((n | 0) ^ 0x9e3779b9, 0x85ebca6b); n ^= n >>> 13; n = Math.imul(n, 0xc2b2ae35); n ^= n >>> 16; return (n >>> 0) / 4294967296; }
   const TMP = mkCanvas(CW, CH), TK = TMP.getContext('2d');
-  function stage(k, col = C.navy) { k.fillStyle = col; k.fillRect(0, 0, CW, CH); }
-  function chars(k, s, font, ls = 0) { k.font = font; const ws = [...s].map(ch => k.measureText(ch).width + ls); const tot = ws.reduce((a, b) => a + b, 0) - ls; let x = -tot / 2; return [...s].map((ch, i) => { const o = { ch, x: x + (ws[i] - ls) / 2, w: ws[i] - ls }; x += ws[i]; return o; }); }
+  let graphicCentered = false;
+  // Keep fixed-coordinate objects and their motion paths centered in the taller canvas.
+  function centerGraphic(draw) {
+    return (k, w, h, u) => {
+      const previous = graphicCentered; graphicCentered = true;
+      k.save(); k.translate((w - 539) / 2, (h - 208) / 2);
+      try { draw(k, 539, 208, u); } finally { graphicCentered = previous; k.restore(); }
+    };
+  }
+  function stage(k, col = C.navy) { k.fillStyle = col; k.fillRect(graphicCentered ? -(CW - 539) / 2 : 0, graphicCentered ? -(CH - 208) / 2 : 0, CW, CH); }
+  function chars(k, s, font, ls = 0) { k.font = mpFont(font); const ws = [...s].map(ch => k.measureText(mpText(ch)).width + ls); const tot = ws.reduce((a, b) => a + b, 0) - ls; let x = -tot / 2; return [...s].map((ch, i) => { const o = { ch, x: x + (ws[i] - ls) / 2, w: ws[i] - ls }; x += ws[i]; return o; }); }
   function pathLen(pts) { const c = [0]; for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return c; }
   function ptAt(pts, cum, f) { const L = cum[cum.length - 1] * clamp(f); let i = 1; while (i < cum.length - 1 && cum[i] < L) i++; const t = (L - cum[i - 1]) / Math.max(1e-6, cum[i] - cum[i - 1]); return [lerp(pts[i - 1][0], pts[i][0], t), lerp(pts[i - 1][1], pts[i][1], t), Math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0])]; }
   const CELLS = [];
@@ -241,7 +252,7 @@ MotionPrompt.pack('motion2', function () {
     // 再生バー
     const ty = 184, tx0 = 196, tx1 = w - 34;
     k.fillStyle = fwd ? C.blue : C.coral; rr(k, 22, ty - 20, 158, 40, 20); k.fill();
-    txt(k, fwd ? '▶ 再生' : '◀ 逆再生', 101, ty + 1, `800 25px ${JP}`, '#fff', 'center', 'middle');
+    txt(k, fwd ? mpText('▶ 再生') : mpText('◀ 逆再生'), 101, ty + 1, `800 25px ${JP}`, '#fff', 'center', 'middle');
     k.fillStyle = C.navy3; rr(k, tx0, ty - 5, tx1 - tx0, 10, 5); k.fill();
     k.fillStyle = fwd ? C.blue : C.coral; rr(k, tx0, ty - 5, Math.max(10, (tx1 - tx0) * g), 10, 5); k.fill();
     k.fillStyle = C.yel; k.beginPath(); k.arc(tx0 + (tx1 - tx0) * g, ty, 12, 0, 7); k.fill();
@@ -268,7 +279,7 @@ MotionPrompt.pack('motion2', function () {
     k.fillStyle = 'rgba(0,0,0,.3)'; k.beginPath(); k.ellipse(p.x, floor + 6, 30, 5, 0, 0, 7); k.fill();
     draw(p, 1);
     // 1秒あたりのコマ数
-    txt(k, '8コマ/秒', w - 16, 50, `800 24px ${JP}`, C.dim, 'right', 'middle');
+    txt(k, mpText('8コマ/秒'), w - 16, 50, `800 24px ${JP}`, C.dim, 'right', 'middle');
   };
 
 
@@ -278,9 +289,9 @@ MotionPrompt.pack('motion2', function () {
   CELLS[8] = (k, w, h, u) => {
     u = snapU(u);
     stage(k);
-    const T = CYC / 2, n = Math.floor(u / T), lu = u - n * T, word = n ? 'WORLD' : 'HELLO', N = 5;
-    const f = `700 92px Menlo, "SF Mono", monospace`; k.font = f;
-    const cw = k.measureText('M').width + 16, x0 = w / 2 - cw * (N - 1) / 2, Y = h / 2 - 8;
+    const T = CYC / 2, n = Math.floor(u / T), lu = u - n * T, word = n ? mpText('WORLD') : mpText('HELLO'), N = 5;
+    const f = `700 92px Menlo, "SF Mono", monospace`; k.font = mpFont(f);
+    const cw = k.measureText(mpText('M')).width + 16, x0 = w / 2 - cw * (N - 1) / 2, Y = h / 2 - 8;
     const step = Math.floor(u / (CYC / 76));
     for (let i = 0; i < N; i++) {
       const tl = 0.45 + i * 0.18, tu = 1.85 + (N - 1 - i) * 0.08, locked = lu >= tl && lu < tu;
@@ -297,7 +308,7 @@ MotionPrompt.pack('motion2', function () {
   // 10 ウェーブテキスト（1文字ずつ、波のように順に上下する）
   CELLS[9] = (k, w, h, u) => {
     stage(k);
-    const f = `800 70px ${DISP}`, cs = chars(k, 'WAVE TEXT', f, 4), Y = h / 2 + 2, ph = 2 * Math.PI * 3 * u / CYC;
+    const f = `800 70px ${DISP}`, cs = chars(k, mpText('WAVE TEXT'), f, 4), Y = h / 2 + 2, ph = 2 * Math.PI * 3 * u / CYC;
     cs.forEach((c, i) => {
       if (c.ch === ' ') return;
       const s = Math.sin(ph - i * 0.62), y = -28 * s;
@@ -312,8 +323,8 @@ MotionPrompt.pack('motion2', function () {
   CELLS[10] = (k, w, h, u) => {
     stage(k);
     k.save(); k.setLineDash([14, 10]); k.strokeStyle = C.navy3; k.lineWidth = 5; k.lineCap = 'round'; k.beginPath(); TOP.pts.forEach((p, i) => i ? k.lineTo(p[0], p[1] + 6) : k.moveTo(p[0], p[1] + 6)); k.stroke(); k.restore();
-    const f = `800 42px ${DISP}`, S = 'ALONG THE LINE • '; k.font = f;
-    const ws = [...S].map(ch => k.measureText(ch).width + 2), run = ws.reduce((a, b) => a + b, 0), L = TOP.cum[TOP.cum.length - 1], shift = (u / CYC) * run;
+    const f = `800 42px ${DISP}`, S = mpText('ALONG THE LINE • '); k.font = mpFont(f);
+    const ws = [...S].map(ch => k.measureText(mpText(ch)).width + 2), run = ws.reduce((a, b) => a + b, 0), L = TOP.cum[TOP.cum.length - 1], shift = (u / CYC) * run;
     for (let r = -2; r * run + shift < L; r++) {
       let s = r * run + shift;
       [...S].forEach((ch, j) => {
@@ -330,10 +341,10 @@ MotionPrompt.pack('motion2', function () {
   CELLS[11] = (k, w, h, u) => {
     stage(k);
     const v = 0.5 - 0.5 * Math.cos(2 * Math.PI * 2 * u / CYC), wt = Math.round(100 + 800 * v);
-    txt(k, 'MOTION', w / 2, 80, `${wt} 112px system-ui`, '#fff', 'center', 'middle', '2px');
+    txt(k, mpText('MOTION'), w / 2, 80, `${wt} 112px system-ui`, '#fff', 'center', 'middle', '2px');
     const x0 = 112, x1 = w - 112, y = 180, kx = x0 + (x1 - x0) * v;
-    txt(k, '細', x0 - 34, y + 1, `300 30px ${JP}`, C.dim, 'center', 'middle');
-    txt(k, '太', x1 + 34, y + 1, `900 30px ${JP}`, C.dim, 'center', 'middle');
+    txt(k, mpText('細'), x0 - 34, y + 1, `300 30px ${JP}`, C.dim, 'center', 'middle');
+    txt(k, mpText('太'), x1 + 34, y + 1, `900 30px ${JP}`, C.dim, 'center', 'middle');
     k.fillStyle = C.navy3; rr(k, x0, y - 5, x1 - x0, 10, 5); k.fill();
     k.fillStyle = C.blue; rr(k, x0, y - 5, Math.max(10, kx - x0), 10, 5); k.fill();
     k.fillStyle = C.yel; k.beginPath(); k.arc(kx, y, 14, 0, 7); k.fill();
@@ -356,17 +367,17 @@ MotionPrompt.pack('motion2', function () {
   }
   CELLS[12] = (k, w, h, u) => {
     stage(k);
-    let fs = 172; while (fs > 90 && tw(k, 'OCEAN', `900 ${fs}px system-ui`, '2px') > 500) fs -= 2;
+    let fs = 172; while (fs > 90 && tw(k, mpText('OCEAN'), `900 ${fs}px system-ui`, '2px') > 500) fs -= 2;
     const font = `900 ${fs}px system-ui`, Y = h / 2 + 6;
     const open = smooth(P(u, 3.45, 3.85)) * (1 - smooth(P(u, 4.25, 4.65)));
     TK.setTransform(1, 0, 0, 1, 0, 0); TK.globalCompositeOperation = 'source-over'; TK.clearRect(0, 0, w, h);
-    txt(TK, 'OCEAN', w / 2, Y, font, '#fff', 'center', 'middle', '2px');
+    txt(TK, mpText('OCEAN'), w / 2, Y, font, '#fff', 'center', 'middle', '2px');
     GK0.setTransform(1, 0, 0, 1, 0, 0); GK0.globalCompositeOperation = 'source-over'; GK0.clearRect(0, 0, w, h); seaPattern(GK0, w, h, u);
     TK.globalCompositeOperation = 'source-in'; TK.drawImage(G0, 0, 0); TK.globalCompositeOperation = 'source-over';
     k.globalAlpha = 0.12 + 0.88 * open; seaPattern(k, w, h, u); k.globalAlpha = 1;
     k.drawImage(TMP, 0, 0);
-    k.font = font; k.textAlign = 'center'; k.textBaseline = 'middle'; k.letterSpacing = '2px'; k.lineJoin = 'round';
-    k.strokeStyle = '#fff'; k.lineWidth = 4; k.strokeText('OCEAN', w / 2, Y); k.letterSpacing = '0px';
+    k.font = mpFont(font); k.textAlign = 'center'; k.textBaseline = 'middle'; k.letterSpacing = '2px'; k.lineJoin = 'round';
+    k.strokeStyle = '#fff'; k.lineWidth = 4; k.strokeText(mpText('OCEAN'), w / 2, Y); k.letterSpacing = '0px';
   };
 
   // @element 14
@@ -455,7 +466,7 @@ MotionPrompt.pack('motion2', function () {
     k.fillStyle = C.cream; k.fillRect(0, 0, w, h);
     k.fillStyle = '#FFD9A8'; k.beginPath(); k.arc(SUN[0], SUN[1], 66, 0, 7); k.fill();
     k.fillStyle = C.coral; k.beginPath(); k.arc(SUN[0], SUN[1], 44, 0, 7); k.fill();
-    txt(k, 'DAY', 214, h / 2 + 4, `800 96px ${DISP}`, C.navy, 'left', 'middle', '2px');
+    txt(k, mpText('DAY'), 214, h / 2 + 4, `800 96px ${DISP}`, C.navy, 'left', 'middle', '2px');
     k.fillStyle = '#fff'; rr(k, 400, 34, 96, 26, 13); k.fill(); rr(k, 430, 20, 50, 26, 13); k.fill();
   }
   function scrB(k, w, h) {
@@ -463,7 +474,7 @@ MotionPrompt.pack('motion2', function () {
     k.fillStyle = '#fff';[[40, 30, 3], [150, 170, 2.5], [250, 24, 2.5], [330, 180, 3], [500, 30, 2.5], [20, 150, 2]].forEach(s => { k.beginPath(); k.arc(s[0], s[1], s[2], 0, 7); k.fill(); });
     k.fillStyle = C.yel; k.beginPath(); k.arc(MOON[0], MOON[1], 46, 0, 7); k.fill();
     k.fillStyle = '#16255A'; k.beginPath(); k.arc(MOON[0] + 22, MOON[1] - 14, 38, 0, 7); k.fill();
-    txt(k, 'NIGHT', 40, h / 2 + 4, `800 88px ${DISP}`, '#fff', 'left', 'middle', '1px');
+    txt(k, mpText('NIGHT'), 40, h / 2 + 4, `800 88px ${DISP}`, '#fff', 'left', 'middle', '1px');
   }
   function clipX(k, x0, x1, h) { k.beginPath(); k.rect(x0, 0, x1 - x0, h); k.clip(); }
   function pnSea(k, x0, x1, h, t, label) {
@@ -476,7 +487,7 @@ MotionPrompt.pack('motion2', function () {
     const bx = c + 26 * Math.sin(2 * Math.PI * t / CYC) + (label ? 110 : 0), by = 124 + 3 * Math.sin(2 * Math.PI * 3 * t / CYC);
     k.fillStyle = '#fff'; k.beginPath(); k.moveTo(bx, by - 62); k.lineTo(bx, by - 8); k.lineTo(bx + 42, by - 8); k.closePath(); k.fill();
     k.fillStyle = C.coral; k.beginPath(); k.moveTo(bx - 40, by - 4); k.lineTo(bx + 50, by - 4); k.lineTo(bx + 36, by + 14); k.lineTo(bx - 28, by + 14); k.closePath(); k.fill();
-    if (label) txt(k, 'SEA', x0 + 30, 82, `800 76px ${DISP}`, C.navy, 'left', 'middle', '2px');
+    if (label) txt(k, mpText('SEA'), x0 + 30, 82, `800 76px ${DISP}`, C.navy, 'left', 'middle', '2px');
     k.restore();
   }
   function pnMtn(k, x0, x1, h, t, label) {
@@ -489,7 +500,7 @@ MotionPrompt.pack('motion2', function () {
     tri(c - 110, c + 50, 30, c + 210, C.navy3); snow(c - 110, c + 50, 30, c + 210, 0.22);
     tri(c + 80, c + 190, 86, c + 330, C.blue); snow(c + 80, c + 190, 86, c + 330, 0.2);
     k.fillStyle = C.mint; k.fillRect(x0, h - 20, x1 - x0, 20);
-    if (label) txt(k, 'MOUNTAIN', x0 + 26, 54, `800 44px ${DISP}`, C.navy, 'left', 'middle', '1px');
+    if (label) txt(k, mpText('MOUNTAIN'), x0 + 26, 54, `800 44px ${DISP}`, C.navy, 'left', 'middle', '1px');
     k.restore();
   }
   const BLD = [[-250, 70, 116, 0], [-175, 62, 150, 1], [-108, 80, 96, 0], [-22, 64, 172, 1], [48, 92, 122, 0], [146, 58, 150, 1], [210, 80, 108, 0]];
@@ -502,7 +513,7 @@ MotionPrompt.pack('motion2', function () {
       const bx = c + dx, by = h - bh; k.fillStyle = ci ? C.blue : C.navy3; k.fillRect(bx, by, bw, bh);
       let wi = 0; for (let y = by + 14; y < h - 16; y += 22) for (let x = bx + 10; x < bx + bw - 14; x += 18) { const on = H01(bi * 97 + wi * 13 + stp * 7) > 0.35; wi++; k.fillStyle = on ? C.yel : 'rgba(15,26,61,.45)'; k.fillRect(x, y, 9, 11); }
     });
-    if (label) { k.fillStyle = 'rgba(15,26,61,.55)'; rr(k, x0 + 18, 28, 196, 70, 14); k.fill(); txt(k, 'CITY', x0 + 34, 64, `800 66px ${DISP}`, '#fff', 'left', 'middle', '2px'); }
+    if (label) { k.fillStyle = 'rgba(15,26,61,.55)'; rr(k, x0 + 18, 28, 196, 70, 14); k.fill(); txt(k, mpText('CITY'), x0 + 34, 64, `800 66px ${DISP}`, '#fff', 'left', 'middle', '2px'); }
     k.restore();
   }
   function pnField(k, x0, x1, h, t, label) {
@@ -516,7 +527,7 @@ MotionPrompt.pack('motion2', function () {
     for (let i = 0; i < 4; i++) { k.save(); k.translate(mx, my); k.rotate(ang + i * Math.PI / 2); k.beginPath(); k.moveTo(0, -3); k.lineTo(58, -10); k.lineTo(58, 8); k.lineTo(0, 3); k.closePath(); k.fill(); k.restore(); }
     k.fillStyle = C.yel; k.beginPath(); k.arc(mx, my, 8, 0, 7); k.fill();
     [[-200, 176, 0], [-120, 186, 1], [-40, 172, 0], [40, 184, 1], [180, 178, 0], [230, 190, 1]].forEach(([dx, y, ci]) => { k.fillStyle = ci ? C.yel : C.coral; k.beginPath(); k.arc(c + dx, y, 7, 0, 7); k.fill(); });
-    if (label) txt(k, 'FIELD', x0 + 28, 70, `800 70px ${DISP}`, C.navy, 'left', 'middle', '2px');
+    if (label) txt(k, mpText('FIELD'), x0 + 28, 70, `800 70px ${DISP}`, C.navy, 'left', 'middle', '2px');
     k.restore();
   }
   const scSea = (k, w, h) => pnSea(k, 0, w, h, 0, true), scMtn = (k, w, h) => pnMtn(k, 0, w, h, 0, true);
@@ -585,7 +596,7 @@ MotionPrompt.pack('motion2', function () {
   // 20 ページめくり（角から紙がめくれて裏返り、下から次のページが現れる）
   function paper(k, w, h, i) {
     k.fillStyle = i ? C.cream : '#FFFFFF'; k.fillRect(0, 0, w, h);
-    txt(k, i ? 'PAGE 2' : 'PAGE 1', 30, 58, `800 46px ${DISP}`, C.navy, 'left', 'middle', '1px');
+    txt(k, i ? mpText('PAGE 2') : mpText('PAGE 1'), 30, 58, `800 46px ${DISP}`, C.navy, 'left', 'middle', '1px');
     k.fillStyle = i ? '#EBD9B4' : '#D7DCEA';[[96, 230], [122, 250], [148, 200], [174, 236]].forEach(([y, ww]) => { rr(k, 30, y, ww, 12, 6); k.fill(); });
     k.fillStyle = i ? C.mint : C.coral; rr(k, 310, 26, 200, 156, 14); k.fill();
     k.fillStyle = '#fff'; k.beginPath(); k.arc(462, 66, 18, 0, 7); k.fill();
@@ -668,10 +679,10 @@ MotionPrompt.pack('motion2', function () {
   // @element 23
   // 23 分解図（スマホの部品が層ごとにばらけて中の構造を見せ、また組み上がる）
   const XL = [
-    { name: '背面', o: [-27, -50, 54, 100, 10], side: '#B8483D', draw: g => { g.fillStyle = C.coral; rr(g, -27, -50, 54, 100, 10); g.fill(); g.fillStyle = C.navy; g.beginPath(); g.arc(-12, -34, 7, 0, 7); g.fill(); g.beginPath(); g.arc(2, -34, 5, 0, 7); g.fill(); } },
-    { name: '電池', o: [-21, -40, 42, 68, 6], side: '#17946F', draw: g => { g.fillStyle = C.mint; rr(g, -21, -40, 42, 68, 6); g.fill(); g.fillStyle = '#fff'; g.fillRect(-3, -18, 6, 20); g.fillRect(-10, -11, 20, 6); } },
-    { name: '基板', o: [-25, -48, 50, 96, 6], side: '#2550B5', draw: g => { g.fillStyle = C.blue; rr(g, -25, -48, 50, 96, 6); g.fill(); g.fillStyle = C.yel; g.fillRect(-16, -38, 16, 14); g.fillRect(4, -30, 12, 10); g.fillRect(-14, 8, 26, 14); g.fillStyle = C.mint; g.fillRect(-18, -14, 34, 3); g.fillRect(-4, 26, 3, 16); } },
-    { name: '画面', o: [-27, -50, 54, 100, 10], side: '#AEB8D4', draw: g => { g.fillStyle = '#fff'; rr(g, -27, -50, 54, 100, 10); g.fill(); g.fillStyle = C.navy2; rr(g, -22, -44, 44, 88, 6); g.fill(); for (let i = 0; i < 6; i++) { g.fillStyle = PAL[i % 4]; rr(g, -16 + (i % 2) * 18, -36 + Math.floor(i / 2) * 18, 13, 13, 3); g.fill(); } } },
+    { name: mpText('背面'), o: [-27, -50, 54, 100, 10], side: '#B8483D', draw: g => { g.fillStyle = C.coral; rr(g, -27, -50, 54, 100, 10); g.fill(); g.fillStyle = C.navy; g.beginPath(); g.arc(-12, -34, 7, 0, 7); g.fill(); g.beginPath(); g.arc(2, -34, 5, 0, 7); g.fill(); } },
+    { name: mpText('電池'), o: [-21, -40, 42, 68, 6], side: '#17946F', draw: g => { g.fillStyle = C.mint; rr(g, -21, -40, 42, 68, 6); g.fill(); g.fillStyle = '#fff'; g.fillRect(-3, -18, 6, 20); g.fillRect(-10, -11, 20, 6); } },
+    { name: mpText('基板'), o: [-25, -48, 50, 96, 6], side: '#2550B5', draw: g => { g.fillStyle = C.blue; rr(g, -25, -48, 50, 96, 6); g.fill(); g.fillStyle = C.yel; g.fillRect(-16, -38, 16, 14); g.fillRect(4, -30, 12, 10); g.fillRect(-14, 8, 26, 14); g.fillStyle = C.mint; g.fillRect(-18, -14, 34, 3); g.fillRect(-4, 26, 3, 16); } },
+    { name: mpText('画面'), o: [-27, -50, 54, 100, 10], side: '#AEB8D4', draw: g => { g.fillStyle = '#fff'; rr(g, -27, -50, 54, 100, 10); g.fill(); g.fillStyle = C.navy2; rr(g, -22, -44, 44, 88, 6); g.fill(); for (let i = 0; i < 6; i++) { g.fillStyle = PAL[i % 4]; rr(g, -16 + (i % 2) * 18, -36 + Math.floor(i / 2) * 18, 13, 13, 3); g.fill(); } } },
   ];
   const ISO = (px, py) => [(px - py) * 0.866, (px + py) * 0.5];
   CELLS[22] = (k, w, h, u) => {
@@ -711,5 +722,5 @@ MotionPrompt.pack('motion2', function () {
   };
 
   // @end
-  return { width: CW, height: CH, cycle: CYC, cells: CELLS, fonts: [] };
+  return { width: CW, height: CH, cycle: CYC, cells: CELLS.map((cell, i) => (i < 16 || i === 22) ? centerGraphic(cell) : cell), fonts: [] };
 });

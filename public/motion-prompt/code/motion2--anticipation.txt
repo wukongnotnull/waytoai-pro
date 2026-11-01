@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Anticipation · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#motion2--anticipation
 //
 // Anticipation / アンティシペーション
@@ -11,8 +12,8 @@
 //   - At launch, three dust puffs at the start point (gone within the first 70% of the move) and three yellow speed lines (width 8) behind it.
 // When to use it: Use it just before a jump, dash or launch to give the move build-up and weight.
 // Tags: anticipation, wind-up, squash, character, jump, dash, animation-principle
-// Size: 539x208 px · Cycle: 4.7 s
-// Needs: kit motion2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/motion2.js
+// Size: 576x324 px · Cycle: 4.7 s
+// Needs: kit motion2 -> /motion-prompt/api/v1/kit/motion2.js
 // Live demo: https://waytoai.cn/motion-prompt#motion2--anticipation
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -48,3 +49,6 @@ CELLS[0] = (k, w, h, u) => {
   k.beginPath(); k.moveTo(-dir * 12, -S / 2 - 20); k.lineTo(dir * 12, -S / 2); k.lineTo(-dir * 12, -S / 2 + 20); k.stroke();
   k.restore();
 };
+
+// Center the object layout in the expanded 16:9 canvas.
+CELLS[0] = centerGraphic(CELLS[0]);

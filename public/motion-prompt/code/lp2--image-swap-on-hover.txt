@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Image swap on hover · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#lp2--image-swap-on-hover
 //
 // Image swap on hover / ホバーで画像切り替え
@@ -10,8 +11,8 @@
 //   - The hover area is the whole card, including the name. The frame, name and price do not move.
 // When to use it: Use it on e-commerce product grids to show another angle or an on-model shot without leaving the list.
 // Tags: image-swap, hover, crossfade, product-card, ecommerce, thumbnail
-// Size: 539x208 px · Cycle: 9.4 s
-// Needs: kit lp2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/lp2.js
+// Size: 576x324 px · Cycle: 9.4 s
+// Needs: kit lp2 -> /motion-prompt/api/v1/kit/lp2.js
 // Live demo: https://waytoai.cn/motion-prompt#lp2--image-swap-on-hover
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -32,7 +33,7 @@ CELLS[10] = (k, w, h, u) => {
   u = snapU(u);
   frame(k);
   const CX = [44, 271], CY = 10, CWD = 196, IH = 112;
-  const PRODS = [['Tシャツ', '¥3,980', '#FFFFFF', C.blueL, C.blue], ['ロゴTシャツ', '¥4,280', C.acc, C.accL, '#fff']];
+  const PRODS = [[mpText('Tシャツ'), '¥3,980', '#FFFFFF', C.blueL, C.blue], [mpText('ロゴTシャツ'), '¥4,280', C.acc, C.accL, '#fff']];
   const cur = t => path([[0, 60, 200], [0.4, 150, 70], [1.6, 160, 80], [2.0, 370, 70], [3.3, 380, 82], [3.8, 470, 200], [4.7, 60, 200]], t);
   view(k, () => {
     for (let i = 0; i < 2; i++) {

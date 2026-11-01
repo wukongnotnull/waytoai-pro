@@ -1,3 +1,5 @@
+const mpText = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.text : s => s;
+  const mpFont = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.font : s => s;
 // Anime environment: load /motion-prompt/assets/scene.js; await MP_SCENE.ready before capture.
 // Optional site character: load https://waytoai.cn/motion-prompt/assets/character.js before this kit.
 // Await window.MP_CHARACTER.ready before frame capture. Without it, the original vector figure is used.
@@ -5,7 +7,7 @@
 // Motion Prompt #169-192 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#169
 //
 // Kit for pack "camera2" (Camera moves & transitions, part 2 / カメラワークと切り替え 第2弾): the constants and helpers its elements share.
-// Elements #169-192 · 539x208 px · cycle 9.4 s. Element code: https://showheyohtaki.github.io/motion-prompt/api/v1/en/e/<id>.txt (or /ja/).
+// Elements #169-192 · 640x360 px · cycle 9.4 s. Element code: https://showheyohtaki.github.io/motion-prompt/api/v1/en/e/<id>.txt (or /ja/).
 //
 // Run one element standalone in a browser:
 //   1. paste this file into a <script>,
@@ -22,7 +24,7 @@
 // Every cell is a pure function of u, so the same call renders video frames: u = frame / fps.
 
 // @kit
-// カメラワーク＆切り替え 第2弾 24（カード 539x208）。各コマは時間 u の純関数。第1弾（camera）と同じ3Dの世界・ファインダー・色。
+// カメラワーク＆切り替え 第2弾 24（カード 640x360）。各コマは時間 u の純関数。第1弾（camera）と同じ3Dの世界・ファインダー・色。
 // 1つの動きは CYC=4.7秒。切り替え（19・20）は A→B の次に B→A と戻るので、パックの周期は CYC×2=9.4秒。
 const CW = 640, CH = 360, FPS = 30;
 const HOLD = 9.4, CYC = HOLD / 2;
@@ -45,9 +47,9 @@ const mod = (a, n) => ((a % n) + n) % n;
 function mkCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 function txt(ctx, s, x, y, font, col, align = 'left', base = 'alphabetic', ls = '0px') {
-  ctx.font = font; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = base; ctx.letterSpacing = ls; ctx.fillText(s, x, y); ctx.letterSpacing = '0px';
+  ctx.font = mpFont(font); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = base; ctx.letterSpacing = ls; ctx.fillText(mpText(s), x, y); ctx.letterSpacing = '0px';
 }
-function tw(ctx, s, font, ls = '0px') { ctx.font = font; ctx.letterSpacing = ls; const w = ctx.measureText(s).width; ctx.letterSpacing = '0px'; return w; }
+function tw(ctx, s, font, ls = '0px') { ctx.font = mpFont(font); ctx.letterSpacing = ls; const w = ctx.measureText(mpText(s)).width; ctx.letterSpacing = '0px'; return w; }
 
 // ============================== 3D SCENE ==============================
 // 世界座標: Y上・カメラは +Z を向く（yaw=0）。単位はメートル。焦点距離 f はピクセル。
@@ -188,6 +190,7 @@ function mblur(k, fn, s0, s1, n) {
 let _acc; function mkCanvasCached() { if (!_acc) _acc = mkCanvas(CW, CH); const k = _acc.getContext('2d'); k.globalAlpha = 1; k.fillStyle = '#fff'; k.fillRect(0, 0, CW, CH); return _acc; }
 
 function viewfinder(k, w, h, t, hud, hudCol) {
+  if (window.MP_SCENE && window.MP_SCENE.hud) hud = window.MP_SCENE.hud(hud);
   k.save();
   const m = 13, L = 20;
   k.strokeStyle = '#8F8F94'; k.lineWidth = 2.6; k.lineCap = 'round';
@@ -199,7 +202,7 @@ function viewfinder(k, w, h, t, hud, hudCol) {
   // REC (なめらかな明滅・9.4秒で9回＝ループの継ぎ目なし)
   const a = 0.55 + 0.45 * Math.cos(t * Math.PI * 2 * 9 / HOLD);
   k.fillStyle = C.blue; k.globalAlpha = a; k.beginPath(); k.arc(m + 16, m + 17, 5, 0, 7); k.fill(); k.globalAlpha = 1;
-  txt(k, 'REC', m + 27, m + 17, `600 14px ${MONO}`, '#7D7D82', 'left', 'middle');
+  txt(k, mpText('REC'), m + 27, m + 17, `600 14px ${MONO}`, '#7D7D82', 'left', 'middle');
   if (hud) {
     const f = `600 15px ${MONO}`, ww = tw(k, hud, f);
     k.fillStyle = 'rgba(255,255,255,.82)'; rr(k, w - m - 14 - ww - 10, m + 6, ww + 20, 23, 6); k.fill();

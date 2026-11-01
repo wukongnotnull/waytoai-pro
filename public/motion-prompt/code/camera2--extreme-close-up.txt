@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Anime scene: load /motion-prompt/assets/scene.js and await MP_SCENE.ready.
 // Sky image: /motion-prompt/scenes/anime-sky.webp. Buildings and upright trees are drawn by the scene helper. Frame: 640x360 (16:9).
 // Site character layer: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
@@ -16,7 +17,7 @@
 // When to use it: For the emotional peak, or to make the viewer notice one small detail.
 // Tags: extreme close-up, ecu, close-up, eye, detail, macro, framing
 // Size: 640x360 px · Cycle: 9.4 s
-// Needs: kit camera2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/camera2.js
+// Needs: kit camera2 -> /motion-prompt/api/v1/kit/camera2.js
 // Live demo: https://waytoai.cn/motion-prompt#camera2--extreme-close-up
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -33,4 +34,4 @@ CELLS[15] = shot(camCell((k, w, h, p) => {
       [[-0.06, 1.66], [0.06, 1.66]].forEach(([x, y]) => { kk.fillStyle = '#fff'; kk.beginPath(); kk.ellipse(x, y, 0.045, 0.028, 0, 0, 7); kk.fill(); kk.fillStyle = C.ink; kk.beginPath(); kk.arc(x + 0.008, y, 0.016, 0, 7); kk.fill(); kk.fillStyle = '#fff'; kk.beginPath(); kk.arc(x + 0.014, y + 0.007, 0.005, 0, 7); kk.fill(); kk.strokeStyle = '#fff'; kk.lineWidth = 0.012; kk.beginPath(); kk.arc(x, y + 0.02, 0.05, Math.PI * 1.15, Math.PI * 1.85); kk.stroke(); });
     }]]
   });
-}, p => `${mm(610 * Math.pow(2040 / 610, p))} ${p > 0.85 ? 'ECU' : 'CU'}`));
+}, p => `${mm(610 * Math.pow(2040 / 610, p))} ${p > 0.85 ? mpText('ECU') : mpText('CU')}`));

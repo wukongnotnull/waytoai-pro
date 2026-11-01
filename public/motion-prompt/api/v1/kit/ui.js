@@ -1,26 +1,28 @@
+const mpText = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.text : s => s;
+  const mpFont = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.font : s => s;
 // Motion Prompt #049-072 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#049
 //
 // Kit for pack "ui" (UI component names / UIパーツの名前): the constants and helpers its elements share.
-// Elements #049-072 · 542x191 px · cycle 4.5 s. Element code: https://showheyohtaki.github.io/motion-prompt/api/v1/en/e/<id>.txt (or /ja/).
+// Elements #049-072 · 576x324 px · cycle 4.5 s. Element code: https://showheyohtaki.github.io/motion-prompt/api/v1/en/e/<id>.txt (or /ja/).
 //
 // Run one element standalone in a browser:
 //   1. paste this file into a <script>,
 //   2. paste the element code below it (it assigns CELLS[n - 1], n = the element number inside the pack),
 //   3. then add:
-//        const c = document.createElement('canvas'); c.width = 542; c.height = 191; document.body.append(c);
+//        const c = document.createElement('canvas'); c.width = 576; c.height = 324; document.body.append(c);
 //        const k = c.getContext('2d'), cell = CELLS.find(Boolean), t0 = performance.now();
 //        (function loop() {
 //          const u = ((performance.now() - t0) / 1000) % 4.5;   // seconds, 0 <= u < 4.5
-//          k.setTransform(1, 0, 0, 1, 0, 0); k.clearRect(0, 0, 542, 191);
-//          k.save(); cell(k, 542, 191, u); k.restore();
+//          k.setTransform(1, 0, 0, 1, 0, 0); k.clearRect(0, 0, 576, 324);
+//          k.save(); cell(k, 576, 324, u); k.restore();
 //          requestAnimationFrame(loop);
 //        })();
 // Every cell is a pure function of u, so the same call renders video frames: u = frame / fps.
 
 // @kit
-// UIパーツの名前 24（カード 542x191 = 元動画のカード窓 542x222 から窓の上枠 31px を除いた中身）。
+// UIパーツの名前 24（カード 576x324 = 元動画のカード窓 542x222 から窓の上枠 31px を除いた中身）。
 // 各コマは時間 u の純関数。1周期 CYC=4.5秒。カーソル（指）の動きがきっかけで部品が動く。
-const CW = 542, CH = 191, CYC = 4.5;
+const CW = 576, CH = 324, CYC = 4.5;
 
 // パックの色（地・文字・差し色）
 const C = {
@@ -33,7 +35,11 @@ const NUMF = 'system-ui,-apple-system,"Helvetica Neue",sans-serif';
 
 // 描画の補助関数は元のまま X（2D コンテキスト）に描く。ui() が毎回 X を渡された k に向け、白地を敷いてから描く
 let X = null;
-const ui = draw => (k, w, h, u) => { X = k; k.fillStyle = C.card; k.fillRect(0, 0, w, h); draw(w, h, u); };
+const ui = draw => (k, w, h, u) => {
+    X = k; k.fillStyle = C.card; k.fillRect(0, 0, w, h);
+    k.save(); k.translate((w - 542) / 2, (h - 191) / 2);
+    try { draw(542, 191, u); } finally { k.restore(); }
+  };
 
 // ---------- helpers ----------
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -45,8 +51,8 @@ function rr(x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); X.beginPath(); X.mov
 function fillRR(x, y, w, h, r, c) { rr(x, y, w, h, r); X.fillStyle = c; X.fill(); }
 function strokeRR(x, y, w, h, r, c, lw = 1.5) { rr(x, y, w, h, r); X.strokeStyle = c; X.lineWidth = lw; X.stroke(); }
 function bar(x, y, w, c = C.line, h = 9) { fillRR(x, y, w, h, h / 2, c); }
-function text(s, x, y, size, color, weight = 500, align = 'left', font = JP) { X.font = `${weight} ${size}px ${font}`; X.fillStyle = color; X.textAlign = align; X.textBaseline = 'middle'; X.fillText(s, x, y); }
-function tw(s, size, weight = 500, font = JP) { X.font = `${weight} ${size}px ${font}`; return X.measureText(s).width; }
+function text(s, x, y, size, color, weight = 500, align = 'left', font = JP) { X.font = mpFont(`${weight} ${size}px ${font}`); X.fillStyle = color; X.textAlign = align; X.textBaseline = 'middle'; X.fillText(mpText(s), x, y); }
+function tw(s, size, weight = 500, font = JP) { X.font = mpFont(`${weight} ${size}px ${font}`); return X.measureText(mpText(s)).width; }
 function circle(x, y, r, c) { X.beginPath(); X.arc(x, y, r, 0, Math.PI * 2); X.fillStyle = c; X.fill(); }
 function ring(x, y, r, c, lw = 2) { X.beginPath(); X.arc(x, y, r, 0, Math.PI * 2); X.strokeStyle = c; X.lineWidth = lw; X.stroke(); }
 function shadowed(fn, blur = 18, oy = 6, a = .14) { X.save(); X.shadowColor = `rgba(20,24,40,${a})`; X.shadowBlur = blur; X.shadowOffsetY = oy; fn(); X.restore(); }

@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Anime scene: load /motion-prompt/assets/scene.js and await MP_SCENE.ready.
 // Sky image: /motion-prompt/scenes/anime-sky.webp. Buildings and upright trees are drawn by the scene helper. Frame: 640x360 (16:9).
 // Site character layer: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
@@ -13,11 +14,11 @@
 //   - Wall: a pale grey plane 80 m wide and 14 m tall with a window 2.4 m wide and 2.2 m tall (sill at 0.15 m); through it a person (0.3 m right, 14.5 m away), trees, buildings and mountains are visible
 //   - Pass-through: the wall stops being drawn 0.25 m in front of the camera; by then the window edge is outside the frame (half-width about 1580 px), so it vanishes unseen
 //   - After the pass the place beyond fills the frame and the camera closes to 2 m from the person (#035 FPV drone shot keeps weaving between trees)
-//   - Return: hold 3.6–4.2 s, then cross-fade back to the start over the last 0.5 s; top-right readout shows the distance to the window ("窓まで 8.0m" → "通過", passed)
+//   - Return: hold 3.6–4.2 s, then cross-fade back to the start over the last 0.5 s; top-right readout shows the distance to the window ("窓まで 8.0m" → mpText("通過"), passed)
 // When to use it: To enter a building as an opening move, or to travel from one place to another in a single move.
 // Tags: fly-through, flythrough, through the window, pass through, drone, interior, camera move
 // Size: 640x360 px · Cycle: 9.4 s
-// Needs: kit camera2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/camera2.js
+// Needs: kit camera2 -> /motion-prompt/api/v1/kit/camera2.js
 // Live demo: https://waytoai.cn/motion-prompt#camera2--fly-through
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -35,4 +36,4 @@ CELLS[7] = shot(camCell((k, w, h, p) => {
       kk.strokeStyle = C.g2; kk.lineWidth = 1.2 / s; kk.beginPath(); kk.moveTo(-40, 14); kk.lineTo(40, 14); kk.stroke();
     }]]
   });
-}, p => { const d = 8 - lerp(0, 12.5, p); return d > 0 ? `窓まで ${d.toFixed(1)}m` : '通過'; }, 0.5, 3.6));
+}, p => { const d = 8 - lerp(0, 12.5, p); return d > 0 ? `窓まで ${d.toFixed(1)}m` : mpText('通過'); }, 0.5, 3.6));

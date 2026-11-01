@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Scroll text reveal · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#lp2--scroll-text-reveal
 //
 // Scroll text reveal / スクロールテキストリビール
@@ -10,8 +11,8 @@
 //   - Scrolling back fades them from the last character by the same formula. The body-text bars and the scrollbar thumb move with the page.
 // When to use it: Use it on a short statement, such as a concept or a message from the founder, that should be read slowly.
 // Tags: scroll, text-reveal, scroll-driven, typography, opacity, storytelling
-// Size: 539x208 px · Cycle: 9.4 s
-// Needs: kit lp2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/lp2.js
+// Size: 576x324 px · Cycle: 9.4 s
+// Needs: kit lp2 -> /motion-prompt/api/v1/kit/lp2.js
 // Live demo: https://waytoai.cn/motion-prompt#lp2--scroll-text-reveal
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -23,18 +24,18 @@ CELLS[1] = (k, w, h, u) => {
   u = snapU(u);
   frame(k);
   const p = steps([[0.3, 0], [2.6, 1], [3.2, 1], [4.4, 0]], u), y = p * 40;
-  const LINES = ['毎日の小さな工夫が、', '暮らしを少しずつ', '変えていく。'], F = `800 27px ${JP}`;
+  const LINES = [mpText('毎日の小さな工夫が、'), mpText('暮らしを少しずつ'), mpText('変えていく。')], F = `800 27px ${JP}`;
   const total = LINES.join('').length;
   view(k, () => {
     k.save(); k.translate(0, -y);
-    txt(k, 'ABOUT US', 40, 34, `800 11px ${EN}`, C.acc, 'left', 'alphabetic', '2px');
+    txt(k, mpText('ABOUT US'), 40, 34, `800 11px ${EN}`, C.acc, 'left', 'alphabetic', '2px');
     let n = 0;
     LINES.forEach((s, li) => {
-      let x = 40; k.font = F;
+      let x = 40; k.font = mpFont(F);
       for (const ch of s) {
         const f = clamp(p * (total + 2) - n);
         txt(k, ch, x, 72 + li * 38, F, mix('#D6DBE4', C.ink, f));
-        k.font = F; x += k.measureText(ch).width; n++;
+        k.font = mpFont(F); x += k.measureText(ch).width; n++;
       }
     });
     bars(k, 40, 168, 300, 3, C.faint, 6, 12, 0.7);

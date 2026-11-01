@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Text on a path · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#motion2--text-on-a-path
 //
 // Text on a path / テキストオンパス
@@ -5,13 +6,13 @@
 // What happens: A line of text flows along a wavy line, each letter turning to follow it.
 // Motion spec:
 //   - Path: y = 118 + 42·sin(2πx ÷ 330 + 0.6) for x = −70 to 609, shown 6 px below as a navy dashed line (14/10, width 5).
-//   - "ALONG THE LINE • " (42 px, bold, 2 px letter spacing) is repeated. Each character is placed at its arc-length position on the path and rotated to the path direction.
+//   - mpText("ALONG THE LINE • ") (42 px, bold, 2 px letter spacing) is repeated. Each character is placed at its arc-length position on the path and rotated to the path direction.
 //   - The text moves along the path by the length of one copy of the string every 4.7 s, so the loop joins up.
 //   - Letters are white; the bullet is yellow.
 // When to use it: Use it to run text along a shape: around a logo, along a road, river or wave, or as a looping band of text.
 // Tags: text-on-path, path-text, curved-text, text, marquee, wave, scroll
-// Size: 539x208 px · Cycle: 4.7 s
-// Needs: kit motion2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/motion2.js
+// Size: 576x324 px · Cycle: 4.7 s
+// Needs: kit motion2 -> /motion-prompt/api/v1/kit/motion2.js
 // Live demo: https://waytoai.cn/motion-prompt#motion2--text-on-a-path
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -23,7 +24,7 @@ const TOP = (() => { const pts = []; for (let x = -70; x <= CW + 70; x += 4) pts
 CELLS[10] = (k, w, h, u) => {
   stage(k);
   k.save(); k.setLineDash([14, 10]); k.strokeStyle = C.navy3; k.lineWidth = 5; k.lineCap = 'round'; k.beginPath(); TOP.pts.forEach((p, i) => i ? k.lineTo(p[0], p[1] + 6) : k.moveTo(p[0], p[1] + 6)); k.stroke(); k.restore();
-  const f = `800 42px ${DISP}`, S = 'ALONG THE LINE • '; k.font = f;
+  const f = `800 42px ${DISP}`, S = mpText('ALONG THE LINE • '); k.font = mpFont(f);
   const ws = [...S].map(ch => k.measureText(ch).width + 2), run = ws.reduce((a, b) => a + b, 0), L = TOP.cum[TOP.cum.length - 1], shift = (u / CYC) * run;
   for (let r = -2; r * run + shift < L; r++) {
     let s = r * run + shift;
@@ -35,3 +36,6 @@ CELLS[10] = (k, w, h, u) => {
     });
   }
 };
+
+// Center the object layout in the expanded 16:9 canvas.
+CELLS[10] = centerGraphic(CELLS[10]);

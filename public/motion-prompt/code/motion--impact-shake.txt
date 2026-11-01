@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Impact shake · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#motion--impact-shake
 //
 // Impact shake / インパクトシェイク
@@ -12,8 +13,8 @@
 //   - Exit: the slab moves 300 px up at 1.85–2.2 s (backIn, s = 1.6).
 // When to use it: Use it to land an important headline or number with weight and force.
 // Tags: shake, impact, camera-shake, slam, drop, thud, headline, emphasis
-// Size: 539x208 px · Cycle: 4.7 s
-// Needs: kit motion -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/motion.js
+// Size: 576x324 px · Cycle: 4.7 s
+// Needs: kit motion -> /motion-prompt/api/v1/kit/motion.js
 // Live demo: https://waytoai.cn/motion-prompt#motion--impact-shake
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -44,7 +45,10 @@ CELLS[23] = (k, w, h, u) => {
   k.save(); k.translate(w / 2, y + SH); k.scale(2 - sq, sq);
   k.fillStyle = n ? C.coral : C.yel; rr(k, -SW / 2, -SH, SW, SH, 18); k.fill();
   k.fillStyle = 'rgba(15,26,61,.14)'; rr(k, -SW / 2, -16, SW, 16, [0, 0, 18, 18]); k.fill();
-  txt(k, n ? 'SALE' : 'NEW!', 0, -SH / 2 + 4, `800 74px ${DISP}`, n ? '#fff' : C.navy, 'center', 'middle', '2px');
+  txt(k, n ? mpText('SALE') : mpText('NEW!'), 0, -SH / 2 + 4, `800 74px ${DISP}`, n ? '#fff' : C.navy, 'center', 'middle', '2px');
   k.restore();
   k.restore();
 };
+
+// Center the object layout in the expanded 16:9 canvas.
+CELLS[23] = centerGraphic(CELLS[23]);

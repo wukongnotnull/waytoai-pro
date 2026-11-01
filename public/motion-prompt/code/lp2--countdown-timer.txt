@@ -1,17 +1,18 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Countdown timer · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#lp2--countdown-timer
 //
 // Countdown timer / カウントダウンタイマー
 // Pack: lp2 (Landing page & web effects, part 2) · Category: Showcase effects
-// What happens: The hours, minutes and seconds under "キャンペーン終了まで" (until the campaign ends) count down every second; only the digits that change slide up and out as new ones come in from below.
+// What happens: The hours, minutes and seconds under mpText("キャンペーン終了まで") (until the campaign ends) count down every second; only the digits that change slide up and out as new ones come in from below.
 // Motion spec:
-//   - A 511 × 168 viewport: an orange gradient band with "キャンペーン終了まで" (until the campaign ends) and six digit tiles for hours, minutes and seconds (34 × 50 each, radius 6, 32 px digits). This card alone runs once per 9.4 s (the pack cycle).
+//   - A 511 × 168 viewport: an orange gradient band with mpText("キャンペーン終了まで") (until the campaign ends) and six digit tiles for hours, minutes and seconds (34 × 50 each, radius 6, 32 px digits). This card alone runs once per 9.4 s (the pack cycle).
 //   - It starts at 02:15:04 and counts down one second at a time, nine times, every 1 s from 0.4 s, ending at 02:14:55. At 4.4 s, 02:15:00 → 02:14:59 rolls the minutes over.
 //   - Only the tiles whose digit changes animate: over 0.32 s (cubic ease-in-out) the old digit slides up and out and the new one slides in from below, clipped to the tile.
 //   - At 9.4 s it goes back to 02:15:04 with a plain cut.
 // When to use it: Use it before a limited-time offer or an application deadline, to make the time left plain to see.
 // Tags: countdown, timer, deadline, campaign, flip, urgency
-// Size: 539x208 px · Cycle: 9.4 s
-// Needs: kit lp2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/lp2.js
+// Size: 576x324 px · Cycle: 9.4 s
+// Needs: kit lp2 -> /motion-prompt/api/v1/kit/lp2.js
 // Live demo: https://waytoai.cn/motion-prompt#lp2--countdown-timer
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -45,13 +46,13 @@ CELLS[19] = (k, w, h, u) => {
   };
   view(k, () => {
     const g = k.createLinearGradient(0, 0, VW, VH); g.addColorStop(0, '#FF6A3D'); g.addColorStop(1, '#FF4A2C'); k.fillStyle = g; k.fillRect(0, 0, VW, VH);
-    txt(k, 'キャンペーン終了まで', VW / 2, 34, `800 15px ${JP}`, '#fff', 'center');
-    ['時間', '分', '秒'].forEach((lab, gi) => {
+    txt(k, mpText('キャンペーン終了まで'), VW / 2, 34, `800 15px ${JP}`, '#fff', 'center');
+    [mpText('時間'), mpText('分'), mpText('秒')].forEach((lab, gi) => {
       const x = X0 + gi * (GW + SEP);
       for (let j = 0; j < 2; j++) { const p = gi * 2 + j, xx = x + j * (TW + 4); if (was[p] !== now[p]) flip(xx, was[p], now[p], fp); else tile(xx, now[p], 2); }
       txt(k, lab, x + GW / 2, TY + TH + 16, `700 11px ${JP}`, 'rgba(255,255,255,.9)', 'center', 'middle');
       if (gi < 2) txt(k, ':', x + GW + SEP / 2, TY + TH / 2, `800 26px ${EN}`, '#fff', 'center', 'middle');
     });
-    btn(k, VW / 2 - 75, 132, 150, 28, '今すぐ申し込む', '#fff', C.acc, 12);
+    btn(k, VW / 2 - 75, 132, 150, 28, mpText('今すぐ申し込む'), '#fff', C.acc, 12);
   });
 };

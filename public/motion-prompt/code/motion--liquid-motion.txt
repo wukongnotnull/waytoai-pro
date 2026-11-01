@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Liquid motion · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#motion--liquid-motion
 //
 // Liquid motion / リキッドモーション
@@ -11,8 +12,8 @@
 //   - Fill is a diagonal gradient mint → blue → violet (#7C5CFF), with a white elliptical highlight on the lead circle.
 // When to use it: Use it for an organic, soft look in logos, backgrounds and connecting moves.
 // Tags: liquid, blob, goo, gooey, metaball, fluid, organic, drip
-// Size: 539x208 px · Cycle: 4.7 s
-// Needs: kit motion -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/motion.js
+// Size: 576x324 px · Cycle: 4.7 s
+// Needs: kit motion -> /motion-prompt/api/v1/kit/motion.js
 // Live demo: https://waytoai.cn/motion-prompt#motion--liquid-motion
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -32,3 +33,6 @@ CELLS[12] = (k, w, h, u) => {
   k.drawImage(L, 0, 0);
   const [hx, hy] = lqPos(u); k.fillStyle = 'rgba(255,255,255,.75)'; k.beginPath(); k.ellipse(hx - 14, hy - 17, 10, 6, -0.6, 0, 7); k.fill();
 };
+
+// Center the object layout in the expanded 16:9 canvas.
+CELLS[12] = centerGraphic(CELLS[12]);

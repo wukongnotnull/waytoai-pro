@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Lightbox · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#lp2--lightbox
 //
 // Lightbox / ライトボックス
@@ -10,8 +11,8 @@
 //   - Close: over 3.05–3.4 s (0.35 s, cubic ease-in-out) the same move runs in reverse and the photo returns to its thumbnail.
 // When to use it: Use it for case studies, portfolios or product photos that should be seen large without leaving the page.
 // Tags: lightbox, modal, gallery, image, overlay, zoom
-// Size: 539x208 px · Cycle: 9.4 s
-// Needs: kit lp2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/lp2.js
+// Size: 576x324 px · Cycle: 9.4 s
+// Needs: kit lp2 -> /motion-prompt/api/v1/kit/lp2.js
 // Live demo: https://waytoai.cn/motion-prompt#lp2--lightbox
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -29,7 +30,7 @@ CELLS[17] = (k, w, h, u) => {
   const [cx, cy] = cur(u);
   view(k, () => {
     header(k, 0);
-    txt(k, 'ギャラリー', 24, 60, `800 15px ${JP}`, C.ink);
+    txt(k, mpText('ギャラリー'), 24, 60, `800 15px ${JP}`, C.ink);
     for (let i = 0; i < 4; i++) pic(k, TX[i], TY, TW, THt, PV[i], 6);
     bars(k, 24, 154, 300, 1, C.faint, 6);
     if (e > 0) {

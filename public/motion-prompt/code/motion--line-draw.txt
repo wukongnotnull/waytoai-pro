@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Line draw · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#motion--line-draw
 //
 // Line draw / ラインドロー
@@ -12,8 +13,8 @@
 //   - Erase: circle 3.5–4.0 s, line 3.65–4.45 s, axes 3.85–4.55 s, each shrinking from its starting end. The arrowhead fades at 4.3–4.45 s.
 // When to use it: Use it when the stroke itself is the point: charts, routes, underlines, hand-drawn circles.
 // Tags: line-draw, trim-path, stroke, draw-on, chart, path, write-on
-// Size: 539x208 px · Cycle: 4.7 s
-// Needs: kit motion -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/motion.js
+// Size: 576x324 px · Cycle: 4.7 s
+// Needs: kit motion -> /motion-prompt/api/v1/kit/motion.js
 // Live demo: https://waytoai.cn/motion-prompt#motion--line-draw
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -44,3 +45,6 @@ CELLS[3] = (k, w, h, u) => {
   const cf = eIO(P(u, 2.2, 2.8)), cb = eIO(P(u, 3.5, 4.0));
   if (cf > cb) { k.strokeStyle = C.coral; k.lineWidth = 7; k.beginPath(); k.arc(284, 86, 26, -Math.PI / 2 + cb * Math.PI * 2, -Math.PI / 2 + cf * Math.PI * 2); k.stroke(); }
 };
+
+// Center the object layout in the expanded 16:9 canvas.
+CELLS[3] = centerGraphic(CELLS[3]);

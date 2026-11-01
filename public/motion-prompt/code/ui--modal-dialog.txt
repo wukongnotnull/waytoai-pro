@@ -1,18 +1,19 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Modal dialog · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#ui--modal-dialog
 //
 // Modal dialog / モーダル
 // Pack: ui (UI component names) · Category: Opening & overlays
 // What happens: Clicking "Open" dims the whole page and a small window scales up slightly into the centre; clicking × closes it.
 // Motion spec:
-//   - 4.5 s cycle on a 542×191 card. The cursor reaches the "Open" button (120×36, lower left) at 0.95 s and clicks at 1.0 s.
+//   - 4.5 s cycle on a 576x324 card. The cursor reaches the "Open" button (120×36, lower left) at 0.95 s and clicks at 1.0 s.
 //   - Open amount a: 0→1 over 1.0–1.32 s with easeOutCubic. A full-card scrim rgba(18,20,28) at opacity 0.42·a.
 //   - Window: white 280×140, radius 12, centred at (271, 97), shadow blur 24, offset y 8, alpha 0.25. Scale 0.9 + 0.1·a, opacity a.
 //   - Inside: a bold title bar, two text lines, a blue 88×30 button at lower right and × at top right.
 //   - Close: the cursor moves to × by 3.0 s and clicks at 3.3 s; a is multiplied by (1 − easeInOutCubic over 3.3–3.58 s).
 // When to use it: Use it when the user must stop and deal with one thing, such as a confirmation or a short form.
 // Tags: modal, modal-dialog, dialog, popup, overlay, backdrop, lightbox, confirm
-// Size: 542x191 px · Cycle: 4.5 s
-// Needs: kit ui -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/ui.js
+// Size: 576x324 px · Cycle: 4.5 s
+// Needs: kit ui -> /motion-prompt/api/v1/kit/ui.js
 // Live demo: https://waytoai.cn/motion-prompt#ui--modal-dialog
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -22,7 +23,7 @@
 // 01 モーダル（Modal dialog）
 CELLS[0] = ui((w, h, t) => {
   pageLines(24, 18, 494);
-  fillRR(24, 92, 120, 36, 8, C.blue); text('開く', 84, 110, 16, '#fff', 600, 'center');
+  fillRR(24, 92, 120, 36, 8, C.blue); text(mpText('開く'), 84, 110, 16, '#fff', 600, 'center');
   fillRR(170, 92, 348, 36, 8, C.block); fillRR(24, 142, 494, 38, 8, C.block);
   const a = eo(seg(t, 1.0, 1.32)) * (1 - eio(seg(t, 3.3, 3.58)));
   if (a > 0) {

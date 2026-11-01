@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Zoom through · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#motion--zoom-through
 //
 // Zoom through / ズームスルー
@@ -11,8 +12,8 @@
 //   - Inside the hole the next scene is placed at 1/maxScale. When the zoom ends it is exactly at full size, and the view switches to the next scene.
 // When to use it: Use it to dive into a logo or letter and move to the next scene with momentum.
 // Tags: zoom, zoom-through, transition, push-in, scale, tunnel, scene-change
-// Size: 539x208 px · Cycle: 4.7 s
-// Needs: kit motion -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/motion.js
+// Size: 576x324 px · Cycle: 4.7 s
+// Needs: kit motion -> /motion-prompt/api/v1/kit/motion.js
 // Live demo: https://waytoai.cn/motion-prompt#motion--zoom-through
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.

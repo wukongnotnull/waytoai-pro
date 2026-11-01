@@ -90,6 +90,8 @@
   var clock = 0, lastNow = 0;
   if (window.MP_SCENE) window.MP_SCENE.ready.then(function () { markDirty(); });
   if (window.MP_CHARACTER) window.MP_CHARACTER.ready.then(function () { markDirty(); });
+  // Localized glyph subsets may finish loading after a paused preview was painted.
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { markDirty(); });
 
   function paint(ctx, el, u, scale) {
     var reg = MP.packs[el.pack];
@@ -175,7 +177,7 @@
         if (el.group !== p.pack) return;
         var nm = names(el);
         var canvas = h('canvas', { width: el.width, height: el.height, 'aria-hidden': 'true' });
-        var stage = h('span', { class: 'tile-stage' + (el.renderer === 'dom' ? ' tile-stage-dom' : ''), style: 'aspect-ratio:' + el.width + '/' + el.height }, el.renderer === 'dom' ? [] : [canvas]);
+        var stage = h('span', { class: 'tile-stage' + (el.renderer === 'dom' ? ' tile-stage-dom' : ''), style: 'aspect-ratio:16/9' }, el.renderer === 'dom' ? [] : [canvas]);
         var a = h('a', { class: 'tile', href: '#' + el.ref, 'data-id': el.id, 'aria-label': t('openLabel', { name: nm.main }) }, [
           stage,
           h('span', { class: 'tile-cap' }, [

@@ -1,6 +1,8 @@
 /* Motion Prompt · pack "camera2" · MIT License (c) 2026 Shohei Ohtaki · https://github.com/showheyohtaki/motion-prompt */
 MotionPrompt.pack('camera2', function () {
   // @kit
+  const mpText = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.text : s => s;
+  const mpFont = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.font : s => s;
   // カメラワーク＆切り替え 第2弾 24（カード 539x208）。各コマは時間 u の純関数。第1弾（camera）と同じ3Dの世界・ファインダー・色。
   // 1つの動きは CYC=4.7秒。切り替え（19・20）は A→B の次に B→A と戻るので、パックの周期は CYC×2=9.4秒。
   const CW = 640, CH = 360, FPS = 30;
@@ -24,9 +26,9 @@ MotionPrompt.pack('camera2', function () {
   function mkCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
   function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
   function txt(ctx, s, x, y, font, col, align = 'left', base = 'alphabetic', ls = '0px') {
-    ctx.font = font; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = base; ctx.letterSpacing = ls; ctx.fillText(s, x, y); ctx.letterSpacing = '0px';
+    ctx.font = mpFont(font); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = base; ctx.letterSpacing = ls; ctx.fillText(mpText(s), x, y); ctx.letterSpacing = '0px';
   }
-  function tw(ctx, s, font, ls = '0px') { ctx.font = font; ctx.letterSpacing = ls; const w = ctx.measureText(s).width; ctx.letterSpacing = '0px'; return w; }
+  function tw(ctx, s, font, ls = '0px') { ctx.font = mpFont(font); ctx.letterSpacing = ls; const w = ctx.measureText(mpText(s)).width; ctx.letterSpacing = '0px'; return w; }
 
   // ============================== 3D SCENE ==============================
   // 世界座標: Y上・カメラは +Z を向く（yaw=0）。単位はメートル。焦点距離 f はピクセル。
@@ -167,6 +169,7 @@ MotionPrompt.pack('camera2', function () {
   let _acc; function mkCanvasCached() { if (!_acc) _acc = mkCanvas(CW, CH); const k = _acc.getContext('2d'); k.globalAlpha = 1; k.fillStyle = '#fff'; k.fillRect(0, 0, CW, CH); return _acc; }
 
   function viewfinder(k, w, h, t, hud, hudCol) {
+    if (window.MP_SCENE && window.MP_SCENE.hud) hud = window.MP_SCENE.hud(hud);
     k.save();
     const m = 13, L = 20;
     k.strokeStyle = '#8F8F94'; k.lineWidth = 2.6; k.lineCap = 'round';
@@ -178,7 +181,7 @@ MotionPrompt.pack('camera2', function () {
     // REC (なめらかな明滅・9.4秒で9回＝ループの継ぎ目なし)
     const a = 0.55 + 0.45 * Math.cos(t * Math.PI * 2 * 9 / HOLD);
     k.fillStyle = C.blue; k.globalAlpha = a; k.beginPath(); k.arc(m + 16, m + 17, 5, 0, 7); k.fill(); k.globalAlpha = 1;
-    txt(k, 'REC', m + 27, m + 17, `600 14px ${MONO}`, '#7D7D82', 'left', 'middle');
+    txt(k, mpText('REC'), m + 27, m + 17, `600 14px ${MONO}`, '#7D7D82', 'left', 'middle');
     if (hud) {
       const f = `600 15px ${MONO}`, ww = tw(k, hud, f);
       k.fillStyle = 'rgba(255,255,255,.82)'; rr(k, w - m - 14 - ww - 10, m + 6, ww + 20, 23, 6); k.fill();
@@ -259,7 +262,7 @@ MotionPrompt.pack('camera2', function () {
       const p = t / (CYC - RESET);
       const x = lerp(-3.4, 2.8, p), z = lerp(5.2, 9.6, p), cx = lerp(0, 1.4, p);
       world(kk, w, h, cam({ x: cx, y: 1.4, yaw: Math.atan2(x - cx, z) * 0.8 }), { person: { x, z, walk: t * 7 }, fg: [[-2.6, 3.4], [3.6, 4.6, 'rock']] });
-      strip(kk, w, h, [[0, CYC, '1ショット・カットなし', C.blue]], t);
+      strip(kk, w, h, [[0, CYC, mpText('1ショット・カットなし'), C.blue]], t);
     };
     const r = P(u, CYC - RESET, CYC);
     blend(k, kk => draw(kk, uu), kk => draw(kk, 0), eIOs(r));
@@ -274,7 +277,7 @@ MotionPrompt.pack('camera2', function () {
     const ex = [], L = 8, base = Math.floor(z / L) * L;
     for (let i = 0; i < 10; i++) { const zz = base + i * L; ex.push([-5, 0, zz + 2, (kk, s) => tree(kk, s, 3.6)]); ex.push([5, 0, zz + 6, (kk, s) => tree(kk, s, 3.2, C.blueXL)]); }
     world(k, w, h, c, { buildings: false, trees: false, extra: ex, mtnZ: z, sun: [30, 30, z + 170], gridX: 20, person: { z: z + 5, walk: T * 5 } });
-    return 'STEADICAM';
+    return mpText('STEADICAM');
   });
 
   // @element 06
@@ -298,7 +301,7 @@ MotionPrompt.pack('camera2', function () {
         kk.fillStyle = C.g4; rr(kk, x - 9, y - 42, 18, 12, 3); kk.fill();
       }
     });
-    return 'LOCKED';
+    return mpText('LOCKED');
   });
 
   // @element 08
@@ -313,7 +316,7 @@ MotionPrompt.pack('camera2', function () {
         kk.strokeStyle = C.g2; kk.lineWidth = 1.2 / s; kk.beginPath(); kk.moveTo(-40, 14); kk.lineTo(40, 14); kk.stroke();
       }]]
     });
-  }, p => { const d = 8 - lerp(0, 12.5, p); return d > 0 ? `窓まで ${d.toFixed(1)}m` : '通過'; }, 0.5, 3.6));
+  }, p => { const d = 8 - lerp(0, 12.5, p); return d > 0 ? `窓まで ${d.toFixed(1)}m` : mpText('通過'); }, 0.5, 3.6));
 
   // @element 09
   // 09 ローアングル: カメラを地面近くに下げ、見上げる。人物が大きく、建物が高く見える
@@ -337,7 +340,7 @@ MotionPrompt.pack('camera2', function () {
         [-1, 1].forEach(sx => { kk.save(); kk.translate(sx * 178, 64); kk.rotate(sx * -0.5); kk.fillStyle = C.blue; rr(kk, -34, -28, 68, 120, 30); kk.fill(); if (sx > 0) { kk.fillStyle = '#fff'; rr(kk, -17, -62, 34, 54, 6); kk.fill(); kk.strokeStyle = C.blue; kk.lineWidth = 3; rr(kk, -17, -62, 34, 54, 6); kk.stroke(); } kk.restore(); });
       }
     });
-  }, p => 'POV', 0.3, 4.2));
+  }, p => mpText('POV'), 0.3, 4.2));
 
   // @element 12
   // 12 オーバーザショルダー: 手前の人物の肩と後頭部を画面の端に入れ、肩越しに相手を撮る。手前はぼけ、相手にピント
@@ -346,7 +349,7 @@ MotionPrompt.pack('camera2', function () {
       person: { x: 0.32, z: 3.1, walk: 0.35 * Math.sin(u * 5) }, blurFg: 2.6,
       extra: [[-0.62, 0, 1.15, (kk) => { kk.fillStyle = C.g4; kk.beginPath(); kk.arc(0, 1.63, 0.17, 0, 7); kk.fill(); rr(kk, -0.34, 0.9, 0.68, 0.6, 0.14); kk.fill(); }, true]]
     });
-  }, p => 'OTS'));
+  }, p => mpText('OTS')));
 
   // @element 13
   // 13 バーズアイ: 真上（ピッチ -90°）から真下を見る。道・人・車・木がすべて上から見た形になる（10 ハイアングルは斜めから）
@@ -386,7 +389,7 @@ MotionPrompt.pack('camera2', function () {
     const clouds = [[-30, 20, 110, 2.6], [20, 26, 150, 3.2], [60, 17, 95, 2]];
     world(k, w, h, cam({ f: 220, y: 4.5, pitch: -0.06, z: lerp(-5, -2.5, p) }), { city: true, clouds, tower: [16, 36], person: { x: -1, z: 12 } });
     const a = P(u, 0.9, 1.3);   // 場所の表示（左下）
-    if (a > 0) { k.save(); k.globalAlpha = a; k.translate(30, h - 52 + (1 - a) * 8); k.fillStyle = 'rgba(255,255,255,.9)'; rr(k, 0, 0, 158, 30, 6); k.fill(); k.fillStyle = C.blue; k.fillRect(0, 0, 4, 30); txt(k, 'EXT. CITY – DAY', 14, 15.5, `600 14px ${MONO}`, C.ink, 'left', 'middle'); k.restore(); }
+    if (a > 0) { k.save(); k.globalAlpha = a; k.translate(30, h - 52 + (1 - a) * 8); k.fillStyle = 'rgba(255,255,255,.9)'; rr(k, 0, 0, 158, 30, 6); k.fill(); k.fillStyle = C.blue; k.fillRect(0, 0, 4, 30); txt(k, mpText('EXT. CITY – DAY'), 14, 15.5, `600 14px ${MONO}`, C.ink, 'left', 'middle'); k.restore(); }
   }, p => `${mm(220)} WIDE`, 0.3, 4.2));
 
   // @element 16
@@ -400,7 +403,7 @@ MotionPrompt.pack('camera2', function () {
         [[-0.06, 1.66], [0.06, 1.66]].forEach(([x, y]) => { kk.fillStyle = '#fff'; kk.beginPath(); kk.ellipse(x, y, 0.045, 0.028, 0, 0, 7); kk.fill(); kk.fillStyle = C.ink; kk.beginPath(); kk.arc(x + 0.008, y, 0.016, 0, 7); kk.fill(); kk.fillStyle = '#fff'; kk.beginPath(); kk.arc(x + 0.014, y + 0.007, 0.005, 0, 7); kk.fill(); kk.strokeStyle = '#fff'; kk.lineWidth = 0.012; kk.beginPath(); kk.arc(x, y + 0.02, 0.05, Math.PI * 1.15, Math.PI * 1.85); kk.stroke(); });
       }]]
     });
-  }, p => `${mm(610 * Math.pow(2040 / 610, p))} ${p > 0.85 ? 'ECU' : 'CU'}`));
+  }, p => `${mm(610 * Math.pow(2040 / 610, p))} ${p > 0.85 ? mpText('ECU') : mpText('CU')}`));
 
   // @element 17
   // 17 インサートショット: 同じ場面の細部（手元の時計）を1.3秒だけ差し込み、元の画に戻る
@@ -418,8 +421,8 @@ MotionPrompt.pack('camera2', function () {
       k.strokeStyle = C.blue; k.lineWidth = 2; k.beginPath(); k.moveTo(0, 0); k.lineTo(Math.cos(a) * 44, Math.sin(a) * 44); k.stroke();
       k.restore();
     }
-    strip(k, w, h, [[0, INS[0], 'A', C.g2], [INS[0], INS[1], '細部', C.blue], [INS[1], CYC, 'A', C.g2]], u);
-    return ins ? 'INSERT' : 'SHOT A';
+    strip(k, w, h, [[0, INS[0], 'A', C.g2], [INS[0], INS[1], mpText('細部'), C.blue], [INS[1], CYC, 'A', C.g2]], u);
+    return ins ? mpText('INSERT') : mpText('SHOT A');
   });
 
   // @element 18
@@ -434,10 +437,10 @@ MotionPrompt.pack('camera2', function () {
       kk.save(); kk.filter = bl > 0.05 ? `blur(${bl.toFixed(2)}px)` : 'none';
       blend(kk, k2 => pose(k2, false), k2 => pose(k2, true), q);
       kk.restore();
-      strip(kk, w, h, [[0, T0, 'テイク1', C.g2], [T0, T1, '', C.blue], [T1, CYC, 'テイク2', C.g2]], t);
+      strip(kk, w, h, [[0, T0, mpText('テイク1'), C.g2], [T0, T1, '', C.blue], [T1, CYC, mpText('テイク2'), C.g2]], t);
     };
     blend(k, kk => draw(kk, u), kk => draw(kk, 0), eIOs(r));
-    return r > .5 || u < T0 ? 'TAKE 1' : u < T1 ? 'MORPH' : 'TAKE 2';
+    return r > .5 || u < T0 ? mpText('TAKE 1') : u < T1 ? mpText('MORPH') : mpText('TAKE 2');
   });
 
   // @shared
@@ -461,7 +464,7 @@ MotionPrompt.pack('camera2', function () {
     if (u < 2.9) A(k, w, h); else B(k, w, h);
     const a = u < 2.9 ? out : 1 - inn;
     if (a > 0) { k.fillStyle = `rgba(20,20,24,${a.toFixed(3)})`; k.fillRect(0, 0, w, h); }
-  }, u => u < 2.9 ? 'FADE OUT' : 'FADE IN'));
+  }, u => u < 2.9 ? mpText('FADE OUT') : mpText('FADE IN')));
 
   // @element 20
   // 20 アイリスアウト: 人物を中心に丸い窓が閉じて黒になり、次の場面は丸い窓が開いて現れる
@@ -477,7 +480,7 @@ MotionPrompt.pack('camera2', function () {
       k.fillStyle = '#141418'; k.beginPath(); k.rect(0, 0, w, h); k.arc(cx, cy, Math.max(0, rad), 0, Math.PI * 2, true); k.fill('evenodd');
       if (rad > 1) { k.strokeStyle = C.blue; k.lineWidth = 2; k.beginPath(); k.arc(cx, cy, rad, 0, 7); k.stroke(); }
     }
-  }, u => u < 2.9 ? 'IRIS OUT' : 'IRIS IN'));
+  }, u => u < 2.9 ? mpText('IRIS OUT') : mpText('IRIS IN')));
 
   // @element 21
   // 21 カットアウェイ: 話す人物から、別の対象（聞いている客席）へ切り替えて戻る。17 インサートは同じ場面の細部
@@ -490,8 +493,8 @@ MotionPrompt.pack('camera2', function () {
       [[-1.6, 3.2], [-0.2, 3.6], [1.3, 3.1], [0.6, 4.4], [-1.1, 4.6]].forEach(([x, z], i) => ex.push([x, 0, z, (kk) => { kk.save(); kk.translate(0, Math.abs(Math.sin(t * 9 + i)) * 0.05); person(kk, 1, { armUp: true, col: i % 2 ? C.blue : C.blueM }); kk.restore(); }]));
       world(k, w, h, cam({ y: 1.6, pitch: -0.08 }), { buildings: false, trees: false, mountains: false, sun: null, extra: ex });
     }
-    strip(k, w, h, [[0, CUT[0], 'A', C.g2], [CUT[0], CUT[1], '別の対象', C.blue], [CUT[1], CYC, 'A', C.g2]], u);
-    return away ? 'CUTAWAY' : 'SHOT A';
+    strip(k, w, h, [[0, CUT[0], 'A', C.g2], [CUT[0], CUT[1], mpText('別の対象'), C.blue], [CUT[1], CYC, 'A', C.g2]], u);
+    return away ? mpText('CUTAWAY') : mpText('SHOT A');
   });
 
   // @element 22
@@ -506,7 +509,7 @@ MotionPrompt.pack('camera2', function () {
     blend(k, kk => (isA ? runA : carB)(kk, u), kk => runA(kk, 0), eIOs(r));   // 最後の0.3秒で A の開始状態へ戻す
     const segs = []; for (let j = 0; j < XC.length - 1; j++) segs.push([XC[j], XC[j + 1], j % 2 ? 'B' : 'A', j % 2 ? C.blue : C.g2]);
     strip(k, w, h, segs, u);
-    return r > .5 || isA ? 'SCENE A' : 'SCENE B';
+    return r > .5 || isA ? mpText('SCENE A') : mpText('SCENE B');
   });
 
   // @shared

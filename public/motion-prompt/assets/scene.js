@@ -88,6 +88,28 @@
       }
     });
   }
-  g.MP_SCENE = { ready: ready, backdrop: backdrop, tree: tree, building: building };
+  var hudWords = [
+    ['窓まで','距窗口','距視窗','Window'], ['通過','已穿过','已穿過','Passed'],
+    ['静か','安静','安靜','Quiet'], ['大音量','高音量','高音量','Loud'],
+    ['HANDHELD','手持','手持'], ['STEADICAM','稳定器','穩定器'],
+    ['FOLLOW','跟随','跟隨'], ['LOCKED','固定','固定'], ['FREEZE','定格','定格'],
+    ['NO CUT','连续拍摄','連續拍攝'], ['CUTAWAY','切出镜头','切出鏡頭'],
+    ['INSERT','插入镜头','插入鏡頭'], ['SHOT','镜头','鏡頭'],
+    ['TAKE','拍摄','拍攝'], ['MORPH','变形','變形'], ['SCENE','场景','場景'],
+    ['BULLET','子弹时间','子彈時間'], ['DAY','天数','天數'],
+    ['WIDE','全景','全景'], ['ECU','大特写','大特寫'], ['CU','特写','特寫'],
+    ['POV','主观视角','主觀視角'], ['OTS','过肩','過肩']
+  ];
+  function hud(value) {
+    if (!value) return value;
+    var lang = document.documentElement && document.documentElement.lang || 'en';
+    var english = /^en/.test(lang), column = lang === 'zh-TW' ? 2 : 1;
+    hudWords.forEach(function (word) {
+      if (english && !word[3]) return;
+      value = value.split(word[0]).join(english ? word[3] : word[column]);
+    });
+    return value;
+  }
+  g.MP_SCENE = { ready: ready, hud: hud, backdrop: backdrop, tree: tree, building: building };
   image.src = '/motion-prompt/scenes/anime-sky.webp';
 })(window);

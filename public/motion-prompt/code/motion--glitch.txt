@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Glitch · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#motion--glitch
 //
 // Glitch / グリッチ
@@ -12,8 +13,8 @@
 //   - Background brightness never changes (no full-frame flashing). The random values use a fixed seed.
 // When to use it: Use it for a digital, error or uneasy feel, as an accent on titles and scene changes.
 // Tags: glitch, rgb-split, chromatic-aberration, distortion, digital, error, slice
-// Size: 539x208 px · Cycle: 4.7 s
-// Needs: kit motion -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/motion.js
+// Size: 576x324 px · Cycle: 4.7 s
+// Needs: kit motion -> /motion-prompt/api/v1/kit/motion.js
 // Live demo: https://waytoai.cn/motion-prompt#motion--glitch
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -25,7 +26,7 @@ const TMP = mkCanvas(CW, CH), TK = TMP.getContext('2d');
 const GL = (() => { const R = rand(231), st = []; for (let s = 0; s < 12; s++) { const sl = [], n = 2 + Math.floor(R() * 3); for (let i = 0; i < n; i++) sl.push({ y: Math.floor(40 + R() * 110), h: 10 + Math.floor(R() * 26), dx: Math.round((R() < .5 ? -1 : 1) * (18 + R() * 46)) }); const bars = []; for (let i = 0; i < 3; i++) bars.push({ x: 30 + R() * 420, y: 30 + R() * 150, w: 30 + R() * 90, h: 5 + R() * 7, c: i }); st.push({ sl, bars, rgb: 7 + Math.round(R() * 9) }); } return st; })();
 const GLC = mkCanvas(CW, CH), GK = GLC.getContext('2d'), GLT = mkCanvas(CW, CH), GT = GLT.getContext('2d');
 CELLS[22] = (k, w, h, u) => {
-  const content = kk => { txt(kk, 'GLITCH', w / 2, h / 2 + 4, `800 104px ${DISP}`, '#fff', 'center', 'middle', '2px'); };
+  const content = kk => { txt(kk, mpText('GLITCH'), w / 2, h / 2 + 4, `800 104px ${DISP}`, '#fff', 'center', 'middle', '2px'); };
   const step = 0.14; let si = -1;
   if (u >= 0.55 && u < 0.55 + step * 5) si = Math.floor((u - 0.55) / step);
   else if (u >= 2.9 && u < 2.9 + step * 6) si = 5 + Math.floor((u - 2.9) / step);
@@ -40,3 +41,6 @@ CELLS[22] = (k, w, h, u) => {
   for (const sl of S.sl) { k.fillStyle = C.navy; k.fillRect(0, sl.y, w, sl.h); k.drawImage(GLC, 0, sl.y, w, sl.h, sl.dx, sl.y, w, sl.h); }
   for (const b of S.bars) { k.fillStyle = [C.coral, '#22D3EE', C.yel][b.c]; k.fillRect(b.x, b.y, b.w, b.h); }
 };
+
+// Center the object layout in the expanded 16:9 canvas.
+CELLS[22] = centerGraphic(CELLS[22]);

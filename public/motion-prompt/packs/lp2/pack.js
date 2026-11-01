@@ -1,10 +1,12 @@
 /* Motion Prompt · pack "lp2" · MIT License (c) 2026 Shohei Ohtaki · https://github.com/showheyohtaki/motion-prompt */
 MotionPrompt.pack('lp2', function () {
   // @kit
+  const mpText = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.text : s => s;
+  const mpFont = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.font : s => s;
   // LP・Webサイトの演出の名前 第2弾 24（各カード 539x208・1つの動きは4.7秒、パックの周期は9.4秒。各コマは時間 u の純関数）
   // カードの中にブラウザの窓を1つ描き、その中の簡略化したページで演出を見せる。
   // きっかけ（スクロールバー・カーソル・クリック）も一緒に描く。色は 地・文字・差し色（朱）＋写真用の青。
-  const CW = 539, CH = 208;
+  const CW = 576, CH = 324;
   const CYC = 4.7;                                   // 1つの動きは4.7秒
   const LOOP = CYC * 2;                              // パックの周期は9.4秒。各カードは4.7秒の動きを2回、カウントダウン（20）だけ9.4秒で1回（ループの継ぎ目なし）
   const C = {
@@ -27,7 +29,7 @@ MotionPrompt.pack('lp2', function () {
   const eEl = x => x <= 0 ? 0 : x >= 1 ? 1 : Math.pow(2, -10 * x) * Math.sin((x - 0.075) * 2 * Math.PI / 0.3) + 1;
   function rr(k, x, y, w, h, r) { k.beginPath(); k.roundRect(x, y, w, h, r); }
   function txt(k, s, x, y, font, col, align = 'left', base = 'alphabetic', ls = '0px') {
-    k.font = font; k.fillStyle = col; k.textAlign = align; k.textBaseline = base; k.letterSpacing = ls; k.fillText(s, x, y); k.letterSpacing = '0px';
+    k.font = mpFont(font); k.fillStyle = col; k.textAlign = align; k.textBaseline = base; k.letterSpacing = ls; k.fillText(mpText(s), x, y); k.letterSpacing = '0px';
   }
   // キーフレーム [[秒, 値], …] を easeInOut（3乗）でつなぐ。u は周期で折り返す
   function steps(keys, u) {
@@ -50,7 +52,7 @@ MotionPrompt.pack('lp2', function () {
     return s ? 1 : 0;
   }
   // ブラウザの窓。中のページは V（511x168）の座標で描く
-  const WIN = { x: 14, y: 8, w: 511, h: 192, r: 10, bar: 24 };
+  const WIN = { x: (CW - 511) / 2, y: (CH - 192) / 2, w: 511, h: 192, r: 10, bar: 24 };
   const VW = WIN.w, VH = WIN.h - WIN.bar;
   function frame(k, url = 'example.com') {
     k.fillStyle = C.desk; k.fillRect(0, 0, CW, CH);
@@ -92,14 +94,14 @@ MotionPrompt.pack('lp2', function () {
   function btn(k, x, y, w, h, label, col = C.acc, tcol = '#fff', fs = 12) {
     k.fillStyle = col; rr(k, x, y, w, h, h / 2); k.fill(); txt(k, label, x + w / 2, y + h / 2 + 0.5, `700 ${fs}px ${JP}`, tcol, 'center', 'middle');
   }
-  function logo(k, x, y, col = C.ink) { k.fillStyle = C.acc; rr(k, x, y - 7, 14, 14, 4); k.fill(); txt(k, 'SAMPLE', x + 20, y + 0.5, `800 12px ${EN}`, col, 'left', 'middle', '1px'); }
+  function logo(k, x, y, col = C.ink) { k.fillStyle = C.acc; rr(k, x, y - 7, 14, 14, 4); k.fill(); txt(k, mpText('SAMPLE'), x + 20, y + 0.5, `800 12px ${EN}`, col, 'left', 'middle', '1px'); }
   // ページのヘッダー（高さ34）
   const NAVX = [300, 346, 392];
   function header(k, y, active = -1) {
     k.fillStyle = '#fff'; k.fillRect(0, y, VW, 34); k.fillStyle = C.rule; k.fillRect(0, y + 33, VW, 1);
     logo(k, 18, y + 17);
-    ['特長', '料金', 'FAQ'].forEach((s, i) => txt(k, s, NAVX[i], y + 17.5, `600 12px ${JP}`, active === i ? C.acc : C.ink, 'left', 'middle'));
-    btn(k, 428, y + 7, 70, 20, '無料で試す', C.acc, '#fff', 10.5);
+    [mpText('特長'), mpText('料金'), mpText('FAQ')].forEach((s, i) => txt(k, s, NAVX[i], y + 17.5, `600 12px ${JP}`, active === i ? C.acc : C.ink, 'left', 'middle'));
+    btn(k, 428, y + 7, 70, 20, mpText('無料で試す'), C.acc, '#fff', 10.5);
   }
   // マウスのカーソル（矢印）。press で少し縮む
   function cursor(k, x, y, press = 0) {
@@ -157,12 +159,12 @@ MotionPrompt.pack('lp2', function () {
     u = snapU(u);
     frame(k);
     const y = steps([[0.3, 0], [2.3, 190], [3.0, 190], [4.3, 0]], u);
-    const ROWS = [[72, '2018', '創業'], [126, '2020', '1号店オープン'], [180, '2022', '会員1万人'], [234, '2024', 'アプリ公開'], [288, '2026', '海外へ']];
+    const ROWS = [[72, '2018', mpText('創業')], [126, '2020', mpText('1号店オープン')], [180, '2022', mpText('会員1万人')], [234, '2024', mpText('アプリ公開')], [288, '2026', mpText('海外へ')]];
     const LX = 168, L = y + 126;                         // 線の先（画面の下から 42px の所までページと一緒に伸びる）
     view(k, () => {
       k.save(); k.translate(0, -y);
-      txt(k, 'HISTORY', 34, 34, `800 11px ${EN}`, C.acc, 'left', 'alphabetic', '2px');
-      txt(k, 'あゆみ', 34, 60, `800 20px ${JP}`, C.ink);
+      txt(k, mpText('HISTORY'), 34, 34, `800 11px ${EN}`, C.acc, 'left', 'alphabetic', '2px');
+      txt(k, mpText('あゆみ'), 34, 60, `800 20px ${JP}`, C.ink);
       pic(k, 34, 76, 100, 62, 0, 6); bars(k, 34, 148, 90, 2);
       k.fillStyle = C.faint; rr(k, LX - 1.5, 52, 3, 248, 1.5); k.fill();
       k.fillStyle = C.acc; rr(k, LX - 1.5, 52, 3, clamp(L - 52, 0, 248), 1.5); k.fill();
@@ -188,18 +190,18 @@ MotionPrompt.pack('lp2', function () {
     u = snapU(u);
     frame(k);
     const p = steps([[0.3, 0], [2.6, 1], [3.2, 1], [4.4, 0]], u), y = p * 40;
-    const LINES = ['毎日の小さな工夫が、', '暮らしを少しずつ', '変えていく。'], F = `800 27px ${JP}`;
+    const LINES = [mpText('毎日の小さな工夫が、'), mpText('暮らしを少しずつ'), mpText('変えていく。')], F = `800 27px ${JP}`;
     const total = LINES.join('').length;
     view(k, () => {
       k.save(); k.translate(0, -y);
-      txt(k, 'ABOUT US', 40, 34, `800 11px ${EN}`, C.acc, 'left', 'alphabetic', '2px');
+      txt(k, mpText('ABOUT US'), 40, 34, `800 11px ${EN}`, C.acc, 'left', 'alphabetic', '2px');
       let n = 0;
       LINES.forEach((s, li) => {
-        let x = 40; k.font = F;
+        let x = 40; k.font = mpFont(F);
         for (const ch of s) {
           const f = clamp(p * (total + 2) - n);
           txt(k, ch, x, 72 + li * 38, F, mix('#D6DBE4', C.ink, f));
-          k.font = F; x += k.measureText(ch).width; n++;
+          k.font = mpFont(F); x += k.measureText(mpText(ch)).width; n++;
         }
       });
       bars(k, 40, 168, 300, 3, C.faint, 6, 12, 0.7);
@@ -214,7 +216,7 @@ MotionPrompt.pack('lp2', function () {
     u = snapU(u);
     frame(k);
     const s = steps([[0.3, 0], [1.1, 1], [1.6, 1], [2.4, 2], [3.2, 2], [4.4, 0]], u);
-    const CARDS = [[C.blueL, C.ink, C.acc, '01', '企画する', 0], [C.ink, '#fff', C.acc, '02', 'つくる', 2], [C.acc, '#fff', '#fff', '03', '届ける', 1]];
+    const CARDS = [[C.blueL, C.ink, C.acc, '01', mpText('企画する'), 0], [C.ink, '#fff', C.acc, '02', mpText('つくる'), 2], [C.acc, '#fff', '#fff', '03', mpText('届ける'), 1]];
     const X = 70, CWD = 371, CHT = 124, STEP = 170;
     view(k, () => {
       k.fillStyle = C.soft; k.fillRect(0, 0, VW, VH);
@@ -247,7 +249,7 @@ MotionPrompt.pack('lp2', function () {
     view(k, () => {
       k.fillStyle = bg; k.fillRect(0, 0, VW, VH);
       k.save(); k.translate(0, -y);
-      const S = [['01  MORNING', '朝のひととき'], ['02  NIGHT', '夜のくつろぎ'], ['03  HOLIDAY', '休日のおでかけ']];
+      const S = [['01  MORNING', mpText('朝のひととき')], ['02  NIGHT', mpText('夜のくつろぎ')], ['03  HOLIDAY', mpText('休日のおでかけ')]];
       S.forEach(([no, ttl], i) => {
         const y0 = i * VH;
         txt(k, no, 40, y0 + 58, `800 12px ${EN}`, C.acc, 'left', 'alphabetic', '2px');
@@ -279,9 +281,9 @@ MotionPrompt.pack('lp2', function () {
     view(k, () => {
       k.save(); k.translate(0, -y);
       pic(k, 24, 48, 214, 110, 1, 8);
-      txt(k, '旅の準備を、', 262, 84, `800 22px ${JP}`, C.ink); txt(k, 'まとめて。', 262, 114, `800 22px ${JP}`, C.ink); bars(k, 262, 128, 200, 2); btn(k, 262, 152, 100, 24, '詳しく見る');
+      txt(k, mpText('旅の準備を、'), 262, 84, `800 22px ${JP}`, C.ink); txt(k, mpText('まとめて。'), 262, 114, `800 22px ${JP}`, C.ink); bars(k, 262, 128, 200, 2); btn(k, 262, 152, 100, 24, mpText('詳しく見る'));
       k.fillStyle = C.soft; k.fillRect(0, 196, VW, 260);
-      txt(k, '人気のプラン', VW / 2, 232, `800 17px ${JP}`, C.ink, 'center');
+      txt(k, mpText('人気のプラン'), VW / 2, 232, `800 17px ${JP}`, C.ink, 'center');
       for (let r = 0; r < 2; r++) for (let i = 0; i < 3; i++) { const x = 34 + i * 152, y0 = 250 + r * 100; k.fillStyle = '#fff'; rr(k, x, y0, 136, 88, 8); k.fill(); pic(k, x + 8, y0 + 8, 120, 46, (i + r) % 3, 5); bars(k, x + 10, y0 + 64, 100, 2, C.faint, 5, 10); }
       k.restore();
       const hy = -36 * q;
@@ -297,7 +299,7 @@ MotionPrompt.pack('lp2', function () {
     u = snapU(u);
     frame(k);
     const y = steps([[0.3, 0], [0.9, 100], [1.35, 100], [1.95, 200], [2.4, 200], [3.0, 300], [3.5, 300], [4.4, 0]], u);
-    const NAMES = ['はじめに', '使い方', '料金', 'よくある質問'], TX = 160;
+    const NAMES = [mpText('はじめに'), mpText('使い方'), mpText('料金'), mpText('よくある質問')], TX = 160;
     const act = t => { const yy = steps([[0.3, 0], [0.9, 100], [1.35, 100], [1.95, 200], [2.4, 200], [3.0, 300], [3.5, 300], [4.4, 0]], t); let a = 0; for (let i = 0; i < 4; i++) if (i * 100 <= yy + 40) a = i; return a; };
     view(k, () => {
       k.save(); k.beginPath(); k.rect(TX - 10, 0, VW, VH); k.clip(); k.translate(0, -y);
@@ -308,7 +310,7 @@ MotionPrompt.pack('lp2', function () {
       });
       k.restore();
       k.fillStyle = C.soft; k.fillRect(0, 0, TX - 10, VH);
-      txt(k, '目次', 20, 30, `800 12px ${JP}`, C.sub);
+      txt(k, mpText('目次'), 20, 30, `800 12px ${JP}`, C.sub);
       const a = act(u);
       NAMES.forEach((s, i) => {
         const q = trans(t => act(t) === i, u, 0.25), iy = 54 + i * 30;
@@ -330,8 +332,8 @@ MotionPrompt.pack('lp2', function () {
     const [cx, cy] = cur(u);
     view(k, () => {
       k.save(); k.translate(0, -y);
-      txt(k, 'BLOG', 70, 32, `800 11px ${EN}`, C.acc, 'left', 'alphabetic', '2px');
-      txt(k, '週末にできる、小さな旅', 70, 58, `800 19px ${JP}`, C.ink);
+      txt(k, mpText('BLOG'), 70, 32, `800 11px ${EN}`, C.acc, 'left', 'alphabetic', '2px');
+      txt(k, mpText('週末にできる、小さな旅'), 70, 58, `800 19px ${JP}`, C.ink);
       pic(k, 70, 72, 371, 100, 2, 8);
       for (let b = 0; b < 3; b++) { const y0 = 192 + b * 82; k.fillStyle = C.ink; rr(k, 70, y0, 150, 9, 4.5); k.fill(); bars(k, 70, y0 + 22, 371, 4, C.faint, 6, 12); }
       k.fillStyle = C.ink; k.fillRect(0, 438, VW, 80); logo(k, 70, 454, '#fff'); bars(k, 300, 451, 140, 1, 'rgba(255,255,255,.3)');
@@ -359,12 +361,12 @@ MotionPrompt.pack('lp2', function () {
     view(k, () => {
       const a = 1 - clamp(p * 2.2);
       k.save(); k.globalAlpha = a;
-      txt(k, '景色の中へ', VW / 2, 38, `800 19px ${JP}`, C.ink, 'center');
+      txt(k, mpText('景色の中へ'), VW / 2, 38, `800 19px ${JP}`, C.ink, 'center');
       bars(k, 34, 66, 120, 4, C.faint, 6, 14); bars(k, 357, 66, 120, 4, C.faint, 6, 14);
       k.restore();
       pic(k, x, y, ww, hh, 0, lerp(8, 0, p));
       const b = clamp((p - 0.7) / 0.3);
-      if (b > 0) { k.save(); k.globalAlpha = b; txt(k, '絶景へようこそ', VW / 2, VH / 2 + 2, `800 26px ${JP}`, '#fff', 'center', 'middle', '2px'); k.restore(); }
+      if (b > 0) { k.save(); k.globalAlpha = b; txt(k, mpText('絶景へようこそ'), VW / 2, VH / 2 + 2, `800 26px ${JP}`, '#fff', 'center', 'middle', '2px'); k.restore(); }
       sbar(k, p * 0.6, 0.4);
     });
   };
@@ -396,7 +398,7 @@ MotionPrompt.pack('lp2', function () {
     g.fillStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.arc(BW - 30, 20, 70, 0, 7); g.fill();
     logo(g, 18, 26, '#fff');
     g.fillStyle = '#FFD9C9'; rr(g, 18, 52, 34, 26, 5); g.fill();
-    txt(g, 'MEMBER CARD', 18, 104, `700 11px ${EN}`, 'rgba(255,255,255,.8)', 'left', 'alphabetic', '2px');
+    txt(g, mpText('MEMBER CARD'), 18, 104, `700 11px ${EN}`, 'rgba(255,255,255,.8)', 'left', 'alphabetic', '2px');
     txt(g, '0123  4567  8910', 18, 122, `700 13px ${EN}`, '#fff', 'left', 'alphabetic', '1px');
     const gx = (nx * 0.5 + 0.5) * BW, gy = (ny * 0.5 + 0.5) * BH, gl = g.createRadialGradient(gx, gy, 0, gx, gy, 130);
     gl.addColorStop(0, `rgba(255,255,255,${0.42 * q})`); gl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gl; g.fillRect(0, 0, BW, BH);
@@ -429,8 +431,8 @@ MotionPrompt.pack('lp2', function () {
     const cx = 255 + 190 * Math.sin(2 * Math.PI * u / CYC), cy = 92 + 40 * Math.sin(4 * Math.PI * u / CYC);
     view(k, () => {
       k.fillStyle = '#121828'; k.fillRect(0, 0, VW, VH);
-      txt(k, 'FEATURES', VW / 2, 26, `800 11px ${EN}`, 'rgba(255,255,255,.45)', 'center', 'alphabetic', '3px');
-      const LAB = ['かんたん', 'あんしん', 'はやい'];
+      txt(k, mpText('FEATURES'), VW / 2, 26, `800 11px ${EN}`, 'rgba(255,255,255,.45)', 'center', 'alphabetic', '3px');
+      const LAB = [mpText('かんたん'), mpText('あんしん'), mpText('はやい')];
       for (let i = 0; i < 3; i++) {
         const x = 22 + i * 160, y = 40, cw = 147, ch = 116;
         k.fillStyle = '#1C2335'; rr(k, x, y, cw, ch, 10); k.fill();
@@ -463,7 +465,7 @@ MotionPrompt.pack('lp2', function () {
     u = snapU(u);
     frame(k);
     const CX = [44, 271], CY = 10, CWD = 196, IH = 112;
-    const PRODS = [['Tシャツ', '¥3,980', '#FFFFFF', C.blueL, C.blue], ['ロゴTシャツ', '¥4,280', C.acc, C.accL, '#fff']];
+    const PRODS = [[mpText('Tシャツ'), '¥3,980', '#FFFFFF', C.blueL, C.blue], [mpText('ロゴTシャツ'), '¥4,280', C.acc, C.accL, '#fff']];
     const cur = t => path([[0, 60, 200], [0.4, 150, 70], [1.6, 160, 80], [2.0, 370, 70], [3.3, 380, 82], [3.8, 470, 200], [4.7, 60, 200]], t);
     view(k, () => {
       for (let i = 0; i < 2; i++) {
@@ -491,12 +493,12 @@ MotionPrompt.pack('lp2', function () {
   CELLS[11] = (k, w, h, u) => {
     u = snapU(u);
     frame(k);
-    const LINKS = ['WORKS', 'ABOUT', 'CONTACT'], F = `800 30px ${EN}`, GAP = 44, LY = 100, LH = 40;
+    const LINKS = [mpText('WORKS'), mpText('ABOUT'), mpText('CONTACT')], F = `800 30px ${EN}`, GAP = 44, LY = 100, LH = 40;
     const cur = t => path([[0, 110, 200], [0.4, 120, 92], [1.25, 140, 96], [1.5, 252, 92], [2.35, 268, 96], [2.6, 380, 92], [3.45, 400, 96], [3.9, 450, 200], [4.7, 110, 200]], t);
     view(k, () => {
       k.fillStyle = '#FFF3EA'; k.fillRect(0, 0, VW, VH);
-      logo(k, 24, 28); txt(k, 'MENU', VW - 26, 28.5, `800 11px ${EN}`, C.sub, 'right', 'middle', '2px');
-      k.font = F; k.letterSpacing = '1px'; const ws = LINKS.map(s => k.measureText(s).width); k.letterSpacing = '0px';
+      logo(k, 24, 28); txt(k, mpText('MENU'), VW - 26, 28.5, `800 11px ${EN}`, C.sub, 'right', 'middle', '2px');
+      k.font = mpFont(F); k.letterSpacing = '1px'; const ws = LINKS.map(s => k.measureText(mpText(s)).width); k.letterSpacing = '0px';
       let x = (VW - ws.reduce((a, b) => a + b, 0) - GAP * (LINKS.length - 1)) / 2;
       LINKS.forEach((s, i) => {
         const x0 = x, x1 = x + ws[i], inside = t => { const [a, b] = cur(t); return a > x0 - 6 && a < x1 + 6 && b > LY - 30 && b < LY + 10; };
@@ -505,7 +507,7 @@ MotionPrompt.pack('lp2', function () {
         let cxp = x0;
         [...s].forEach((ch, j) => {
           const f = tc === null ? (on ? 1 : 0) : eIO(P(u, tc + 0.035 * j, tc + 0.035 * j + 0.36)), q = on ? f : 1 - f;
-          k.font = F; k.letterSpacing = '1px'; const cw = k.measureText(ch).width; k.letterSpacing = '0px';
+          k.font = mpFont(F); k.letterSpacing = '1px'; const cw = k.measureText(mpText(ch)).width; k.letterSpacing = '0px';
           txt(k, ch, cxp, LY - LH * q, F, C.ink, 'left', 'alphabetic', '1px');
           txt(k, ch, cxp, LY + LH - LH * q, F, C.acc, 'left', 'alphabetic', '1px');
           cxp += cw;
@@ -523,7 +525,7 @@ MotionPrompt.pack('lp2', function () {
   CELLS[12] = (k, w, h, u) => {
     u = snapU(u);
     frame(k);
-    const NAMES = ['オーロラの丘', '湖のほとりの小屋', '海辺のヴィラ', '星空のテラス'], RT = 6, RH = 39;
+    const NAMES = [mpText('オーロラの丘'), mpText('湖のほとりの小屋'), mpText('海辺のヴィラ'), mpText('星空のテラス')], RT = 6, RH = 39;
     const cur = t => path([[0, 140, 200], [0.4, 150, 26], [1.15, 190, 28], [1.4, 205, 65], [2.15, 230, 67], [2.4, 245, 104], [3.15, 265, 106], [3.4, 280, 143], [3.9, 292, 144], [4.3, 150, 200], [4.7, 140, 200]], t);
     const [cx, cy] = cur(u);
     view(k, () => {
@@ -562,16 +564,16 @@ MotionPrompt.pack('lp2', function () {
     view(k, () => {
       k.fillStyle = C.soft; k.fillRect(0, 0, VW, VH);
       k.save(); k.shadowColor = 'rgba(28,35,51,.1)'; k.shadowBlur = 12; k.shadowOffsetY = 3; k.fillStyle = '#fff'; rr(k, 80, 12, 352, 148, 12); k.fill(); k.restore();
-      txt(k, '会員登録', F.x, 40, `800 15px ${JP}`, C.ink);
+      txt(k, mpText('会員登録'), F.x, 40, `800 15px ${JP}`, C.ink);
       k.lineWidth = lerp(1.5, 2.2, fo); k.strokeStyle = mix('#C9D0DC', C.acc, fo); rr(k, F.x, F.y, F.w, F.h, 8); k.stroke();
       const s = TEXT.slice(0, len(u));
       txt(k, s, F.x + 14, F.y + 30, `600 15px ${EN}`, C.ink);
-      if (focused(u) && (mod(u, 0.9) < 0.5 || (u > 1 && u < 2.4))) { k.font = `600 15px ${EN}`; const xw = k.measureText(s).width; k.fillStyle = C.ink; k.fillRect(F.x + 14 + xw + 1, F.y + 14, 1.6, 20); }
-      const fs = lerp(15, 11.5, q), ly = lerp(F.y + F.h / 2, F.y, q), lx = F.x + lerp(14, 10, q), LAB = 'メールアドレス';
-      k.font = `600 ${fs}px ${JP}`; const lw = k.measureText(LAB).width;
+      if (focused(u) && (mod(u, 0.9) < 0.5 || (u > 1 && u < 2.4))) { k.font = mpFont(`600 15px ${EN}`); const xw = k.measureText(mpText(s)).width; k.fillStyle = C.ink; k.fillRect(F.x + 14 + xw + 1, F.y + 14, 1.6, 20); }
+      const fs = lerp(15, 11.5, q), ly = lerp(F.y + F.h / 2, F.y, q), lx = F.x + lerp(14, 10, q), LAB = mpText('メールアドレス');
+      k.font = mpFont(`600 ${fs}px ${JP}`); const lw = k.measureText(mpText(LAB)).width;
       if (q > 0) { k.fillStyle = '#fff'; k.fillRect(lx - 4, ly - 3, lw + 8, 6); }
       txt(k, LAB, lx, ly + 0.5, `600 ${fs}px ${JP}`, mix('#8B94A6', C.acc, fo), 'left', 'middle');
-      btn(k, F.x, 118, F.w, 30, '次へ', C.ink, '#fff', 12);
+      btn(k, F.x, 118, F.w, 30, mpText('次へ'), C.ink, '#fff', 12);
       click(k, cx, cy, u, [0.65, 3.95]);
     });
   };
@@ -590,25 +592,25 @@ MotionPrompt.pack('lp2', function () {
     const cur = t => path([[0, 445, 205], [0.3, 262, 80], [0.6, 262, 80], [1.1, 455, 146], [3.8, 455, 146], [4.1, 470, 26], [4.3, 470, 26], [4.65, 445, 205], [4.7, 445, 205]], t);
     const [cx, cy] = cur(u);
     view(k, () => {
-      txt(k, 'お問い合わせ', F.x, 26, `800 15px ${JP}`, C.ink);
-      txt(k, 'メールアドレス', F.x, 47, `700 12px ${JP}`, C.ink);
+      txt(k, mpText('お問い合わせ'), F.x, 26, `800 15px ${JP}`, C.ink);
+      txt(k, mpText('メールアドレス'), F.x, 47, `700 12px ${JP}`, C.ink);
       k.fillStyle = mix('#FFFFFF', '#FFF1F1', qe); rr(k, F.x, F.y, F.w, F.h, 8); k.fill();
       const bc = mix(mix(mix('#C9D0DC', C.ink, fo), RED, qe), GREEN, qo);
       k.lineWidth = lerp(1.5, 2.2, Math.max(fo, qe, qo)); k.strokeStyle = bc; rr(k, F.x, F.y, F.w, F.h, 8); k.stroke();
       const s = TEXT.slice(0, len(u));
       txt(k, s, F.x + 14, F.y + 28, `600 15px ${EN}`, C.ink);
-      if (focused(u) && !ok(u) && (mod(u, 0.9) < 0.5 || (u > 0.75 && u < 2.6))) { k.font = `600 15px ${EN}`; const xw = k.measureText(s).width; k.fillStyle = C.ink; k.fillRect(F.x + 14 + xw + 1, F.y + 12, 1.6, 20); }
+      if (focused(u) && !ok(u) && (mod(u, 0.9) < 0.5 || (u > 0.75 && u < 2.6))) { k.font = mpFont(`600 15px ${EN}`); const xw = k.measureText(mpText(s)).width; k.fillStyle = C.ink; k.fillRect(F.x + 14 + xw + 1, F.y + 12, 1.6, 20); }
       if (qe > 0) {
         k.save(); k.globalAlpha = qe;
         k.fillStyle = RED; k.beginPath(); k.arc(F.x + 7, F.y + F.h + 20, 7, 0, 7); k.fill(); txt(k, '!', F.x + 7, F.y + F.h + 20.5, `800 11px ${EN}`, '#fff', 'center', 'middle');
-        txt(k, '形式が正しくありません', F.x + 20, F.y + F.h + 20.5, `700 13px ${JP}`, RED, 'left', 'middle');
+        txt(k, mpText('形式が正しくありません'), F.x + 20, F.y + F.h + 20.5, `700 13px ${JP}`, RED, 'left', 'middle');
         k.restore();
       }
       if (qo > 0) {
         k.save(); k.globalAlpha = qo;
         k.fillStyle = GREEN; k.beginPath(); k.arc(F.x + F.w - 22, F.y + F.h / 2, 11 * eEl(qo), 0, 7); k.fill(); check(k, F.x + F.w - 22, F.y + F.h / 2, 12, '#fff', 2.4);
         k.fillStyle = GREEN; k.beginPath(); k.arc(F.x + 7, F.y + F.h + 20, 7, 0, 7); k.fill(); check(k, F.x + 7, F.y + F.h + 20, 8, '#fff', 1.8);
-        txt(k, 'OK', F.x + 20, F.y + F.h + 20.5, `800 13px ${EN}`, GREEN, 'left', 'middle');
+        txt(k, mpText('OK'), F.x + 20, F.y + F.h + 20.5, `800 13px ${EN}`, GREEN, 'left', 'middle');
         k.restore();
       }
       click(k, cx, cy, u, [0.45, 4.2]);
@@ -628,18 +630,18 @@ MotionPrompt.pack('lp2', function () {
     view(k, () => {
       k.fillStyle = C.blueL; k.fillRect(0, 0, VW, VH);
       k.save(); k.shadowColor = 'rgba(28,35,51,.1)'; k.shadowBlur = 12; k.shadowOffsetY = 3; k.fillStyle = '#fff'; rr(k, 130, 10, 251, 150, 12); k.fill(); k.restore();
-      txt(k, '資料請求', VW / 2, 36, `800 15px ${JP}`, C.ink, 'center');
+      txt(k, mpText('資料請求'), VW / 2, 36, `800 15px ${JP}`, C.ink, 'center');
       for (let i = 0; i < 2; i++) { k.strokeStyle = '#D5DBE6'; k.lineWidth = 1.5; rr(k, 150, 50 + i * 32, 211, 24, 6); k.stroke(); bars(k, 160, 59 + i * 32, i ? 90 : 120, 1, '#AEB6C5', 6); }
       const col = fade >= 1 ? '#FF5A2C' : mix('#FF5A2C', GREEN, done), ba = fade >= 1 ? back : 1 - fade;
       k.save(); k.globalAlpha = ba; k.translate(0, fade >= 1 ? 6 * (1 - back) : 0); k.save(); k.shadowColor = 'rgba(28,35,51,.18)'; k.shadowBlur = 8; k.shadowOffsetY = 3; k.fillStyle = col; rr(k, VW / 2 - bw / 2, BY, bw, BHT, BHT / 2); k.fill(); k.restore();
       const idleA = fade >= 1 ? 1 : 1 - clamp(shr * 3);
-      if (idleA > 0) { k.save(); k.globalAlpha = idleA * ba; txt(k, '送信する', VW / 2, BY + BHT / 2 + 0.5, `800 14px ${JP}`, '#fff', 'center', 'middle'); k.restore(); }
+      if (idleA > 0) { k.save(); k.globalAlpha = idleA * ba; txt(k, mpText('送信する'), VW / 2, BY + BHT / 2 + 0.5, `800 14px ${JP}`, '#fff', 'center', 'middle'); k.restore(); }
       if (u > CLK + 0.3 && u < 2.3) { k.save(); k.globalAlpha = clamp((u - CLK - 0.3) / 0.1) * (1 - clamp((u - 2.2) / 0.08)); k.lineCap = 'round'; k.lineWidth = 3; k.strokeStyle = 'rgba(255,255,255,.35)'; k.beginPath(); k.arc(VW / 2, BY + BHT / 2, 10, 0, 7); k.stroke(); const a = u / 0.7 * Math.PI * 2; k.strokeStyle = '#fff'; k.beginPath(); k.arc(VW / 2, BY + BHT / 2, 10, a, a + Math.PI * 0.7); k.stroke(); k.restore(); }
       if (u >= 2.25 && fade < 1) {
         k.save();
         const ox = lerp(0, -26, grow);
         check(k, VW / 2 + ox, BY + BHT / 2, 16, '#fff', 3, P(u, 2.25, 2.5));
-        if (grow > 0.5) { k.globalAlpha = ba * P(grow, 0.5, 1); txt(k, '完了', VW / 2 + 12, BY + BHT / 2 + 0.5, `800 14px ${JP}`, '#fff', 'center', 'middle'); }
+        if (grow > 0.5) { k.globalAlpha = ba * P(grow, 0.5, 1); txt(k, mpText('完了'), VW / 2 + 12, BY + BHT / 2 + 0.5, `800 14px ${JP}`, '#fff', 'center', 'middle'); }
         k.restore();
       }
       k.restore();
@@ -653,14 +655,14 @@ MotionPrompt.pack('lp2', function () {
     u = snapU(u);
     const e = u < 2.0 ? eIO(P(u, 0.85, 1.45)) : 1 - eIO(P(u, 3.15, 3.75));
     frame(k, e > 0.5 ? 'example.com/works/02' : 'example.com/works');
-    const G = [24, 184, 344], GY = 44, GW = 143, GH = 80, NM = ['雪の山小屋', '海辺のカフェ', '夜の展望台'], PV = [0, 1, 2];
+    const G = [24, 184, 344], GY = 44, GW = 143, GH = 80, NM = [mpText('雪の山小屋'), mpText('海辺のカフェ'), mpText('夜の展望台')], PV = [0, 1, 2];
     const T = { x: 16, y: 10, w: VW - 32, h: 94 };
     const cur = t => path([[0, 420, 205], [0.5, 262, 88], [0.95, 262, 88], [1.6, 380, 150], [2.55, 380, 150], [2.9, 62, 30], [3.2, 62, 30], [3.9, 420, 205], [4.7, 420, 205]], t);
     const [cx, cy] = cur(u);
     view(k, () => {
       const ga = 1 - clamp(e * 1.6);
       k.save(); k.globalAlpha = ga;
-      txt(k, 'WORKS', 24, 30, `800 15px ${EN}`, C.ink, 'left', 'alphabetic', '2px');
+      txt(k, mpText('WORKS'), 24, 30, `800 15px ${EN}`, C.ink, 'left', 'alphabetic', '2px');
       for (let i = 0; i < 3; i++) { if (i !== 1) pic(k, G[i], GY, GW, GH, PV[i], 6); txt(k, NM[i], G[i], GY + GH + 20, `800 13px ${JP}`, C.ink); bars(k, G[i], GY + GH + 30, 90, 1, C.faint, 5); }
       k.restore();
       const x = lerp(G[1], T.x, e), y = lerp(GY, T.y, e), ww = lerp(GW, T.w, e), hh = lerp(GH, T.h, e);
@@ -668,8 +670,8 @@ MotionPrompt.pack('lp2', function () {
       const da = clamp((e - 0.6) / 0.4);
       if (da > 0) {
         k.save(); k.globalAlpha = da;
-        k.fillStyle = 'rgba(255,255,255,.92)'; rr(k, 26, 19, 74, 22, 11); k.fill(); txt(k, '← 一覧へ', 63, 30.5, `700 11px ${JP}`, C.ink, 'center', 'middle');
-        txt(k, '海辺のカフェ', 24, 134, `800 19px ${JP}`, C.ink); bars(k, 200, 122, 280, 3, C.faint, 6, 12, 0.7);
+        k.fillStyle = 'rgba(255,255,255,.92)'; rr(k, 26, 19, 74, 22, 11); k.fill(); txt(k, mpText('← 一覧へ'), 63, 30.5, `700 11px ${JP}`, C.ink, 'center', 'middle');
+        txt(k, mpText('海辺のカフェ'), 24, 134, `800 19px ${JP}`, C.ink); bars(k, 200, 122, 280, 3, C.faint, 6, 12, 0.7);
         k.restore();
       }
       click(k, cx, cy, u, [0.75, 3.05]);
@@ -688,7 +690,7 @@ MotionPrompt.pack('lp2', function () {
     const [cx, cy] = cur(u);
     view(k, () => {
       header(k, 0);
-      txt(k, 'ギャラリー', 24, 60, `800 15px ${JP}`, C.ink);
+      txt(k, mpText('ギャラリー'), 24, 60, `800 15px ${JP}`, C.ink);
       for (let i = 0; i < 4; i++) pic(k, TX[i], TY, TW, THt, PV[i], 6);
       bars(k, 24, 154, 300, 1, C.faint, 6);
       if (e > 0) {
@@ -725,7 +727,7 @@ MotionPrompt.pack('lp2', function () {
       k.fillStyle = '#2E50C2'; rr(k, 108, 92, 84, 56, 14); k.fill();
       k.strokeStyle = '#FFD9C9'; k.lineWidth = 2.5; k.beginPath(); k.moveTo(116, 104); k.lineTo(184, 104); k.stroke();
       k.fillStyle = C.acc; rr(k, 140, 54, 20, 8, 4); k.fill();
-      txt(k, 'トラベルリュック', 322, 58, `800 16px ${JP}`, C.ink);
+      txt(k, mpText('トラベルリュック'), 322, 58, `800 16px ${JP}`, C.ink);
       txt(k, '¥12,800', 322, 88, `800 19px ${EN}`, C.acc);
       bars(k, 322, 104, 160, 3);
       [D1, D2].forEach(([x, y], i) => {
@@ -743,8 +745,8 @@ MotionPrompt.pack('lp2', function () {
         txt(k, title, bx + 12, -6, `800 13px ${JP}`, C.ink); bars(k, bx + 12, 6, 100, 1, C.faint, 5);
         k.restore();
       };
-      tip(D1[0] - 16, D1[1], q1, '雨をはじく布', true);
-      tip(D2[0] + 16, D2[1], q2, 'PCが入るポケット', false);
+      tip(D1[0] - 16, D1[1], q1, mpText('雨をはじく布'), true);
+      tip(D2[0] + 16, D2[1], q2, mpText('PCが入るポケット'), false);
       click(k, cx, cy, u, [0.9, 2.4, 3.8]);
     });
   };
@@ -777,14 +779,14 @@ MotionPrompt.pack('lp2', function () {
     };
     view(k, () => {
       const g = k.createLinearGradient(0, 0, VW, VH); g.addColorStop(0, '#FF6A3D'); g.addColorStop(1, '#FF4A2C'); k.fillStyle = g; k.fillRect(0, 0, VW, VH);
-      txt(k, 'キャンペーン終了まで', VW / 2, 34, `800 15px ${JP}`, '#fff', 'center');
-      ['時間', '分', '秒'].forEach((lab, gi) => {
+      txt(k, mpText('キャンペーン終了まで'), VW / 2, 34, `800 15px ${JP}`, '#fff', 'center');
+      [mpText('時間'), mpText('分'), mpText('秒')].forEach((lab, gi) => {
         const x = X0 + gi * (GW + SEP);
         for (let j = 0; j < 2; j++) { const p = gi * 2 + j, xx = x + j * (TW + 4); if (was[p] !== now[p]) flip(xx, was[p], now[p], fp); else tile(xx, now[p], 2); }
         txt(k, lab, x + GW / 2, TY + TH + 16, `700 11px ${JP}`, 'rgba(255,255,255,.9)', 'center', 'middle');
         if (gi < 2) txt(k, ':', x + GW + SEP / 2, TY + TH / 2, `800 26px ${EN}`, '#fff', 'center', 'middle');
       });
-      btn(k, VW / 2 - 75, 132, 150, 28, '今すぐ申し込む', '#fff', C.acc, 12);
+      btn(k, VW / 2 - 75, 132, 150, 28, mpText('今すぐ申し込む'), '#fff', C.acc, 12);
     });
   };
 
@@ -798,10 +800,10 @@ MotionPrompt.pack('lp2', function () {
     view(k, () => {
       const g = k.createLinearGradient(0, 0, 0, 120); g.addColorStop(0, '#3B64E8'); g.addColorStop(1, '#8FA9F7'); k.fillStyle = g; k.fillRect(0, 0, VW, VH);
       k.fillStyle = 'rgba(255,255,255,.9)'; k.beginPath(); k.arc(430, 44, 22, 0, 7); k.fill();
-      txt(k, '夏のキャンペーン', 34, 42, `800 22px ${JP}`, '#fff'); btn(k, 34, 56, 96, 24, '詳しく見る', '#fff', C.blue, 11);
+      txt(k, mpText('夏のキャンペーン'), 34, 42, `800 22px ${JP}`, '#fff'); btn(k, 34, 56, 96, 24, mpText('詳しく見る'), '#fff', C.blue, 11);
       k.fillStyle = 'rgba(255,255,255,.45)'; wave(100, 8, 260, a + 1, 4, 130, -2 * a); k.fill();
       k.fillStyle = '#fff'; wave(110, 9, 300, -a, 3.5, 110, 2 * a + 0.5); k.fill();
-      txt(k, 'おすすめプラン', 34, 146, `800 15px ${JP}`, C.ink); bars(k, 170, 140, 290, 1, C.faint, 6);
+      txt(k, mpText('おすすめプラン'), 34, 146, `800 15px ${JP}`, C.ink); bars(k, 170, 140, 290, 1, C.faint, 6);
       bars(k, 34, 156, 200, 1, C.faint, 5);
     });
   };
@@ -856,12 +858,12 @@ MotionPrompt.pack('lp2', function () {
     const T = CYC / 3, f = mod(u, T) / T;
     view(k, () => {
       k.fillStyle = '#FFF4EA'; k.fillRect(0, 0, VW, VH);
-      txt(k, 'ようこそ、', 40, 40, `800 22px ${JP}`, C.ink); txt(k, '山の上の宿へ。', 40, 70, `800 22px ${JP}`, C.ink);
+      txt(k, mpText('ようこそ、'), 40, 40, `800 22px ${JP}`, C.ink); txt(k, mpText('山の上の宿へ。'), 40, 70, `800 22px ${JP}`, C.ink);
       bars(k, 40, 84, 170, 2, '#EAD9CB');
       pic(k, 286, 10, 200, 92, 1, 10);
       // 合図
       const mx = VW / 2;
-      txt(k, 'SCROLL', mx, 116, `800 11px ${EN}`, C.ink, 'center', 'middle', '3px');
+      txt(k, mpText('SCROLL'), mx, 116, `800 11px ${EN}`, C.ink, 'center', 'middle', '3px');
       k.strokeStyle = C.ink; k.lineWidth = 2.2; rr(k, mx - 12, 126, 24, 38, 12); k.stroke();
       const dy = eIOs(clamp(f / 0.7)) * 14, da = 1 - clamp((f - 0.45) / 0.3);
       k.fillStyle = `rgba(255,90,44,${da})`; rr(k, mx - 2.5, 133 + dy, 5, 9, 2.5); k.fill();
@@ -888,9 +890,9 @@ MotionPrompt.pack('lp2', function () {
       sea(118, 2.5, 90, -2 * Math.PI * f, '#4B6BDB'); sea(130, 3, 60, 2 * Math.PI * f * 2, '#3B5CCF'); sea(146, 2.5, 120, -2 * Math.PI * f, '#2E4DB8');
       k.fillStyle = 'rgba(28,35,51,.12)'; k.fillRect(0, 0, VW, VH);
       { const sg = k.createLinearGradient(0, 0, 300, 0); sg.addColorStop(0, 'rgba(20,28,64,.45)'); sg.addColorStop(1, 'rgba(20,28,64,0)'); k.fillStyle = sg; k.fillRect(0, 0, 300, VH); }
-      k.save(); k.shadowColor = 'rgba(16,24,60,.55)'; k.shadowBlur = 10; k.shadowOffsetY = 2; txt(k, '旅に出よう。', 34, 60, `800 28px ${JP}`, '#fff', 'left', 'alphabetic', '1px'); k.restore();
+      k.save(); k.shadowColor = 'rgba(16,24,60,.55)'; k.shadowBlur = 10; k.shadowOffsetY = 2; txt(k, mpText('旅に出よう。'), 34, 60, `800 28px ${JP}`, '#fff', 'left', 'alphabetic', '1px'); k.restore();
       bars(k, 34, 74, 160, 1, 'rgba(255,255,255,.85)');
-      btn(k, 34, 92, 96, 26, '予約する');
+      btn(k, 34, 92, 96, 26, mpText('予約する'));
       // 再生中の印（一時停止・音なし）
       k.fillStyle = 'rgba(14,18,28,.5)'; rr(k, 420, 134, 76, 24, 12); k.fill();
       k.fillStyle = '#fff'; k.fillRect(435, 140, 3.5, 12); k.fillRect(442, 140, 3.5, 12);

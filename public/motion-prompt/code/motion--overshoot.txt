@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Overshoot · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#motion--overshoot
 //
 // Overshoot / オーバーシュート
@@ -11,8 +12,8 @@
 //   - Return: from 3.7 s, value = 0.7 × e^(−7.5t)·cos(8.5t) back to 0 (dipping slightly below 0 before it stops).
 // When to use it: Use it to give an arriving element energy and a springy feel.
 // Tags: overshoot, spring, bounce, settle, elastic, gauge, meter, needle
-// Size: 539x208 px · Cycle: 4.7 s
-// Needs: kit motion -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/motion.js
+// Size: 576x324 px · Cycle: 4.7 s
+// Needs: kit motion -> /motion-prompt/api/v1/kit/motion.js
 // Live demo: https://waytoai.cn/motion-prompt#motion--overshoot
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -40,3 +41,6 @@ CELLS[9] = (k, w, h, u) => {
   k.strokeStyle = '#fff'; k.lineWidth = 9; k.beginPath(); k.moveTo(X, Y); k.lineTo(X + Math.cos(a) * (R - 26), Y + Math.sin(a) * (R - 26)); k.stroke();
   k.fillStyle = '#fff'; k.beginPath(); k.arc(X, Y, 17, 0, 7); k.fill(); k.fillStyle = C.coral; k.beginPath(); k.arc(X, Y, 8, 0, 7); k.fill();
 };
+
+// Center the object layout in the expanded 16:9 canvas.
+CELLS[9] = centerGraphic(CELLS[9]);

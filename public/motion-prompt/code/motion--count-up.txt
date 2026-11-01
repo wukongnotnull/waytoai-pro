@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Count-up · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#motion--count-up
 //
 // Count-up / カウントアップ
@@ -12,8 +13,8 @@
 //   - Bar below (330 × 12, blue→mint gradient): fills in proportion to value ÷ target.
 // When to use it: Use it to make a figure feel big or growing: revenue, user counts, completion rates.
 // Tags: count-up, counter, number, odometer, stats, kpi, progress
-// Size: 539x208 px · Cycle: 4.7 s
-// Needs: kit motion -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/motion.js
+// Size: 576x324 px · Cycle: 4.7 s
+// Needs: kit motion -> /motion-prompt/api/v1/kit/motion.js
 // Live demo: https://waytoai.cn/motion-prompt#motion--count-up
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -26,7 +27,7 @@ CELLS[6] = (k, w, h, u) => {
   const TARGET = 2480, a = P(u, 0.1, 0.4) * (1 - P(u, 4.0, 4.4));
   const p = P(u, 0.45, 2.9), v = Math.round(TARGET * (1 - Math.pow(1 - p, 4)));
   const s = v.toLocaleString('en-US'), f = `800 104px ${DISP}`;
-  k.font = f; const dw = k.measureText('0').width + 2, cw = k.measureText(',').width;
+  k.font = mpFont(f); const dw = k.measureText('0').width + 2, cw = k.measureText(',').width;
   const full = TARGET.toLocaleString('en-US'); let tot = 0; for (const ch of full) tot += ch === ',' ? cw : dw;
   const land = u - 2.9, pop = 1 + (land > 0 ? 0.07 * Math.exp(-7 * land) * Math.cos(15 * land) : 0);
   const X = w / 2 + 42, Y = 96;
@@ -47,3 +48,6 @@ CELLS[6] = (k, w, h, u) => {
   const g = k.createLinearGradient(bx, 0, bx + bw, 0); g.addColorStop(0, C.blue); g.addColorStop(1, C.mint);
   k.fillStyle = g; rr(k, bx, by, Math.max(12, bw * (v / TARGET)), 12, 6); k.fill(); k.globalAlpha = 1;
 };
+
+// Center the object layout in the expanded 16:9 canvas.
+CELLS[6] = centerGraphic(CELLS[6]);

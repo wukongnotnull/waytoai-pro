@@ -5,6 +5,9 @@ const base='public/motion-prompt/'
 const context=vm.createContext({window:{}})
 for(const name of ['catalog','lucian-catalog']) vm.runInContext(readFileSync(base+'assets/'+name+'.js','utf8'),context)
 mkdirSync(base+'code',{recursive:true})
+const localeContext = vm.createContext({window:{}, document:{documentElement:{lang:'en'}}})
+vm.runInContext(readFileSync(base+'assets/canvas-i18n.js','utf8'), localeContext)
+const canvasTextSources = localeContext.window.MP_CANVAS_I18N.sources
 const refs=new Set()
 for(const e of context.window.MP_CATALOG.elements){
   const ref=e.pack+'--'+e.slug
@@ -27,6 +30,16 @@ for(const e of context.window.MP_CATALOG.elements){
       .replace('person: { x: px, z: pz, walk: p * 30 }','person: { x: px, z: pz, walk: p * 30, heading: Math.PI }')
       .replace('    person(kk, 1);','    if (person(kk, 1)) return;')
   }
-  writeFileSync(base+'code/'+ref+'.txt',displayed.replace(/[ \t]+$/gm,''))
+  if (e.renderer !== 'dom' && !/^(camera|camera2)$/.test(e.pack)) displayed = displayed.replace(/539x208|539×208|542x191|542×191/g, '576x324')
+  if ((e.pack === 'motion' && (+e.no <= 15 || +e.no >= 21)) || (e.pack === 'motion2' && (+e.no <= 16 || +e.no === 23))) displayed += '\n// Center the object layout in the expanded 16:9 canvas.\nCELLS[' + (+e.no - 1) + '] = centerGraphic(CELLS[' + (+e.no - 1) + ']);\n'
+  if (e.renderer !== 'dom') {
+    for (const source of canvasTextSources) {
+      const single = "'" + source.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"
+      for (const quoted of [single, JSON.stringify(source)]) displayed = displayed.split(quoted).join('mpText(' + quoted + ')')
+    }
+    displayed = displayed.replace(/(\w+\.font\s*=\s*)([^;]+);/g, '$1mpFont($2);').replaceAll('https://showheyohtaki.github.io/motion-prompt/api/v1/kit/', '/motion-prompt/api/v1/kit/')
+    displayed = '// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.\n' + displayed
+  }
+  writeFileSync(base+'code/'+ref+'.txt' ,displayed.replace(/[ \t]+$/gm,''))
 }
 console.log('Built '+refs.size+' named reference files')

@@ -33,7 +33,7 @@ export function renderMotionPromptBody(locale = 'zh-CN') {
     })
   const nav = renderProductTopbar({ locale, productPath: PATH, shellClass: 'mp-shell', brandHomeLabel: locale === 'en' ? 'WayToAI' : 'AI之道', productLabel: 'Motion Prompt', langSwitcher: common.langSwitcher })
   const json = JSON.stringify(messages).replace(/</g, '\\u003c')
-  const scripts = ['runtime', 'character', 'scene', 'catalog', 'lucian-catalog', 'adapter', 'taxonomy-data', 'taxonomy', 'lucian', 'site'].map(name => `<script defer src="/motion-prompt/assets/${name}.js"></script>`).join('\n')
+  const scripts = ['canvas-i18n', 'runtime', 'character', 'scene', 'catalog', 'lucian-catalog', 'adapter', 'taxonomy-data', 'taxonomy', 'lucian', 'site'].map(name => `<script defer src="/motion-prompt/assets/${name}.js"></script>`).join('\n')
   return { bodyClass: 'ds-product motion-prompt-landing theme-light', html: `${nav}${body}<script type="application/json" id="mp-messages">${json}</script>${scripts}` }
 }
 export function buildMotionPromptLanding(locale = 'zh-CN') {

@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Anime scene: load /motion-prompt/assets/scene.js and await MP_SCENE.ready.
 // Sky image: /motion-prompt/scenes/anime-sky.webp. Buildings and upright trees are drawn by the scene helper. Frame: 640x360 (16:9).
 // Site character layer: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
@@ -13,11 +14,11 @@
 //   - Subject: the jump of a person 7 m away is a parabola over footage time 0.6–2.6 s, peak 1.1 m; the freeze lands exactly on the peak (50% through)
 //   - Nine falling leaves also stop during the freeze; they fall 1.5× as fast as in 13 Slow motion
 //   - Freeze markers: a 5 px blue border and a pause icon at bottom centre (two blue bars on a 68×40 px white rounded box), fading in and out over 0.12 s
-//   - Top-right readout shows "FREEZE" only while frozen; no cross-fade reset
+//   - Top-right readout shows mpText("FREEZE") only while frozen; no cross-fade reset
 // When to use it: To emphasise a decisive moment, or to pause so a name or caption can be placed over the frame.
 // Tags: freeze frame, still frame, pause, hold, stop motion, highlight
 // Size: 640x360 px · Cycle: 9.4 s
-// Needs: kit camera -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/camera.js
+// Needs: kit camera -> /motion-prompt/api/v1/kit/camera.js
 // Live demo: https://waytoai.cn/motion-prompt#camera--freeze-frame
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -37,5 +38,5 @@ CELLS[15] = shot((k, w, h, u) => {
     k.fillStyle = 'rgba(255,255,255,.88)'; rr(k, w / 2 - 34, h - 58, 68, 40, 8); k.fill();
     k.fillStyle = C.blue; k.fillRect(w / 2 - 12, h - 49, 8, 22); k.fillRect(w / 2 + 4, h - 49, 8, 22); k.restore();
   }
-  return frozen ? 'FREEZE' : '';
+  return frozen ? mpText('FREEZE') : '';
 });

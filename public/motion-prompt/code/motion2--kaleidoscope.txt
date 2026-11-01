@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Kaleidoscope · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#motion2--kaleidoscope
 //
 // Kaleidoscope / カレイドスコープ
@@ -11,8 +12,8 @@
 //   - A white eight-point star at the centre (radius 20 ± 4, pulsing twice per 4.7 s).
 // When to use it: Use it for music videos, live backdrops or dreamy scene changes, wherever a pattern has to hold up on repeat.
 // Tags: kaleidoscope, symmetry, mirror, mandala, pattern, radial, psychedelic
-// Size: 539x208 px · Cycle: 4.7 s
-// Needs: kit motion2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/motion2.js
+// Size: 576x324 px · Cycle: 4.7 s
+// Needs: kit motion2 -> /motion-prompt/api/v1/kit/motion2.js
 // Live demo: https://waytoai.cn/motion-prompt#motion2--kaleidoscope
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -41,3 +42,6 @@ CELLS[14] = (k, w, h, u) => {
   }
   k.fillStyle = '#fff'; star(k, X, Y, 20 + 4 * Math.sin(2 * Math.PI * 2 * u / CYC), rot, 0.5, 8); k.fill();
 };
+
+// Center the object layout in the expanded 16:9 canvas.
+CELLS[14] = centerGraphic(CELLS[14]);

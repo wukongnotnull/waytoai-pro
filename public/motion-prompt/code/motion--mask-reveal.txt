@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Mask reveal · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#motion--mask-reveal
 //
 // Mask reveal / マスクリビール
@@ -11,8 +12,8 @@
 //   - Opacity never changes; the text is hidden only by leaving the clip area.
 // When to use it: Use it for titles and headings that should appear in a clean, composed way.
 // Tags: mask, reveal, clip, wipe, title, text, slide-up, headline
-// Size: 539x208 px · Cycle: 4.7 s
-// Needs: kit motion -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/motion.js
+// Size: 576x324 px · Cycle: 4.7 s
+// Needs: kit motion -> /motion-prompt/api/v1/kit/motion.js
 // Live demo: https://waytoai.cn/motion-prompt#motion--mask-reveal
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -27,12 +28,15 @@ CELLS[4] = (k, w, h, u) => {
   // 上の段：線の下から上へ
   const up = (1 - eOut5(P(lu, 0.35, 1.0))) * 120 + backIn(P(lu, 1.7, 2.05), 1.2) * -150;
   k.save(); k.beginPath(); k.rect(0, 8, w, LY - 8 - 5); k.clip();
-  txt(k, 'Hello!', X, LY - 14 + up, `800 98px ${DISP}`, '#fff', 'center', 'alphabetic', '1px');
+  txt(k, mpText('Hello!'), X, LY - 14 + up, `800 98px ${DISP}`, '#fff', 'center', 'alphabetic', '1px');
   k.restore();
   // 下の段：線の上から下へ
   const dn = (1 - eOut5(P(lu, 0.55, 1.15))) * -60 + eIn(P(lu, 1.75, 2.05)) * 70;
   k.save(); k.beginPath(); k.rect(0, LY + 5, w, 52); k.clip();
-  txt(k, 'はじめまして', X, LY + 44 + dn, `700 32px ${JP}`, C.yel, 'center', 'alphabetic', '6px');
+  txt(k, mpText('はじめまして'), X, LY + 44 + dn, `700 32px ${JP}`, C.yel, 'center', 'alphabetic', '6px');
   k.restore();
   if (lg > 0.005) { k.fillStyle = C.coral; rr(k, X - 190 * lg, LY - 3, 380 * lg, 6, 3); k.fill(); }
 };
+
+// Center the object layout in the expanded 16:9 canvas.
+CELLS[4] = centerGraphic(CELLS[4]);

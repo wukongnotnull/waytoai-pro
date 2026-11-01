@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Page transition · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#lp--page-transition
 //
 // Page transition / ページ遷移アニメーション
@@ -11,8 +12,8 @@
 //   - The panel covers the whole viewport, header included.
 // When to use it: Use it on brand sites and portfolios to link one page to the next.
 // Tags: page-transition, transition, view-transitions, navigation, wipe, barba, spa
-// Size: 539x208 px · Cycle: 4.8 s
-// Needs: kit lp -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/lp.js
+// Size: 576x324 px · Cycle: 4.8 s
+// Needs: kit lp -> /motion-prompt/api/v1/kit/lp.js
 // Live demo: https://waytoai.cn/motion-prompt#lp--page-transition
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -31,12 +32,12 @@ CELLS[19] = (k, w, h, u) => {
   view(k, () => {
     header(k, 0);
     if (!pageB) {
-      txt(k, 'WORKS', 34, 62, `800 18px ${EN}`, C.ink, 'left', 'alphabetic', '2px');
+      txt(k, mpText('WORKS'), 34, 62, `800 18px ${EN}`, C.ink, 'left', 'alphabetic', '2px');
       for (let i = 0; i < 3; i++) { const x = 34 + i * 152; pic(k, x, 74, 136, 60, i, 6); bars(k, x, 142, 100, 1, C.ink, 7); }
     } else {
-      txt(k, '← 一覧へ', 34, 55, `700 12px ${JP}`, C.sub, 'left', 'middle');
+      txt(k, mpText('← 一覧へ'), 34, 55, `700 12px ${JP}`, C.sub, 'left', 'middle');
       pic(k, 34, 68, 240, 90, 1, 8);
-      txt(k, 'Project 02', 296, 96, `800 22px ${EN}`, C.ink); bars(k, 296, 110, 180, 3);
+      txt(k, mpText('Project 02'), 296, 96, `800 22px ${EN}`, C.ink); bars(k, 296, 110, 180, 3);
     }
     if (xs > -VW && xs < VW) { k.fillStyle = C.acc; k.fillRect(xs, 0, VW, VH); logo(k, xs + VW / 2 - 40, VH / 2, '#fff'); }
     click(k, cx, cy, u, CLK);

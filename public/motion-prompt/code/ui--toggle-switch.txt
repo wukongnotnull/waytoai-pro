@@ -1,17 +1,18 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Toggle switch · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#ui--toggle-switch
 //
 // Toggle switch / トグルスイッチ
 // Pack: ui (UI component names) · Category: Choosing & switching
 // What happens: The switches on the first two of three setting rows are turned on in turn, then off again.
 // Motion spec:
-//   - 4.5 s cycle on a 542×191 card. Three setting rows 60 px apart with dividers. At x 450 a 64×34 track (radius 17) and a white knob (radius 13, shadow).
+//   - 4.5 s cycle on a 576x324 card. Three setting rows 60 px apart with dividers. At x 450 a 64×34 track (radius 17) and a white knob (radius 13, shadow).
 //   - Clicks: row 1 on at 1.0 s, row 2 on at 1.8 s, row 1 off at 3.0 s, row 2 off at 3.6 s. Row 3 stays off.
 //   - Each switch takes 0.2 s with easeOutCubic; the knob slides 30 px (17 → 47).
 //   - The track colour blends from grey #d9d7d5 to blue #1f5ae8 with the switch progress.
 // When to use it: Use it for settings that take effect immediately and have only two states.
 // Tags: toggle, switch, toggle-switch, on-off, boolean, settings
-// Size: 542x191 px · Cycle: 4.5 s
-// Needs: kit ui -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/ui.js
+// Size: 576x324 px · Cycle: 4.5 s
+// Needs: kit ui -> /motion-prompt/api/v1/kit/ui.js
 // Live demo: https://waytoai.cn/motion-prompt#ui--toggle-switch
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.

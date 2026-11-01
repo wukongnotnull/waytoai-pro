@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Preloader · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#lp--preloader
 //
 // Preloader / ローディング画面
@@ -11,8 +12,8 @@
 //   - At 4.25–4.75 s the screen comes back down from the top, at 0% (the next load).
 // When to use it: Use it on image- or video-heavy sites to turn the loading wait into a brand moment.
 // Tags: preloader, loading-screen, loader, percentage, intro, splash, curtain
-// Size: 539x208 px · Cycle: 4.8 s
-// Needs: kit lp -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/lp.js
+// Size: 576x324 px · Cycle: 4.8 s
+// Needs: kit lp -> /motion-prompt/api/v1/kit/lp.js
 // Live demo: https://waytoai.cn/motion-prompt#lp--preloader
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -28,7 +29,7 @@ CELLS[16] = (k, w, h, u) => {
   view(k, () => {
     header(k, 0);
     k.save(); k.globalAlpha = show; k.translate(0, 14 * (1 - show));
-    txt(k, 'ようこそ。', 34, 82, `800 26px ${JP}`, C.ink); bars(k, 34, 98, 200, 3); btn(k, 34, 136, 96, 24, '始める');
+    txt(k, mpText('ようこそ。'), 34, 82, `800 26px ${JP}`, C.ink); bars(k, 34, 98, 200, 3); btn(k, 34, 136, 96, 24, mpText('始める'));
     pic(k, 270, 46, 214, 112, 0, 8); k.restore();
     if (cy > -VH) {
       k.save(); k.translate(0, cy); k.fillStyle = C.ink; k.fillRect(0, 0, VW, VH);

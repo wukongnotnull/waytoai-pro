@@ -1,3 +1,4 @@
+// Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
 // Motion Prompt — Wiggle · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#motion2--wiggle
 //
 // Wiggle / ウィグル
@@ -11,8 +12,8 @@
 //   - The clapper (coral, radius 13) swings the other way (angle × 70 px). White vibration arcs (radius 86 and 110, width 6) flicker on both sides the whole time.
 // When to use it: Use it on a notification, an incoming call or anything that should catch the eye, or to add a restless, handheld feel.
 // Tags: wiggle, jitter, shake, random, noise, bell, notification
-// Size: 539x208 px · Cycle: 4.7 s
-// Needs: kit motion2 -> https://showheyohtaki.github.io/motion-prompt/api/v1/kit/motion2.js
+// Size: 576x324 px · Cycle: 4.7 s
+// Needs: kit motion2 -> /motion-prompt/api/v1/kit/motion2.js
 // Live demo: https://waytoai.cn/motion-prompt#motion2--wiggle
 //
 // cells[i](k, w, h, u): k = CanvasRenderingContext2D (already cleared and wrapped in save/restore by the caller), w,h = size, u = seconds in [0, cycle). The picture depends only on u.
@@ -41,3 +42,6 @@ CELLS[3] = (k, w, h, u) => {
   k.fillStyle = 'rgba(255,255,255,.35)'; rr(k, -28, 40, 12, 50, 6); k.fill();
   k.restore();
 };
+
+// Center the object layout in the expanded 16:9 canvas.
+CELLS[3] = centerGraphic(CELLS[3]);
