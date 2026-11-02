@@ -11,7 +11,7 @@ for(const [id,s] of Object.entries(inputs)) {
   copy(join(s.dir,'LICENSE'),join(dest,id,'LICENSE'))
 }
 const v=inputs.velora.dir
-for(const name of ['magnetic-button','text-reveal','aurora-background','animated-beam']) copy(join(v,'src/components/velora/'+name+'.tsx'),join(dest,'velora/components/'+name+'.tsx'))
+for(const name of ['magnetic-button','text-reveal','aurora-background','animated-beam','file-drop']) copy(join(v,'src/components/velora/'+name+'.tsx'),join(dest,'velora/components/'+name+'.tsx'))
 copy(join(v,'src/lib/utils.ts'),join(dest,'velora/lib/utils.ts'))
 const vr=JSON.parse(readFileSync(join(v,'registry.json'),'utf8'))
 writeFileSync(join(dest,'velora/theme.json'),JSON.stringify(vr.items.find(x=>x.name==='aurora-background'),null,2)+'\n')

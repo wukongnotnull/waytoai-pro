@@ -1,5 +1,6 @@
 // These exact props are shared by the demos and copied prompts.
 export const settings = {
+  'file-drop': { multiple:true },
   'magnetic-button': { strength:14 },
   'text-reveal': { text:'Make every interaction feel considered.', stagger:0.09, delay:0, once:false, as:'p' },
   'aurora-background': { intensity:'vivid' },

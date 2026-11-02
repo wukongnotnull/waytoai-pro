@@ -1362,5 +1362,100 @@
         "Respect reduced motion; pause offscreen and preserve keyboard interaction."
       ]
     }
+  },
+  {
+    "pack": "velora",
+    "slug": "file-drop",
+    "id": "V005",
+    "export": "FileDropDemo",
+    "component": "FileDrop",
+    "path": "src/components/velora/file-drop.tsx",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "fields"
+      ],
+      "techniques": [],
+      "triggers": [
+        "drag",
+        "click"
+      ]
+    },
+    "triggers": [
+      "drag",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "拖入发光文件选择区",
+      "zh-TW": "拖入發光檔案選擇區",
+      "en": "Lift-and-glow File Drop"
+    },
+    "meaning": {
+      "zh-CN": "拖入文件时虚线区域抬升发光；点击或键盘打开原生选择器，随后列出文件名和大小。仅展示本地文件信息，不上传或读取内容。",
+      "zh-TW": "拖入檔案時虛線區域抬升發光；點擊或鍵盤開啟原生選擇器，隨後列出檔名和大小。僅展示本機檔案資訊，不上傳或讀取內容。",
+      "en": "The dashed zone lifts and glows on file drag-over. Click or use the keyboard to open the native picker, then see file names and sizes. Files stay local; no contents are read or uploaded."
+    },
+    "use": {
+      "zh-CN": "用于附件选择和拖放入口；多文件列表区别于通用拖拽卡片。上传、类型校验与进度需由产品自行实现。",
+      "zh-TW": "用於附件選擇和拖放入口；多檔案清單區別於通用拖曳卡片。上傳、類型驗證與進度需由產品自行實作。",
+      "en": "Use for attachment selection and drop targets, with a file list rather than generic draggable cards. Implement upload, validation and progress separately."
+    },
+    "parameters": {
+      "multiple": true
+    },
+    "source": {
+      "repo": "ColorlibHQ/velora-ui",
+      "upstreamRef": "a07bcc129b45eeed3fc070357a6a74b876d96159",
+      "path": "src/components/velora/file-drop.tsx",
+      "url": "https://github.com/ColorlibHQ/velora-ui/blob/a07bcc129b45eeed3fc070357a6a74b876d96159/src/components/velora/file-drop.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 15,
+    "cycle": 8,
+    "ref": "velora--file-drop",
+    "codeUrl": "/motion-prompt/code/velora--file-drop.txt",
+    "previewUrl": "/motion-prompt/components/previews/velora--file-drop.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0",
+    "usage": "export function FileDropDemo(){\n  const [count,setCount]=useState(0)\n  return <main className=\"demo-shell file-drop-demo\"><div className=\"demo-kicker\">FILES / LOCAL SELECTION</div><div className=\"file-drop-stage\"><FileDrop {...{\"multiple\":true}} onFiles={files=>setCount(files.length)}/></div><p className=\"demo-note\" role=\"status\">{count?`${count} file${count===1?'':'s'} selected · kept on your device`:'Drop files or use the picker · no upload'}</p></main>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/velora.txt",
+    "attribution": "MIT © 2026 Aigars Silkalns",
+    "tags": [
+      "Velora UI",
+      "file-drop",
+      "FileDrop",
+      "react"
+    ],
+    "category": "fields",
+    "summary": {
+      "zh-CN": "拖入文件时虚线区域抬升发光；点击或键盘打开原生选择器，随后列出文件名和大小。仅展示本地文件信息，不上传或读取内容。",
+      "zh-TW": "拖入檔案時虛線區域抬升發光；點擊或鍵盤開啟原生選擇器，隨後列出檔名和大小。僅展示本機檔案資訊，不上傳或讀取內容。",
+      "en": "The dashed zone lifts and glows on file drag-over. Click or use the keyboard to open the native picker, then see file names and sizes. Files stay local; no contents are read or uploaded."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：拖入发光文件选择区",
+      "zh-TW": "請在我的專案加入這個互動：拖入發光檔案選擇區",
+      "en": "Add this interaction to my project: Lift-and-glow File Drop"
+    },
+    "spec": {
+      "zh-CN": [
+        "拖入文件时虚线区域抬升发光；点击或键盘打开原生选择器，随后列出文件名和大小。仅展示本地文件信息，不上传或读取内容。",
+        "演示参数：{\"multiple\":true}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "拖入檔案時虛線區域抬升發光；點擊或鍵盤開啟原生選擇器，隨後列出檔名和大小。僅展示本機檔案資訊，不上傳或讀取內容。",
+        "示範參數：{\"multiple\":true}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "The dashed zone lifts and glows on file drag-over. Click or use the keyboard to open the native picker, then see file names and sizes. Files stay local; no contents are read or uploaded.",
+        "Demo parameters: {\"multiple\":true}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
   }
 ]

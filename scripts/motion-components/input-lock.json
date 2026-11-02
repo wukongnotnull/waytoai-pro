@@ -3,7 +3,7 @@
     "velora": {
       "repo": "ColorlibHQ/velora-ui",
       "ref": "a07bcc129b45eeed3fc070357a6a74b876d96159",
-      "paths": ["LICENSE", "registry.json", "src/components/velora/magnetic-button.tsx", "src/components/velora/text-reveal.tsx", "src/components/velora/aurora-background.tsx", "src/components/velora/animated-beam.tsx", "src/lib/utils.ts"]
+      "paths": ["LICENSE", "registry.json", "src/components/velora/magnetic-button.tsx", "src/components/velora/text-reveal.tsx", "src/components/velora/aurora-background.tsx", "src/components/velora/animated-beam.tsx", "src/components/velora/file-drop.tsx", "src/lib/utils.ts"]
     },
     "fluid": {
       "repo": "mickadesign/fluid-functionalism",
