@@ -1,13 +1,17 @@
+@import url('/motion-prompt/fonts/detail.css');
+
 /* Page-owned skin. Uses the shared site tokens; vendor CSS is not loaded. */
 body.motion-prompt-landing {
   --mp-shade: color-mix(in srgb, var(--text) 60%, transparent);
   --mp-top-h: 64px;
+  --mp-detail-font: 'Motion Prompt Detail SC', var(--font-sans);
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font: 16px/1.75 var(--font-sans);
+  font: 16px/1.75 var(--mp-detail-font);
   overflow-x: clip;
 }
+body.motion-prompt-landing:lang(zh-TW) { --mp-detail-font: 'Motion Prompt Detail TC', var(--font-sans); }
 html:has(body.motion-prompt-landing) { scroll-padding-top: 80px; }
 html.modal-open:has(body.motion-prompt-landing) { overflow: hidden; }
 .motion-prompt-landing *, .motion-prompt-landing *::before, .motion-prompt-landing *::after { box-sizing: border-box; }
@@ -46,14 +50,14 @@ html.modal-open:has(body.motion-prompt-landing) { overflow: hidden; }
 .motion-prompt-landing .tools-in { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-3); padding-block: 14px 0; }
 .motion-prompt-landing .tools-side { display: flex; align-items: center; gap: 10px; }
 .motion-prompt-landing .search { display: flex; flex: 1; min-width: 0; align-items: center; gap: var(--space-2); border: 1px solid var(--border-hover); border-radius: var(--radius-md); background: var(--card); padding-inline: var(--space-3); color: var(--text-muted); }
-.motion-prompt-landing .search:focus-within { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px; }
+.motion-prompt-landing .search:focus-within { border-color: var(--text-muted); outline: 0; }
 .motion-prompt-landing .search input { flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; padding: 8px 0; font-size: 14px; color: var(--text); outline: 0; }
 .motion-prompt-landing .search input::placeholder { color: var(--text-muted); opacity: 1; }
 .motion-prompt-landing .search svg { flex: none; }
 .motion-prompt-landing .chips { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding: 3px; margin: -3px; }
 .motion-prompt-landing .chips::-webkit-scrollbar { display: none; }
 .motion-prompt-landing .chip { flex: none; border: 1px solid var(--border-hover); border-radius: var(--radius-md); background: transparent; padding: 6px 14px; font-size: 13.5px; line-height: 1.5; white-space: nowrap; color: var(--text); }
-.motion-prompt-landing .chip:hover { border-color: var(--text); }
+.motion-prompt-landing .chip:hover { border-color: var(--text-muted); }
 .motion-prompt-landing .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--background); }
 .motion-prompt-landing .chip small { font: 11.5px var(--font-mono); opacity: .65; margin-left: 6px; }
 .motion-prompt-landing .chips-sub { gap: var(--space-4); }
@@ -73,7 +77,7 @@ html.modal-open:has(body.motion-prompt-landing) { overflow: hidden; }
 .motion-prompt-landing .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(296px, 1fr)); gap: 28px 20px; }
 .motion-prompt-landing .tile { display: block; text-decoration: none; border-radius: 0; }
 .motion-prompt-landing .tile-stage { position: relative; display: block; border-radius: 0; overflow: hidden; background: var(--text); outline: 1px solid var(--border); outline-offset: 0; transition: outline-color .15s; }
-.motion-prompt-landing .tile:hover .tile-stage { outline: 2px solid var(--text); }
+.motion-prompt-landing .tile:hover .tile-stage { outline: 1px solid var(--border-hover); }
 .motion-prompt-landing .tile:focus-visible { outline-offset: 5px; }
 .motion-prompt-landing .tile-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .motion-prompt-landing .d-stage canvas { display: block; width: 100%; height: auto; }
@@ -91,7 +95,7 @@ html.modal-open:has(body.motion-prompt-landing) { overflow: hidden; }
 @keyframes mp-detail-in { from { opacity: 0; transform: translateY(14px); } }
 .motion-prompt-landing .d-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 20px; background: var(--background); border-bottom: 1px solid var(--border); }
 .motion-prompt-landing .d-id { display: flex; align-items: baseline; gap: 12px; min-width: 0; font: 600 15px/1.4 var(--font-mono); }
-.motion-prompt-landing .d-where { font: 12.5px/1.4 var(--font-sans); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.motion-prompt-landing .d-where { font: 12.5px/1.4 var(--mp-detail-font); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .motion-prompt-landing .d-nav { display: flex; gap: 2px; flex: none; }
 .motion-prompt-landing #d-play { margin-right: 10px; }
 .motion-prompt-landing .d-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "stage side" "head side" "main side"; grid-template-rows: auto auto 1fr; gap: 0 36px; padding: 24px 28px 32px; }
@@ -117,7 +121,7 @@ html.modal-open:has(body.motion-prompt-landing) { overflow: hidden; }
 .motion-prompt-landing .d-side .btn-main { grid-column: 1 / -1; }
 .motion-prompt-landing .d-side .btn:not(.btn-main) { grid-column: 1 / -1; }
 .motion-prompt-landing .d-prompt, .motion-prompt-landing .d-code pre { grid-column: 1 / -1; font: 12.5px/1.7 var(--font-mono); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); padding: 14px 16px; overflow: auto; }
-.motion-prompt-landing .d-prompt { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 300px; font-family: var(--font-sans); font-size: 13px; color: var(--text); }
+.motion-prompt-landing .d-prompt { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 300px; font-family: var(--mp-detail-font); font-size: 13px; color: var(--text); }
 .motion-prompt-landing .d-code { grid-column: 1 / -1; min-width: 0; }
 .motion-prompt-landing .d-code summary { cursor: pointer; font-size: 13.5px; padding: 4px 2px; width: fit-content; }
 .motion-prompt-landing .d-code pre { margin-top: 8px; max-height: 340px; white-space: pre; tab-size: 2; }

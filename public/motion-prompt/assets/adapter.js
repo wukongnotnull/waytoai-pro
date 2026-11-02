@@ -1,11 +1,13 @@
 /* WayToAI adaptation of Motion Prompt (MIT, Shohei Ohtaki).
    Localized names/meanings/asks come from the upstream catalog.
-   Original detailed specifications remain in English. */
+   Detailed translations are injected for the current route at build time. */
 (function () {
   'use strict';
   var locale = document.documentElement.lang;
   var key = locale === 'zh-TW' ? 'zh-Hant' : locale === 'zh-CN' ? 'zh-Hans' : 'en';
   var catalog = window.MP_CATALOG;
+  var detailNode = document.getElementById && document.getElementById('mp-detail-messages');
+  var details = detailNode ? JSON.parse(detailNode.textContent) : {};
   catalog.packs.forEach(function (pack) {
     pack.title[locale] = pack.title[locale] || pack.title[key] || pack.title.en;
     pack.categories.forEach(function (category) { category[locale] = category[locale] || category[key] || category.en; });
@@ -36,32 +38,38 @@
     element.ref = element.pack + '--' + element.slug;
     element.codeUrl = '/motion-prompt/code/' + element.ref + '.txt';
     ['name', 'meaning', 'ask', 'summary', 'spec', 'use'].forEach(function (field) {
+      if (details[element.id] && details[element.id][field]) element[field][locale] = details[element.id][field];
       if (element[field]) element[field][locale] = element[field][locale] || element[field][key] || element[field].en;
     });
   });
+  // Prompt labels share the route language; identifiers, URLs and attribution stay intact.
+  var promptLabels = {
+    'zh-CN': { please: '请使用 ', spec: '动作规格：', demo: '动态示例：', code: '参考代码：', working: '完整 HTML/CSS/JavaScript 代码：', helper: '公共辅助代码：', character: '人物图片：', characterHelper: '人物辅助代码：', environment: '动漫环境辅助代码：', sky: '天空图片：', buildings: '建筑与挺拔树木：由环境辅助代码中的 Canvas 示意图形绘制。', frame: '画面：640×360（16:9）', characterAsk: '使用展示页提供的六视角人物，按镜头方向切换最接近的视角。', adapt: '保留参考动作的节奏与缓动参数，按我的需求调整文字、颜色和素材。', domAdapt: '保留交互、节奏与缓动，按项目调整颜色、文字和状态，并保留 MIT 署名。' },
+    'zh-TW': { please: '請使用 ', spec: '動作規格：', demo: '動態範例：', code: '參考程式碼：', working: '完整 HTML/CSS/JavaScript 程式碼：', helper: '共用輔助程式碼：', character: '人物圖片：', characterHelper: '人物輔助程式碼：', environment: '動漫環境輔助程式碼：', sky: '天空圖片：', buildings: '建築與挺拔樹木：由環境輔助程式碼中的 Canvas 示意圖形繪製。', frame: '畫面：640×360（16:9）', characterAsk: '使用展示頁提供的六視角人物，依鏡頭方向切換最接近的視角。', adapt: '保留參考動作的節奏與緩動參數，依我的需求調整文字、顏色和素材。', domAdapt: '保留互動、節奏與緩動，依專案調整顏色、文字和狀態，並保留 MIT 署名。' },
+    en: { please: 'Please use ', spec: 'Motion specification:', demo: 'Demo: ', code: 'Reference code: ', working: 'Working HTML/CSS/JavaScript: ', helper: 'Shared helper: ', character: 'Character image: ', characterHelper: 'Character helper: ', environment: 'Anime environment: ', sky: 'Sky image: ', buildings: 'Buildings and upright trees: schematic Canvas shapes in the environment helper.', frame: 'Frame: 640×360 (16:9)', characterAsk: 'Use the supplied six-view character in this demo; select the nearest view from the camera angle.', adapt: 'Keep the reference timing and easing; adapt text, colors and assets to my project.', domAdapt: 'Preserve the interaction and easing, adapt the colors, text and state to my project. Keep the MIT attribution.' }
+  };
   window.MP_PROMPT = function (element, packTitle, lang) {
-    if (element.renderer === 'dom') {
-      return [element.ask[lang], element.name.en + ' / ' + packTitle,
-        '', element.meaning[lang], '',
-        'Demo: ' + location.origin + location.pathname + '#' + element.ref,
-        'Working HTML/CSS/JS: ' + location.origin + element.codeUrl,
-        'MIT © 2026 Seokwoooo',
-        lang === 'en' ? 'Preserve the interaction and easing, adapt the colors, text and state to my project. Keep the MIT attribution.' : '保留交互、节奏与缓动，按项目调整颜色、文字和状态，并保留 MIT 署名。'
-      ].join('\n');
-    }
-    var english = lang === 'en';
+    var labels = promptLabels[lang] || promptLabels.en;
     var base = location.origin + '/motion-prompt/';
     var demo = location.origin + location.pathname + '#' + element.ref;
-    var character = /^(camera|camera2)$/.test(element.pack) ? (english ? 'Use the supplied six-view character in this demo; select the nearest view from the camera angle. ' : lang === 'zh-TW' ? '使用展示頁提供的六視角人物，依鏡頭方向切換最接近的視角。' : '使用展示页提供的六视角人物，按镜头方向切换最接近的视角。') + '\nCharacter image: ' + base + 'characters/young-man-six-views.webp\nCharacter helper: ' + base + 'assets/character.js\nAnime environment: ' + base + 'assets/scene.js\nSky image: ' + base + 'scenes/anime-sky.webp\nBuildings and upright trees: schematic Canvas shapes in the environment helper.\nFrame: 640×360 (16:9)' : '';
-    return [
-      (english ? 'Please use ' : lang === 'zh-TW' ? '請使用 ' : '请使用 ') + element.name[lang] + ' (' + element.name.en + ') — Motion Prompt',
-      packTitle, '', element.meaning[lang], '', element.ask[lang], '',
-      'Original specification (English):',
-      element.spec.en.map(function (line) { return '- ' + line; }).join('\n'), '',
-      'Demo: ' + demo,
-      'Reference code: ' + location.origin + element.codeUrl,
-      'Shared helper: ' + base + 'api/v1/kit/' + element.pack + '.js', '', character, '',
-      english ? 'Keep the reference timing and easing; adapt text, colors and assets to my project.' : lang === 'zh-TW' ? '保留參考動作的節奏與緩動參數，依我的需求調整文字、顏色和素材。' : '保留参考动作的节奏与缓动参数，按我的需求调整文字、颜色和素材。'
-    ].join('\n');
+    var spec = element.spec[lang] || element.spec.en;
+    var lines = [labels.please + element.name[lang] + (lang === 'en' ? '' : ' (' + element.name.en + ')') + ' — Motion Prompt', packTitle];
+    // DOM descriptions may also be their full specification; copy that prose once.
+    if (spec.indexOf(element.meaning[lang]) < 0) lines.push('', element.meaning[lang]);
+    lines.push('', element.ask[lang], '', labels.spec,
+      spec.map(function (line) { return '- ' + line; }).join('\n'), '',
+      labels.demo + demo,
+      (element.renderer === 'dom' ? labels.working : labels.code) + location.origin + element.codeUrl);
+    if (element.renderer === 'dom') lines.push('MIT © 2026 Seokwoooo', '', labels.domAdapt);
+    else {
+      lines.push(labels.helper + base + 'api/v1/kit/' + element.pack + '.js');
+      if (/^(camera|camera2)$/.test(element.pack)) lines.push('', labels.characterAsk,
+        labels.character + base + 'characters/young-man-six-views.webp',
+        labels.characterHelper + base + 'assets/character.js',
+        labels.environment + base + 'assets/scene.js', labels.sky + base + 'scenes/anime-sky.webp',
+        labels.buildings, labels.frame);
+      lines.push('', labels.adapt);
+    }
+    return lines.join('\n');
   };
 })();
