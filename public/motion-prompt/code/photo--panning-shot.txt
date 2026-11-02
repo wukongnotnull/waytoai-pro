@@ -1,4 +1,7 @@
 // Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
+// Site photo subject: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Character: /motion-prompt/characters/young-man-six-views.webp (owner-supplied; separate from code MIT).
+// The site uses this character with the selected photo look; original geometry specifications describe the source pictogram.
 // Motion Prompt — Panning shot · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#photo--panning-shot
 //
 // Panning shot / 流し撮り
@@ -22,17 +25,17 @@
 
 
 // 流し撮り: 走る車を追ってカメラを振ると、車はくっきり、背景だけ横に流れる
-CELLS[11] = cell((k, u) => {
-  const a = env(u);
-  const drive = lerp(-80, 620, u / CYC), x = lerp(drive, 270 + 10 * Math.sin(u / CYC * TAU), a);
-  const S = 46 * a, n = S < 0.5 ? 1 : 12;
-  for (let i = 0; i < n; i++) {   // 背景を横にずらして重ね、平均をとる（流れ）
-    k.save(); k.globalAlpha = 1 / (i + 1); k.translate(n > 1 ? lerp(-S / 2, S / 2, i / (n - 1)) : 0, 0); stageStreet(k, BASE, { car: false, person: false }); k.restore();
-  }
-  const D = pen(k); car(D, x, BASE, { head: BASE.lit });
-  // 車輪の回転（1周に12回転＝継ぎ目なし）
-  k.save(); k.strokeStyle = BASE.tire; k.lineWidth = 1.6;
-  for (const wx of [x - 21, x + 21]) { const t = u / CYC * TAU * 12; k.beginPath(); k.moveTo(wx - Math.cos(t) * 5, 156 - Math.sin(t) * 5); k.lineTo(wx + Math.cos(t) * 5, 156 + Math.sin(t) * 5); k.stroke(); }
-  k.restore();
-  hud(k, a > 0.5 ? '1/15' : '1/1000');
-});
+CELLS[11] = cell(11, (k, u) => {
+    const a = env(u);
+    const drive = lerp(-80, 620, u / CYC), x = lerp(drive, 270 + 10 * Math.sin(u / CYC * TAU), a);
+    const S = 46 * a, n = S < 0.5 ? 1 : 12;
+    for (let i = 0; i < n; i++) {   // 背景を横にずらして重ね、平均をとる（流れ）
+      k.save(); k.globalAlpha = 1 / (i + 1); k.translate(n > 1 ? lerp(-S / 2, S / 2, i / (n - 1)) : 0, 0); stageStreet(k, BASE, { car: false, person: false }); k.restore();
+    }
+    const D = pen(k); car(D, x, BASE, { head: BASE.lit });
+    // 車輪の回転（1周に12回転＝継ぎ目なし）
+    k.save(); k.strokeStyle = BASE.tire; k.lineWidth = 1.6;
+    for (const wx of [x - 21, x + 21]) { const t = u / CYC * TAU * 12; k.beginPath(); k.moveTo(wx - Math.cos(t) * 5, 156 - Math.sin(t) * 5); k.lineTo(wx + Math.cos(t) * 5, 156 + Math.sin(t) * 5); k.stroke(); }
+    k.restore();
+    hud(k, a > 0.5 ? '1/15' : '1/1000');
+  });

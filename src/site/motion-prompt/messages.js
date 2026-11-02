@@ -1,5 +1,10 @@
 export const messages = {
   "zh-CN": {
+    "controlsLabel": "搜索、筛选与播放",
+    "subcatFilterLabel": "按细分类筛选",
+    "resultsLabel": "示例结果",
+    "detailControlsLabel": "详情操作",
+    "detailContentLabel": "使用说明",
     "webMotion": "lucian-uxui-prompt",
     "creditsThanks": "感谢",
     "title": "Motion Prompt 动态灵感库 | AI之道",
@@ -23,6 +28,7 @@ export const messages = {
     "countOf": "找到 {n} / {total} 个示例",
     "empty": "没有找到匹配的示例，试试其他名称或标签。",
     "openLabel": "查看 {name}",
+    "previewLabel": "{name}预览区",
     "dAsk": "这样向 AI 描述",
     "dSpec": "动作规格",
     "dUse": "适用场景",
@@ -41,6 +47,11 @@ export const messages = {
     "size": "{w}×{h} px · {c} 秒循环"
   },
   "zh-TW": {
+    "controlsLabel": "搜尋、篩選與播放",
+    "subcatFilterLabel": "依細分類篩選",
+    "resultsLabel": "範例結果",
+    "detailControlsLabel": "詳情操作",
+    "detailContentLabel": "使用說明",
     "webMotion": "lucian-uxui-prompt",
     "creditsThanks": "感謝",
     "title": "Motion Prompt 動態靈感庫 | AI之道",
@@ -64,6 +75,7 @@ export const messages = {
     "countOf": "找到 {n} / {total} 個範例",
     "empty": "找不到符合的範例，試試其他名稱或標籤。",
     "openLabel": "查看 {name}",
+    "previewLabel": "{name}預覽區",
     "dAsk": "這樣向 AI 描述",
     "dSpec": "動作規格",
     "dUse": "適用情境",
@@ -82,6 +94,11 @@ export const messages = {
     "size": "{w}×{h} px · {c} 秒循環"
   },
   "en": {
+    "controlsLabel": "Search, filters and playback",
+    "subcatFilterLabel": "Filter by detailed category",
+    "resultsLabel": "Example results",
+    "detailControlsLabel": "Detail controls",
+    "detailContentLabel": "Usage guide",
     "webMotion": "lucian-uxui-prompt",
     "creditsThanks": "Thanks to",
     "title": "Motion Prompt — AI Motion Library | WayToAI",
@@ -105,6 +122,7 @@ export const messages = {
     "countOf": "{n} of {total} names",
     "empty": "Nothing found. Try another name or tag.",
     "openLabel": "Open {name}",
+    "previewLabel": "{name} preview",
     "dAsk": "How to ask an AI",
     "dSpec": "Motion spec",
     "dUse": "When to use it",

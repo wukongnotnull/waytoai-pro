@@ -220,10 +220,43 @@ it.each(['zh-CN', 'zh-TW', 'en'])('uses the shared reading layout for all 392 de
   w.IntersectionObserver = class { observe(){} disconnect(){} }
   for (const f of ['runtime','catalog','lucian-catalog','adapter','taxonomy-data','taxonomy','lucian','playback','site']) w.eval(read(`assets/${f}.js`))
   const ui = JSON.parse(d.querySelector('#mp-guide-ui').textContent)
+  for (const group of w.MP_CATALOG.groups) {
+    expect(d.getElementById('group-' + group.pack)?.tagName).toBe('SECTION')
+    const list = d.getElementById('tiles-' + group.pack)
+    expect(list?.getAttribute('role')).toBe('list')
+    expect(d.getElementById(list.getAttribute('aria-labelledby'))).not.toBeNull()
+  }
+  for (const filter of d.querySelectorAll('[data-filter-key]')) expect(filter.id).toMatch(/^filter-/)
+  const previews = Array.from(d.querySelectorAll('.tile-stage'))
+  expect(previews).toHaveLength(392)
+  expect(new Set(previews.map(el=>el.id)).size).toBe(392)
   for (const entry of w.MP_CATALOG.elements) {
+    const box = d.getElementById('card-' + entry.ref)
+    const title = d.getElementById('title-' + entry.ref)
+    expect(box?.className, entry.id).toBe('tile-box')
+    expect(box.getAttribute('role'), entry.id).toBe('listitem')
+    expect(title?.textContent, entry.id).toBe(entry.name[locale])
+    expect(box.querySelectorAll('a[href], button, input, [tabindex="0"]').length, entry.id).toBe(1)
+    expect(box.querySelector('.tile-cap').tagName, entry.id).toBe('DIV')
+    const stage = d.getElementById('preview-' + entry.ref)
+    expect(stage?.tagName, entry.id).toBe('DIV')
+    expect(stage.getAttribute('data-preview'), entry.id).toBe(entry.ref)
+    expect(stage.getAttribute('role'), entry.id).toBe('img')
+    const expectedLabel = locale === 'en' ? entry.name[locale] + ' preview' : entry.name[locale] + (locale === 'zh-TW' ? '預覽區' : '预览区')
+    expect(stage.getAttribute('aria-label'), entry.id).toBe(expectedLabel)
+
     w.location.hash = entry.ref
     w.dispatchEvent(new w.HashChangeEvent('hashchange'))
     expect(d.querySelector('#detail').classList.contains('has-guide'), entry.id).toBe(true)
+    expect(d.querySelector('#d-preview').getAttribute('data-preview'), entry.id).toBe(entry.ref)
+    expect(d.querySelector('#d-preview').getAttribute('role'), entry.id).toBe(entry.renderer === 'dom' ? 'group' : 'img')
+    expect(d.querySelector('#d-preview').getAttribute('aria-label'), entry.id).toBe(expectedLabel)
+    const ids = Array.from(d.querySelectorAll('[id]')).map(el=>el.id)
+    expect(new Set(ids).size, entry.id).toBe(ids.length)
+    for (const section of d.querySelectorAll('#d-guide > section')) {
+      expect(section.id, entry.id).toContain('guide-' + entry.ref + '-')
+      expect(d.getElementById(section.getAttribute('aria-labelledby')), entry.id).not.toBeNull()
+    }
     expect(d.querySelector('#d-standard').hidden, entry.id).toBe(true)
     expect(d.querySelector('#d-prompt').textContent, entry.id).toBe(w.MP_PROMPT(entry, d.querySelector('#d-where').textContent, locale))
     if (entry.guide) continue

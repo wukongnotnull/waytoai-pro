@@ -1,4 +1,7 @@
 // Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
+// Site photo subject: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Character: /motion-prompt/characters/young-man-six-views.webp (owner-supplied; separate from code MIT).
+// The site uses this character with the selected photo look; original geometry specifications describe the source pictogram.
 // Motion Prompt — Black and white · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#photo--black-and-white
 //
 // Black and white / モノクロ
@@ -20,8 +23,8 @@
 
 
 // モノクロ: 色を抜き、明るさだけで見せる（コントラストを少し強める）
-CELLS[18] = cell((k, u) => {
-  const a = env(u);
-  const GRAY = mapPal(BASE, c => { const g = clamp((lum(c) - 140) * 1.25 + 140, 0, 255); return toHex([g, g, g]); });
-  stageLand(k, pal(BASE, GRAY, a));
-});
+CELLS[18] = cell(18, (k, u) => {
+    const a = env(u);
+    const GRAY = mapPal(BASE, c => { const g = clamp((lum(c) - 140) * 1.25 + 140, 0, 255); return toHex([g, g, g]); });
+    stageLand(k, pal(BASE, GRAY, a));
+  });

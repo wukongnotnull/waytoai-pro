@@ -1,4 +1,7 @@
 // Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
+// Site photo subject: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Character: /motion-prompt/characters/young-man-six-views.webp (owner-supplied; separate from code MIT).
+// The site uses this character with the selected photo look; original geometry specifications describe the source pictogram.
 // Motion Prompt — Chromatic aberration · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#photo--chromatic-aberration
 //
 // Chromatic aberration / 色収差
@@ -21,13 +24,13 @@
 
 
 // 色収差: 赤・緑・青を少しずつ違う大きさで重ね、画面の端ほど縁に赤と青のずれが出る
-CELLS[14] = cell((k, u) => {
-  const a = env(u), s = 0.02 * a, cx = CW / 2, cy = CH / 2;
-  if (s < 0.0005) { stageStreet(k, BASE); return; }
-  const [S, ks] = layer('ca'); stageStreet(ks, BASE);
-  k.fillStyle = '#000000'; k.fillRect(0, 0, CW, CH);
-  for (const [col, sc] of [['#FF0000', 1 + 2 * s], ['#00FF00', 1 + s], ['#0000FF', 1]]) {
-    const [L, kl] = layer('ca-' + col); kl.drawImage(S, 0, 0); kl.globalCompositeOperation = 'multiply'; kl.fillStyle = col; kl.fillRect(0, 0, CW, CH); kl.globalCompositeOperation = 'source-over';
-    k.save(); k.globalCompositeOperation = 'lighter'; k.translate(cx, cy); k.scale(sc, sc); k.translate(-cx, -cy); k.drawImage(L, 0, 0); k.restore();
-  }
-});
+CELLS[14] = cell(14, (k, u) => {
+    const a = env(u), s = 0.02 * a, cx = CW / 2, cy = CH / 2;
+    if (s < 0.0005) { stageStreet(k, BASE); return; }
+    const [S, ks] = layer('ca'); stageStreet(ks, BASE);
+    k.fillStyle = '#000000'; k.fillRect(0, 0, CW, CH);
+    for (const [col, sc] of [['#FF0000', 1 + 2 * s], ['#00FF00', 1 + s], ['#0000FF', 1]]) {
+      const [L, kl] = layer('ca-' + col); kl.drawImage(S, 0, 0); kl.globalCompositeOperation = 'multiply'; kl.fillStyle = col; kl.fillRect(0, 0, CW, CH); kl.globalCompositeOperation = 'source-over';
+      k.save(); k.globalCompositeOperation = 'lighter'; k.translate(cx, cy); k.scale(sc, sc); k.translate(-cx, -cy); k.drawImage(L, 0, 0); k.restore();
+    }
+  });

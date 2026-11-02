@@ -1,4 +1,7 @@
 // Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
+// Site photo subject: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Character: /motion-prompt/characters/young-man-six-views.webp (owner-supplied; separate from code MIT).
+// The site uses this character with the selected photo look; original geometry specifications describe the source pictogram.
 // Motion Prompt — Rim light · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#photo--rim-light
 //
 // Rim light / リムライト
@@ -21,13 +24,15 @@
 
 
 // リムライト: 周りが暗くなり、斜め後ろ左右の2灯で頭と肩の輪郭だけが細く光る
-CELLS[1] = cell((k, u) => {
-  const a = env(u);
-  stagePortrait(k, pal(BASE, DARK, a));
-  k.save(); k.globalAlpha = a; k.fillStyle = BASE.lit;
-  for (const dx of [-3.5, 3.5]) { k.save(); k.translate(dx, -2.5); bustPath(k, PX, PY, PR); k.fill(); k.restore(); }
-  k.restore();
-  bust(k, PX, PY, PR, mixc(BASE.person, DARK.person, a));
-  plan(k, [[Math.PI * 0.75, a], [-Math.PI * 0.75, a]]);
-  hud(k, '±135°');
-});
+CELLS[1] = cell(1, (k, u) => {
+    const a = env(u);
+    stagePortrait(k, pal(BASE, DARK, a));
+    if (!window.MP_CHARACTER || !window.MP_CHARACTER.portrait(k, { x: PX, y: PY - PR, height: 430, amount: a, shade: DARK.person, light: BASE.lit })) {
+      k.save(); k.globalAlpha = a; k.fillStyle = BASE.lit;
+      for (const dx of [-3.5, 3.5]) { k.save(); k.translate(dx, -2.5); bustPath(k, PX, PY, PR); k.fill(); k.restore(); }
+      k.restore();
+      bust(k, PX, PY, PR, mixc(BASE.person, DARK.person, a));
+    }
+    plan(k, [[Math.PI * 0.75, a], [-Math.PI * 0.75, a]]);
+    hud(k, '±135°');
+  });

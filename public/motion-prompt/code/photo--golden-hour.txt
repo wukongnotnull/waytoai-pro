@@ -1,4 +1,7 @@
 // Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
+// Site photo subject: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Character: /motion-prompt/characters/young-man-six-views.webp (owner-supplied; separate from code MIT).
+// The site uses this character with the selected photo look; original geometry specifications describe the source pictogram.
 // Motion Prompt — Golden hour · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#photo--golden-hour
 //
 // Golden hour / ゴールデンアワー
@@ -22,21 +25,21 @@
 
 
 // ゴールデンアワー: 太陽が地平線近くまで下り、全体が橙に染まって影が長く伸びる
-CELLS[6] = cell((k, u) => {
-  const a = env(u), R = PR, W = torsoW(R);
-  const GOLD = {
-    sky: '#FFE8BC', sky2: '#FFCF80', far: '#F2C58C', mid: '#E8B27A', ground: '#F6DDB0', ground2: '#ECC892', mark: '#F6DDB0', cast: '#DDAA6E',
-    bld: '#F7DCAE', edge: '#D9AE76', win: '#ECC892', winOff: '#ECC892', tree: '#E9C08A', trunk: '#C9965E', post: '#B98A58', bulb: '#C9965E',
-    person: '#5C5470', shade: '#3E3650', lit: '#FFB547', car: '#A08E8E', glass: '#F6DDB0', tire: '#3E3650', sun: '#F59A24', glow: '#FFD48A'
-  };
-  const p = pal(BASE, GOLD, a);
-  stagePortrait(k, p, { sun: [lerp(110, 96, a), lerp(-30, 136, a), 18, 1], cast: lerp(0, 150, a) });
-  const lit = mixc(p.person, GOLD.lit, a), sh = mixc(p.person, GOLD.shade, a);
-  bust(k, PX, PY, R, p.person, kk => {
-    kk.fillStyle = lit; kk.beginPath(); kk.arc(PX, PY, R, 0, TAU); kk.fill();
-    headShade(kk, PX, PY, R, 1.15, 1, sh);
-    torso(kk, PX, PY, R, PX - W, PX - 0.5 * W, lit);
-    torso(kk, PX, PY, R, PX + 0.4 * W, PX + W, sh);
+CELLS[6] = cell(6, (k, u) => {
+    const a = env(u), R = PR, W = torsoW(R);
+    const GOLD = {
+      sky: '#FFE8BC', sky2: '#FFCF80', far: '#F2C58C', mid: '#E8B27A', ground: '#F6DDB0', ground2: '#ECC892', mark: '#F6DDB0', cast: '#DDAA6E',
+      bld: '#F7DCAE', edge: '#D9AE76', win: '#ECC892', winOff: '#ECC892', tree: '#E9C08A', trunk: '#C9965E', post: '#B98A58', bulb: '#C9965E',
+      person: '#5C5470', shade: '#3E3650', lit: '#FFB547', car: '#A08E8E', glass: '#F6DDB0', tire: '#3E3650', sun: '#F59A24', glow: '#FFD48A'
+    };
+    const p = pal(BASE, GOLD, a);
+    stagePortrait(k, p, { sun: [lerp(110, 96, a), lerp(-30, 136, a), 18, 1], cast: lerp(0, 150, a) });
+    const lit = mixc(p.person, GOLD.lit, a), sh = mixc(p.person, GOLD.shade, a);
+    bust(k, PX, PY, R, p.person, kk => {
+      kk.fillStyle = lit; kk.beginPath(); kk.arc(PX, PY, R, 0, TAU); kk.fill();
+      headShade(kk, PX, PY, R, 1.15, 1, sh);
+      torso(kk, PX, PY, R, PX - W, PX - 0.5 * W, lit);
+      torso(kk, PX, PY, R, PX + 0.4 * W, PX + W, sh);
+    });
+    hud(k, clock(lerp(720, 1060, a)));
   });
-  hud(k, clock(lerp(720, 1060, a)));
-});

@@ -61,3 +61,7 @@ Run `npx vitest run src/site/motion-prompt` for drawing, localization, catalog, 
 After editing translations, run `python3 scripts/build-motion-detail-fonts.py` (fonttools/brotli, as used by `fonts:subset`). It writes only page-owned supplemental Noto Sans faces and their unicode ranges under `public/motion-prompt/fonts/`; shared site fonts are unchanged. Run the detail i18n tests to check field coverage, source fingerprints, numeric/function preservation, English originals and Chinese glyph coverage at each shipped weight. Then run all gallery tests, the full suite, build, i18n artifact assertions and a browser check of both renderers in all three languages.
 
 This supersedes the earlier note that detailed specifications/descriptions are displayed in English: English is preserved as source/reference, while the detail UI and copied prompts use the selected language.
+
+## HTML 定位与语义
+
+Motion Prompt 的页面区域使用稳定id；现有运行时id不可为统一前缀而重命名。顶栏/语言组件仅在本页通过可选 `idPrefix: 'mp'` 开启标识。分组 `group-{slug}`、列表 `tiles-{slug}` 和卡片 `card-{ref}`/预览 `preview-{ref}`/标题 `title-{ref}` 在语言切换后保持一致。卡片仍只有一个整卡链接和一个Tab停靠点。详情 `d-preview` 以当前条目更新名称与data-preview；Canvas使用img，DOM使用group以保留内部交互。指南段使用 `guide-{ref}-{key}`，现有标题id继续用于关联。不要为定位而添加包裹层、toolbar角色或整表live region；Codex Annotate实际命中行为需要在其选取界面验证。

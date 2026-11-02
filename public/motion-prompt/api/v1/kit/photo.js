@@ -1,5 +1,3 @@
-const mpText = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.text : s => s;
-  const mpFont = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.font : s => s;
 // Motion Prompt #097-120 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#097
 //
 // Kit for pack "photo" (Photo looks, lighting & styles / 写真の表現・光と画風): the constants and helpers its elements share.
@@ -20,7 +18,9 @@ const mpText = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.text : s => s;
 // Every cell is a pure function of u, so the same call renders video frames: u = frame / fps.
 
 // @kit
-// 写真の表現・光と画風 24（カード 576x324、1周 5秒）。各コマは時間 u の純関数。
+const mpText = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.text : s => s;
+const mpFont = window.MP_CANVAS_I18N ? window.MP_CANVAS_I18N.font : s => s;
+// 写真の表現・光と画風 24（カード 539x208、1周 5秒）。各コマは時間 u の純関数。
 // 絵は平らな図形だけで描く。場面は3つを全コマで使い回す: ①光＝地平線の前の胸像 ②レンズ＝街角 ③仕上げ＝胸像と風景。
 // 人物は顔・髪のない丸い頭のピクト。光はアンバー1色の面、影は一段濃い平らな面で表す。
 // 色が主役の効果（モノクロ・デュオトーンなど）は、同じ場面の色の割り当て（パレット）を差し替えて見せる。
@@ -105,7 +105,7 @@ function pen(k, M) {
   };
   const path = (pts, closed) => { const q = M ? cut(pts, closed) : pts; k.beginPath(); q.forEach((p, i) => i ? k.lineTo(p[0], p[1]) : k.moveTo(p[0], p[1])); if (closed) k.closePath(); };
   const D = {
-    k,
+    k, M,
     poly(pts, col) { path(pts, true); k.fillStyle = col; k.fill(); },
     rect(x, y, w, h, col) { if (!M) { k.fillStyle = col; k.fillRect(x, y, w, h); } else D.poly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], col); },
     rr(x, y, w, h, r, col) { if (!M) { k.fillStyle = col; k.beginPath(); k.roundRect(x, y, w, h, r); k.fill(); } else D.poly(rrPts(x, y, w, h, r), col); },
@@ -143,6 +143,7 @@ function car(D, x, p, o = {}) {   // x = 車の中心、道の奥の車線を走
 
 // 人のピクト（全身）。camera パックと同じ組み方（頭・胴・腕・脚の角丸）。x = 足元の中心、feet = 足元の y、s = 身長(px)
 function figure(D, x, feet, s, col) {
+  if (window.MP_CHARACTER && window.MP_CHARACTER.photo && window.MP_CHARACTER.photo(D.k, { x, y: feet - s, height: s, style: photoStyle, amount: photoAmount, M: D.M })) return;
   const m = s / 1.79, X = v => x + v * m, Y = v => feet - v * m;
   D.rr(X(-0.155), Y(0.88), 0.15 * m, 0.88 * m, 0.07 * m, col); D.rr(X(0.005), Y(0.88), 0.15 * m, 0.88 * m, 0.07 * m, col);
   D.rr(X(-0.31), Y(1.40), 0.12 * m, 0.6 * m, 0.06 * m, col); D.rr(X(0.19), Y(1.40), 0.12 * m, 0.6 * m, 0.06 * m, col);
@@ -158,6 +159,7 @@ function bustPath(k, cx, cy, R) {
 }
 // 胸像を色 col で塗り、paint(k) で光と影の面を胸像の形の中だけに塗る
 function bust(k, cx, cy, R, col, paint) {
+  if (window.MP_CHARACTER && window.MP_CHARACTER.photo && window.MP_CHARACTER.photo(k, { x: cx, y: cy - R, height: 430 * R / 29, style: photoStyle, amount: photoAmount, paint, paintAlpha: .58 * photoAmount, overlayOnly: col === 'rgba(0,0,0,0)' })) return;
   k.save(); bustPath(k, cx, cy, R); k.fillStyle = col; k.fill();
   if (paint) { k.clip(); paint(k); }
   k.restore();
@@ -252,7 +254,12 @@ function layer(name) {
   const kk = c.getContext('2d'); kk.globalAlpha = 1; kk.filter = 'none'; kk.globalCompositeOperation = 'source-over'; kk.clearRect(0, 0, CW, CH);
   return [c, kk];
 }
-const cell = fn => (k, w, h, u) => { k.save(); fn(k, u); k.restore(); };
+let photoStyle = '', photoAmount = 0;
+const PHOTO_STYLES = ['', '', 'silhouette', '', '', '', 'gold', 'blue', '', '', 'blue', '', '', '', '', '', 'high', 'low', 'gray', 'duo', 'teal', 'film', '', ''];
+const cell = (index, fn) => {
+  if (typeof index === 'function') { fn = index; index = -1; }
+  return (k, w, h, u) => { photoStyle = PHOTO_STYLES[index] || ''; photoAmount = env(u); k.save(); fn(k, u); k.restore(); };
+};
 
 // 胴の光と影（胴は円柱とみなし、左右に分けて塗る）。W = 胴の外側までの半幅
 const torsoW = R => 1.9375 * R;

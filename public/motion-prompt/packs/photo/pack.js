@@ -88,7 +88,7 @@ MotionPrompt.pack('photo', function () {
     };
     const path = (pts, closed) => { const q = M ? cut(pts, closed) : pts; k.beginPath(); q.forEach((p, i) => i ? k.lineTo(p[0], p[1]) : k.moveTo(p[0], p[1])); if (closed) k.closePath(); };
     const D = {
-      k,
+      k, M,
       poly(pts, col) { path(pts, true); k.fillStyle = col; k.fill(); },
       rect(x, y, w, h, col) { if (!M) { k.fillStyle = col; k.fillRect(x, y, w, h); } else D.poly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], col); },
       rr(x, y, w, h, r, col) { if (!M) { k.fillStyle = col; k.beginPath(); k.roundRect(x, y, w, h, r); k.fill(); } else D.poly(rrPts(x, y, w, h, r), col); },
@@ -126,6 +126,7 @@ MotionPrompt.pack('photo', function () {
 
   // 人のピクト（全身）。camera パックと同じ組み方（頭・胴・腕・脚の角丸）。x = 足元の中心、feet = 足元の y、s = 身長(px)
   function figure(D, x, feet, s, col) {
+    if (window.MP_CHARACTER && window.MP_CHARACTER.photo && window.MP_CHARACTER.photo(D.k, { x, y: feet - s, height: s, style: photoStyle, amount: photoAmount, M: D.M })) return;
     const m = s / 1.79, X = v => x + v * m, Y = v => feet - v * m;
     D.rr(X(-0.155), Y(0.88), 0.15 * m, 0.88 * m, 0.07 * m, col); D.rr(X(0.005), Y(0.88), 0.15 * m, 0.88 * m, 0.07 * m, col);
     D.rr(X(-0.31), Y(1.40), 0.12 * m, 0.6 * m, 0.06 * m, col); D.rr(X(0.19), Y(1.40), 0.12 * m, 0.6 * m, 0.06 * m, col);
@@ -141,6 +142,7 @@ MotionPrompt.pack('photo', function () {
   }
   // 胸像を色 col で塗り、paint(k) で光と影の面を胸像の形の中だけに塗る
   function bust(k, cx, cy, R, col, paint) {
+    if (window.MP_CHARACTER && window.MP_CHARACTER.photo && window.MP_CHARACTER.photo(k, { x: cx, y: cy - R, height: 430 * R / 29, style: photoStyle, amount: photoAmount, paint, paintAlpha: .58 * photoAmount, overlayOnly: col === 'rgba(0,0,0,0)' })) return;
     k.save(); bustPath(k, cx, cy, R); k.fillStyle = col; k.fill();
     if (paint) { k.clip(); paint(k); }
     k.restore();
@@ -235,7 +237,12 @@ MotionPrompt.pack('photo', function () {
     const kk = c.getContext('2d'); kk.globalAlpha = 1; kk.filter = 'none'; kk.globalCompositeOperation = 'source-over'; kk.clearRect(0, 0, CW, CH);
     return [c, kk];
   }
-  const cell = fn => (k, w, h, u) => { k.save(); fn(k, u); k.restore(); };
+  let photoStyle = '', photoAmount = 0;
+  const PHOTO_STYLES = ['', '', 'silhouette', '', '', '', 'gold', 'blue', '', '', 'blue', '', '', '', '', '', 'high', 'low', 'gray', 'duo', 'teal', 'film', '', ''];
+  const cell = (index, fn) => {
+    if (typeof index === 'function') { fn = index; index = -1; }
+    return (k, w, h, u) => { photoStyle = PHOTO_STYLES[index] || ''; photoAmount = env(u); k.save(); fn(k, u); k.restore(); };
+  };
 
   // 胴の光と影（胴は円柱とみなし、左右に分けて塗る）。W = 胴の外側までの半幅
   const torsoW = R => 1.9375 * R;
@@ -257,33 +264,37 @@ MotionPrompt.pack('photo', function () {
 
   // @element 01
   // 逆光: 太陽が画面の外から頭の真後ろへ回り込み、輪郭が光って人物は暗くなる
-  CELLS[0] = cell((k, u) => {
+  CELLS[0] = cell(0, (k, u) => {
     const a = env(u);
     const BACK = Object.assign({}, BASE, { sky: '#FFF4DC', sky2: '#FFEBC4', far: '#F6E2BE', ground: '#F7EAD3', bld: '#F7E9D2', winOff: '#EEDCBF', win: '#EEDCBF', tree: '#EEDCBF', edge: '#E3CFAE', post: '#CDB894', trunk: '#E3CFAE', bulb: '#E3CFAE' });
     stagePortrait(k, pal(BASE, BACK, a), { sun: [lerp(40, PX, a), lerp(-40, PY - 22, a), 20, 1] });
     // 輪郭の光: 胸像の形を太い線でなぞってから中を塗り、縁だけを残す
-    k.save(); k.globalAlpha = a; bustPath(k, PX, PY, PR); k.strokeStyle = BASE.lit; k.lineWidth = 7; k.lineJoin = 'round'; k.stroke(); k.restore();
-    bust(k, PX, PY, PR, mixc(BASE.person, BASE.shade, a));
+    if (!window.MP_CHARACTER || !window.MP_CHARACTER.portrait(k, { x: PX, y: PY - PR, height: 430, amount: a, shade: BASE.shade, light: BASE.lit })) {
+      k.save(); k.globalAlpha = a; bustPath(k, PX, PY, PR); k.strokeStyle = BASE.lit; k.lineWidth = 7; k.lineJoin = 'round'; k.stroke(); k.restore();
+      bust(k, PX, PY, PR, mixc(BASE.person, BASE.shade, a));
+    }
     // かすみ: 全体に光の色を薄く重ねる
     k.save(); k.globalAlpha = 0.22 * a; k.fillStyle = BASE.glow; k.fillRect(0, 0, CW, CH); k.restore();
   });
 
   // @element 02
   // リムライト: 周りが暗くなり、斜め後ろ左右の2灯で頭と肩の輪郭だけが細く光る
-  CELLS[1] = cell((k, u) => {
+  CELLS[1] = cell(1, (k, u) => {
     const a = env(u);
     stagePortrait(k, pal(BASE, DARK, a));
-    k.save(); k.globalAlpha = a; k.fillStyle = BASE.lit;
-    for (const dx of [-3.5, 3.5]) { k.save(); k.translate(dx, -2.5); bustPath(k, PX, PY, PR); k.fill(); k.restore(); }
-    k.restore();
-    bust(k, PX, PY, PR, mixc(BASE.person, DARK.person, a));
+    if (!window.MP_CHARACTER || !window.MP_CHARACTER.portrait(k, { x: PX, y: PY - PR, height: 430, amount: a, shade: DARK.person, light: BASE.lit })) {
+      k.save(); k.globalAlpha = a; k.fillStyle = BASE.lit;
+      for (const dx of [-3.5, 3.5]) { k.save(); k.translate(dx, -2.5); bustPath(k, PX, PY, PR); k.fill(); k.restore(); }
+      k.restore();
+      bust(k, PX, PY, PR, mixc(BASE.person, DARK.person, a));
+    }
     plan(k, [[Math.PI * 0.75, a], [-Math.PI * 0.75, a]]);
     hud(k, '±135°');
   });
 
   // @element 03
   // シルエット: 露出を明るい空に合わせると、人物も建物も木も黒い形だけになる
-  CELLS[2] = cell((k, u) => {
+  CELLS[2] = cell(2, (k, u) => {
     const a = env(u), INK = '#2A2D36';
     const SILH = mapPal(BASE, () => INK);
     Object.assign(SILH, { sky: '#FFEDC4', sky2: '#FFCF73', far: '#4A4546', sun: BASE.sun, glow: BASE.glow });
@@ -294,7 +305,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 04
   // スプリットライティング: 光が真横（90°）へ回り、顔の右半分が影に沈む
-  CELLS[3] = cell((k, u) => {
+  CELLS[3] = cell(3, (k, u) => {
     const a = env(u), az = lerp(0.35, Math.PI / 2, a);
     stagePortrait(k, pal(BASE, DIM, a));
     const lit = mixc(BASE.person, BASE.lit, a), sh = mixc(BASE.person, BASE.shade, a), W = torsoW(PR);
@@ -310,7 +321,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 05
   // レンブラントライティング: 斜め45°・上からの光。影側の頬に三角形の光が残る
-  CELLS[4] = cell((k, u) => {
+  CELLS[4] = cell(4, (k, u) => {
     const a = env(u), R = PR, W = torsoW(R);
     stagePortrait(k, pal(BASE, DIM, a));
     const lit = mixc(BASE.person, BASE.lit, a), sh = mixc(BASE.person, BASE.shade, a);
@@ -332,7 +343,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 06
   // バタフライライティング: 顔の正面・高い位置からの光。顔は左右対称に明るく、あごの下にだけ小さな影
-  CELLS[5] = cell((k, u) => {
+  CELLS[5] = cell(5, (k, u) => {
     const a = env(u), R = PR, W = torsoW(R);
     stagePortrait(k, pal(BASE, DIM, a));
     const lit = mixc(BASE.person, BASE.lit, a), sh = mixc(BASE.person, BASE.shade, a);
@@ -347,7 +358,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 07
   // ゴールデンアワー: 太陽が地平線近くまで下り、全体が橙に染まって影が長く伸びる
-  CELLS[6] = cell((k, u) => {
+  CELLS[6] = cell(6, (k, u) => {
     const a = env(u), R = PR, W = torsoW(R);
     const GOLD = {
       sky: '#FFE8BC', sky2: '#FFCF80', far: '#F2C58C', mid: '#E8B27A', ground: '#F6DDB0', ground2: '#ECC892', mark: '#F6DDB0', cast: '#DDAA6E',
@@ -368,7 +379,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 08
   // ブルーアワー: 日が沈んだ後、空が深い青になり、窓と街灯の暖かい光が灯る
-  CELLS[7] = cell((k, u) => {
+  CELLS[7] = cell(7, (k, u) => {
     const a = env(u);
     const p = pal(BASE, NIGHT, a);
     stagePortrait(k, p, {
@@ -381,7 +392,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 09
   // ボケ: 絞りを開けると、人物はくっきりのまま、背景の灯りが大きな丸になってにじむ
-  CELLS[8] = cell((k, u) => {
+  CELLS[8] = cell(8, (k, u) => {
     const a = env(u), p = pal(BASE, DIM, a);
     const [B, kb] = layer('bokeh'); stageStreet(kb, p, { person: false });
     const [Bb, kbb] = layer('bokeh-b'); kbb.filter = `blur(${(6 * a).toFixed(2)}px)`; kbb.drawImage(B, 0, 0); kbb.filter = 'none';
@@ -406,7 +417,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 10
   // ティルトシフト: 上下の帯がぼけて中央の帯だけピントが合い、街と小さな人と車が模型のように見える
-  CELLS[9] = cell((k, u) => {
+  CELLS[9] = cell(9, (k, u) => {
     const a = env(u), carX = lerp(-60, 600, u / CYC);
     const minis = D => { [[196, 26], [322, 26], [340, 23], [452, 25]].forEach(([x, h]) => figure(D, x, 172, h, BASE.person)); };
     const [S, ks] = layer('tilt'); stageStreet(ks, BASE, { car: carX, person: false, after: minis });
@@ -423,7 +434,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 11
   // 長時間露光: シャッターを開け続けると、夜道の車は消え、ライトだけが光の線になる
-  CELLS[10] = cell((k, u) => {
+  CELLS[10] = cell(10, (k, u) => {
     const a = env(u), x = lerp(-60, 600, u / CYC);
     const p = pal(BASE, NIGHT, a);
     stageStreet(k, p, {
@@ -449,7 +460,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 12
   // 流し撮り: 走る車を追ってカメラを振ると、車はくっきり、背景だけ横に流れる
-  CELLS[11] = cell((k, u) => {
+  CELLS[11] = cell(11, (k, u) => {
     const a = env(u);
     const drive = lerp(-80, 620, u / CYC), x = lerp(drive, 270 + 10 * Math.sin(u / CYC * TAU), a);
     const S = 46 * a, n = S < 0.5 ? 1 : 12;
@@ -466,7 +477,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 13
   // レンズフレア: 建物の陰から太陽が出ると、画面の中心をはさんで反対側へ光の玉が並ぶ
-  CELLS[12] = cell((k, u) => {
+  CELLS[12] = cell(12, (k, u) => {
     const a = env(u), sx = lerp(428, 474, a), sy = lerp(74, 30, a);
     stageStreet(k, BASE, { sun: [sx, sy, 13, 1] });
     const cx = CW / 2, cy = CH / 2, dx = cx - sx, dy = cy - sy;
@@ -489,7 +500,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 14
   // 魚眼レンズ: 中心がふくらみ、建物の縦の線が外側へ丸く曲がる
-  CELLS[13] = cell((k, u) => {
+  CELLS[13] = cell(13, (k, u) => {
     const a = env(u), kk = 1.25 * a, cx = CW / 2, cy = CH / 2, R2 = cx * cx + cy * cy;
     const M = kk < 0.002 ? null : (x, y) => { const dx = x - cx, dy = y - cy, g = (1 + kk) / (1 + kk * (dx * dx + dy * dy) / R2); return [cx + dx * g, cy + dy * g]; };
     stageStreet(k, BASE, { M });
@@ -498,7 +509,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 15
   // 色収差: 赤・緑・青を少しずつ違う大きさで重ね、画面の端ほど縁に赤と青のずれが出る
-  CELLS[14] = cell((k, u) => {
+  CELLS[14] = cell(14, (k, u) => {
     const a = env(u), s = 0.02 * a, cx = CW / 2, cy = CH / 2;
     if (s < 0.0005) { stageStreet(k, BASE); return; }
     const [S, ks] = layer('ca'); stageStreet(ks, BASE);
@@ -511,7 +522,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 16
   // 周辺減光（ビネット）: 四隅だけがなだらかに暗くなり、中央の人物に目が集まる
-  CELLS[15] = cell((k, u) => {
+  CELLS[15] = cell(15, (k, u) => {
     const a = env(u);
     stageStreet(k, BASE);
     // 楕円の放射グラデーション: 半径の45%までは素通し、外へ向かって 0 → 70% の濃さ
@@ -523,7 +534,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 17
   // ハイキー: 明るい色だけになり、影はごく薄く、明るさの山が右端へ寄る
-  CELLS[16] = cell((k, u) => {
+  CELLS[16] = cell(16, (k, u) => {
     const a = env(u);
     const HIGH = {
       sky: '#FFFFFF', sky2: '#FFFFFF', far: '#F5F6F8', mid: '#EEF0F3', ground: '#FBFBFA', ground2: '#F3F3F1', mark: '#FFFFFF', cast: '#F3F3F1',
@@ -536,7 +547,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 18
   // ローキー: 画面の大半が暗く沈み、横からの光が当たる縁だけが浮かぶ
-  CELLS[17] = cell((k, u) => {
+  CELLS[17] = cell(17, (k, u) => {
     const a = env(u);
     const LOW = Object.assign({}, DARK, { sun: DARK.sky, glow: DARK.sky, person: '#25272E', lit: '#FFB547' });
     stageLand(k, pal(BASE, LOW, a));
@@ -545,7 +556,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 19
   // モノクロ: 色を抜き、明るさだけで見せる（コントラストを少し強める）
-  CELLS[18] = cell((k, u) => {
+  CELLS[18] = cell(18, (k, u) => {
     const a = env(u);
     const GRAY = mapPal(BASE, c => { const g = clamp((lum(c) - 140) * 1.25 + 140, 0, 255); return toHex([g, g, g]); });
     stageLand(k, pal(BASE, GRAY, a));
@@ -553,7 +564,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 20
   // デュオトーン: 暗い所を藍、明るい所をピンクの2色だけに置き換える
-  CELLS[19] = cell((k, u) => {
+  CELLS[19] = cell(19, (k, u) => {
     const a = env(u);
     const DUO = mapPal(BASE, c => mixc('#1F2A5C', '#FF9FB2', Math.pow(clamp((lum(c) - 70) / (250 - 70)), 2.4)));
     stageLand(k, pal(BASE, DUO, a));
@@ -561,7 +572,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 21
   // ティール＆オレンジ: 空と影を青緑、日の当たる肌と太陽を橙に寄せる
-  CELLS[20] = cell((k, u) => {
+  CELLS[20] = cell(20, (k, u) => {
     const a = env(u);
     const TO = {
       sky: '#CFE6E3', sky2: '#B7DAD6', far: '#8CC1BE', mid: '#62A2A1', ground: '#3F8083', ground2: '#2F6A6E', mark: '#CFE6E3', cast: '#2F6A6E',
@@ -573,7 +584,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 22
   // フィルムグレイン: 細かい粒子が全体に乗り、全体が少し暖かい色に寄る
-  CELLS[21] = cell((k, u) => {
+  CELLS[21] = cell(21, (k, u) => {
     const a = env(u);
     const FILM = mapPal(BASE, c => mixc(c, '#F2DDBE', 0.16));
     const p = pal(BASE, FILM, a);
@@ -584,7 +595,7 @@ MotionPrompt.pack('photo', function () {
 
   // @element 23
   // ライトリーク: 右端から、フィルムに光がもれたような赤と橙のにじみが帯になって入る
-  CELLS[22] = cell((k, u) => {
+  CELLS[22] = cell(22, (k, u) => {
     const a = env(u), w = Math.sin(u / CYC * TAU);
     stageLand(k, BASE);
     k.save();
@@ -596,18 +607,23 @@ MotionPrompt.pack('photo', function () {
 
   // @element 24
   // 二重露光: 背景が白く飛び、胸像の形の中にだけ丘と家と木と太陽が写り込む
-  CELLS[23] = cell((k, u) => {
+  CELLS[23] = cell(23, (k, u) => {
     const a = env(u);
     const DX = Object.assign({}, BASE, { sky: '#D3DBE6', sky2: '#D3DBE6', far: '#9AA8BD', mid: '#76869F', ground: '#55647E', bld: '#E8ECF2', edge: '#55647E', win: '#9AA8BD', winOff: '#9AA8BD', tree: '#3F4C66', trunk: '#3F4C66' });
     const draw = kk => {
       kk.fillStyle = '#FFFFFF'; kk.fillRect(0, 0, CW, CH);
-      kk.save(); bustPath(kk, QX, QY, QR); kk.clip();
+      const [mask, km] = layer('dx-mask');
+      const hasCharacter = window.MP_CHARACTER && window.MP_CHARACTER.photo && window.MP_CHARACTER.photo(km, { x: QX, y: QY - QR, height: 430 * QR / PR, mask: true });
+      const target = hasCharacter ? layer('dx-scene')[1] : kk;
+      const destination = kk; kk = target;
+      kk.save(); if (!hasCharacter) { bustPath(kk, QX, QY, QR); kk.clip(); }
       // 風景を0.7倍にして、太陽が頭の右上、丘の稜線が首のあたりに来るように置く
       kk.translate(QX, QY); kk.scale(0.7, 0.7); kk.translate(-415, -77);
       kk.fillStyle = DX.sky; kk.fillRect(0, -200, CW * 2, CH * 3);
       stageLand(kk, DX, { person: false });
       kk.fillStyle = DX.ground; kk.fillRect(-CW, 200, CW * 3, CH * 3);
       kk.restore();
+      if (hasCharacter) { kk.globalCompositeOperation = 'destination-in'; kk.drawImage(mask, 0, 0); kk.globalCompositeOperation = 'source-over'; destination.drawImage(kk.canvas, 0, 0); }
     };
     if (a >= 0.999) { draw(k); return; }   // 効果が入りきったら直接描く（拡大表示でも輪郭がくっきり）
     stageLand(k, BASE);

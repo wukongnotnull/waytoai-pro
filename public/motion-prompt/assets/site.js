@@ -184,20 +184,20 @@
     tiles = [];
     grid.textContent = '';
     CAT.groups.forEach(function (p) {
-      var list = h('div', { class: 'tiles' });
+      var list = h('div', { class: 'tiles', id: 'tiles-' + p.pack, role: 'list', 'aria-labelledby': 'pack-' + p.pack });
       galleryElements.forEach(function (el) {
         if (el.group !== p.pack) return;
         var nm = names(el);
         var canvas = h('canvas', { width: el.width, height: el.height, 'aria-hidden': 'true' });
-        var stage = h('span', { class: 'tile-stage' + (el.renderer === 'dom' ? ' tile-stage-dom' : ''), style: 'aspect-ratio:16/9' }, el.renderer === 'dom' ? [] : [canvas]);
+        var stage = h('div', { class: 'tile-stage' + (el.renderer === 'dom' ? ' tile-stage-dom' : ''), id: 'preview-' + el.ref, 'data-preview': el.ref, role: 'img', 'aria-label': t('previewLabel', { name: nm.main }), style: 'aspect-ratio:16/9' }, el.renderer === 'dom' ? [] : [canvas]);
         var a = h('a', { class: 'tile', href: '#' + el.ref, 'data-id': el.id, 'aria-label': t('openLabel', { name: nm.main }) }, [
           stage,
-          h('span', { class: 'tile-cap' }, [
-            h('span', { class: 'tile-name', text: nm.main }),
+          h('div', { class: 'tile-cap' }, [
+            h('span', { class: 'tile-name', id: 'title-' + el.ref, text: nm.main }),
             h('span', { class: 'tile-sub', text: nm.sub }),
           ]),
         ]);
-        var box = h('div', { class: 'tile-box' }, [a]);
+        var box = h('div', { class: 'tile-box', id: 'card-' + el.ref, role: 'listitem' }, [a]);
         var tl = { el: el, a: a, box: box, canvas: canvas, stage: stage, ctx: el.renderer === 'dom' ? null : canvas.getContext('2d'), visible: !io, dirty: true, broken: false,
           offset: reduceMotion.matches ? STILL : (el._i * 0.6180339887) % 1 };
         a._tile = tl;
@@ -210,8 +210,8 @@
         list.appendChild(box);
         if (io) io.observe(a);
       });
-      var sec = h('section', { class: 'pack', 'data-pack': p.pack, 'aria-labelledby': 'pack-' + p.pack }, [
-        h('div', { class: 'pack-h' }, [
+      var sec = h('section', { class: 'pack', id: 'group-' + p.pack, 'data-pack': p.pack, 'aria-labelledby': 'pack-' + p.pack }, [
+        h('div', { class: 'pack-h', id: 'group-heading-' + p.pack }, [
           h('h3', { id: 'pack-' + p.pack, text: p.title[state.lang] }),
         ]),
         list,
@@ -249,6 +249,7 @@
     var packs = $('#packs'); packs.textContent = '';
     function pathChip(host, title, path, selected, count) {
       var b = chip(title, selected, count, function () { choosePath(path); });
+      b.id = 'filter-' + host.id + '-' + (path.join('--') || 'all');
       b.setAttribute('data-filter-key', 'path:' + path.join('/')); host.appendChild(b);
     }
     pathChip(packs, t('all'), [], !state.path.length, String(CAT.count));
@@ -353,14 +354,14 @@
       intro: intro,
       copyTitle: ui.copyTitle, copyNote: ui.copyNote, copyCode: ui.copyCode,
       sections: [
-        steps.length ? { title: ui.tryTitle, items: steps, note: ui.domNote } : { title: ui.tryTitle, text: moving ? ui.watch : ui.static },
-        { title: ui.useTitle, text: el.use[lang] },
-        { title: ui.askTitle, quote: el.ask[lang], note: ui.askNote },
-        { title: ui.checkTitle, items: checks }
-      ].concat(specs.length ? [{ title: ui.detailsTitle, collapsible: true, items: specs }] : [])
+        steps.length ? { key: 'try', title: ui.tryTitle, items: steps, note: ui.domNote } : { key: 'try', title: ui.tryTitle, text: moving ? ui.watch : ui.static },
+        { key: 'use', title: ui.useTitle, text: el.use[lang] },
+        { key: 'ask', title: ui.askTitle, quote: el.ask[lang], note: ui.askNote },
+        { key: 'check', title: ui.checkTitle, items: checks }
+      ].concat(specs.length ? [{ key: 'details', title: ui.detailsTitle, collapsible: true, text: el.appearanceNote, items: specs }] : [])
     };
   }
-  function fillGuide(guide) {
+  function fillGuide(guide, ref) {
     var root = $('#d-guide'); root.textContent = ''; root.hidden = !guide;
     $('#d-standard').hidden = !!guide;
     dlg.classList.toggle('has-guide', !!guide);
@@ -370,15 +371,17 @@
     if (!guide) return;
     guide.sections.forEach(function (section, index) {
       var titleId = 'd-guide-section-' + index;
-      var block = h(section.collapsible ? 'details' : 'section', { class: 'd-guide-section' });
+      var blockId = 'guide-' + ref + '-' + (section.key || index);
+      var block = h(section.collapsible ? 'details' : 'section', { class: 'd-guide-section', id: blockId });
+      if (!section.collapsible) block.setAttribute('aria-labelledby', titleId);
       block.appendChild(h(section.collapsible ? 'summary' : 'h3', { id: titleId, text: section.title }));
       if (section.text) block.appendChild(h('p', { text: section.text }));
       if (section.rows) {
-        var table = h('table', { 'aria-labelledby': titleId }, [
+        var table = h('table', { id: blockId + '-table', 'aria-labelledby': titleId }, [
           h('thead', null, [h('tr', null, section.columns.map(function (text) { return h('th', { scope: 'col', text: text }); }))]),
           h('tbody', null, section.rows.map(function (row) { return h('tr', null, row.map(function (text, i) { return h(i ? 'td' : 'th', i ? { text: text } : { scope: 'row', text: text }); })); }))
         ]);
-        block.appendChild(h('div', { class: 'd-guide-table', tabindex: '0', role: 'region', 'aria-labelledby': titleId }, [table]));
+        block.appendChild(h('div', { class: 'd-guide-table', id: blockId + '-scroll', tabindex: '0', role: 'region', 'aria-labelledby': titleId }, [table]));
       }
       if (section.items) block.appendChild(h('ul', null, section.items.map(function (text) { return h('li', { text: text }); })));
       if (section.quote) block.appendChild(h('blockquote', { class: 'd-ask', text: section.quote }));
@@ -391,7 +394,11 @@
     var path = F.pathNodes(el.taxonomy.path);
     detail.el = el; detail.broken = false;
     var guide = el.guide || defaultGuide(el);
-    fillGuide(guide);
+    fillGuide(guide, el.ref);
+    var preview = $('#d-preview');
+    preview.setAttribute('data-preview', el.ref);
+    preview.setAttribute('role', el.renderer === 'dom' ? 'group' : 'img');
+    preview.setAttribute('aria-label', t('previewLabel', { name: nm.main }));
     detail.canvas.hidden = el.renderer === 'dom';
     detail.canvas.parentNode.classList.toggle('d-stage-dom', el.renderer === 'dom');
     detail.u = state.playing ? 0 : STILL * el.cycle; // start from the top of the move

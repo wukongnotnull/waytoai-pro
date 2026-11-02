@@ -8,6 +8,11 @@ mkdirSync(base+'code',{recursive:true})
 const localeContext = vm.createContext({window:{}, document:{documentElement:{lang:'en'}}})
 vm.runInContext(readFileSync(base+'assets/canvas-i18n.js','utf8'), localeContext)
 const canvasTextSources = localeContext.window.MP_CANVAS_I18N.sources
+const photoRuntime = readFileSync(base + 'packs/photo/pack.js', 'utf8')
+const photoKitPath = base + 'api/v1/kit/photo.js'
+const photoHeader = readFileSync(photoKitPath, 'utf8').split('// @kit')[0].replace(/^\s*const mp(?:Text|Font).*\n/gm, '')
+const photoHelpers = photoRuntime.split('  // @kit\n')[1].split('  const CELLS = [];')[0].replace(/^  /gm, '')
+writeFileSync(photoKitPath, photoHeader + '// @kit\n' + photoHelpers + 'const CELLS = [];\n')
 const refs=new Set()
 for(const e of context.window.MP_CATALOG.elements){
   const ref=e.pack+'--'+e.slug
@@ -23,6 +28,11 @@ for(const e of context.window.MP_CATALOG.elements){
     .replace(/https:\/\/showheyohtaki.github.io\/motion-prompt\/#\d+/g,'https://waytoai.cn/motion-prompt#'+ref)
     .replace(/https:\/\/lucianlabs.dev\/uxui-prompt\/#\d+/g,'https://waytoai.cn/motion-prompt#'+ref)
   let displayed = code.replace(/lucian(?:labs| labs|-labs)?/gi, word => word === word.toUpperCase() ? 'EXAMPLE' : word[0] === word[0].toUpperCase() ? 'Example' : 'example')
+  if (e.pack === 'photo') {
+    const runtime = readFileSync(base + 'packs/photo/pack.js', 'utf8')
+    const cell = runtime.match(new RegExp('CELLS\\[' + (+e.no - 1) + '\\] = cell\\([\\s\\S]*?(?=\\n  // @(?:element|end))'))[0].trim()
+    displayed = '// Site photo subject: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.\n// Character: /motion-prompt/characters/young-man-six-views.webp (owner-supplied; separate from code MIT).\n// The site uses this character with the selected photo look; original geometry specifications describe the source pictogram.\n' + displayed.replace(/CELLS\[\d+\] = cell\([\s\S]*$/, () => cell + '\n')
+  }
   if (/^(camera|camera2)$/.test(e.pack)) {
     displayed = '// Anime scene: load /motion-prompt/assets/scene.js and await MP_SCENE.ready.\n// Sky image: /motion-prompt/scenes/anime-sky.webp. Buildings and upright trees are drawn by the scene helper. Frame: 640x360 (16:9).\n' + '// Site character layer: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.\n// Transparent six-view asset: /motion-prompt/characters/young-man-six-views.webp (owner-supplied, separate from code MIT).\n' + displayed
       .replace(/539x208|539×208/g,'640x360')

@@ -1,4 +1,7 @@
 // Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
+// Site photo subject: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Character: /motion-prompt/characters/young-man-six-views.webp (owner-supplied; separate from code MIT).
+// The site uses this character with the selected photo look; original geometry specifications describe the source pictogram.
 // Motion Prompt — Butterfly lighting · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#photo--butterfly-lighting
 //
 // Butterfly lighting / バタフライライティング
@@ -21,15 +24,15 @@
 
 
 // バタフライライティング: 顔の正面・高い位置からの光。顔は左右対称に明るく、あごの下にだけ小さな影
-CELLS[5] = cell((k, u) => {
-  const a = env(u), R = PR, W = torsoW(R);
-  stagePortrait(k, pal(BASE, DIM, a));
-  const lit = mixc(BASE.person, BASE.lit, a), sh = mixc(BASE.person, BASE.shade, a);
-  bust(k, PX, PY, R, BASE.person, kk => {
-    torso(kk, PX, PY, R, PX - 0.8 * W, PX + 0.8 * W, lit);
-    kk.fillStyle = sh; kk.beginPath(); kk.ellipse(PX, PY + R * 1.06, R * 0.72, R * 0.38, 0, 0, TAU); kk.fill();    // あごの下の影（左右対称）
-    kk.fillStyle = lit; kk.beginPath(); kk.arc(PX, PY, R, 0, TAU); kk.fill();
+CELLS[5] = cell(5, (k, u) => {
+    const a = env(u), R = PR, W = torsoW(R);
+    stagePortrait(k, pal(BASE, DIM, a));
+    const lit = mixc(BASE.person, BASE.lit, a), sh = mixc(BASE.person, BASE.shade, a);
+    bust(k, PX, PY, R, BASE.person, kk => {
+      torso(kk, PX, PY, R, PX - 0.8 * W, PX + 0.8 * W, lit);
+      kk.fillStyle = sh; kk.beginPath(); kk.ellipse(PX, PY + R * 1.06, R * 0.72, R * 0.38, 0, 0, TAU); kk.fill();    // あごの下の影（左右対称）
+      kk.fillStyle = lit; kk.beginPath(); kk.arc(PX, PY, R, 0, TAU); kk.fill();
+    });
+    plan(k, [[0, a]]);
+    hud(k, '0° · ↑45°');
   });
-  plan(k, [[0, a]]);
-  hud(k, '0° · ↑45°');
-});

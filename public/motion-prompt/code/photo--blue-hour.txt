@@ -1,4 +1,7 @@
 // Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
+// Site photo subject: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Character: /motion-prompt/characters/young-man-six-views.webp (owner-supplied; separate from code MIT).
+// The site uses this character with the selected photo look; original geometry specifications describe the source pictogram.
 // Motion Prompt — Blue hour · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#photo--blue-hour
 //
 // Blue hour / ブルーアワー
@@ -22,13 +25,13 @@
 
 
 // ブルーアワー: 日が沈んだ後、空が深い青になり、窓と街灯の暖かい光が灯る
-CELLS[7] = cell((k, u) => {
-  const a = env(u);
-  const p = pal(BASE, NIGHT, a);
-  stagePortrait(k, p, {
-    sun: [120, lerp(40, 190, P(a, 0, 0.7)), 18, 1 - P(a, 0.4, 0.8)],
-    after: D => { const k2 = D.k; k2.save(); k2.globalAlpha = 0.35 * a; D.circ(413, HZ - 53, 13, BASE.glow); k2.globalAlpha = 0.6 * a; D.circ(413, HZ - 53, 8, BASE.glow); k2.restore(); D.circ(413, HZ - 53, 4, p.bulb); }
+CELLS[7] = cell(7, (k, u) => {
+    const a = env(u);
+    const p = pal(BASE, NIGHT, a);
+    stagePortrait(k, p, {
+      sun: [120, lerp(40, 190, P(a, 0, 0.7)), 18, 1 - P(a, 0.4, 0.8)],
+      after: D => { const k2 = D.k; k2.save(); k2.globalAlpha = 0.35 * a; D.circ(413, HZ - 53, 13, BASE.glow); k2.globalAlpha = 0.6 * a; D.circ(413, HZ - 53, 8, BASE.glow); k2.restore(); D.circ(413, HZ - 53, 4, p.bulb); }
+    });
+    bust(k, PX, PY, PR, p.person);
+    hud(k, clock(lerp(720, 1115, a)));
   });
-  bust(k, PX, PY, PR, p.person);
-  hud(k, clock(lerp(720, 1115, a)));
-});
