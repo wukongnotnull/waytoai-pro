@@ -112,3 +112,7 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 | 实际重建导出工程 | 现有测试只检查package.json、源码/许可文本和文件标记 | 从导出文本还原临时工程并安装构建，共享模板代表项及特殊依赖路径分别覆盖 |
 
 来源计数、全量条目数和生成日志已按samples/目录计算，历史392项专项断言保留。后续优先完善参考工程持续自动重建检查，再将许可断言改为清单驱动。上述事项继续在 [GitHub #68](https://github.com/wukongnotnull/waytoai-pro/issues/68) 跟踪。
+
+## 每日云端整合
+
+GitHub Actions + Codex执行入口、权限分工、试跑/调度门禁及故障处理见 [云端运行指南](../../../docs/motion-cloud-automation.md)。云端每次读取本页与AGENTS最新规则；不依赖本机文件、浏览器会话或外部本地skill。首次完整云端试跑成功后才停用本机任务。

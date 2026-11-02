@@ -1,0 +1,157 @@
+name: Daily Motion Integration
+run-name: Daily Motion Integration ${{ github.run_id }}
+on:
+  schedule:
+    # Asia/Shanghai 08:00; GitHub may queue scheduled starts.
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: motion-daily
+  cancel-in-progress: false
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.MOTION_DAILY_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    outputs:
+      base: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check cloud credential is configured
+        env:
+          HAS_OPENAI_KEY: ${{ secrets.OPENAI_API_KEY != '' }}
+        run: test "$HAS_OPENAI_KEY" = true
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install fonttools==4.67.0 brotli==1.2.1
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Prepare pinned public source checkouts
+        run: node scripts/motion-automation/prepare-sources.mjs
+      - name: Integrate with Codex
+        uses: openai/codex-action@bdf19a4a223ec2549a3e2274a0cf61556bc07675 # v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          codex-version: 0.166.0
+          prompt-file: .github/codex/prompts/motion-daily.md
+          output-file: .audit/codex-summary.md
+          sandbox: workspace-write
+          safety-strategy: drop-sudo
+          codex-args: '["--config", "sandbox_workspace_write.network_access=true"]'
+      # No privileged commands after Codex; only collect its untrusted outputs.
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: motion-proposal
+          include-hidden-files: true
+          path: |
+            .audit/motion-daily.patch
+            .audit/daily-report.json
+            .audit/codex-summary.md
+          if-no-files-found: error
+          retention-days: 14
+  verify:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
+      digest: ${{ steps.patch.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.generate.outputs.base }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: motion-proposal
+          path: ${{ runner.temp }}/motion-proposal
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install fonttools==4.67.0 brotli==1.2.1
+      - name: Verify patch scope and actual additions
+        id: patch
+        run: node scripts/motion-automation/patch.mjs "$RUNNER_TEMP/motion-proposal"
+      - if: steps.patch.outputs.changed == 'true'
+        run: npm ci
+      - if: steps.patch.outputs.changed == 'true'
+        run: npx playwright install --with-deps chromium
+      - if: steps.patch.outputs.changed == 'true'
+        run: npm test
+      - if: steps.patch.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.PUBLIC_UMAMI_WEBSITE_ID }}
+        run: npm run test:i18n-dist
+      - if: steps.patch.outputs.changed == 'true'
+        run: node scripts/motion-automation/exports.mjs
+      - if: steps.patch.outputs.changed == 'true'
+        run: node scripts/motion-automation/browser.mjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: motion-verification
+          include-hidden-files: true
+          path: |
+            .audit/verification.json
+            .audit/screenshots
+          if-no-files-found: warn
+          retention-days: 14
+  publish:
+    needs: [generate, verify]
+    if: needs.verify.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.generate.outputs.base }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v7
+        with:
+          name: motion-proposal
+          path: ${{ runner.temp }}/motion-proposal
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Publish verified patch and await existing deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MOTION_BASE_SHA: ${{ needs.generate.outputs.base }}
+          MOTION_PATCH_DIGEST: ${{ needs.verify.outputs.digest }}
+        run: node scripts/motion-automation/publish.mjs "$RUNNER_TEMP/motion-proposal"
+  report:
+    if: always() && needs.generate.result != 'skipped'
+    needs: [generate, verify, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          GENERATE: ${{ needs.generate.result }}
+          VERIFY: ${{ needs.verify.result }}
+          PUBLISH: ${{ needs.publish.result }}
+          CHANGED: ${{ needs.verify.outputs.changed }}
+        with:
+          script: |
+            const url = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = `每日动效云端执行：生成 ${process.env.GENERATE}；独立验证 ${process.env.VERIFY}；发布/部署 ${process.env.PUBLISH}。新增变更：${process.env.CHANGED || '未知'}。\n\n报告、截图及日志：[查看运行](${url})。`;
+            await github.rest.issues.createComment({...context.repo, issue_number: 68, body});
