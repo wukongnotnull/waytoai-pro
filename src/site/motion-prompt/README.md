@@ -1,83 +1,101 @@
-# Motion Prompt 本站适配
+# Motion Prompt 当前实施指南
 
-## 外部 UI 组件首批九项（2026-11-02）
+本文是本站 `/motion-prompt` 的当前实施入口。长期收录与质量规则见 [AGENTS.md](../../../AGENTS.md)；下述路径、字段、渲染方式和命令描述当前实现，架构变更时同步更新。历史过程保留在 [spec](../../../docs/wukong-code-project/specs/2026-11-02-2124-motion-component-sources-design.md) 和 [实施计划](../../../docs/wukong-code-project/plans/2026-11-02-2124-motion-component-sources.md)，不从历史段落恢复已移除的交互。
 
-在原392项上追加9项，共401项：Velora Magnetic Button / Text Reveal / Aurora Background；Fluid Tabs / Dropdown / Slider；Libraries.dev Border Beam / Liquid Gooey / Metal FX。
+## 当前来源与目录
 
-- `scripts/vendor/motion-components/sources.json` 锁定三库SHA；`scripts/import-motion-components.mjs <velora checkout> <fluid checkout> <libraries checkout>` 验证SHA后导入公共源码。Fluid按registry依赖闭包导入并保留Inter可变字体，模块别名映射为各自命名空间。非自动更新。
-- `scripts/motion-components/` 是本站演示、真实参数、三语目录、预览宿主和隔离样式；`npm run build:motion-components` 构建三份经典IIFE脚本、本地字体/样式、九个预览HTML和完整多文件参考代码。生产构建自动运行此步骤；需要与现有字体脚本相同的Python fontTools/brotli环境。
-- `assets/components-catalog.js` 在adapter前追加条目；条目携带source、previewUrl、codeUrl、runtime、license、parameters与可重建示例。DOM适配器优先使用逐项previewUrl，仍兼容Lucian默认路径。九项按交付对象融入原分类，与原卡片混排；不提供来源筛选，URL中的source和pack参数自动清理，保留分类、搜索与锚点。
-- 所有预览运行于`allow-scripts`沙箱，未开放same-origin。Inter字体内嵌进缓存的预览CSS，避免不透明origin字体CORS问题；预览不依赖第三方CDN。详情`interactive=1`保留用户操作，卡片自动演示；沿用冻结时钟和按视口卸载。Metal FX在减少动态时使用普通按钮，无WebGL2时沿用上游fallback。
-- `public/motion-prompt/components/licenses/` 保留三库完整许可、Inter许可、Metal FX的Paper Design Apache/NOTICE和实际打包npm依赖许可。公共源码范围内的演示，无Pro预设、Studio导出或ML模型。
-- 复制代码是命名文件组成的可重建Vite项目，包括源码、CSS、参数、依赖、别名配置与许可；复制提示词沿用当前路由语言，列出对应示例函数及版本、来源和本地参考URL。
-- 验证：`npx vitest run src/site/motion-prompt`、`npm test`、`npm run build`、`node scripts/assert-i18n-dist.mjs`。详情翻译新增后运行`python3 scripts/build-motion-detail-fonts.py`。浏览器检查全部九项、三语、移动端、分类搜索组合、旧来源参数清理、复制、暂停/减少动态、原Canvas和Lucian详情。
+当前基线为原 Motion Prompt 192项、Lucian 200项和外部组件9项，共401项；这些数量是版本快照，不是未来收录上限。
 
-上游：https://github.com/showheyohtaki/motion-prompt
+| 来源 | 锁定版本 | 本地完整许可 |
+| --- | --- | --- |
+| [showheyohtaki/motion-prompt](https://github.com/showheyohtaki/motion-prompt) | `7819d3879eb7d5a1475c11c001bedffb5cab64af` | `public/motion-prompt/LICENSE.txt`（MIT，©2026 Shohei Ohtaki） |
+| [Seokwoooo/lucian-uxui-prompt](https://github.com/Seokwoooo/lucian-uxui-prompt) | `7e339faa1cc5e87496cb7ce556a5b22aadbe76f8` | `public/motion-prompt/lucian/LICENSE.txt`（MIT，©2026 Seokwoooo） |
+| Velora、Fluid、Libraries.dev | `scripts/motion-components/input-lock.json`（权威输入锁）；vendor下 `sources.json` 为兼容构建的生成清单 | `public/motion-prompt/components/licenses/` |
 
-固定版本：`7819d3879eb7d5a1475c11c001bedffb5cab64af`（MIT，© 2026 Shohei Ohtaki）。完整许可证：`public/motion-prompt/LICENSE.txt`。
+Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interface 001–200。外部9项为Velora Magnetic Button / Text Reveal / Aurora Background、Fluid Tabs / Dropdown / Slider、Libraries.dev Border Beam / Liquid Gooey / Metal FX。Libraries仅使用公共源码及自建演示，未引入Pro预设、Studio导出或ML模型。
 
-- `template.js`、`public/motion-prompt/assets/site.js` 基于上游，调整了本站导航、文字与路径；保留搜索、筛选、详情、单项复制与键盘逻辑。
-- `catalog.js`、`runtime.js`、`packs/*/pack.js` 与 `api/v1` 从该版本复制；无远程运行时资源。
-- `messages.js` 是本站三语界面文案。`adapter.js` 为目录增加本站 locale 别名并生成本地引用的提示词；原始技术规格保持英文。
-- 页面由本站 registry/ProductLayout 渲染。不会使用上游本机 agent callback；通过复制提示词交给 AI。
+`public/motion-prompt/` 是本页静态资源根目录，以下 `assets/` 路径均相对此目录；普通JS主图库由Astro registry/ProductLayout渲染，不调用上游本机agent callback。
 
-升级时对照上游 `index.html` 和 `assets/site.js`，保留本地路径、语言和禁用 callback 的改动。运行目录覆盖测试、全套测试与构建；浏览器复查详情、单项提示词和代码复制。
+## 导入与生成入口
 
-按用户浏览器标注，卡片选择按钮、详情选择按钮和底部已选栏已移除，浏览器中的旧选择记录不再读取。
+| 入口 | 当前职责 |
+| --- | --- |
+| `scripts/import-motion-components.mjs <velora checkout> <fluid checkout> <libraries checkout>` | 按 `input-lock.json` 校验三个checkout的HEAD及干净状态，从原始Git对象创建临时快照，再导入公共源码、Fluid registry依赖闭包及Inter字体；将 `@/` 别名改为来源命名空间 |
+| `scripts/vendor/motion-components/` | 已导入源码、字体、许可和兼容输出 `sources.json`（repo/ref）；权威输入锁位于 `scripts/motion-components/input-lock.json`，记录版本、快照范围和Inter许可来源/摘要 |
+| `scripts/motion-components/catalog.mjs`、`settings.mjs`、各来源TSX | 三语目录、分类、真实参数和本站演示；共享宿主 `mount.tsx`、`frame.js` 以及隔离样式 |
+| `scripts/build-motion-components.mjs` / `npm run build:motion-components` | 从本地输入生成IIFE bundle、预览HTML、CSS/字体、目录、许可及多文件参考代码；`theme.css`也是生成文件 |
+| `scripts/import-lucian-motion.mjs <checkout>` | 按锁定版本生成Lucian目录、200个预览、MIT参考代码及播放器 |
+| `scripts/build-motion-named-code.mjs` | 原集合命名参考代码；重新导入Lucian后执行，更新 `public/motion-prompt/code/` |
 
+当前外部组件导入器和生成器专用于三个来源，增加来源或条目需要审查导入、依赖、许可、主题、计数和生成代码，不是只添加目录数据。具体缺口见文末待办。
 
-## Lucian Animation 集合
+更新流程：先按规则评估候选和重复效果，记录spec及失败测试；核实并更新输入锁和必要导入逻辑，使用干净的专用checkout导入，再重新生成产物并执行分层验证。升级原Motion Prompt时还需对照上游 `index.html` 和 `assets/site.js`，保留本站路径、语言及禁用callback的适配。
 
-另整合 https://github.com/Seokwoooo/lucian-uxui-prompt 固定版本 `7e339faa1cc5e87496cb7ce556a5b22aadbe76f8` 的 Animation 201–400（200 项）。本站编号 L201–L400，与原有 001–192 共存；未导入 Interface 001–200。
+### 输入校验（已实现）
 
-- `scripts/import-lucian-motion.mjs <上游检出目录>` 生成本地目录、200 个预览、带 MIT 署名的代码（包含共用 tokens）及播放器。导入器拒绝未经更新版本锁定的上游提交。
-- `src/site/motion-prompt/lucian-labels.js` 保存简繁中文标题，纳入本站 CJK 字体子集；分类三语，示例内部和详细说明保留上游英文。
-- `scripts/data/lucian-frame-host.js` 和 `.css` 为单条预览宿主；播放器的指针、拖拽、键盘、滚动及自动演示逻辑直接适配上游 `src/gallery/gallery.js`。生成文件在 `public/motion-prompt/lucian/`，许可证位于该目录 `LICENSE.txt`。
-- `clock.js` 为本站暂停时钟，统一冻结 JS RAF/定时器和 CSS 动画；`assets/lucian.js` 按视口挂载沙箱 iframe，隐藏、筛选或打开详情时卸载卡片预览，避免同时运行 200 份脚本。
-- 合并目录脚本 `assets/lucian-catalog.js` 在原 catalog 后、adapter 前加载。详情、搜索与复制复用现有工作流，提示词和代码 URL 均指向本站资源。
+设计与验证过程见 [输入锁定spec](../../../docs/wukong-code-project/specs/2026-11-02-1650-motion-input-lock-design.md) 和 [实施计划](../../../docs/wukong-code-project/plans/2026-11-02-1650-motion-input-lock.md)。
 
-更新后运行 `npm run fonts:subset`、`npm test`、`npm run build`、`node scripts/assert-i18n-dist.mjs`，并复查桌面/手机、播放暂停、原 Canvas 与 Lucian DOM 详情。
+- `input-lock.json`记录三库repo/ref及快照路径；`input-lock.mjs`在任何vendor写入前校验全部来源和独立本地输入。拒绝错误HEAD、修改/暂存/删除及未跟踪文件；不会自动清理checkout，无关未跟踪文件也须自行处理。
+- 实际导入从锁定提交的原始Git tree/blob对象建立临时快照，不读取工作区源码，不应用archive属性、工作区过滤或本地Git replacement。即使assume-unchanged隐藏了本地修改，也不会导入那份修改。快照中缺少锁定路径或含不支持的链接/子模块时失败；结束或抛错后清理临时快照。
+- Inter许可锁定官方提交 `3ac1bd32a473ea60d40d8f444820247e96dd7e70`，本地 `fluid/Inter-LICENSE.txt` 的SHA-256必须匹配锁文件。导入不再联网请求master；许可缺失或被修改时，在写入vendor前失败。恢复时按锁定URL取回并核对摘要，不应只修改摘要以接受未经核实的文本。
+- 输入锁升级后同步审查路径及许可来源。源字体字节由Fluid的锁定提交约束；npm构建依赖沿用 `package-lock.json`。导出参考工程的依赖锁定不属于本次校验范围。
+- 专项回归命令：`npx vitest run scripts/motion-components/input-lock.test.js`。测试使用临时真实Git仓库，不依赖开发者的checkout。
 
-展示页现以动效名称展示和引用：adapter 为条目生成 pack--slug 锚点，`scripts/build-motion-named-code.mjs` 生成命名的参考代码链接。重新导入 Lucian 后执行此脚本更新 `public/motion-prompt/code/`；上游内部 ID 保留用于绘图与旧链接解析。
+## 分类、筛选与兼容
 
-## Object/scenario taxonomy
+- `assets/taxonomy-data.js` 维护原集合的分类与技法/触发元数据；外部组件分类在 `scripts/motion-components/catalog.mjs`。每项一条合法路径，当前最多三级；`pack`、`no`、`ref`、`codeUrl`属于来源/渲染契约，不通过重命名pack改分类。
+- 按主要交付对象或完整功能用途分类。通用运动原则归图形/运动基础，真实字段表归数据/数据表；卡片演示外壳不决定组件归属。当前Slider归表单/选择与数值，Border Beam归图形/形状线条粒子，Gooey归导航/菜单，Metal FX归按钮。
+- 当前仅分类和搜索参与过滤，无来源、技法或触发筛选面板。技法、触发元数据继续供搜索与详情使用；不把预览宿主的自动演示误记为组件触发行为。词表当前含42种技法和8种触发方式，可搜索别名。
+- URL用 `category=text/headlines&q=...`；刷新和历史导航恢复分类/搜索，父分类包含后代。旧 `source`、`pack`、`motion`、`trigger` 参数忽略并清理，保留其他参数及详情hash。兄弟条目按英文名A–Z排列，详情导航沿用此顺序。
+- adapter生成 `pack--slug` 深链，内部ID保留旧数字链接解析。卡片选择按钮、详情选择按钮和底部已选栏已移除，不读取旧选择记录。
 
-`public/motion-prompt/assets/taxonomy-data.js` is the reviewed source of truth for all 392 cards. Each internal source ID joins exactly one category path (maximum three levels), plus independent technique and trigger arrays. Empty arrays are valid: static photographic styles do not imply motion or interaction. The original `pack`, `no`, `ref` and `codeUrl` remain source/renderer contracts, never category identifiers.
+## 渲染与视觉边界
 
-Classify by the principal delivered object or complete feature purpose, not by the demo shell, source collection, trigger or incidental movement. Generic movement principles belong under Graphics → Motion fundamentals. Real field/value tables belong under Data → Data tables. Techniques describe the dominant recognizable movement. Triggers describe actual sample behavior, excluding the gallery demo engine's simulated actions; keyboard equivalents of click do not imply text input.
+- 原集合使用Canvas，Lucian和外部组件使用DOM iframe。`assets/playback.js`负责动画请求合并、隐藏页取消和后台恢复时间；`assets/site.js`负责图库/详情状态、可见性、绘制、加载及历史导航，`syncPreviews()`统一同步两类预览。
+- `assets/lucian.js`负责iframe挂载和播放消息，优先使用条目 `previewUrl`，兼容Lucian默认路径。隐藏、筛除或打开详情时卸载相应卡片预览；DOM视图不维持无用的父Canvas循环。资源/字体就绪、详情resize须使暂停画面重绘。
+- DOM预览使用 `sandbox="allow-scripts"`，没有same-origin权限。当前外部React组件打包为经典IIFE，Inter字体内嵌到预览CSS，解决不透明origin加载问题。预览资源本地托管，详情 `interactive=1`允许真实操作，卡片可自动演示，沿用 `lucian/clock.js` 冻结时钟和减少动态消息。
+- Metal FX减少动态时显示普通按钮，无WebGL2时使用上游fallback。其他组件按真实能力提供交互或观看参考，静态风格不要求等待播放。
+- 唯一图库skin是 `src/styles/ds/skins/motion-prompt-landing.css`：使用站点token和页面作用域，不导入上游reset。预览保持16:9直角，控件和弹窗用站点圆角token。语言由本地化路由和共享页头管理，无第二套localStorage语言/主题状态。
 
-The controlled vocabulary contains 42 techniques in six groups and eight triggers. Synonyms are searchable aliases. Within a facet, selections use OR; category, search and the two facets use AND. Parent paths include descendants. Selecting a parent clears its descendants while preserving search. Source filters have been removed. Siblings sort by English name A–Z, including detail navigation.
+## 目录、复制与来源展示
 
-Readable filter state uses `category=text/headlines`, `motion=bounce,fade`, `trigger=click` and `q=...`. Refresh and history navigation restore all filters. Previous `pack` and `source` parameters are ignored and removed; existing name hashes, legacy numeric hashes and dedicated code URLs remain compatible. Do not rename rendering packs when editing the taxonomy.
+`assets/catalog.js`、`lucian-catalog.js`、`components-catalog.js` 在 `adapter.js` 之前加载；适配器提供本地语言别名、命名代码URL、指南和提示词。外部组件条目含 `source`、`previewUrl`、`codeUrl`、`runtime`、`parameters`、`license` 及对应演示。
 
-### Simplified filtering
+全部条目通过独立 `provenance` 提供来源仓库、锁定版本URL、许可说明和本地全文链接；`site.js`将其放在 `#d-body` 最后一个元素 `#d-source`，位于说明和复制区域之后。`source`仍控制新增组件专用提示词，不能给旧条目补同名字段而改变其提示词分支。
 
-The technique/trigger checkbox panel was removed at the user's request. Only category and search filter results. Legacy source/pack parameters are ignored and removed. Old `motion` / `trigger` parameters are ignored and removed; taxonomy annotation metadata remains available to search and details. This supersedes the earlier facet interaction description above.
+外部组件复制代码由命名文件组成，目标是还原Vite工程，包含源码、CSS、实际参数、依赖、别名配置和许可；安装及运行方式在导出文本中。当前自动测试检查文本/文件契约，尚未自动还原工程验证，见待办。提示词采用当前路由语言，给出对应函数、参数、安装依赖、版本和本地预览/代码链接；不将iframe作为产品集成方案。
 
-## Rendering and visual ownership
+许可产物保留来源全文、Inter许可及实际打包npm依赖许可；Metal FX同时含Paper Design shader的Apache全文与NOTICE。`react-remove-scroll-bar`缺失的npm包许可由vendor下带来源记录的固定版本许可补齐，不依赖运行时联网。
 
-- `assets/playback.js` owns the animation request lifecycle, independently of the DOM. It coalesces invalidations, cancels hidden-page work and resets elapsed time after idle/background periods.
-- `assets/site.js` owns gallery/detail state, visibility, drawing, resource loading and history. `syncPreviews()` synchronizes both Canvas scheduling and sandboxed DOM previews. Canvas animation continues only for visible, unfiltered, ready samples; resource/font readiness and detail resizing explicitly invalidate paused drawings.
-- `assets/lucian.js` remains responsible for iframe mounting and playback messages. DOM-only views do not keep the parent Canvas loop running.
-- `src/styles/ds/skins/motion-prompt-landing.css` is the only gallery skin. It uses the site's design tokens, contains page-scoped selectors and does not import vendor resets. Keep preview frames at 16:9 with square corners; use site corner tokens only for controls and the detail dialog. Do not add upstream CSS as an override layer.
-- Language is owned by the localized route and shared product header; the controller does not maintain a second local-storage language/theme state.
+## 本地化、字体与详情结构
 
-Run `npx vitest run src/site/motion-prompt` for drawing, localization, catalog, navigation and scheduling regressions; then `npm test`, `npm run build` and `node scripts/assert-i18n-dist.mjs`. Visually inspect desktop/mobile, a Canvas detail, a DOM detail, playback and sticky navigation after changing the skin.
+- `detail-translations.json`保存详情翻译，条目内 `source` 是英文内容指纹，供测试识别上游变化；它与运行时组件的 `source` 字段用途不同。英文原始数据和源码保留，详情说明与复制提示词采用路由语言，不调用在线翻译。
+- `detail-guides.json`保存精编指南（当前简中L373），其他条目复用单列阅读结构；`detail-guide-ui.json`提供分语言章节与提示。指南按summary/use/ask/spec及已审标签生成，不将Canvas观看参考描述为可操作组件，不为没有多方案的条目增加选型表。
+- `build-landing.js`只注入当前语言内容；详情正文680px、16:9预览、同排复制按钮。中文内容变化后运行 `python3 scripts/build-motion-detail-fonts.py`，检查补充字体各字重覆盖；共享CJK内容变化时按需运行 `npm run fonts:subset`。补充字体只写页面自有字体，不修改共享字库。
+- DOM定位保留已有运行时id。页头仅本页通过 `idPrefix: 'mp'`标识；`group-{slug}`、`tiles-{slug}`、`card-{ref}`、`preview-{ref}`、`title-{ref}`跨语言稳定，卡片保持单一整卡链接及Tab停靠点。
+- `d-preview`更新名称和data-preview；Canvas用img语义，DOM用group保留交互。指南id为 `guide-{ref}-{key}`，保留标题关联。不为定位增加包裹层、toolbar或整表live region；涉及Codex Annotate命中时在实际选取界面验证。
 
-## Localized detail content
+## 验证步骤与环境
 
-`detail-guides.json` 保存按条目精编的内容（简体中文 L373），其余392项三语言详情复用样板的单列阅读结构。`detail-guide-ui.json` 保存分语言章节及体验/检查提示；site 基于各条目 summary/use/ask/spec 及已审触发标签构造章节，不把 Canvas 观看参考说成可操作预览，静态风格不要求等待播放。没有多方案的条目不添加选型表格。原始完整提示词及资源授权保持，精编条目可覆盖。所有详情使用680px正文、16:9预览和同排复制按钮。构建仅注入当前语言；修改内容后运行 `python3 scripts/build-motion-detail-fonts.py` 检查补充字体覆盖。
+按改动范围分层验证；以下为当前命令，不表示本次文档整理已重新运行应用测试。
 
-`detail-translations.json` stores static Simplified/Traditional descriptions and specifications for all 392 entries. The `source` field fingerprints the English name/meaning/ask/summary/spec/use; tests fail when upstream copy changes without a corresponding translation update. English vendor data and executable reference code remain intact. `build-landing.js` injects only the current route's translations; `adapter.js` applies them before locale fallback and generates prompts with localized labels and specifications. No translation service is called at runtime.
+1. 修改/生成后运行 `npx vitest run src/site/motion-prompt`，覆盖目录、分类、本地化、导航、调度、来源展示和复制契约。
+2. 运行 `npm test`。资源紧张时改为 `npx vitest run --maxWorkers=2` 加 `npm run test:blockhoops`，两步合起来覆盖全套测试；与生产构建串行，避免争用资源导致超时。
+3. 运行 `npm run build`，然后 `node scripts/assert-i18n-dist.mjs`，检查退出码与失败数。构建自动执行组件生成；`prebuild`还包含Qnoto下载同步，依赖gh CLI/API。组件生成需要Python fontTools/brotli和已安装的npm依赖，外部环境故障需分别记录归因。
+4. 浏览器逐项检查新增/升级效果及适用的三语、桌面/手机、键盘、复制、暂停、减少动态、离屏与失败回退；抽查旧Canvas/DOM代表项。共享分类、渲染、复制或署名变化时扩大回归，检查URL恢复和详情末尾署名，保存截图。
+5. 新增或修改导出模板按AGENTS要求实际还原、安装并构建参考工程；当前没有自动命令，不能以已有文本测试通过替代此项验证。记录代表项及特殊依赖覆盖情况。
+6. 检查完整变更/暂存区，包含新增文件；区分本站代码格式问题与保留上游文本中的空白。同步spec、验证记录和对应issue，按授权提交交付。
 
-After editing translations, run `python3 scripts/build-motion-detail-fonts.py` (fonttools/brotli, as used by `fonts:subset`). It writes only page-owned supplemental Noto Sans faces and their unicode ranges under `public/motion-prompt/fonts/`; shared site fonts are unchanged. Run the detail i18n tests to check field coverage, source fingerprints, numeric/function preservation, English originals and Chinese glyph coverage at each shipped weight. Then run all gallery tests, the full suite, build, i18n artifact assertions and a browser check of both renderers in all three languages.
+## 已知实现缺口与后续待办
 
-This supersedes the earlier note that detailed specifications/descriptions are displayed in English: English is preserved as source/reference, while the detail UI and copied prompts use the selected language.
+以下缺口尚未实现；已完成的输入锁定与Git对象导入校验见前文。长期规则的要求不等于当前全部已有的能力。
 
-## HTML 定位与语义
+| 待办 | 当前证据 | 后续验收方向 |
+| --- | --- | --- |
+| 全量契约按清单计算数量 | `component-sources.test.js`写死401、9、每库3；生成器pack计数固定3，日志固定nine/three | 总量及每来源数量由清单导出，历史集合专项断言单独保留 |
+| 许可和来源测试支持实际类型 | 全量provenance测试强制MIT文本、GitHub URL及40位SHA | 按真实来源版本及许可清单验证，支持合法非MIT来源；未知或不兼容时拒绝收录 |
+| 解耦三库导入与生成 | importer固定三个位置参数、SHA和组件集，builder固定主题、许可、别名和依赖分支 | 按来源配置扩展，新增条目无需复制整段来源专用逻辑；不破坏已有产物 |
+| 补齐可追溯清单 | 输入锁已有repo/ref、快照范围及Inter许可来源/摘要；逐项实际导入文件、版权和依赖许可仍散落于脚本和产物 | 关联记录覆盖逐项导入范围、适配、版权与第三方许可 |
+| 实际重建导出工程 | 现有测试只检查package.json、源码/许可文本和文件标记 | 从导出文本还原临时工程并安装构建，共享模板代表项及特殊依赖路径分别覆盖 |
 
-Motion Prompt 的页面区域使用稳定id；现有运行时id不可为统一前缀而重命名。顶栏/语言组件仅在本页通过可选 `idPrefix: 'mp'` 开启标识。分组 `group-{slug}`、列表 `tiles-{slug}` 和卡片 `card-{ref}`/预览 `preview-{ref}`/标题 `title-{ref}` 在语言切换后保持一致。卡片仍只有一个整卡链接和一个Tab停靠点。详情 `d-preview` 以当前条目更新名称与data-preview；Canvas使用img，DOM使用group以保留内部交互。指南段使用 `guide-{ref}-{key}`，现有标题id继续用于关联。不要为定位而添加包裹层、toolbar角色或整表live region；Codex Annotate实际命中行为需要在其选取界面验证。
-
-2026-11-02 分类修订：Slider → 输入与表单/选择与数值；Border Beam → 图形与装饰/形状、线条与粒子；Liquid Gooey → 导航与定位/菜单与入口；Metal FX → 按钮与操作/按钮与操作反馈。其余五项原归类保留，无新增分类。来源与许可证继续显示在详情末尾。
-
-2026-11-02 署名补齐：原192项Motion Prompt及200项Lucian此前缺少详情末尾署名，现与新增9项统一通过adapter的`provenance`字段提供来源和本地完整许可证链接，来源锁定为本文记录的上游提交。`source`字段仍仅供新增组件的专用提示词使用。覆盖401项数据与三语弹窗中的各来源渲染。
+后续优先完善参考工程持续自动重建检查，再将数量及许可断言改为清单驱动。上述事项继续在 [GitHub #68](https://github.com/wukongnotnull/waytoai-pro/issues/68) 跟踪。

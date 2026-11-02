@@ -1,0 +1,26 @@
+{
+  "sources": {
+    "velora": {
+      "repo": "ColorlibHQ/velora-ui",
+      "ref": "a07bcc129b45eeed3fc070357a6a74b876d96159",
+      "paths": ["LICENSE", "registry.json", "src/components/velora/magnetic-button.tsx", "src/components/velora/text-reveal.tsx", "src/components/velora/aurora-background.tsx", "src/lib/utils.ts"]
+    },
+    "fluid": {
+      "repo": "mickadesign/fluid-functionalism",
+      "ref": "200b4534f18ab8ac25c8f623f552a2e6f1284646",
+      "paths": ["LICENSE", "registry.json", "registry", "public/fonts/InterVariable.ttf"]
+    },
+    "libraries": {
+      "repo": "Jakubantalik/Libraries.dev",
+      "ref": "bad63221ebafa08d830586aa1721ecbd4ea02fcb",
+      "paths": ["LICENSE", "packages/border-beam", "packages/liquid-gooey", "packages/metal-fx"]
+    }
+  },
+  "files": {
+    "interLicense": {
+      "path": "scripts/vendor/motion-components/fluid/Inter-LICENSE.txt",
+      "sourceUrl": "https://github.com/rsms/inter/blob/3ac1bd32a473ea60d40d8f444820247e96dd7e70/LICENSE.txt",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+    }
+  }
+}
