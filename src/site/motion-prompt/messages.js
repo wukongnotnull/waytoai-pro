@@ -1,6 +1,6 @@
 export const messages = {
   "zh-CN": {
-    "webMotion": "网页动效",
+    "webMotion": "lucian-uxui-prompt",
     "creditsThanks": "感谢",
     "title": "Motion Prompt 动态灵感库 | AI之道",
     "skip": "跳到动态示例",
@@ -41,7 +41,7 @@ export const messages = {
     "size": "{w}×{h} px · {c} 秒循环"
   },
   "zh-TW": {
-    "webMotion": "網頁動效",
+    "webMotion": "lucian-uxui-prompt",
     "creditsThanks": "感謝",
     "title": "Motion Prompt 動態靈感庫 | AI之道",
     "skip": "跳到動態範例",
@@ -82,7 +82,7 @@ export const messages = {
     "size": "{w}×{h} px · {c} 秒循環"
   },
   "en": {
-    "webMotion": "Web Motion",
+    "webMotion": "lucian-uxui-prompt",
     "creditsThanks": "Thanks to",
     "title": "Motion Prompt — AI Motion Library | WayToAI",
     "skip": "Skip to the gallery",

@@ -43,8 +43,10 @@ export default `
 <footer class="foot">
   <div class="wrap foot-in">
     <span data-t="creditsThanks">感谢</span>
-    <a href="https://github.com/showheyohtaki/motion-prompt" rel="noopener">Motion Prompt</a>
-    <a href="https://github.com/Seokwoooo/lucian-uxui-prompt" rel="noopener" data-t="webMotion">网页动效</a>
+    <div class="foot-links">
+      <a href="https://github.com/showheyohtaki/motion-prompt" rel="noopener">motion-prompt<span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Seokwoooo/lucian-uxui-prompt" rel="noopener"><span data-t="webMotion">lucian-uxui-prompt</span><span aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </footer>
 
