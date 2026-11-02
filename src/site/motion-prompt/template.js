@@ -66,14 +66,16 @@ export default `
     </div>
   </div>
   <div class="d-body">
-    <div class="d-stage"><canvas id="d-canvas" aria-hidden="true"></canvas></div>
     <div class="d-head">
       <h2 id="d-name" tabindex="-1"></h2>
       <p class="d-sub" id="d-sub"></p>
       <p class="d-meaning" id="d-meaning"></p>
       <p class="d-summary" id="d-summary"></p>
     </div>
+    <div class="d-stage"><canvas id="d-canvas" aria-hidden="true"></canvas></div>
     <div class="d-main">
+      <div id="d-guide" hidden></div>
+      <div id="d-standard">
       <h3 id="d-ask-h" data-t="dAsk">AIへの頼み方の例</h3>
       <p class="d-ask" id="d-ask"></p>
       <h3 data-t="dSpec">動きの仕様</h3>
@@ -81,16 +83,16 @@ export default `
       <h3 data-t="dUse">使いどころ</h3>
       <p id="d-use"></p>
       <ul class="d-tags" id="d-tags" aria-label="タグ" data-t-attr="aria-label:tagsLabel"></ul>
+      </div>
     </div>
     <div class="d-side">
-      <button type="button" class="btn btn-main" id="d-copy-prompt" data-t="copyPrompt">プロンプトをコピー</button>
-      <button type="button" class="btn" id="d-copy-code" data-t="copyCode">コードをコピー</button>
+      <h3 id="d-prompt-heading" hidden></h3>
+      <p id="d-prompt-note" hidden></p>
+      <div class="d-copy-actions">
+        <button type="button" class="btn btn-main" id="d-copy-prompt" data-t="copyPrompt">プロンプトをコピー</button>
+        <button type="button" class="btn btn-outline-light" id="d-copy-code" data-t="copyCode">コードをコピー</button>
+      </div>
       <pre class="d-prompt" id="d-prompt" tabindex="0" aria-label="コピーされるプロンプト" data-t-attr="aria-label:promptLabel"></pre>
-      <details class="d-code">
-        <summary data-t="showCode">コードを見る</summary>
-        <pre id="d-code" tabindex="0"></pre>
-      </details>
-      <p class="d-links"><a id="d-kit" href="#"></a><a id="d-txt" href="#"></a></p>
       <p class="sr" id="d-live" role="status" aria-live="polite"></p>
     </div>
   </div>

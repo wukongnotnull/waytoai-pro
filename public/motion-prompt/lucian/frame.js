@@ -33,7 +33,7 @@
     var sw = stage.clientWidth, sh = stage.clientHeight;
     var pad = Math.min(sw, sh) * (padRatio == null ? 0.09 : padRatio);
     var k = Math.min(maxK, (sw - pad * 2) / w, (sh - pad * 2) / h);
-    k = Math.max(0.2, k);
+    k = Math.max(0, k);
     fit.dataset.k = k.toFixed(3);
     fit.style.transform = 'translate(-50%,-50%) scale(' + k.toFixed(4) + ')';
   }

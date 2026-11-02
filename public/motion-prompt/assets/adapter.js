@@ -8,6 +8,8 @@
   var catalog = window.MP_CATALOG;
   var detailNode = document.getElementById && document.getElementById('mp-detail-messages');
   var details = detailNode ? JSON.parse(detailNode.textContent) : {};
+  var guideNode = document.getElementById && document.getElementById('mp-detail-guides');
+  var guides = guideNode ? JSON.parse(guideNode.textContent) : {};
   catalog.packs.forEach(function (pack) {
     pack.title[locale] = pack.title[locale] || pack.title[key] || pack.title.en;
     pack.categories.forEach(function (category) { category[locale] = category[locale] || category[key] || category.en; });
@@ -37,6 +39,7 @@
     element.group = groupForPack[element.pack];
     element.ref = element.pack + '--' + element.slug;
     element.codeUrl = '/motion-prompt/code/' + element.ref + '.txt';
+    element.guide = guides[element.id];
     ['name', 'meaning', 'ask', 'summary', 'spec', 'use'].forEach(function (field) {
       if (details[element.id] && details[element.id][field]) element[field][locale] = details[element.id][field];
       if (element[field]) element[field][locale] = element[field][locale] || element[field][key] || element[field].en;
@@ -52,6 +55,7 @@
     var labels = promptLabels[lang] || promptLabels.en;
     var base = location.origin + '/motion-prompt/';
     var demo = location.origin + location.pathname + '#' + element.ref;
+    if (element.guide) return [element.guide.prompt, '', labels.demo + demo, labels.working + location.origin + element.codeUrl, 'MIT © 2026 Seokwoooo'].join('\n');
     var spec = element.spec[lang] || element.spec.en;
     var lines = [labels.please + element.name[lang] + (lang === 'en' ? '' : ' (' + element.name.en + ')') + ' — Motion Prompt', packTitle];
     // DOM descriptions may also be their full specification; copy that prose once.

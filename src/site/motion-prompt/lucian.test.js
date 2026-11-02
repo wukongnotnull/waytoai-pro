@@ -4,6 +4,17 @@ import vm from 'node:vm'
 const root = new URL('../../../public/motion-prompt/', import.meta.url)
 const read = p => readFileSync(new URL(p, root), 'utf8')
 describe('Lucian Animation integration', () => {
+  it('contains oversized demos in a 16:9 viewport without a minimum-scale crop', () => {
+    const source = read('lucian/frame.js').match(/  function fitTo\([\s\S]*?(?=  var fitTile)/)[0]
+    const fitTo = vm.runInNewContext(`var refit = null; ${source}; fitTo`)
+    const stage = { clientWidth: 320, clientHeight: 180 }
+    const fit = { offsetWidth: 4000, offsetHeight: 3000, classList: { contains: () => false }, dataset: {}, style: {} }
+    fitTo(stage, fit, 1.3)
+    const scale = Number(fit.style.transform.match(/scale\(([^)]+)\)/)[1])
+    expect(scale * fit.offsetWidth).toBeLessThanOrEqual(stage.clientWidth)
+    expect(scale * fit.offsetHeight).toBeLessThanOrEqual(stage.clientHeight)
+    expect(fit.style.transform).toContain('translate(-50%,-50%)')
+  })
   it('vendors exactly the animation collection with unique IDs, previews and licensed code', () => {
     const catalog = JSON.parse(read('lucian/catalog.json'))
     expect(catalog.elements).toHaveLength(200)
@@ -91,24 +102,49 @@ it('filters both libraries and loads only visible DOM previews, with local detai
   w.dispatchEvent(new w.HashChangeEvent('hashchange'))
   await new Promise(resolve=>setTimeout(resolve,0))
   expect(d.querySelector('#detail iframe').src).toContain('/lucian/previews/201.html')
-  expect(d.querySelector('#d-code').textContent).toContain('MIT License (c) 2026 Seokwoooo')
+  expect(d.querySelector('#d-code')).toBeNull()
+  expect(d.querySelector('.d-copy-actions').contains(d.querySelector('#d-copy-prompt'))).toBe(true)
+  expect(d.querySelector('.d-copy-actions').contains(d.querySelector('#d-copy-code'))).toBe(true)
   d.querySelector('#d-copy-code').click()
   await new Promise(resolve=>setTimeout(resolve,0))
   expect(copied).toContain('--ux-accent')
+  expect(copied).toContain('MIT License (c) 2026 Seokwoooo')
   expect(copied).toContain('Auto-sort new inquiries')
-  expect(d.querySelector('#d-txt').href).toContain('/code/web-motion--automation-flow.txt')
+  expect(d.querySelector('.d-links')).toBeNull()
   expect(d.querySelector('#d-id')).toBeNull()
   expect(w.location.hash).toBe('#web-motion--automation-flow')
   expect(d.title).not.toMatch(/#L?\d+/)
   expect(d.querySelector('#d-prompt').textContent).not.toMatch(/#L?\d+|lucian/i)
   expect(Array.from(d.querySelectorAll('.foot a')).map(a => a.textContent.replace('↗', '').trim())).toEqual(['motion-prompt', 'lucian-uxui-prompt'])
   expect(d.querySelector('#q').placeholder).not.toContain('编号')
+  w.location.hash='web-motion--underline-styles'; w.dispatchEvent(new w.HashChangeEvent('hashchange'))
+  await new Promise(resolve=>setTimeout(resolve,0))
+  expect(d.querySelector('#detail').classList.contains('has-guide')).toBe(true)
+  expect(d.querySelector('#d-standard').hidden).toBe(true)
+  expect(d.querySelectorAll('#d-guide tbody tr')).toHaveLength(5)
+  expect(d.querySelector('#d-guide').textContent).toContain('链接照常打开')
+  expect(d.querySelector('#d-guide').textContent).toContain('做好后试一试')
+  d.querySelector('#d-copy-prompt').click()
+  await new Promise(resolve=>setTimeout(resolve,0))
+  expect(copied).toBe(d.querySelector('#d-prompt').textContent)
+  expect(copied).toContain('仅采用波浪效果')
+  expect(copied).toContain('减少动态效果')
+  expect(copied).toContain('/motion-prompt/code/web-motion--underline-styles.txt')
+  expect(copied).toContain('MIT')
+  w.location.hash='web-motion--automation-flow'; w.dispatchEvent(new w.HashChangeEvent('hashchange'))
+  await new Promise(resolve=>setTimeout(resolve,0))
+  expect(d.querySelector('#detail').classList.contains('has-guide')).toBe(true)
+  expect(d.querySelector('#d-guide').hidden).toBe(false)
+  expect(d.querySelector('#d-standard').hidden).toBe(true)
+  expect(d.querySelectorAll('#d-guide tbody tr')).toHaveLength(0)
+  expect(d.querySelector('#d-guide').textContent).toContain('适合用在哪')
+  expect(d.querySelector('#d-guide details').textContent).toContain(w.MP_CATALOG.elements.find(e=>e.id==='L201').spec['zh-CN'][0])
   d.querySelectorAll('#packs .chip')[2].click(); q.value='Pop-in';q.dispatchEvent(new w.Event('input'))
   expect(d.querySelector('.tile-box:not([hidden]) .tile').dataset.id).toBe('001')
   w.location.hash='121'; w.dispatchEvent(new w.HashChangeEvent('hashchange'))
   await new Promise(resolve=>setTimeout(resolve,0))
   expect(d.querySelector('#d-where').textContent).toBe('图形与装饰 / 运动基础')
-  expect(d.querySelector('#d-kit').href).toContain('/kit/motion2.js')
+  expect(d.querySelector('#d-prompt').textContent).toContain('/kit/motion2.js')
   dom.window.close()
 })
 
@@ -174,3 +210,35 @@ it('restores category and search history without the removed facet panel',async(
   expect(visible()).toHaveLength(392);expect(w.location.search).toBe('')
   dom.window.close()
 },15000)
+
+it.each(['zh-CN', 'zh-TW', 'en'])('uses the shared reading layout for all 392 details in %s without leaking sample content', locale => {
+  const dom = new JSDOM(`<html lang="${locale}"><body>${renderMotionPromptBody(locale).html}</body></html>`, { url:'https://waytoai.cn/motion-prompt', runScripts:'outside-only', pretendToBeVisual:true })
+  const w = dom.window, d = w.document
+  w.matchMedia = () => ({ matches:false, addEventListener(){} })
+  w.requestAnimationFrame = () => 0
+  w.HTMLCanvasElement.prototype.getContext = () => ({})
+  w.IntersectionObserver = class { observe(){} disconnect(){} }
+  for (const f of ['runtime','catalog','lucian-catalog','adapter','taxonomy-data','taxonomy','lucian','playback','site']) w.eval(read(`assets/${f}.js`))
+  const ui = JSON.parse(d.querySelector('#mp-guide-ui').textContent)
+  for (const entry of w.MP_CATALOG.elements) {
+    w.location.hash = entry.ref
+    w.dispatchEvent(new w.HashChangeEvent('hashchange'))
+    expect(d.querySelector('#detail').classList.contains('has-guide'), entry.id).toBe(true)
+    expect(d.querySelector('#d-standard').hidden, entry.id).toBe(true)
+    expect(d.querySelector('#d-prompt').textContent, entry.id).toBe(w.MP_PROMPT(entry, d.querySelector('#d-where').textContent, locale))
+    if (entry.guide) continue
+    expect(d.querySelector('#d-meaning').textContent, entry.id).toBe(entry.summary[locale] || entry.meaning[locale])
+    expect(d.querySelector('#d-guide').textContent, entry.id).toContain(entry.use[locale])
+    expect(d.querySelector('#d-guide').textContent, entry.id).toContain(entry.ask[locale])
+    expect(d.querySelector('#d-copy-code').textContent, entry.id).toBe(ui.copyCode)
+    expect(d.querySelector('#d-prompt-note').textContent, entry.id).toBe(ui.copyNote)
+    expect(d.querySelectorAll('#d-guide table'), entry.id).toHaveLength(0)
+    for (const line of entry.spec[locale]) {
+      expect(d.querySelector('#d-guide').textContent + d.querySelector('#d-meaning').textContent, entry.id).toContain(line)
+    }
+    if (entry.renderer !== 'dom') {
+      expect(d.querySelector('#d-guide-section-0 + p').textContent, entry.id).toBe(entry.pack === 'photo' ? ui.static : ui.watch)
+    }
+  }
+  dom.window.close()
+}, 20000)

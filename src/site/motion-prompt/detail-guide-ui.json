@@ -1,0 +1,44 @@
+{
+  "zh-CN": {
+    "tryTitle": "怎么试", "useTitle": "适合用在哪", "askTitle": "可以这样告诉 AI", "checkTitle": "做好后试一试", "detailsTitle": "给开发者看的细节",
+    "copyTitle": "复制提示词", "copyCode": "复制参考代码", "copyNote": "复制给 AI，再把效果和使用位置换成你需要的。也可以一起附上参考代码。",
+    "watch": "先看一遍预览，留意动作的先后、速度和停顿。可以用右上角的暂停按钮停下来观察。",
+    "static": "对照预览看构图、颜色和光线。这是风格参考，不需要等待动画播放。",
+    "domNote": "部分预览会自动演示；可以先看一遍，再试相应操作。",
+    "triggers": {
+      "auto": "观察预览自动播放时，画面怎样变化。", "hover": "把鼠标移到预览里的元素上，再移开，看看变化。", "pointer": "在预览里移动鼠标，看看元素如何跟随。", "click": "试着点击预览里的按钮或控件，看看反馈。", "hold": "试着按住预览里的控件，再松开。", "drag": "试着拖动预览里的可拖动元素。", "input": "试着在预览里的输入框填写内容，看看反馈。", "scroll": "在预览里滚动，看看内容如何变化。"
+    },
+    "check": ["换成自己的文字、颜色和素材后，效果仍然清楚，内容没有被挡住。", "电脑和手机上都看一遍，确认内容完整、位置合适。"],
+    "motionCheck": "在系统里打开“减少动态效果”后，也能看懂内容。",
+    "interactionCheck": "有按钮、链接或输入框时，确认它们在鼠标、键盘和手机上都能正常使用。",
+    "askNote": "把使用位置和想改的地方补充给 AI；完整提示词在下方。"
+  },
+  "zh-TW": {
+    "tryTitle": "怎麼試", "useTitle": "適合用在哪", "askTitle": "可以這樣告訴 AI", "checkTitle": "做好後試一試", "detailsTitle": "給開發者看的細節",
+    "copyTitle": "複製提示詞", "copyCode": "複製參考程式碼", "copyNote": "複製給 AI，再把效果和使用位置換成你需要的。也可以一起附上參考程式碼。",
+    "watch": "先看一遍預覽，留意動作的先後、速度和停頓。可以用右上角的暫停按鈕停下來觀察。",
+    "static": "對照預覽看構圖、顏色和光線。這是風格參考，不需要等待動畫播放。",
+    "domNote": "部分預覽會自動示範；可以先看一遍，再試相應操作。",
+    "triggers": {
+      "auto": "觀察預覽自動播放時，畫面怎樣變化。", "hover": "把滑鼠移到預覽裡的元素上，再移開，看看變化。", "pointer": "在預覽裡移動滑鼠，看看元素如何跟隨。", "click": "試著點擊預覽裡的按鈕或控制項，看看回饋。", "hold": "試著按住預覽裡的控制項，再放開。", "drag": "試著拖動預覽裡可拖動的元素。", "input": "試著在預覽裡的輸入框填寫內容，看看回饋。", "scroll": "在預覽裡捲動，看看內容如何變化。"
+    },
+    "check": ["換成自己的文字、顏色和素材後，效果仍然清楚，內容沒有被擋住。", "電腦和手機上都看一遍，確認內容完整、位置合適。"],
+    "motionCheck": "在系統裡開啟「減少動態效果」後，也能看懂內容。",
+    "interactionCheck": "有按鈕、連結或輸入框時，確認它們在滑鼠、鍵盤和手機上都能正常使用。",
+    "askNote": "把使用位置和想改的地方補充給 AI；完整提示詞在下方。"
+  },
+  "en": {
+    "tryTitle": "Try it", "useTitle": "Where to use it", "askTitle": "Tell your AI", "checkTitle": "Check your result", "detailsTitle": "Developer details",
+    "copyTitle": "Copy prompt", "copyCode": "Copy reference code", "copyNote": "Give this to your AI, then adapt the effect and placement to your project. You can include the reference code too.",
+    "watch": "Watch the preview once. Notice the sequence, speed and pauses. Use the pause button at the top right to take a closer look.",
+    "static": "Look at the composition, colors and lighting. This is a style reference; there is no animation to wait for.",
+    "domNote": "Some previews include an automatic demonstration. Watch once, then try the relevant controls.",
+    "triggers": {
+      "auto": "Watch how the preview changes as it plays.", "hover": "Move your pointer over an element in the preview, then move away.", "pointer": "Move your pointer within the preview to see how the elements follow.", "click": "Try clicking the buttons or controls in the preview.", "hold": "Try pressing and holding a control, then release it.", "drag": "Try dragging the movable elements in the preview.", "input": "Try entering text in the preview's input fields.", "scroll": "Scroll within the preview to see how the content changes."
+    },
+    "check": ["After changing text, colors and assets, make sure the effect stays clear and does not obscure content.", "Check on desktop and mobile: content should fit and stay in the right place."],
+    "motionCheck": "Make sure the content still makes sense with reduced motion enabled.",
+    "interactionCheck": "If you add buttons, links or inputs, check that they work with a mouse, keyboard and touch.",
+    "askNote": "Tell your AI where to use it and what to change. The full prompt is below."
+  }
+}
