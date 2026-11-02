@@ -1,31 +1,38 @@
 // Check actual production headers, opaque-origin frames, fonts and interactions.
 // Does not rewrite response headers or change the preview sandbox.
+import {checkExtra} from './extra-checks.mjs'
 import {chromium} from 'playwright'
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const base=(process.env.MOTION_LIVE_BASE||'https://waytoai.cn').replace(/\/$/,'')
-const catalog=JSON.parse(readFileSync('public/motion-prompt/components/catalog.json','utf8'))
+const selected=process.env.MOTION_LIVE_REFS?.split(',')
+const catalog=JSON.parse(readFileSync('public/motion-prompt/components/catalog.json','utf8')).filter(e=>!selected||selected.includes(e.ref))
 const baseline=JSON.parse(readFileSync('scripts/motion-automation/baseline-checks.json','utf8'))
-const output='.audit/live-previews';mkdirSync(output,{recursive:true})
+const output=process.env.MOTION_LIVE_OUTPUT||'.audit/live-previews';mkdirSync(output,{recursive:true})
 const browser=await chromium.launch({headless:true}),results=[]
 try{
  for(const locale of['','/en','/zh-TW'])for(const width of[1280,390]){
   const context=await browser.newContext({viewport:{width,height:844},permissions:['clipboard-write']})
   // Observe successful writes while preserving the real Clipboard API call.
   await context.addInitScript(()=>{if(window===top&&navigator.clipboard){const write=navigator.clipboard.writeText.bind(navigator.clipboard);navigator.clipboard.writeText=async text=>{await write(text);window.__writtenText=text}}})
-  const page=await context.newPage(),errors=[]
+  const page=await context.newPage(),errors=[],foreign=[]
+  page.on('request',request=>{if(request.frame().parentFrame()&&/^https?:/.test(request.url())&&new URL(request.url()).origin!==new URL(base).origin)foreign.push(request.url())})
   page.on('pageerror',error=>errors.push(error.message))
   page.on('console',message=>{if(message.type()==='error'&&/Content Security Policy/.test(message.text()))errors.push(message.text().replace(/data:font[^\s"']+/g,'data:font/[redacted]'))})
   for(const entry of catalog){
-   const start=errors.length
+   const start=errors.length,foreignStart=foreign.length
    await page.goto(base+locale+'/motion-prompt#'+entry.ref,{waitUntil:'domcontentloaded'})
    await page.locator('#detail[open]').waitFor()
    const frame=page.frameLocator('#detail iframe'),html=frame.locator('html')
-   await frame.locator('body[data-sample="'+entry.slug+'"] #root main').waitFor({timeout:20000})
+   try{await frame.locator('body[data-sample="'+entry.slug+'"] #root main').waitFor({timeout:20000})}catch(error){
+    const frames=await Promise.all(page.frames().map(async f=>({url:f.url(),body:await f.locator('body').innerText({timeout:1000}).catch(()=>'<unavailable>')})))
+    writeFileSync(output+'/failure.json',JSON.stringify({ref:entry.ref,locale,width,errors,frames},null,2));await page.screenshot({path:output+'/failure.png'});throw error
+   }
    assert.equal(await html.getAttribute('data-preview-status'),'ready',entry.ref)
    assert.equal(await page.locator('#detail iframe').getAttribute('sandbox'),'allow-scripts')
    const fonts=await frame.locator('body').evaluate(async()=>{await document.fonts.ready;await document.fonts.load('12px Inter');return [...document.fonts].filter(f=>f.family==='Inter').map(f=>f.status)})
    assert(fonts.length&&fonts.every(status=>status==='loaded'),entry.ref+' Inter font')
+   if(entry.pack==='magicui'||entry.pack==='primitives')await checkExtra(page,frame,entry)
    const check=baseline.report.checks.find(c=>c.ref===entry.ref)
    if(check)for(const step of check.steps){await frame.locator(step.selector).click();const target=frame.locator(step.expect.selector);if(step.expect.textIncludes)await target.filter({hasText:step.expect.textIncludes}).waitFor();if(step.expect.attribute){for(let i=0;i<50;i++){if(await target.getAttribute(step.expect.attribute)===String(step.expect.value))break;await page.waitForTimeout(100)}assert.equal(await target.getAttribute(step.expect.attribute),String(step.expect.value))}}
    if(entry.slug==='magnetic-button'){await frame.locator('[data-slot=magnetic-button]').click();await frame.locator('.demo-note').filter({hasText:'Clicked 1'}).waitFor()}
@@ -48,9 +55,16 @@ try{
    if(await page.locator('#d-play').getAttribute('aria-pressed')==='true')await page.locator('#d-play').click();await frame.locator('html.paused').waitFor();await page.locator('#d-play').click()
    await page.emulateMedia({reducedMotion:'reduce'});await frame.locator('html[data-static=true]').waitFor()
    if(entry.slug==='file-drop'){await frame.locator('input').setInputFiles({name:'reduced.txt',mimeType:'text/plain',buffer:Buffer.from('x')});await frame.locator('li').filter({hasText:'reduced.txt'}).waitFor()}
-   await page.emulateMedia({reducedMotion:'no-preference'});await page.locator('#detail iframe').scrollIntoViewIfNeeded();await page.waitForTimeout(250)
+   await page.emulateMedia({reducedMotion:'no-preference'});
+   await page.locator('#detail iframe').scrollIntoViewIfNeeded();
+   if(entry.slug==='toolbar-expandable'){
+    let opacity=0;for(let i=0;i<30;i++){opacity=await frame.getByText('Project_Proposal.pdf').evaluate(el=>{let v=1;for(;el;el=el.parentElement)v*=+getComputedStyle(el).opacity;return v});if(opacity>0.99)break;await page.waitForTimeout(50)}
+    assert(opacity>0.99,'Tool content resumes after pause and reduced motion')
+   }
+   await page.locator('#detail iframe').scrollIntoViewIfNeeded();await page.waitForTimeout(250)
    await page.screenshot({path:`${output}/${entry.ref}-${locale.replaceAll('/','')||'cn'}-${width}.png`})
    assert.deepEqual(errors.slice(start),[],entry.ref+' page/CSP errors')
+   assert.deepEqual(foreign.slice(foreignStart),[],entry.ref+' external preview requests')
    results.push({ref:entry.ref,locale:locale||'zh-CN',width,fonts:'loaded',status:'passed'});console.log('Live preview passed: '+entry.ref+' '+(locale||'zh-CN')+' '+width)
   }
   for(const ref of['lp--magnetic-button','web-motion--blur-up-gallery']){await page.goto(base+locale+'/motion-prompt#'+ref);await page.locator('#detail[open] #d-name').waitFor();assert.equal(await page.locator('#d-body > #d-source:last-child').count(),1);if(ref.startsWith('web-motion')){await page.frameLocator('#detail iframe').locator('body').waitFor();assert(!page.frames().some(f=>f.url().startsWith('chrome-error:')))}}

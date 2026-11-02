@@ -3,17 +3,78 @@
     "velora": {
       "repo": "ColorlibHQ/velora-ui",
       "ref": "a07bcc129b45eeed3fc070357a6a74b876d96159",
-      "paths": ["LICENSE", "registry.json", "src/components/velora/magnetic-button.tsx", "src/components/velora/text-reveal.tsx", "src/components/velora/aurora-background.tsx", "src/components/velora/animated-beam.tsx", "src/components/velora/file-drop.tsx", "src/lib/utils.ts"]
+      "paths": [
+        "LICENSE",
+        "registry.json",
+        "src/components/velora/magnetic-button.tsx",
+        "src/components/velora/text-reveal.tsx",
+        "src/components/velora/aurora-background.tsx",
+        "src/components/velora/animated-beam.tsx",
+        "src/components/velora/file-drop.tsx",
+        "src/lib/utils.ts"
+      ]
     },
     "fluid": {
       "repo": "mickadesign/fluid-functionalism",
       "ref": "200b4534f18ab8ac25c8f623f552a2e6f1284646",
-      "paths": ["LICENSE", "registry.json", "registry", "public/fonts/InterVariable.ttf"]
+      "paths": [
+        "LICENSE",
+        "registry.json",
+        "registry",
+        "public/fonts/InterVariable.ttf"
+      ]
     },
     "libraries": {
       "repo": "Jakubantalik/Libraries.dev",
       "ref": "bad63221ebafa08d830586aa1721ecbd4ea02fcb",
-      "paths": ["LICENSE", "packages/border-beam", "packages/liquid-gooey", "packages/metal-fx", "packages/thinking-orbs", "packages/voice-glow"]
+      "paths": [
+        "LICENSE",
+        "packages/border-beam",
+        "packages/liquid-gooey",
+        "packages/metal-fx",
+        "packages/thinking-orbs",
+        "packages/voice-glow"
+      ]
+    },
+    "magicui": {
+      "repo": "magicuidesign/magicui",
+      "ref": "cb679056c9a8dd92598fee0299ba1af14ec1482f",
+      "paths": [
+        "LICENSE.md",
+        "apps/www/lib/utils.ts",
+        "apps/www/components/ui/button.tsx",
+        "apps/www/components/ui/scroll-area.tsx",
+        "apps/www/styles/globals.css",
+        "apps/www/registry/magicui/glyph-matrix.tsx",
+        "apps/www/registry/magicui/flickering-grid.tsx",
+        "apps/www/registry/magicui/light-rays.tsx",
+        "apps/www/registry/magicui/warp-background.tsx",
+        "apps/www/registry/magicui/meteors.tsx",
+        "apps/www/registry/magicui/line-shadow-text.tsx",
+        "apps/www/registry/magicui/interactive-hover-button.tsx",
+        "apps/www/registry/magicui/animated-circular-progress-bar.tsx",
+        "apps/www/registry/magicui/file-tree.tsx",
+        "apps/www/registry/magicui/animated-subscribe-button.tsx",
+        "apps/www/registry/magicui/cool-mode.tsx",
+        "apps/www/registry/magicui/sparkles-text.tsx",
+        "apps/www/registry/magicui/retro-grid.tsx"
+      ]
+    },
+    "primitives": {
+      "repo": "ibelick/motion-primitives",
+      "ref": "120f64f6ca60348e251f929e9c81f11ccbe45eda",
+      "paths": [
+        "LICENCE.md",
+        "lib/utils.ts",
+        "hooks/useClickOutside.tsx",
+        "components/core/text-morph.tsx",
+        "components/core/sliding-number.tsx",
+        "components/core/toolbar-dynamic.tsx",
+        "components/core/toolbar-expandable.tsx",
+        "components/core/morphing-popover.tsx",
+        "components/core/progressive-blur.tsx",
+        "components/core/text-shimmer-wave.tsx"
+      ]
     }
   },
   "files": {
