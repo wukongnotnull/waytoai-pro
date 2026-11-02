@@ -293,6 +293,19 @@
     }
     return Promise.resolve(legacy());
   }
+  function copyCode(code) {
+    // Start the native write during the click, before a slow fetch consumes
+    // transient user activation. Only the text/plain data is asynchronous.
+    if (navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem === 'function') {
+      try {
+        var data = code.then(function (text) { return new Blob([text], { type: 'text/plain' }); });
+        data.catch(function () {}); // the code/write promises still report failure below
+        var item = new ClipboardItem({ 'text/plain': data });
+        return navigator.clipboard.write([item]).then(function () { return true; }, function () { return code.then(copyText); });
+      } catch (e) { /* Older implementations may reject promise-backed items. */ }
+    }
+    return code.then(copyText);
+  }
   function flash(btn, ok) {
     var msg = t(ok ? 'copied' : 'copyFailed');
     if (!btn._label) btn._label = btn.textContent;
@@ -511,7 +524,7 @@
   $('#d-copy-code').addEventListener('click', function () {
     var btn = this, el = detail.el;
     if (!el) return;
-    fetchCode(el.id, state.lang).then(copyText).then(function (ok) { flash(btn, ok); }, function () { flash(btn, false); });
+    copyCode(fetchCode(el.id, state.lang)).then(function (ok) { flash(btn, ok); }, function () { flash(btn, false); });
   });
   window.addEventListener('resize', function () { if (state.open) sizeDetailCanvas(); });
 

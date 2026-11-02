@@ -125,11 +125,20 @@ jobs:
       - name: Validate baseline interactive previews
         run: node scripts/motion-automation/browser.mjs --baseline
 
+      - name: Validate reduced-motion terminal states
+        run: node scripts/motion-automation/reduced.mjs --local
+
+      - name: Validate slow reference copying
+        run: node scripts/motion-automation/copy-slow.mjs --local
+
       - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: baseline-browser-evidence
-          path: .audit/screenshots
+          path: |
+            .audit/screenshots
+            .audit/reduced-previews
+            .audit/copy-slow
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 7

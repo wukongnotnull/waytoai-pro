@@ -1,3 +1,4 @@
+import {checkReduced} from './reduced-checks.mjs'
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
@@ -20,8 +21,7 @@ try{
   const after=await page.locator('#detail iframe').screenshot();assert(before.equals(after),entry.ref+' frozen rendered pixels')
   await page.locator('#d-play').click();await page.emulateMedia({reducedMotion:'reduce'});await frame.locator('html[data-static=true]').waitFor()
   // Reduced motion still exposes the live controls; do not count a static error.
-  if(entry.slug==='toolbar-expandable'){await frame.getByRole('button',{name:'Messages',exact:true}).click();await frame.getByText('You have 3 new messages.').waitFor()}
-  if(entry.slug==='toolbar-dynamic'){await frame.getByRole('button',{name:'Search notes'}).click();await frame.getByPlaceholder('Search notes').fill('reduced search')}
+  if(['toolbar-dynamic','toolbar-expandable','progressive-blur'].includes(entry.slug))await checkReduced(page,frame,entry.slug)
   if(entry.slug==='cool-mode'){await frame.locator('.spray-button').click();await frame.locator('.demo-note').filter({hasText:'Activated 1 times'}).waitFor();assert.equal(await frame.locator('#_coolMode_effect > div').count(),0)}
   await page.screenshot({path:out+'/'+entry.ref+'-reduced.png'})
   await page.emulateMedia({reducedMotion:'no-preference'});await page.locator('#d-close').click();await page.locator('#detail').waitFor({state:'hidden'})

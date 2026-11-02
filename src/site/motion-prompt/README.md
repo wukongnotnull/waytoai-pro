@@ -4,7 +4,7 @@
 
 ## 当前来源与目录
 
-当前基线为原 Motion Prompt 192项、Lucian 200项和外部组件15项，共407项；这些数量是版本快照，不是未来收录上限。
+当前已部署物理目录为原 Motion Prompt 192项、Lucian 200项和外部组件35项，共427项；此前合格基线407项及后续20项的生产验收历史保留在下文，最终状态以最新修复记录及#68为准。这些数量不是未来收录上限。
 
 | 来源 | 锁定版本 | 本地完整许可 |
 | --- | --- | --- |
@@ -167,3 +167,27 @@ GitHub Actions + Codex执行入口、权限分工、试跑/调度门禁及故障
 - 演示容器、参数控件、手机布局、焦点/Escape补充、减少动态静态状态为本站适配。Progressive Blur本体为渐进模糊层，显隐按钮为本站动画适配；不将它写成上游自带互动。光束使用暗色容器保留screen混合对比。Canvas能力缺失保留可读背景/参数，RetroGrid沿用上游CSS后备。
 - `frame.js`仅记录并恢复自身暂停的WAAPI动画，避免快速切换/减少动态后停在透明初帧；保留父级暂停及组件主动暂停。此次共享播放器变化需全35组件回归，不能只测新增20项。
 - 新增生命周期命令`node scripts/motion-automation/extra-lifecycle.mjs`验证20项真实像素/时钟暂停、减少动态可操作、筛选及实际滚动卸载、3个能力降级及触摸按钮。与`live.mjs`一样默认生产站；本地设置`MOTION_LIVE_BASE`，输出路径可显式区分，禁止把本地截图当线上证据。
+
+
+## 本轮生产验收阻塞（2026-11-02T23:59:06.902208+08:00，本地续记）
+
+PR #77已合并，main `766358469130604aa0b8f8501848752f3865bdf1` 经CI/CD部署；线上物理目录427项/35外部组件包含本批20项。**这20项尚未通过最终生产验收，本轮未达到至少20项正式新增验收目标，不能把目录数量当成正式完成数量。** 此处记录在发现失败后本地保存，尚未再次提交/发布；最新线上结论也同步到[issue #68](https://github.com/wukongnotnull/waytoai-pro/issues/68)。
+
+- 减少动态真实截图与几何检查确认3项失败：P003 `toolbar-dynamic` 展开后仍98px而非300px，搜索框被挤窄；P004 `toolbar-expandable` 内容容器高度0，文字虽在DOM且opacity1仍被裁切；P006 `progressive-blur` 点击Reveal后8层opacity仍全1，没有解除遮罩。先前生命周期检查只验证元素存在/输入值，没有验证可见终态，不能据其20条pass日志宣称减少动态完整通过。
+- 生产正常交互完整复跑197/210组合通过后，M008繁中390参考代码复制遭浏览器 `Write permission denied`，原生后备复制也返回false；所有对应代码请求HTTP200、document.hasFocus=true。该权限阻塞与上述3项产品回归分开记录，不降低权限策略或伪造复制成功。首次旧Dropdown复制等待超时，后6组专项真实写入通过，原始失败保留。
+- PR/main CI、1141 Vitest+97 Node、生产构建/i18n、5份参考工程、本地210组、生产smoke均通过，不能覆盖生产减少动态行为失败。生产20项时钟/像素冻结、过滤/离屏及3能力降级/触摸检查通过，但更严格的减少动态交互检查失败。
+- 已停止本轮一切后续发布动作，保留当前部署和本地成果，没有再部署相同产物。下一步先补有效可见区域/容器尺寸/遮罩真实终态失败回归，再为3项实现减少动态即时状态，完成全量本地及生产复验后才能重新认定达标。
+
+诊断与截图：隔离工作区`.audit/twenty-production-reduced-diagnostic/`、`twenty-reduced-final-failures.log`、`twenty-production-final-previews/copy-failure.json/png`。完整本地与生产日志分开保存；最终状态见[实施记录](../../../docs/wukong-code-project/plans/2026-11-02-2235-motion-multi-repository.md)。
+
+
+## 减少动态修复与完整复验（2026-11-03）
+
+用户已明确授权继续上轮失败后的修复/完整复验发布。上文生产失败为历史记录，未被删除；本节修复不新增条目、不升级上游、依赖或输入锁，也不修改全局时钟/原生动画暂停守卫及服务器策略。
+
+- P003/P004宿主用现有`usePreviewMotion`输出本站`data-reduced`，隔离CSS按实际打开状态直接提供搜索98/300px宽度、自然内容高度及可见文字；四工具的同键/外点/Escape关闭也即时生效，不等待被冻结的退出动画。P006输出遮罩开关状态，使减少动态下8层直接到达0/1透明度，保留原mask与backdropFilter。独立参考工程同样生效，不依赖图库html上的状态。
+- 原生代码复制现在在点击处理器内立即启动`clipboard.write(ClipboardItem)`，将同一代码缓存Promise转换为text/plain Blob，避免等慢网络后才发起写入。提示词复制不变，旧API及真实失败后备保留，不读取剪贴板，不放宽Permissions-Policy。故障注入实测延迟6秒提供数据仍可完成真实原生写入；正常生产验收不拦截响应。
+- 新持续命令：`node scripts/motion-automation/reduced.mjs --local`，三语×双尺寸×首次reduce/动态切换共36组，检查真实几何与所有裁切祖先的可见交集、关闭/重开、8层终态；`node scripts/motion-automation/copy-slow.mjs --local`检查6组慢资源复制。省略`--local`默认直连生产（慢复制命令明确属于故障注入，不能代替未改响应的live验收）。现有CI浏览器阶段新增这两项并保存截图产物。
+- `live.mjs`与`extra-lifecycle.mjs`复用严格减少动态检查；`live.mjs`观察实际writeText/write成功结果，新增旧Canvas/Lucian三语双尺寸12组完整复制，保持生产read权限限制。
+
+本地1144 Vitest+97 Node、46页/2050文件构建+i18n、严格36组、慢复制6组、本地210组+12旧集合复制、20项生命周期与3降级/touch通过。五来源代表及三修复项共7工程独立安装构建，修复3工程在脱离图库的双尺寸浏览器也通过；手机修复截图已实际查看。PR/CI/部署和最终生产结果以[实施记录](../../../docs/wukong-code-project/plans/2026-11-03-0007-motion-reduced-fix.md)及[issue #68](https://github.com/wukongnotnull/waytoai-pro/issues/68)的后续记录为准，不能以本地通过先称线上恢复。

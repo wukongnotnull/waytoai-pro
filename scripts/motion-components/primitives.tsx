@@ -19,12 +19,12 @@ export function NumberDemo(){
   return <Shell note={'Current value: '+value+' · each digit follows its shortest path'} control={<><button className="demo-button" onClick={()=>setValue(v=>+(v-17.25).toFixed(2))}>−17.25</button><button className="demo-button" onClick={()=>setValue(v=>+(v+17.25).toFixed(2))}>+17.25</button><button className="demo-button" onClick={()=>setValue(v=>-v)}>Change sign</button></>}><div className="extra-number" aria-label={String(value)}>{reduced?<span>{value}</span>:<SlidingNumber {...settings['sliding-number']} value={value}/>}</div></Shell>
 }
 export function SearchToolbarDemo(){
-  const host=useRef<HTMLDivElement>(null)
-  return <Shell note="Expand the search icon · type · Back or click outside"><div ref={host} className="toolbar-stage" onKeyDown={e=>{if(e.key==='Escape')host.current?.querySelector<HTMLButtonElement>('[aria-label=Back]')?.click()}}><ToolbarDynamic {...settings['toolbar-dynamic']}/></div></Shell>
+  const host=useRef<HTMLDivElement>(null),{reduced}=usePreviewMotion()
+  return <Shell note="Expand the search icon · type · Back or click outside"><div ref={host} className="toolbar-stage search-toolbar" data-reduced={reduced} onKeyDown={e=>{if(e.key==='Escape')host.current?.querySelector<HTMLButtonElement>('[aria-label=Back]')?.click()}}><ToolbarDynamic {...settings['toolbar-dynamic']}/></div></Shell>
 }
 export function PanelToolbarDemo(){
-  const host=useRef<HTMLDivElement>(null)
-  return <Shell note="Choose a tool · measured content expands upward"><div ref={host} className="toolbar-stage" onKeyDown={e=>{if(e.key==='Escape')host.current?.querySelector<HTMLButtonElement>('button.bg-zinc-100')?.click()}}><ToolbarExpandable {...settings['toolbar-expandable']}/></div></Shell>
+  const host=useRef<HTMLDivElement>(null),{reduced}=usePreviewMotion()
+  return <Shell note="Choose a tool · measured content expands upward"><div ref={host} className="toolbar-stage panel-toolbar" data-reduced={reduced} onKeyDown={e=>{if(e.key==='Escape')host.current?.querySelector<HTMLButtonElement>('button.bg-zinc-100')?.click()}}><ToolbarExpandable {...settings['toolbar-expandable']}/></div></Shell>
 }
 export function PopoverDemo(){
   const [open,setOpen]=useState(false),host=useRef<HTMLDivElement>(null),wasOpen=useRef(false)
@@ -32,8 +32,8 @@ export function PopoverDemo(){
   return <Shell note="One shared shape · Escape returns to the trigger"><div ref={host} className="morph-popover-stage" onKeyDown={e=>{if(e.key==='Escape')setOpen(false);if(open&&e.key==='Tab'){const items=host.current?.querySelectorAll<HTMLElement>('[role=dialog] input,[role=dialog] button');if(items?.length){const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}}}><MorphingPopover {...settings['morphing-popover']} open={open} onOpenChange={setOpen}><MorphingPopoverTrigger className="demo-button">Quick note</MorphingPopoverTrigger><MorphingPopoverContent className="extra-popover" aria-label="Quick note"><label>Local note<input placeholder="Write a note"/></label><button className="demo-button" onClick={()=>setOpen(false)}>Close</button></MorphingPopoverContent></MorphingPopover></div></Shell>
 }
 export function BlurDemo(){
-  const [shown,setShown]=useState(true),[reverse,setReverse]=useState(false)
-  return <Shell note="Layered backdrop blur · site controls reveal and reverse it" control={<><button className="demo-button" aria-pressed={shown} onClick={()=>setShown(v=>!v)}>{shown?'Reveal':'Veil'}</button><button className="demo-button" onClick={()=>setReverse(v=>!v)}>Direction: {reverse?'top':'bottom'}</button></>}><div className="blur-art"><div className="blur-art-shapes"><i/><i/><i/><strong>Clarity<br/>in layers.</strong></div><ProgressiveBlur {...settings['progressive-blur']} direction={reverse?'top':'bottom'} className="extra-blur" animate={{opacity:shown?1:0}} transition={{duration:0.5}}/></div></Shell>
+  const [shown,setShown]=useState(true),[reverse,setReverse]=useState(false),{reduced}=usePreviewMotion()
+  return <Shell note="Layered backdrop blur · site controls reveal and reverse it" control={<><button className="demo-button" aria-pressed={shown} onClick={()=>setShown(v=>!v)}>{shown?'Reveal':'Veil'}</button><button className="demo-button" onClick={()=>setReverse(v=>!v)}>Direction: {reverse?'top':'bottom'}</button></>}><div className="blur-art" data-reduced={reduced} data-veiled={shown}><div className="blur-art-shapes"><i/><i/><i/><strong>Clarity<br/>in layers.</strong></div><ProgressiveBlur {...settings['progressive-blur']} direction={reverse?'top':'bottom'} className="extra-blur" animate={{opacity:shown?1:0}} transition={{duration:0.5}}/></div></Shell>
 }
 export function ShimmerWaveDemo(){
   const [high,setHigh]=useState(false),{reduced}=usePreviewMotion()
