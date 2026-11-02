@@ -1,0 +1,139 @@
+{
+  "repo": "raza-ahmed/movin-components",
+  "ref": "1f39ba4f4debacdbede03d66897f5b11fe241ce9",
+  "files": [
+    {
+      "source": "LICENSE",
+      "target": "LICENSE",
+      "originalSha256": "dfe79207335c6df3c4b77acad796b204e713d9c3f16c2247f2d5ce4ca66d57b0",
+      "sha256": "dfe79207335c6df3c4b77acad796b204e713d9c3f16c2247f2d5ce4ca66d57b0",
+      "adaptation": "unchanged"
+    },
+    {
+      "source": "components/inputs/histogram/input-histogram.tsx",
+      "target": "components/inputs/histogram/input-histogram.tsx",
+      "originalSha256": "5258ea899b1df86d452a8bf3ec77d80353aff9125ad57520a4d04e91fa057fd8",
+      "sha256": "29483bba77b69ae21948a33f5f6007fbecb441ef478468f00ff71d04f99de947",
+      "adaptation": "module alias only; immediate reduced-motion filtered total"
+    },
+    {
+      "source": "components/inputs/convert/input-convert.tsx",
+      "target": "components/inputs/convert/input-convert.tsx",
+      "originalSha256": "b38238c17793a03a468f7ad93e94e2a2a2450144e941d10ce041a17000fe44e1",
+      "sha256": "b38238c17793a03a468f7ad93e94e2a2a2450144e941d10ce041a17000fe44e1",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/inputs/natural-date/input-natural-date.tsx",
+      "target": "components/inputs/natural-date/input-natural-date.tsx",
+      "originalSha256": "88f02ec61204f55f01ca456eec814fec5ca575343638ba31b960591427f3050b",
+      "sha256": "88f02ec61204f55f01ca456eec814fec5ca575343638ba31b960591427f3050b",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/inputs/domain/input-domain.tsx",
+      "target": "components/inputs/domain/input-domain.tsx",
+      "originalSha256": "08d8e4a6f2ec426b281e700da790690503ba9579c4b774058396c3a8938784a9",
+      "sha256": "08d8e4a6f2ec426b281e700da790690503ba9579c4b774058396c3a8938784a9",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/inputs/strength/input-strength.tsx",
+      "target": "components/inputs/strength/input-strength.tsx",
+      "originalSha256": "d77a8e9dd6d019110af0b721f2b46c81f607da5f5dbb6c302127584ff6493550",
+      "sha256": "d77a8e9dd6d019110af0b721f2b46c81f607da5f5dbb6c302127584ff6493550",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/inputs/code-slots/input-code-slots.tsx",
+      "target": "components/inputs/code-slots/input-code-slots.tsx",
+      "originalSha256": "d05adac7e26fe8b2dc68c73a5a522b55b1652ab8b4f024d68fb7755d7972a795",
+      "sha256": "d05adac7e26fe8b2dc68c73a5a522b55b1652ab8b4f024d68fb7755d7972a795",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/inputs/date-range/input-date-range.tsx",
+      "target": "components/inputs/date-range/input-date-range.tsx",
+      "originalSha256": "1e657970a4e56d3a0095159cb655c6d3041469d8962853cadfe14bffefab0903",
+      "sha256": "1e657970a4e56d3a0095159cb655c6d3041469d8962853cadfe14bffefab0903",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/inputs/dial-time/input-dial-time.tsx",
+      "target": "components/inputs/dial-time/input-dial-time.tsx",
+      "originalSha256": "27753da0bfcfa291fd356a8802eabb189d0f03d7d1923173781658931d8fcea0",
+      "sha256": "27753da0bfcfa291fd356a8802eabb189d0f03d7d1923173781658931d8fcea0",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/inputs/xy-pad/input-xy-pad.tsx",
+      "target": "components/inputs/xy-pad/input-xy-pad.tsx",
+      "originalSha256": "47e31fb2b6d898e1926470cb4d5b80878b7f097711fafb7978d60455920d1948",
+      "sha256": "d6550348701a39de2982828be24267cc53e2bff4a399e08e595df950cc007fb4",
+      "adaptation": "module alias only; null-Canvas fallback and state-bound DOM puck for reduced motion/capability fallback"
+    },
+    {
+      "source": "components/inputs/calc/input-calc.tsx",
+      "target": "components/inputs/calc/input-calc.tsx",
+      "originalSha256": "f2f09e01529f7840c53da1ebafea28ed47e60b73e53bae5688aa23287e6d043a",
+      "sha256": "f2f09e01529f7840c53da1ebafea28ed47e60b73e53bae5688aa23287e6d043a",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/inputs/scrub/input-scrub.tsx",
+      "target": "components/inputs/scrub/input-scrub.tsx",
+      "originalSha256": "230ee961c4937a77a04b0102aa36549dba5b26af695cbef268c5ee44ff25480d",
+      "sha256": "230ee961c4937a77a04b0102aa36549dba5b26af695cbef268c5ee44ff25480d",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/inputs/angle/input-angle.tsx",
+      "target": "components/inputs/angle/input-angle.tsx",
+      "originalSha256": "24435021ec2966847f2b76daaa03bc7f8a9618980795fd6918d808b4b105d93a",
+      "sha256": "24435021ec2966847f2b76daaa03bc7f8a9618980795fd6918d808b4b105d93a",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/inputs/redact/input-redact.tsx",
+      "target": "components/inputs/redact/input-redact.tsx",
+      "originalSha256": "c250fc0c605c20f42fec17bbc3c8f31a60373b8f59867fcf90627beed3810e3d",
+      "sha256": "c250fc0c605c20f42fec17bbc3c8f31a60373b8f59867fcf90627beed3810e3d",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/inputs/chips/input-chips.tsx",
+      "target": "components/inputs/chips/input-chips.tsx",
+      "originalSha256": "5f42945d8093dfe5dea1c376c87f2d41e8eb8bf17d70c930c8086c6529ce8c77",
+      "sha256": "3cf0c814a4f54a8e049ca83f044a0537f02024e3551a80fd6a7640b6ca6f643d",
+      "adaptation": "module alias only; read current reduced preference at each edit instead of capturing at mount"
+    },
+    {
+      "source": "components/inputs/match/input-match.tsx",
+      "target": "components/inputs/match/input-match.tsx",
+      "originalSha256": "17d22a32d08efec027d5bff0749455edf4410c255d17a946e288caa5d177dea0",
+      "sha256": "17d22a32d08efec027d5bff0749455edf4410c255d17a946e288caa5d177dea0",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/inputs/query/input-query.tsx",
+      "target": "components/inputs/query/input-query.tsx",
+      "originalSha256": "f88c257fa95898a9dc07a0c46e873200c7df2780144ea5c77de8e9b1b321fcd3",
+      "sha256": "f88c257fa95898a9dc07a0c46e873200c7df2780144ea5c77de8e9b1b321fcd3",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/inputs/combination/input-combination.tsx",
+      "target": "components/inputs/combination/input-combination.tsx",
+      "originalSha256": "d8ef71245ab2b477e3e9f998aab52d2c36f73dd11f57717baccc303aa973dff9",
+      "sha256": "d8ef71245ab2b477e3e9f998aab52d2c36f73dd11f57717baccc303aa973dff9",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/inputs/haiku/input-haiku.tsx",
+      "target": "components/inputs/haiku/input-haiku.tsx",
+      "originalSha256": "98eb273960fe000e053452b940a5dfc2b37a5b0d88fac8745b6538f9911b3411",
+      "sha256": "98eb273960fe000e053452b940a5dfc2b37a5b0d88fac8745b6538f9911b3411",
+      "adaptation": "module alias only"
+    }
+  ]
+}

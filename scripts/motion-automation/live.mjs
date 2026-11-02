@@ -2,6 +2,7 @@ import {observeClipboard} from './clipboard.mjs'
 // Check actual production headers, opaque-origin frames, fonts and interactions.
 // Does not rewrite response headers or change the preview sandbox.
 import {checkReduced} from './reduced-checks.mjs'
+import {checkDaily} from './daily-checks.mjs'
 import {checkExtra} from './extra-checks.mjs'
 import {chromium} from 'playwright'
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
@@ -35,6 +36,7 @@ try{
    const fonts=await frame.locator('body').evaluate(async()=>{await document.fonts.ready;await document.fonts.load('12px Inter');return [...document.fonts].filter(f=>f.family==='Inter').map(f=>f.status)})
    assert(fonts.length&&fonts.every(status=>status==='loaded'),entry.ref+' Inter font')
    if(entry.pack==='magicui'||entry.pack==='primitives')await checkExtra(page,frame,entry)
+   if(['movin','fancy'].includes(entry.pack))await checkDaily(page,frame,entry)
    const check=baseline.report.checks.find(c=>c.ref===entry.ref)
    if(check)for(const step of check.steps){await frame.locator(step.selector).click();const target=frame.locator(step.expect.selector);if(step.expect.textIncludes)await target.filter({hasText:step.expect.textIncludes}).waitFor();if(step.expect.attribute){for(let i=0;i<50;i++){if(await target.getAttribute(step.expect.attribute)===String(step.expect.value))break;await page.waitForTimeout(100)}assert.equal(await target.getAttribute(step.expect.attribute),String(step.expect.value))}}
    if(entry.slug==='magnetic-button'){await frame.locator('[data-slot=magnetic-button]').click();await frame.locator('.demo-note').filter({hasText:'Clicked 1'}).waitFor()}
@@ -51,12 +53,13 @@ try{
    }
    for(const [button,text]of[['#d-copy-prompt',await page.locator('#d-prompt').textContent()],['#d-copy-code',null]]){
     await page.evaluate(()=>{window.__writtenText=null});await page.locator(button).click();await page.waitForFunction(()=>typeof window.__writtenText==='string').catch(async error=>{writeFileSync(output+'/copy-failure.json',JSON.stringify({ref:entry.ref,locale,width,button,error:await page.evaluate(()=>window.__copyError)},null,2));await page.screenshot({path:output+'/copy-failure.png'});throw error})
-    const copied=await page.evaluate(()=>window.__writtenText);if(text!==null)assert.equal(copied,text);else assert(copied.includes(entry.source.upstreamRef)&&copied.includes('===== package.json ====='))
+    const copied=await page.evaluate(()=>window.__writtenText);if(text!==null)assert.equal(copied,text);else {assert(copied.includes(entry.source.upstreamRef)&&copied.includes('===== package.json ====='));assert.equal(copied,readFileSync('public'+entry.codeUrl,'utf8'),'Native copied code equals the complete current reference')}
    }
    assert.equal(await page.locator('#d-body > #d-source:last-child a').count(),2)
    if(await page.locator('#d-play').getAttribute('aria-pressed')==='true')await page.locator('#d-play').click();await frame.locator('html.paused').waitFor();await page.locator('#d-play').click()
    await page.emulateMedia({reducedMotion:'reduce'});await frame.locator('html[data-static=true]').waitFor()
    if(['toolbar-dynamic','toolbar-expandable','progressive-blur'].includes(entry.slug)){await page.locator('#detail iframe').scrollIntoViewIfNeeded();await checkReduced(page,frame,entry.slug)}
+
    if(entry.slug==='file-drop'){await frame.locator('input').setInputFiles({name:'reduced.txt',mimeType:'text/plain',buffer:Buffer.from('x')});await frame.locator('li').filter({hasText:'reduced.txt'}).waitFor()}
    await page.emulateMedia({reducedMotion:'no-preference'});
    await page.locator('#detail iframe').scrollIntoViewIfNeeded();
@@ -76,7 +79,7 @@ try{
    if(ref.startsWith('web-motion')){await page.frameLocator('#detail iframe').locator('body').waitFor();assert(!page.frames().some(f=>f.url().startsWith('chrome-error:')))}
    const codeUrl=await page.evaluate(ref=>window.MP_CATALOG.elements.find(e=>e.ref===ref).codeUrl,ref)
    for(const [button,expected]of[['#d-copy-prompt',await page.locator('#d-prompt').textContent()],['#d-copy-code',readFileSync('public'+codeUrl,'utf8')]]){
-    await page.evaluate(()=>{window.__writtenText=null});await page.locator(button).click();await page.waitForFunction(()=>typeof window.__writtenText==='string');assert.equal(await page.evaluate(()=>window.__writtenText),expected)
+    await page.evaluate(()=>{window.__writtenText=null});await page.locator(button).click();await page.waitForFunction(()=>typeof window.__writtenText==='string').catch(async error=>{writeFileSync(output+'/legacy-copy-failure.json',JSON.stringify({ref,locale,width,button,error:await page.evaluate(()=>({copy:window.__copyError,write:window.__copyWrite,focus:document.hasFocus(),active:navigator.userActivation.isActive})),button:await page.locator(button).textContent()},null,2));await page.screenshot({path:output+'/legacy-copy-failure.png'});throw error});assert.equal(await page.evaluate(()=>window.__writtenText),expected)
    }
    legacyResults.push({ref,locale:locale||'zh-CN',width,status:'passed'});console.log('Legacy copy passed: '+ref+' '+(locale||'zh-CN')+' '+width)
   }

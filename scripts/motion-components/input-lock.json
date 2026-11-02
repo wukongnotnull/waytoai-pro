@@ -75,6 +75,44 @@
         "components/core/progressive-blur.tsx",
         "components/core/text-shimmer-wave.tsx"
       ]
+    },
+    "movin": {
+      "repo": "raza-ahmed/movin-components",
+      "ref": "1f39ba4f4debacdbede03d66897f5b11fe241ce9",
+      "paths": [
+        "LICENSE",
+        "components/inputs/histogram/input-histogram.tsx",
+        "components/inputs/convert/input-convert.tsx",
+        "components/inputs/natural-date/input-natural-date.tsx",
+        "components/inputs/domain/input-domain.tsx",
+        "components/inputs/strength/input-strength.tsx",
+        "components/inputs/code-slots/input-code-slots.tsx",
+        "components/inputs/date-range/input-date-range.tsx",
+        "components/inputs/dial-time/input-dial-time.tsx",
+        "components/inputs/xy-pad/input-xy-pad.tsx",
+        "components/inputs/calc/input-calc.tsx",
+        "components/inputs/scrub/input-scrub.tsx",
+        "components/inputs/angle/input-angle.tsx",
+        "components/inputs/redact/input-redact.tsx",
+        "components/inputs/chips/input-chips.tsx",
+        "components/inputs/match/input-match.tsx",
+        "components/inputs/query/input-query.tsx",
+        "components/inputs/combination/input-combination.tsx",
+        "components/inputs/haiku/input-haiku.tsx"
+      ]
+    },
+    "fancy": {
+      "repo": "danielpetho/fancy",
+      "ref": "f9f62c61207b2dd3210476dd98af3c9a5be24094",
+      "paths": [
+        "LICENSE",
+        "src/lib/utils.ts",
+        "src/hooks/use-dimensions.ts",
+        "src/hooks/use-mouse-position.ts",
+        "src/hooks/use-elastic-line-events.ts",
+        "src/fancy/components/physics/elastic-line.tsx",
+        "src/fancy/components/blocks/screensaver.tsx"
+      ]
     }
   },
   "files": {
