@@ -17,7 +17,7 @@
   var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var state = {
     lang: root.lang,
-    path: [], sources: [], q: '',
+    path: [], q: '',
     playing: !reduceMotion.matches,
     open: null,           // id shown in the detail view
     internalNav: 0,       // history entries this page pushed for the detail view
@@ -243,7 +243,7 @@
     return b;
   }
   function label(node) { return node.title[state.lang] || node.title.en; }
-  function choosePath(path) { state.path = path; state.sources = []; changeFilters(); }
+  function choosePath(path) { state.path = path; changeFilters(); }
   function buildChips() {
     var active = document.activeElement && document.activeElement.getAttribute('data-filter-key');
     var packs = $('#packs'); packs.textContent = '';
@@ -406,7 +406,17 @@
     detail.canvas.style.aspectRatio = el.width + '/' + el.height;
     $('#d-where').textContent = path.map(label).join(' / ');
     $('#d-name').textContent = nm.main;
-    $('#d-sub').textContent = [nm.sub, el.renderer === 'dom' ? 'HTML / CSS / JavaScript' : t('size', { w: el.width, h: el.height, c: el.cycle })].filter(Boolean).join(' · ');
+    $('#d-sub').textContent = [nm.sub, el.runtime || (el.renderer === 'dom' ? 'HTML / CSS / JavaScript' : t('size', { w: el.width, h: el.height, c: el.cycle }))].filter(Boolean).join(' · ');
+    var sourceInfo = $('#d-source');
+    if (sourceInfo) {
+      var provenance = el.provenance;
+      sourceInfo.textContent = ''; sourceInfo.hidden = !provenance;
+      if (provenance) {
+        sourceInfo.appendChild(h('a', { href:provenance.url, target:'_blank', rel:'noopener', text:provenance.repo }));
+        sourceInfo.appendChild(document.createTextNode(' · '));
+        sourceInfo.appendChild(h('a', { href:provenance.licenseUrl, target:'_blank', rel:'noopener', text:provenance.license }));
+      }
+    }
     var mean = $('#d-meaning'), ask = $('#d-ask'), askH = $('#d-ask-h');
     mean.textContent = el.meaning ? el.meaning[lang] || el.meaning.en || '' : ''; mean.hidden = !mean.textContent;
     if (guide) mean.textContent = guide.intro;
@@ -505,7 +515,7 @@
   });
   window.addEventListener('resize', function () { if (state.open) sizeDetailCanvas(); });
 
-  // Keep source-pack deep links as an explicit removable scope.
+  // Restore category/search and remove retired source/pack filters.
   function readParams() { Object.assign(state, F.parse(location.search)); saveFilters(true); }
 
   // ------------------------------------------------------------------ route-localized text and playback
@@ -539,6 +549,7 @@
   function togglePlay() { state.playing = !state.playing; applyPlay(); }
   $('#play').addEventListener('click', togglePlay);
   $('#d-play').addEventListener('click', togglePlay);
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', function () { state.playing = !reduceMotion.matches; applyPlay(); });
 
   var q = $('#q');
   var editingSearch = false;
@@ -559,5 +570,5 @@
   CAT.packs.forEach(loadPack);
   playback.invalidate();
   syncFromHash();
-  if ((state.path.length || state.sources.length) && !hashId()) $('#gallery').scrollIntoView({ block: 'start' }); // opened by an agent: go straight to the samples
+  if (state.path.length && !hashId()) $('#gallery').scrollIntoView({ block: 'start' }); // opened by an agent: go straight to the samples
 })();

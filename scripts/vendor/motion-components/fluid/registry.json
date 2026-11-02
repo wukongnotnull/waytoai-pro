@@ -1,0 +1,744 @@
+[
+  {
+    "name": "dropdown",
+    "type": "registry:ui",
+    "title": "Dropdown",
+    "description": "Dropdown menu with fluid hover, animated selection indicator, inline panel or triggered popup with collision-aware positioning, typeahead, and close-on-select. Includes MenuItem, DropdownSearch (a search field inside the popup), submenus (DropdownSub) whose trigger row stays lit across the safe area, and multiple selection with merged backgrounds. Radix flavor.",
+    "dependencies": [
+      "@radix-ui/react-dropdown-menu",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils",
+      "springs",
+      "font-weight",
+      "shape-context",
+      "surface-context",
+      "surface-classes",
+      "icon-context",
+      "use-fluid-hover",
+      "use-merge-split",
+      "elevated",
+      "scroll-area",
+      "popup",
+      "size-context",
+      "tokens",
+      "type-scale"
+    ],
+    "files": [
+      {
+        "path": "registry/radix/dropdown.tsx",
+        "type": "registry:ui",
+        "target": "components/ui/dropdown.tsx"
+      },
+      {
+        "path": "registry/default/menu-item.tsx",
+        "type": "registry:ui",
+        "target": "components/ui/menu-item.tsx"
+      },
+      {
+        "path": "registry/default/dropdown-search.tsx",
+        "type": "registry:ui",
+        "target": "components/ui/dropdown-search.tsx"
+      },
+      {
+        "path": "registry/default/dropdown-sub.tsx",
+        "type": "registry:ui",
+        "target": "components/ui/dropdown-sub.tsx"
+      }
+    ],
+    "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dropdown. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dropdown.",
+    "categories": [
+      "components"
+    ]
+  },
+  {
+    "name": "elevated",
+    "type": "registry:lib",
+    "title": "Elevated",
+    "description": "Elevation primitive. Wraps the read-substrate / compute-level / apply-classes / re-provide-context pattern into one component. Pulls in the surface theme tokens, substrate context, and class lookup so a single install drops in the whole elevation system.",
+    "registryDependencies": [
+      "surfaces",
+      "utils",
+      "surface-context",
+      "surface-classes"
+    ],
+    "files": [
+      {
+        "path": "registry/default/lib/elevated.tsx",
+        "type": "registry:lib"
+      }
+    ],
+    "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#surfaces.",
+    "categories": [
+      "lib"
+    ]
+  },
+  {
+    "name": "font-weight",
+    "type": "registry:lib",
+    "title": "Font Weight Tokens",
+    "description": "Variable font weight tokens for Inter (normal, medium, semibold, bold) using font-variation-settings.",
+    "files": [
+      {
+        "path": "registry/default/lib/font-weight.ts",
+        "type": "registry:lib"
+      }
+    ],
+    "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+    "categories": [
+      "lib"
+    ]
+  },
+  {
+    "name": "icon-context",
+    "type": "registry:lib",
+    "title": "Icon Context",
+    "description": "Named icon slots with a Lucide default set; swap any icon via IconProvider.",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      {
+        "path": "registry/default/lib/icon-context.tsx",
+        "type": "registry:lib"
+      }
+    ],
+    "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+    "categories": [
+      "lib"
+    ]
+  },
+  {
+    "name": "omit",
+    "type": "registry:lib",
+    "title": "Omit",
+    "description": "Copies an object without the given keys. Components use it to drop props before spreading the rest onto an element, without leaving unused bindings behind.",
+    "files": [
+      {
+        "path": "registry/default/lib/omit.ts",
+        "type": "registry:lib"
+      }
+    ],
+    "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+    "categories": [
+      "lib"
+    ]
+  },
+  {
+    "name": "popup",
+    "type": "registry:lib",
+    "title": "Popup chrome",
+    "description": "Shared popup chrome for the dropdown, select, and combobox popups: side-aware enter/exit motion classes driven by the positioner's resolved data-side, the ScrollArea sizing the list scrolls inside, and the navigation-key list.",
+    "files": [
+      {
+        "path": "registry/default/lib/popup.ts",
+        "type": "registry:lib"
+      }
+    ],
+    "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/motion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#motion.",
+    "categories": [
+      "lib"
+    ]
+  },
+  {
+    "name": "scroll-area",
+    "type": "registry:ui",
+    "title": "Scroll Area",
+    "description": "Scroll container with a restyled overlay scrollbar that stays discoverable on hover and follows the shape system. Falls back to native overflow scrolling on touch-primary devices. Built on Radix UI Scroll Area; adapted from Lina (https://lina.sameer.sh).",
+    "dependencies": [
+      "@radix-ui/react-scroll-area"
+    ],
+    "registryDependencies": [
+      "utils",
+      "omit",
+      "shape-context",
+      "use-touch-primary",
+      "tokens"
+    ],
+    "files": [
+      {
+        "path": "registry/radix/scroll-area.tsx",
+        "target": "components/ui/scroll-area.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "css": {
+      "@property --sf-start": {
+        "syntax": "\"<number>\"",
+        "inherits": "false",
+        "initial-value": "1"
+      },
+      "@property --sf-end": {
+        "syntax": "\"<number>\"",
+        "inherits": "false",
+        "initial-value": "1"
+      },
+      "@keyframes sf-reveal-start": {
+        "from": {
+          "--sf-start": "1"
+        },
+        "to": {
+          "--sf-start": "0"
+        }
+      },
+      "@keyframes sf-reveal-end": {
+        "from": {
+          "--sf-end": "0"
+        },
+        "to": {
+          "--sf-end": "1"
+        }
+      },
+      ".scroll-fade, .scroll-fade-x": {
+        "--scroll-fade-size": "48px"
+      },
+      "@keyframes sf-divider-start": {
+        "from": {
+          "opacity": "0"
+        },
+        "to": {
+          "opacity": "1"
+        }
+      },
+      "@keyframes sf-divider-end": {
+        "from": {
+          "opacity": "1"
+        },
+        "to": {
+          "opacity": "0"
+        }
+      },
+      "@supports (timeline-scope: --sf)": {
+        ".scroll-divider": {
+          "position": "relative",
+          "timeline-scope": "--sf-scroller",
+          "--scroll-divider-size": "48px"
+        },
+        ".scroll-divider .scroll-fade": {
+          "scroll-timeline-name": "--sf-scroller"
+        },
+        ".scroll-divider::before, .scroll-divider::after": {
+          "content": "\"\"",
+          "position": "absolute",
+          "left": "var(--scroll-divider-inset, 0px)",
+          "right": "var(--scroll-divider-inset, 0px)",
+          "height": "1px",
+          "background-color": "var(--border)",
+          "pointer-events": "none",
+          "z-index": "1",
+          "opacity": "0"
+        },
+        ".scroll-divider::before": {
+          "top": "0",
+          "animation": "sf-divider-start both linear",
+          "animation-timeline": "--sf-scroller",
+          "animation-range": "0 var(--scroll-divider-size)"
+        },
+        ".scroll-divider:first-child::before": {
+          "content": "none"
+        },
+        ".scroll-divider::after": {
+          "bottom": "0",
+          "animation": "sf-divider-end both linear",
+          "animation-timeline": "--sf-scroller",
+          "animation-range": "calc(100% - var(--scroll-divider-size)) 100%"
+        },
+        ".scroll-divider:last-child::after": {
+          "content": "none"
+        }
+      },
+      "@supports (animation-timeline: scroll())": {
+        ".scroll-fade": {
+          "mask-image": "linear-gradient(to bottom, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%)",
+          "-webkit-mask-image": "linear-gradient(to bottom, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%)",
+          "animation": "sf-reveal-start both linear, sf-reveal-end both linear",
+          "animation-timeline": "scroll(self), scroll(self)",
+          "animation-range-start": "0, calc(100% - var(--scroll-fade-size))",
+          "animation-range-end": "var(--scroll-fade-size), 100%"
+        },
+        ".scroll-fade-x": {
+          "mask-image": "linear-gradient(to right, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%)",
+          "-webkit-mask-image": "linear-gradient(to right, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%)",
+          "animation": "sf-reveal-start both linear, sf-reveal-end both linear",
+          "animation-timeline": "scroll(self inline), scroll(self inline)",
+          "animation-range-start": "0, calc(100% - var(--scroll-fade-size))",
+          "animation-range-end": "var(--scroll-fade-size), 100%"
+        }
+      },
+      "@media (pointer: fine)": {
+        "*": {
+          "scrollbar-width": "thin",
+          "scrollbar-color": "rgb(var(--overlay) / 0.08) transparent"
+        },
+        "::-webkit-scrollbar": {
+          "width": "10px",
+          "height": "10px"
+        },
+        "::-webkit-scrollbar-track, ::-webkit-scrollbar-corner": {
+          "background": "transparent"
+        },
+        "::-webkit-scrollbar-thumb": {
+          "background-color": "rgb(var(--overlay) / 0.08)",
+          "border": "3px solid transparent",
+          "background-clip": "content-box",
+          "border-radius": "9999px"
+        },
+        "::-webkit-scrollbar-thumb:vertical": {
+          "border-left-width": "1px",
+          "border-right-width": "5px"
+        },
+        "::-webkit-scrollbar-thumb:horizontal": {
+          "border-top-width": "1px",
+          "border-bottom-width": "5px"
+        },
+        "::-webkit-scrollbar-thumb:hover": {
+          "background-color": "rgb(var(--overlay) / 0.12)"
+        },
+        "::-webkit-scrollbar-thumb:active": {
+          "background-color": "rgb(var(--overlay) / 0.16)"
+        }
+      }
+    },
+    "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/scrollbars. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#scrollbars.",
+    "categories": [
+      "components"
+    ]
+  },
+  {
+    "name": "shape-context",
+    "type": "registry:lib",
+    "title": "Shape Context",
+    "description": "React context provider for runtime shape variant switching (pill or rounded). Controls border-radius across all Fluid Functionalism components.",
+    "files": [
+      {
+        "path": "registry/default/lib/shape-context.tsx",
+        "type": "registry:lib"
+      }
+    ],
+    "css": {
+      "html.transitioning *, html.transitioning *::before, html.transitioning *::after": {
+        "transition": "border-radius 180ms ease-in-out, background-color 180ms ease-in-out, color 180ms ease-in-out, border-color 180ms ease-in-out, fill 180ms ease-in-out, stroke 180ms ease-in-out !important"
+      }
+    },
+    "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sizes. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sizes.",
+    "categories": [
+      "lib"
+    ]
+  },
+  {
+    "name": "size-context",
+    "type": "registry:lib",
+    "title": "Size Context",
+    "description": "React context provider for the two-step size ladder (36px default, 28px compact). Controls control heights, text, icon, and padding scale across all Fluid Functionalism components, and ships the six-role type scale (size + leading per role) with its class map.",
+    "files": [
+      {
+        "path": "registry/default/lib/size-context.tsx",
+        "type": "registry:lib"
+      },
+      {
+        "path": "registry/default/lib/type-scale.ts",
+        "type": "registry:lib"
+      }
+    ],
+    "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sizes. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sizes.",
+    "categories": [
+      "lib"
+    ],
+    "registryDependencies": [
+      "type-scale"
+    ]
+  },
+  {
+    "name": "slider",
+    "type": "registry:ui",
+    "title": "Slider",
+    "description": "Animated slider with spring-snapped thumb, step dots, range mode, and click-to-edit value display. Built on Radix UI Slider.",
+    "dependencies": [
+      "motion",
+      "@radix-ui/react-slider"
+    ],
+    "registryDependencies": [
+      "utils",
+      "springs",
+      "omit",
+      "font-weight",
+      "shape-context",
+      "size-context",
+      "tokens",
+      "type-scale"
+    ],
+    "files": [
+      {
+        "path": "registry/radix/slider.tsx",
+        "type": "registry:ui",
+        "target": "components/ui/slider.tsx"
+      }
+    ],
+    "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/slider. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#slider.",
+    "categories": [
+      "components"
+    ]
+  },
+  {
+    "name": "springs",
+    "type": "registry:lib",
+    "title": "Spring Animations",
+    "description": "Spring animation token presets for Motion (fast, moderate, slow).",
+    "files": [
+      {
+        "path": "registry/default/lib/springs.ts",
+        "type": "registry:lib"
+      }
+    ],
+    "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/motion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#motion.",
+    "categories": [
+      "lib"
+    ]
+  },
+  {
+    "name": "surface-classes",
+    "type": "registry:lib",
+    "title": "Surface Class Lookup",
+    "description": "Static lookup tables for bg-surface-N and shadow-surface-N utilities. Required because Tailwind v4 cannot detect template-literal class names.",
+    "files": [
+      {
+        "path": "registry/default/lib/surface-classes.ts",
+        "type": "registry:lib"
+      }
+    ],
+    "registryDependencies": [
+      "surfaces"
+    ],
+    "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+    "categories": [
+      "lib"
+    ]
+  },
+  {
+    "name": "surface-context",
+    "type": "registry:lib",
+    "title": "Surface Context",
+    "description": "React context that tracks the current substrate elevation level. Elevated components (Dropdown, Select, etc.) read it via useSurface() and render at substrate + offset, then re-provide a new substrate so further nesting elevates further.",
+    "files": [
+      {
+        "path": "registry/default/lib/surface-context.tsx",
+        "type": "registry:lib"
+      }
+    ],
+    "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+    "categories": [
+      "lib"
+    ]
+  },
+  {
+    "name": "surfaces",
+    "type": "registry:theme",
+    "title": "Surfaces",
+    "description": "Eight-level surface and shadow ladder for elevation. Light: two color steps then flat white, differentiated by shadow. Dark: additive white-opacity ladder with layered inset highlights and drops.",
+    "cssVars": {
+      "theme": {
+        "color-surface-1": "var(--surface-1)",
+        "color-surface-2": "var(--surface-2)",
+        "color-surface-3": "var(--surface-3)",
+        "color-surface-4": "var(--surface-4)",
+        "color-surface-5": "var(--surface-5)",
+        "color-surface-6": "var(--surface-6)",
+        "color-surface-7": "var(--surface-7)",
+        "color-surface-8": "var(--surface-8)",
+        "shadow-surface-1": "var(--shadow-1)",
+        "shadow-surface-2": "var(--shadow-2)",
+        "shadow-surface-3": "var(--shadow-3)",
+        "shadow-surface-4": "var(--shadow-4)",
+        "shadow-surface-5": "var(--shadow-5)",
+        "shadow-surface-6": "var(--shadow-6)",
+        "shadow-surface-7": "var(--shadow-7)",
+        "shadow-surface-8": "var(--shadow-8)"
+      },
+      "light": {
+        "surface-1": "#FAFAFA",
+        "surface-2": "#FCFCFC",
+        "surface-3": "#FFFFFF",
+        "surface-4": "#FFFFFF",
+        "surface-5": "#FFFFFF",
+        "surface-6": "#FFFFFF",
+        "surface-7": "#FFFFFF",
+        "surface-8": "#FFFFFF",
+        "shadow-color": "rgb(0 0 0 / 0.06)",
+        "shadow-1": "0 0 0 1px var(--shadow-color)",
+        "shadow-2": "0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color)",
+        "shadow-3": "0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color)",
+        "shadow-4": "0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color)",
+        "shadow-5": "0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color), 0 12px 12px -6px var(--shadow-color)",
+        "shadow-6": "0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color), 0 12px 12px -6px var(--shadow-color), 0 24px 24px -12px var(--shadow-color)",
+        "shadow-7": "0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color), 0 12px 12px -6px var(--shadow-color), 0 24px 24px -12px var(--shadow-color), 0 48px 48px -24px var(--shadow-color)",
+        "shadow-8": "0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color), 0 12px 12px -6px var(--shadow-color), 0 24px 24px -12px var(--shadow-color), 0 48px 48px -24px var(--shadow-color), 0 96px 96px -48px var(--shadow-color)"
+      },
+      "dark": {
+        "surface-1": "#171717",
+        "surface-2": "#1E1E1E",
+        "surface-3": "#252525",
+        "surface-4": "#2C2C2C",
+        "surface-5": "#333333",
+        "surface-6": "#3A3A3A",
+        "surface-7": "#414141",
+        "surface-8": "#484848",
+        "dm-hi-base": "rgba(255,255,255,0.01)",
+        "dm-hi-mid": "rgba(255,255,255,0.02)",
+        "dm-hi-high": "rgba(255,255,255,0.04)",
+        "dm-hi-peak": "rgba(255,255,255,0.06)",
+        "dm-ring-base": "rgba(255,255,255,0.02)",
+        "dm-ring-mid": "rgba(255,255,255,0.04)",
+        "dm-ring-high": "rgba(255,255,255,0.06)",
+        "dm-drop": "rgba(0,0,0,0.18)",
+        "shadow-1": "inset 0 0 0 1px var(--dm-ring-base)",
+        "shadow-2": "inset 0 1px 0 0 var(--dm-hi-base), inset 0 0 0 1px var(--dm-ring-base), 0 1px 1px -0.5px var(--dm-drop)",
+        "shadow-3": "inset 0 1px 0 0 var(--dm-hi-mid), inset 0 0 0 1px var(--dm-ring-base), 0 0 0 1px rgba(0,0,0,0.12), 0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop)",
+        "shadow-4": "inset 0 1px 0 0 var(--dm-hi-mid), inset 0 0 0 1px var(--dm-ring-mid), 0 0 0 1px rgba(0,0,0,0.14), 0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop), 0 6px 6px -3px var(--dm-drop)",
+        "shadow-5": "inset 0 1px 0 0 var(--dm-hi-high), inset 0 0 0 1px var(--dm-ring-mid), 0 0 0 1px rgba(0,0,0,0.16), 0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop), 0 6px 6px -3px var(--dm-drop), 0 12px 12px -6px var(--dm-drop)",
+        "shadow-6": "inset 0 1px 0 0 var(--dm-hi-high), inset 0 0 0 1px var(--dm-ring-high), 0 0 0 1px rgba(0,0,0,0.18), 0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop), 0 6px 6px -3px var(--dm-drop), 0 12px 12px -6px var(--dm-drop), 0 24px 24px -12px var(--dm-drop)",
+        "shadow-7": "inset 0 1px 0 0 var(--dm-hi-peak), inset 0 0 0 1px var(--dm-ring-high), 0 0 0 1px rgba(0,0,0,0.20), 0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop), 0 6px 6px -3px var(--dm-drop), 0 12px 12px -6px var(--dm-drop), 0 24px 24px -12px var(--dm-drop), 0 48px 48px -24px var(--dm-drop)",
+        "shadow-8": "inset 0 1px 0 0 var(--dm-hi-peak), inset 0 0 0 1px var(--dm-ring-high), 0 0 0 1px rgba(0,0,0,0.22), 0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop), 0 6px 6px -3px var(--dm-drop), 0 12px 12px -6px var(--dm-drop), 0 24px 24px -12px var(--dm-drop), 0 48px 48px -24px var(--dm-drop), 0 96px 96px -48px var(--dm-drop)"
+      }
+    },
+    "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#surfaces.",
+    "categories": [
+      "theme"
+    ]
+  },
+  {
+    "name": "tabs",
+    "type": "registry:ui",
+    "title": "Tabs",
+    "description": "Horizontal tab navigation with fluid hover, animated pill selection indicator, and fluid font-weight transitions. Radix flavor.",
+    "dependencies": [
+      "@radix-ui/react-tabs",
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils",
+      "springs",
+      "font-weight",
+      "shape-context",
+      "icon-context",
+      "use-fluid-hover",
+      "size-context",
+      "tokens"
+    ],
+    "files": [
+      {
+        "path": "registry/radix/tabs.tsx",
+        "type": "registry:ui",
+        "target": "components/ui/tabs.tsx"
+      }
+    ],
+    "css": {
+      ".scrollbar-hide": {
+        "-ms-overflow-style": "none",
+        "scrollbar-width": "none"
+      },
+      ".scrollbar-hide::-webkit-scrollbar": {
+        "display": "none"
+      }
+    },
+    "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/tabs. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#tabs.",
+    "categories": [
+      "components"
+    ]
+  },
+  {
+    "name": "tokens",
+    "type": "registry:theme",
+    "title": "Interaction Tokens",
+    "description": "Shared interaction-state tokens: surface-relative hover/active overlays (bg-hover, bg-active), the selected fill, the see-through secondary-button tint (--tint, --tint-hover), the destructive-light ground, the --overlay RGB triplet, the --fluid-accent color (switch track, drop and swatch rings, copy highlight) with --focus-ring derived from it, the accent text selection, and the base-layer :focus-visible fallback ring.",
+    "cssVars": {
+      "theme": {
+        "color-hover": "var(--hover)",
+        "color-active": "var(--active)",
+        "color-selected": "var(--selected)",
+        "color-destructive-light": "var(--destructive-light)"
+      },
+      "light": {
+        "hover": "rgb(0 0 0 / 0.04)",
+        "active": "rgb(0 0 0 / 0.07)",
+        "selected": "#D4D4D4",
+        "destructive-light": "#FEF2F2",
+        "overlay": "0 0 0",
+        "fluid-accent": "#6B97FF",
+        "focus-ring": "var(--fluid-accent)",
+        "tint": "rgb(0 0 0 / 0.08)",
+        "tint-hover": "rgb(0 0 0 / 0.065)"
+      },
+      "dark": {
+        "hover": "rgb(255 255 255 / 0.06)",
+        "active": "rgb(255 255 255 / 0.1)",
+        "selected": "#525252",
+        "destructive-light": "#450A0A",
+        "overlay": "255 255 255",
+        "tint": "rgb(255 255 255 / 0.25)",
+        "tint-hover": "rgb(255 255 255 / 0.2)"
+      }
+    },
+    "css": {
+      "@layer base": {
+        "::selection": {
+          "background-color": "color-mix(in oklab, var(--fluid-accent, #6B97FF) 25%, transparent)"
+        },
+        ".dark ::selection": {
+          "background-color": "color-mix(in oklab, var(--fluid-accent, #6B97FF) 40%, transparent)"
+        },
+        ":focus-visible": {
+          "outline": "1px solid var(--focus-ring, #6B97FF)",
+          "outline-offset": "2px",
+          "border-radius": "var(--shape-input-radius, 8px)"
+        },
+        "a:focus-visible": {
+          "border-radius": "2px"
+        }
+      }
+    },
+    "files": [],
+    "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#surfaces.",
+    "categories": [
+      "theme"
+    ]
+  },
+  {
+    "name": "type-scale",
+    "type": "registry:item",
+    "title": "Type Scale",
+    "description": "Six type roles (display, title, subtitle, body, caption, micro), each a font size and a line height, at the default and compact steps of the size ladder. Adds text-<role> utilities and the --fs-* / --lh-* variables components read.",
+    "cssVars": {
+      "theme": {
+        "text-display": "var(--fs-display)",
+        "text-display--line-height": "var(--lh-display)",
+        "text-title": "var(--fs-title)",
+        "text-title--line-height": "var(--lh-title)",
+        "text-subtitle": "var(--fs-subtitle)",
+        "text-subtitle--line-height": "var(--lh-subtitle)",
+        "text-body": "var(--fs-body)",
+        "text-body--line-height": "var(--lh-body)",
+        "text-caption": "var(--fs-caption)",
+        "text-caption--line-height": "var(--lh-caption)",
+        "text-micro": "var(--fs-micro)",
+        "text-micro--line-height": "var(--lh-micro)"
+      },
+      "light": {
+        "fs-display": "28px",
+        "lh-display": "34px",
+        "fs-display-compact": "24px",
+        "lh-display-compact": "30px",
+        "fs-title": "16px",
+        "lh-title": "22px",
+        "fs-title-compact": "15px",
+        "lh-title-compact": "20px",
+        "fs-subtitle": "14px",
+        "lh-subtitle": "20px",
+        "fs-subtitle-compact": "13px",
+        "lh-subtitle-compact": "18px",
+        "fs-body": "13px",
+        "lh-body": "20px",
+        "fs-body-compact": "12px",
+        "lh-body-compact": "18px",
+        "fs-caption": "12px",
+        "lh-caption": "16px",
+        "fs-caption-compact": "11px",
+        "lh-caption-compact": "14px",
+        "fs-micro": "11px",
+        "lh-micro": "14px",
+        "fs-micro-compact": "10px",
+        "lh-micro-compact": "12px"
+      }
+    },
+    "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/typography.",
+    "categories": [
+      "theme"
+    ]
+  },
+  {
+    "name": "use-fluid-hover",
+    "type": "registry:hook",
+    "title": "useFluidHover + FluidHoverHighlight",
+    "description": "Fluid hover: the hook that tracks the item nearest the cursor within a container, and the one highlight component that springs between the rects it measures.",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils",
+      "springs",
+      "tokens"
+    ],
+    "files": [
+      {
+        "path": "registry/default/hooks/use-fluid-hover.ts",
+        "type": "registry:hook"
+      },
+      {
+        "path": "registry/default/fluid-hover-highlight.tsx",
+        "type": "registry:component"
+      }
+    ],
+    "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+    "categories": [
+      "hook"
+    ]
+  },
+  {
+    "name": "use-merge-split",
+    "type": "registry:hook",
+    "title": "useMergeSplitBlocks",
+    "description": "React hook + renderer for the selected-background merge/split animation. When one row bridges or splits two contiguous selected runs, their inner edges glide together (or apart) and swap to a single block, instead of one block spring-growing over the union.",
+    "registryDependencies": [
+      "springs",
+      "use-fluid-hover",
+      "tokens"
+    ],
+    "files": [
+      {
+        "path": "registry/default/hooks/use-merge-split.tsx",
+        "type": "registry:hook"
+      }
+    ],
+    "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+    "categories": [
+      "hook"
+    ]
+  },
+  {
+    "name": "use-touch-primary",
+    "type": "registry:hook",
+    "title": "useTouchPrimary",
+    "description": "Detects touch-primary devices (coarse pointer + touch points), updating live on pointer-mode and media-query changes. Adapted from Lina (https://lina.sameer.sh).",
+    "files": [
+      {
+        "path": "registry/default/hooks/use-touch-primary.tsx",
+        "type": "registry:hook"
+      }
+    ],
+    "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+    "categories": [
+      "hook"
+    ]
+  },
+  {
+    "name": "utils",
+    "type": "registry:lib",
+    "title": "Utilities",
+    "description": "Utility function for merging Tailwind CSS classes with clsx and tailwind-merge.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "registry/default/lib/utils.ts",
+        "type": "registry:lib"
+      }
+    ],
+    "docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+    "categories": [
+      "lib"
+    ]
+  }
+]

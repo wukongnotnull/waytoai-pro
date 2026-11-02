@@ -1,0 +1,155 @@
+import { it, expect } from 'vitest'
+import { readFileSync, existsSync } from 'node:fs'
+import { JSDOM } from 'jsdom'
+import { renderMotionPromptBody } from './build-landing.js'
+const root = new URL('../../../public/motion-prompt/', import.meta.url)
+const read = name => readFileSync(new URL(name, root), 'utf8')
+function load(locale = 'en', query = '') {
+  const page = renderMotionPromptBody(locale)
+  const dom = new JSDOM(`<html lang="${locale}"><body>${page.html}</body></html>`, { url:'https://waytoai.cn/motion-prompt/'+query,runScripts:'outside-only',pretendToBeVisual:true })
+  const w=dom.window
+  for(const name of ['catalog','lucian-catalog','components-catalog','adapter','taxonomy-data','taxonomy']) {
+    // A missing generated catalog represents the unimplemented import, not a module error.
+    if (existsSync(new URL('assets/'+name+'.js',root))) w.eval(read('assets/'+name+'.js'))
+  }
+  return {dom,w}
+}
+it('adds exactly nine locally hosted, versioned and licensed components to the original gallery',()=>{
+  const {dom,w}=load(),cat=w.MP_CATALOG
+  expect(cat.elements).toHaveLength(401)
+  const entries=cat.elements.filter(e=>e.source)
+  expect(entries).toHaveLength(9)
+  expect(new Set(cat.elements.map(e=>e.ref)).size).toBe(401)
+  for(const e of entries){
+    expect(e.renderer).toBe('dom');expect(e.source.upstreamRef).toMatch(/^[a-f0-9]{40}$/)
+    expect(e.previewUrl).toMatch(/^\/motion-prompt\/components\/previews\//)
+    expect(existsSync(new URL(e.previewUrl.replace('/motion-prompt/',''),root))).toBe(true)
+    const code=read(e.codeUrl.replace('/motion-prompt/',''))
+    expect(code).toContain(e.source.repo);expect(code).toContain(e.source.upstreamRef)
+    expect(code).toContain('Permission is hereby granted');expect(code).toContain('package.json')
+    expect(w.MP_FILTER.pathNodes(e.taxonomy.path)).toHaveLength(e.taxonomy.path.length)
+  }
+  expect(entries.filter(e=>e.pack==='velora')).toHaveLength(3)
+  expect(entries.filter(e=>e.pack==='fluid')).toHaveLength(3)
+  expect(entries.filter(e=>e.pack==='libraries')).toHaveLength(3)
+  dom.window.close()
+})
+it.each(['zh-CN','zh-TW','en'])('copies the actual source, parameters and dependencies without Lucian attribution in %s',locale=>{
+  const {dom,w}=load(locale),entries=w.MP_CATALOG.elements.filter(e=>e.source)
+  expect(entries).toHaveLength(9)
+  for(const e of entries){
+    const p=w.MP_PROMPT(e,'Components',locale)
+    expect(p).toContain(e.source.repo);expect(p).toContain(e.source.upstreamRef)
+    expect(p).toContain(e.install);expect(p).toContain(e.usage)
+    expect(p).toContain(e.codeUrl);expect(p).toContain('#'+e.ref)
+    expect(p).not.toContain('Seokwoooo');expect(p).not.toContain('完整 HTML/CSS/JavaScript')
+    expect(e.name[locale]).toBeTruthy();expect(e.spec[locale].length).toBeGreaterThan(0)
+  }
+  dom.window.close()
+})
+it('ignores retired source and pack filters while preserving category, search and unrelated query parameters',()=>{
+  const {dom,w}=load();const F=w.MP_FILTER
+  expect(F.parse('?source=velora&pack=lucian')).toEqual({path:[],q:''})
+  const s={path:['actions','buttons'],q:'magnetic'}
+  const entries=w.MP_CATALOG.elements.filter(e=>F.matches(e,s))
+  expect(entries).toHaveLength(2);expect(entries.some(e=>e.id==='V001')).toBe(true)
+  expect(F.parse(F.serialize(s))).toEqual(s)
+  expect(F.serialize(s,'?source=velora&pack=lucian&from=test')).toBe('?from=test&category=actions%2Fbuttons&q=magnetic')
+  expect(F.matches(entries.find(e=>e.id==='V001'),{...s,sources:['fluid']})).toBe(true)
+  dom.window.close()
+})
+it('classifies all nine by delivered object within the existing taxonomy',()=>{
+  const {dom,w}=load()
+  const paths={V001:['actions','buttons'],V002:['text','headlines'],V003:['graphics','atmosphere'],F001:['navigation','switching'],F002:['navigation','menus'],F003:['forms','selection'],B001:['graphics','shapes'],B002:['navigation','menus'],B003:['actions','buttons']}
+  for(const [id,path] of Object.entries(paths))expect(w.MP_CATALOG.elements.find(e=>e.id===id).taxonomy.path,id).toEqual(path)
+  expect(w.MP_CATALOG.groups).toHaveLength(11)
+  dom.window.close()
+})
+it('provides pinned provenance and a local full license for every detail',()=>{
+  const {dom,w}=load()
+  for(const e of w.MP_CATALOG.elements){
+    expect(e.provenance,e.ref).toBeTruthy()
+    expect(e.provenance.url).toMatch(/^https:\/\/github.com\/[^/]+\/[^/]+\/(tree|blob)\/[a-f0-9]{40}(\/|$)/)
+    expect(e.provenance.repo).toBe(e.source?.repo || (e.pack==='web-motion'?'Seokwoooo/lucian-uxui-prompt':'showheyohtaki/motion-prompt'))
+    expect(read(e.provenance.licenseUrl.replace('/motion-prompt/',''))).toContain('Permission is hereby granted')
+    expect(e.provenance.license).toContain('MIT')
+  }
+  dom.window.close()
+})
+it('renders a source-specific sandbox iframe without changing the legacy Lucian URL',()=>{
+  const dom=new JSDOM('<div id="host"></div>',{runScripts:'outside-only',url:'https://waytoai.cn'})
+  const w=dom.window;w.eval(read('assets/lucian.js'));const host=w.document.getElementById('host')
+  w.MP_DOM.update(host,{id:'V1',no:1,name:{en:'Magnetic'},previewUrl:'/motion-prompt/components/previews/velora--magnetic-button.html'},true,true,true)
+  expect(host.querySelector('iframe').getAttribute('src')).toBe('/motion-prompt/components/previews/velora--magnetic-button.html?interactive=1')
+  expect(host.querySelector('iframe').getAttribute('sandbox')).toBe('allow-scripts')
+  w.MP_DOM.update(host,{id:'L201',no:201,name:{en:'Automation'}},true,false,false)
+  expect(host.querySelector('iframe').getAttribute('src')).toBe('/motion-prompt/lucian/previews/201.html')
+  dom.window.close()
+})
+it.each(['zh-CN','zh-TW','en'])('mixes all sources in categories, cleans legacy URLs and keeps details and copy actions in %s',async locale=>{
+  const {dom,w}=load(locale,'?category=media&source=velora&pack=lucian'),d=w.document;let copied=''
+  w.matchMedia=()=>({matches:false,addEventListener(){}})
+  w.requestAnimationFrame=()=>0;w.HTMLElement.prototype.scrollIntoView=()=>{}
+  w.HTMLCanvasElement.prototype.getContext=()=>({})
+  w.IntersectionObserver=class{observe(){}disconnect(){}}
+  w.fetch=async url=>({ok:true,text:async()=>read(url.replace('/motion-prompt/',''))})
+  Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>{copied=text}}})
+  for(const name of ['runtime','lucian','playback','site'])w.eval(read('assets/'+name+'.js'))
+  expect(d.querySelector('#mp-source-select')).toBeNull()
+  expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(31)
+  expect(w.location.search).toBe('?category=media')
+  d.querySelector('#filter-packs-navigation').click()
+  expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(29)
+  const q=d.querySelector('#q');q.value='Gooey';q.dispatchEvent(new w.Event('input'))
+  expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(1)
+  expect(d.querySelector('.tile-box:not([hidden]) .tile').dataset.id).toBe('B002')
+  expect(w.location.search).not.toMatch(/source=|pack=/)
+  expect(w.location.search).toContain('category=navigation')
+  const before=w.location.search
+  d.querySelector('#filter-packs-graphics').click()
+  expect(Array.from(d.querySelectorAll('.tile-box:not([hidden]) .tile')).map(e=>e.dataset.id)).not.toContain('B002')
+  await new Promise(resolve=>{w.addEventListener('popstate',resolve,{once:true});w.history.back()})
+  expect(w.location.search).toBe(before)
+  d.querySelector('#filter-packs-all').click();q.value='';q.dispatchEvent(new w.Event('input'))
+  expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(401)
+  for(const e of w.MP_CATALOG.elements.filter(e=>e.source || e.ref==='lp--magnetic-button' || e.ref==='web-motion--blur-up-gallery')){
+    w.location.hash=e.ref;w.dispatchEvent(new w.HashChangeEvent('hashchange'))
+    expect(d.querySelector('#d-source').hidden,e.ref).toBe(false)
+    expect(d.querySelector('#d-body').lastElementChild.id).toBe('d-source')
+    expect(d.querySelector('#d-source').textContent).toContain(e.provenance.repo)
+    expect(d.querySelector('#d-source a:last-child').getAttribute('href')).toBe(e.provenance.licenseUrl)
+    if(!e.source)continue
+    expect(d.querySelector('#detail iframe').src).toContain(e.previewUrl+'?interactive=1')
+    expect(d.querySelector('#d-source').textContent).toContain(e.source.repo)
+    expect(d.querySelector('#d-sub').textContent).toContain('React')
+    d.querySelector('#d-copy-prompt').click();await Promise.resolve()
+    expect(copied).toBe(d.querySelector('#d-prompt').textContent)
+    d.querySelector('#d-copy-code').click();await new Promise(r=>setTimeout(r,0))
+    expect(copied).toContain(e.source.upstreamRef);expect(copied).toContain('===== index.html =====')
+  }
+  dom.window.close()
+})
+it('ships local opaque-origin previews, self-contained fonts and the shader notices',()=>{
+  const entries=JSON.parse(read('components/catalog.json'))
+  for(const e of entries){
+    const html=read(e.previewUrl.replace('/motion-prompt/',''))
+    expect(html).toContain('noindex');expect(html).not.toMatch(/(?:src|href)="https?:/)
+    expect(html).toContain('/lucian/clock.js')
+  }
+  expect(read('components/preview.css')).toContain('data:font/woff2;base64,')
+  const license=read('components/licenses/libraries.txt')
+  expect(license).toContain('Apache License');expect(license).toContain('Paper')
+})
+it('keeps the real Metal FX button usable when WebGL2 is unavailable',async()=>{
+  const dom=new JSDOM('<body data-sample="metal-fx"><div id="root"></div></body>',{runScripts:'outside-only',pretendToBeVisual:true})
+  const w=dom.window
+  w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}})
+  w.HTMLCanvasElement.prototype.getContext=()=>null
+  w.eval(read('components/libraries.js'))
+  await new Promise(r=>setTimeout(r,60))
+  expect(w.document.querySelector('.metal-fx-fallback button')?.textContent).toContain('A touch of metal')
+  w.document.querySelector('.metal-fx-fallback button').click()
+  await new Promise(r=>setTimeout(r,0))
+  expect(w.document.querySelector('[aria-live]').textContent).toBe('Clicked 1 times')
+  dom.window.close()
+})

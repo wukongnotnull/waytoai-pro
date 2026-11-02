@@ -1,10 +1,10 @@
-/* WayToAI DOM preview adapter for Lucian UX/UI Prompt (MIT, Seokwoooo). */
+/* WayToAI sandbox preview adapter; legacy Lucian URLs remain compatible. */
 (function () {
   'use strict';
   var previews = new Map();
   function play(record, playing) {
     record.playing = playing;
-    if (record.frame.contentWindow) record.frame.contentWindow.postMessage({ type: 'mp-lucian-play', playing: playing }, '*');
+    if (record.frame.contentWindow) record.frame.contentWindow.postMessage({ type: 'mp-lucian-play', playing: playing, reducedMotion: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) }, '*');
   }
   window.MP_DOM = {
     update: function (host, el, active, playing, interactive) {
@@ -18,7 +18,7 @@
         iframe.className = 'lucian-preview';
         iframe.setAttribute('sandbox', 'allow-scripts');
         iframe.title = 'Web Motion — ' + el.name.en;
-        iframe.src = '/motion-prompt/lucian/previews/' + el.no + '.html';
+        iframe.src = el.previewUrl ? el.previewUrl + (interactive ? '?interactive=1' : '') : '/motion-prompt/lucian/previews/' + el.no + '.html';
         if (!interactive) { iframe.tabIndex = -1; iframe.setAttribute('aria-hidden', 'true'); }
         record = { frame: iframe, id: el.id, playing: playing };
         var current = record;

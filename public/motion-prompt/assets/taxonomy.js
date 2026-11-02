@@ -20,32 +20,23 @@
   function matches(el, s) {
     var a = el.taxonomy, path = s.path || [];
     if (!path.every(function (slug, i) { return a.path[i] === slug; })) return false;
-    if (s.sources && s.sources.length && s.sources.indexOf(el.pack) < 0) return false;
     var hay = el._taxonomySearch || (el._taxonomySearch = searchText(el));
     return normalize(s.q).split(/\s+/).filter(Boolean).every(function (q) { return hay.indexOf(q) >= 0; });
   }
   function parse(query) {
     var p = new URLSearchParams(String(query || '').replace(/^\?/, ''));
     var path = pathNodes((p.get('category') || '').split('/').filter(Boolean)).map(function (n) { return n.slug; });
-    var sources = [];
-    var legacy = { motion: ['motion', 'motion2'], camera: ['camera', 'camera2'], lp: ['lp', 'lp2'], lucian: ['web-motion'] };
-    String(p.get('source') || p.get('pack') || '').split(',').forEach(function (pack) {
-      (p.has('source') ? [pack] : legacy[pack] || [pack]).forEach(function (id) {
-        if (C.packs.some(function (n) { return n.pack === id; }) && sources.indexOf(id) < 0) sources.push(id);
-      });
-    });
-    return { path: path, q: p.get('q') || '', sources: sources };
+    return { path: path, q: p.get('q') || '' };
   }
   function serialize(s, query) {
     var p = new URLSearchParams(String(query || '').replace(/^\?/, ''));
     ['category', 'motion', 'trigger', 'q', 'pack', 'source'].forEach(function (k) { p.delete(k); });
     if (s.path.length) p.set('category', s.path.join('/'));
     if (s.q) p.set('q', s.q);
-    if (s.sources.length) p.set('source', s.sources.join(','));
     return p.toString() ? '?' + p.toString() : '';
   }
   C.elements.forEach(function (el) {
-    var a = D.items[el.id];
+    var a = D.items[el.id] || (el.source && el.taxonomy);
     if (!a || pathNodes(a.path).length !== a.path.length) throw new Error('Missing taxonomy: ' + el.id);
     el.taxonomy = a; el.sourceCategory = el.category;
     el.group = a.path[0]; el.category = a.path[1];

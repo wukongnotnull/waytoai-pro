@@ -37,6 +37,9 @@ for (const locale of ['zh-CN', 'zh-TW', 'en']) {
       expect(Array.from(doc.querySelectorAll('.foot a')).map(a => a.href)).toEqual([
         'https://github.com/showheyohtaki/motion-prompt',
         'https://github.com/Seokwoooo/lucian-uxui-prompt',
+        'https://github.com/ColorlibHQ/velora-ui',
+        'https://github.com/mickadesign/fluid-functionalism',
+        'https://github.com/Jakubantalik/Libraries.dev',
       ])
       expect(doc.querySelector('[href="found.html"]')).toBeNull()
       expect(doc.querySelector('noscript').textContent).not.toMatch(/[\u3040-\u30ff]/)

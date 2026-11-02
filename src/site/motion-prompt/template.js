@@ -46,6 +46,9 @@ export default `
     <div class="foot-links" id="mp-credit-links" role="group" aria-labelledby="mp-credit-label">
       <a id="mp-credit-motion-prompt" href="https://github.com/showheyohtaki/motion-prompt" rel="noopener">motion-prompt<span aria-hidden="true">↗</span></a>
       <a id="mp-credit-web-motion" href="https://github.com/Seokwoooo/lucian-uxui-prompt" rel="noopener"><span data-t="webMotion">lucian-uxui-prompt</span><span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/ColorlibHQ/velora-ui" rel="noopener">Velora UI<span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/mickadesign/fluid-functionalism" rel="noopener">Fluid Functionalism<span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Jakubantalik/Libraries.dev" rel="noopener">Libraries.dev<span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </footer>
@@ -95,6 +98,7 @@ export default `
       <pre class="d-prompt" id="d-prompt" tabindex="0" aria-label="コピーされるプロンプト" data-t-attr="aria-label:promptLabel"></pre>
       <p class="sr" id="d-live" role="status" aria-live="polite"></p>
     </div>
+    <p class="d-source" id="d-source" hidden></p>
   </div>
 </dialog>
 

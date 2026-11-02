@@ -217,3 +217,6 @@ html.modal-open:has(body.motion-prompt-landing) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .motion-prompt-landing *, .motion-prompt-landing *::before, .motion-prompt-landing *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Source attribution follows the complete detail content. */
+.motion-prompt-landing .d-source{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
