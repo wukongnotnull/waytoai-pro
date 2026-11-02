@@ -1,6 +1,6 @@
 # Codex Cloud 每日06:00任务提示词
 
-在 Codex Cloud 环境中对 wukongnotnull/waytoai-pro 执行每日 Motion Prompt 外部动效整合。时区 Asia/Shanghai，每天06:00。读取最新main的 AGENTS.md、src/site/motion-prompt/README.md、输入锁、docs/motion-cloud-automation.md及 issue #68 已完成记录；本文件中的规则用于每轮运行。所有spec按用户长期授权直接通过。保留本机08:00自动任务，不修改它，不启用已停用的motion-daily.yml。不要在Actions中调用Codex，不依赖/Users目录、本机skill或本机登录凭据。
+在 Codex Cloud 环境中对 wukongnotnull/waytoai-pro 执行每日 Motion Prompt 外部动效整合。时区 Asia/Shanghai，每天06:00。读取最新main的 AGENTS.md、src/site/motion-prompt/README.md、输入锁、docs/motion-cloud-automation.md及 issue #68 已完成记录；本文件中的规则用于每轮运行。所有spec按用户长期授权直接通过。保留本机现有自动任务，不修改它，不启用已停用的motion-daily.yml。不要在Actions中调用Codex，不依赖/Users目录、本机skill或本机登录凭据。
 
 用户已授权本任务整合、验证、提交、推送、按仓库现有规则合并并沿用原CI/CD部署。先从最新main识别已发布和在途成果，去重后从现有Velora、Fluid Functionalism、Libraries.dev锁定公共源码挑选最多5项明确不同的UI组件/网页动效。源码、许可、依赖和字体输入必须可追溯且校验；不升级来源，不引入视频、未授权Pro或模型内容，不为凑数重复收录。无合格项时记录原因，不空提交、不部署。
 

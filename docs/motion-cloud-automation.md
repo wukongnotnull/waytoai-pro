@@ -2,7 +2,7 @@
 
 ## 当前方案：Codex Cloud
 
-2026-11-02 用户明确改为 Codex Cloud，每天 **Asia/Shanghai 06:00** 自动整合、验证、提交推送并沿用既有 CI/CD 部署。**本机08:00任务保留，不暂停、不改时间。** 两套任务每次从最新 main 和整合记录去重，提交前复查远端，遇到并发变化重新验证，不强推。
+2026-11-02 用户明确改为 Codex Cloud，每天 **Asia/Shanghai 06:00** 自动整合、验证、提交推送并沿用既有 CI/CD 部署。**本机现有任务保留，不暂停、不改时间。** 两套任务每次从最新 main 和整合记录去重，提交前复查远端，遇到并发变化重新验证，不强推。
 
 旧 `Daily Motion Integration`（`.github/workflows/motion-daily.yml`）已停用，试跑41427223088已取消；不再通过 Actions 调用 Codex。既有 `.github/workflows/ci-cd.yml` 继续承担普通测试与服务器部署。GitHub Actions 的 OPENAI_API_KEY 不迁入 Cloud，不复制本机登录凭据。
 
@@ -23,3 +23,12 @@
 环境未发布、账号权限、网络、GitHub推送、PR/CI、浏览器或部署失败时停止后续发布并保存诊断；无合格候选不制造提交。不能用本机自动化或其他托管服务冒充 Codex Cloud 的06:00任务，不自行重启已废弃的 Actions AI工作流。Cloud 与本机并存时，发布前从最新main再次去重并检查远端提交；冲突或版本变化时重新实施与验证。
 
 历史 Actions 方案及失败证据见 `docs/wukong-code-project/specs/2026-11-02-1730-motion-cloud-automation-design.md`、对应计划。当前方案见 `docs/wukong-code-project/specs/2026-11-02-codex-cloud-motion-design.md`；持续记录在 GitHub issue #68。
+
+## 2026-11-02 实际验证状态
+
+- Cloud 环境 `waytoai-pro` 已保存配置，environmentConfigId 为 `77820de1-bc19-4d08-b02d-6027f1e28aa8~asenvcfg_5ba40fbf42a081919846d02a8a695303`，仅关联本仓库。
+- Cloud 内 1124 项 Vitest、97 项 Node 测试及生产/i18n构建通过，预览HTTP200，三库checkout重复准备通过；GitHub仓库/PR/CI可读，连接返回push=true，实际创建/合并PR和发布仍未验证。
+- 浏览器基线失败：缺少指定Chromium。下载目标被旧运行实例策略拒绝；草稿已保存包含storage.googleapis.com等8域名，但实例未采用最新策略。未跳过浏览器验收。
+- 环境发布连续两次返回“无法发布环境，你的设置已保存”。只读诊断没有发布错误码或历史（records为空），不能把下载403断言为发布失败原因。环境尚未发布/不可用于新任务；**06:00日程未创建，自动提交部署端到端试跑未完成**。需先解决Cloud环境发布，再验证新实例和日程绑定。未用普通ChatGPT提醒或本机任务替代。
+- 本机任务只读复核为ACTIVE、每天07:00，未修改或停用；旧Actions AI整合仍disabled_manually。PR #72已合并，文档基线CI/CD run41429619041成功；这不代表Cloud整合已部署成功。
+- 本机审计截图：`.audit/codex-cloud/environment-publish-failed.jpg`；Cloud设置会话：`https://chatgpt.com/local/01a19bcb-c69e-7372-adae-46d3cb52c00a`。故障恢复后先完成精确Playwright安装及三语/双尺寸基线，再验证真正绑定Cloud环境的06:00调度及完整发布。
