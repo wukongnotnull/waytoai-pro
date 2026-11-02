@@ -46,3 +46,18 @@ it.each(['valid','package-scripts','outside-scope'])('verifies a real isolated G
   else expect(execute).toThrow()
  }finally{rmSync(dir,{recursive:true,force:true})}
 })
+it('creates a proposal with new files while leaving the protected original index untouched',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'motion-proposal-test-'))
+ const git=(...args)=>execFileSync('git',args,{cwd:dir,encoding:'utf8'}).trim()
+ try{
+  writeFileSync(join(dir,'.gitignore'),'.audit/\n');writeFileSync(join(dir,'existing.txt'),'old')
+  git('init','-q');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');git('add','.');git('commit','-qm','base')
+  const index=readFileSync(join(dir,'.git/index'))
+  writeFileSync(join(dir,'existing.txt'),'changed');writeFileSync(join(dir,'new.txt'),'new')
+  execFileSync(process.execPath,[resolve('scripts/motion-automation/proposal.mjs')],{cwd:dir})
+  const patch=readFileSync(join(dir,'.audit/motion-daily.patch'),'utf8')
+  expect(patch).toContain('existing.txt');expect(patch).toContain('new.txt')
+  expect(readFileSync(join(dir,'.git/index')).equals(index)).toBe(true)
+  expect(git('diff','--cached','--name-only')).toBe('')
+ }finally{rmSync(dir,{recursive:true,force:true})}
+})

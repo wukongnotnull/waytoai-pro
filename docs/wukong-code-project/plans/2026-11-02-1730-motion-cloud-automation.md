@@ -12,3 +12,10 @@
 2. 新增三阶段daily workflow和Codex prompt，补齐CI字体依赖与受预期SHA约束的dispatch入口；配置README迁移和故障处理。
 3. 本地单元/全量测试、构建、静态workflow检查；提交推送迁移分支，CI通过后按授权合并发布基线。
 4. Secret存在后手动真实试跑，跟踪所有阶段及原CI部署和线上smoke；成功后设置MOTION_DAILY_ENABLED=true，工具暂停本机任务。结果写本计划/issue。
+
+## 试跑记录
+
+- PR #69基线CI（含Node20、Node22和三语双尺寸Chromium交互）通过，合并cf45450后原部署run41423119688成功，生产基线406项已发布。
+- 首次真实cloud run41423572936在启动Codex前被官方Action参数校验拒绝：受保护策略不允许通过codex-args覆盖sandbox_workspace_write.network_access。verify/publish均跳过，没有发布未验证代码。
+- 按实际固定Action源码及官方permission文档，改为受支持的:workspace profile，不授予AI命令联网能力；源码和现有依赖前置准备。proposal工具通过/tmp临时索引/对象目录构造binary patch，保留原.git只读。新增失败契约测试先失败，再实现；22项专项/真实补丁/原CI契约及actionlint通过。
+- 首次完整真实整合、发布与线上验证成功前，MOTION_DAILY_ENABLED仍未开启，本机任务仍保留。
