@@ -18,6 +18,12 @@ export function validateReport(report,before,after){
  if(report.outcome==='no_candidates'&&refs.length===0)return []
  if(report.outcome!=='integrated'||!refs.length)throw new Error('Invalid integration outcome')
  if(!Array.isArray(report.checks)||!isDeepStrictEqual(report.checks.map(c=>c.ref).sort(),[...refs].sort())||report.checks.some(c=>!Array.isArray(c.steps)))throw new Error('Missing per-effect browser checks')
+ const selector=s=>typeof s==='string'&&s.trim().length>0&&!/:(?:has-text|text(?:-is|-matches)?|visible)\b|>>/.test(s)
+ for(const check of report.checks)for(const step of check.steps){
+  if(!step||!selector(step.selector)||!['click','fill','press','hover'].includes(step.action)||(['fill','press'].includes(step.action)&&typeof step.value!=='string'))throw new Error('Invalid browser check action')
+  const e=step.expect
+  if(e&&(!selector(e.selector)||!(typeof e.textIncludes==='string'||(typeof e.attribute==='string'&&typeof e.value==='string'))))throw new Error('Invalid browser check expectation')
+ }
  return refs
 }
 export function extractProject(text){

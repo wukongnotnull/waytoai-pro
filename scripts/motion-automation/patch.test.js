@@ -61,3 +61,15 @@ it('creates a proposal with new files while leaving the protected original index
   expect(git('diff','--cached','--name-only')).toBe('')
  }finally{rmSync(dir,{recursive:true,force:true})}
 })
+
+it('rejects malformed browser action contracts before build or publication',()=>{
+ const validate=steps=>validateReport({outcome:'integrated',newRefs:[added.ref],checks:[{ref:added.ref,steps}]},[old],[old,added])
+ expect(()=>validate([{selector:'[data-folder="components"]',action:'press',value:'Enter',expect:{selector:'[data-folder="components"]',attribute:'aria-expanded',value:'true'}}])).not.toThrow()
+ for(const step of [
+  {selector:'button:has-text(components)',action:'click'},
+  {selector:'button',action:'unsupported'},
+  {selector:'button',action:'press'},
+  {selector:'',action:'click'},
+  {selector:'button',action:'click',expect:{selector:'button'}},
+ ])expect(()=>validate([step])).toThrow(/browser check/i)
+})

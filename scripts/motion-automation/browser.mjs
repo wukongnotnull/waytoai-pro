@@ -33,7 +33,7 @@ try{
     else if(step.action==='press')await target.press(String(step.value))
     else if(step.action==='hover')await target.hover()
     else throw new Error('Unsupported browser action')
-    if(step.expect){const el=frame.locator(step.expect.selector);if(step.expect.textIncludes!==undefined){await el.filter({hasText:String(step.expect.textIncludes)}).waitFor()}if(step.expect.attribute)assert.equal(await el.getAttribute(step.expect.attribute),String(step.expect.value))}
+    if(step.expect){const el=frame.locator(step.expect.selector);if(step.expect.textIncludes!==undefined){await el.filter({hasText:String(step.expect.textIncludes)}).waitFor()}if(step.expect.attribute){for(let i=0;i<100;i++){if(await el.getAttribute(step.expect.attribute)===String(step.expect.value))break;await page.waitForTimeout(50)}assert.equal(await el.getAttribute(step.expect.attribute),String(step.expect.value))}}
    }
    if(await page.locator('#d-play').getAttribute('aria-pressed')==='true')await page.locator('#d-play').click()
    await frame.locator('html.paused').waitFor()
