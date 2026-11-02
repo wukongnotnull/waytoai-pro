@@ -40,3 +40,13 @@ body[data-sample=light-rays] .extra-stage{background:#111227}body[data-sample=li
 body[data-sample=light-rays] .extra-stage [style*="--ray-width"]{width:calc(var(--ray-width)*.35)}
 body[data-sample=line-shadow-text] .extra-heading{font-size:64px!important;font-style:italic}
 body[data-sample=light-rays] .static-rays{background:conic-gradient(from 150deg at 50% 0,#111227,#525795,#111227)}
+
+/* Reduced-motion functional states must not wait for the frozen preview clock.
+   These selectors adapt only the locked upstream toolbar DOM inside our frames. */
+.search-toolbar[data-reduced=true] > div > div > div[style]{width:98px!important}
+.search-toolbar[data-reduced=true] > div > div > div[style]:has(input){width:min(300px,calc(100vw - 32px))!important}
+.panel-toolbar[data-reduced=true] [style*="height:"]{height:auto!important}
+.panel-toolbar[data-reduced=true] [style*="opacity:"]:has(> .block){opacity:1!important}
+.panel-toolbar[data-reduced=true]:not(:has(button.bg-zinc-100)) > div > div > .overflow-hidden{display:none}
+.blur-art[data-reduced=true][data-veiled=true] > .extra-blur > div{opacity:1!important}
+.blur-art[data-reduced=true][data-veiled=false] > .extra-blur > div{opacity:0!important}

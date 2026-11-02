@@ -1,5 +1,7 @@
+import {observeClipboard} from './clipboard.mjs'
 // Check actual production headers, opaque-origin frames, fonts and interactions.
 // Does not rewrite response headers or change the preview sandbox.
+import {checkReduced} from './reduced-checks.mjs'
 import {checkExtra} from './extra-checks.mjs'
 import {chromium} from 'playwright'
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
@@ -9,12 +11,12 @@ const selected=process.env.MOTION_LIVE_REFS?.split(',')
 const catalog=JSON.parse(readFileSync('public/motion-prompt/components/catalog.json','utf8')).filter(e=>!selected||selected.includes(e.ref))
 const baseline=JSON.parse(readFileSync('scripts/motion-automation/baseline-checks.json','utf8'))
 const output=process.env.MOTION_LIVE_OUTPUT||'.audit/live-previews';mkdirSync(output,{recursive:true})
-const browser=await chromium.launch({headless:true}),results=[]
+const browser=await chromium.launch({headless:true}),results=[],legacyResults=[]
 try{
  for(const locale of['','/en','/zh-TW'])for(const width of[1280,390]){
   const context=await browser.newContext({viewport:{width,height:844},permissions:['clipboard-write']})
   // Observe successful writes while preserving the real Clipboard API call.
-  await context.addInitScript(()=>{if(window===top&&navigator.clipboard){const write=navigator.clipboard.writeText.bind(navigator.clipboard);navigator.clipboard.writeText=async text=>{await write(text);window.__writtenText=text}}})
+  await observeClipboard(context)
   const page=await context.newPage(),errors=[],foreign=[]
   page.on('request',request=>{if(request.frame().parentFrame()&&/^https?:/.test(request.url())&&new URL(request.url()).origin!==new URL(base).origin)foreign.push(request.url())})
   page.on('pageerror',error=>errors.push(error.message))
@@ -48,16 +50,18 @@ try{
     await label.dispatchEvent('dragover',{dataTransfer:data});assert.match(await label.textContent(),/Drop to upload/);await label.dispatchEvent('drop',{dataTransfer:data});await frame.locator('li').filter({hasText:'drop.txt'}).waitFor()
    }
    for(const [button,text]of[['#d-copy-prompt',await page.locator('#d-prompt').textContent()],['#d-copy-code',null]]){
-    await page.evaluate(()=>{window.__writtenText=null});await page.locator(button).click();await page.waitForFunction(()=>typeof window.__writtenText==='string')
+    await page.evaluate(()=>{window.__writtenText=null});await page.locator(button).click();await page.waitForFunction(()=>typeof window.__writtenText==='string').catch(async error=>{writeFileSync(output+'/copy-failure.json',JSON.stringify({ref:entry.ref,locale,width,button,error:await page.evaluate(()=>window.__copyError)},null,2));await page.screenshot({path:output+'/copy-failure.png'});throw error})
     const copied=await page.evaluate(()=>window.__writtenText);if(text!==null)assert.equal(copied,text);else assert(copied.includes(entry.source.upstreamRef)&&copied.includes('===== package.json ====='))
    }
    assert.equal(await page.locator('#d-body > #d-source:last-child a').count(),2)
    if(await page.locator('#d-play').getAttribute('aria-pressed')==='true')await page.locator('#d-play').click();await frame.locator('html.paused').waitFor();await page.locator('#d-play').click()
    await page.emulateMedia({reducedMotion:'reduce'});await frame.locator('html[data-static=true]').waitFor()
+   if(['toolbar-dynamic','toolbar-expandable','progressive-blur'].includes(entry.slug)){await page.locator('#detail iframe').scrollIntoViewIfNeeded();await checkReduced(page,frame,entry.slug)}
    if(entry.slug==='file-drop'){await frame.locator('input').setInputFiles({name:'reduced.txt',mimeType:'text/plain',buffer:Buffer.from('x')});await frame.locator('li').filter({hasText:'reduced.txt'}).waitFor()}
    await page.emulateMedia({reducedMotion:'no-preference'});
    await page.locator('#detail iframe').scrollIntoViewIfNeeded();
    if(entry.slug==='toolbar-expandable'){
+    await frame.getByRole('button',{name:'Documents',exact:true}).click();
     let opacity=0;for(let i=0;i<30;i++){opacity=await frame.getByText('Project_Proposal.pdf').evaluate(el=>{let v=1;for(;el;el=el.parentElement)v*=+getComputedStyle(el).opacity;return v});if(opacity>0.99)break;await page.waitForTimeout(50)}
     assert(opacity>0.99,'Tool content resumes after pause and reduced motion')
    }
@@ -67,8 +71,16 @@ try{
    assert.deepEqual(foreign.slice(foreignStart),[],entry.ref+' external preview requests')
    results.push({ref:entry.ref,locale:locale||'zh-CN',width,fonts:'loaded',status:'passed'});console.log('Live preview passed: '+entry.ref+' '+(locale||'zh-CN')+' '+width)
   }
-  for(const ref of['lp--magnetic-button','web-motion--blur-up-gallery']){await page.goto(base+locale+'/motion-prompt#'+ref);await page.locator('#detail[open] #d-name').waitFor();assert.equal(await page.locator('#d-body > #d-source:last-child').count(),1);if(ref.startsWith('web-motion')){await page.frameLocator('#detail iframe').locator('body').waitFor();assert(!page.frames().some(f=>f.url().startsWith('chrome-error:')))}}
+  for(const ref of['lp--magnetic-button','web-motion--blur-up-gallery']){
+   await page.goto(base+locale+'/motion-prompt#'+ref);await page.locator('#detail[open] #d-name').waitFor();assert.equal(await page.locator('#d-body > #d-source:last-child').count(),1)
+   if(ref.startsWith('web-motion')){await page.frameLocator('#detail iframe').locator('body').waitFor();assert(!page.frames().some(f=>f.url().startsWith('chrome-error:')))}
+   const codeUrl=await page.evaluate(ref=>window.MP_CATALOG.elements.find(e=>e.ref===ref).codeUrl,ref)
+   for(const [button,expected]of[['#d-copy-prompt',await page.locator('#d-prompt').textContent()],['#d-copy-code',readFileSync('public'+codeUrl,'utf8')]]){
+    await page.evaluate(()=>{window.__writtenText=null});await page.locator(button).click();await page.waitForFunction(()=>typeof window.__writtenText==='string');assert.equal(await page.evaluate(()=>window.__writtenText),expected)
+   }
+   legacyResults.push({ref,locale:locale||'zh-CN',width,status:'passed'});console.log('Legacy copy passed: '+ref+' '+(locale||'zh-CN')+' '+width)
+  }
   await context.close()
  }
  console.log(`Live checks passed: ${results.length} component/locale/viewport combinations`)
-}finally{writeFileSync(output+'/results.json',JSON.stringify({base,checkedAt:new Date().toISOString(),results},null,2));await browser.close()}
+}finally{writeFileSync(output+'/results.json',JSON.stringify({base,checkedAt:new Date().toISOString(),results,legacy:legacyResults},null,2));await browser.close()}
