@@ -337,7 +337,7 @@
     "ref": "fluid--tabs",
     "codeUrl": "/motion-prompt/code/fluid--tabs.txt",
     "previewUrl": "/motion-prompt/components/previews/fluid--tabs.html",
-    "install": "npm install @radix-ui/react-dropdown-menu@2.2.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slider@1.6.1 @radix-ui/react-tabs@1.2.1 clsx@2.1.1 lucide-react@1.66.0 motion@14.9.0 react@19.3.1 react-dom@19.3.1 tailwind-merge@3.7.0",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 @radix-ui/react-dropdown-menu@2.2.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slider@1.6.1 @radix-ui/react-tabs@1.2.1",
     "usage": "export function TabsDemo(){\n  const [selected,setSelected]=useState(0),labels=['Overview','Activity','Settings']\n  return <main className=\"demo-shell\"><div className=\"demo-kicker\">NAVIGATION / FLUID HOVER</div><div className=\"fluid-tabs\"><Tabs {...{\"idPrefix\":\"sample-tabs\"}} selectedIndex={selected} onSelect={setSelected}>{labels.map((label,index)=><TabsItem key={label} label={label} index={index}/>)}</Tabs>{labels.map((label,index)=><TabsPanel key={label} index={index} selectedIndex={selected} idPrefix={\"sample-tabs\"}><p className=\"tab-content\">{label} · a shared surface follows your selection.</p></TabsPanel>)}</div></main>\n}",
     "license": "MIT",
     "licenseUrl": "/motion-prompt/components/licenses/fluid.txt",
@@ -434,7 +434,7 @@
     "ref": "fluid--dropdown",
     "codeUrl": "/motion-prompt/code/fluid--dropdown.txt",
     "previewUrl": "/motion-prompt/components/previews/fluid--dropdown.html",
-    "install": "npm install @radix-ui/react-dropdown-menu@2.2.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slider@1.6.1 @radix-ui/react-tabs@1.2.1 clsx@2.1.1 lucide-react@1.66.0 motion@14.9.0 react@19.3.1 react-dom@19.3.1 tailwind-merge@3.7.0",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 @radix-ui/react-dropdown-menu@2.2.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slider@1.6.1 @radix-ui/react-tabs@1.2.1",
     "usage": "export function DropdownDemo(){\n  const [selected,setSelected]=useState('Choose a view'),[open,setOpen]=useState(false)\n  return <main className=\"demo-shell\"><div className=\"demo-kicker\">MENU / SELECTION</div><DropdownMenu open={open} onOpenChange={setOpen}><DropdownTrigger className=\"demo-button\">{selected} ⌄</DropdownTrigger><DropdownContent {...{\"side\":\"bottom\",\"align\":\"center\",\"sideOffset\":8}}>{['Overview','Recent activity','Shared with me'].map(label=><MenuItem key={label} label={label} checked={selected===label} onSelect={()=>setSelected(label)}/>)}</DropdownContent></DropdownMenu><p className=\"demo-note\">Click to open · arrow keys to explore · Escape to close</p></main>\n}",
     "license": "MIT",
     "licenseUrl": "/motion-prompt/components/licenses/fluid.txt",
@@ -536,7 +536,7 @@
     "ref": "fluid--slider",
     "codeUrl": "/motion-prompt/code/fluid--slider.txt",
     "previewUrl": "/motion-prompt/components/previews/fluid--slider.html",
-    "install": "npm install @radix-ui/react-dropdown-menu@2.2.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slider@1.6.1 @radix-ui/react-tabs@1.2.1 clsx@2.1.1 lucide-react@1.66.0 motion@14.9.0 react@19.3.1 react-dom@19.3.1 tailwind-merge@3.7.0",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 @radix-ui/react-dropdown-menu@2.2.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slider@1.6.1 @radix-ui/react-tabs@1.2.1",
     "usage": "export function SliderDemo(){\n  const [value,setValue]=useState<number|[number,number]>(40)\n  return <main className=\"demo-shell\"><div className=\"demo-kicker\">INPUT / SPRING SNAP</div><div className=\"slider-wrap\"><Slider {...{\"min\":0,\"max\":100,\"step\":10,\"showSteps\":true,\"showValue\":true,\"size\":\"compact\",\"label\":\"Volume\",\"valuePosition\":\"bottom\"}} value={value} onChange={setValue}/></div><p className=\"demo-note\">Drag, use arrow keys, or edit the value</p></main>\n}",
     "license": "MIT",
     "licenseUrl": "/motion-prompt/components/licenses/fluid.txt",
@@ -1027,7 +1027,7 @@
     "ref": "fluid--carousel-dots",
     "codeUrl": "/motion-prompt/code/fluid--carousel-dots.txt",
     "previewUrl": "/motion-prompt/components/previews/fluid--carousel-dots.html",
-    "install": "npm install @radix-ui/react-dropdown-menu@2.2.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slider@1.6.1 @radix-ui/react-tabs@1.2.1 clsx@2.1.1 lucide-react@1.66.0 motion@14.9.0 react@19.3.1 react-dom@19.3.1 tailwind-merge@3.7.0",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 @radix-ui/react-dropdown-menu@2.2.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slider@1.6.1 @radix-ui/react-tabs@1.2.1",
     "usage": "export function DotsDemo(){\n  const [value,setValue]=useState(0),[hovered,setHovered]=useState(false),{playing}=usePreviewMotion()\n  const labels=['Collect','Arrange','Refine','Deliver']\n  return <main className=\"demo-shell dots-demo\"><div className=\"demo-kicker\">NAVIGATION / TIMED PROGRESS</div><div className=\"dots-preview\" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocus={()=>setHovered(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setHovered(false)}}><div className=\"dots-slide\"><span>0{value+1}</span><h1>{labels[value]}</h1><p>One step at a time.</p></div><CarouselDots {...{\"count\":4,\"autoplay\":{\"duration\":3200,\"loop\":true}}} value={value} onValueChange={setValue} autoplay={{...{\"count\":4,\"autoplay\":{\"duration\":3200,\"loop\":true}}.autoplay,paused:!playing||hovered}}/></div><p className=\"demo-note\">Click a dot · hover or focus to pause the timer</p></main>\n}",
     "license": "MIT",
     "licenseUrl": "/motion-prompt/components/licenses/fluid.txt",
@@ -1123,7 +1123,7 @@
     "ref": "fluid--thinking-indicator",
     "codeUrl": "/motion-prompt/code/fluid--thinking-indicator.txt",
     "previewUrl": "/motion-prompt/components/previews/fluid--thinking-indicator.html",
-    "install": "npm install @radix-ui/react-dropdown-menu@2.2.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slider@1.6.1 @radix-ui/react-tabs@1.2.1 clsx@2.1.1 lucide-react@1.66.0 motion@14.9.0 react@19.3.1 react-dom@19.3.1 tailwind-merge@3.7.0",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 @radix-ui/react-dropdown-menu@2.2.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slider@1.6.1 @radix-ui/react-tabs@1.2.1",
     "usage": "export function ThinkingDemo(){\n  const [done,setDone]=useState(false),{reduced}=usePreviewMotion()\n  return <main className=\"demo-shell thinking-demo\"><div className=\"demo-kicker\">STATUS / PATH MORPH</div><div className=\"thinking-stage\">{done?<p role=\"status\">Ready to continue ✓</p>:reduced?<p role=\"status\">Thinking…</p>:<ThinkingIndicator {...{\"showIcon\":true,\"size\":\"default\"}}/>}</div><button className=\"demo-button thinking-toggle\" onClick={()=>setDone(v=>!v)}>{done?'Think again':'Mark ready'}</button><p className=\"demo-note\">Circle ⇄ infinity · real task state belongs to your app</p></main>\n}",
     "license": "MIT",
     "licenseUrl": "/motion-prompt/components/licenses/fluid.txt",
@@ -1454,6 +1454,1948 @@
       "en": [
         "The dashed zone lifts and glows on file drag-over. Click or use the keyboard to open the native picker, then see file names and sizes. Files stay local; no contents are read or uploaded.",
         "Demo parameters: {\"multiple\":true}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "magicui",
+    "slug": "glyph-matrix",
+    "id": "M001",
+    "export": "MatrixDemo",
+    "component": "GlyphMatrix",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "atmosphere"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "click"
+      ]
+    },
+    "triggers": [
+      "auto",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "独立突变字符矩阵",
+      "zh-TW": "獨立突變字元矩陣",
+      "en": "Mutating Glyph Matrix"
+    },
+    "meaning": {
+      "zh-CN": "整面字符网格随机替换字形与亮度，可切换字符集；区别于标题文字解码。",
+      "zh-TW": "整面字元網格隨機替換字形與亮度，可切換字元集；區別於標題文字解碼。",
+      "en": "Canvas cells independently mutate glyphs and opacity; switch the alphabet, rather than decoding a headline."
+    },
+    "use": {
+      "zh-CN": "用于技术产品背景和低对比数据氛围。",
+      "zh-TW": "用於技術產品背景和低對比資料氛圍。",
+      "en": "Use for technical product backgrounds and quiet data ambience."
+    },
+    "parameters": {
+      "glyphs": "01+*/",
+      "cellSize": 18,
+      "mutationRate": 0.06,
+      "interval": 100,
+      "fadeBottom": 0.4,
+      "color": "#6366f1"
+    },
+    "path": "apps/www/registry/magicui/glyph-matrix.tsx",
+    "source": {
+      "repo": "magicuidesign/magicui",
+      "upstreamRef": "cb679056c9a8dd92598fee0299ba1af14ec1482f",
+      "path": "apps/www/registry/magicui/glyph-matrix.tsx",
+      "url": "https://github.com/magicuidesign/magicui/blob/cb679056c9a8dd92598fee0299ba1af14ec1482f/apps/www/registry/magicui/glyph-matrix.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 16,
+    "cycle": 8,
+    "ref": "magicui--glyph-matrix",
+    "codeUrl": "/motion-prompt/code/magicui--glyph-matrix.txt",
+    "previewUrl": "/motion-prompt/components/previews/magicui--glyph-matrix.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-accordion@1.3.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slot@1.5.0",
+    "usage": "export function MatrixDemo(){\n  const [alternate,setAlternate]=useState(false),{reduced}=usePreviewMotion(),[supported]=useState(hasCanvas)\n  return <Shell note=\"Independent cell mutations · change the alphabet\" control={<button className=\"demo-button\" onClick={()=>setAlternate(v=>!v)}>Alphabet: {alternate?'ABC':'01'}</button>}>{reduced||!supported?<StaticScene kind=\"matrix\"/>:<GlyphMatrix {...{\"glyphs\":\"01+*/\",\"cellSize\":18,\"mutationRate\":0.06,\"interval\":100,\"fadeBottom\":0.4,\"color\":\"#6366f1\"}} glyphs={alternate?'ABC+*/':{\"glyphs\":\"01+*/\",\"cellSize\":18,\"mutationRate\":0.06,\"interval\":100,\"fadeBottom\":0.4,\"color\":\"#6366f1\"}.glyphs}/>}<strong className=\"scene-label\">Mutable by design.</strong></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/magicui.txt",
+    "attribution": "MIT © Magic UI",
+    "tags": [
+      "Magic UI",
+      "glyph-matrix",
+      "GlyphMatrix",
+      "react"
+    ],
+    "category": "atmosphere",
+    "summary": {
+      "zh-CN": "整面字符网格随机替换字形与亮度，可切换字符集；区别于标题文字解码。",
+      "zh-TW": "整面字元網格隨機替換字形與亮度，可切換字元集；區別於標題文字解碼。",
+      "en": "Canvas cells independently mutate glyphs and opacity; switch the alphabet, rather than decoding a headline."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：独立突变字符矩阵",
+      "zh-TW": "請在我的專案加入這個互動：獨立突變字元矩陣",
+      "en": "Add this interaction to my project: Mutating Glyph Matrix"
+    },
+    "spec": {
+      "zh-CN": [
+        "整面字符网格随机替换字形与亮度，可切换字符集；区别于标题文字解码。",
+        "演示参数：{\"glyphs\":\"01+*/\",\"cellSize\":18,\"mutationRate\":0.06,\"interval\":100,\"fadeBottom\":0.4,\"color\":\"#6366f1\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "整面字元網格隨機替換字形與亮度，可切換字元集；區別於標題文字解碼。",
+        "示範參數：{\"glyphs\":\"01+*/\",\"cellSize\":18,\"mutationRate\":0.06,\"interval\":100,\"fadeBottom\":0.4,\"color\":\"#6366f1\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Canvas cells independently mutate glyphs and opacity; switch the alphabet, rather than decoding a headline.",
+        "Demo parameters: {\"glyphs\":\"01+*/\",\"cellSize\":18,\"mutationRate\":0.06,\"interval\":100,\"fadeBottom\":0.4,\"color\":\"#6366f1\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "magicui",
+    "slug": "flickering-grid",
+    "id": "M002",
+    "export": "FlickerDemo",
+    "component": "FlickeringGrid",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "atmosphere"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "click"
+      ]
+    },
+    "triggers": [
+      "auto",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "随机闪烁方格背景",
+      "zh-TW": "隨機閃爍方格背景",
+      "en": "Stochastic Flickering Grid"
+    },
+    "meaning": {
+      "zh-CN": "各方格独立改变透明度，可调整格间距；不产生跟随指针的传播波。",
+      "zh-TW": "各方格獨立改變透明度，可調整格間距；不產生跟隨指標的傳播波。",
+      "en": "Square cells independently change opacity; adjust spacing, with no pointer-propagated wave."
+    },
+    "use": {
+      "zh-CN": "用于安静的点阵背景和技术品牌页面。",
+      "zh-TW": "用於安靜的點陣背景和技術品牌頁面。",
+      "en": "Use for quiet pixel backgrounds and technical branding."
+    },
+    "parameters": {
+      "squareSize": 5,
+      "gridGap": 7,
+      "flickerChance": 0.4,
+      "color": "#4f46e5",
+      "maxOpacity": 0.6
+    },
+    "path": "apps/www/registry/magicui/flickering-grid.tsx",
+    "source": {
+      "repo": "magicuidesign/magicui",
+      "upstreamRef": "cb679056c9a8dd92598fee0299ba1af14ec1482f",
+      "path": "apps/www/registry/magicui/flickering-grid.tsx",
+      "url": "https://github.com/magicuidesign/magicui/blob/cb679056c9a8dd92598fee0299ba1af14ec1482f/apps/www/registry/magicui/flickering-grid.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 17,
+    "cycle": 8,
+    "ref": "magicui--flickering-grid",
+    "codeUrl": "/motion-prompt/code/magicui--flickering-grid.txt",
+    "previewUrl": "/motion-prompt/components/previews/magicui--flickering-grid.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-accordion@1.3.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slot@1.5.0",
+    "usage": "export function FlickerDemo(){\n  const [dense,setDense]=useState(false),{reduced}=usePreviewMotion(),[supported]=useState(hasCanvas)\n  return <Shell note=\"Independent random opacity · no pointer wave\" control={<button className=\"demo-button\" aria-pressed={dense} onClick={()=>setDense(v=>!v)}>Density: {dense?'fine':'wide'}</button>}>{reduced||!supported?<StaticScene kind=\"pixels\"/>:<FlickeringGrid {...{\"squareSize\":5,\"gridGap\":7,\"flickerChance\":0.4,\"color\":\"#4f46e5\",\"maxOpacity\":0.6}} gridGap={dense?3:7}/>}<strong className=\"scene-label\">A quiet signal.</strong></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/magicui.txt",
+    "attribution": "MIT © Magic UI",
+    "tags": [
+      "Magic UI",
+      "flickering-grid",
+      "FlickeringGrid",
+      "react"
+    ],
+    "category": "atmosphere",
+    "summary": {
+      "zh-CN": "各方格独立改变透明度，可调整格间距；不产生跟随指针的传播波。",
+      "zh-TW": "各方格獨立改變透明度，可調整格間距；不產生跟隨指標的傳播波。",
+      "en": "Square cells independently change opacity; adjust spacing, with no pointer-propagated wave."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：随机闪烁方格背景",
+      "zh-TW": "請在我的專案加入這個互動：隨機閃爍方格背景",
+      "en": "Add this interaction to my project: Stochastic Flickering Grid"
+    },
+    "spec": {
+      "zh-CN": [
+        "各方格独立改变透明度，可调整格间距；不产生跟随指针的传播波。",
+        "演示参数：{\"squareSize\":5,\"gridGap\":7,\"flickerChance\":0.4,\"color\":\"#4f46e5\",\"maxOpacity\":0.6}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "各方格獨立改變透明度，可調整格間距；不產生跟隨指標的傳播波。",
+        "示範參數：{\"squareSize\":5,\"gridGap\":7,\"flickerChance\":0.4,\"color\":\"#4f46e5\",\"maxOpacity\":0.6}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Square cells independently change opacity; adjust spacing, with no pointer-propagated wave.",
+        "Demo parameters: {\"squareSize\":5,\"gridGap\":7,\"flickerChance\":0.4,\"color\":\"#4f46e5\",\"maxOpacity\":0.6}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "magicui",
+    "slug": "light-rays",
+    "id": "M003",
+    "export": "RaysDemo",
+    "component": "LightRays",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "atmosphere"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "click"
+      ]
+    },
+    "triggers": [
+      "auto",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "顶部摆动体积光束",
+      "zh-TW": "頂部擺動體積光束",
+      "en": "Swaying Volumetric Light Rays"
+    },
+    "meaning": {
+      "zh-CN": "多束柔光从顶边投射、摆动并消隐，可切换光束数量；区别于大面积极光渐变。",
+      "zh-TW": "多束柔光從頂邊投射、擺動並消隱，可切換光束數量；區別於大面積極光漸層。",
+      "en": "Soft top-origin rays sway and fade; change their count, distinct from broad aurora gradients."
+    },
+    "use": {
+      "zh-CN": "用于产品主视觉和舞台感背景。",
+      "zh-TW": "用於產品主視覺和舞台感背景。",
+      "en": "Use for product heroes and stage lighting."
+    },
+    "parameters": {
+      "count": 3,
+      "color": "rgba(129,140,248,0.8)",
+      "blur": 8,
+      "speed": 6,
+      "length": "400px"
+    },
+    "path": "apps/www/registry/magicui/light-rays.tsx",
+    "source": {
+      "repo": "magicuidesign/magicui",
+      "upstreamRef": "cb679056c9a8dd92598fee0299ba1af14ec1482f",
+      "path": "apps/www/registry/magicui/light-rays.tsx",
+      "url": "https://github.com/magicuidesign/magicui/blob/cb679056c9a8dd92598fee0299ba1af14ec1482f/apps/www/registry/magicui/light-rays.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 18,
+    "cycle": 8,
+    "ref": "magicui--light-rays",
+    "codeUrl": "/motion-prompt/code/magicui--light-rays.txt",
+    "previewUrl": "/motion-prompt/components/previews/magicui--light-rays.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-accordion@1.3.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slot@1.5.0",
+    "usage": "export function RaysDemo(){\n  const [more,setMore]=useState(false),{reduced}=usePreviewMotion()\n  return <Shell note=\"Top-origin rays · sway, brighten and fade\" control={<button className=\"demo-button\" onClick={()=>setMore(v=>!v)}>Rays: {more?6:3}</button>}>{reduced?<StaticScene kind=\"rays\"/>:<LightRays {...{\"count\":3,\"color\":\"rgba(129,140,248,0.8)\",\"blur\":8,\"speed\":6,\"length\":\"400px\"}} count={more?6:3}/>}<strong className=\"scene-label\">Into the light.</strong></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/magicui.txt",
+    "attribution": "MIT © Magic UI",
+    "tags": [
+      "Magic UI",
+      "light-rays",
+      "LightRays",
+      "react"
+    ],
+    "category": "atmosphere",
+    "summary": {
+      "zh-CN": "多束柔光从顶边投射、摆动并消隐，可切换光束数量；区别于大面积极光渐变。",
+      "zh-TW": "多束柔光從頂邊投射、擺動並消隱，可切換光束數量；區別於大面積極光漸層。",
+      "en": "Soft top-origin rays sway and fade; change their count, distinct from broad aurora gradients."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：顶部摆动体积光束",
+      "zh-TW": "請在我的專案加入這個互動：頂部擺動體積光束",
+      "en": "Add this interaction to my project: Swaying Volumetric Light Rays"
+    },
+    "spec": {
+      "zh-CN": [
+        "多束柔光从顶边投射、摆动并消隐，可切换光束数量；区别于大面积极光渐变。",
+        "演示参数：{\"count\":3,\"color\":\"rgba(129,140,248,0.8)\",\"blur\":8,\"speed\":6,\"length\":\"400px\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "多束柔光從頂邊投射、擺動並消隱，可切換光束數量；區別於大面積極光漸層。",
+        "示範參數：{\"count\":3,\"color\":\"rgba(129,140,248,0.8)\",\"blur\":8,\"speed\":6,\"length\":\"400px\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Soft top-origin rays sway and fade; change their count, distinct from broad aurora gradients.",
+        "Demo parameters: {\"count\":3,\"color\":\"rgba(129,140,248,0.8)\",\"blur\":8,\"speed\":6,\"length\":\"400px\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "magicui",
+    "slug": "warp-background",
+    "id": "M004",
+    "export": "WarpDemo",
+    "component": "WarpBackground",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "atmosphere"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "click"
+      ]
+    },
+    "triggers": [
+      "auto",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "四壁透视流光隧道",
+      "zh-TW": "四壁透視流光隧道",
+      "en": "Four-wall Beam Tunnel"
+    },
+    "meaning": {
+      "zh-CN": "光束沿四面透视网格向远处流动；可改变透视深度，区别于平面网格光束。",
+      "zh-TW": "光束沿四面透視網格向遠處流動；可改變透視深度，區別於平面網格光束。",
+      "en": "Beams travel along four perspective walls; change depth rather than animating a flat grid."
+    },
+    "use": {
+      "zh-CN": "用于空间感主视觉和集成展示背景。",
+      "zh-TW": "用於空間感主視覺和整合展示背景。",
+      "en": "Use for spatial heroes and integration showcases."
+    },
+    "parameters": {
+      "perspective": 100,
+      "beamsPerSide": 3,
+      "beamSize": 5,
+      "beamDuration": 3,
+      "beamDelayMin": 0,
+      "beamDelayMax": 2,
+      "gridColor": "#c7d2fe"
+    },
+    "path": "apps/www/registry/magicui/warp-background.tsx",
+    "source": {
+      "repo": "magicuidesign/magicui",
+      "upstreamRef": "cb679056c9a8dd92598fee0299ba1af14ec1482f",
+      "path": "apps/www/registry/magicui/warp-background.tsx",
+      "url": "https://github.com/magicuidesign/magicui/blob/cb679056c9a8dd92598fee0299ba1af14ec1482f/apps/www/registry/magicui/warp-background.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 19,
+    "cycle": 8,
+    "ref": "magicui--warp-background",
+    "codeUrl": "/motion-prompt/code/magicui--warp-background.txt",
+    "previewUrl": "/motion-prompt/components/previews/magicui--warp-background.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-accordion@1.3.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slot@1.5.0",
+    "usage": "export function WarpDemo(){\n  const [deep,setDeep]=useState(false),{reduced}=usePreviewMotion()\n  return <Shell note=\"Four perspective walls · travelling beams\" control={<button className=\"demo-button\" onClick={()=>setDeep(v=>!v)}>Perspective: {deep?180:100}</button>}>{reduced?<StaticScene kind=\"tunnel\"/>:<WarpBackground {...{\"perspective\":100,\"beamsPerSide\":3,\"beamSize\":5,\"beamDuration\":3,\"beamDelayMin\":0,\"beamDelayMax\":2,\"gridColor\":\"#c7d2fe\"}} perspective={deep?180:100} className=\"warp-stage\"><strong>New dimensions.</strong></WarpBackground>}</Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/magicui.txt",
+    "attribution": "MIT © Magic UI",
+    "tags": [
+      "Magic UI",
+      "warp-background",
+      "WarpBackground",
+      "react"
+    ],
+    "category": "atmosphere",
+    "summary": {
+      "zh-CN": "光束沿四面透视网格向远处流动；可改变透视深度，区别于平面网格光束。",
+      "zh-TW": "光束沿四面透視網格向遠處流動；可改變透視深度，區別於平面網格光束。",
+      "en": "Beams travel along four perspective walls; change depth rather than animating a flat grid."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：四壁透视流光隧道",
+      "zh-TW": "請在我的專案加入這個互動：四壁透視流光隧道",
+      "en": "Add this interaction to my project: Four-wall Beam Tunnel"
+    },
+    "spec": {
+      "zh-CN": [
+        "光束沿四面透视网格向远处流动；可改变透视深度，区别于平面网格光束。",
+        "演示参数：{\"perspective\":100,\"beamsPerSide\":3,\"beamSize\":5,\"beamDuration\":3,\"beamDelayMin\":0,\"beamDelayMax\":2,\"gridColor\":\"#c7d2fe\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "光束沿四面透視網格向遠處流動；可改變透視深度，區別於平面網格光束。",
+        "示範參數：{\"perspective\":100,\"beamsPerSide\":3,\"beamSize\":5,\"beamDuration\":3,\"beamDelayMin\":0,\"beamDelayMax\":2,\"gridColor\":\"#c7d2fe\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Beams travel along four perspective walls; change depth rather than animating a flat grid.",
+        "Demo parameters: {\"perspective\":100,\"beamsPerSide\":3,\"beamSize\":5,\"beamDuration\":3,\"beamDelayMin\":0,\"beamDelayMax\":2,\"gridColor\":\"#c7d2fe\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "magicui",
+    "slug": "meteors",
+    "id": "M005",
+    "export": "MeteorsDemo",
+    "component": "Meteors",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "atmosphere"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "click"
+      ]
+    },
+    "triggers": [
+      "auto",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "可转向斜行流星雨",
+      "zh-TW": "可轉向斜行流星雨",
+      "en": "Directional Meteor Trails"
+    },
+    "meaning": {
+      "zh-CN": "带细长尾迹的流星分批斜穿画面，可调整角度；区别于无方向的粒子漂浮。",
+      "zh-TW": "帶細長尾跡的流星分批斜穿畫面，可調整角度；區別於無方向的粒子漂浮。",
+      "en": "Long-tailed meteors cross diagonally in staggered groups; change direction instead of drifting particles."
+    },
+    "use": {
+      "zh-CN": "用于夜空、发布活动和背景点缀。",
+      "zh-TW": "用於夜空、發布活動和背景點綴。",
+      "en": "Use for night-sky heroes, launches and background accents."
+    },
+    "parameters": {
+      "number": 16,
+      "minDelay": 0,
+      "maxDelay": 2,
+      "minDuration": 2,
+      "maxDuration": 5,
+      "angle": 215
+    },
+    "path": "apps/www/registry/magicui/meteors.tsx",
+    "source": {
+      "repo": "magicuidesign/magicui",
+      "upstreamRef": "cb679056c9a8dd92598fee0299ba1af14ec1482f",
+      "path": "apps/www/registry/magicui/meteors.tsx",
+      "url": "https://github.com/magicuidesign/magicui/blob/cb679056c9a8dd92598fee0299ba1af14ec1482f/apps/www/registry/magicui/meteors.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 20,
+    "cycle": 8,
+    "ref": "magicui--meteors",
+    "codeUrl": "/motion-prompt/code/magicui--meteors.txt",
+    "previewUrl": "/motion-prompt/components/previews/magicui--meteors.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-accordion@1.3.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slot@1.5.0",
+    "usage": "export function MeteorsDemo(){\n  const [reverse,setReverse]=useState(false),{reduced}=usePreviewMotion()\n  return <Shell note=\"Long tails · staggered directional rain\" control={<button className=\"demo-button\" onClick={()=>setReverse(v=>!v)}>Angle: {reverse?235:215}°</button>}>{reduced?<StaticScene kind=\"meteors\"/>:<Meteors {...{\"number\":16,\"minDelay\":0,\"maxDelay\":2,\"minDuration\":2,\"maxDuration\":5,\"angle\":215}} angle={reverse?235:215}/>}<strong className=\"scene-label\">Make a wish.</strong></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/magicui.txt",
+    "attribution": "MIT © Magic UI",
+    "tags": [
+      "Magic UI",
+      "meteors",
+      "Meteors",
+      "react"
+    ],
+    "category": "atmosphere",
+    "summary": {
+      "zh-CN": "带细长尾迹的流星分批斜穿画面，可调整角度；区别于无方向的粒子漂浮。",
+      "zh-TW": "帶細長尾跡的流星分批斜穿畫面，可調整角度；區別於無方向的粒子漂浮。",
+      "en": "Long-tailed meteors cross diagonally in staggered groups; change direction instead of drifting particles."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：可转向斜行流星雨",
+      "zh-TW": "請在我的專案加入這個互動：可轉向斜行流星雨",
+      "en": "Add this interaction to my project: Directional Meteor Trails"
+    },
+    "spec": {
+      "zh-CN": [
+        "带细长尾迹的流星分批斜穿画面，可调整角度；区别于无方向的粒子漂浮。",
+        "演示参数：{\"number\":16,\"minDelay\":0,\"maxDelay\":2,\"minDuration\":2,\"maxDuration\":5,\"angle\":215}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "帶細長尾跡的流星分批斜穿畫面，可調整角度；區別於無方向的粒子漂浮。",
+        "示範參數：{\"number\":16,\"minDelay\":0,\"maxDelay\":2,\"minDuration\":2,\"maxDuration\":5,\"angle\":215}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Long-tailed meteors cross diagonally in staggered groups; change direction instead of drifting particles.",
+        "Demo parameters: {\"number\":16,\"minDelay\":0,\"maxDelay\":2,\"minDuration\":2,\"maxDuration\":5,\"angle\":215}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "magicui",
+    "slug": "line-shadow-text",
+    "id": "M006",
+    "export": "ShadowDemo",
+    "component": "LineShadowText",
+    "taxonomy": {
+      "path": [
+        "text",
+        "headlines"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "click"
+      ]
+    },
+    "triggers": [
+      "auto",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "流动斜线字影",
+      "zh-TW": "流動斜線字影",
+      "en": "Moving Hatched Text Shadow"
+    },
+    "meaning": {
+      "zh-CN": "文字后方的细斜线阴影持续平移，可切换阴影色；不是字内扫光。",
+      "zh-TW": "文字後方的細斜線陰影持續平移，可切換陰影色；不是字內掃光。",
+      "en": "A fine hatched shadow moves behind the glyphs; change its ink, distinct from a light sweep inside text."
+    },
+    "use": {
+      "zh-CN": "用于短标题和印刷风格品牌文字。",
+      "zh-TW": "用於短標題和印刷風格品牌文字。",
+      "en": "Use for short headlines and print-inspired branding."
+    },
+    "parameters": {
+      "shadowColor": "#6366f1"
+    },
+    "path": "apps/www/registry/magicui/line-shadow-text.tsx",
+    "source": {
+      "repo": "magicuidesign/magicui",
+      "upstreamRef": "cb679056c9a8dd92598fee0299ba1af14ec1482f",
+      "path": "apps/www/registry/magicui/line-shadow-text.tsx",
+      "url": "https://github.com/magicuidesign/magicui/blob/cb679056c9a8dd92598fee0299ba1af14ec1482f/apps/www/registry/magicui/line-shadow-text.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 21,
+    "cycle": 8,
+    "ref": "magicui--line-shadow-text",
+    "codeUrl": "/motion-prompt/code/magicui--line-shadow-text.txt",
+    "previewUrl": "/motion-prompt/components/previews/magicui--line-shadow-text.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-accordion@1.3.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slot@1.5.0",
+    "usage": "export function ShadowDemo(){\n  const [pink,setPink]=useState(false),{reduced}=usePreviewMotion()\n  return <Shell note=\"Moving hatched shadow · crisp foreground\" control={<button className=\"demo-button\" onClick={()=>setPink(v=>!v)}>Ink: {pink?'rose':'indigo'}</button>}>{reduced?<strong className=\"extra-heading\">Shadow</strong>:<LineShadowText {...{\"shadowColor\":\"#6366f1\"}} shadowColor={pink?'#ec4899':'#6366f1'} className=\"extra-heading\">Shadow</LineShadowText>}</Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/magicui.txt",
+    "attribution": "MIT © Magic UI",
+    "tags": [
+      "Magic UI",
+      "line-shadow-text",
+      "LineShadowText",
+      "react"
+    ],
+    "category": "headlines",
+    "summary": {
+      "zh-CN": "文字后方的细斜线阴影持续平移，可切换阴影色；不是字内扫光。",
+      "zh-TW": "文字後方的細斜線陰影持續平移，可切換陰影色；不是字內掃光。",
+      "en": "A fine hatched shadow moves behind the glyphs; change its ink, distinct from a light sweep inside text."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：流动斜线字影",
+      "zh-TW": "請在我的專案加入這個互動：流動斜線字影",
+      "en": "Add this interaction to my project: Moving Hatched Text Shadow"
+    },
+    "spec": {
+      "zh-CN": [
+        "文字后方的细斜线阴影持续平移，可切换阴影色；不是字内扫光。",
+        "演示参数：{\"shadowColor\":\"#6366f1\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "文字後方的細斜線陰影持續平移，可切換陰影色；不是字內掃光。",
+        "示範參數：{\"shadowColor\":\"#6366f1\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "A fine hatched shadow moves behind the glyphs; change its ink, distinct from a light sweep inside text.",
+        "Demo parameters: {\"shadowColor\":\"#6366f1\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "magicui",
+    "slug": "interactive-hover-button",
+    "id": "M007",
+    "export": "HoverDemo",
+    "component": "InteractiveHoverButton",
+    "taxonomy": {
+      "path": [
+        "actions",
+        "buttons"
+      ],
+      "techniques": [],
+      "triggers": [
+        "pointer",
+        "click"
+      ]
+    },
+    "triggers": [
+      "pointer",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "圆点铺底箭头按钮",
+      "zh-TW": "圓點鋪底箭頭按鈕",
+      "en": "Dot-fill Arrow Button"
+    },
+    "meaning": {
+      "zh-CN": "悬停时小圆点扩展成底色，原标签右移退场，带箭头标签入场；可点击计数。",
+      "zh-TW": "懸停時小圓點擴展成底色，原標籤右移退場，帶箭頭標籤入場；可點擊計數。",
+      "en": "Hover expands a dot into the fill as the old label slides out and an arrow label enters; clicking increments a counter."
+    },
+    "use": {
+      "zh-CN": "用于简洁的产品入口和行动按钮。",
+      "zh-TW": "用於簡潔的產品入口和行動按鈕。",
+      "en": "Use for product entry points and calls to action."
+    },
+    "parameters": {
+      "children": "Explore"
+    },
+    "path": "apps/www/registry/magicui/interactive-hover-button.tsx",
+    "source": {
+      "repo": "magicuidesign/magicui",
+      "upstreamRef": "cb679056c9a8dd92598fee0299ba1af14ec1482f",
+      "path": "apps/www/registry/magicui/interactive-hover-button.tsx",
+      "url": "https://github.com/magicuidesign/magicui/blob/cb679056c9a8dd92598fee0299ba1af14ec1482f/apps/www/registry/magicui/interactive-hover-button.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 22,
+    "cycle": 8,
+    "ref": "magicui--interactive-hover-button",
+    "codeUrl": "/motion-prompt/code/magicui--interactive-hover-button.txt",
+    "previewUrl": "/motion-prompt/components/previews/magicui--interactive-hover-button.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-accordion@1.3.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slot@1.5.0",
+    "usage": "export function HoverDemo(){\n  const [count,setCount]=useState(0)\n  return <Shell note={'Clicked '+count+' times · hover or focus, then activate'}><InteractiveHoverButton {...{\"children\":\"Explore\"}} className=\"extra-hover\" onClick={()=>setCount(n=>n+1)}>Explore</InteractiveHoverButton></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/magicui.txt",
+    "attribution": "MIT © Magic UI",
+    "tags": [
+      "Magic UI",
+      "interactive-hover-button",
+      "InteractiveHoverButton",
+      "react"
+    ],
+    "category": "buttons",
+    "summary": {
+      "zh-CN": "悬停时小圆点扩展成底色，原标签右移退场，带箭头标签入场；可点击计数。",
+      "zh-TW": "懸停時小圓點擴展成底色，原標籤右移退場，帶箭頭標籤入場；可點擊計數。",
+      "en": "Hover expands a dot into the fill as the old label slides out and an arrow label enters; clicking increments a counter."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：圆点铺底箭头按钮",
+      "zh-TW": "請在我的專案加入這個互動：圓點鋪底箭頭按鈕",
+      "en": "Add this interaction to my project: Dot-fill Arrow Button"
+    },
+    "spec": {
+      "zh-CN": [
+        "悬停时小圆点扩展成底色，原标签右移退场，带箭头标签入场；可点击计数。",
+        "演示参数：{\"children\":\"Explore\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "懸停時小圓點擴展成底色，原標籤右移退場，帶箭頭標籤入場；可點擊計數。",
+        "示範參數：{\"children\":\"Explore\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Hover expands a dot into the fill as the old label slides out and an arrow label enters; clicking increments a counter.",
+        "Demo parameters: {\"children\":\"Explore\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "magicui",
+    "slug": "animated-circular-progress-bar",
+    "id": "M008",
+    "export": "GaugeDemo",
+    "component": "AnimatedCircularProgressBar",
+    "taxonomy": {
+      "path": [
+        "overlays",
+        "feedback"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "drag"
+      ]
+    },
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "间隙双弧百分比仪表",
+      "zh-TW": "間隙雙弧百分比儀表",
+      "en": "Gapped Dual-arc Progress Gauge"
+    },
+    "meaning": {
+      "zh-CN": "两段带间隙圆弧随真实百分比平滑变化，滑杆可调整数值；区别于直线经验条。",
+      "zh-TW": "兩段帶間隙圓弧隨真實百分比平滑變化，滑桿可調整數值；區別於直線經驗條。",
+      "en": "Two gapped arcs transition with a real percentage; adjust it with a slider, rather than filling a linear XP bar."
+    },
+    "use": {
+      "zh-CN": "用于完成率、用量和目标达成反馈。",
+      "zh-TW": "用於完成率、用量和目標達成回饋。",
+      "en": "Use for completion, usage and goal progress."
+    },
+    "parameters": {
+      "max": 100,
+      "min": 0,
+      "value": 65,
+      "gaugePrimaryColor": "#6366f1",
+      "gaugeSecondaryColor": "#e0e7ff"
+    },
+    "path": "apps/www/registry/magicui/animated-circular-progress-bar.tsx",
+    "source": {
+      "repo": "magicuidesign/magicui",
+      "upstreamRef": "cb679056c9a8dd92598fee0299ba1af14ec1482f",
+      "path": "apps/www/registry/magicui/animated-circular-progress-bar.tsx",
+      "url": "https://github.com/magicuidesign/magicui/blob/cb679056c9a8dd92598fee0299ba1af14ec1482f/apps/www/registry/magicui/animated-circular-progress-bar.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 23,
+    "cycle": 8,
+    "ref": "magicui--animated-circular-progress-bar",
+    "codeUrl": "/motion-prompt/code/magicui--animated-circular-progress-bar.txt",
+    "previewUrl": "/motion-prompt/components/previews/magicui--animated-circular-progress-bar.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-accordion@1.3.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slot@1.5.0",
+    "usage": "export function GaugeDemo(){\n  const [value,setValue]=useState({\"max\":100,\"min\":0,\"value\":65,\"gaugePrimaryColor\":\"#6366f1\",\"gaugeSecondaryColor\":\"#e0e7ff\"}.value)\n  return <Shell note=\"Real percentage · two arcs separated by a gap\" control={<label className=\"extra-range\">Progress <input aria-label=\"Progress\" type=\"range\" min=\"0\" max=\"100\" value={value} onChange={e=>setValue(+e.target.value)}/><output>{value}%</output></label>}><div role=\"progressbar\" aria-valuemin={0} aria-valuemax={100} aria-valuenow={value} aria-label=\"Completion\"><AnimatedCircularProgressBar {...{\"max\":100,\"min\":0,\"value\":65,\"gaugePrimaryColor\":\"#6366f1\",\"gaugeSecondaryColor\":\"#e0e7ff\"}} value={value} className=\"extra-gauge\"/></div></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/magicui.txt",
+    "attribution": "MIT © Magic UI",
+    "tags": [
+      "Magic UI",
+      "animated-circular-progress-bar",
+      "AnimatedCircularProgressBar",
+      "react"
+    ],
+    "category": "feedback",
+    "summary": {
+      "zh-CN": "两段带间隙圆弧随真实百分比平滑变化，滑杆可调整数值；区别于直线经验条。",
+      "zh-TW": "兩段帶間隙圓弧隨真實百分比平滑變化，滑桿可調整數值；區別於直線經驗條。",
+      "en": "Two gapped arcs transition with a real percentage; adjust it with a slider, rather than filling a linear XP bar."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：间隙双弧百分比仪表",
+      "zh-TW": "請在我的專案加入這個互動：間隙雙弧百分比儀表",
+      "en": "Add this interaction to my project: Gapped Dual-arc Progress Gauge"
+    },
+    "spec": {
+      "zh-CN": [
+        "两段带间隙圆弧随真实百分比平滑变化，滑杆可调整数值；区别于直线经验条。",
+        "演示参数：{\"max\":100,\"min\":0,\"value\":65,\"gaugePrimaryColor\":\"#6366f1\",\"gaugeSecondaryColor\":\"#e0e7ff\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "兩段帶間隙圓弧隨真實百分比平滑變化，滑桿可調整數值；區別於直線經驗條。",
+        "示範參數：{\"max\":100,\"min\":0,\"value\":65,\"gaugePrimaryColor\":\"#6366f1\",\"gaugeSecondaryColor\":\"#e0e7ff\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Two gapped arcs transition with a real percentage; adjust it with a slider, rather than filling a linear XP bar.",
+        "Demo parameters: {\"max\":100,\"min\":0,\"value\":65,\"gaugePrimaryColor\":\"#6366f1\",\"gaugeSecondaryColor\":\"#e0e7ff\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "magicui",
+    "slug": "file-tree",
+    "id": "M009",
+    "export": "TreeDemo",
+    "component": "Tree",
+    "taxonomy": {
+      "path": [
+        "navigation",
+        "menus"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "层级文件夹展开树",
+      "zh-TW": "層級資料夾展開樹",
+      "en": "Animated Folder Tree"
+    },
+    "meaning": {
+      "zh-CN": "多层文件夹独立展开收起，文件支持选择，可一键收起全部；区别于单层折叠问答。",
+      "zh-TW": "多層資料夾獨立展開收合，檔案支援選取，可一鍵收合全部；區別於單層摺疊問答。",
+      "en": "Nested folders expand independently with selectable files and collapse-all, rather than a flat FAQ accordion."
+    },
+    "use": {
+      "zh-CN": "用于文档导航、代码目录和资源浏览。",
+      "zh-TW": "用於文件導覽、程式碼目錄和資源瀏覽。",
+      "en": "Use for document navigation, code trees and asset browsing."
+    },
+    "parameters": {
+      "initialExpandedItems": [
+        "project"
+      ],
+      "initialSelectedId": "readme",
+      "indicator": true
+    },
+    "path": "apps/www/registry/magicui/file-tree.tsx",
+    "source": {
+      "repo": "magicuidesign/magicui",
+      "upstreamRef": "cb679056c9a8dd92598fee0299ba1af14ec1482f",
+      "path": "apps/www/registry/magicui/file-tree.tsx",
+      "url": "https://github.com/magicuidesign/magicui/blob/cb679056c9a8dd92598fee0299ba1af14ec1482f/apps/www/registry/magicui/file-tree.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 24,
+    "cycle": 8,
+    "ref": "magicui--file-tree",
+    "codeUrl": "/motion-prompt/code/magicui--file-tree.txt",
+    "previewUrl": "/motion-prompt/components/previews/magicui--file-tree.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-accordion@1.3.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slot@1.5.0",
+    "usage": "export function TreeDemo(){\n  const [selected,setSelected]=useState('readme')\n  return <Shell note={'Selected: '+selected}><div className=\"extra-tree\"><Tree {...{\"initialExpandedItems\":[\"project\"],\"initialSelectedId\":\"readme\",\"indicator\":true}}><Folder value=\"project\" element=\"Project\"><Folder value=\"src\" element=\"src\"><File value=\"app\" handleSelect={setSelected}>App.tsx</File><File value=\"style\" handleSelect={setSelected}>style.css</File></Folder><File value=\"readme\" handleSelect={setSelected}>README.md</File></Folder><CollapseButton elements={[{id:'project',name:'Project',children:[{id:'src',name:'src',children:[{id:'app',name:'App.tsx'}]}]}]}>Expand / collapse all</CollapseButton></Tree></div></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/magicui.txt",
+    "attribution": "MIT © Magic UI",
+    "tags": [
+      "Magic UI",
+      "file-tree",
+      "Tree",
+      "react"
+    ],
+    "category": "menus",
+    "summary": {
+      "zh-CN": "多层文件夹独立展开收起，文件支持选择，可一键收起全部；区别于单层折叠问答。",
+      "zh-TW": "多層資料夾獨立展開收合，檔案支援選取，可一鍵收合全部；區別於單層摺疊問答。",
+      "en": "Nested folders expand independently with selectable files and collapse-all, rather than a flat FAQ accordion."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：层级文件夹展开树",
+      "zh-TW": "請在我的專案加入這個互動：層級資料夾展開樹",
+      "en": "Add this interaction to my project: Animated Folder Tree"
+    },
+    "spec": {
+      "zh-CN": [
+        "多层文件夹独立展开收起，文件支持选择，可一键收起全部；区别于单层折叠问答。",
+        "演示参数：{\"initialExpandedItems\":[\"project\"],\"initialSelectedId\":\"readme\",\"indicator\":true}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "多層資料夾獨立展開收合，檔案支援選取，可一鍵收合全部；區別於單層摺疊問答。",
+        "示範參數：{\"initialExpandedItems\":[\"project\"],\"initialSelectedId\":\"readme\",\"indicator\":true}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Nested folders expand independently with selectable files and collapse-all, rather than a flat FAQ accordion.",
+        "Demo parameters: {\"initialExpandedItems\":[\"project\"],\"initialSelectedId\":\"readme\",\"indicator\":true}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "magicui",
+    "slug": "animated-subscribe-button",
+    "id": "M010",
+    "export": "SubscribeDemo",
+    "component": "AnimatedSubscribeButton",
+    "taxonomy": {
+      "path": [
+        "actions",
+        "buttons"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "双向标签订阅按钮",
+      "zh-TW": "雙向標籤訂閱按鈕",
+      "en": "Two-direction Subscribe Button"
+    },
+    "meaning": {
+      "zh-CN": "点击后原订阅标签横向退场，完成标签从上方入场；再次点击恢复，保持实际切换状态。",
+      "zh-TW": "點擊後原訂閱標籤橫向退場，完成標籤從上方入場；再次點擊恢復，保持實際切換狀態。",
+      "en": "The subscribe label exits horizontally and confirmation enters from above; click again to reverse the actual state."
+    },
+    "use": {
+      "zh-CN": "用于订阅、关注和可逆确认操作。",
+      "zh-TW": "用於訂閱、追蹤和可逆確認操作。",
+      "en": "Use for subscriptions, following and reversible confirmations."
+    },
+    "parameters": {
+      "subscribeStatus": false
+    },
+    "path": "apps/www/registry/magicui/animated-subscribe-button.tsx",
+    "source": {
+      "repo": "magicuidesign/magicui",
+      "upstreamRef": "cb679056c9a8dd92598fee0299ba1af14ec1482f",
+      "path": "apps/www/registry/magicui/animated-subscribe-button.tsx",
+      "url": "https://github.com/magicuidesign/magicui/blob/cb679056c9a8dd92598fee0299ba1af14ec1482f/apps/www/registry/magicui/animated-subscribe-button.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 25,
+    "cycle": 8,
+    "ref": "magicui--animated-subscribe-button",
+    "codeUrl": "/motion-prompt/code/magicui--animated-subscribe-button.txt",
+    "previewUrl": "/motion-prompt/components/previews/magicui--animated-subscribe-button.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-accordion@1.3.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slot@1.5.0",
+    "usage": "export function SubscribeDemo(){\n  const [active,setActive]=useState({\"subscribeStatus\":false}.subscribeStatus)\n  return <Shell note={active?'Subscribed · activate again to undo':'Not subscribed · activate to confirm'}><AnimatedSubscribeButton {...{\"subscribeStatus\":false}} subscribeStatus={active} aria-pressed={active} onClick={()=>setActive(v=>!v)}><span>Subscribe →</span><span>✓ Subscribed</span></AnimatedSubscribeButton></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/magicui.txt",
+    "attribution": "MIT © Magic UI",
+    "tags": [
+      "Magic UI",
+      "animated-subscribe-button",
+      "AnimatedSubscribeButton",
+      "react"
+    ],
+    "category": "buttons",
+    "summary": {
+      "zh-CN": "点击后原订阅标签横向退场，完成标签从上方入场；再次点击恢复，保持实际切换状态。",
+      "zh-TW": "點擊後原訂閱標籤橫向退場，完成標籤從上方入場；再次點擊恢復，保持實際切換狀態。",
+      "en": "The subscribe label exits horizontally and confirmation enters from above; click again to reverse the actual state."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：双向标签订阅按钮",
+      "zh-TW": "請在我的專案加入這個互動：雙向標籤訂閱按鈕",
+      "en": "Add this interaction to my project: Two-direction Subscribe Button"
+    },
+    "spec": {
+      "zh-CN": [
+        "点击后原订阅标签横向退场，完成标签从上方入场；再次点击恢复，保持实际切换状态。",
+        "演示参数：{\"subscribeStatus\":false}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "點擊後原訂閱標籤橫向退場，完成標籤從上方入場；再次點擊恢復，保持實際切換狀態。",
+        "示範參數：{\"subscribeStatus\":false}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "The subscribe label exits horizontally and confirmation enters from above; click again to reverse the actual state.",
+        "Demo parameters: {\"subscribeStatus\":false}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "magicui",
+    "slug": "cool-mode",
+    "id": "M011",
+    "export": "CoolDemo",
+    "component": "CoolMode",
+    "taxonomy": {
+      "path": [
+        "actions",
+        "buttons"
+      ],
+      "techniques": [],
+      "triggers": [
+        "pointer",
+        "click"
+      ]
+    },
+    "triggers": [
+      "pointer",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "按住持续重力喷粒按钮",
+      "zh-TW": "按住持續重力噴粒按鈕",
+      "en": "Hold-to-spray Gravity Button"
+    },
+    "meaning": {
+      "zh-CN": "按住按钮持续喷出带重力和旋转的粒子，喷口跟随指针；区别于点击一次的爆发。",
+      "zh-TW": "按住按鈕持續噴出帶重力和旋轉的粒子，噴口跟隨指標；區別於點擊一次的爆發。",
+      "en": "Hold a button to continuously spray spinning gravity-driven particles; the emitter follows the pointer, rather than firing one burst."
+    },
+    "use": {
+      "zh-CN": "用于庆祝入口和轻量互动彩蛋；键盘保留按钮操作。",
+      "zh-TW": "用於慶祝入口和輕量互動彩蛋；鍵盤保留按鈕操作。",
+      "en": "Use for celebratory controls and playful accents; keyboard retains the button action."
+    },
+    "parameters": {
+      "particle": "circle",
+      "size": 12,
+      "speedHorz": 5,
+      "speedUp": 12
+    },
+    "path": "apps/www/registry/magicui/cool-mode.tsx",
+    "source": {
+      "repo": "magicuidesign/magicui",
+      "upstreamRef": "cb679056c9a8dd92598fee0299ba1af14ec1482f",
+      "path": "apps/www/registry/magicui/cool-mode.tsx",
+      "url": "https://github.com/magicuidesign/magicui/blob/cb679056c9a8dd92598fee0299ba1af14ec1482f/apps/www/registry/magicui/cool-mode.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 26,
+    "cycle": 8,
+    "ref": "magicui--cool-mode",
+    "codeUrl": "/motion-prompt/code/magicui--cool-mode.txt",
+    "previewUrl": "/motion-prompt/components/previews/magicui--cool-mode.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-accordion@1.3.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slot@1.5.0",
+    "usage": "export function CoolDemo(){\n  const [count,setCount]=useState(0),{reduced}=usePreviewMotion()\n  const button=<button className=\"demo-button spray-button\" onClick={()=>setCount(n=>n+1)}>Hold to celebrate</button>\n  return <Shell note={'Activated '+count+' times · '+(reduced?'reduced motion: button remains usable':'hold and move to spray spinning particles')}>{reduced?button:<CoolMode options={{\"particle\":\"circle\",\"size\":12,\"speedHorz\":5,\"speedUp\":12}}>{button}</CoolMode>}</Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/magicui.txt",
+    "attribution": "MIT © Magic UI",
+    "tags": [
+      "Magic UI",
+      "cool-mode",
+      "CoolMode",
+      "react"
+    ],
+    "category": "buttons",
+    "summary": {
+      "zh-CN": "按住按钮持续喷出带重力和旋转的粒子，喷口跟随指针；区别于点击一次的爆发。",
+      "zh-TW": "按住按鈕持續噴出帶重力和旋轉的粒子，噴口跟隨指標；區別於點擊一次的爆發。",
+      "en": "Hold a button to continuously spray spinning gravity-driven particles; the emitter follows the pointer, rather than firing one burst."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：按住持续重力喷粒按钮",
+      "zh-TW": "請在我的專案加入這個互動：按住持續重力噴粒按鈕",
+      "en": "Add this interaction to my project: Hold-to-spray Gravity Button"
+    },
+    "spec": {
+      "zh-CN": [
+        "按住按钮持续喷出带重力和旋转的粒子，喷口跟随指针；区别于点击一次的爆发。",
+        "演示参数：{\"particle\":\"circle\",\"size\":12,\"speedHorz\":5,\"speedUp\":12}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "按住按鈕持續噴出帶重力和旋轉的粒子，噴口跟隨指標；區別於點擊一次的爆發。",
+        "示範參數：{\"particle\":\"circle\",\"size\":12,\"speedHorz\":5,\"speedUp\":12}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Hold a button to continuously spray spinning gravity-driven particles; the emitter follows the pointer, rather than firing one burst.",
+        "Demo parameters: {\"particle\":\"circle\",\"size\":12,\"speedHorz\":5,\"speedUp\":12}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "magicui",
+    "slug": "sparkles-text",
+    "id": "M012",
+    "export": "SparklesDemo",
+    "component": "SparklesText",
+    "taxonomy": {
+      "path": [
+        "text",
+        "headlines"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "click"
+      ]
+    },
+    "triggers": [
+      "auto",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "文字四角星闪烁",
+      "zh-TW": "文字四角星閃爍",
+      "en": "Text-bound Four-point Sparkles"
+    },
+    "meaning": {
+      "zh-CN": "SVG四角星只在文字范围内随机重生、缩放和旋转，可调整数量；文字始终清晰。",
+      "zh-TW": "SVG四角星只在文字範圍內隨機重生、縮放和旋轉，可調整數量；文字始終清晰。",
+      "en": "SVG four-point stars respawn, scale and rotate within the text bounds; change density while the label remains crisp."
+    },
+    "use": {
+      "zh-CN": "用于短标题、奖励文字和品牌强调。",
+      "zh-TW": "用於短標題、獎勵文字和品牌強調。",
+      "en": "Use for short headlines, rewards and brand emphasis."
+    },
+    "parameters": {
+      "sparklesCount": 8,
+      "colors": {
+        "first": "#6366f1",
+        "second": "#ec4899"
+      }
+    },
+    "path": "apps/www/registry/magicui/sparkles-text.tsx",
+    "source": {
+      "repo": "magicuidesign/magicui",
+      "upstreamRef": "cb679056c9a8dd92598fee0299ba1af14ec1482f",
+      "path": "apps/www/registry/magicui/sparkles-text.tsx",
+      "url": "https://github.com/magicuidesign/magicui/blob/cb679056c9a8dd92598fee0299ba1af14ec1482f/apps/www/registry/magicui/sparkles-text.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 27,
+    "cycle": 8,
+    "ref": "magicui--sparkles-text",
+    "codeUrl": "/motion-prompt/code/magicui--sparkles-text.txt",
+    "previewUrl": "/motion-prompt/components/previews/magicui--sparkles-text.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-accordion@1.3.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slot@1.5.0",
+    "usage": "export function SparklesDemo(){\n  const [more,setMore]=useState(false),{reduced}=usePreviewMotion()\n  return <Shell note=\"Four-point stars · respawn inside the word bounds\" control={<button className=\"demo-button\" onClick={()=>setMore(v=>!v)}>Stars: {more?16:8}</button>}>{reduced?<strong className=\"extra-heading\">Sparkle</strong>:<SparklesText {...{\"sparklesCount\":8,\"colors\":{\"first\":\"#6366f1\",\"second\":\"#ec4899\"}}} sparklesCount={more?16:8} className=\"extra-heading\">Sparkle</SparklesText>}</Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/magicui.txt",
+    "attribution": "MIT © Magic UI",
+    "tags": [
+      "Magic UI",
+      "sparkles-text",
+      "SparklesText",
+      "react"
+    ],
+    "category": "headlines",
+    "summary": {
+      "zh-CN": "SVG四角星只在文字范围内随机重生、缩放和旋转，可调整数量；文字始终清晰。",
+      "zh-TW": "SVG四角星只在文字範圍內隨機重生、縮放和旋轉，可調整數量；文字始終清晰。",
+      "en": "SVG four-point stars respawn, scale and rotate within the text bounds; change density while the label remains crisp."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：文字四角星闪烁",
+      "zh-TW": "請在我的專案加入這個互動：文字四角星閃爍",
+      "en": "Add this interaction to my project: Text-bound Four-point Sparkles"
+    },
+    "spec": {
+      "zh-CN": [
+        "SVG四角星只在文字范围内随机重生、缩放和旋转，可调整数量；文字始终清晰。",
+        "演示参数：{\"sparklesCount\":8,\"colors\":{\"first\":\"#6366f1\",\"second\":\"#ec4899\"}}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "SVG四角星只在文字範圍內隨機重生、縮放和旋轉，可調整數量；文字始終清晰。",
+        "示範參數：{\"sparklesCount\":8,\"colors\":{\"first\":\"#6366f1\",\"second\":\"#ec4899\"}}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "SVG four-point stars respawn, scale and rotate within the text bounds; change density while the label remains crisp.",
+        "Demo parameters: {\"sparklesCount\":8,\"colors\":{\"first\":\"#6366f1\",\"second\":\"#ec4899\"}}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "magicui",
+    "slug": "retro-grid",
+    "id": "M013",
+    "export": "RetroDemo",
+    "component": "RetroGrid",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "atmosphere"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "click"
+      ]
+    },
+    "triggers": [
+      "auto",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "向前流动透视地平面",
+      "zh-TW": "向前流動透視地平面",
+      "en": "Forward-moving Perspective Floor"
+    },
+    "meaning": {
+      "zh-CN": "WebGL网格地平面持续向前流动，可改变倾角；无WebGL时使用CSS网格后备。",
+      "zh-TW": "WebGL網格地平面持續向前流動，可改變傾角；無WebGL時使用CSS網格後備。",
+      "en": "A WebGL perspective floor scrolls forward; change the angle, with a CSS grid fallback when WebGL is unavailable."
+    },
+    "use": {
+      "zh-CN": "用于复古科技主视觉和空间感背景。",
+      "zh-TW": "用於復古科技主視覺和空間感背景。",
+      "en": "Use for retro-tech heroes and spatial backgrounds."
+    },
+    "parameters": {
+      "angle": 65,
+      "cellSize": 45,
+      "opacity": 0.65,
+      "lightLineColor": "#6366f1",
+      "darkLineColor": "#818cf8"
+    },
+    "path": "apps/www/registry/magicui/retro-grid.tsx",
+    "source": {
+      "repo": "magicuidesign/magicui",
+      "upstreamRef": "cb679056c9a8dd92598fee0299ba1af14ec1482f",
+      "path": "apps/www/registry/magicui/retro-grid.tsx",
+      "url": "https://github.com/magicuidesign/magicui/blob/cb679056c9a8dd92598fee0299ba1af14ec1482f/apps/www/registry/magicui/retro-grid.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 28,
+    "cycle": 8,
+    "ref": "magicui--retro-grid",
+    "codeUrl": "/motion-prompt/code/magicui--retro-grid.txt",
+    "previewUrl": "/motion-prompt/components/previews/magicui--retro-grid.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-accordion@1.3.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slot@1.5.0",
+    "usage": "export function RetroDemo(){\n  const [low,setLow]=useState(false),{reduced}=usePreviewMotion()\n  return <Shell note=\"Perspective floor · CSS fallback without WebGL\" control={<button className=\"demo-button\" onClick={()=>setLow(v=>!v)}>Angle: {low?40:65}°</button>}>{reduced?<StaticScene kind=\"floor\"/>:<RetroGrid {...{\"angle\":65,\"cellSize\":45,\"opacity\":0.65,\"lightLineColor\":\"#6366f1\",\"darkLineColor\":\"#818cf8\"}} angle={low?40:65}/>}<strong className=\"scene-label\">Forward, always.</strong></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/magicui.txt",
+    "attribution": "MIT © Magic UI",
+    "tags": [
+      "Magic UI",
+      "retro-grid",
+      "RetroGrid",
+      "react"
+    ],
+    "category": "atmosphere",
+    "summary": {
+      "zh-CN": "WebGL网格地平面持续向前流动，可改变倾角；无WebGL时使用CSS网格后备。",
+      "zh-TW": "WebGL網格地平面持續向前流動，可改變傾角；無WebGL時使用CSS網格後備。",
+      "en": "A WebGL perspective floor scrolls forward; change the angle, with a CSS grid fallback when WebGL is unavailable."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：向前流动透视地平面",
+      "zh-TW": "請在我的專案加入這個互動：向前流動透視地平面",
+      "en": "Add this interaction to my project: Forward-moving Perspective Floor"
+    },
+    "spec": {
+      "zh-CN": [
+        "WebGL网格地平面持续向前流动，可改变倾角；无WebGL时使用CSS网格后备。",
+        "演示参数：{\"angle\":65,\"cellSize\":45,\"opacity\":0.65,\"lightLineColor\":\"#6366f1\",\"darkLineColor\":\"#818cf8\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "WebGL網格地平面持續向前流動，可改變傾角；無WebGL時使用CSS網格後備。",
+        "示範參數：{\"angle\":65,\"cellSize\":45,\"opacity\":0.65,\"lightLineColor\":\"#6366f1\",\"darkLineColor\":\"#818cf8\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "A WebGL perspective floor scrolls forward; change the angle, with a CSS grid fallback when WebGL is unavailable.",
+        "Demo parameters: {\"angle\":65,\"cellSize\":45,\"opacity\":0.65,\"lightLineColor\":\"#6366f1\",\"darkLineColor\":\"#818cf8\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "primitives",
+    "slug": "text-morph",
+    "id": "P001",
+    "export": "MorphTextDemo",
+    "component": "TextMorph",
+    "taxonomy": {
+      "path": [
+        "text",
+        "headlines"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "共同字母共享位置变形",
+      "zh-TW": "共同字母共享位置變形",
+      "en": "Shared-letter Text Morph"
+    },
+    "meaning": {
+      "zh-CN": "切换不同短句时共同字母按身份移动到新位置，新字淡入、旧字淡出；区别于整句翻转。",
+      "zh-TW": "切換不同短句時共同字母按身分移動到新位置，新字淡入、舊字淡出；區別於整句翻轉。",
+      "en": "When phrases change, shared letters move by identity while new letters enter and removed ones fade, rather than flipping the whole phrase."
+    },
+    "use": {
+      "zh-CN": "用于短状态、操作标签和品牌字形过渡。",
+      "zh-TW": "用於短狀態、操作標籤和品牌字形過渡。",
+      "en": "Use for short status labels, actions and brand word transitions."
+    },
+    "parameters": {
+      "transition": {
+        "type": "spring",
+        "stiffness": 280,
+        "damping": 18,
+        "mass": 0.3
+      }
+    },
+    "path": "components/core/text-morph.tsx",
+    "source": {
+      "repo": "ibelick/motion-primitives",
+      "upstreamRef": "120f64f6ca60348e251f929e9c81f11ccbe45eda",
+      "path": "components/core/text-morph.tsx",
+      "url": "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/text-morph.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 29,
+    "cycle": 8,
+    "ref": "primitives--text-morph",
+    "codeUrl": "/motion-prompt/code/primitives--text-morph.txt",
+    "previewUrl": "/motion-prompt/components/previews/primitives--text-morph.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 react-use-measure@2.1.7",
+    "usage": "export function MorphTextDemo(){\n  const [alternate,setAlternate]=useState(false),{reduced}=usePreviewMotion(),text=alternate?'Make motion':'Motion maker'\n  return <Shell note=\"Shared letter identities move to their next positions\" control={<button className=\"demo-button\" onClick={()=>setAlternate(v=>!v)}>Morph phrase</button>}>{reduced?<p className=\"extra-heading\">{text}</p>:<TextMorph {...{\"transition\":{\"type\":\"spring\",\"stiffness\":280,\"damping\":18,\"mass\":0.3}}} className=\"extra-heading\">{text}</TextMorph>}</Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/primitives.txt",
+    "attribution": "MIT © 2024 ibelick",
+    "tags": [
+      "Motion Primitives",
+      "text-morph",
+      "TextMorph",
+      "react"
+    ],
+    "category": "headlines",
+    "summary": {
+      "zh-CN": "切换不同短句时共同字母按身份移动到新位置，新字淡入、旧字淡出；区别于整句翻转。",
+      "zh-TW": "切換不同短句時共同字母按身分移動到新位置，新字淡入、舊字淡出；區別於整句翻轉。",
+      "en": "When phrases change, shared letters move by identity while new letters enter and removed ones fade, rather than flipping the whole phrase."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：共同字母共享位置变形",
+      "zh-TW": "請在我的專案加入這個互動：共同字母共享位置變形",
+      "en": "Add this interaction to my project: Shared-letter Text Morph"
+    },
+    "spec": {
+      "zh-CN": [
+        "切换不同短句时共同字母按身份移动到新位置，新字淡入、旧字淡出；区别于整句翻转。",
+        "演示参数：{\"transition\":{\"type\":\"spring\",\"stiffness\":280,\"damping\":18,\"mass\":0.3}}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "切換不同短句時共同字母按身分移動到新位置，新字淡入、舊字淡出；區別於整句翻轉。",
+        "示範參數：{\"transition\":{\"type\":\"spring\",\"stiffness\":280,\"damping\":18,\"mass\":0.3}}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "When phrases change, shared letters move by identity while new letters enter and removed ones fade, rather than flipping the whole phrase.",
+        "Demo parameters: {\"transition\":{\"type\":\"spring\",\"stiffness\":280,\"damping\":18,\"mass\":0.3}}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "primitives",
+    "slug": "sliding-number",
+    "id": "P002",
+    "export": "NumberDemo",
+    "component": "SlidingNumber",
+    "taxonomy": {
+      "path": [
+        "data",
+        "metrics"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "逐位弹簧滚动数值",
+      "zh-TW": "逐位彈簧滾動數值",
+      "en": "Per-digit Spring Number Reels"
+    },
+    "meaning": {
+      "zh-CN": "每位数字沿最短十进位路径独立滚动，支持负数和小数；不是整值递增计数。",
+      "zh-TW": "每位數字沿最短十進位路徑獨立滾動，支援負數和小數；不是整值遞增計數。",
+      "en": "Each digit rolls independently along its shortest decimal path, including signs and fractions, instead of counting the whole value upward."
+    },
+    "use": {
+      "zh-CN": "用于价格、统计和实时数值切换。",
+      "zh-TW": "用於價格、統計和即時數值切換。",
+      "en": "Use for prices, statistics and live value changes."
+    },
+    "parameters": {
+      "value": 128.5,
+      "padStart": false,
+      "decimalSeparator": "."
+    },
+    "path": "components/core/sliding-number.tsx",
+    "source": {
+      "repo": "ibelick/motion-primitives",
+      "upstreamRef": "120f64f6ca60348e251f929e9c81f11ccbe45eda",
+      "path": "components/core/sliding-number.tsx",
+      "url": "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/sliding-number.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 30,
+    "cycle": 8,
+    "ref": "primitives--sliding-number",
+    "codeUrl": "/motion-prompt/code/primitives--sliding-number.txt",
+    "previewUrl": "/motion-prompt/components/previews/primitives--sliding-number.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 react-use-measure@2.1.7",
+    "usage": "export function NumberDemo(){\n  const [value,setValue]=useState({\"value\":128.5,\"padStart\":false,\"decimalSeparator\":\".\"}.value),{reduced}=usePreviewMotion()\n  return <Shell note={'Current value: '+value+' · each digit follows its shortest path'} control={<><button className=\"demo-button\" onClick={()=>setValue(v=>+(v-17.25).toFixed(2))}>−17.25</button><button className=\"demo-button\" onClick={()=>setValue(v=>+(v+17.25).toFixed(2))}>+17.25</button><button className=\"demo-button\" onClick={()=>setValue(v=>-v)}>Change sign</button></>}><div className=\"extra-number\" aria-label={String(value)}>{reduced?<span>{value}</span>:<SlidingNumber {...{\"value\":128.5,\"padStart\":false,\"decimalSeparator\":\".\"}} value={value}/>}</div></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/primitives.txt",
+    "attribution": "MIT © 2024 ibelick",
+    "tags": [
+      "Motion Primitives",
+      "sliding-number",
+      "SlidingNumber",
+      "react"
+    ],
+    "category": "metrics",
+    "summary": {
+      "zh-CN": "每位数字沿最短十进位路径独立滚动，支持负数和小数；不是整值递增计数。",
+      "zh-TW": "每位數字沿最短十進位路徑獨立滾動，支援負數和小數；不是整值遞增計數。",
+      "en": "Each digit rolls independently along its shortest decimal path, including signs and fractions, instead of counting the whole value upward."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：逐位弹簧滚动数值",
+      "zh-TW": "請在我的專案加入這個互動：逐位彈簧滾動數值",
+      "en": "Add this interaction to my project: Per-digit Spring Number Reels"
+    },
+    "spec": {
+      "zh-CN": [
+        "每位数字沿最短十进位路径独立滚动，支持负数和小数；不是整值递增计数。",
+        "演示参数：{\"value\":128.5,\"padStart\":false,\"decimalSeparator\":\".\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "每位數字沿最短十進位路徑獨立滾動，支援負數和小數；不是整值遞增計數。",
+        "示範參數：{\"value\":128.5,\"padStart\":false,\"decimalSeparator\":\".\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Each digit rolls independently along its shortest decimal path, including signs and fractions, instead of counting the whole value upward.",
+        "Demo parameters: {\"value\":128.5,\"padStart\":false,\"decimalSeparator\":\".\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "primitives",
+    "slug": "toolbar-dynamic",
+    "id": "P003",
+    "export": "SearchToolbarDemo",
+    "component": "ToolbarDynamic",
+    "taxonomy": {
+      "path": [
+        "navigation",
+        "menus"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "工具栏横向扩展搜索",
+      "zh-TW": "工具列橫向擴展搜尋",
+      "en": "Expanding Search Toolbar"
+    },
+    "meaning": {
+      "zh-CN": "双图标工具栏横向拉伸为搜索框，自动聚焦输入；返回或点击外侧收起。",
+      "zh-TW": "雙圖示工具列橫向拉伸為搜尋框，自動聚焦輸入；返回或點擊外側收合。",
+      "en": "A two-icon toolbar widens into a focused search field; go back or click outside to collapse it."
+    },
+    "use": {
+      "zh-CN": "用于编辑器、笔记和紧凑的工具入口。",
+      "zh-TW": "用於編輯器、筆記和緊湊的工具入口。",
+      "en": "Use for editors, notes and compact tool entry points."
+    },
+    "parameters": {},
+    "path": "components/core/toolbar-dynamic.tsx",
+    "source": {
+      "repo": "ibelick/motion-primitives",
+      "upstreamRef": "120f64f6ca60348e251f929e9c81f11ccbe45eda",
+      "path": "components/core/toolbar-dynamic.tsx",
+      "url": "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/toolbar-dynamic.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 31,
+    "cycle": 8,
+    "ref": "primitives--toolbar-dynamic",
+    "codeUrl": "/motion-prompt/code/primitives--toolbar-dynamic.txt",
+    "previewUrl": "/motion-prompt/components/previews/primitives--toolbar-dynamic.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 react-use-measure@2.1.7",
+    "usage": "export function SearchToolbarDemo(){\n  const host=useRef<HTMLDivElement>(null)\n  return <Shell note=\"Expand the search icon · type · Back or click outside\"><div ref={host} className=\"toolbar-stage\" onKeyDown={e=>{if(e.key==='Escape')host.current?.querySelector<HTMLButtonElement>('[aria-label=Back]')?.click()}}><ToolbarDynamic {...{}}/></div></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/primitives.txt",
+    "attribution": "MIT © 2024 ibelick",
+    "tags": [
+      "Motion Primitives",
+      "toolbar-dynamic",
+      "ToolbarDynamic",
+      "react"
+    ],
+    "category": "menus",
+    "summary": {
+      "zh-CN": "双图标工具栏横向拉伸为搜索框，自动聚焦输入；返回或点击外侧收起。",
+      "zh-TW": "雙圖示工具列橫向拉伸為搜尋框，自動聚焦輸入；返回或點擊外側收合。",
+      "en": "A two-icon toolbar widens into a focused search field; go back or click outside to collapse it."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：工具栏横向扩展搜索",
+      "zh-TW": "請在我的專案加入這個互動：工具列橫向擴展搜尋",
+      "en": "Add this interaction to my project: Expanding Search Toolbar"
+    },
+    "spec": {
+      "zh-CN": [
+        "双图标工具栏横向拉伸为搜索框，自动聚焦输入；返回或点击外侧收起。",
+        "演示参数：{}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "雙圖示工具列橫向拉伸為搜尋框，自動聚焦輸入；返回或點擊外側收合。",
+        "示範參數：{}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "A two-icon toolbar widens into a focused search field; go back or click outside to collapse it.",
+        "Demo parameters: {}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "primitives",
+    "slug": "toolbar-expandable",
+    "id": "P004",
+    "export": "PanelToolbarDemo",
+    "component": "ToolbarExpandable",
+    "taxonomy": {
+      "path": [
+        "navigation",
+        "menus"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "工具栏上展自适应面板",
+      "zh-TW": "工具列上展自適應面板",
+      "en": "Upward Expanding Tool Panels"
+    },
+    "meaning": {
+      "zh-CN": "图标工具栏向上展开对应内容，并测量不同内容高度，以弹簧适配；再次点击或点外侧关闭。",
+      "zh-TW": "圖示工具列向上展開對應內容，並測量不同內容高度，以彈簧適配；再次點擊或點外側關閉。",
+      "en": "An icon toolbar expands upward into measured, spring-sized tool content; click the active tool or outside to close."
+    },
+    "use": {
+      "zh-CN": "用于账户、消息和文档快捷工具面板。",
+      "zh-TW": "用於帳戶、訊息和文件快捷工具面板。",
+      "en": "Use for account, message and document tool panels."
+    },
+    "parameters": {},
+    "path": "components/core/toolbar-expandable.tsx",
+    "source": {
+      "repo": "ibelick/motion-primitives",
+      "upstreamRef": "120f64f6ca60348e251f929e9c81f11ccbe45eda",
+      "path": "components/core/toolbar-expandable.tsx",
+      "url": "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/toolbar-expandable.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 32,
+    "cycle": 8,
+    "ref": "primitives--toolbar-expandable",
+    "codeUrl": "/motion-prompt/code/primitives--toolbar-expandable.txt",
+    "previewUrl": "/motion-prompt/components/previews/primitives--toolbar-expandable.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 react-use-measure@2.1.7",
+    "usage": "export function PanelToolbarDemo(){\n  const host=useRef<HTMLDivElement>(null)\n  return <Shell note=\"Choose a tool · measured content expands upward\"><div ref={host} className=\"toolbar-stage\" onKeyDown={e=>{if(e.key==='Escape')host.current?.querySelector<HTMLButtonElement>('button.bg-zinc-100')?.click()}}><ToolbarExpandable {...{}}/></div></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/primitives.txt",
+    "attribution": "MIT © 2024 ibelick",
+    "tags": [
+      "Motion Primitives",
+      "toolbar-expandable",
+      "ToolbarExpandable",
+      "react"
+    ],
+    "category": "menus",
+    "summary": {
+      "zh-CN": "图标工具栏向上展开对应内容，并测量不同内容高度，以弹簧适配；再次点击或点外侧关闭。",
+      "zh-TW": "圖示工具列向上展開對應內容，並測量不同內容高度，以彈簧適配；再次點擊或點外側關閉。",
+      "en": "An icon toolbar expands upward into measured, spring-sized tool content; click the active tool or outside to close."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：工具栏上展自适应面板",
+      "zh-TW": "請在我的專案加入這個互動：工具列上展自適應面板",
+      "en": "Add this interaction to my project: Upward Expanding Tool Panels"
+    },
+    "spec": {
+      "zh-CN": [
+        "图标工具栏向上展开对应内容，并测量不同内容高度，以弹簧适配；再次点击或点外侧关闭。",
+        "演示参数：{}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "圖示工具列向上展開對應內容，並測量不同內容高度，以彈簧適配；再次點擊或點外側關閉。",
+        "示範參數：{}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "An icon toolbar expands upward into measured, spring-sized tool content; click the active tool or outside to close.",
+        "Demo parameters: {}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "primitives",
+    "slug": "morphing-popover",
+    "id": "P005",
+    "export": "PopoverDemo",
+    "component": "MorphingPopover",
+    "taxonomy": {
+      "path": [
+        "overlays",
+        "panels"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "触发器同位变形浮层",
+      "zh-TW": "觸發器同位變形浮層",
+      "en": "Shared-shape Morphing Popover"
+    },
+    "meaning": {
+      "zh-CN": "触发按钮通过共享位置连续变成同位浮层，保留外形连续性；Escape或关闭按钮返回触发器。",
+      "zh-TW": "觸發按鈕透過共享位置連續變成同位浮層，保留外形連續性；Escape或關閉按鈕返回觸發器。",
+      "en": "The trigger shares its layout identity with a spring-expanding popover; Escape or Close returns to the trigger."
+    },
+    "use": {
+      "zh-CN": "用于紧凑工具浮层和上下文信息，不作为完整模态对话框。",
+      "zh-TW": "用於緊湊工具浮層和上下文資訊，不作為完整模態對話框。",
+      "en": "Use for compact contextual tools and information, rather than a full modal workflow."
+    },
+    "parameters": {
+      "transition": {
+        "type": "spring",
+        "bounce": 0.1,
+        "duration": 0.4
+      }
+    },
+    "path": "components/core/morphing-popover.tsx",
+    "source": {
+      "repo": "ibelick/motion-primitives",
+      "upstreamRef": "120f64f6ca60348e251f929e9c81f11ccbe45eda",
+      "path": "components/core/morphing-popover.tsx",
+      "url": "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/morphing-popover.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 33,
+    "cycle": 8,
+    "ref": "primitives--morphing-popover",
+    "codeUrl": "/motion-prompt/code/primitives--morphing-popover.txt",
+    "previewUrl": "/motion-prompt/components/previews/primitives--morphing-popover.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 react-use-measure@2.1.7",
+    "usage": "export function PopoverDemo(){\n  const [open,setOpen]=useState(false),host=useRef<HTMLDivElement>(null),wasOpen=useRef(false)\n  useEffect(()=>{if(open)host.current?.querySelector<HTMLInputElement>('[role=dialog] input')?.focus();else if(wasOpen.current)host.current?.querySelector<HTMLButtonElement>('[aria-expanded]')?.focus();wasOpen.current=open},[open])\n  return <Shell note=\"One shared shape · Escape returns to the trigger\"><div ref={host} className=\"morph-popover-stage\" onKeyDown={e=>{if(e.key==='Escape')setOpen(false);if(open&&e.key==='Tab'){const items=host.current?.querySelectorAll<HTMLElement>('[role=dialog] input,[role=dialog] button');if(items?.length){const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}}}><MorphingPopover {...{\"transition\":{\"type\":\"spring\",\"bounce\":0.1,\"duration\":0.4}}} open={open} onOpenChange={setOpen}><MorphingPopoverTrigger className=\"demo-button\">Quick note</MorphingPopoverTrigger><MorphingPopoverContent className=\"extra-popover\" aria-label=\"Quick note\"><label>Local note<input placeholder=\"Write a note\"/></label><button className=\"demo-button\" onClick={()=>setOpen(false)}>Close</button></MorphingPopoverContent></MorphingPopover></div></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/primitives.txt",
+    "attribution": "MIT © 2024 ibelick",
+    "tags": [
+      "Motion Primitives",
+      "morphing-popover",
+      "MorphingPopover",
+      "react"
+    ],
+    "category": "panels",
+    "summary": {
+      "zh-CN": "触发按钮通过共享位置连续变成同位浮层，保留外形连续性；Escape或关闭按钮返回触发器。",
+      "zh-TW": "觸發按鈕透過共享位置連續變成同位浮層，保留外形連續性；Escape或關閉按鈕返回觸發器。",
+      "en": "The trigger shares its layout identity with a spring-expanding popover; Escape or Close returns to the trigger."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：触发器同位变形浮层",
+      "zh-TW": "請在我的專案加入這個互動：觸發器同位變形浮層",
+      "en": "Add this interaction to my project: Shared-shape Morphing Popover"
+    },
+    "spec": {
+      "zh-CN": [
+        "触发按钮通过共享位置连续变成同位浮层，保留外形连续性；Escape或关闭按钮返回触发器。",
+        "演示参数：{\"transition\":{\"type\":\"spring\",\"bounce\":0.1,\"duration\":0.4}}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "觸發按鈕透過共享位置連續變成同位浮層，保留外形連續性；Escape或關閉按鈕返回觸發器。",
+        "示範參數：{\"transition\":{\"type\":\"spring\",\"bounce\":0.1,\"duration\":0.4}}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "The trigger shares its layout identity with a spring-expanding popover; Escape or Close returns to the trigger.",
+        "Demo parameters: {\"transition\":{\"type\":\"spring\",\"bounce\":0.1,\"duration\":0.4}}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "primitives",
+    "slug": "progressive-blur",
+    "id": "P006",
+    "export": "BlurDemo",
+    "component": "ProgressiveBlur",
+    "taxonomy": {
+      "path": [
+        "media",
+        "images"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "分层渐进模糊遮罩",
+      "zh-TW": "分層漸進模糊遮罩",
+      "en": "Layered Progressive Blur Veil"
+    },
+    "meaning": {
+      "zh-CN": "多层backdrop模糊形成从清晰到模糊的渐进遮罩；可显隐并反转方向，区别于全画面焦点虚化。",
+      "zh-TW": "多層backdrop模糊形成從清晰到模糊的漸進遮罩；可顯隱並反轉方向，區別於全畫面焦點虛化。",
+      "en": "Layered backdrop blur creates a clear-to-blurred veil; reveal it or reverse direction, instead of blurring the whole frame."
+    },
+    "use": {
+      "zh-CN": "用于图片遮罩和可读的边缘过渡；显隐控制为本站演示适配。",
+      "zh-TW": "用於圖片遮罩和可讀的邊緣過渡；顯隱控制為本站示範適配。",
+      "en": "Use for image veils and legible edge transitions; reveal controls are site demo adaptations."
+    },
+    "parameters": {
+      "direction": "bottom",
+      "blurLayers": 8,
+      "blurIntensity": 3
+    },
+    "path": "components/core/progressive-blur.tsx",
+    "source": {
+      "repo": "ibelick/motion-primitives",
+      "upstreamRef": "120f64f6ca60348e251f929e9c81f11ccbe45eda",
+      "path": "components/core/progressive-blur.tsx",
+      "url": "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/progressive-blur.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 34,
+    "cycle": 8,
+    "ref": "primitives--progressive-blur",
+    "codeUrl": "/motion-prompt/code/primitives--progressive-blur.txt",
+    "previewUrl": "/motion-prompt/components/previews/primitives--progressive-blur.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 react-use-measure@2.1.7",
+    "usage": "export function BlurDemo(){\n  const [shown,setShown]=useState(true),[reverse,setReverse]=useState(false)\n  return <Shell note=\"Layered backdrop blur · site controls reveal and reverse it\" control={<><button className=\"demo-button\" aria-pressed={shown} onClick={()=>setShown(v=>!v)}>{shown?'Reveal':'Veil'}</button><button className=\"demo-button\" onClick={()=>setReverse(v=>!v)}>Direction: {reverse?'top':'bottom'}</button></>}><div className=\"blur-art\"><div className=\"blur-art-shapes\"><i/><i/><i/><strong>Clarity<br/>in layers.</strong></div><ProgressiveBlur {...{\"direction\":\"bottom\",\"blurLayers\":8,\"blurIntensity\":3}} direction={reverse?'top':'bottom'} className=\"extra-blur\" animate={{opacity:shown?1:0}} transition={{duration:0.5}}/></div></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/primitives.txt",
+    "attribution": "MIT © 2024 ibelick",
+    "tags": [
+      "Motion Primitives",
+      "progressive-blur",
+      "ProgressiveBlur",
+      "react"
+    ],
+    "category": "images",
+    "summary": {
+      "zh-CN": "多层backdrop模糊形成从清晰到模糊的渐进遮罩；可显隐并反转方向，区别于全画面焦点虚化。",
+      "zh-TW": "多層backdrop模糊形成從清晰到模糊的漸進遮罩；可顯隱並反轉方向，區別於全畫面焦點虛化。",
+      "en": "Layered backdrop blur creates a clear-to-blurred veil; reveal it or reverse direction, instead of blurring the whole frame."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：分层渐进模糊遮罩",
+      "zh-TW": "請在我的專案加入這個互動：分層漸進模糊遮罩",
+      "en": "Add this interaction to my project: Layered Progressive Blur Veil"
+    },
+    "spec": {
+      "zh-CN": [
+        "多层backdrop模糊形成从清晰到模糊的渐进遮罩；可显隐并反转方向，区别于全画面焦点虚化。",
+        "演示参数：{\"direction\":\"bottom\",\"blurLayers\":8,\"blurIntensity\":3}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "多層backdrop模糊形成從清晰到模糊的漸進遮罩；可顯隱並反轉方向，區別於全畫面焦點虛化。",
+        "示範參數：{\"direction\":\"bottom\",\"blurLayers\":8,\"blurIntensity\":3}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Layered backdrop blur creates a clear-to-blurred veil; reveal it or reverse direction, instead of blurring the whole frame.",
+        "Demo parameters: {\"direction\":\"bottom\",\"blurLayers\":8,\"blurIntensity\":3}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "primitives",
+    "slug": "text-shimmer-wave",
+    "id": "P007",
+    "export": "ShimmerWaveDemo",
+    "component": "TextShimmerWave",
+    "taxonomy": {
+      "path": [
+        "text",
+        "headlines"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "click"
+      ]
+    },
+    "triggers": [
+      "auto",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "逐字景深微光波",
+      "zh-TW": "逐字景深微光波",
+      "en": "Per-letter Depth Shimmer Wave"
+    },
+    "meaning": {
+      "zh-CN": "每字按相位变化景深、旋转、缩放与色彩，形成三维微光波；可调整波幅，区别于纯背景扫光。",
+      "zh-TW": "每字按相位變化景深、旋轉、縮放與色彩，形成三維微光波；可調整波幅，區別於純背景掃光。",
+      "en": "Each letter phases through depth, rotation, scale and color, forming a 3D shimmer wave; change amplitude rather than sweeping only a background gradient."
+    },
+    "use": {
+      "zh-CN": "用于短状态文字和有节奏的标题强调。",
+      "zh-TW": "用於短狀態文字和有節奏的標題強調。",
+      "en": "Use for short status text and rhythmic headline emphasis."
+    },
+    "parameters": {
+      "duration": 1.6,
+      "zDistance": 10,
+      "xDistance": 2,
+      "yDistance": -4,
+      "spread": 1,
+      "scaleDistance": 1.1,
+      "rotateYDistance": 15
+    },
+    "path": "components/core/text-shimmer-wave.tsx",
+    "source": {
+      "repo": "ibelick/motion-primitives",
+      "upstreamRef": "120f64f6ca60348e251f929e9c81f11ccbe45eda",
+      "path": "components/core/text-shimmer-wave.tsx",
+      "url": "https://github.com/ibelick/motion-primitives/blob/120f64f6ca60348e251f929e9c81f11ccbe45eda/components/core/text-shimmer-wave.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 35,
+    "cycle": 8,
+    "ref": "primitives--text-shimmer-wave",
+    "codeUrl": "/motion-prompt/code/primitives--text-shimmer-wave.txt",
+    "previewUrl": "/motion-prompt/components/previews/primitives--text-shimmer-wave.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 react-use-measure@2.1.7",
+    "usage": "export function ShimmerWaveDemo(){\n  const [high,setHigh]=useState(false),{reduced}=usePreviewMotion()\n  return <Shell note=\"Per-letter depth, rotation, scale and color phase\" control={<button className=\"demo-button\" onClick={()=>setHigh(v=>!v)}>Amplitude: {high?'high':'low'}</button>}>{reduced?<p className=\"extra-wave\">Thinking in waves</p>:<TextShimmerWave {...{\"duration\":1.6,\"zDistance\":10,\"xDistance\":2,\"yDistance\":-4,\"spread\":1,\"scaleDistance\":1.1,\"rotateYDistance\":15}} className=\"extra-wave\" yDistance={high?-12:-4}>Thinking in waves</TextShimmerWave>}</Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/primitives.txt",
+    "attribution": "MIT © 2024 ibelick",
+    "tags": [
+      "Motion Primitives",
+      "text-shimmer-wave",
+      "TextShimmerWave",
+      "react"
+    ],
+    "category": "headlines",
+    "summary": {
+      "zh-CN": "每字按相位变化景深、旋转、缩放与色彩，形成三维微光波；可调整波幅，区别于纯背景扫光。",
+      "zh-TW": "每字按相位變化景深、旋轉、縮放與色彩，形成三維微光波；可調整波幅，區別於純背景掃光。",
+      "en": "Each letter phases through depth, rotation, scale and color, forming a 3D shimmer wave; change amplitude rather than sweeping only a background gradient."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：逐字景深微光波",
+      "zh-TW": "請在我的專案加入這個互動：逐字景深微光波",
+      "en": "Add this interaction to my project: Per-letter Depth Shimmer Wave"
+    },
+    "spec": {
+      "zh-CN": [
+        "每字按相位变化景深、旋转、缩放与色彩，形成三维微光波；可调整波幅，区别于纯背景扫光。",
+        "演示参数：{\"duration\":1.6,\"zDistance\":10,\"xDistance\":2,\"yDistance\":-4,\"spread\":1,\"scaleDistance\":1.1,\"rotateYDistance\":15}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "每字按相位變化景深、旋轉、縮放與色彩，形成三維微光波；可調整波幅，區別於純背景掃光。",
+        "示範參數：{\"duration\":1.6,\"zDistance\":10,\"xDistance\":2,\"yDistance\":-4,\"spread\":1,\"scaleDistance\":1.1,\"rotateYDistance\":15}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Each letter phases through depth, rotation, scale and color, forming a 3D shimmer wave; change amplitude rather than sweeping only a background gradient.",
+        "Demo parameters: {\"duration\":1.6,\"zDistance\":10,\"xDistance\":2,\"yDistance\":-4,\"spread\":1,\"scaleDistance\":1.1,\"rotateYDistance\":15}",
         "Respect reduced motion; pause offscreen and preserve keyboard interaction."
       ]
     }

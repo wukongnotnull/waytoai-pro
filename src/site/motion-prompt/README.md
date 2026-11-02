@@ -10,9 +10,9 @@
 | --- | --- | --- |
 | [showheyohtaki/motion-prompt](https://github.com/showheyohtaki/motion-prompt) | `7819d3879eb7d5a1475c11c001bedffb5cab64af` | `public/motion-prompt/LICENSE.txt`（MIT，©2026 Shohei Ohtaki） |
 | [Seokwoooo/lucian-uxui-prompt](https://github.com/Seokwoooo/lucian-uxui-prompt) | `7e339faa1cc5e87496cb7ce556a5b22aadbe76f8` | `public/motion-prompt/lucian/LICENSE.txt`（MIT，©2026 Seokwoooo） |
-| Velora、Fluid、Libraries.dev | `scripts/motion-components/input-lock.json`（权威输入锁）；vendor下 `sources.json` 为兼容构建的生成清单 | `public/motion-prompt/components/licenses/` |
+| Velora、Fluid、Libraries.dev、Magic UI、Motion Primitives | `scripts/motion-components/input-lock.json`（权威输入锁）；vendor下 `sources.json` 为兼容构建的生成清单 | `public/motion-prompt/components/licenses/` |
 
-Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interface 001–200。首批9项为Velora Magnetic Button / Text Reveal / Aurora Background、Fluid Tabs / Dropdown / Slider、Libraries.dev Border Beam / Liquid Gooey / Metal FX。第二批新增5项见下表。Libraries仅使用公共源码及自建演示，未引入Pro预设、Studio导出或ML模型。
+Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interface 001–200。首批9项为Velora Magnetic Button / Text Reveal / Aurora Background、Fluid Tabs / Dropdown / Slider、Libraries.dev Border Beam / Liquid Gooey / Metal FX。第二批新增5项见下表。之后PR #75单独新增V005拖入发光文件选择区（`velora--file-drop`，表单/字段），仅列出本地文件名和大小，不读取内容或上传；此项属于本轮20项之前的15外部组件基线。Libraries仅使用公共源码及自建演示，未引入Pro预设、Studio导出或ML模型。
 
 `public/motion-prompt/` 是本页静态资源根目录，以下 `assets/` 路径均相对此目录；普通JS主图库由Astro registry/ProductLayout渲染，不调用上游本机agent callback。
 
@@ -44,14 +44,14 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 
 | 入口 | 当前职责 |
 | --- | --- |
-| `scripts/import-motion-components.mjs <velora checkout> <fluid checkout> <libraries checkout>` | 按 `input-lock.json` 校验三个checkout的HEAD及干净状态，从原始Git对象创建临时快照，再导入公共源码、Fluid registry依赖闭包及Inter字体；将 `@/` 别名改为来源命名空间 |
+| `scripts/import-motion-components.mjs <velora checkout> <fluid checkout> <libraries checkout> <magicui checkout> <primitives checkout>` | 按 `input-lock.json` 校验五个checkout的HEAD及干净状态，从原始Git对象创建临时快照，再导入公共源码、Fluid registry依赖闭包及Inter字体；将 `@/` 别名改为来源命名空间 |
 | `scripts/vendor/motion-components/` | 已导入源码、字体、许可和兼容输出 `sources.json`（repo/ref）；权威输入锁位于 `scripts/motion-components/input-lock.json`，记录版本、快照范围和Inter许可来源/摘要 |
 | `scripts/motion-components/catalog.mjs`、`settings.mjs`、各来源TSX | 三语目录、分类、真实参数和本站演示；共享宿主 `mount.tsx`、`frame.js` 以及隔离样式 |
 | `scripts/build-motion-components.mjs` / `npm run build:motion-components` | 从本地输入生成IIFE bundle、预览HTML、CSS/字体、目录、许可及多文件参考代码；`theme.css`也是生成文件 |
 | `scripts/import-lucian-motion.mjs <checkout>` | 按锁定版本生成Lucian目录、200个预览、MIT参考代码及播放器 |
 | `scripts/build-motion-named-code.mjs` | 原集合命名参考代码；重新导入Lucian后执行，更新 `public/motion-prompt/code/` |
 
-当前外部组件导入器和生成器专用于三个来源，增加来源或条目需要审查导入、依赖、许可、主题、计数和生成代码，不是只添加目录数据。具体缺口见文末待办。
+当前外部组件导入器和生成器专用于五个来源，新增两个来源保留逐文件原始/适配摘要，见vendor的`imported-files.json`。增加来源或条目需要审查导入、依赖、许可、主题、计数和生成代码，不是只添加目录数据。具体缺口见文末待办。
 
 更新流程：先按规则评估候选和重复效果，记录spec及失败测试；核实并更新输入锁和必要导入逻辑，使用干净的专用checkout导入，再重新生成产物并执行分层验证。升级原Motion Prompt时还需对照上游 `index.html` 和 `assets/site.js`，保留本站路径、语言及禁用callback的适配。
 
@@ -59,7 +59,7 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 
 设计与验证过程见 [输入锁定spec](../../../docs/wukong-code-project/specs/2026-11-02-1650-motion-input-lock-design.md) 和 [实施计划](../../../docs/wukong-code-project/plans/2026-11-02-1650-motion-input-lock.md)。
 
-- `input-lock.json`记录三库repo/ref及快照路径；`input-lock.mjs`在任何vendor写入前校验全部来源和独立本地输入。拒绝错误HEAD、修改/暂存/删除及未跟踪文件；不会自动清理checkout，无关未跟踪文件也须自行处理。
+- `input-lock.json`记录五库repo/ref及快照路径；`input-lock.mjs`在任何vendor写入前校验全部来源和独立本地输入。拒绝错误HEAD、修改/暂存/删除及未跟踪文件；不会自动清理checkout，无关未跟踪文件也须自行处理。
 - 实际导入从锁定提交的原始Git tree/blob对象建立临时快照，不读取工作区源码，不应用archive属性、工作区过滤或本地Git replacement。即使assume-unchanged隐藏了本地修改，也不会导入那份修改。快照中缺少锁定路径或含不支持的链接/子模块时失败；结束或抛错后清理临时快照。
 - Inter许可锁定官方提交 `3ac1bd32a473ea60d40d8f444820247e96dd7e70`，本地 `fluid/Inter-LICENSE.txt` 的SHA-256必须匹配锁文件。导入不再联网请求master；许可缺失或被修改时，在写入vendor前失败。恢复时按锁定URL取回并核对摘要，不应只修改摘要以接受未经核实的文本。
 - 输入锁升级后同步审查路径及许可来源。源字体字节由Fluid的锁定提交约束；npm构建依赖沿用 `package-lock.json`。导出参考工程的依赖锁定不属于本次校验范围。
@@ -87,7 +87,7 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 
 全部条目通过独立 `provenance` 提供来源仓库、锁定版本URL、许可说明和本地全文链接；`site.js`将其放在 `#d-body` 最后一个元素 `#d-source`，位于说明和复制区域之后。`source`仍控制新增组件专用提示词，不能给旧条目补同名字段而改变其提示词分支。
 
-外部组件复制代码由命名文件组成，目标是还原Vite工程，包含源码、CSS、实际参数、依赖、别名配置和许可；安装及运行方式在导出文本中。第二批5份导出工程已在独立临时目录安装、构建通过；当前持续自动测试仍只覆盖文本/文件契约，尚未形成自动重建命令，见待办。提示词采用当前路由语言，给出对应函数、参数、安装依赖、版本和本地预览/代码链接；不将iframe作为产品集成方案。
+外部组件复制代码由命名文件组成，目标是还原Vite工程，包含源码、CSS、实际参数、依赖、别名配置和许可；安装及运行方式在导出文本中。第二批5份导出工程已在独立临时目录安装、构建通过；现在提供独立重建命令，尚未接入持续CI，见下文和待办。提示词采用当前路由语言，给出对应函数、参数、安装依赖、版本和本地预览/代码链接；不将iframe作为产品集成方案。
 
 许可产物保留来源全文、Inter许可及实际打包npm依赖许可；Metal FX同时含Paper Design shader的Apache全文与NOTICE。`react-remove-scroll-bar`缺失的npm包许可由vendor下带来源记录的固定版本许可补齐，不依赖运行时联网。
 
@@ -95,7 +95,7 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 
 - `detail-translations.json`保存详情翻译，条目内 `source` 是英文内容指纹，供测试识别上游变化；它与运行时组件的 `source` 字段用途不同。英文原始数据和源码保留，详情说明与复制提示词采用路由语言，不调用在线翻译。
 - `detail-guides.json`保存精编指南（当前简中L373），其他条目复用单列阅读结构；`detail-guide-ui.json`提供分语言章节与提示。指南按summary/use/ask/spec及已审标签生成，不将Canvas观看参考描述为可操作组件，不为没有多方案的条目增加选型表。
-- `build-landing.js`只注入当前语言内容；详情正文680px、16:9预览、同排复制按钮。中文内容变化后运行 `python3 scripts/build-motion-detail-fonts.py`，检查补充字体各字重覆盖；共享CJK内容变化时按需运行 `npm run fonts:subset`。补充字体只写页面自有字体，不修改共享字库。
+- `build-landing.js`只注入当前语言内容；详情正文680px、16:9预览、同排复制按钮。中文内容变化后运行 `python3 scripts/build-motion-detail-fonts.py`，生成输入包含详情翻译和生成组件目录，检查补充字体各字重覆盖；共享CJK内容变化时按需运行 `npm run fonts:subset`。补充字体只写页面自有字体，不修改共享字库。
 - DOM定位保留已有运行时id。页头仅本页通过 `idPrefix: 'mp'`标识；`group-{slug}`、`tiles-{slug}`、`card-{ref}`、`preview-{ref}`、`title-{ref}`跨语言稳定，卡片保持单一整卡链接及Tab停靠点。
 - `d-preview`更新名称和data-preview；Canvas用img语义，DOM用group保留交互。指南id为 `guide-{ref}-{key}`，保留标题关联。不为定位增加包裹层、toolbar或整表live region；涉及Codex Annotate命中时在实际选取界面验证。
 
@@ -107,7 +107,7 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 2. 运行 `npm test`。资源紧张时改为 `npx vitest run --maxWorkers=2` 加 `npm run test:blockhoops`，两步合起来覆盖全套测试；与生产构建串行，避免争用资源导致超时。
 3. 运行 `npm run build`，然后 `node scripts/assert-i18n-dist.mjs`，检查退出码与失败数。构建自动执行组件生成；`prebuild`还包含Qnoto下载同步，依赖gh CLI/API。组件生成需要Python fontTools/brotli和已安装的npm依赖，外部环境故障需分别记录归因。
 4. 浏览器逐项检查新增/升级效果及适用的三语、桌面/手机、键盘、复制、暂停、减少动态、离屏与失败回退；抽查旧Canvas/DOM代表项。共享分类、渲染、复制或署名变化时扩大回归，检查URL恢复和详情末尾署名，保存截图。
-5. 新增或修改导出模板按AGENTS要求实际还原、安装并构建参考工程；当前没有自动命令，不能以已有文本测试通过替代此项验证。记录代表项及特殊依赖覆盖情况。
+5. 新增或修改导出模板按AGENTS要求实际还原、安装并构建参考工程；使用`node scripts/motion-automation/rebuild-reference.mjs <refs...>`，不能以已有文本测试通过替代实际安装构建。记录代表项及特殊依赖覆盖情况。
 6. 检查完整变更/暂存区，包含新增文件；区分本站代码格式问题与保留上游文本中的空白。同步spec、验证记录和对应issue，按授权提交交付。
 
 ## 已知实现缺口与后续待办
@@ -117,9 +117,9 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 | 待办 | 当前证据 | 后续验收方向 |
 | --- | --- | --- |
 | 许可和来源测试支持实际类型 | 全量provenance测试强制MIT文本、GitHub URL及40位SHA | 按真实来源版本及许可清单验证，支持合法非MIT来源；未知或不兼容时拒绝收录 |
-| 解耦三库导入与生成 | importer固定三个位置参数和组件集（版本已移入输入锁），builder仍有三来源的主题/许可/别名与依赖分支 | 按来源配置扩展，新增条目无需复制整段来源专用逻辑；不破坏已有产物 |
+| 解耦来源导入与生成 | importer按锁顺序接收五个位置参数，组件、许可、样式适配仍有来源分支；builder仍有来源主题/许可/别名与依赖分支 | 按来源配置扩展，新增条目无需复制整段来源专用逻辑；不破坏已有产物 |
 | 补齐可追溯清单 | 输入锁已有repo/ref、快照范围及Inter许可来源/摘要；逐项实际导入文件、版权和依赖许可仍散落于脚本和产物 | 关联记录覆盖逐项导入范围、适配、版权与第三方许可 |
-| 实际重建导出工程 | 现有测试只检查package.json、源码/许可文本和文件标记 | 从导出文本还原临时工程并安装构建，共享模板代表项及特殊依赖路径分别覆盖 |
+| 将工程重建接入持续CI | 已有`node scripts/motion-automation/rebuild-reference.mjs <refs...>`，本批五来源代表独立安装构建通过；尚未自动接入CI | 按共享模板及特殊构建路径持续验证，不能以文本测试代替实际构建 |
 
 来源计数、全量条目数和生成日志已按samples/目录计算，历史392项专项断言保留。后续优先完善参考工程持续自动重建检查，再将许可断言改为清单驱动。上述事项继续在 [GitHub #68](https://github.com/wukongnotnull/waytoai-pro/issues/68) 跟踪。
 
@@ -133,3 +133,37 @@ GitHub Actions + Codex执行入口、权限分工、试跑/调度门禁及故障
 权威配置`deploy/nginx/waytoai-pro.conf`仅在三语图库父页允许Lucian与components两个预览目录，内嵌Inter的`data:`字体仅限components预览HTML；其他页面/资源继续禁止iframe且字体仅self。保持原有allow-scripts沙箱。更新配置需按`docs/deploy.md`备份安装、nginx -t后reload，静态部署不会自动安装它。部署smoke已增加策略范围精确检查，但仍必须逐项检查实际线上预览、交互和字体；修复验证见[记录](../../../docs/wukong-code-project/plans/2026-11-02-2215-motion-csp.md)。本次实现与实际安装/线上验收状态分开记录，未验收不得标记成功。
 
 完整实际浏览器命令：`node scripts/motion-automation/live.mjs`（默认生产站）；逐项覆盖当前外部目录×三语×1280/390、字体实际加载、交互、真实Clipboard API写入、暂停/减少动态和末尾来源，并抽查旧Canvas/Lucian。截图和JSON结果在`.audit/live-previews/`，仅本地调试可用`MOTION_LIVE_BASE`指向preview服务；验收记录必须区分本地与生产。
+
+
+## 本机每日跨库批次：20项（2026-11-02）
+
+相对407项基线新增20项（Magic UI 13、Motion Primitives 7），目录427项/35外部组件；旧文件拖放区V005、CSP恢复、字体和播放器修复不计新增。源码锁、实际导入文件和适配记录已落地；正式验收和发布最终状态见[实施记录](../../../docs/wukong-code-project/plans/2026-11-02-2235-motion-multi-repository.md)，不要把构建成功等同于线上验收。全部候选差异及暂缓理由见[检索记录](../../../docs/wukong-code-project/plans/2026-11-02-2235-motion-source-discovery.md)与[spec](../../../docs/wukong-code-project/specs/2026-11-02-2235-motion-multi-repository-design.md)。
+
+| ID / 深链 | 新增效果 | 既有用途分类 |
+| --- | --- | --- |
+| M001 / `magicui--glyph-matrix` | 独立突变字符矩阵 | 图形与装饰/背景与氛围 |
+| M002 / `magicui--flickering-grid` | 随机闪烁方格背景 | 图形与装饰/背景与氛围 |
+| M003 / `magicui--light-rays` | 顶部摆动体积光束 | 图形与装饰/背景与氛围 |
+| M004 / `magicui--warp-background` | 四壁透视流光隧道 | 图形与装饰/背景与氛围 |
+| M005 / `magicui--meteors` | 可转向斜行流星雨 | 图形与装饰/背景与氛围 |
+| M006 / `magicui--line-shadow-text` | 流动斜线字影 | 文字与排版/标题与字形 |
+| M007 / `magicui--interactive-hover-button` | 圆点铺底箭头按钮 | 按钮与操作/按钮 |
+| M008 / `magicui--animated-circular-progress-bar` | 间隙双弧百分比仪表 | 浮层与消息/状态反馈 |
+| M009 / `magicui--file-tree` | 层级文件夹展开树 | 导航与定位/菜单与入口 |
+| M010 / `magicui--animated-subscribe-button` | 双向标签订阅按钮 | 按钮与操作/按钮 |
+| M011 / `magicui--cool-mode` | 按住持续重力喷粒按钮 | 按钮与操作/按钮 |
+| M012 / `magicui--sparkles-text` | 文字四角星闪烁 | 文字与排版/标题与字形 |
+| M013 / `magicui--retro-grid` | 向前流动透视地平面 | 图形与装饰/背景与氛围 |
+| P001 / `primitives--text-morph` | 共同字母共享位置变形 | 文字与排版/标题与字形 |
+| P002 / `primitives--sliding-number` | 逐位弹簧滚动数值 | 数据与图表/数字与指标 |
+| P003 / `primitives--toolbar-dynamic` | 工具栏横向扩展搜索 | 导航与定位/菜单与入口 |
+| P004 / `primitives--toolbar-expandable` | 工具栏上展自适应面板 | 导航与定位/菜单与入口 |
+| P005 / `primitives--morphing-popover` | 触发器同位变形浮层 | 浮层与消息/面板与对话框 |
+| P006 / `primitives--progressive-blur` | 分层渐进模糊遮罩 | 图片、视频与媒体/图片与画廊 |
+| P007 / `primitives--text-shimmer-wave` | 逐字景深微光波 | 文字与排版/标题与字形 |
+
+- Magic UI锁定`cb679056c9a8dd92598fee0299ba1af14ec1482f`，Motion Primitives锁定`120f64f6ca60348e251f929e9c81f11ccbe45eda`；均为MIT但按实际版权保留原文，不推测Magic UI年份。原三库不升级。
+- `imported-files.json`记录原始和适配后的SHA-256，导入仍从Git blob快照，cn只保留组件工具实现，样式仅抽取必要关键帧。新增依赖在package-lock，工程按来源选择实际依赖；所有内嵌Inter工程附OFL许可。
+- 演示容器、参数控件、手机布局、焦点/Escape补充、减少动态静态状态为本站适配。Progressive Blur本体为渐进模糊层，显隐按钮为本站动画适配；不将它写成上游自带互动。光束使用暗色容器保留screen混合对比。Canvas能力缺失保留可读背景/参数，RetroGrid沿用上游CSS后备。
+- `frame.js`仅记录并恢复自身暂停的WAAPI动画，避免快速切换/减少动态后停在透明初帧；保留父级暂停及组件主动暂停。此次共享播放器变化需全35组件回归，不能只测新增20项。
+- 新增生命周期命令`node scripts/motion-automation/extra-lifecycle.mjs`验证20项真实像素/时钟暂停、减少动态可操作、筛选及实际滚动卸载、3个能力降级及触摸按钮。与`live.mjs`一样默认生产站；本地设置`MOTION_LIVE_BASE`，输出路径可显式区分，禁止把本地截图当线上证据。
