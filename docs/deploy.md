@@ -388,4 +388,9 @@ npm run smoke:deploy   # 本机跑，确认 vhost 没被动过
 
 ## Motion Prompt 专用预览
 
-Motion Prompt三语HTML页使用`$motion_prompt_frames`映射，仅允许嵌入`https://waytoai.cn/motion-prompt/lucian/previews/`目录。其他页面及资源仍为`frame-src 'none'`。该功能发布需按§1.1安装权威Nginx配置，再验证三语页面的响应头；iframe限制并未扩大至全站。
+Motion Prompt三语HTML页使用`$motion_prompt_frames`映射，仅允许嵌入`https://waytoai.cn/motion-prompt/lucian/previews/`和`https://waytoai.cn/motion-prompt/components/previews/`两个目录。其他页面及资源仍为`frame-src 'none'`。该功能发布需按§1.1安装权威Nginx配置，再验证三语页面的响应头；iframe限制并未扩大至全站。
+
+
+组件预览运行在`allow-scripts`不透明origin沙箱，Inter字体为锁定字节内嵌data URL。`$motion_prompt_fonts`只对`/motion-prompt/components/previews/[a-z0-9-]+.html`（可带查询）放行`font-src 'self' data:`，其他响应仍为`font-src 'self'`。不添加`allow-same-origin`，不允许任意同源目录或外站iframe。
+
+**安装顺序**：PR CI通过并普通合并后，按§1.1将已审查权威配置备份安装，`nginx -t`成功才reload；配置和预期旧版本摘要不一致时先调查，不覆盖并发变更。静态产物由现有CI/CD发布。`npm run smoke:deploy`现在精确检查三语父页的两个目录、组件预览的data字体、Lucian和普通页面/资源的限制。该检查不能代替浏览器真实预览、交互与字体加载验收。2026-11-02线上故障证明HTTP200和仅本地预览不足以验证Nginx策略已生效。

@@ -18,6 +18,8 @@
 //   node scripts/smoke-deploy.mjs [--base https://waytoai.cn]
 //   SMOKE_BASE_URL=https://staging.example.com node scripts/smoke-deploy.mjs
 
+import { motionCspProbes, motionCspErrors } from './motion-csp.mjs'
+
 const DEFAULT_BASE = 'https://waytoai.cn'
 const REQUEST_TIMEOUT_MS = 15_000
 const MAX_ATTEMPTS = 3
@@ -287,6 +289,18 @@ async function checkPrivatePaths(base) {
   }
 }
 
+async function checkMotionCsp(base) {
+  for (const expected of motionCspProbes) {
+    const result = await request(base + expected.path)
+    const errors = motionCspErrors(result.res?.headers.get('content-security-policy'), expected)
+    if (result.status !== 200 || errors.length) {
+      fail(`Motion Prompt CSP mismatch: ${expected.path}`, `HTTP ${describe(result)}; directives: ${errors.join(', ')}. Apply the canonical Nginx configuration (docs/deploy.md §1.1).`)
+    } else {
+      pass(`scoped preview/font CSP: ${expected.path}`)
+    }
+  }
+}
+
 function report(base) {
   const summary = failures.length
     ? `${failures.length} smoke check(s) failed against ${base}`
@@ -329,6 +343,7 @@ async function main() {
   await checkRobots(base)
   await checkWwwRedirect(base)
   await checkPrivatePaths(base)
+  await checkMotionCsp(base)
 
   report(base)
 }

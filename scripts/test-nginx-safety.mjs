@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { createServer } from 'node:net'
 import { spawn, spawnSync } from 'node:child_process'
 import assert from 'node:assert/strict'
+import { motionCspProbes, motionCspErrors } from './motion-csp.mjs'
 
 const binary = process.argv[2] || 'nginx'
 const root = mkdtempSync(join(tmpdir(), 'waytoai-nginx-test-'))
@@ -39,14 +40,20 @@ const publicPaths = ['index.html', 'en/index.html', 'zh-TW/index.html', 'assets/
   'assets/site.css', 'assets/font.woff2', 'images/photo.webp', 'downloads/qnoto.dmg',
   '.well-known/security.txt']
 for (const path of publicPaths) put(`public/${path}`)
+for (const {path} of motionCspProbes) {
+  const pathname = new URL(path, 'http://fixture').pathname
+  put('public'+pathname+(pathname.split('/').at(-1).includes('.')?'':'/index.html'))
+}
 put('public/404.html', 'not found')
 put('acme/.well-known/acme-challenge/test-token', 'challenge')
 const frameMap = source.match(/map \$request_uri \$motion_prompt_frames\s*\{[\s\S]*?\}/)?.[0] || ''
+const fontMap = source.match(/map \$request_uri \$motion_prompt_fonts\s*\{[\s\S]*?\}/)?.[0] || ''
 const config = join(root, 'nginx.conf')
 writeFileSync(config, `pid "${root}/nginx.pid";\nerror_log stderr;\nevents {}\nhttp {
 access_log off;
 map $sent_http_content_type $cache_control { default ""; }
 ${frameMap}
+${fontMap}
 ${server}
 }`)
 let child
@@ -77,6 +84,12 @@ try {
     '/.well-known/security.txt', '/.well-known/acme-challenge/test-token']) {
     const response = await fetch(`${base}${path}`, { redirect: 'manual' })
     assert.equal(response.status, 200, `must preserve public resource: ${path}`)
+    count += 1
+  }
+  for (const expected of motionCspProbes) {
+    const response = await fetch(base+expected.path)
+    assert.equal(response.status, 200, expected.path)
+    assert.deepEqual(motionCspErrors(response.headers.get('content-security-policy'), expected), [], expected.path)
     count += 1
   }
   console.log(`nginx safety: ${count} real HTTP checks passed; planted files denied`)

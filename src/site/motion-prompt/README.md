@@ -32,6 +32,8 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 
 ## 本机每日批次：文件拖放区（2026-11-02）
 
+**首轮线上故障（保留历史）**：PR #75 / main `cd32465` 的CI/CD与全站smoke通过，但三语父页面CSP仍仅允许`/motion-prompt/lucian/previews/`，浏览器拒绝外部组件的`/motion-prompt/components/previews/`。V005线上交互验收失败，其他外部组件路径也被该规则阻止。当时已停止后续发布。本次按用户要求修复限定目录策略，安装后仍需线上真实预览/字体复验，不得用全站smoke代替。诊断见#68最新评论及隔离工作区`.audit/file-drop-online-diagnostic.json`。该失败记录随本次CSP修复保留为历史；修复结果以#68及CSP验证记录为准。
+
 新增 `velora--file-drop` / V005「拖入发光文件选择区」，归既有输入与表单/输入框与辅助（`forms/fields`）。拖入文件时区域抬升发光，点击或键盘打开真实文件选择器，列出文件名与大小。仅处理本地File对象，不读内容、不上传；不声明类型校验或上传进度。沿用Velora锁定提交，输入锁仅增加该源码范围，通过Git对象快照导入；未升级版本或新增依赖。上游预览：[File Drop](https://velora.colorlib.com/components/file-drop)。本站紧凑样式支持小预览及列表内部滚动。
 
 本轮只收录1项：方向遮罩与L335、对比滑块与087、步骤进度与068近似而暂缓。Fluid InputCopy因新增Tooltip依赖及沙箱剪贴板专项需求暂缓，Libraries未发布voice-ring、Pro及模型仍不接入。第二批5项已由PR #69合并发布，不重复导入。
@@ -124,3 +126,10 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 ## 每日云端整合
 
 GitHub Actions + Codex执行入口、权限分工、试跑/调度门禁及故障处理见 [云端运行指南](../../../docs/motion-cloud-automation.md)。云端每次读取本页与AGENTS最新规则；不依赖本机文件、浏览器会话或外部本地skill。首次完整云端试跑成功后才停用本机任务。
+
+
+## 生产CSP与验收
+
+权威配置`deploy/nginx/waytoai-pro.conf`仅在三语图库父页允许Lucian与components两个预览目录，内嵌Inter的`data:`字体仅限components预览HTML；其他页面/资源继续禁止iframe且字体仅self。保持原有allow-scripts沙箱。更新配置需按`docs/deploy.md`备份安装、nginx -t后reload，静态部署不会自动安装它。部署smoke已增加策略范围精确检查，但仍必须逐项检查实际线上预览、交互和字体；修复验证见[记录](../../../docs/wukong-code-project/plans/2026-11-02-2215-motion-csp.md)。本次实现与实际安装/线上验收状态分开记录，未验收不得标记成功。
+
+完整实际浏览器命令：`node scripts/motion-automation/live.mjs`（默认生产站）；逐项覆盖当前外部目录×三语×1280/390、字体实际加载、交互、真实Clipboard API写入、暂停/减少动态和末尾来源，并抽查旧Canvas/Lucian。截图和JSON结果在`.audit/live-previews/`，仅本地调试可用`MOTION_LIVE_BASE`指向preview服务；验收记录必须区分本地与生产。

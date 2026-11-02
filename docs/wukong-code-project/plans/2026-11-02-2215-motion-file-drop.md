@@ -24,3 +24,15 @@
 浏览器补充脚本首次过滤检查使用英文显示名，繁中搜索后等不到iframe；诊断保存在.audit/file-drop-browser-first-diagnostic.log。按当前搜索契约改用稳定file-drop slug并主动滚入视口，重跑全部三语双尺寸；不修改产品过滤行为。
 
 稳定slug版浏览器重跑退出码0，6组全部通过；截图滚回预览后补等700ms compositor绘制，另存file-drop-visible-{1280,390}.png与frame截图，并实际查看手机截图确认文件列表和反馈可见。
+
+## 首轮发布与线上失败（历史记录）
+
+PR #75已普通合并，main cd32465d979feac0b279547fb1c8a7790c47fb44；PR CI 41457526202和main CI/CD 41458147951均成功。部署后npm run smoke:deploy退出0（42 canonical URL、15私有路径等通过）。
+
+线上catalog含15外部/407总条目，V005预览/工程/许可证HTTP200；真实浏览器setInputFiles等待输入框30秒超时。诊断控制台明确报CSP frame-src只允许Lucian目录，拒绝components/previews/velora--file-drop.html，iframe为chrome-error://chromewebdata/。三语父页响应头均证实；仓库deploy/nginx/waytoai-pro.conf:50同样只有Lucian目录。因此线上验收失败，不宣称本轮完成。
+
+依据用户失败停止要求：停止后续提交推送/部署，不更改线上配置或绕过策略，不重复部署该产物。只读证据保存在.audit/file-drop-live-csp.json、file-drop-online-diagnostic.json、file-drop-online.log和screenshots/file-drop-online-diagnostic.png，#68已更新。README/spec/本记录作为已确认归属的本地诊断改动保留，下次先处理这个阻塞，勿重复导入V005。
+
+下一步：限定Motion Prompt三语页面/本地组件预览目录的Nginx CSP设计、回归与按docs/deploy.md安装，检查字体策略并重新完成真实线上交互。此处仅列待办，未实施策略变更。
+
+用户随后明确要求修复CSP并复验，已进入[限定CSP修复记录](2026-11-02-2215-motion-csp.md)；上述停止发布为首轮故障时的处理，不代表后续修复结果。

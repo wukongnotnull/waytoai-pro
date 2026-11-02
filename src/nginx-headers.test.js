@@ -185,7 +185,8 @@ describe('nginx security headers on location / and /assets/', () => {
     for (const headers of [htmlHeaders, assetHeaders]) {
       const csp = parseCsp(headers['Content-Security-Policy'] ?? '')
       for (const [name, value] of Object.entries(CSP_DIRECTIVES)) {
-        expect(csp[name], name).toBe(name === 'frame-src' && headers === htmlHeaders ? '$motion_prompt_frames' : value)
+        const mapped = headers === htmlHeaders && { 'frame-src': '$motion_prompt_frames', 'font-src': '$motion_prompt_fonts' }[name]
+        expect(csp[name], name).toBe(mapped || value)
       }
       expect(csp['default-src']).toBeUndefined()
       expect(csp['script-src']).toBeUndefined()
@@ -287,5 +288,36 @@ describe('measured page markup stays compatible with the CSP we can ship', () =>
     expect(read('src/components/navbar.js')).toContain('data-bs-toggle="collapse"')
     expect(read('src/components/navbar.js')).toContain('data-bs-toggle="dropdown"')
     expect(read('src/components/footer.js')).toContain('data-bs-toggle="modal"')
+  })
+})
+
+describe('Motion Prompt CSP path boundaries', () => {
+  function mapped(name, uri) {
+    const start = vhost.indexOf(`map $request_uri $${name}`)
+    if (start < 0) return undefined
+    const body = braceBlock(vhost, vhost.indexOf('{', start))
+    for (const [, pattern, value] of body.matchAll(/~(\S+)\s+"([^"]+)";/g)) {
+      if (new RegExp(pattern).test(uri)) return value
+    }
+    return body.match(/default\s+"([^"]+)";/)?.[1]
+  }
+  const frames = 'https://waytoai.cn/motion-prompt/lucian/previews/ https://waytoai.cn/motion-prompt/components/previews/'
+  it('allows both preview directories on exact three-language gallery documents', () => {
+    for (const prefix of ['', '/en', '/zh-TW']) for (const tail of ['', '?q=files', '/index.html', '/index.html?q=files']) {
+      expect(mapped('motion_prompt_frames', `${prefix}/motion-prompt${tail}`)).toBe(frames)
+    }
+  })
+  it('keeps frames denied on non-gallery and lookalike paths', () => {
+    for (const path of ['/', '/chronobee', '/motion-prompt-extra', '/motion-prompt/other.html', '/en/motion-prompt/sub', '/motion-prompt/index.html/extra', '/motion-prompt/components/preview.css', '/motion-prompt/components/previews/velora--file-drop.html']) {
+      expect(mapped('motion_prompt_frames', path), path).toBe("'none'")
+    }
+  })
+  it('permits embedded fonts only on component preview HTML, including interactive queries', () => {
+    for (const suffix of ['', '?interactive=1']) expect(mapped('motion_prompt_fonts', '/motion-prompt/components/previews/velora--file-drop.html'+suffix)).toBe("'self' data:")
+    for (const path of ['/', '/motion-prompt', '/en/motion-prompt', '/motion-prompt/components/preview.css', '/motion-prompt/lucian/previews/201.html', '/motion-prompt/components/previews-extra/a.html', '/motion-prompt/components/previews/a.html/extra', '/motion-prompt/components/previews/a.html.js']) {
+      expect(mapped('motion_prompt_fonts', path), path).toBe("'self'")
+    }
+    expect(parseCsp(securityHeaders('/')['Content-Security-Policy'])['font-src']).toBe('$motion_prompt_fonts')
+    expect(parseCsp(securityHeaders('/assets/')['Content-Security-Policy'])['font-src']).toBe("'self'")
   })
 })
