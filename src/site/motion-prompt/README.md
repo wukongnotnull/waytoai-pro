@@ -51,3 +51,11 @@ The technique/trigger checkbox panel was removed at the user's request. Only cat
 - Language is owned by the localized route and shared product header; the controller does not maintain a second local-storage language/theme state.
 
 Run `npx vitest run src/site/motion-prompt` for drawing, localization, catalog, navigation and scheduling regressions; then `npm test`, `npm run build` and `node scripts/assert-i18n-dist.mjs`. Visually inspect desktop/mobile, a Canvas detail, a DOM detail, playback and sticky navigation after changing the skin.
+
+## Localized detail content
+
+`detail-translations.json` stores static Simplified/Traditional descriptions and specifications for all 392 entries. The `source` field fingerprints the English name/meaning/ask/summary/spec/use; tests fail when upstream copy changes without a corresponding translation update. English vendor data and executable reference code remain intact. `build-landing.js` injects only the current route's translations; `adapter.js` applies them before locale fallback and generates prompts with localized labels and specifications. No translation service is called at runtime.
+
+After editing translations, run `python3 scripts/build-motion-detail-fonts.py` (fonttools/brotli, as used by `fonts:subset`). It writes only page-owned supplemental Noto Sans faces and their unicode ranges under `public/motion-prompt/fonts/`; shared site fonts are unchanged. Run the detail i18n tests to check field coverage, source fingerprints, numeric/function preservation, English originals and Chinese glyph coverage at each shipped weight. Then run all gallery tests, the full suite, build, i18n artifact assertions and a browser check of both renderers in all three languages.
+
+This supersedes the earlier note that detailed specifications/descriptions are displayed in English: English is preserved as source/reference, while the detail UI and copied prompts use the selected language.

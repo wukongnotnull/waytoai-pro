@@ -347,7 +347,7 @@
     detail.canvas.style.aspectRatio = el.width + '/' + el.height;
     $('#d-where').textContent = path.map(label).join(' / ');
     $('#d-name').textContent = nm.main;
-    $('#d-sub').textContent = nm.sub + ' · ' + (el.renderer === 'dom' ? 'HTML / CSS / JavaScript' : t('size', { w: el.width, h: el.height, c: el.cycle }));
+    $('#d-sub').textContent = [nm.sub, el.renderer === 'dom' ? 'HTML / CSS / JavaScript' : t('size', { w: el.width, h: el.height, c: el.cycle })].filter(Boolean).join(' · ');
     var mean = $('#d-meaning'), ask = $('#d-ask'), askH = $('#d-ask-h');
     mean.textContent = el.meaning ? el.meaning[lang] || el.meaning.en || '' : ''; mean.hidden = !mean.textContent;
     ask.textContent = el.ask ? el.ask[lang] || el.ask.en || '' : ''; ask.hidden = askH.hidden = !ask.textContent;

@@ -1,0 +1,79 @@
+import { describe, it, expect } from 'vitest'
+import { JSDOM } from 'jsdom'
+import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import detailTranslations from './detail-translations.json' with { type: 'json' }
+import { create } from 'fontkit'
+import { renderMotionPromptBody } from './build-landing.js'
+
+const read = name => readFileSync(new URL(`../../../public/motion-prompt/assets/${name}.js`, import.meta.url), 'utf8')
+function catalog(locale) {
+  const page = renderMotionPromptBody(locale)
+  const dom = new JSDOM(`<html lang="${locale}"><body>${page.html}</body></html>`, {
+    url: `https://waytoai.cn/${locale === 'en' ? 'en/' : locale === 'zh-TW' ? 'zh-TW/' : ''}motion-prompt`, runScripts: 'outside-only',
+  })
+  for (const name of ['catalog', 'lucian-catalog', 'adapter']) dom.window.eval(read(name))
+  return { dom, entries: dom.window.MP_CATALOG.elements, prompt: dom.window.MP_PROMPT }
+}
+const numbers = s => (s.match(/\d+(?:\.\d+)?/g) || []).sort()
+
+describe('localized detail content', () => {
+  it.each(['zh-CN', 'zh-TW'])('provides real %s descriptions and specifications for every sample', locale => {
+    const { dom, entries } = catalog(locale)
+    expect(entries).toHaveLength(392)
+    for (const entry of entries) {
+      const original = Object.fromEntries(['name', 'meaning', 'ask', 'summary', 'spec', 'use'].map(field => [field, entry[field].en]))
+      expect(detailTranslations[entry.id].source, `${entry.id} source fingerprint`).toBe(createHash('sha256').update(JSON.stringify(original)).digest('hex'))
+      for (const field of ['name', 'meaning', 'summary', 'use', 'ask']) {
+        expect(entry[field][locale], `${entry.id} ${field}`).toMatch(/[\u3400-\u9fff]/)
+        expect(entry[field][locale], `${entry.id} ${field}`).not.toMatch(/[\u3040-\u30ff]/)
+      }
+      expect(entry.spec[locale], entry.id).toHaveLength(entry.spec.en.length)
+      entry.spec[locale].forEach((line, i) => {
+        expect(line, `${entry.id} spec ${i}`).toMatch(/[\u3400-\u9fff]/)
+        expect(line).not.toBe(entry.spec.en[i])
+        expect(line).not.toMatch(/[\u3040-\u30ff]/)
+        expect(numbers(line), `${entry.id} spec ${i} numeric parameters`).toEqual(numbers(entry.spec.en[i]))
+        const calls = entry.spec.en[i].match(/\b[A-Za-z_][\w.-]*(?=\()/g) || []
+        for (const call of calls) expect(line, `${entry.id} function ${call}`).toContain(call)
+      })
+    }
+    dom.window.close()
+  })
+  it.each([['zh-CN', 'sc'], ['zh-TW', 'tc']])('covers every translated CJK glyph without changing shared fonts (%s)', (locale, family) => {
+    const text = JSON.stringify(Object.values(detailTranslations).map(entry => entry[locale]))
+    const chars = new Set([...text].filter(c => /[\u3400-\u9fff]/.test(c)).map(c => c.codePointAt(0)))
+    for (const weight of [400, 500, 700]) {
+      const shared = create(readFileSync(new URL(`../../styles/fonts/cjk/noto-sans-${family}-${weight}.woff2`, import.meta.url)))
+      const supplement = create(readFileSync(new URL(`../../../public/motion-prompt/fonts/detail-${family}-${weight}.woff2`, import.meta.url)))
+      const covered = new Set([...shared.characterSet, ...supplement.characterSet])
+      expect([...chars].filter(c => !covered.has(c)).map(c => String.fromCodePoint(c))).toEqual([])
+    }
+  })
+  it('injects only the current locale and keeps English descriptions unchanged', () => {
+    const { dom, entries } = catalog('en')
+    expect(JSON.parse(dom.window.document.querySelector('#mp-detail-messages').textContent)).toEqual({})
+    const raw = new JSDOM('', { runScripts: 'outside-only' })
+    for (const name of ['catalog', 'lucian-catalog']) raw.window.eval(read(name))
+    const original = raw.window.MP_CATALOG.elements
+    for (const entry of entries) {
+      const source = original.find(e => e.id === entry.id)
+      for (const field of ['name', 'meaning', 'ask', 'summary', 'spec', 'use']) expect(entry[field].en).toEqual(source[field].en)
+    }
+    raw.window.close(); dom.window.close()
+  })
+  it.each(['zh-CN', 'zh-TW', 'en'])('copies specifications in the current language (%s)', locale => {
+    const { dom, entries, prompt } = catalog(locale)
+    for (const id of ['001', 'L201', '174']) {
+      const entry = entries.find(e => e.id === id)
+      const text = prompt(entry, locale === 'en' ? 'Examples' : '示例', locale)
+      expect(text).toContain(entry.spec[locale][0])
+      expect(text).toContain(entry.meaning[locale])
+      expect(text).toContain(entry.codeUrl)
+      if (locale !== 'en') {
+        expect(text).not.toMatch(/Original specification \(English\)|Reference code:|Working HTML\/CSS\/JS:|Character image:|Sky image:|Demo:/)
+      }
+    }
+    dom.window.close()
+  })
+})
