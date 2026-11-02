@@ -44,9 +44,8 @@ jobs:
           codex-version: 0.166.0
           prompt-file: .github/codex/prompts/motion-daily.md
           output-file: .audit/codex-summary.md
-          sandbox: workspace-write
+          permission-profile: ':workspace'
           safety-strategy: drop-sudo
-          codex-args: '["--config", "sandbox_workspace_write.network_access=true"]'
       # No privileged commands after Codex; only collect its untrusted outputs.
       - uses: actions/upload-artifact@v6
         if: always()

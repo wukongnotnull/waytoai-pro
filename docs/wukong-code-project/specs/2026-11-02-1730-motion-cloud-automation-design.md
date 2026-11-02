@@ -6,7 +6,7 @@
 
 ## 架构与组件边界
 
-新增独立daily workflow，分生成、验证、发布三个fresh runner作业。Codex只持有只读仓库权限，OpenAI密钥仅作为官方action输入；不提供发布或SSH凭据。候选实现以补丁/结构化报告传给独立验证作业。发布作业仅应用已验证补丁，不执行新增代码；正常推送main并显式dispatch原CI/CD（GITHUB_TOKEN写入不会自动触发push工作流）。原CI/CD继续执行测试构建、SSH部署和线上smoke，保留原服务器配置。
+新增独立daily workflow，分生成、验证、发布三个fresh runner作业。Codex只持有只读仓库权限，OpenAI密钥仅作为官方action输入；不提供发布或SSH凭据。使用官方支持的 `:workspace` profile；AI阶段不联网、不写受保护的原.git，依赖/上游在前置步骤准备，proposal工具借临时索引/对象目录生成补丁。候选实现以补丁/结构化报告传给独立验证作业。发布作业仅应用已验证补丁，不执行新增代码；正常推送main并显式dispatch原CI/CD（GITHUB_TOKEN写入不会自动触发push工作流）。原CI/CD继续执行测试构建、SSH部署和线上smoke，保留原服务器配置。
 
 ## 接口、数据与行为
 

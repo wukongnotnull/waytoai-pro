@@ -10,7 +10,7 @@ GitHub Actions：`Daily Motion Integration`（`.github/workflows/motion-daily.ym
 
 ## 执行链路
 
-1. `generate`：只读仓库权限，固定Codex action提交与CLI版本。准备Node、Python字体工具、Chromium和三库锁定checkout；读取仓库AGENTS/README和版本清单，按规则最多整合5项，生成binary patch、结构化报告和摘要。模型不拥有GitHub发布或SSH凭据。
+1. `generate`：只读仓库权限，固定Codex action提交与CLI版本。准备Node、Python字体工具、Chromium和三库锁定checkout；读取仓库AGENTS/README和版本清单，按规则最多整合5项，生成binary patch、结构化报告和摘要。模型不拥有GitHub发布或SSH凭据。使用官方支持的 `:workspace` 权限profile，不覆盖网络权限；源码/依赖在Action前准备，AI只消费本地输入。补丁通过临时Git索引/对象目录生成，不改写受保护的原`.git`。
 2. `verify`：fresh runner从同一base SHA应用补丁。限制修改范围、保护已有ID/来源/参数、禁止未授权版本升级或修改发布规则；新增项必须与报告一致。执行测试、构建、产物/i18n检查、每项交互/暂停/减少动态及三语桌面手机浏览器检查，并独立还原安装构建参考工程。截图/报告保留14天。无候选时不制造提交或部署。
 3. `publish`：另一fresh runner重新校验补丁摘要和base，推送`codex/motion-daily-*`分支，然后普通快进推送main。main已前进、保护规则拒绝或任何前置检查失败则停止，不force、不绕过保护。不依赖自动PR合并功能或扩大Actions审批权限。
 4. 内置GITHUB_TOKEN产生的push不会启动普通push链路，因此发布作业显式dispatch现有`CI/CD`，携带expected_sha和唯一source_run。原CI拒绝错误提交，仅main可部署；沿用既有服务器、SSH、产物检查与线上smoke。发布作业等待该次CI/CD成功，并确认新ref出现在生产catalog中。

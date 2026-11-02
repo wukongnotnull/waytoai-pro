@@ -23,3 +23,12 @@ it('keeps deployment on main and explicitly supports dispatched CI for bot pushe
  expect(w).toContain("github.event_name == 'workflow_dispatch'")
  expect(w).toContain('scripts/deploy-sync.sh')
 })
+it('uses the supported workspace profile without overriding protected network or git settings',()=>{
+ const w=read('.github/workflows/motion-daily.yml')
+ expect(w).toContain("permission-profile: ':workspace'")
+ expect(w).not.toContain('sandbox_workspace_write.network_access')
+ expect(w).not.toContain('safety-strategy: unsafe')
+ const prompt=read('.github/codex/prompts/motion-daily.md')
+ expect(prompt).toContain('scripts/motion-automation/proposal.mjs')
+ expect(prompt).not.toContain('run git add -A')
+})
