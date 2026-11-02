@@ -3,6 +3,7 @@ import { MagneticButton } from '../vendor/motion-components/velora/components/ma
 import { TextReveal } from '../vendor/motion-components/velora/components/text-reveal'
 import { AuroraBackground } from '../vendor/motion-components/velora/components/aurora-background'
 import { AnimatedBeam } from '../vendor/motion-components/velora/components/animated-beam'
+import { FileDrop } from '../vendor/motion-components/velora/components/file-drop'
 import { settings } from './settings.mjs'
 import { mount, usePreviewMotion } from './mount'
 
@@ -21,4 +22,8 @@ export function ConnectionDemo(){
   const [reverse,setReverse]=useState(false),{reduced}=usePreviewMotion()
   return <main className="demo-shell connection-demo"><div className="demo-kicker">CONNECTION / DIRECTION</div><div ref={container} className="connection-network">{reduced?<div className="connection-static"/>:<><AnimatedBeam {...settings['animated-beam']} containerRef={container} fromRef={from} toRef={middle} reverse={reverse}/><AnimatedBeam {...settings['animated-beam']} containerRef={container} fromRef={middle} toRef={to} reverse={reverse}/></>}<div ref={from} className="connection-node">Input</div><div ref={middle} className="connection-node">Process</div><div ref={to} className="connection-node">Output</div></div><button className="demo-button connection-reverse" aria-pressed={reverse} onClick={()=>setReverse(v=>!v)}>Direction: {reverse?'reverse':'forward'}</button><p className="demo-note">Beams connect real elements · resize to follow endpoints</p></main>
 }
-mount({'magnetic-button':MagneticDemo,'text-reveal':RevealDemo,'aurora-background':AuroraDemo,'animated-beam':ConnectionDemo})
+export function FileDropDemo(){
+  const [count,setCount]=useState(0)
+  return <main className="demo-shell file-drop-demo"><div className="demo-kicker">FILES / LOCAL SELECTION</div><div className="file-drop-stage"><FileDrop {...settings['file-drop']} onFiles={files=>setCount(files.length)}/></div><p className="demo-note" role="status">{count?`${count} file${count===1?'':'s'} selected · kept on your device`:'Drop files or use the picker · no upload'}</p></main>
+}
+mount({'file-drop':FileDropDemo,'magnetic-button':MagneticDemo,'text-reveal':RevealDemo,'aurora-background':AuroraDemo,'animated-beam':ConnectionDemo})

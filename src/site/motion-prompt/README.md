@@ -4,7 +4,7 @@
 
 ## 当前来源与目录
 
-当前基线为原 Motion Prompt 192项、Lucian 200项和外部组件14项，共406项；这些数量是版本快照，不是未来收录上限。
+当前基线为原 Motion Prompt 192项、Lucian 200项和外部组件15项，共407项；这些数量是版本快照，不是未来收录上限。
 
 | 来源 | 锁定版本 | 本地完整许可 |
 | --- | --- | --- |
@@ -29,6 +29,14 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 | `libraries--voice-glow` / B005 模拟声强底部光晕 | 图片、视频与媒体/音视频播放与录制 | 由0–1模拟信号驱动底边光晕，滑杆/按钮调整，不录音、不申请麦克风；区别于移动边框 | [Voice Glow](https://libraries.dev/voice) |
 
 高亮笔和轮换提示输入框因已有近似项暂缓，未发布的voice-ring workspace包未接入。本批设计与去重依据见 [spec](../../../docs/wukong-code-project/specs/2026-11-02-1700-motion-components-batch-two-design.md)，过程与验证见 [计划](../../../docs/wukong-code-project/plans/2026-11-02-1700-motion-components-batch-two.md)。
+
+## 本机每日批次：文件拖放区（2026-11-02）
+
+新增 `velora--file-drop` / V005「拖入发光文件选择区」，归既有输入与表单/输入框与辅助（`forms/fields`）。拖入文件时区域抬升发光，点击或键盘打开真实文件选择器，列出文件名与大小。仅处理本地File对象，不读内容、不上传；不声明类型校验或上传进度。沿用Velora锁定提交，输入锁仅增加该源码范围，通过Git对象快照导入；未升级版本或新增依赖。上游预览：[File Drop](https://velora.colorlib.com/components/file-drop)。本站紧凑样式支持小预览及列表内部滚动。
+
+本轮只收录1项：方向遮罩与L335、对比滑块与087、步骤进度与068近似而暂缓。Fluid InputCopy因新增Tooltip依赖及沙箱剪贴板专项需求暂缓，Libraries未发布voice-ring、Pro及模型仍不接入。第二批5项已由PR #69合并发布，不重复导入。
+
+验证：1125项Vitest、97项Node全通过；生产构建46页、2004文件安全检查、i18n断言通过。V005与Velora磁吸按钮代表工程均独立还原、安装并构建。简繁CJK字形检查无缺字。三语1280/390宽度浏览器覆盖原生选择器键盘、拖放抬升、多文件、取消/空选保留、提示词和工程复制、暂停/减少动态、过滤卸载、末尾来源与布局；复验第二批5项及旧Canvas/DOM。截图/日志位于隔离工作区 `.audit/screenshots/file-drop-*.png` 与 `.audit/file-drop-*.log`。发布结果写入[实施记录](../../../docs/wukong-code-project/plans/2026-11-02-2215-motion-file-drop.md)，设计见[spec](../../../docs/wukong-code-project/specs/2026-11-02-2215-motion-file-drop-design.md)。
 
 ## 导入与生成入口
 
