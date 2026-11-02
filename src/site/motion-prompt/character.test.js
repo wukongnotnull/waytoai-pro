@@ -104,3 +104,23 @@ it('preserves alpha through photographic color maps, caches looks, and supports 
   api.photo(k,{x:140,y:54,height:415,mask:true})
   expect(allocations).toBe(beforeMask)
 })
+
+it.each(['gallery', 'reference'])('keeps the extreme-close-up subject sharp while blurring its background (%s)', mode => {
+  const subjectFilters=[], filters=[]
+  const drawing = new Proxy({filter:'none',measureText:()=>({width:40}),createLinearGradient:()=>({addColorStop(){}}),createRadialGradient:()=>({addColorStop(){}})}, {get:(o,k)=>k in o?o[k]:(()=>{}),set(o,k,v){o[k]=v;if(k==='filter')filters.push(v);return true}})
+  const window={MP_CHARACTER:{draw:k=>{subjectFilters.push(k.filter);return true}}}
+  const context=vm.createContext({window,document:{createElement:()=>({getContext:()=>drawing})}})
+  let cell
+  if(mode==='gallery') {
+    vm.runInContext(read('assets/runtime.js'),context);context.MotionPrompt=window.MotionPrompt
+    vm.runInContext(read('packs/camera2/pack.js'),context)
+    cell=window.MotionPrompt.packs.camera2.cells[15]
+  } else {
+    vm.runInContext(read('api/v1/kit/camera2.js')+'\n'+read('code/camera2--extreme-close-up.txt'),context)
+    cell=vm.runInContext('CELLS[15]',context)
+  }
+  for(const u of [.6,2.2,3.9]) cell(drawing,640,360,u)
+  expect(subjectFilters).not.toHaveLength(0)
+  expect(new Set(subjectFilters)).toEqual(new Set(['none']))
+  expect(filters).toContain('blur(3.00px)')
+})

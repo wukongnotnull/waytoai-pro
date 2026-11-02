@@ -40,6 +40,8 @@ for(const e of context.window.MP_CATALOG.elements){
       .replace('person: { x: px, z: pz, walk: p * 30 }','person: { x: px, z: pz, walk: p * 30, heading: Math.PI }')
       .replace('    person(kk, 1);','    if (person(kk, 1)) return;')
   }
+  // The close-up subject is foreground; only the background receives blurBg.
+  if (e.id === '184') displayed = displayed.replace('    }]]', '    }, true]]')
   if (e.renderer !== 'dom' && !/^(camera|camera2)$/.test(e.pack)) displayed = displayed.replace(/539x208|539×208|542x191|542×191/g, '576x324')
   if ((e.pack === 'motion' && (+e.no <= 15 || +e.no >= 21)) || (e.pack === 'motion2' && (+e.no <= 16 || +e.no === 23))) displayed += '\n// Center the object layout in the expanded 16:9 canvas.\nCELLS[' + (+e.no - 1) + '] = centerGraphic(CELLS[' + (+e.no - 1) + ']);\n'
   if (e.renderer !== 'dom') {
