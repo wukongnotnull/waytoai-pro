@@ -32,3 +32,15 @@
 - 环境发布连续两次返回“无法发布环境，你的设置已保存”。只读诊断没有发布错误码或历史（records为空），不能把下载403断言为发布失败原因。环境尚未发布/不可用于新任务；**06:00日程未创建，自动提交部署端到端试跑未完成**。需先解决Cloud环境发布，再验证新实例和日程绑定。未用普通ChatGPT提醒或本机任务替代。
 - 本机任务只读复核为ACTIVE、每天07:00，未修改或停用；旧Actions AI整合仍disabled_manually。PR #72已合并，文档基线CI/CD run41429619041成功；这不代表Cloud整合已部署成功。
 - 本机审计截图：`.audit/codex-cloud/environment-publish-failed.jpg`；Cloud设置会话：`https://chatgpt.com/local/01a19bcb-c69e-7372-adae-46d3cb52c00a`。故障恢复后先完成精确Playwright安装及三语/双尺寸基线，再验证真正绑定Cloud环境的06:00调度及完整发布。
+
+## 后续恢复排查的新证据
+
+用户已确认按“环境发布→核实原生06:00绑定→手动整合至部署→才开启每日运行”推进，本机现有任务继续保留。
+
+原生发布操作 `ceop_d6873090ac2c819ea48757435b3834e1` 的浏览器响应现已捕获：HTTP200，但业务终态FAILED，错误码`APPROVAL_FAILED_BEFORE_SNAPSHOT`，消息`Approval failed before the snapshot commit was issued.`。底层原因尚未查明，不能以HTTP200或Chromium下载错误代替发布结论。
+
+从设置→Codex云端→现有环境→“继续设置”打开新编辑草稿及实例（会话`01a19be8-df1e-75d5-a94c-c25693d55034`）。新草稿没有自动继承旧的未发布脚本和域名，已从原草稿的非机密字段恢复，沿用包管理器预设与8域名、仅本人可用及原仓库main。只适配实际复现的缓存目录问题和工具路径，并修正启动说明中的旧日程及设置/日常任务授权区别，未改业务源码或依赖锁。
+
+新实例1124项Vitest+97项Node测试通过；保存草稿后，活动策略仍未采用新增域名，精确Chromium下载、生产/i18n构建和浏览器基线仍失败，未跳过。新草稿正式发布也再次返回“无法发布环境”；其底层错误码没有捕获，不能推断与前一操作相同。当前公开工具没有独立配置应用、重启/重连、发布恢复或服务端失败日志入口。Cloud日程仍未创建，未进入手动整合或部署阶段。
+
+审计文件（本机ignored `.audit/codex-cloud/`）：`publish-operation-failure.json`、`original-install.sh`、`original-start-skill.md`、`fresh-setup-publish-failed.jpg`及`support-report.md`。已准备仅含技术标识/错误码/复现的OpenAI故障报告，是否实际提交以用户另行授权及官方入口能力为准；不能自动附加源码、凭据、聊天全文或诊断附件。
