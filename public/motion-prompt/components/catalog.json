@@ -866,5 +866,501 @@
         "Respect reduced motion; pause offscreen and preserve keyboard interaction."
       ]
     }
+  },
+  {
+    "pack": "velora",
+    "slug": "animated-beam",
+    "id": "V004",
+    "export": "ConnectionDemo",
+    "component": "AnimatedBeam",
+    "path": "src/components/velora/animated-beam.tsx",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "shapes"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "click"
+      ]
+    },
+    "triggers": [
+      "auto",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "节点流光连线",
+      "zh-TW": "節點流光連線",
+      "en": "Flowing Node Connections"
+    },
+    "meaning": {
+      "zh-CN": "渐变光束沿三个节点之间的曲线流动；可反转方向，容器改变时重新定位端点。",
+      "zh-TW": "漸層光束沿三個節點之間的曲線流動；可反轉方向，容器改變時重新定位端點。",
+      "en": "Gradient beams flow along curved paths between DOM nodes; reverse the direction and resize to reposition endpoints."
+    },
+    "use": {
+      "zh-CN": "用于集成关系、工作流和节点之间的连接提示，区别于背景网格光束。",
+      "zh-TW": "用於整合關係、工作流程和節點之間的連接提示，區別於背景網格光束。",
+      "en": "Use for integrations and workflow connections rather than ambient grid beams."
+    },
+    "parameters": {
+      "curvature": 24,
+      "duration": 3,
+      "pathWidth": 3,
+      "gradientStartColor": "#8b5cf6",
+      "gradientStopColor": "#22d3ee"
+    },
+    "source": {
+      "repo": "ColorlibHQ/velora-ui",
+      "upstreamRef": "a07bcc129b45eeed3fc070357a6a74b876d96159",
+      "path": "src/components/velora/animated-beam.tsx",
+      "url": "https://github.com/ColorlibHQ/velora-ui/blob/a07bcc129b45eeed3fc070357a6a74b876d96159/src/components/velora/animated-beam.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 10,
+    "cycle": 8,
+    "ref": "velora--animated-beam",
+    "codeUrl": "/motion-prompt/code/velora--animated-beam.txt",
+    "previewUrl": "/motion-prompt/components/previews/velora--animated-beam.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0",
+    "usage": "export function ConnectionDemo(){\n  const container=useRef<HTMLDivElement>(null),from=useRef<HTMLDivElement>(null),middle=useRef<HTMLDivElement>(null),to=useRef<HTMLDivElement>(null)\n  const [reverse,setReverse]=useState(false),{reduced}=usePreviewMotion()\n  return <main className=\"demo-shell connection-demo\"><div className=\"demo-kicker\">CONNECTION / DIRECTION</div><div ref={container} className=\"connection-network\">{reduced?<div className=\"connection-static\"/>:<><AnimatedBeam {...{\"curvature\":24,\"duration\":3,\"pathWidth\":3,\"gradientStartColor\":\"#8b5cf6\",\"gradientStopColor\":\"#22d3ee\"}} containerRef={container} fromRef={from} toRef={middle} reverse={reverse}/><AnimatedBeam {...{\"curvature\":24,\"duration\":3,\"pathWidth\":3,\"gradientStartColor\":\"#8b5cf6\",\"gradientStopColor\":\"#22d3ee\"}} containerRef={container} fromRef={middle} toRef={to} reverse={reverse}/></>}<div ref={from} className=\"connection-node\">Input</div><div ref={middle} className=\"connection-node\">Process</div><div ref={to} className=\"connection-node\">Output</div></div><button className=\"demo-button connection-reverse\" aria-pressed={reverse} onClick={()=>setReverse(v=>!v)}>Direction: {reverse?'reverse':'forward'}</button><p className=\"demo-note\">Beams connect real elements · resize to follow endpoints</p></main>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/velora.txt",
+    "attribution": "MIT © 2026 Aigars Silkalns",
+    "tags": [
+      "Velora UI",
+      "animated-beam",
+      "AnimatedBeam",
+      "react"
+    ],
+    "category": "shapes",
+    "summary": {
+      "zh-CN": "渐变光束沿三个节点之间的曲线流动；可反转方向，容器改变时重新定位端点。",
+      "zh-TW": "漸層光束沿三個節點之間的曲線流動；可反轉方向，容器改變時重新定位端點。",
+      "en": "Gradient beams flow along curved paths between DOM nodes; reverse the direction and resize to reposition endpoints."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：节点流光连线",
+      "zh-TW": "請在我的專案加入這個互動：節點流光連線",
+      "en": "Add this interaction to my project: Flowing Node Connections"
+    },
+    "spec": {
+      "zh-CN": [
+        "渐变光束沿三个节点之间的曲线流动；可反转方向，容器改变时重新定位端点。",
+        "演示参数：{\"curvature\":24,\"duration\":3,\"pathWidth\":3,\"gradientStartColor\":\"#8b5cf6\",\"gradientStopColor\":\"#22d3ee\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "漸層光束沿三個節點之間的曲線流動；可反轉方向，容器改變時重新定位端點。",
+        "示範參數：{\"curvature\":24,\"duration\":3,\"pathWidth\":3,\"gradientStartColor\":\"#8b5cf6\",\"gradientStopColor\":\"#22d3ee\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Gradient beams flow along curved paths between DOM nodes; reverse the direction and resize to reposition endpoints.",
+        "Demo parameters: {\"curvature\":24,\"duration\":3,\"pathWidth\":3,\"gradientStartColor\":\"#8b5cf6\",\"gradientStopColor\":\"#22d3ee\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "fluid",
+    "slug": "carousel-dots",
+    "id": "F004",
+    "export": "DotsDemo",
+    "component": "CarouselDots",
+    "path": "registry/default/carousel-dots.tsx",
+    "taxonomy": {
+      "path": [
+        "navigation",
+        "switching"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "click",
+        "pointer"
+      ]
+    },
+    "triggers": [
+      "auto",
+      "click",
+      "pointer"
+    ],
+    "name": {
+      "zh-CN": "计时填充轮播圆点",
+      "zh-TW": "計時填充輪播圓點",
+      "en": "Timed Carousel Dots"
+    },
+    "meaning": {
+      "zh-CN": "当前圆点拉长为胶囊并按每页时长填充；点击圆点切换内容，悬停预览暂停计时。",
+      "zh-TW": "目前圓點拉長為膠囊並按每頁時長填充；點擊圓點切換內容，懸停預覽暫停計時。",
+      "en": "The current dot stretches into a pill that fills over each slide duration; click a dot to switch and hover the preview to pause."
+    },
+    "use": {
+      "zh-CN": "用于轮播导航、自动播放进度及小型内容分页，不替代完整拖拽轮播。",
+      "zh-TW": "用於輪播導覽、自動播放進度及小型內容分頁，不取代完整拖曳輪播。",
+      "en": "Use for carousel navigation and per-slide progress, independently of a drag carousel."
+    },
+    "parameters": {
+      "count": 4,
+      "autoplay": {
+        "duration": 3200,
+        "loop": true
+      }
+    },
+    "source": {
+      "repo": "mickadesign/fluid-functionalism",
+      "upstreamRef": "200b4534f18ab8ac25c8f623f552a2e6f1284646",
+      "path": "registry/default/carousel-dots.tsx",
+      "url": "https://github.com/mickadesign/fluid-functionalism/blob/200b4534f18ab8ac25c8f623f552a2e6f1284646/registry/default/carousel-dots.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 11,
+    "cycle": 8,
+    "ref": "fluid--carousel-dots",
+    "codeUrl": "/motion-prompt/code/fluid--carousel-dots.txt",
+    "previewUrl": "/motion-prompt/components/previews/fluid--carousel-dots.html",
+    "install": "npm install @radix-ui/react-dropdown-menu@2.2.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slider@1.6.1 @radix-ui/react-tabs@1.2.1 clsx@2.1.1 lucide-react@1.66.0 motion@14.9.0 react@19.3.1 react-dom@19.3.1 tailwind-merge@3.7.0",
+    "usage": "export function DotsDemo(){\n  const [value,setValue]=useState(0),[hovered,setHovered]=useState(false),{playing}=usePreviewMotion()\n  const labels=['Collect','Arrange','Refine','Deliver']\n  return <main className=\"demo-shell dots-demo\"><div className=\"demo-kicker\">NAVIGATION / TIMED PROGRESS</div><div className=\"dots-preview\" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocus={()=>setHovered(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setHovered(false)}}><div className=\"dots-slide\"><span>0{value+1}</span><h1>{labels[value]}</h1><p>One step at a time.</p></div><CarouselDots {...{\"count\":4,\"autoplay\":{\"duration\":3200,\"loop\":true}}} value={value} onValueChange={setValue} autoplay={{...{\"count\":4,\"autoplay\":{\"duration\":3200,\"loop\":true}}.autoplay,paused:!playing||hovered}}/></div><p className=\"demo-note\">Click a dot · hover or focus to pause the timer</p></main>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/fluid.txt",
+    "attribution": "MIT © 2026 Micka Touillaud",
+    "tags": [
+      "Fluid Functionalism",
+      "carousel-dots",
+      "CarouselDots",
+      "react"
+    ],
+    "category": "switching",
+    "summary": {
+      "zh-CN": "当前圆点拉长为胶囊并按每页时长填充；点击圆点切换内容，悬停预览暂停计时。",
+      "zh-TW": "目前圓點拉長為膠囊並按每頁時長填充；點擊圓點切換內容，懸停預覽暫停計時。",
+      "en": "The current dot stretches into a pill that fills over each slide duration; click a dot to switch and hover the preview to pause."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：计时填充轮播圆点",
+      "zh-TW": "請在我的專案加入這個互動：計時填充輪播圓點",
+      "en": "Add this interaction to my project: Timed Carousel Dots"
+    },
+    "spec": {
+      "zh-CN": [
+        "当前圆点拉长为胶囊并按每页时长填充；点击圆点切换内容，悬停预览暂停计时。",
+        "演示参数：{\"count\":4,\"autoplay\":{\"duration\":3200,\"loop\":true}}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "目前圓點拉長為膠囊並按每頁時長填充；點擊圓點切換內容，懸停預覽暫停計時。",
+        "示範參數：{\"count\":4,\"autoplay\":{\"duration\":3200,\"loop\":true}}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "The current dot stretches into a pill that fills over each slide duration; click a dot to switch and hover the preview to pause.",
+        "Demo parameters: {\"count\":4,\"autoplay\":{\"duration\":3200,\"loop\":true}}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "fluid",
+    "slug": "thinking-indicator",
+    "id": "F005",
+    "export": "ThinkingDemo",
+    "component": "ThinkingIndicator",
+    "path": "registry/default/thinking-indicator.tsx",
+    "taxonomy": {
+      "path": [
+        "overlays",
+        "feedback"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "click"
+      ]
+    },
+    "triggers": [
+      "auto",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "圆环无穷思考指示器",
+      "zh-TW": "圓環無窮思考指示器",
+      "en": "Circle–Infinity Thinking Indicator"
+    },
+    "meaning": {
+      "zh-CN": "SVG圆环连续变形为无穷符号，思考词语轮换并扫过微光；按钮可切换完成状态。",
+      "zh-TW": "SVG圓環連續變形為無窮符號，思考詞語輪換並掃過微光；按鈕可切換完成狀態。",
+      "en": "An SVG circle morphs continuously into infinity while status words rotate and shimmer; the demo can switch to a ready state."
+    },
+    "use": {
+      "zh-CN": "用于AI回复等待和后台任务状态；核心差异是路径变形，不只是文字微光。",
+      "zh-TW": "用於AI回覆等待和背景任務狀態；核心差異是路徑變形，不只是文字微光。",
+      "en": "Use for AI reply or background-task status; path morphing distinguishes it from text-only shimmer."
+    },
+    "parameters": {
+      "showIcon": true,
+      "size": "default"
+    },
+    "source": {
+      "repo": "mickadesign/fluid-functionalism",
+      "upstreamRef": "200b4534f18ab8ac25c8f623f552a2e6f1284646",
+      "path": "registry/default/thinking-indicator.tsx",
+      "url": "https://github.com/mickadesign/fluid-functionalism/blob/200b4534f18ab8ac25c8f623f552a2e6f1284646/registry/default/thinking-indicator.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 12,
+    "cycle": 8,
+    "ref": "fluid--thinking-indicator",
+    "codeUrl": "/motion-prompt/code/fluid--thinking-indicator.txt",
+    "previewUrl": "/motion-prompt/components/previews/fluid--thinking-indicator.html",
+    "install": "npm install @radix-ui/react-dropdown-menu@2.2.1 @radix-ui/react-scroll-area@1.4.0 @radix-ui/react-slider@1.6.1 @radix-ui/react-tabs@1.2.1 clsx@2.1.1 lucide-react@1.66.0 motion@14.9.0 react@19.3.1 react-dom@19.3.1 tailwind-merge@3.7.0",
+    "usage": "export function ThinkingDemo(){\n  const [done,setDone]=useState(false),{reduced}=usePreviewMotion()\n  return <main className=\"demo-shell thinking-demo\"><div className=\"demo-kicker\">STATUS / PATH MORPH</div><div className=\"thinking-stage\">{done?<p role=\"status\">Ready to continue ✓</p>:reduced?<p role=\"status\">Thinking…</p>:<ThinkingIndicator {...{\"showIcon\":true,\"size\":\"default\"}}/>}</div><button className=\"demo-button thinking-toggle\" onClick={()=>setDone(v=>!v)}>{done?'Think again':'Mark ready'}</button><p className=\"demo-note\">Circle ⇄ infinity · real task state belongs to your app</p></main>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/fluid.txt",
+    "attribution": "MIT © 2026 Micka Touillaud",
+    "tags": [
+      "Fluid Functionalism",
+      "thinking-indicator",
+      "ThinkingIndicator",
+      "react"
+    ],
+    "category": "feedback",
+    "summary": {
+      "zh-CN": "SVG圆环连续变形为无穷符号，思考词语轮换并扫过微光；按钮可切换完成状态。",
+      "zh-TW": "SVG圓環連續變形為無窮符號，思考詞語輪換並掃過微光；按鈕可切換完成狀態。",
+      "en": "An SVG circle morphs continuously into infinity while status words rotate and shimmer; the demo can switch to a ready state."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：圆环无穷思考指示器",
+      "zh-TW": "請在我的專案加入這個互動：圓環無窮思考指示器",
+      "en": "Add this interaction to my project: Circle–Infinity Thinking Indicator"
+    },
+    "spec": {
+      "zh-CN": [
+        "SVG圆环连续变形为无穷符号，思考词语轮换并扫过微光；按钮可切换完成状态。",
+        "演示参数：{\"showIcon\":true,\"size\":\"default\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "SVG圓環連續變形為無窮符號，思考詞語輪換並掃過微光；按鈕可切換完成狀態。",
+        "示範參數：{\"showIcon\":true,\"size\":\"default\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "An SVG circle morphs continuously into infinity while status words rotate and shimmer; the demo can switch to a ready state.",
+        "Demo parameters: {\"showIcon\":true,\"size\":\"default\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "libraries",
+    "slug": "thinking-orbs",
+    "id": "B004",
+    "export": "OrbDemo",
+    "component": "ThinkingOrb",
+    "path": "packages/thinking-orbs/src/ThinkingOrb.tsx",
+    "taxonomy": {
+      "path": [
+        "overlays",
+        "feedback"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "click"
+      ]
+    },
+    "triggers": [
+      "auto",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "多状态点阵思考球",
+      "zh-TW": "多狀態點陣思考球",
+      "en": "Multi-state Thinking Orb"
+    },
+    "meaning": {
+      "zh-CN": "点阵球在工作、搜索和塑形状态间切换，每种状态拥有不同的空间运动；同时展示64与20像素尺寸。",
+      "zh-TW": "點陣球在工作、搜尋和塑形狀態間切換，每種狀態擁有不同的空間運動；同時展示64與20像素尺寸。",
+      "en": "Switch a dotted orb between working, searching and shaping, each with distinct spatial motion, shown at 64 and 20 pixels."
+    },
+    "use": {
+      "zh-CN": "用于AI助手头像和行内任务状态；Canvas点阵结构区别于小型SVG思考图标。",
+      "zh-TW": "用於AI助理頭像和行內任務狀態；Canvas點陣結構區別於小型SVG思考圖示。",
+      "en": "Use for agent avatars and inline task status, with spatial Canvas dots rather than a small SVG glyph."
+    },
+    "parameters": {
+      "state": "working",
+      "size": 64,
+      "theme": "light",
+      "speed": 1
+    },
+    "source": {
+      "repo": "Jakubantalik/Libraries.dev",
+      "upstreamRef": "bad63221ebafa08d830586aa1721ecbd4ea02fcb",
+      "path": "packages/thinking-orbs/src/ThinkingOrb.tsx",
+      "url": "https://github.com/Jakubantalik/Libraries.dev/blob/bad63221ebafa08d830586aa1721ecbd4ea02fcb/packages/thinking-orbs/src/ThinkingOrb.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 13,
+    "cycle": 8,
+    "ref": "libraries--thinking-orbs",
+    "codeUrl": "/motion-prompt/code/libraries--thinking-orbs.txt",
+    "previewUrl": "/motion-prompt/components/previews/libraries--thinking-orbs.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 thinking-orbs@0.3.2",
+    "usage": "export function OrbDemo(){\n  const [state,setState]=useState<OrbState>('working'),{playing}=usePreviewMotion()\n  return <main className=\"demo-shell orb-demo\"><div className=\"demo-kicker\">STATUS / SPATIAL DOTS</div><div className=\"orb-comparison\"><div><ThinkingOrb {...{\"state\":\"working\",\"size\":64,\"theme\":\"light\",\"speed\":1}} state={state} paused={!playing}/><span>Avatar · 64</span></div><div><ThinkingOrb {...{\"state\":\"working\",\"size\":64,\"theme\":\"light\",\"speed\":1}} state={state} size={20} paused={!playing}/><span>Inline · 20</span></div></div><div className=\"orb-options\" role=\"group\" aria-label=\"Task state\">{(['working','searching','shaping'] as OrbState[]).map(item=><button key={item} className=\"demo-button\" aria-pressed={state===item} onClick={()=>setState(item)}>{item}</button>)}</div><p className=\"demo-note\">Each state has a distinct geometry · plain 2D canvas</p></main>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/libraries.txt",
+    "attribution": "MIT © 2026 Jakub Antalik / Jakub",
+    "tags": [
+      "Libraries.dev",
+      "thinking-orbs",
+      "ThinkingOrb",
+      "react"
+    ],
+    "category": "feedback",
+    "summary": {
+      "zh-CN": "点阵球在工作、搜索和塑形状态间切换，每种状态拥有不同的空间运动；同时展示64与20像素尺寸。",
+      "zh-TW": "點陣球在工作、搜尋和塑形狀態間切換，每種狀態擁有不同的空間運動；同時展示64與20像素尺寸。",
+      "en": "Switch a dotted orb between working, searching and shaping, each with distinct spatial motion, shown at 64 and 20 pixels."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：多状态点阵思考球",
+      "zh-TW": "請在我的專案加入這個互動：多狀態點陣思考球",
+      "en": "Add this interaction to my project: Multi-state Thinking Orb"
+    },
+    "spec": {
+      "zh-CN": [
+        "点阵球在工作、搜索和塑形状态间切换，每种状态拥有不同的空间运动；同时展示64与20像素尺寸。",
+        "演示参数：{\"state\":\"working\",\"size\":64,\"theme\":\"light\",\"speed\":1}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "點陣球在工作、搜尋和塑形狀態間切換，每種狀態擁有不同的空間運動；同時展示64與20像素尺寸。",
+        "示範參數：{\"state\":\"working\",\"size\":64,\"theme\":\"light\",\"speed\":1}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Switch a dotted orb between working, searching and shaping, each with distinct spatial motion, shown at 64 and 20 pixels.",
+        "Demo parameters: {\"state\":\"working\",\"size\":64,\"theme\":\"light\",\"speed\":1}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "libraries",
+    "slug": "voice-glow",
+    "id": "B005",
+    "export": "VoiceDemo",
+    "component": "VoiceBeam",
+    "path": "packages/voice-glow/src/VoiceBeam.tsx",
+    "taxonomy": {
+      "path": [
+        "media",
+        "playback"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "triggers": [
+      "auto",
+      "drag",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "模拟声强底部光晕",
+      "zh-TW": "模擬聲強底部光暈",
+      "en": "Simulated Voice-level Glow"
+    },
+    "meaning": {
+      "zh-CN": "底边彩色光晕随模拟输入强度升高、展开和收拢；可拖动滑杆或切换强弱，不录音。",
+      "zh-TW": "底邊彩色光暈隨模擬輸入強度升高、展開和收攏；可拖曳滑桿或切換強弱，不錄音。",
+      "en": "A bottom-edge glow rises and blooms with a simulated input level; drag the slider or change intensity, with no recording."
+    },
+    "use": {
+      "zh-CN": "用于语音界面和声音强度反馈。本预览使用0–1模拟信号，不申请麦克风；集成时可接入自己的音量来源。",
+      "zh-TW": "用於語音介面和聲音強度回饋。本預覽使用0–1模擬訊號，不申請麥克風；整合時可接入自己的音量來源。",
+      "en": "Use for voice UI and level feedback. This preview uses a 0–1 simulated signal without microphone access; connect your own meter in a product."
+    },
+    "parameters": {
+      "level": 0.45,
+      "theme": "light",
+      "colorVariant": "colorful",
+      "sensitivity": 1,
+      "idle": 0.1,
+      "reach": 1.4
+    },
+    "source": {
+      "repo": "Jakubantalik/Libraries.dev",
+      "upstreamRef": "bad63221ebafa08d830586aa1721ecbd4ea02fcb",
+      "path": "packages/voice-glow/src/VoiceBeam.tsx",
+      "url": "https://github.com/Jakubantalik/Libraries.dev/blob/bad63221ebafa08d830586aa1721ecbd4ea02fcb/packages/voice-glow/src/VoiceBeam.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 14,
+    "cycle": 8,
+    "ref": "libraries--voice-glow",
+    "codeUrl": "/motion-prompt/code/libraries--voice-glow.txt",
+    "previewUrl": "/motion-prompt/components/previews/libraries--voice-glow.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 voice-glow@0.3.0",
+    "usage": "export function VoiceDemo(){\n  const [level,setLevel]=useState({\"level\":0.45,\"theme\":\"light\",\"colorVariant\":\"colorful\",\"sensitivity\":1,\"idle\":0.1,\"reach\":1.4}.level),{playing,reduced}=usePreviewMotion()\n  return <main className=\"demo-shell voice-demo\"><div className=\"demo-kicker\">VOICE / SIMULATED INPUT</div>{reduced?<div className=\"voice-card\">Simulated level: {Math.round(level*100)}%</div>:<VoiceBeam {...{\"level\":0.45,\"theme\":\"light\",\"colorVariant\":\"colorful\",\"sensitivity\":1,\"idle\":0.1,\"reach\":1.4}} level={level} paused={!playing}><div className=\"voice-card\"><span className=\"voice-symbol\">◉</span><h1>Listening, visually.</h1><p>Simulated level · no microphone</p></div></VoiceBeam>}<label className=\"voice-level\">Simulated intensity <output>{Math.round(level*100)}%</output><input aria-label=\"Simulated intensity\" type=\"range\" min=\"0\" max=\"1\" step=\"0.05\" value={level} onChange={e=>setLevel(Number(e.target.value))}/></label><button className=\"demo-button voice-toggle\" onClick={()=>setLevel(v=>v>.5?.15:.85)}>Try {level>.5?'quiet':'loud'}</button></main>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/libraries.txt",
+    "attribution": "MIT © 2026 Jakub Antalik / Jakub",
+    "tags": [
+      "Libraries.dev",
+      "voice-glow",
+      "VoiceBeam",
+      "react"
+    ],
+    "category": "playback",
+    "summary": {
+      "zh-CN": "底边彩色光晕随模拟输入强度升高、展开和收拢；可拖动滑杆或切换强弱，不录音。",
+      "zh-TW": "底邊彩色光暈隨模擬輸入強度升高、展開和收攏；可拖曳滑桿或切換強弱，不錄音。",
+      "en": "A bottom-edge glow rises and blooms with a simulated input level; drag the slider or change intensity, with no recording."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：模拟声强底部光晕",
+      "zh-TW": "請在我的專案加入這個互動：模擬聲強底部光暈",
+      "en": "Add this interaction to my project: Simulated Voice-level Glow"
+    },
+    "spec": {
+      "zh-CN": [
+        "底边彩色光晕随模拟输入强度升高、展开和收拢；可拖动滑杆或切换强弱，不录音。",
+        "演示参数：{\"level\":0.45,\"theme\":\"light\",\"colorVariant\":\"colorful\",\"sensitivity\":1,\"idle\":0.1,\"reach\":1.4}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "底邊彩色光暈隨模擬輸入強度升高、展開和收攏；可拖曳滑桿或切換強弱，不錄音。",
+        "示範參數：{\"level\":0.45,\"theme\":\"light\",\"colorVariant\":\"colorful\",\"sensitivity\":1,\"idle\":0.1,\"reach\":1.4}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "A bottom-edge glow rises and blooms with a simulated input level; drag the slider or change intensity, with no recording.",
+        "Demo parameters: {\"level\":0.45,\"theme\":\"light\",\"colorVariant\":\"colorful\",\"sensitivity\":1,\"idle\":0.1,\"reach\":1.4}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
   }
 ]

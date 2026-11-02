@@ -23,6 +23,9 @@
       else if(sample==='tabs'){var tabs=document.querySelectorAll('[role=tab]');if(tabs.length)tabs[step%tabs.length].click()}
       else if(sample==='dropdown'){var trigger=document.querySelector('[aria-haspopup=menu]');if(trigger){trigger.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0,pointerType:'mouse'}));trigger.click()}}
       else if(sample==='liquid-gooey'){var button=document.querySelector('.menu-toggle');if(button)button.click()}
+      else if(sample==='animated-beam'){var reverse=document.querySelector('.connection-reverse');if(reverse)reverse.click()}
+      else if(sample==='thinking-orbs'){var options=document.querySelectorAll('.orb-options button');if(options.length)options[step%options.length].click()}
+      else if(sample==='voice-glow'){var level=document.querySelector('.voice-toggle');if(level)level.click()}
       else if(sample==='magnetic-button'){var b=document.querySelector('[data-slot=magnetic-button]');if(b){var r=b.getBoundingClientRect();b.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,clientX:r.x+(step%2?.8:.2)*r.width,clientY:r.y+r.height*.4}))}}
     },2200);
   }

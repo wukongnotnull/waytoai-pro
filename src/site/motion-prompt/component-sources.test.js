@@ -2,6 +2,7 @@ import { it, expect } from 'vitest'
 import { readFileSync, existsSync } from 'node:fs'
 import { JSDOM } from 'jsdom'
 import { renderMotionPromptBody } from './build-landing.js'
+import { samples } from '../../../scripts/motion-components/catalog.mjs'
 const root = new URL('../../../public/motion-prompt/', import.meta.url)
 const read = name => readFileSync(new URL(name, root), 'utf8')
 function load(locale = 'en', query = '') {
@@ -14,12 +15,12 @@ function load(locale = 'en', query = '') {
   }
   return {dom,w}
 }
-it('adds exactly nine locally hosted, versioned and licensed components to the original gallery',()=>{
+it('adds the reviewed sample manifest as locally hosted, versioned and licensed components',()=>{
   const {dom,w}=load(),cat=w.MP_CATALOG
-  expect(cat.elements).toHaveLength(401)
+  expect(cat.elements).toHaveLength(392+samples.length)
   const entries=cat.elements.filter(e=>e.source)
-  expect(entries).toHaveLength(9)
-  expect(new Set(cat.elements.map(e=>e.ref)).size).toBe(401)
+  expect(entries).toHaveLength(samples.length)
+  expect(new Set(cat.elements.map(e=>e.ref)).size).toBe(cat.elements.length)
   for(const e of entries){
     expect(e.renderer).toBe('dom');expect(e.source.upstreamRef).toMatch(/^[a-f0-9]{40}$/)
     expect(e.previewUrl).toMatch(/^\/motion-prompt\/components\/previews\//)
@@ -29,14 +30,16 @@ it('adds exactly nine locally hosted, versioned and licensed components to the o
     expect(code).toContain('Permission is hereby granted');expect(code).toContain('package.json')
     expect(w.MP_FILTER.pathNodes(e.taxonomy.path)).toHaveLength(e.taxonomy.path.length)
   }
-  expect(entries.filter(e=>e.pack==='velora')).toHaveLength(3)
-  expect(entries.filter(e=>e.pack==='fluid')).toHaveLength(3)
-  expect(entries.filter(e=>e.pack==='libraries')).toHaveLength(3)
+  for(const pack of new Set(samples.map(e=>e.pack))){
+    const count=samples.filter(e=>e.pack===pack).length
+    expect(entries.filter(e=>e.pack===pack)).toHaveLength(count)
+    expect(cat.packs.find(e=>e.pack===pack).count).toBe(count)
+  }
   dom.window.close()
 })
 it.each(['zh-CN','zh-TW','en'])('copies the actual source, parameters and dependencies without Lucian attribution in %s',locale=>{
   const {dom,w}=load(locale),entries=w.MP_CATALOG.elements.filter(e=>e.source)
-  expect(entries).toHaveLength(9)
+  expect(entries).toHaveLength(samples.length)
   for(const e of entries){
     const p=w.MP_PROMPT(e,'Components',locale)
     expect(p).toContain(e.source.repo);expect(p).toContain(e.source.upstreamRef)
@@ -63,6 +66,19 @@ it('classifies all nine by delivered object within the existing taxonomy',()=>{
   const paths={V001:['actions','buttons'],V002:['text','headlines'],V003:['graphics','atmosphere'],F001:['navigation','switching'],F002:['navigation','menus'],F003:['forms','selection'],B001:['graphics','shapes'],B002:['navigation','menus'],B003:['actions','buttons']}
   for(const [id,path] of Object.entries(paths))expect(w.MP_CATALOG.elements.find(e=>e.id===id).taxonomy.path,id).toEqual(path)
   expect(w.MP_CATALOG.groups).toHaveLength(11)
+  dom.window.close()
+})
+it('adds five distinct second-batch demos with correct classification and install names',()=>{
+  const {dom,w}=load()
+  const paths={V004:['graphics','shapes'],F004:['navigation','switching'],F005:['overlays','feedback'],B004:['overlays','feedback'],B005:['media','playback']}
+  for(const [id,path] of Object.entries(paths)){
+    const e=w.MP_CATALOG.elements.find(e=>e.id===id)
+    expect(e,id).toBeTruthy();expect(e.taxonomy.path).toEqual(path)
+    expect(e.parameters).toBeTruthy()
+    expect(e.name['zh-CN']).toBeTruthy()
+  }
+  expect(w.MP_CATALOG.elements.find(e=>e.id==='B004').install).toContain('thinking-orbs@')
+  expect(w.MP_CATALOG.elements.find(e=>e.id==='B005').install).toContain('voice-glow@')
   dom.window.close()
 })
 it('provides pinned provenance and a local full license for every detail',()=>{
@@ -96,10 +112,10 @@ it.each(['zh-CN','zh-TW','en'])('mixes all sources in categories, cleans legacy 
   Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>{copied=text}}})
   for(const name of ['runtime','lucian','playback','site'])w.eval(read('assets/'+name+'.js'))
   expect(d.querySelector('#mp-source-select')).toBeNull()
-  expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(31)
+  expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(w.MP_CATALOG.elements.filter(e=>e.taxonomy.path[0]==='media').length)
   expect(w.location.search).toBe('?category=media')
   d.querySelector('#filter-packs-navigation').click()
-  expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(29)
+  expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(w.MP_CATALOG.elements.filter(e=>e.taxonomy.path[0]==='navigation').length)
   const q=d.querySelector('#q');q.value='Gooey';q.dispatchEvent(new w.Event('input'))
   expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(1)
   expect(d.querySelector('.tile-box:not([hidden]) .tile').dataset.id).toBe('B002')
@@ -111,7 +127,7 @@ it.each(['zh-CN','zh-TW','en'])('mixes all sources in categories, cleans legacy 
   await new Promise(resolve=>{w.addEventListener('popstate',resolve,{once:true});w.history.back()})
   expect(w.location.search).toBe(before)
   d.querySelector('#filter-packs-all').click();q.value='';q.dispatchEvent(new w.Event('input'))
-  expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(401)
+  expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(392+samples.length)
   for(const e of w.MP_CATALOG.elements.filter(e=>e.source || e.ref==='lp--magnetic-button' || e.ref==='web-motion--blur-up-gallery')){
     w.location.hash=e.ref;w.dispatchEvent(new w.HashChangeEvent('hashchange'))
     expect(d.querySelector('#d-source').hidden,e.ref).toBe(false)
@@ -151,5 +167,22 @@ it('keeps the real Metal FX button usable when WebGL2 is unavailable',async()=>{
   w.document.querySelector('.metal-fx-fallback button').click()
   await new Promise(r=>setTimeout(r,0))
   expect(w.document.querySelector('[aria-live]').textContent).toBe('Clicked 1 times')
+  dom.window.close()
+})
+it('runs the real voice preview without unreleased surface flags or microphone access',async()=>{
+  const dom=new JSDOM('<body data-sample="voice-glow"><div id="root"></div></body>',{runScripts:'outside-only',pretendToBeVisual:true})
+  const w=dom.window;let microphoneRequests=0
+  w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}})
+  w.ResizeObserver=class{observe(){}disconnect(){}}
+  Object.defineProperty(w.navigator,'mediaDevices',{value:{getUserMedia(){microphoneRequests++;throw new Error('No microphone in demo')}}})
+  w.HTMLCanvasElement.prototype.getContext=()=>null
+  w.eval(read('components/libraries.js'))
+  await new Promise(r=>setTimeout(r,80))
+  expect(w.document.documentElement.dataset.previewStatus).not.toBe('failed')
+  expect(w.document.querySelector('.voice-card')?.textContent).toContain('no microphone')
+  w.document.querySelector('.voice-toggle').click()
+  await new Promise(r=>setTimeout(r,0))
+  expect(w.document.querySelector('output').textContent).toBe('85%')
+  expect(microphoneRequests).toBe(0)
   dom.window.close()
 })

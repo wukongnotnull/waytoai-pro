@@ -3,8 +3,10 @@ import { Tabs,TabsItem,TabsPanel } from '../vendor/motion-components/fluid/compo
 import { DropdownMenu,DropdownTrigger,DropdownContent } from '../vendor/motion-components/fluid/components/ui/dropdown'
 import { MenuItem } from '../vendor/motion-components/fluid/components/ui/menu-item'
 import { Slider } from '../vendor/motion-components/fluid/components/ui/slider'
+import { CarouselDots } from '../vendor/motion-components/fluid/components/ui/carousel-dots'
+import { ThinkingIndicator } from '../vendor/motion-components/fluid/components/ui/thinking-indicator'
 import { settings } from './settings.mjs'
-import { mount } from './mount'
+import { mount, usePreviewMotion } from './mount'
 
 export function TabsDemo(){
   const [selected,setSelected]=useState(0),labels=['Overview','Activity','Settings']
@@ -18,4 +20,13 @@ export function SliderDemo(){
   const [value,setValue]=useState<number|[number,number]>(40)
   return <main className="demo-shell"><div className="demo-kicker">INPUT / SPRING SNAP</div><div className="slider-wrap"><Slider {...settings.slider} value={value} onChange={setValue}/></div><p className="demo-note">Drag, use arrow keys, or edit the value</p></main>
 }
-mount({tabs:TabsDemo,dropdown:DropdownDemo,slider:SliderDemo})
+export function DotsDemo(){
+  const [value,setValue]=useState(0),[hovered,setHovered]=useState(false),{playing}=usePreviewMotion()
+  const labels=['Collect','Arrange','Refine','Deliver']
+  return <main className="demo-shell dots-demo"><div className="demo-kicker">NAVIGATION / TIMED PROGRESS</div><div className="dots-preview" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocus={()=>setHovered(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setHovered(false)}}><div className="dots-slide"><span>0{value+1}</span><h1>{labels[value]}</h1><p>One step at a time.</p></div><CarouselDots {...settings['carousel-dots']} value={value} onValueChange={setValue} autoplay={{...settings['carousel-dots'].autoplay,paused:!playing||hovered}}/></div><p className="demo-note">Click a dot · hover or focus to pause the timer</p></main>
+}
+export function ThinkingDemo(){
+  const [done,setDone]=useState(false),{reduced}=usePreviewMotion()
+  return <main className="demo-shell thinking-demo"><div className="demo-kicker">STATUS / PATH MORPH</div><div className="thinking-stage">{done?<p role="status">Ready to continue ✓</p>:reduced?<p role="status">Thinking…</p>:<ThinkingIndicator {...settings['thinking-indicator']}/>}</div><button className="demo-button thinking-toggle" onClick={()=>setDone(v=>!v)}>{done?'Think again':'Mark ready'}</button><p className="demo-note">Circle ⇄ infinity · real task state belongs to your app</p></main>
+}
+mount({tabs:TabsDemo,dropdown:DropdownDemo,slider:SliderDemo,'carousel-dots':DotsDemo,'thinking-indicator':ThinkingDemo})

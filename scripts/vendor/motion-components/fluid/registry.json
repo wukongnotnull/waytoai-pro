@@ -1,5 +1,30 @@
 [
   {
+    "name": "carousel-dots",
+    "type": "registry:ui",
+    "title": "Carousel Dots",
+    "description": "Carousel dots, static or on autoplay: fluid-hover click areas, and a current pill that fills over each slide's duration.",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils",
+      "springs",
+      "use-fluid-hover",
+      "tokens"
+    ],
+    "files": [
+      {
+        "path": "registry/default/carousel-dots.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/carousel-dots. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#carousel-dots.",
+    "categories": [
+      "components"
+    ]
+  },
+  {
     "name": "dropdown",
     "type": "registry:ui",
     "title": "Dropdown",
@@ -543,6 +568,49 @@
       }
     },
     "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/tabs. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#tabs.",
+    "categories": [
+      "components"
+    ]
+  },
+  {
+    "name": "thinking-indicator",
+    "type": "registry:ui",
+    "title": "Thinking Indicator",
+    "description": "Animated loading indicator with morphing SVG path (circle to infinity loop) and shimmer text rotation. Cycles through customizable status words.",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils",
+      "font-weight",
+      "size-context",
+      "type-scale"
+    ],
+    "files": [
+      {
+        "path": "registry/default/thinking-indicator.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "css": {
+      "@keyframes shimmer": {
+        "0%": {
+          "background-position": "0% 0"
+        },
+        "100%": {
+          "background-position": "100% 0"
+        }
+      },
+      ".shimmer-text": {
+        "color": "transparent",
+        "background": "linear-gradient(90deg, #a3a3a3 0%, #a3a3a3 35%, #525252 50%, #a3a3a3 65%, #a3a3a3 100%)",
+        "background-size": "300% 100%",
+        "background-clip": "text",
+        "-webkit-background-clip": "text",
+        "animation": "shimmer 1.5s ease-in-out infinite"
+      }
+    },
+    "docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/thinking-indicator. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#thinking-indicator.",
     "categories": [
       "components"
     ]

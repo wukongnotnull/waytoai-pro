@@ -3,7 +3,7 @@
     "velora": {
       "repo": "ColorlibHQ/velora-ui",
       "ref": "a07bcc129b45eeed3fc070357a6a74b876d96159",
-      "paths": ["LICENSE", "registry.json", "src/components/velora/magnetic-button.tsx", "src/components/velora/text-reveal.tsx", "src/components/velora/aurora-background.tsx", "src/lib/utils.ts"]
+      "paths": ["LICENSE", "registry.json", "src/components/velora/magnetic-button.tsx", "src/components/velora/text-reveal.tsx", "src/components/velora/aurora-background.tsx", "src/components/velora/animated-beam.tsx", "src/lib/utils.ts"]
     },
     "fluid": {
       "repo": "mickadesign/fluid-functionalism",
@@ -13,7 +13,7 @@
     "libraries": {
       "repo": "Jakubantalik/Libraries.dev",
       "ref": "bad63221ebafa08d830586aa1721ecbd4ea02fcb",
-      "paths": ["LICENSE", "packages/border-beam", "packages/liquid-gooey", "packages/metal-fx"]
+      "paths": ["LICENSE", "packages/border-beam", "packages/liquid-gooey", "packages/metal-fx", "packages/thinking-orbs", "packages/voice-glow"]
     }
   },
   "files": {

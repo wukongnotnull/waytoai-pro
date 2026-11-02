@@ -4,7 +4,7 @@
 
 ## 当前来源与目录
 
-当前基线为原 Motion Prompt 192项、Lucian 200项和外部组件9项，共401项；这些数量是版本快照，不是未来收录上限。
+当前基线为原 Motion Prompt 192项、Lucian 200项和外部组件14项，共406项；这些数量是版本快照，不是未来收录上限。
 
 | 来源 | 锁定版本 | 本地完整许可 |
 | --- | --- | --- |
@@ -12,9 +12,23 @@
 | [Seokwoooo/lucian-uxui-prompt](https://github.com/Seokwoooo/lucian-uxui-prompt) | `7e339faa1cc5e87496cb7ce556a5b22aadbe76f8` | `public/motion-prompt/lucian/LICENSE.txt`（MIT，©2026 Seokwoooo） |
 | Velora、Fluid、Libraries.dev | `scripts/motion-components/input-lock.json`（权威输入锁）；vendor下 `sources.json` 为兼容构建的生成清单 | `public/motion-prompt/components/licenses/` |
 
-Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interface 001–200。外部9项为Velora Magnetic Button / Text Reveal / Aurora Background、Fluid Tabs / Dropdown / Slider、Libraries.dev Border Beam / Liquid Gooey / Metal FX。Libraries仅使用公共源码及自建演示，未引入Pro预设、Studio导出或ML模型。
+Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interface 001–200。首批9项为Velora Magnetic Button / Text Reveal / Aurora Background、Fluid Tabs / Dropdown / Slider、Libraries.dev Border Beam / Liquid Gooey / Metal FX。第二批新增5项见下表。Libraries仅使用公共源码及自建演示，未引入Pro预设、Studio导出或ML模型。
 
 `public/motion-prompt/` 是本页静态资源根目录，以下 `assets/` 路径均相对此目录；普通JS主图库由Astro registry/ProductLayout渲染，不调用上游本机agent callback。
+
+## 第二批五项（2026-11-02）
+
+沿用现有三库锁定提交，没有升级上游或新增npm依赖。每项均有本地预览、三语说明/提示词、完整参考工程及详情末尾来源许可。
+
+| 本站条目 | 现有分类 | 独立价值与适配 | 上游预览 |
+| --- | --- | --- | --- |
+| `velora--animated-beam` / V004 节点流光连线 | 图形与装饰/形状、线条与粒子 | DOM节点间曲线渐变光束，可反向；区别于背景网格光束 | [Animated Beam](https://velora.colorlib.com/components/animated-beam) |
+| `fluid--carousel-dots` / F004 计时填充轮播圆点 | 导航与定位/内容切换与分页 | 每页计时填充、圆点变胶囊、点击切页和悬停/焦点暂停；区别于数字分页和完整拖拽轮播 | [CarouselDots](https://www.fluidfunctionalism.com/docs/carousel-dots) |
+| `fluid--thinking-indicator` / F005 圆环无穷思考指示器 | 浮层与消息/状态反馈 | SVG圆环与无穷路径变形、词语轮换，本站按钮演示任务完成；区别于仅文字shimmer | [ThinkingIndicator](https://www.fluidfunctionalism.com/docs/thinking-indicator) |
+| `libraries--thinking-orbs` / B004 多状态点阵思考球 | 浮层与消息/状态反馈 | 64/20像素Canvas点阵，演示工作/搜索/塑形三状态，区别于小SVG图标 | [Thinking Orbs](https://libraries.dev/orbs) |
+| `libraries--voice-glow` / B005 模拟声强底部光晕 | 图片、视频与媒体/音视频播放与录制 | 由0–1模拟信号驱动底边光晕，滑杆/按钮调整，不录音、不申请麦克风；区别于移动边框 | [Voice Glow](https://libraries.dev/voice) |
+
+高亮笔和轮换提示输入框因已有近似项暂缓，未发布的voice-ring workspace包未接入。本批设计与去重依据见 [spec](../../../docs/wukong-code-project/specs/2026-11-02-1700-motion-components-batch-two-design.md)，过程与验证见 [计划](../../../docs/wukong-code-project/plans/2026-11-02-1700-motion-components-batch-two.md)。
 
 ## 导入与生成入口
 
@@ -54,7 +68,7 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 - 原集合使用Canvas，Lucian和外部组件使用DOM iframe。`assets/playback.js`负责动画请求合并、隐藏页取消和后台恢复时间；`assets/site.js`负责图库/详情状态、可见性、绘制、加载及历史导航，`syncPreviews()`统一同步两类预览。
 - `assets/lucian.js`负责iframe挂载和播放消息，优先使用条目 `previewUrl`，兼容Lucian默认路径。隐藏、筛除或打开详情时卸载相应卡片预览；DOM视图不维持无用的父Canvas循环。资源/字体就绪、详情resize须使暂停画面重绘。
 - DOM预览使用 `sandbox="allow-scripts"`，没有same-origin权限。当前外部React组件打包为经典IIFE，Inter字体内嵌到预览CSS，解决不透明origin加载问题。预览资源本地托管，详情 `interactive=1`允许真实操作，卡片可自动演示，沿用 `lucian/clock.js` 冻结时钟和减少动态消息。
-- Metal FX减少动态时显示普通按钮，无WebGL2时使用上游fallback。其他组件按真实能力提供交互或观看参考，静态风格不要求等待播放。
+- Metal FX减少动态时显示普通按钮，无WebGL2时使用上游fallback。VoiceBeam沿用上游默认 `__VOICE_SURFACE__=false`（IIFE及导出Vite配置一致），不启用未发布surface外观；减少动态时显示可读的模拟强度。其他组件按真实能力提供交互或观看参考，静态风格不要求等待播放。
 - 唯一图库skin是 `src/styles/ds/skins/motion-prompt-landing.css`：使用站点token和页面作用域，不导入上游reset。预览保持16:9直角，控件和弹窗用站点圆角token。语言由本地化路由和共享页头管理，无第二套localStorage语言/主题状态。
 
 ## 目录、复制与来源展示
@@ -63,7 +77,7 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 
 全部条目通过独立 `provenance` 提供来源仓库、锁定版本URL、许可说明和本地全文链接；`site.js`将其放在 `#d-body` 最后一个元素 `#d-source`，位于说明和复制区域之后。`source`仍控制新增组件专用提示词，不能给旧条目补同名字段而改变其提示词分支。
 
-外部组件复制代码由命名文件组成，目标是还原Vite工程，包含源码、CSS、实际参数、依赖、别名配置和许可；安装及运行方式在导出文本中。当前自动测试检查文本/文件契约，尚未自动还原工程验证，见待办。提示词采用当前路由语言，给出对应函数、参数、安装依赖、版本和本地预览/代码链接；不将iframe作为产品集成方案。
+外部组件复制代码由命名文件组成，目标是还原Vite工程，包含源码、CSS、实际参数、依赖、别名配置和许可；安装及运行方式在导出文本中。第二批5份导出工程已在独立临时目录安装、构建通过；当前持续自动测试仍只覆盖文本/文件契约，尚未形成自动重建命令，见待办。提示词采用当前路由语言，给出对应函数、参数、安装依赖、版本和本地预览/代码链接；不将iframe作为产品集成方案。
 
 许可产物保留来源全文、Inter许可及实际打包npm依赖许可；Metal FX同时含Paper Design shader的Apache全文与NOTICE。`react-remove-scroll-bar`缺失的npm包许可由vendor下带来源记录的固定版本许可补齐，不依赖运行时联网。
 
@@ -92,10 +106,9 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 
 | 待办 | 当前证据 | 后续验收方向 |
 | --- | --- | --- |
-| 全量契约按清单计算数量 | `component-sources.test.js`写死401、9、每库3；生成器pack计数固定3，日志固定nine/three | 总量及每来源数量由清单导出，历史集合专项断言单独保留 |
 | 许可和来源测试支持实际类型 | 全量provenance测试强制MIT文本、GitHub URL及40位SHA | 按真实来源版本及许可清单验证，支持合法非MIT来源；未知或不兼容时拒绝收录 |
-| 解耦三库导入与生成 | importer固定三个位置参数、SHA和组件集，builder固定主题、许可、别名和依赖分支 | 按来源配置扩展，新增条目无需复制整段来源专用逻辑；不破坏已有产物 |
+| 解耦三库导入与生成 | importer固定三个位置参数和组件集（版本已移入输入锁），builder仍有三来源的主题/许可/别名与依赖分支 | 按来源配置扩展，新增条目无需复制整段来源专用逻辑；不破坏已有产物 |
 | 补齐可追溯清单 | 输入锁已有repo/ref、快照范围及Inter许可来源/摘要；逐项实际导入文件、版权和依赖许可仍散落于脚本和产物 | 关联记录覆盖逐项导入范围、适配、版权与第三方许可 |
 | 实际重建导出工程 | 现有测试只检查package.json、源码/许可文本和文件标记 | 从导出文本还原临时工程并安装构建，共享模板代表项及特殊依赖路径分别覆盖 |
 
-后续优先完善参考工程持续自动重建检查，再将数量及许可断言改为清单驱动。上述事项继续在 [GitHub #68](https://github.com/wukongnotnull/waytoai-pro/issues/68) 跟踪。
+来源计数、全量条目数和生成日志已按samples/目录计算，历史392项专项断言保留。后续优先完善参考工程持续自动重建检查，再将许可断言改为清单驱动。上述事项继续在 [GitHub #68](https://github.com/wukongnotnull/waytoai-pro/issues/68) 跟踪。

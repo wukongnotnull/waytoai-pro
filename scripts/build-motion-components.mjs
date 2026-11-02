@@ -25,14 +25,14 @@ cpSync('scripts/motion-components/frame.js',join(out,'frame.js'))
 const banner='/*! Public component previews; source commits and complete licenses: '+base+'sources.json and '+base+'licenses/. */'
 const bundledPackages=new Set()
 for(const group of Object.keys(sources)){
-  const result=await build({entryPoints:[`scripts/motion-components/${group}.tsx`],outfile:join(out,group+'.js'),bundle:true,metafile:true,format:'iife',jsx:'automatic',minify:true,legalComments:'linked',banner:{js:banner},define:{'process.env.NODE_ENV':'"production"','import.meta.hot':'undefined'},alias:{'@velora':join(vendor,'velora'),'@fluid':join(vendor,'fluid')}})
+  const result=await build({entryPoints:[`scripts/motion-components/${group}.tsx`],outfile:join(out,group+'.js'),bundle:true,metafile:true,format:'iife',jsx:'automatic',minify:true,legalComments:'linked',banner:{js:banner},define:{'process.env.NODE_ENV':'"production"','import.meta.hot':'undefined',__VOICE_SURFACE__:'false'},alias:{'@velora':join(vendor,'velora'),'@fluid':join(vendor,'fluid')}})
   for(const input of Object.keys(result.metafile.inputs)){const match=input.match(/^node_modules\/((?:@[^/]+\/)?[^/]+)\//);if(match)bundledPackages.add(match[1])}
 }
 function files(dir){return readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(e=>e.isDirectory()?files(join(dir,e.name)):[join(dir,e.name)])}
 const licenses={
   velora:read(join(vendor,'velora/LICENSE')),
   fluid:read(join(vendor,'fluid/LICENSE'))+'\n\nInter Variable\n'+read(join(vendor,'fluid/Inter-LICENSE.txt')),
-  libraries:['border-beam','liquid-gooey','metal-fx'].map(n=>n+'\n'+read(join(vendor,'libraries',n,'LICENSE'))).join('\n\n')+'\n\n'+read(join(vendor,'libraries/metal-fx/NOTICE')),
+  libraries:[...new Set(samples.filter(s=>s.pack==='libraries').map(s=>s.path.split('/')[1]))].map(n=>n+'\n'+read(join(vendor,'libraries',n,'LICENSE'))).join('\n\n')+'\n\n'+read(join(vendor,'libraries/metal-fx/NOTICE')),
 }
 // Shader dependency contains the full Apache license required by the NOTICE.
 const apache=read('node_modules/@paper-design/shaders/LICENSE')
@@ -57,7 +57,8 @@ const catalog=samples.map((s,i)=>{
   const local=`/motion-prompt/code/${ref}.txt`
   let usage=read(`scripts/motion-components/${s.pack}.tsx`).match(new RegExp('export function '+s.export+'\\([\\s\\S]*?(?=\\nexport function|\\nmount\\()'))[0].trim()
   usage=usage.replace('settings.tabs.idPrefix',JSON.stringify('sample-tabs')).replace(/settings\['([^']+)'\]|settings\.(\w+)/g,(_,a,b)=>JSON.stringify(samples.find(x=>x.slug===(a||b)).parameters))
-  const install='npm install '+(s.pack==='libraries'?`react@${deps.react} react-dom@${deps['react-dom']} ${s.slug==='liquid-gooey'?'liquid-gooey':s.slug}@${JSON.parse(read(join(vendor,'libraries',s.slug,'package.json'))).version}`:s.pack==='velora'?`react@${deps.react} react-dom@${deps['react-dom']} motion@${deps.motion} clsx@${deps.clsx} tailwind-merge@${deps['tailwind-merge']}`:Object.entries(deps).filter(([n])=>n!=='@paper-design/shaders').map(([n,v])=>n+'@'+v).join(' '))
+  const libraryPackage=s.pack==='libraries'?JSON.parse(read(join(vendor,'libraries',s.path.split('/')[1],'package.json'))):null
+  const install='npm install '+(libraryPackage?`react@${deps.react} react-dom@${deps['react-dom']} ${libraryPackage.name}@${libraryPackage.version}`:s.pack==='velora'?`react@${deps.react} react-dom@${deps['react-dom']} motion@${deps.motion} clsx@${deps.clsx} tailwind-merge@${deps['tailwind-merge']}`:Object.entries(deps).filter(([n])=>n!=='@paper-design/shaders').map(([n,v])=>n+'@'+v).join(' '))
   const entry={...s,source,renderer:'dom',runtime:'React / TypeScript',width:576,height:324,no:i+1,cycle:8,ref,codeUrl:local,previewUrl:base+'previews/'+ref+'.html',install,usage,license,licenseUrl:base+'licenses/'+s.pack+'.txt',attribution:attributions[s.pack],tags:[sourceNames[s.pack],s.slug,s.component,'react'],category:s.taxonomy[1],taxonomy:{path:s.taxonomy,techniques:[],triggers:s.triggers}}
   entry.summary=s.meaning
   entry.ask=Object.fromEntries(['zh-CN','zh-TW','en'].map(lang=>[lang,(lang==='en'?'Add this interaction to my project: ':lang==='zh-TW'?'請在我的專案加入這個互動：':'请在我的项目加入这个交互：')+s.name[lang]]))
@@ -67,13 +68,13 @@ const catalog=samples.map((s,i)=>{
   const projectFiles=[`scripts/motion-components/${s.pack}.tsx`,'scripts/motion-components/mount.tsx','scripts/motion-components/settings.mjs',...sourceFiles]
   const packageJson={private:true,type:'module',scripts:{dev:'vite --host 127.0.0.1'},dependencies:deps,devDependencies:{vite:JSON.parse(read('node_modules/vite/package.json')).version}}
   const index=`<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="./preview.css"></head><body data-sample="${s.slug}"><div id="root"></div><script type="module" src="/scripts/motion-components/${s.pack}.tsx"></script></body></html>`
-  const vite=`import {defineConfig} from 'vite'; import {resolve} from 'node:path'; export default defineConfig({esbuild:{jsx:'automatic'},resolve:{alias:{'@velora':resolve('scripts/vendor/motion-components/velora'),'@fluid':resolve('scripts/vendor/motion-components/fluid')}}});`
+  const vite=`import {defineConfig} from 'vite'; import {resolve} from 'node:path'; export default defineConfig({define:{__VOICE_SURFACE__:false},esbuild:{jsx:'automatic'},resolve:{alias:{'@velora':resolve('scripts/vendor/motion-components/velora'),'@fluid':resolve('scripts/vendor/motion-components/fluid')}}});`
   const sections=[`Motion Prompt — ${s.name.en}\nSource: ${source.repo}\nCommit: ${source.upstreamRef}\nSource file: ${source.url}\n${entry.attribution}\nLicense: ${license}\n\nRebuild this same demo: create the named files below, npm install, npm run dev.\nThe public upstream algorithms are unchanged; @/ module aliases are mapped locally. Demo content and isolated styles are site adaptations.\n${install}\nParameters: ${params}\nFluid uses vendored registry code, not an npm package. Libraries public npm packages are alternatives to the included vendored source.\n\n`,'===== package.json =====\n'+JSON.stringify(packageJson,null,2),'===== index.html =====\n'+index,'===== vite.config.js =====\n'+vite,...projectFiles.map(p=>'===== '+relative(resolve('.'),resolve(p))+' =====\n'+read(p)), '===== preview.css =====\n'+style,'===== LICENSES.txt =====\n'+licenses[s.pack]+'\n\n'+thirdParty]
   write('public'+local,sections.join('\n\n')+'\n')
   return entry
 })
 write(join(out,'catalog.json'),JSON.stringify(catalog,null,2)+'\n')
 write(join(out,'sources.json'),JSON.stringify(sources,null,2)+'\n')
-const packs=Object.keys(sources).map(pack=>({pack,renderer:'dom',count:3,title:{'zh-CN':sourceNames[pack],'zh-TW':sourceNames[pack],en:sourceNames[pack]},categories:[]}))
+const packs=Object.keys(sources).map(pack=>({pack,renderer:'dom',count:catalog.filter(s=>s.pack===pack).length,title:{'zh-CN':sourceNames[pack],'zh-TW':sourceNames[pack],en:sourceNames[pack]},categories:[]}))
 write('public/motion-prompt/assets/components-catalog.js',`/* Generated by scripts/build-motion-components.mjs. */\n(function(){var c=window.MP_CATALOG;var entries=${JSON.stringify(catalog)};c.elements.push.apply(c.elements,entries);c.packs.push.apply(c.packs,${JSON.stringify(packs)});c.count=c.elements.length;})();\n`)
-console.log('Built nine source previews, three local bundles and licensed reference files')
+console.log(`Built ${catalog.length} source previews, ${packs.length} local bundles and licensed reference files`)

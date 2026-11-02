@@ -1,4 +1,4 @@
-// Import only the public source needed by the approved nine previews.
+// Import only the public source needed by the reviewed previews.
 import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, readdirSync } from 'node:fs'
 import { resolve, dirname, join } from 'node:path'
 import { withPinnedInputs } from './motion-components/input-lock.mjs'
@@ -11,7 +11,7 @@ for(const [id,s] of Object.entries(inputs)) {
   copy(join(s.dir,'LICENSE'),join(dest,id,'LICENSE'))
 }
 const v=inputs.velora.dir
-for(const name of ['magnetic-button','text-reveal','aurora-background']) copy(join(v,'src/components/velora/'+name+'.tsx'),join(dest,'velora/components/'+name+'.tsx'))
+for(const name of ['magnetic-button','text-reveal','aurora-background','animated-beam']) copy(join(v,'src/components/velora/'+name+'.tsx'),join(dest,'velora/components/'+name+'.tsx'))
 copy(join(v,'src/lib/utils.ts'),join(dest,'velora/lib/utils.ts'))
 const vr=JSON.parse(readFileSync(join(v,'registry.json'),'utf8'))
 writeFileSync(join(dest,'velora/theme.json'),JSON.stringify(vr.items.find(x=>x.name==='aurora-background'),null,2)+'\n')
@@ -27,14 +27,14 @@ function visit(name) {
     files.set(target,file.path)
   }
 }
-for(const name of ['tabs','dropdown','slider','surfaces'])visit(name)
+for(const name of ['tabs','dropdown','slider','surfaces','carousel-dots','thinking-indicator'])visit(name)
 // Registry targets preserve the upstream @/ alias and shared dependency graph.
 for(const [target,path] of files)copy(join(f,path),join(dest,'fluid',target))
 writeFileSync(join(dest,'fluid/registry.json'),JSON.stringify([...seen].sort().map(n=>items.get(n)),null,2)+'\n')
 copy(join(f,'public/fonts/InterVariable.ttf'),join(dest,'fluid/InterVariable.ttf'))
 // Bytes verified against the locked official Inter license before any output.
 writeFileSync(join(dest,'fluid/Inter-LICENSE.txt'),localFiles.interLicense)
-for(const name of ['border-beam','liquid-gooey','metal-fx']) {
+for(const name of ['border-beam','liquid-gooey','metal-fx','thinking-orbs','voice-glow']) {
   const from=join(inputs.libraries.dir,'packages',name),to=join(dest,'libraries',name)
   for(const path of ['src','LICENSE','NOTICE','package.json'])if(existsSync(join(from,path)))copy(join(from,path),join(to,path))
 }
