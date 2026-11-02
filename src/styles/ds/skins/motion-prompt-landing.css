@@ -85,9 +85,11 @@ html.modal-open:has(body.motion-prompt-landing) { overflow: hidden; }
 .motion-prompt-landing .tile-name { font-size: 15px; font-weight: 600; line-height: 1.45; }
 .motion-prompt-landing .tile-sub { font-size: 12.5px; line-height: 1.5; color: var(--text-muted); }
 .motion-prompt-landing .empty { padding-block: 56px 96px; color: var(--text-muted); }
-.motion-prompt-landing .foot { border-top: 1px solid var(--border); padding-block: var(--space-5); font-size: 13.5px; color: var(--text-muted); }
-.motion-prompt-landing .foot-in { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 20px; }
-.motion-prompt-landing .foot a { color: var(--text); }
+.motion-prompt-landing .foot { border-top: 1px solid var(--border); padding-block: var(--space-3); font-size: 13px; color: var(--text-muted); }
+.motion-prompt-landing .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3) var(--space-6); }
+.motion-prompt-landing .foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); }
+.motion-prompt-landing .foot a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 32px; color: var(--text-muted); text-decoration: none; }
+.motion-prompt-landing .foot a:is(:hover, :focus-visible) { color: var(--text); text-decoration: underline; }
 
 .motion-prompt-landing .detail { width: min(1080px, calc(100vw - 48px)); max-width: none; max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); color: var(--text); overflow: auto; overscroll-behavior: contain; }
 .motion-prompt-landing .detail::backdrop { background: var(--mp-shade); }
@@ -160,6 +162,7 @@ html.modal-open:has(body.motion-prompt-landing) { overflow: hidden; }
   .motion-prompt-landing .d-bar { padding-left: 16px; }
 }
 @media (max-width: 600px) {
+  .motion-prompt-landing .foot-in > [data-t="creditsThanks"] { flex-basis: 100%; }
   body.motion-prompt-landing { --mp-top-h: 96px; }
   html:has(body.motion-prompt-landing) { scroll-padding-top: 112px; }
   .motion-prompt-landing :is(.wrap, .mp-shell) { padding-inline: 20px; }
