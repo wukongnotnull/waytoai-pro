@@ -1,4 +1,7 @@
 // Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
+// Site photo subject: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Character: /motion-prompt/characters/young-man-six-views.webp (owner-supplied; separate from code MIT).
+// The site uses this character with the selected photo look; original geometry specifications describe the source pictogram.
 // Motion Prompt — Duotone · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#photo--duotone
 //
 // Duotone / デュオトーン
@@ -20,8 +23,8 @@
 
 
 // デュオトーン: 暗い所を藍、明るい所をピンクの2色だけに置き換える
-CELLS[19] = cell((k, u) => {
-  const a = env(u);
-  const DUO = mapPal(BASE, c => mixc('#1F2A5C', '#FF9FB2', Math.pow(clamp((lum(c) - 70) / (250 - 70)), 2.4)));
-  stageLand(k, pal(BASE, DUO, a));
-});
+CELLS[19] = cell(19, (k, u) => {
+    const a = env(u);
+    const DUO = mapPal(BASE, c => mixc('#1F2A5C', '#FF9FB2', Math.pow(clamp((lum(c) - 70) / (250 - 70)), 2.4)));
+    stageLand(k, pal(BASE, DUO, a));
+  });

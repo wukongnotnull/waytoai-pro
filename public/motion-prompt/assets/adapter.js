@@ -10,6 +10,8 @@
   var details = detailNode ? JSON.parse(detailNode.textContent) : {};
   var guideNode = document.getElementById && document.getElementById('mp-detail-guides');
   var guides = guideNode ? JSON.parse(guideNode.textContent) : {};
+  var guideUiNode = document.getElementById && document.getElementById('mp-guide-ui');
+  var guideUi = guideUiNode ? JSON.parse(guideUiNode.textContent) : {};
   catalog.packs.forEach(function (pack) {
     pack.title[locale] = pack.title[locale] || pack.title[key] || pack.title.en;
     pack.categories.forEach(function (category) { category[locale] = category[locale] || category[key] || category.en; });
@@ -40,6 +42,7 @@
     element.ref = element.pack + '--' + element.slug;
     element.codeUrl = '/motion-prompt/code/' + element.ref + '.txt';
     element.guide = guides[element.id];
+    if (element.pack === 'photo' && element.id !== '108') element.appearanceNote = element.id === '097' ? guideUi.backlightingNote : guideUi.photoCharacterNote;
     ['name', 'meaning', 'ask', 'summary', 'spec', 'use'].forEach(function (field) {
       if (details[element.id] && details[element.id][field]) element[field][locale] = details[element.id][field];
       if (element[field]) element[field][locale] = element[field][locale] || element[field][key] || element[field].en;
@@ -60,6 +63,7 @@
     var lines = [labels.please + element.name[lang] + (lang === 'en' ? '' : ' (' + element.name.en + ')') + ' — Motion Prompt', packTitle];
     // DOM descriptions may also be their full specification; copy that prose once.
     if (spec.indexOf(element.meaning[lang]) < 0) lines.push('', element.meaning[lang]);
+    if (element.appearanceNote) lines.push('', element.appearanceNote);
     lines.push('', element.ask[lang], '', labels.spec,
       spec.map(function (line) { return '- ' + line; }).join('\n'), '',
       labels.demo + demo,
@@ -67,6 +71,7 @@
     if (element.renderer === 'dom') lines.push('MIT © 2026 Seokwoooo', '', labels.domAdapt);
     else {
       lines.push(labels.helper + base + 'api/v1/kit/' + element.pack + '.js');
+      if (element.pack === 'photo' && element.id !== '108') lines.push(labels.character + base + 'characters/young-man-six-views.webp', labels.characterHelper + base + 'assets/character.js');
       if (/^(camera|camera2)$/.test(element.pack)) lines.push('', labels.characterAsk,
         labels.character + base + 'characters/young-man-six-views.webp',
         labels.characterHelper + base + 'assets/character.js',

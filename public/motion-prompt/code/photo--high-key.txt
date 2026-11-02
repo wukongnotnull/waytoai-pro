@@ -1,4 +1,7 @@
 // Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
+// Site photo subject: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Character: /motion-prompt/characters/young-man-six-views.webp (owner-supplied; separate from code MIT).
+// The site uses this character with the selected photo look; original geometry specifications describe the source pictogram.
 // Motion Prompt — High-key · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#photo--high-key
 //
 // High-key / ハイキー
@@ -20,13 +23,13 @@
 
 
 // ハイキー: 明るい色だけになり、影はごく薄く、明るさの山が右端へ寄る
-CELLS[16] = cell((k, u) => {
-  const a = env(u);
-  const HIGH = {
-    sky: '#FFFFFF', sky2: '#FFFFFF', far: '#F5F6F8', mid: '#EEF0F3', ground: '#FBFBFA', ground2: '#F3F3F1', mark: '#FFFFFF', cast: '#F3F3F1',
-    bld: '#FBFBFA', edge: '#E9E9E7', win: '#F2F2F0', winOff: '#F2F2F0', tree: '#F0F0EE', trunk: '#E5E5E3', post: '#DADAD8', bulb: '#E5E5E3',
-    person: '#B9C0CE', shade: '#A6AEBF', lit: '#FFE6AE', car: '#E4E7EC', glass: '#FFFFFF', tire: '#C5CAD3', sun: '#FFD889', glow: '#FFF3D8'
-  };
-  stageLand(k, pal(BASE, HIGH, a));
-  histo(k, lerp(0.56, 0.85, a), lerp(0.2, 0.09, a));
-});
+CELLS[16] = cell(16, (k, u) => {
+    const a = env(u);
+    const HIGH = {
+      sky: '#FFFFFF', sky2: '#FFFFFF', far: '#F5F6F8', mid: '#EEF0F3', ground: '#FBFBFA', ground2: '#F3F3F1', mark: '#FFFFFF', cast: '#F3F3F1',
+      bld: '#FBFBFA', edge: '#E9E9E7', win: '#F2F2F0', winOff: '#F2F2F0', tree: '#F0F0EE', trunk: '#E5E5E3', post: '#DADAD8', bulb: '#E5E5E3',
+      person: '#B9C0CE', shade: '#A6AEBF', lit: '#FFE6AE', car: '#E4E7EC', glass: '#FFFFFF', tire: '#C5CAD3', sun: '#FFD889', glow: '#FFF3D8'
+    };
+    stageLand(k, pal(BASE, HIGH, a));
+    histo(k, lerp(0.56, 0.85, a), lerp(0.2, 0.09, a));
+  });

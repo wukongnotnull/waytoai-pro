@@ -13,6 +13,16 @@ for (const locale of ['zh-CN', 'zh-TW', 'en']) {
       expect(doc.querySelectorAll('h1')).toHaveLength(1)
       expect(doc.querySelector('.doc-topbar')).not.toBeNull()
       expect(doc.querySelector('#gallery')).not.toBeNull()
+      for (const id of ['mp-topbar','mp-topbar-inner','mp-brand','mp-home-link','mp-product-link','mp-language','mp-main','mp-tools','mp-tools-inner','mp-search-controls','mp-search-field','mp-search-label','mp-filter-meta','mp-results','mp-footer','mp-credits','mp-credit-label','mp-credit-links','mp-credit-motion-prompt','mp-credit-web-motion','d-bar','d-nav','d-body','d-head','d-preview','d-content','d-copy-region','d-copy-actions']) {
+        expect(doc.getElementById(id), id).not.toBeNull()
+      }
+      const ids = Array.from(doc.querySelectorAll('[id]')).map(el=>el.id)
+      expect(new Set(ids).size).toBe(ids.length)
+      expect(doc.querySelector('#subcats').getAttribute('aria-label')).toBeTruthy()
+      expect(doc.querySelector('#subcats').getAttribute('aria-label')).not.toMatch(/[\u3040-\u30ff]/)
+      expect(doc.querySelector('#q').getAttribute('aria-controls')).toBe('grid')
+      expect(doc.querySelectorAll('[role="toolbar"]')).toHaveLength(0)
+      expect(doc.querySelector('#grid').hasAttribute('aria-live')).toBe(false)
       expect(doc.querySelector('#detail')).not.toBeNull()
       expect(doc.querySelector('#tray')).toBeNull()
       expect(doc.querySelector('#facet-panel')).toBeNull()
@@ -84,4 +94,13 @@ it.each(['zh-CN', 'zh-TW', 'en'])('links to the localized Motion Prompt gallery 
   expect(card).not.toBeNull()
   expect(card.querySelector('h3').textContent).toBe('Motion Prompt')
   expect(card.getAttribute('data-umami-event')).toBe('cta-product-motion-prompt')
+})
+
+import { renderProductTopbar } from '../product-topbar.js'
+import { common } from '../../i18n/zh-CN/common.js'
+it('adds optional topbar identifiers without changing other product markup', () => {
+  const options = { locale:'zh-CN', productPath:'/vole/', shellClass:'vole-shell', brandHomeLabel:'AI之道', productLabel:'Vole', langSwitcher:common.langSwitcher }
+  const original = renderProductTopbar(options)
+  expect(original).not.toMatch(/\bid=/)
+  expect(renderProductTopbar({...options,idPrefix:'mp'}).replace(/ id="[^"]*"/g,'')).toBe(original)
 })

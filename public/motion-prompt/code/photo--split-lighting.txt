@@ -1,4 +1,7 @@
 // Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
+// Site photo subject: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Character: /motion-prompt/characters/young-man-six-views.webp (owner-supplied; separate from code MIT).
+// The site uses this character with the selected photo look; original geometry specifications describe the source pictogram.
 // Motion Prompt — Split lighting · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#photo--split-lighting
 //
 // Split lighting / スプリットライティング
@@ -21,16 +24,16 @@
 
 
 // スプリットライティング: 光が真横（90°）へ回り、顔の右半分が影に沈む
-CELLS[3] = cell((k, u) => {
-  const a = env(u), az = lerp(0.35, Math.PI / 2, a);
-  stagePortrait(k, pal(BASE, DIM, a));
-  const lit = mixc(BASE.person, BASE.lit, a), sh = mixc(BASE.person, BASE.shade, a), W = torsoW(PR);
-  bust(k, PX, PY, PR, BASE.person, kk => {
-    kk.fillStyle = lit; kk.beginPath(); kk.arc(PX, PY, PR, 0, TAU); kk.fill();
-    headShade(kk, PX, PY, PR, az, 1, sh);
-    torso(kk, PX, PY, PR, PX - W, PX - Math.cos(az) * 0.4 * W - 0.4 * W, lit);
-    torso(kk, PX, PY, PR, PX + Math.cos(az) * W, PX + W, sh);
+CELLS[3] = cell(3, (k, u) => {
+    const a = env(u), az = lerp(0.35, Math.PI / 2, a);
+    stagePortrait(k, pal(BASE, DIM, a));
+    const lit = mixc(BASE.person, BASE.lit, a), sh = mixc(BASE.person, BASE.shade, a), W = torsoW(PR);
+    bust(k, PX, PY, PR, BASE.person, kk => {
+      kk.fillStyle = lit; kk.beginPath(); kk.arc(PX, PY, PR, 0, TAU); kk.fill();
+      headShade(kk, PX, PY, PR, az, 1, sh);
+      torso(kk, PX, PY, PR, PX - W, PX - Math.cos(az) * 0.4 * W - 0.4 * W, lit);
+      torso(kk, PX, PY, PR, PX + Math.cos(az) * W, PX + W, sh);
+    });
+    plan(k, [[az, a]]);
+    hud(k, `${Math.round(az * 180 / Math.PI)}° · ↑0°`);
   });
-  plan(k, [[az, a]]);
-  hud(k, `${Math.round(az * 180 / Math.PI)}° · ↑0°`);
-});

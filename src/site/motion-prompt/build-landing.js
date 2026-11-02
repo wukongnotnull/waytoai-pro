@@ -34,7 +34,7 @@ export function renderMotionPromptBody(locale = 'zh-CN') {
       }
       return tag
     })
-  const nav = renderProductTopbar({ locale, productPath: PATH, shellClass: 'mp-shell', brandHomeLabel: locale === 'en' ? 'WayToAI' : 'AI之道', productLabel: 'Motion Prompt', langSwitcher: common.langSwitcher })
+  const nav = renderProductTopbar({ locale, productPath: PATH, shellClass: 'mp-shell', idPrefix: 'mp', brandHomeLabel: locale === 'en' ? 'WayToAI' : 'AI之道', productLabel: 'Motion Prompt', langSwitcher: common.langSwitcher })
   const json = JSON.stringify(messages).replace(/</g, '\\u003c')
   const guideUi = JSON.stringify(detailGuideUi[locale]).replace(/</g, '\\u003c')
   const details = JSON.stringify(Object.fromEntries(Object.entries(detailTranslations).map(([id, entry]) => [id, entry[locale]]).filter(([, value]) => value))).replace(/</g, '\\u003c')

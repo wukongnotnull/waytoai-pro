@@ -1,4 +1,7 @@
 // Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
+// Site photo subject: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Character: /motion-prompt/characters/young-man-six-views.webp (owner-supplied; separate from code MIT).
+// The site uses this character with the selected photo look; original geometry specifications describe the source pictogram.
 // Motion Prompt — Rembrandt lighting · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#photo--rembrandt-lighting
 //
 // Rembrandt lighting / レンブラントライティング
@@ -21,22 +24,22 @@
 
 
 // レンブラントライティング: 斜め45°・上からの光。影側の頬に三角形の光が残る
-CELLS[4] = cell((k, u) => {
-  const a = env(u), R = PR, W = torsoW(R);
-  stagePortrait(k, pal(BASE, DIM, a));
-  const lit = mixc(BASE.person, BASE.lit, a), sh = mixc(BASE.person, BASE.shade, a);
-  bust(k, PX, PY, R, BASE.person, kk => {
-    kk.fillStyle = lit; kk.beginPath(); kk.arc(PX, PY, R, 0, TAU); kk.fill();
-    kk.fillStyle = sh; kk.fillRect(PX + 0.04 * R, PY - R - 2, R * 2, R * 2 + 4);       // 鼻筋から右は影
-    kk.beginPath(); kk.arc(PX, PY, R, 0, TAU); kk.clip();
-    kk.fillStyle = lit; kk.beginPath();                                                   // 影側の頬に残る光の三角形
-    kk.moveTo(PX + 0.24 * R, PY - 0.12 * R); kk.lineTo(PX + 0.7 * R, PY - 0.12 * R); kk.lineTo(PX + 0.24 * R, PY + 0.5 * R); kk.closePath(); kk.fill();
+CELLS[4] = cell(4, (k, u) => {
+    const a = env(u), R = PR, W = torsoW(R);
+    stagePortrait(k, pal(BASE, DIM, a));
+    const lit = mixc(BASE.person, BASE.lit, a), sh = mixc(BASE.person, BASE.shade, a);
+    bust(k, PX, PY, R, BASE.person, kk => {
+      kk.fillStyle = lit; kk.beginPath(); kk.arc(PX, PY, R, 0, TAU); kk.fill();
+      kk.fillStyle = sh; kk.fillRect(PX + 0.04 * R, PY - R - 2, R * 2, R * 2 + 4);       // 鼻筋から右は影
+      kk.beginPath(); kk.arc(PX, PY, R, 0, TAU); kk.clip();
+      kk.fillStyle = lit; kk.beginPath();                                                   // 影側の頬に残る光の三角形
+      kk.moveTo(PX + 0.24 * R, PY - 0.12 * R); kk.lineTo(PX + 0.7 * R, PY - 0.12 * R); kk.lineTo(PX + 0.24 * R, PY + 0.5 * R); kk.closePath(); kk.fill();
+    });
+    bust(k, PX, PY, R, 'rgba(0,0,0,0)', kk => {
+      kk.fillStyle = 'rgba(0,0,0,0)';
+      torso(kk, PX, PY, R, PX - W, PX - 0.45 * W, lit);
+      torso(kk, PX, PY, R, PX + 0.3 * W, PX + W, sh);
+    });
+    plan(k, [[Math.PI / 4, a]]);
+    hud(k, '45° · ↑45°');
   });
-  bust(k, PX, PY, R, 'rgba(0,0,0,0)', kk => {
-    kk.fillStyle = 'rgba(0,0,0,0)';
-    torso(kk, PX, PY, R, PX - W, PX - 0.45 * W, lit);
-    torso(kk, PX, PY, R, PX + 0.3 * W, PX + W, sh);
-  });
-  plan(k, [[Math.PI / 4, a]]);
-  hud(k, '45° · ↑45°');
-});

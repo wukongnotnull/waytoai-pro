@@ -25,23 +25,25 @@ export function renderProductTopbar({
   brandHomeLabel,
   productLabel,
   langSwitcher,
+  idPrefix,
 }) {
+  const id = suffix => idPrefix ? ` id="${escapeAttr(idPrefix + '-' + suffix)}"` : ''
   const homeHref = localePath(locale, '/')
   const productHref = localePath(locale, productPath)
   const pathname = localePath(locale, page)
   const innerClass =
     page === productPath ? `doc-topbar-inner ${shellClass}` : 'doc-topbar-inner'
 
-  return `<header class="doc-topbar">
-    <div class="${innerClass}">
-      <div class="doc-brand-group">
-        <a class="doc-brand" href="${escapeAttr(homeHref)}">
+  return `<header class="doc-topbar"${id('topbar')}>
+    <div class="${innerClass}"${id('topbar-inner')}>
+      <div class="doc-brand-group"${id('brand')}>
+        <a class="doc-brand"${id('home-link')} href="${escapeAttr(homeHref)}">
           <img class="doc-brand-mark" src="/favicon.svg" width="28" height="28" alt="" aria-hidden="true">
           ${escapeHtml(brandHomeLabel)}
         </a>
-        <a class="doc-product" href="${escapeAttr(productHref)}">${escapeHtml(productLabel)}</a>
+        <a class="doc-product"${id('product-link')} href="${escapeAttr(productHref)}">${escapeHtml(productLabel)}</a>
       </div>
-      ${renderLangSwitcher({ locale, pathname, labels: langSwitcher })}
+      ${renderLangSwitcher({ locale, pathname, labels: langSwitcher, idPrefix: idPrefix ? idPrefix + '-language' : undefined })}
     </div>
   </header>`
 }

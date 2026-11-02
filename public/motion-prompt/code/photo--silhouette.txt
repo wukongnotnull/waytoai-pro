@@ -1,4 +1,7 @@
 // Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
+// Site photo subject: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Character: /motion-prompt/characters/young-man-six-views.webp (owner-supplied; separate from code MIT).
+// The site uses this character with the selected photo look; original geometry specifications describe the source pictogram.
 // Motion Prompt — Silhouette · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#photo--silhouette
 //
 // Silhouette / シルエット
@@ -22,11 +25,11 @@
 
 
 // シルエット: 露出を明るい空に合わせると、人物も建物も木も黒い形だけになる
-CELLS[2] = cell((k, u) => {
-  const a = env(u), INK = '#2A2D36';
-  const SILH = mapPal(BASE, () => INK);
-  Object.assign(SILH, { sky: '#FFEDC4', sky2: '#FFCF73', far: '#4A4546', sun: BASE.sun, glow: BASE.glow });
-  stagePortrait(k, pal(BASE, SILH, a), { sun: [404, lerp(60, 128, a), 20, a] });
-  bust(k, PX, PY, PR, mixc(BASE.person, '#22252D', a));
-  hud(k, `${(-2 * a).toFixed(1).replace('-0.0', '±0.0')} EV`);
-});
+CELLS[2] = cell(2, (k, u) => {
+    const a = env(u), INK = '#2A2D36';
+    const SILH = mapPal(BASE, () => INK);
+    Object.assign(SILH, { sky: '#FFEDC4', sky2: '#FFCF73', far: '#4A4546', sun: BASE.sun, glow: BASE.glow });
+    stagePortrait(k, pal(BASE, SILH, a), { sun: [404, lerp(60, 128, a), 20, a] });
+    bust(k, PX, PY, PR, mixc(BASE.person, '#22252D', a));
+    hud(k, `${(-2 * a).toFixed(1).replace('-0.0', '±0.0')} EV`);
+  });

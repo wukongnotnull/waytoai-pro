@@ -1,4 +1,7 @@
 // Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
+// Site photo subject: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Character: /motion-prompt/characters/young-man-six-views.webp (owner-supplied; separate from code MIT).
+// The site uses this character with the selected photo look; original geometry specifications describe the source pictogram.
 // Motion Prompt — Film grain · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#photo--film-grain
 //
 // Film grain / フィルムグレイン
@@ -21,11 +24,11 @@
 
 
 // フィルムグレイン: 細かい粒子が全体に乗り、全体が少し暖かい色に寄る
-CELLS[21] = cell((k, u) => {
-  const a = env(u);
-  const FILM = mapPal(BASE, c => mixc(c, '#F2DDBE', 0.16));
-  const p = pal(BASE, FILM, a);
-  const G = once('grain', () => { const r = rng(22), o = []; for (let i = 0; i < 2600; i++) o.push([r() * CW, r() * CH, 0.8 + r() * 0.9, r() < 0.55 ? 0 : 1, 0.16 + r() * 0.22]); return o; });
-  const grain = kk => { kk.save(); for (const [x, y, s, d, al] of G) { kk.globalAlpha = al * a; kk.fillStyle = d ? '#FFFFFF' : '#3A3530'; kk.fillRect(x, y, s, s); } kk.restore(); };
-  stageLand(k, p); grain(k);
-});
+CELLS[21] = cell(21, (k, u) => {
+    const a = env(u);
+    const FILM = mapPal(BASE, c => mixc(c, '#F2DDBE', 0.16));
+    const p = pal(BASE, FILM, a);
+    const G = once('grain', () => { const r = rng(22), o = []; for (let i = 0; i < 2600; i++) o.push([r() * CW, r() * CH, 0.8 + r() * 0.9, r() < 0.55 ? 0 : 1, 0.16 + r() * 0.22]); return o; });
+    const grain = kk => { kk.save(); for (const [x, y, s, d, al] of G) { kk.globalAlpha = al * a; kk.fillStyle = d ? '#FFFFFF' : '#3A3530'; kk.fillRect(x, y, s, s); } kk.restore(); };
+    stageLand(k, p); grain(k);
+  });

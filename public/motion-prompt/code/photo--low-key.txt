@@ -1,4 +1,7 @@
 // Canvas localization: load /motion-prompt/assets/canvas-i18n.js before the kit; language follows document.documentElement.lang.
+// Site photo subject: load /motion-prompt/assets/character.js and await MP_CHARACTER.ready.
+// Character: /motion-prompt/characters/young-man-six-views.webp (owner-supplied; separate from code MIT).
+// The site uses this character with the selected photo look; original geometry specifications describe the source pictogram.
 // Motion Prompt — Low-key · MIT License (c) 2026 Shohei Ohtaki · https://waytoai.cn/motion-prompt#photo--low-key
 //
 // Low-key / ローキー
@@ -21,9 +24,9 @@
 
 
 // ローキー: 画面の大半が暗く沈み、横からの光が当たる縁だけが浮かぶ
-CELLS[17] = cell((k, u) => {
-  const a = env(u);
-  const LOW = Object.assign({}, DARK, { sun: DARK.sky, glow: DARK.sky, person: '#25272E', lit: '#FFB547' });
-  stageLand(k, pal(BASE, LOW, a));
-  histo(k, lerp(0.56, 0.14, a), lerp(0.2, 0.08, a));
-});
+CELLS[17] = cell(17, (k, u) => {
+    const a = env(u);
+    const LOW = Object.assign({}, DARK, { sun: DARK.sky, glow: DARK.sky, person: '#25272E', lit: '#FFB547' });
+    stageLand(k, pal(BASE, LOW, a));
+    histo(k, lerp(0.56, 0.14, a), lerp(0.2, 0.08, a));
+  });
