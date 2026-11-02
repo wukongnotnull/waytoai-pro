@@ -2,6 +2,8 @@
 @import "./theme.css";
 @import "../vendor/motion-components/magicui/theme.css";
 @source "./*.tsx";
+@source "../vendor/motion-components/movin";
+@source "../vendor/motion-components/fancy";
 @source "../vendor/motion-components/velora";
 @source "../vendor/motion-components/fluid";
 @source "../vendor/motion-components/magicui";
@@ -50,3 +52,16 @@ body[data-sample=light-rays] .static-rays{background:conic-gradient(from 150deg 
 .panel-toolbar[data-reduced=true]:not(:has(button.bg-zinc-100)) > div > div > .overflow-hidden{display:none}
 .blur-art[data-reduced=true][data-veiled=true] > .extra-blur > div{opacity:1!important}
 .blur-art[data-reduced=true][data-veiled=false] > .extra-blur > div{opacity:0!important}
+
+/* Daily adapters remain within sandbox and independent exported projects. */
+.daily-shell{height:100%;display:flex;flex-direction:column;gap:8px;padding:12px;text-align:left;color-scheme:light}
+.daily-stage{flex:1;min-height:0;overflow:auto;display:grid;align-items:center;justify-items:center;padding:12px 4px}
+.daily-stage>div{max-width:100%}.daily-note{font-size:10px;text-align:center;color:#737373;margin:0}.daily-controls{display:flex;justify-content:center;gap:8px;align-items:center;font-size:11px}.daily-controls button{padding:4px 10px}
+.fancy-boundary,.elastic-boundary{position:relative;width:min(100%,320px);height:132px;border:1px solid #ddd;overflow:hidden;border-radius:12px}.fancy-ball{display:grid;place-items:center;width:64px;height:32px;border-radius:8px;background:#6366f1;color:white;font-size:12px}.elastic-boundary{height:110px;color:#6366f1;touch-action:none}.elastic-boundary svg{display:block}.elastic-static{width:100%;height:2px;background:#6366f1;margin-top:54px}
+@media(max-height:230px){.daily-shell{padding:6px;gap:4px}.daily-stage{padding:6px 2px}.daily-note{font-size:9px}.daily-controls{font-size:10px}}
+
+.daily-stage>div:has(.field-haiku){padding-top:36px;padding-bottom:4px}
+.field-xy-pad__static-puck{display:none;position:absolute;width:14px;height:14px;border-radius:50%;background:#373a40;transform:translate(-50%,-50%);pointer-events:none}
+.field-xy-pad__pad[data-fallback=true] canvas,html[data-static=true] .field-xy-pad__pad canvas{display:none}
+.field-xy-pad__pad[data-fallback=true] .field-xy-pad__static-puck,html[data-static=true] .field-xy-pad__static-puck{display:block}
+@media(prefers-reduced-motion:reduce){.field-xy-pad__pad canvas{display:none}.field-xy-pad__static-puck{display:block}}

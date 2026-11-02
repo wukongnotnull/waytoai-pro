@@ -41,7 +41,7 @@ for(const name of ['border-beam','liquid-gooey','metal-fx','thinking-orbs','voic
 }
 // Additional reviewed MIT sources use the same preflight and raw Git snapshot.
 // Preserve a per-file audit of original bytes and the explicit site adaptations.
-for(const id of ['magicui','primitives']) {
+for(const id of ['magicui','primitives','movin','fancy']) {
   const source=inputs[id],records=[]
   for(const path of source.paths) {
     const raw=readFileSync(join(source.dir,path)),originalSha256=createHash('sha256').update(raw).digest('hex')
@@ -53,6 +53,22 @@ for(const id of ['magicui','primitives']) {
       if(path.endsWith('/lib/utils.ts')||path==='lib/utils.ts') {
         text="import { clsx, type ClassValue } from 'clsx'\nimport { twMerge } from 'tailwind-merge'\nexport function cn(...inputs: ClassValue[]) { return twMerge(clsx(inputs)) }\n"
         adaptation='retain only upstream cn function; omit website/server helpers'
+      }
+      if(id==='movin'&&path.includes('/histogram/')) {
+        text=text.replace('const step = () => {', "const step = () => {\n      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cur.current=target; setV(target); return; }")
+        text=text.replace('    raf = requestAnimationFrame(step);\n    return', "    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cur.current=target; setV(target); return; }\n    raf = requestAnimationFrame(step);\n    return")
+        adaptation+='; immediate reduced-motion filtered total'
+      }
+      if(id==='movin'&&path.includes('/chips/')) {
+        text=text.replace("const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;", "const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;").replaceAll('if (reduce)', 'if (reduce())').replaceAll('if (!reduce)', 'if (!reduce())')
+        adaptation+='; read current reduced preference at each edit instead of capturing at mount'
+      }
+      if(id==='movin'&&path.includes('/xy-pad/')) {
+        text=text.replace('const drag = useRef(false);', 'const drag = useRef(false);\n  const [fallback,setFallback] = useState(false);')
+        text=text.replace("const ctx = el.getContext('2d')!;", "const ctx = el.getContext('2d');\n    if (!ctx) { setFallback(true); return; }")
+        text=text.replace('className="field-xy-pad__pad"', 'className="field-xy-pad__pad" data-fallback={fallback}')
+        text=text.replace('<canvas ref={canvas} aria-hidden="true" />', '<canvas ref={canvas} aria-hidden="true" /><i data-static-puck="true" className="field-xy-pad__static-puck" style={{left:`${val.x*100}%`,top:`${(1-val.y)*100}%`}} aria-hidden="true"/>')
+        adaptation+='; null-Canvas fallback and state-bound DOM puck for reduced motion/capability fallback'
       }
       bytes=Buffer.from(text)
     }

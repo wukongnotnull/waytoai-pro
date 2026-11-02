@@ -128,6 +128,9 @@ jobs:
       - name: Validate reduced-motion terminal states
         run: node scripts/motion-automation/reduced.mjs --local
 
+      - name: Validate daily component interactions and reduced states
+        run: node scripts/motion-automation/daily.mjs --local
+
       - name: Validate slow reference copying
         run: node scripts/motion-automation/copy-slow.mjs --local
 
@@ -139,6 +142,7 @@ jobs:
             .audit/screenshots
             .audit/reduced-previews
             .audit/copy-slow
+            .audit/daily-browser
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 7

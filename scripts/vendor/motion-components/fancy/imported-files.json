@@ -1,0 +1,55 @@
+{
+  "repo": "danielpetho/fancy",
+  "ref": "f9f62c61207b2dd3210476dd98af3c9a5be24094",
+  "files": [
+    {
+      "source": "LICENSE",
+      "target": "LICENSE",
+      "originalSha256": "39b0d9c112b4e80383da88660cbaa64972f741e80205c14fa1b779ff1989cc09",
+      "sha256": "39b0d9c112b4e80383da88660cbaa64972f741e80205c14fa1b779ff1989cc09",
+      "adaptation": "unchanged"
+    },
+    {
+      "source": "src/lib/utils.ts",
+      "target": "src/lib/utils.ts",
+      "originalSha256": "7f7082a8e4a8137a17d45372a67c6272dbc8eca95451cc2f4645fe866249e3f9",
+      "sha256": "00708463d307471ed1a3ac36642e9c00a766730d7be61e2351f283a580017ea6",
+      "adaptation": "retain only upstream cn function; omit website/server helpers"
+    },
+    {
+      "source": "src/hooks/use-dimensions.ts",
+      "target": "src/hooks/use-dimensions.ts",
+      "originalSha256": "b0cd18872b3e69dc5bd91c8cba7dae0ec8b5d8c1bac9a35f2d38269d492b9012",
+      "sha256": "b0cd18872b3e69dc5bd91c8cba7dae0ec8b5d8c1bac9a35f2d38269d492b9012",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "src/hooks/use-mouse-position.ts",
+      "target": "src/hooks/use-mouse-position.ts",
+      "originalSha256": "827ab212dfe21afb73ca5916016c022c21993c69d347e3cb460383c28d3a4ef1",
+      "sha256": "827ab212dfe21afb73ca5916016c022c21993c69d347e3cb460383c28d3a4ef1",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "src/hooks/use-elastic-line-events.ts",
+      "target": "src/hooks/use-elastic-line-events.ts",
+      "originalSha256": "44d0ee49e2b00ccc7f218a22964925e9fa83818ea4a5a50296f0bc261e7683c4",
+      "sha256": "4a082636ffb5df5a32023577083621bdd9a795ee155d9c60e9d36e62fad4f842",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "src/fancy/components/physics/elastic-line.tsx",
+      "target": "src/fancy/components/physics/elastic-line.tsx",
+      "originalSha256": "f07d9470968e8255d2939b9c268015d0379509f8cdd3813ae4e5611623a68cc9",
+      "sha256": "6309916ce8ab8ec6bd64dfe5667539d88e3dd0f70e5b385cd631b2d81b9aab6a",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "src/fancy/components/blocks/screensaver.tsx",
+      "target": "src/fancy/components/blocks/screensaver.tsx",
+      "originalSha256": "403f8503a962910247e6174de90e4bf90819f92418b6380c1f3b4137f7d2e340",
+      "sha256": "54cb825c69f80bebbc7b75e8f5f63e04bc0a17a2e398e7e00a986aa5c99f1a30",
+      "adaptation": "module alias only"
+    }
+  ]
+}

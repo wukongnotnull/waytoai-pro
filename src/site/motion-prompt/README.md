@@ -44,7 +44,7 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 
 | 入口 | 当前职责 |
 | --- | --- |
-| `scripts/import-motion-components.mjs <velora checkout> <fluid checkout> <libraries checkout> <magicui checkout> <primitives checkout>` | 按 `input-lock.json` 校验五个checkout的HEAD及干净状态，从原始Git对象创建临时快照，再导入公共源码、Fluid registry依赖闭包及Inter字体；将 `@/` 别名改为来源命名空间 |
+| `scripts/import-motion-components.mjs <velora> <fluid> <libraries> <magicui> <primitives> <movin> <fancy> <magicui checkout> <primitives checkout>` | 按 `input-lock.json` 校验五个checkout的HEAD及干净状态，从原始Git对象创建临时快照，再导入公共源码、Fluid registry依赖闭包及Inter字体；将 `@/` 别名改为来源命名空间 |
 | `scripts/vendor/motion-components/` | 已导入源码、字体、许可和兼容输出 `sources.json`（repo/ref）；权威输入锁位于 `scripts/motion-components/input-lock.json`，记录版本、快照范围和Inter许可来源/摘要 |
 | `scripts/motion-components/catalog.mjs`、`settings.mjs`、各来源TSX | 三语目录、分类、真实参数和本站演示；共享宿主 `mount.tsx`、`frame.js` 以及隔离样式 |
 | `scripts/build-motion-components.mjs` / `npm run build:motion-components` | 从本地输入生成IIFE bundle、预览HTML、CSS/字体、目录、许可及多文件参考代码；`theme.css`也是生成文件 |
@@ -191,3 +191,19 @@ PR #77已合并，main `766358469130604aa0b8f8501848752f3865bdf1` 经CI/CD部署
 - `live.mjs`与`extra-lifecycle.mjs`复用严格减少动态检查；`live.mjs`观察实际writeText/write成功结果，新增旧Canvas/Lucian三语双尺寸12组完整复制，保持生产read权限限制。
 
 本地1144 Vitest+97 Node、46页/2050文件构建+i18n、严格36组、慢复制6组、本地210组+12旧集合复制、20项生命周期与3降级/touch通过。五来源代表及三修复项共7工程独立安装构建，修复3工程在脱离图库的双尺寸浏览器也通过；手机修复截图已实际查看。PR/CI/部署和最终生产结果以[实施记录](../../../docs/wukong-code-project/plans/2026-11-03-0007-motion-reduced-fix.md)及[issue #68](https://github.com/wukongnotnull/waytoai-pro/issues/68)的后续记录为准，不能以本地通过先称线上恢复。
+
+
+## 每日跨仓库批次（2026-11-03）
+
+基线main bbc802d：PR77/78原20项已最终生产验收，总427项/35外部组件。历史失败和修复记录保留，不能把下述新20项与原批次重复计数。本批生成目录为447项/55外部组件，**正式新增计数和真实发布结果由[issue #68](https://github.com/wukongnotnull/waytoai-pro/issues/68)的最终验收记录确认；仅生成目录不能计数**。
+
+本轮设计见[spec](../../../docs/wukong-code-project/specs/2026-11-03-motion-daily-design.md)，六仓库检索/20项逐项去重/实施和验证见[计划](../../../docs/wukong-code-project/plans/2026-11-03-motion-daily.md)。Movin18项与Fancy2项各按实际许可保存，旧五来源版本未变。新来源均经同一原始Git快照校验，`imported-files.json`保留每份原始与适配摘要。导入器现在按输入锁的来源顺序接收七个checkout。
+
+- Movin：`raza-ahmed/movin-components@1f39ba4f4debacdbede03d66897f5b11fe241ce9`，**MIT-0（MIT No Attribution）**，本地全文`/motion-prompt/components/licenses/movin.txt`；D001–D018依次histogram/convert/natural-date/domain/strength/code-slots/date-range/dial-time/xy-pad/calc/scrub/angle/redact/chips/match/query/combination/haiku。
+- Fancy：`danielpetho/fancy@f9f62c61207b2dd3210476dd98af3c9a5be24094`，MIT ©2024 Daniel Petho，本地全文`/motion-prompt/components/licenses/fancy.txt`；Y001 elastic-line、Y002 screensaver。只导入两组件及三hooks/cn，不导入网站、外部字体或物理引擎。
+- 三语名称/规格/介绍/用途/提示词、真实本地可操作预览和命名参考工程均由源码生成，保留既有分类及末尾来源许可；不增加来源筛选。价格分布等选择组件在forms/selection，其他输入在forms/fields；弹性线在graphics/shapes，边界反弹在graphics/basics。
+- 本站适配：独立滚动演示容器与手机布局；俳句印章留出空间；histogram减少动态即时总数；chips每次编辑读取当前减少动态，避免冻结退出回调；XY Pad保留双轴原生操作，减少动态或无Canvas时由同一数值状态定位DOM圆点；Fancy减少动态保留静态形态和参数控件。导出工程含相同适配与Inter OFL。
+- 新命令`node scripts/motion-automation/daily.mjs --local`：20×三语×双尺寸×正常/初始reduce/动态reduce=360组真实交互及可见终态，加入既有CI。省略--local默认生产。`daily-lifecycle.mjs`检查像素/时钟暂停、过滤/真实离屏卸载、Canvas能力缺失与原生触摸；生产/本地输出必须用不同目录。普通`live.mjs`已覆盖新来源正常交互及真实原生复制。
+- 构建器识别共享node_modules安装中实际打包路径，完整保留第三方许可证；回归检查react/react-dom许可文本，不能只保留来源许可。参考工程独立安装构建与实际Git blob摘要比较另有记录。
+
+日期解析和俳句音节估算仅英语；日历固定2026年11月；redact只遮盖视觉，原文仍在DOM；combination任意三值可打开，无鉴权能力。上述限制同时写入三语用途。暂停测试保留首次失败诊断；query截图边缘9像素出现最大1RGB级的合成舍入差，几何/计算样式/动画/时钟均不变，单独记录此量化边界（其他条目仍逐字节相等）。最终验收与线上结果以issue #68后续记录为准。
