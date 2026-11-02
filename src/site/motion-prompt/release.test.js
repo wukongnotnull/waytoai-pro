@@ -6,6 +6,6 @@ it('allows only the gallery pages to embed their own dedicated previews',()=>{
  expect(map).not.toBeNull()
  const rows=[...map[1].matchAll(/(default|~\S+)\s+"([^"]+)";/g)]
  const resolve=url=>rows.find(row=>row[1]!=='default'&&new RegExp(row[1].slice(1)).test(url))?.[2]||rows.find(row=>row[1]==='default')[2]
- for(const path of ['/motion-prompt','/motion-prompt?q=modal','/en/motion-prompt','/zh-TW/motion-prompt/index.html'])expect(resolve(path)).toBe('https://waytoai.cn/motion-prompt/lucian/previews/')
- for(const path of ['/','/en','/vole','/motion-prompt-other','/motion-prompt/assets/site.js','/motion-prompt/lucian/previews/201.html'])expect(resolve(path)).toBe("'none'")
+ for(const path of ['/motion-prompt','/motion-prompt?q=modal','/en/motion-prompt','/zh-TW/motion-prompt/index.html'])expect(resolve(path)).toBe('https://waytoai.cn/motion-prompt/lucian/previews/ https://waytoai.cn/motion-prompt/components/previews/')
+ for(const path of ['/','/en','/vole','/motion-prompt-other','/motion-prompt/assets/site.js','/motion-prompt/lucian/previews/201.html','/motion-prompt/components/previews/velora--file-drop.html'])expect(resolve(path)).toBe("'none'")
 })
