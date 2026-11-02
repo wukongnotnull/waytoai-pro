@@ -54,6 +54,8 @@ Run `npx vitest run src/site/motion-prompt` for drawing, localization, catalog, 
 
 ## Localized detail content
 
+`detail-guides.json` 保存按条目精编的内容（简体中文 L373），其余392项三语言详情复用样板的单列阅读结构。`detail-guide-ui.json` 保存分语言章节及体验/检查提示；site 基于各条目 summary/use/ask/spec 及已审触发标签构造章节，不把 Canvas 观看参考说成可操作预览，静态风格不要求等待播放。没有多方案的条目不添加选型表格。原始完整提示词及资源授权保持，精编条目可覆盖。所有详情使用680px正文、16:9预览和同排复制按钮。构建仅注入当前语言；修改内容后运行 `python3 scripts/build-motion-detail-fonts.py` 检查补充字体覆盖。
+
 `detail-translations.json` stores static Simplified/Traditional descriptions and specifications for all 392 entries. The `source` field fingerprints the English name/meaning/ask/summary/spec/use; tests fail when upstream copy changes without a corresponding translation update. English vendor data and executable reference code remain intact. `build-landing.js` injects only the current route's translations; `adapter.js` applies them before locale fallback and generates prompts with localized labels and specifications. No translation service is called at runtime.
 
 After editing translations, run `python3 scripts/build-motion-detail-fonts.py` (fonttools/brotli, as used by `fonts:subset`). It writes only page-owned supplemental Noto Sans faces and their unicode ranges under `public/motion-prompt/fonts/`; shared site fonts are unchanged. Run the detail i18n tests to check field coverage, source fingerprints, numeric/function preservation, English originals and Chinese glyph coverage at each shipped weight. Then run all gallery tests, the full suite, build, i18n artifact assertions and a browser check of both renderers in all three languages.

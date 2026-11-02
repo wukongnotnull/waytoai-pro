@@ -11,6 +11,7 @@
 
   // ------------------------------------------------------------------ text
   var I18N = JSON.parse(document.getElementById("mp-messages").textContent);
+  var GUIDE_UI = JSON.parse(document.getElementById('mp-guide-ui').textContent);
 
   // ------------------------------------------------------------------ state
   var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -336,10 +337,61 @@
     detail.scale = scale; detail.dirty = true;
     playback.invalidate();
   }
+  function defaultGuide(el) {
+    var ui = GUIDE_UI, lang = state.lang;
+    var triggers = el.taxonomy.triggers;
+    var interactive = triggers.some(function (key) { return key !== 'auto'; });
+    // Trigger tags describe interaction, not whether a Canvas drawing moves.
+    var moving = el.pack !== 'photo';
+    var steps = el.renderer === 'dom' ? triggers.map(function (key) { return ui.triggers[key]; }).filter(Boolean) : [];
+    var checks = ui.check.slice();
+    if (moving) checks.push(ui.motionCheck);
+    if (interactive) checks.push(ui.interactionCheck);
+    var intro = el.summary[lang] || el.meaning[lang];
+    var specs = el.spec[lang].filter(function (line) { return line !== intro; });
+    return {
+      intro: intro,
+      copyTitle: ui.copyTitle, copyNote: ui.copyNote, copyCode: ui.copyCode,
+      sections: [
+        steps.length ? { title: ui.tryTitle, items: steps, note: ui.domNote } : { title: ui.tryTitle, text: moving ? ui.watch : ui.static },
+        { title: ui.useTitle, text: el.use[lang] },
+        { title: ui.askTitle, quote: el.ask[lang], note: ui.askNote },
+        { title: ui.checkTitle, items: checks }
+      ].concat(specs.length ? [{ title: ui.detailsTitle, collapsible: true, items: specs }] : [])
+    };
+  }
+  function fillGuide(guide) {
+    var root = $('#d-guide'); root.textContent = ''; root.hidden = !guide;
+    $('#d-standard').hidden = !!guide;
+    dlg.classList.toggle('has-guide', !!guide);
+    $('#d-prompt-heading').hidden = $('#d-prompt-note').hidden = !guide;
+    $('#d-prompt-heading').textContent = guide ? guide.copyTitle : '';
+    $('#d-prompt-note').textContent = guide ? guide.copyNote : '';
+    if (!guide) return;
+    guide.sections.forEach(function (section, index) {
+      var titleId = 'd-guide-section-' + index;
+      var block = h(section.collapsible ? 'details' : 'section', { class: 'd-guide-section' });
+      block.appendChild(h(section.collapsible ? 'summary' : 'h3', { id: titleId, text: section.title }));
+      if (section.text) block.appendChild(h('p', { text: section.text }));
+      if (section.rows) {
+        var table = h('table', { 'aria-labelledby': titleId }, [
+          h('thead', null, [h('tr', null, section.columns.map(function (text) { return h('th', { scope: 'col', text: text }); }))]),
+          h('tbody', null, section.rows.map(function (row) { return h('tr', null, row.map(function (text, i) { return h(i ? 'td' : 'th', i ? { text: text } : { scope: 'row', text: text }); })); }))
+        ]);
+        block.appendChild(h('div', { class: 'd-guide-table', tabindex: '0', role: 'region', 'aria-labelledby': titleId }, [table]));
+      }
+      if (section.items) block.appendChild(h('ul', null, section.items.map(function (text) { return h('li', { text: text }); })));
+      if (section.quote) block.appendChild(h('blockquote', { class: 'd-ask', text: section.quote }));
+      if (section.note) block.appendChild(h('p', { class: 'd-guide-note', text: section.note }));
+      root.appendChild(block);
+    });
+  }
   function fillDetail(el) {
     var nm = names(el), lang = state.lang;
     var path = F.pathNodes(el.taxonomy.path);
     detail.el = el; detail.broken = false;
+    var guide = el.guide || defaultGuide(el);
+    fillGuide(guide);
     detail.canvas.hidden = el.renderer === 'dom';
     detail.canvas.parentNode.classList.toggle('d-stage-dom', el.renderer === 'dom');
     detail.u = state.playing ? 0 : STILL * el.cycle; // start from the top of the move
@@ -350,28 +402,23 @@
     $('#d-sub').textContent = [nm.sub, el.renderer === 'dom' ? 'HTML / CSS / JavaScript' : t('size', { w: el.width, h: el.height, c: el.cycle })].filter(Boolean).join(' · ');
     var mean = $('#d-meaning'), ask = $('#d-ask'), askH = $('#d-ask-h');
     mean.textContent = el.meaning ? el.meaning[lang] || el.meaning.en || '' : ''; mean.hidden = !mean.textContent;
+    if (guide) mean.textContent = guide.intro;
     ask.textContent = el.ask ? el.ask[lang] || el.ask.en || '' : ''; ask.hidden = askH.hidden = !ask.textContent;
     $('#d-summary').textContent = el.summary[lang];
+    $('#d-summary').hidden = !!guide;
     var spec = $('#d-spec'); spec.textContent = '';
     el.spec[lang].forEach(function (s) { spec.appendChild(h('li', { text: s })); });
     $('#d-use').textContent = el.use[lang];
     var tags = $('#d-tags'); tags.textContent = '';
     ['techniques', 'triggers'].forEach(function (key) { TAX[key].forEach(function (n) { if (el.taxonomy[key].indexOf(n.slug) >= 0) tags.appendChild(h('li', { text: label(n) })); }); });
     $('#d-prompt').textContent = PROMPT(el, path.map(label).join(' / '), lang);
-    var kit = $('#d-kit'), txt = $('#d-txt');
-    kit.href = el.renderer === 'dom' ? '/motion-prompt/lucian/LICENSE.txt' : '/motion-prompt/api/v1/kit/' + el.pack + '.js'; kit.textContent = el.renderer === 'dom' ? 'MIT © 2026 Seokwoooo' : t('kitLink', { pack: el.pack });
-    txt.href = el.codeUrl; txt.textContent = t('txtLink');
-    var pre = $('#d-code'); pre.textContent = t('codeLoading');
-    fetchCode(el.id, lang).then(function (code) {
-      if (detail.el === el && state.lang === lang) pre.textContent = code;
-    }, function () { if (detail.el === el) pre.textContent = t('codeFailed'); });
     var i = shown.indexOf(el.id);
     var list = i >= 0 ? shown : order; // opened by direct link while filtered out: step through everything
     i = list.indexOf(el.id);
     $('#d-prev').disabled = i <= 0; $('#d-next').disabled = i >= list.length - 1;
     $('#d-prev')._to = list[i - 1]; $('#d-next')._to = list[i + 1];
     resetFlash($('#d-copy-prompt')); resetFlash($('#d-copy-code'));
-    $('#d-copy-prompt').textContent = t('copyPrompt'); $('#d-copy-code').textContent = t('copyCode');
+    $('#d-copy-prompt').textContent = t('copyPrompt'); $('#d-copy-code').textContent = guide ? guide.copyCode : t('copyCode');
     document.title = nm.main + ' | Motion Prompt';
   }
   var lastFocus = null;

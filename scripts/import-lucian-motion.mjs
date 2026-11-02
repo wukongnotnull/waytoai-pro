@@ -50,7 +50,8 @@ copyFileSync(join(source,'LICENSE'),join(out,'LICENSE.txt'))
 copyFileSync(join(source,'src/tokens.css'),join(out,'tokens.css'))
 // Retain the complete upstream demo operation implementation, including pointer/scroll/keyboard demos.
 const gallery=read(join(source,'src/gallery/gallery.js'),'utf8')
-const mount=gallery.slice(gallery.indexOf('  function mountInto('),gallery.indexOf('  /* ---------- 자동 재생:'))
+// Small 16:9 previews must contain the whole demo, even below 20% scale.
+const mount=gallery.slice(gallery.indexOf('  function mountInto('),gallery.indexOf('  /* ---------- 자동 재생:')).replace('k = Math.max(0.2, k);','k = Math.max(0, k);')
 const engine=gallery.slice(gallery.indexOf('  var autoOn ='),gallery.indexOf('  function setAuto(v)'))
 const ghostCSS=read(join(source,'src/gallery/gallery.css'),'utf8').match(/\.g-ghost\{[\s\S]*?@keyframes g-tap\{[^\n]*\}/)[0]
 // The imported functions are wrapped with a small standalone host defined in frame-host.js.

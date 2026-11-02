@@ -3,6 +3,8 @@ import { JSDOM } from 'jsdom'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import detailTranslations from './detail-translations.json' with { type: 'json' }
+import detailGuides from './detail-guides.json' with { type: 'json' }
+import guideUi from './detail-guide-ui.json' with { type: 'json' }
 import { create } from 'fontkit'
 import { renderMotionPromptBody } from './build-landing.js'
 
@@ -18,6 +20,24 @@ function catalog(locale) {
 const numbers = s => (s.match(/\d+(?:\.\d+)?/g) || []).sort()
 
 describe('localized detail content', () => {
+  it.each([['zh-CN', 'sc'], ['zh-TW', 'tc']])('covers all detail prose with the site serif and its supplement (%s)', (locale, family) => {
+    const text = JSON.stringify([...Object.values(detailTranslations), ...Object.values(detailGuides)].map(entry => entry[locale]).concat(guideUi[locale]))
+    const chars = new Set([...text].filter(c => /[\u3400-\u9fff]/.test(c)).map(c => c.codePointAt(0)))
+    const shared = create(readFileSync(new URL(`../../styles/fonts/cjk/noto-serif-${family}-400.woff2`, import.meta.url)))
+    const supplement = create(readFileSync(new URL(`../../../public/motion-prompt/fonts/guide-serif-${family}-400.woff2`, import.meta.url)))
+    const covered = new Set([...shared.characterSet, ...supplement.characterSet])
+    expect([...chars].filter(c => !covered.has(c)).map(c => String.fromCodePoint(c))).toEqual([])
+  })
+  it.each(['zh-CN', 'zh-TW', 'en'])('limits the editorial pilot to the approved locale and sample (%s)', locale => {
+    const { dom, entries, prompt } = catalog(locale)
+    const pilot = entries.filter(entry => entry.guide)
+    expect(pilot.map(entry => entry.id)).toEqual(locale === 'zh-CN' ? ['L373'] : [])
+    const entry = entries.find(entry => entry.id === 'L373')
+    const text = prompt(entry, 'Examples', locale)
+    if (locale === 'zh-CN') expect(text).toContain('仅采用波浪效果')
+    else expect(text).not.toContain('仅采用波浪效果')
+    dom.window.close()
+  })
   it.each(['zh-CN', 'zh-TW'])('provides real %s descriptions and specifications for every sample', locale => {
     const { dom, entries } = catalog(locale)
     expect(entries).toHaveLength(392)
@@ -41,7 +61,7 @@ describe('localized detail content', () => {
     dom.window.close()
   })
   it.each([['zh-CN', 'sc'], ['zh-TW', 'tc']])('covers every translated CJK glyph without changing shared fonts (%s)', (locale, family) => {
-    const text = JSON.stringify(Object.values(detailTranslations).map(entry => entry[locale]))
+    const text = JSON.stringify([...Object.values(detailTranslations), ...Object.values(detailGuides)].map(entry => entry[locale]).concat(guideUi[locale]))
     const chars = new Set([...text].filter(c => /[\u3400-\u9fff]/.test(c)).map(c => c.codePointAt(0)))
     for (const weight of [400, 500, 700]) {
       const shared = create(readFileSync(new URL(`../../styles/fonts/cjk/noto-sans-${family}-${weight}.woff2`, import.meta.url)))
