@@ -1,6 +1,17 @@
 name: CI/CD
+run-name: CI/CD ${{ inputs.source_run || github.event_name }}
 
 on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Expected main commit for a cloud publication
+        type: string
+        required: false
+      source_run:
+        description: Unique source cloud run
+        type: string
+        required: false
   push:
     branches: [main]
   pull_request:
@@ -42,6 +53,18 @@ jobs:
           node-version: '20.19.0'
           cache: npm
 
+      - name: Check expected publication commit
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: test -z "$EXPECTED_SHA" || test "$EXPECTED_SHA" = "$GITHUB_SHA"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install font build dependencies
+        run: python -m pip install fonttools==4.67.0 brotli==1.2.1
+
       - name: Install dependencies
         run: npm ci
 
@@ -72,6 +95,18 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
+      - name: Check expected publication commit
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: test -z "$EXPECTED_SHA" || test "$EXPECTED_SHA" = "$GITHUB_SHA"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install font build dependencies
+        run: python -m pip install fonttools==4.67.0 brotli==1.2.1
+
       - name: Install dependencies
         run: npm ci
 
@@ -84,8 +119,23 @@ jobs:
           PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.PUBLIC_UMAMI_WEBSITE_ID }}
         run: npm run test:i18n-dist
 
+      - name: Install cloud browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Validate baseline interactive previews
+        run: node scripts/motion-automation/browser.mjs --baseline
+
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: baseline-browser-evidence
+          path: .audit/screenshots
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Upload dist artifact
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v6
         with:
           name: dist
@@ -95,7 +145,7 @@ jobs:
   deploy:
     name: Deploy to server
     needs: ci
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     # 15 minutes was not enough for the first 33MB CJK-font dist (Noto
     # woff/woff2) from a GitHub-hosted runner. Run 33486380486 was cancelled

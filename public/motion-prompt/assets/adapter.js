@@ -40,7 +40,18 @@
     }
     element.group = groupForPack[element.pack];
     element.ref = element.pack + '--' + element.slug;
-    element.codeUrl = '/motion-prompt/code/' + element.ref + '.txt';
+    element.codeUrl = element.codeUrl || '/motion-prompt/code/' + element.ref + '.txt';
+    // Display provenance independently of the component-specific prompt contract.
+    var lucian = element.pack === 'web-motion';
+    element.provenance = element.source ? {
+      repo: element.source.repo, url: element.source.url,
+      license: element.license, licenseUrl: element.licenseUrl
+    } : {
+      repo: lucian ? 'Seokwoooo/lucian-uxui-prompt' : 'showheyohtaki/motion-prompt',
+      url: lucian ? 'https://github.com/Seokwoooo/lucian-uxui-prompt/tree/7e339faa1cc5e87496cb7ce556a5b22aadbe76f8' : 'https://github.com/showheyohtaki/motion-prompt/tree/7819d3879eb7d5a1475c11c001bedffb5cab64af',
+      license: lucian ? 'MIT © 2026 Seokwoooo' : 'MIT © 2026 Shohei Ohtaki',
+      licenseUrl: lucian ? '/motion-prompt/lucian/LICENSE.txt' : '/motion-prompt/LICENSE.txt'
+    };
     element.guide = guides[element.id];
     if (element.pack === 'photo' && element.id !== '108') element.appearanceNote = element.id === '097' ? guideUi.backlightingNote : guideUi.photoCharacterNote;
     ['name', 'meaning', 'ask', 'summary', 'spec', 'use'].forEach(function (field) {
@@ -58,6 +69,19 @@
     var labels = promptLabels[lang] || promptLabels.en;
     var base = location.origin + '/motion-prompt/';
     var demo = location.origin + location.pathname + '#' + element.ref;
+    if (element.source) {
+      var cn = lang === 'zh-CN', tw = lang === 'zh-TW';
+      var inspect = cn ? '先检查目标项目的框架、样式、主题和现有组件，再适配此示例。保留交互、键盘操作、减少动态支持及许可证。' : tw ? '先檢查目標專案的框架、樣式、主題和現有元件，再適配此範例。保留互動、鍵盤操作、減少動態支援及授權。' : 'Inspect the target framework, styling, theme and existing components first, then adapt this example. Preserve interaction, keyboard access, reduced motion and licenses.';
+      return [element.ask[lang], '', inspect, '', labels.spec, element.spec[lang].map(function (s) { return '- ' + s; }).join('\n'), '',
+        (cn ? '安装依赖：' : tw ? '安裝依賴：' : 'Install dependencies:'), element.install,
+        (cn ? '示例用法（完整状态逻辑见参考代码）：' : tw ? '範例用法（完整狀態邏輯見參考程式碼）：' : 'Usage (complete state logic in reference files):'), element.usage,
+        '', labels.demo + demo, labels.code + location.origin + element.codeUrl,
+        (cn ? '来源：' : tw ? '來源：' : 'Source: ') + element.source.repo + '\n' + element.source.url,
+        (cn ? '固定版本：' : tw ? '固定版本：' : 'Pinned commit: ') + element.source.upstreamRef,
+        element.attribution + ' · ' + element.license, location.origin + element.licenseUrl,
+        cn ? '演示使用本地预览宿主与样式；集成时使用参考代码内的完整文件，勿把预览 iframe 当作产品组件。' : tw ? '示範使用本地預覽宿主與樣式；整合時使用參考程式碼內的完整檔案，勿把預覽 iframe 當作產品元件。' : 'The demo uses a local preview host and styles. Use the complete reference files for integration; the preview iframe is not the product component.'
+      ].join('\n');
+    }
     if (element.guide) return [element.guide.prompt, '', labels.demo + demo, labels.working + location.origin + element.codeUrl, 'MIT © 2026 Seokwoooo'].join('\n');
     var spec = element.spec[lang] || element.spec.en;
     var lines = [labels.please + element.name[lang] + (lang === 'en' ? '' : ' (' + element.name.en + ')') + ' — Motion Prompt', packTitle];

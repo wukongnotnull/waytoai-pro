@@ -115,7 +115,7 @@ it('filters both libraries and loads only visible DOM previews, with local detai
   expect(w.location.hash).toBe('#web-motion--automation-flow')
   expect(d.title).not.toMatch(/#L?\d+/)
   expect(d.querySelector('#d-prompt').textContent).not.toMatch(/#L?\d+|lucian/i)
-  expect(Array.from(d.querySelectorAll('.foot a')).map(a => a.textContent.replace('↗', '').trim())).toEqual(['motion-prompt', 'lucian-uxui-prompt'])
+  expect(Array.from(d.querySelectorAll('.foot a')).map(a => a.textContent.replace('↗', '').trim())).toEqual(['motion-prompt', 'lucian-uxui-prompt', 'Velora UI', 'Fluid Functionalism', 'Libraries.dev'])
   expect(d.querySelector('#q').placeholder).not.toContain('编号')
   w.location.hash='web-motion--underline-styles'; w.dispatchEvent(new w.HashChangeEvent('hashchange'))
   await new Promise(resolve=>setTimeout(resolve,0))

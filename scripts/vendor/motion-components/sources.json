@@ -1,0 +1,14 @@
+{
+  "velora": {
+    "repo": "ColorlibHQ/velora-ui",
+    "ref": "a07bcc129b45eeed3fc070357a6a74b876d96159"
+  },
+  "fluid": {
+    "repo": "mickadesign/fluid-functionalism",
+    "ref": "200b4534f18ab8ac25c8f623f552a2e6f1284646"
+  },
+  "libraries": {
+    "repo": "Jakubantalik/Libraries.dev",
+    "ref": "bad63221ebafa08d830586aa1721ecbd4ea02fcb"
+  }
+}

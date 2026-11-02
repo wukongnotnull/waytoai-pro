@@ -1,0 +1,10 @@
+{
+  "newRefs": ["velora--animated-beam", "fluid--carousel-dots", "fluid--thinking-indicator", "libraries--thinking-orbs", "libraries--voice-glow"],
+  "report": {"checks": [
+    {"ref":"velora--animated-beam","steps":[{"selector":".connection-reverse","action":"click","expect":{"selector":".connection-reverse","attribute":"aria-pressed","value":"true"}}]},
+    {"ref":"fluid--carousel-dots","steps":[{"selector":"[aria-label='Go to slide 3']","action":"click","expect":{"selector":".dots-slide","textIncludes":"Refine"}}]},
+    {"ref":"fluid--thinking-indicator","steps":[{"selector":".thinking-toggle","action":"click","expect":{"selector":"[role=status]","textIncludes":"Ready to continue"}}]},
+    {"ref":"libraries--thinking-orbs","steps":[{"selector":".orb-options button:nth-child(2)","action":"click","expect":{"selector":".orb-comparison > div:first-child canvas","attribute":"aria-label","value":"Searching…"}}]},
+    {"ref":"libraries--voice-glow","steps":[{"selector":".voice-toggle","action":"click","expect":{"selector":"output","textIncludes":"85%"}}]}
+  ]}
+}
