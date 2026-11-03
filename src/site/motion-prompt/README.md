@@ -118,7 +118,7 @@ Umami 3.3.1 公共 track API 内部会吞掉部分网络错误，完成 Promise 
 
 `text-encoding.js` 为开发服务器的 `/motion-prompt/**/*.txt` 响应声明 `text/plain; charset=utf-8`，覆盖参考代码、原始代码和许可证直链。Astro当前静态preview不加载用户Vite插件，因此构建完成钩子还会幂等地为 `dist/motion-prompt/` 下的 `.txt` 添加UTF-8 BOM，使缺少charset的静态服务器也能正确显示中文、韩文和标点；`public/`源文件及生成模板不变。详情复制使用 `fetch().text()`，会自动去除BOM，复制内容不变。浏览器若仍显示旧缓存，需强制刷新一次。
 
-生产Nginx的现有 `location /` 已在仓库配置中增加 `charset utf-8`，应用步骤见 [部署指南§1.1](../../../docs/deploy.md#11-安装--重装-nginx-配置)；配置尚未部署，本机也未执行Nginx运行验证。专项回归：`npx vitest run src/site/motion-prompt/text-encoding.test.js`，覆盖真实Astro dev/preview、文本内容、重复构建、HEAD/ETag/Range及非文本资源。
+生产Nginx的现有 `location /` 已在仓库配置中增加 `charset utf-8`，应用步骤见 [部署指南§1.1](../../../docs/deploy.md#11-安装--重装-nginx-配置)。用户已授权正常发布，实际安装、运行验证及线上结论见 [issue #84](https://github.com/wukongnotnull/waytoai-pro/issues/84)的追加记录。专项回归：`npx vitest run src/site/motion-prompt/text-encoding.test.js`，覆盖真实Astro dev/preview、文本内容、重复构建、HEAD/ETag/Range及非文本资源。
 
 ## 本地化、字体与详情结构
 

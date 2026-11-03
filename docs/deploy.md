@@ -109,9 +109,9 @@ sudo ufw enable   # 仅在尚未启用时执行
 > 跑完下面这套命令才生效。
 
 2026-11-03：仓库配置在现有 `location /` 中增加 `charset utf-8;`，让参考代码和
-许可证等纯文本响应声明UTF-8，避免浏览器按默认编码显示乱码。此配置尚未应用到
-生产服务器，本机也未执行Nginx运行验证；需获得部署授权后按本节安装、执行
-`nginx -t`并reload，CI发布站点文件不会更新Nginx配置。应用后检查
+许可证等纯文本响应声明UTF-8，避免浏览器按默认编码显示乱码。本次正常发布已获
+用户授权；实际安装与运行验证结果追加到 [issue #84](https://github.com/wukongnotnull/waytoai-pro/issues/84)。
+按本节安装、执行`nginx -t`并reload，CI发布站点文件不会更新Nginx配置。应用后检查
 `/motion-prompt/code/web-motion--underline-styles.txt` 的响应头包含
 `Content-Type: text/plain; charset=utf-8`，并在浏览器核对正文。构建产物中的
 Motion Prompt `.txt` 同时带UTF-8 BOM，供静态preview及其他未声明charset的服务器

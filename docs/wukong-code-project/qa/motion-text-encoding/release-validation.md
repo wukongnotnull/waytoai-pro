@@ -25,6 +25,8 @@ Issue：[GitHub #84](https://github.com/wukongnotnull/waytoai-pro/issues/84)。
 此 worktree 位于仓库外，因此 `npm test` 没有误扫嵌套 worktree，无需额外 exclude。
 `public/` 没有未提交生成差异；没有升级依赖或修改模板。
 现有 npm audit 报告与 Sass/Node 弃用提示保留在日志中，不作为本次编码修复的新增问题处理。
+源代码与文档差异的空白检查通过；`.txt` 验收日志保留工具原始输出中的尾随空白和末尾空行，
+没有为通过格式检查改写原始运行证据。
 
 ## 生产配置准备与门禁
 
