@@ -65,3 +65,6 @@ body[data-sample=light-rays] .static-rays{background:conic-gradient(from 150deg 
 .field-xy-pad__pad[data-fallback=true] canvas,html[data-static=true] .field-xy-pad__pad canvas{display:none}
 .field-xy-pad__pad[data-fallback=true] .field-xy-pad__static-puck,html[data-static=true] .field-xy-pad__static-puck{display:block}
 @media(prefers-reduced-motion:reduce){.field-xy-pad__pad canvas{display:none}.field-xy-pad__static-puck{display:block}}
+/* A valid domain confirmation is a final state, not a motion-only reveal. */
+html[data-static=true] .field-domain__ok path{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){html .field-domain__ok path{stroke-dashoffset:0}}
