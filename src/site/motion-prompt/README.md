@@ -110,6 +110,26 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 5. 新增或修改导出模板按AGENTS要求实际还原、安装并构建参考工程；使用`node scripts/motion-automation/rebuild-reference.mjs <refs...>`，不能以已有文本测试通过替代实际安装构建。记录代表项及特殊依赖覆盖情况。
 6. 检查完整变更/暂存区，包含新增文件；区分本站代码格式问题与保留上游文本中的空白。同步spec、验证记录和对应issue，按授权提交交付。
 
+### 浏览器验证范围与执行提速
+
+生产构建完成后，以本次开始时记录的Git基线生成范围计划（示例基线为`origin/main`）：
+
+```sh
+node scripts/motion-automation/validation-plan.mjs --base origin/main --output .audit/validation-plan.json
+MOTION_VALIDATION_PLAN=.audit/validation-plan.json node scripts/motion-automation/daily.mjs --local
+MOTION_VALIDATION_PLAN=.audit/validation-plan.json MOTION_LIVE_BASE=http://127.0.0.1:4338 node scripts/motion-automation/live.mjs
+```
+
+最后一条需要预先在4338启动当前构建的preview服务；线上验收将`MOTION_LIVE_BASE`设为`https://waytoai.cn`并使用单独输出目录。计划绑定生成时的相关输入，后续改了源码、目录或依赖须重新生成，不能沿用过期范围。静态契约、项目测试、构建、三语和字体检查始终全量执行，不受计划裁剪。
+
+- 新增/修改条目完整浏览器验收，pack适配扩大到对应来源；共享渲染、分类、复制、署名、生成模板、依赖、验证执行器等变化扩大到全外部集合。仅文档改动仍保留各来源旧代表；旧Canvas/Lucian专项和减少动态专项继续保留。查看计划的原因与refs，确认新增项没有遗漏；新来源仍须补自己的交互和视觉终态检查，不能因通用预览通过就宣称完整验收。
+- `daily.mjs`默认仍是20项×三语×1280/390×正常/初始减少动态/切换减少动态的360组合；同语言/尺寸/模式内复用图库上下文和缓存，每项确认新隔离iframe、条目标识、ready及初始motion状态，失败后重建上下文。默认`MOTION_DAILY_WORKERS=2`，允许1–3；`--cold`或`MOTION_DAILY_NAVIGATION=cold`保留逐项冷启动对照。无计划保持历史全量默认；`MOTION_DAILY_REFS`（slug或ref）和`MOTION_LIVE_REFS`（ref）用于定向复跑，不能与计划选择冲突或把局部结果当完整矩阵。
+- `live.mjs`始终单路执行原生剪贴板写入。不要同时启动其他复制验收进程；非剪贴板检查最多2–3路。导航有界超时，先区分加载问题与产品断言失败；保留失败原始证据，再定向复跑，避免一个超时导致无变化全矩阵重跑。
+- 发布前断言真实结果节点的尺寸、裁切、透明度、实际SVG描边/遮罩等终态；DOM存在、输入值变化或容器可见不能代替效果正确。D004实际描边、旧三项减少动态、角度渐变与遮罩显隐回归均须在本地及适用CI检查通过后再发布。
+- JSON结果记录预期和实际组合数、每项/总墙钟耗时、上下文数、策略及并发。分别记录搜索/适配、本地验证、PR/main等待、线上验收和失败重试的开始/结束时间，不把并行子任务时长相加。CI仍保留PR/main门禁，本次优化不豁免任何保护规则。
+
+已有通过证据仅在源码/生成产物、模板、依赖及锁文件、检查版本和构建环境指纹均相同、适用范围明确且原始日志可查时复用；输入变化后重新检查受影响范围。新建或修改模板、特殊依赖及独立构建路径仍须从导出文件在临时目录实际安装构建。本文规定证据复用条件，不代表已实现跨环境缓存或自动豁免CI。当前实现与实测结果见[提速spec](../../../docs/wukong-code-project/specs/2026-11-03-1035-motion-validation-performance-design.md)及[验证记录](../../../docs/wukong-code-project/plans/2026-11-03-1035-motion-validation-performance.md)。
+
 ## 已知实现缺口与后续待办
 
 以下缺口尚未实现；已完成的输入锁定与Git对象导入校验见前文。长期规则的要求不等于当前全部已有的能力。
