@@ -1,0 +1,26 @@
+[
+  {
+    "name": "gallery-desktop-light",
+    "passed": true
+  },
+  {
+    "name": "gallery-phone-dark",
+    "passed": true
+  },
+  {
+    "name": "card-desktop-light",
+    "passed": true
+  },
+  {
+    "name": "card-phone-light",
+    "passed": true
+  },
+  {
+    "name": "detail-phone-en-error-keyboard",
+    "passed": true
+  },
+  {
+    "name": "scene-desktop-dark",
+    "passed": true
+  }
+]
