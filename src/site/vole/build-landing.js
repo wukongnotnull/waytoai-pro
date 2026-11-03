@@ -1,3 +1,4 @@
+import { renderLoadingPlaceholder } from '../loading-state.js'
 import { escapeAttr, escapeHtml } from '../../components/html.js'
 import { TRACK_EVENT, umamiEventAttr } from '../../components/umami-event.js'
 import { getVoleMessages } from '../../i18n/get-vole-messages.js'
@@ -145,11 +146,13 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
         </div>
         <aside class="col-12 vl-hero-shots" aria-label="${escapeAttr(t.heroH1)}" data-hero-carousel>
           <div class="vl-hero-track">
-            <figure class="is-active" data-hero-slide>
-              <img src="${escapeAttr(t.heroShots.cli.src)}" alt="${escapeAttr(t.heroShots.cli.alt)}" width="1024" height="768" fetchpriority="high" decoding="async">
+            <figure class="is-active loading-image" data-hero-slide data-loading-image-host data-loading-state="pending">
+              <img src="${escapeAttr(t.heroShots.cli.src)}" alt="${escapeAttr(t.heroShots.cli.alt)}" width="1024" height="768" fetchpriority="high" decoding="async" data-loading-image>
+              ${renderLoadingPlaceholder(locale)}
             </figure>
-            <figure data-hero-slide>
-              <img src="${escapeAttr(t.heroShots.app.src)}" alt="${escapeAttr(t.heroShots.app.alt)}" width="1024" height="768" fetchpriority="low" decoding="async">
+            <figure class="loading-image" data-hero-slide data-loading-image-host data-loading-state="pending">
+              <img src="${escapeAttr(t.heroShots.app.src)}" alt="${escapeAttr(t.heroShots.app.alt)}" width="1024" height="768" fetchpriority="low" decoding="async" data-loading-image>
+              ${renderLoadingPlaceholder(locale)}
             </figure>
           </div>
           <div class="vl-hero-dots" role="tablist" aria-label="${escapeAttr(t.heroShots.switcher)}">
@@ -255,7 +258,10 @@ export function renderVoleBody(locale = DEFAULT_LOCALE) {
           </div>
         </div>
         <figure class="col-12 col-lg-8 vl-app-shot">
-          <img src="${escapeAttr(t.app.screenshot.src)}" alt="${escapeAttr(t.app.screenshot.alt)}" width="1576" height="1160" loading="lazy">
+          <div class="loading-image" data-loading-image-host data-loading-state="pending" style="aspect-ratio:1576/1160">
+          <img src="${escapeAttr(t.app.screenshot.src)}" alt="${escapeAttr(t.app.screenshot.alt)}" width="1576" height="1160" loading="lazy" data-loading-image>
+          ${renderLoadingPlaceholder(locale)}
+          </div>
           <figcaption>${escapeHtml(t.app.screenshot.caption)}</figcaption>
         </figure>
         </div>

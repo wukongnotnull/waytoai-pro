@@ -169,6 +169,7 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
     ${renderSectionShell({ id: 'contact', innerHtml: contactInner })}
     ${renderQrModal({
       id: 'qywxModal',
+      locale,
       title: common.footer.qywxModalTitle,
       body: common.footer.qywxModalBody,
       imageSrc: '/image/qywx.webp',
@@ -176,6 +177,7 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
       close: common.footer.close,
     })}
     ${renderFooter({
+      locale,
       icpHtml,
       socialLinks,
       modal: {

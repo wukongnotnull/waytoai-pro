@@ -26,7 +26,7 @@ for (const [locale, controls] of Object.entries({ 'zh-CN': '控制面板', 'zh-T
       for (const lang of ['zh-CN', 'zh-TW', 'en']) expect(html).toContain(`href="${localePath(lang, '/block-hoops/')}"`)
       expect(html).not.toMatch(/cdn\.jsdelivr|fonts\.googleapis|<iframe/)
       expect(doc.querySelector('noscript')).not.toBeNull()
-      expect(doc.querySelector('.scene-loading')).not.toBeNull()
+      expect(doc.querySelector('[data-scene-loading-host] > [data-loading-feedback]')).not.toBeNull()
     })
     it('offers a homepage artwork entry', () => {
       expect(getHomeMessages(locale).home.products.spotlights.find(p => p.path === '/block-hoops/')?.title).toBe('Block Hoops')

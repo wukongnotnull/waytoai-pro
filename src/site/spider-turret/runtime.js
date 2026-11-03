@@ -1,11 +1,12 @@
-import { showFailure } from './failure.js'
+import { disposeSceneResources } from '../scene-loading.js'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { translateSpiderText } from './messages.js'
 import { readAudioPreference } from './preferences.js'
 
 
-export function initializeSpiderTurret(root) {
+export function initializeSpiderTurret(root, lifecycle) {
+  const { signal } = lifecycle;
   const tr = (text) => translateSpiderText(root.dataset.locale, text);
   const $ = (s) => root.querySelector(s);
   const $$ = (s) => [...root.querySelectorAll(s)];
@@ -32,14 +33,15 @@ export function initializeSpiderTurret(root) {
 
   /* ---------------- renderer ---------------- */
   const stage = $('#stage');
-  root.querySelector('.scene-loading')?.remove();
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   } catch (err) {
-    showFailure(root, 'WebGL is unavailable. Try a browser with hardware acceleration.');
+    lifecycle.fail(tr('WebGL is unavailable. Try a browser with hardware acceleration.'));
     return;
   }
+  let scene;
+  lifecycle.cleanup(() => { disposeSceneResources(renderer, scene); renderer.domElement.remove(); });
   renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia('(max-width: 768px)').matches ? 1.25 : 1.75));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -52,14 +54,15 @@ export function initializeSpiderTurret(root) {
   renderer.domElement.setAttribute('aria-hidden', 'true');
   renderer.domElement.addEventListener('webglcontextlost', (event) => {
     event.preventDefault(); contextLost = true; cancelAnimationFrame(raf);
-    showFailure(root, 'The 3D context was lost. Reload the page to try again.');
-  });
+    lifecycle.fail(tr('The 3D context was lost. Retry the scene.'));
+  }, { signal });
 
-  const scene = new THREE.Scene();
+  scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
   camera.position.set(...VIEWS.studio);
 
   const controls = new OrbitControls(camera, renderer.domElement);
+  lifecycle.cleanup(() => controls.dispose());
   controls.target.copy(TARGET);
   controls.enableDamping = true;
   controls.enablePan = false;
@@ -71,13 +74,16 @@ export function initializeSpiderTurret(root) {
 
   // Soft studio environment for the metal reflections
   const pmrem = new THREE.PMREMGenerator(renderer);
+  lifecycle.cleanup(() => pmrem.dispose());
   const envScene = new THREE.Scene();
   envScene.add(new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), new THREE.MeshBasicMaterial({ color: 0x6f675e, side: THREE.BackSide })));
   [[0, 9, 0, 14, 0xffffff], [-9, 3, 4, 6, 0xfff1e0], [9, 2, -3, 5, 0xd8e4ff]].forEach(([x, y, z, s, c]) => {
     const p = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
     p.position.set(x, y, z); p.lookAt(0, 0, 0); envScene.add(p);
   });
-  scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+  const environment = pmrem.fromScene(envScene, 0.04);
+  scene.environment = environment.texture;
+  lifecycle.cleanup(() => { environment.dispose(); disposeSceneResources(null, envScene); });
 
   scene.add(new THREE.HemisphereLight(0xfff4e6, 0x3a3530, 0.55));
   const key = new THREE.DirectionalLight(0xfff2e2, 2.0);
@@ -438,7 +444,7 @@ export function initializeSpiderTurret(root) {
 
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) ctx.suspend(); else if (pref.sfx || pref.music) ctx.resume();
-      });
+      }, { signal });
       return true;
     }
 
@@ -522,13 +528,16 @@ export function initializeSpiderTurret(root) {
     function fadeBus(bus, on, level) { bus.gain.setTargetAtTime(on ? level : 0, ctx.currentTime, 0.15); }
 
     async function wake() {
+      if (signal.aborted) return false;
       if (!init()) return false;
       if (ctx.state !== 'running') { try { await ctx.resume(); } catch (err) { return false; } }
+      if (signal.aborted) return false;
       if (pref.music) startMusic();
       return true;
     }
 
     return {
+      dispose() { stopMusic(); if (ctx) ctx.close().catch(() => {}); },
       supported: !!AC,
       pref,
       // A gesture may resume only audio enabled during this visit.
@@ -601,6 +610,7 @@ export function initializeSpiderTurret(root) {
     };
   }
   const sfx = createAudio();
+  lifecycle.cleanup(() => sfx.dispose());
 
   /* ---------------- state ---------------- */
   const st = {
@@ -932,12 +942,12 @@ export function initializeSpiderTurret(root) {
     });
   });
   const unlock = () => { sfx.unlock(); root.removeEventListener('pointerdown', unlock, true); root.removeEventListener('keydown', unlock, true); };
-  root.addEventListener('pointerdown', unlock, true);
-  root.addEventListener('keydown', unlock, true);
+  root.addEventListener('pointerdown', unlock, { capture: true, signal });
+  root.addEventListener('keydown', unlock, { capture: true, signal });
   root.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (b && b !== fireBtn) sfx.ui();
-  });
+  }, { signal });
 
   /* ---------------- loop ---------------- */
   function resize() {
@@ -949,7 +959,9 @@ export function initializeSpiderTurret(root) {
     camera.fov = w / h < 1 ? 40 + (1 - w / h) * 16 : w / h >= 1.6 ? 32 : 40;
     camera.updateProjectionMatrix();
   }
-  new ResizeObserver(resize).observe(stage);
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(stage);
+  lifecycle.cleanup(() => resizeObserver.disconnect());
   resize();
 
   function step(dt) {
@@ -963,7 +975,6 @@ export function initializeSpiderTurret(root) {
   }
 
   step(1 / 60);
-  root.dataset.ready = 'true';
 
   // power-on: the unit rises from its crouch while the camera sweeps in from wide
   if (!reduceMotion) {
@@ -972,15 +983,17 @@ export function initializeSpiderTurret(root) {
     setPressed('[data-gait]', (x) => x.dataset.gait === 'sit');
     camera.position.set(9, 5.2, 11);
     goView('studio', 2.6);
-    setTimeout(() => {
+    const powerTimer = setTimeout(() => {
       if (st.gait !== 'sit') return;
       st.gait = 'stand'; st.pitchT = 0;
       setPressed('[data-gait]', (x) => x.dataset.gait === 'stand');
     }, 1100);
+    lifecycle.cleanup(() => clearTimeout(powerTimer));
   }
 
   const heatEl = $('#heat');
-  let last = performance.now(), raf = 0, inView = true;
+  let last = performance.now(), raf = 0, inView = true, painted = false;
+  lifecycle.cleanup(() => cancelAnimationFrame(raf));
   let sampleStart = last, sampleFrames = 0, performanceChecked = false;
   function resume() {
     cancelAnimationFrame(raf);
@@ -989,11 +1002,13 @@ export function initializeSpiderTurret(root) {
       last = performance.now(); sampleStart = last; sampleFrames = 0; raf = requestAnimationFrame(frame);
     }
   }
-  document.addEventListener('visibilitychange', resume);
-  window.addEventListener('blur', release);
-  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; resume(); }).observe(stage);
+  document.addEventListener('visibilitychange', resume, { signal });
+  window.addEventListener('blur', release, { signal });
+  const visibilityObserver = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; resume(); });
+  visibilityObserver.observe(stage);
+  lifecycle.cleanup(() => visibilityObserver.disconnect());
   function frame(t) {
-    if (document.hidden || !inView || contextLost) return;
+    if (signal.aborted || document.hidden || !inView || contextLost) return;
     sampleFrames++;
     if (!performanceChecked && t - sampleStart > 5000) {
       performanceChecked = true;
@@ -1015,11 +1030,12 @@ export function initializeSpiderTurret(root) {
       const saved = camera.position.clone();
       camera.position.x += (Math.random() - 0.5) * shake;
       camera.position.y += (Math.random() - 0.5) * shake;
-      renderer.render(scene, camera);
+      try { renderer.render(scene, camera); } catch { lifecycle.fail(); return; }
       camera.position.copy(saved);
     } else {
-      renderer.render(scene, camera);
+      try { renderer.render(scene, camera); } catch { lifecycle.fail(); return; }
     }
+    if (!painted) { painted = true; lifecycle.ready(); }
     heatEl.style.opacity = shooting ? (0.35 + Math.random() * 0.25 + Math.min(0.3, (st.temp - 60) / 900)).toFixed(2) : '0';
     updateHud(shooting);
     sfx.update(shooting ? 1 : st.gait === 'sprint' ? 0.75 : st.gait === 'walk' || st.gait === 'turn' ? 0.5 : 0.28);

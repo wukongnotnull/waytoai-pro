@@ -1,0 +1,252 @@
+{
+  "baseline": "3f8e9259ef653771cafcc23a11daec550b30716c",
+  "implementation": "ea3ddbe052feec266b5c05e50f57f0efb5a231f7",
+  "startedAt": "2026-11-03T10:22:52.438Z",
+  "checkedAt": "2026-11-03T10:22:53.660Z",
+  "base": "http://127.0.0.1:49474",
+  "lastModified": "Tue, 27 Oct 2026 10:22:52 GMT",
+  "cacheModel": "One origin and browser context; JavaScript has Last-Modified seven days ago and no Cache-Control, matching production heuristic caching. HTML revalidates. No request routing or cache disabling.",
+  "resources": [
+    {
+      "path": "/motion-prompt/assets/site.js",
+      "changed": true,
+      "baselineSha256": "868d7cf093c4aa1332a05638654b5559e09e5d8f530825d686e609acef2a65cc",
+      "currentSha256": "efac48bbf38efa3f20dcba936410248c27c45ed3aae3a7035c51a8048d44e956"
+    },
+    {
+      "path": "/motion-prompt/assets/lucian.js",
+      "changed": true,
+      "baselineSha256": "37d0a529551b36562dc6f1c881a041c10a1837f5a53111c659e5b8688e794ed9",
+      "currentSha256": "06eb40fec13afc093fa264f4d09acd64292faad8b8d41989ea7a744a1eed57b8"
+    },
+    {
+      "path": "/motion-prompt/lucian/clock.js",
+      "changed": true,
+      "baselineSha256": "42db490945dbaac6f7fa923b71a9b5d36df4f1b2d1d5deb59d2fa7ee632c960e",
+      "currentSha256": "1aff175f0185c78a6239a949271591ff741414b73f098c0b92086ead53f54970"
+    },
+    {
+      "path": "/motion-prompt/lucian/frame.js",
+      "changed": true,
+      "baselineSha256": "9dee4eaa6d4db3c54f55fb61f3dfa0bfed4d07b855e02b109ecfe2c50fbd6d4a",
+      "currentSha256": "1656e206262aef71ff70d3df4614c92d2af4ec5dccf72927afb787b1554e75e3"
+    },
+    {
+      "path": "/motion-prompt/components/frame.js",
+      "changed": false,
+      "baselineSha256": "8ea47e0c06cbb7f0fba428ddd205387221f8723f0cc441b0e63153cfe268c236",
+      "currentSha256": "8ea47e0c06cbb7f0fba428ddd205387221f8723f0cc441b0e63153cfe268c236"
+    }
+  ],
+  "command": "CACHE_UPGRADE_OUTPUT=.audit/loading-release/cache-upgrade/green node scripts/loading-automation/cache-upgrade.mjs",
+  "status": "passed",
+  "expectedCases": 8,
+  "actualCases": 8,
+  "failed": 0,
+  "requests": [
+    {
+      "phase": "warm",
+      "url": "/__cache-upgrade/warm",
+      "pathname": "/__cache-upgrade/warm",
+      "sha256": "a8bddaa9b883f073618a82afa5f8580d474d49eef9481fff767ba5fbe4239c0f",
+      "cacheControl": "no-cache"
+    },
+    {
+      "phase": "warm",
+      "url": "/motion-prompt/assets/site.js",
+      "pathname": "/motion-prompt/assets/site.js",
+      "sha256": "868d7cf093c4aa1332a05638654b5559e09e5d8f530825d686e609acef2a65cc",
+      "cacheControl": null
+    },
+    {
+      "phase": "warm",
+      "url": "/motion-prompt/assets/lucian.js",
+      "pathname": "/motion-prompt/assets/lucian.js",
+      "sha256": "37d0a529551b36562dc6f1c881a041c10a1837f5a53111c659e5b8688e794ed9",
+      "cacheControl": null
+    },
+    {
+      "phase": "warm",
+      "url": "/motion-prompt/components/frame.js",
+      "pathname": "/motion-prompt/components/frame.js",
+      "sha256": "8ea47e0c06cbb7f0fba428ddd205387221f8723f0cc441b0e63153cfe268c236",
+      "cacheControl": null
+    },
+    {
+      "phase": "warm",
+      "url": "/motion-prompt/lucian/clock.js",
+      "pathname": "/motion-prompt/lucian/clock.js",
+      "sha256": "42db490945dbaac6f7fa923b71a9b5d36df4f1b2d1d5deb59d2fa7ee632c960e",
+      "cacheControl": null
+    },
+    {
+      "phase": "warm",
+      "url": "/motion-prompt/lucian/frame.js",
+      "pathname": "/motion-prompt/lucian/frame.js",
+      "sha256": "9dee4eaa6d4db3c54f55fb61f3dfa0bfed4d07b855e02b109ecfe2c50fbd6d4a",
+      "cacheControl": null
+    },
+    {
+      "phase": "upgrade",
+      "url": "/motion-prompt/assets/lucian.js?v=06eb40fec13a",
+      "pathname": "/motion-prompt/assets/lucian.js",
+      "sha256": "06eb40fec13afc093fa264f4d09acd64292faad8b8d41989ea7a744a1eed57b8",
+      "cacheControl": null
+    },
+    {
+      "phase": "upgrade",
+      "url": "/motion-prompt/assets/site.js?v=efac48bbf38e",
+      "pathname": "/motion-prompt/assets/site.js",
+      "sha256": "efac48bbf38efa3f20dcba936410248c27c45ed3aae3a7035c51a8048d44e956",
+      "cacheControl": null
+    },
+    {
+      "phase": "upgrade",
+      "url": "/motion-prompt/lucian/clock.js?v=1aff175f0185",
+      "pathname": "/motion-prompt/lucian/clock.js",
+      "sha256": "1aff175f0185c78a6239a949271591ff741414b73f098c0b92086ead53f54970",
+      "cacheControl": null
+    },
+    {
+      "phase": "upgrade",
+      "url": "/motion-prompt/components/frame.js?v=8ea47e0c06cb",
+      "pathname": "/motion-prompt/components/frame.js",
+      "sha256": "8ea47e0c06cbb7f0fba428ddd205387221f8723f0cc441b0e63153cfe268c236",
+      "cacheControl": null
+    },
+    {
+      "phase": "upgrade",
+      "url": "/motion-prompt/lucian/frame.js?v=1656e206262a",
+      "pathname": "/motion-prompt/lucian/frame.js",
+      "sha256": "1656e206262aef71ff70d3df4614c92d2af4ec5dccf72927afb787b1554e75e3",
+      "cacheControl": null
+    },
+    {
+      "phase": "compatibility",
+      "url": "/motion-prompt/assets/site.js",
+      "pathname": "/motion-prompt/assets/site.js",
+      "sha256": "efac48bbf38efa3f20dcba936410248c27c45ed3aae3a7035c51a8048d44e956",
+      "cacheControl": null
+    },
+    {
+      "phase": "compatibility",
+      "url": "/motion-prompt/assets/lucian.js",
+      "pathname": "/motion-prompt/assets/lucian.js",
+      "sha256": "06eb40fec13afc093fa264f4d09acd64292faad8b8d41989ea7a744a1eed57b8",
+      "cacheControl": null
+    },
+    {
+      "phase": "compatibility",
+      "url": "/motion-prompt/lucian/clock.js",
+      "pathname": "/motion-prompt/lucian/clock.js",
+      "sha256": "1aff175f0185c78a6239a949271591ff741414b73f098c0b92086ead53f54970",
+      "cacheControl": null
+    },
+    {
+      "phase": "compatibility",
+      "url": "/motion-prompt/lucian/frame.js",
+      "pathname": "/motion-prompt/lucian/frame.js",
+      "sha256": "1656e206262aef71ff70d3df4614c92d2af4ec5dccf72927afb787b1554e75e3",
+      "cacheControl": null
+    },
+    {
+      "phase": "compatibility",
+      "url": "/motion-prompt/components/frame.js",
+      "pathname": "/motion-prompt/components/frame.js",
+      "sha256": "8ea47e0c06cbb7f0fba428ddd205387221f8723f0cc441b0e63153cfe268c236",
+      "cacheControl": null
+    }
+  ],
+  "observations": [
+    {
+      "ref": "fluid--dropdown",
+      "iframe": "/motion-prompt/components/previews/fluid--dropdown.html?interactive=1",
+      "status": "ready",
+      "scripts": [
+        "http://127.0.0.1:49474/motion-prompt/lucian/clock.js?v=1aff175f0185",
+        "http://127.0.0.1:49474/motion-prompt/components/fluid.js",
+        "http://127.0.0.1:49474/motion-prompt/components/frame.js?v=8ea47e0c06cb"
+      ],
+      "roots": [
+        {
+          "width": 680,
+          "height": 383
+        }
+      ],
+      "styles": [
+        {
+          "href": "http://127.0.0.1:49474/motion-prompt/components/preview.css",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "ref": "web-motion--automation-flow",
+      "iframe": "/motion-prompt/lucian/previews/201.html",
+      "status": "ready",
+      "scripts": [
+        "http://127.0.0.1:49474/motion-prompt/lucian/clock.js?v=1aff175f0185",
+        "http://127.0.0.1:49474/motion-prompt/lucian/frame.js?v=1656e206262a"
+      ],
+      "roots": [
+        {
+          "width": 314.0579833984375,
+          "height": 314.0579833984375
+        }
+      ],
+      "styles": [
+        {
+          "href": "http://127.0.0.1:49474/motion-prompt/lucian/tokens.css",
+          "loaded": true
+        },
+        {
+          "href": "http://127.0.0.1:49474/motion-prompt/lucian/frame.css",
+          "loaded": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "results": [
+    {
+      "name": "warm-all-baseline-bridge-assets",
+      "status": "passed",
+      "durationMs": 168
+    },
+    {
+      "name": "gallery-ready-after-cached-baseline",
+      "status": "passed",
+      "durationMs": 134
+    },
+    {
+      "name": "component-frame-uses-fresh-render-bridge",
+      "status": "passed",
+      "durationMs": 74
+    },
+    {
+      "name": "lucian-frame-uses-fresh-player-and-clock",
+      "status": "passed",
+      "durationMs": 105
+    },
+    {
+      "name": "baseline-cache-was-reused-not-disabled",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "content-version-remains-cacheable-on-next-page",
+      "status": "passed",
+      "durationMs": 144
+    },
+    {
+      "name": "legacy-unversioned-URLs-remain-available",
+      "status": "passed",
+      "durationMs": 15
+    },
+    {
+      "name": "no-uncaught-upgrade-errors",
+      "status": "passed",
+      "durationMs": 1
+    }
+  ]
+}

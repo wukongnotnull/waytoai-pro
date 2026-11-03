@@ -123,13 +123,14 @@ export function createPanel(actions) {
   bindSegment($('#matchups'), (id) => actions.onMatchup(id));
   $('#btn-swap').addEventListener('click', actions.onSwapTeams);
 
+  actions.signal?.addEventListener('abort', () => clearTimeout(closeTimer), { once: true });
   document.addEventListener('keydown', (e) => {
     const typing = e.target.closest?.('input, button, [role="radio"], [role="tab"]');
     if (e.key === 'Escape' && isOpen()) close();
     else if (e.key === ' ' && !typing) { e.preventDefault(); actions.onPause(); }
     else if (e.key === '.' && !typing) actions.onStep();
     else if ((e.key === 'm' || e.key === 'M') && !typing) toggleSound();
-  });
+  }, { signal: actions.signal });
 
   /** Sync every control with the current prefs and playback status. */
   function render(prefs, { paused, rules, nextRules, lang }) {

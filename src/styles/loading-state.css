@@ -1,0 +1,21 @@
+/* Critical local loading feedback; no motion, fonts or external resources required. */
+.has-loading-state{position:relative}
+.loading-feedback{box-sizing:border-box;position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;padding:1rem;border-radius:inherit;background:var(--surface,#f5f2ed);color:var(--text,#262624);font:400 .875rem/1.5 system-ui,sans-serif;text-align:center;pointer-events:none;visibility:hidden;animation:loading-reveal 0s .2s forwards}
+[data-loading-visible="false"]>.loading-feedback{visibility:hidden;animation:none}
+[data-loading-visible="true"]>.loading-feedback{visibility:visible;animation:none}
+.loading-feedback [hidden]{display:none!important}
+.loading-skeleton{position:absolute;inset:1rem;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}
+.loading-skeleton-block{display:block;width:100%;height:100%;min-height:2rem;border-radius:.375rem;background:var(--surface-hover,#e8e5df);opacity:.7}
+.loading-message,.loading-retry{position:relative;z-index:1;margin:0}
+[data-loading-state="pending"]>.loading-feedback .loading-message{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[data-loading-state="slow"]>.loading-feedback .loading-skeleton,[data-loading-state="error"]>.loading-feedback .loading-skeleton{display:none}
+.loading-retry{pointer-events:auto;appearance:none;min-height:2.5rem;padding:.375rem 1rem;border:1px solid currentColor;border-radius:999px;background:var(--surface,#f5f2ed);color:inherit;font:inherit;cursor:pointer}
+.loading-retry:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.loading-feedback--cards{position:relative;inset:auto;min-height:28rem;padding:26px 0 34px}
+.loading-feedback--cards .loading-skeleton{position:relative;inset:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(296px,1fr));gap:28px 20px;width:100%}
+.loading-feedback--cards .loading-skeleton-block{height:auto;aspect-ratio:16/11}
+.loading-image{display:block;position:relative}
+[data-loading-image-host]{position:relative;overflow:hidden}
+[data-loading-image-host]>.loading-feedback{border-radius:inherit}
+@media(max-width:720px){.loading-feedback--cards .loading-skeleton{grid-template-columns:minmax(0,1fr)}}
+@keyframes loading-reveal{to{visibility:visible}}

@@ -1,3 +1,4 @@
+import { disposeSceneResources } from '../scene-loading.js';
 // Block Hoops entry point: builds the diorama, runs the sim at a fixed step, renders,
 // and connects the control panel to the sim, camera and visuals.
 import { createSim, stepSim, restartSim, setTuning, setNextRules } from './sim/sim.js';
@@ -17,6 +18,7 @@ import { createPanel } from './ui/panel.js';
 import { sanitizePrefs } from './ui/preferences.js';
 import { loadJSON, saveJSON } from './ui/storage.js';
 import { artworkLang } from './locale.js';
+import { translate } from './i18n/strings.js';
 import { applyStaticText } from './ui/i18n-dom.js';
 import { createCueState, planCues } from './audio/cues.js';
 import { createSfx } from './audio/sfx.js';
@@ -30,22 +32,25 @@ const DRIBBLE_RATE = 8.5;
 const MIN_FRAME_MS = 1000 / 60 - 2;
 const WINS_KEY = 'corner-court:wins';
 const PREFS_KEY = 'corner-court:prefs';
-const root = document.querySelector('.blockhoops-experience');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function loadWins() {
   const saved = loadJSON(WINS_KEY, null);
   return Array.isArray(saved) && saved.length === 2 && saved.every((n) => Number.isInteger(n) && n >= 0) ? saved : [0, 0];
 }
 
-async function start() {
+export function initializeBlockhoops(root, lifecycle) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const { signal } = lifecycle;
   let stage;
   try {
     stage = createStage(document.getElementById('stage'));
   } catch (err) {
-    document.getElementById('webgl-error').hidden = false;
-    throw err;
+    lifecycle.fail(translate(artworkLang(root.dataset.locale), 'fallback.webgl'));
+    return;
   }
+
+  lifecycle.cleanup(() => disposeSceneResources(stage.renderer, stage.scene, stage.controls));
+  stage.renderer.domElement.addEventListener('webglcontextlost', event => { event.preventDefault(); lifecycle.fail(translate(artworkLang(root.dataset.locale), 'fallback.contextLost')); }, { signal });
 
   const block = buildBlock();
   stage.scene.add(block.group);
@@ -66,9 +71,10 @@ async function start() {
   let viewDirty = true;
   let lastSeq = 0;
   const sfx = createSfx();
+  lifecycle.cleanup(() => sfx.dispose());
   let cueState = createCueState();
   // A stored "sound on" still needs a fresh click before the browser will play anything.
-  if (prefs.sound) window.addEventListener('pointerdown', () => sfx.unlock(), { once: true });
+  if (prefs.sound) window.addEventListener('pointerdown', () => sfx.unlock(), { once: true, signal });
   const reframe = () => { stage = frameBlock(stage, root.clientWidth, root.clientHeight, prefs.view); };
 
   const applyVisuals = () => {
@@ -113,6 +119,7 @@ async function start() {
   };
 
   panel = createPanel({
+    signal,
     onPause: () => { paused = !paused; viewDirty = true; refresh(); },
     onStep: () => {
       if (!paused) return;
@@ -140,17 +147,22 @@ async function start() {
     onRefresh: () => refresh(),
   });
 
-  new ResizeObserver(reframe).observe(root);
+  const resizeObserver = new ResizeObserver(reframe);
+  resizeObserver.observe(root);
+  lifecycle.cleanup(() => resizeObserver.disconnect());
   reframe();
   applyVisuals();
   refresh();
 
   let acc = 0;
   let last = performance.now();
-  window.addEventListener('resize', () => { viewDirty = true; });
+  window.addEventListener('resize', () => { viewDirty = true; }, { signal });
   stage.controls.addEventListener('change', () => { viewDirty = true; });
+  let raf = 0, painted = false;
+  lifecycle.cleanup(() => cancelAnimationFrame(raf));
   const frame = (now) => {
-    requestAnimationFrame(frame);
+    if (signal.aborted) return;
+    raf = requestAnimationFrame(frame);
     if (now - last < MIN_FRAME_MS) return;
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
@@ -192,12 +204,15 @@ async function start() {
     // While paused nothing moves, so only redraw when the camera or settings change.
     if (paused && !viewDirty) return;
     viewDirty = false;
-    stage.renderer.render(stage.scene, stage.camera);
+    try {
+      stage.renderer.render(stage.scene, stage.camera);
+      if (!painted) { painted = true; lifecycle.ready(); }
+    } catch { lifecycle.fail(); }
   };
-  root.querySelector('.scene-loading').hidden = true;
-  requestAnimationFrame(frame);
+  raf = requestAnimationFrame(frame);
 
   // Hook for debugging and automated checks: inspect the sim or fast-forward it headlessly.
+  lifecycle.cleanup(() => { delete window.__cornerCourt; });
   window.__cornerCourt = {
     get sim() { return sim; },
     get stage() { return stage; },
@@ -210,8 +225,3 @@ async function start() {
     },
   };
 }
-
-start().catch(() => {
-  root.querySelector('.scene-loading').hidden = true;
-  root.querySelector('#webgl-error').hidden = false;
-});

@@ -1,3 +1,4 @@
+import { renderLoadingPlaceholder } from '../site/loading-state.js'
 import { escapeAttr, escapeHtml } from './html.js'
 
 export function renderQrModal({
@@ -7,6 +8,7 @@ export function renderQrModal({
   imageSrc,
   qrAlt,
   close = '关闭',
+  locale = 'zh-CN',
   imageWidth = 144,
   imageHeight = 144,
 }) {
@@ -20,7 +22,10 @@ export function renderQrModal({
                 </div>
                 <div class="modal-body">
                      <p>${escapeHtml(body)}</p>
-                     <img src="${escapeAttr(imageSrc)}" alt="${escapeAttr(qrAlt)}" width="${imageWidth}" height="${imageHeight}" loading="lazy">
+                     <div class="loading-image" data-loading-image-host data-loading-state="pending" style="width:${Number(imageWidth)}px;max-width:100%;aspect-ratio:${Number(imageWidth)}/${Number(imageHeight)};margin-inline:auto">
+                     <img src="${escapeAttr(imageSrc)}" alt="${escapeAttr(qrAlt)}" width="${imageWidth}" height="${imageHeight}" loading="lazy" data-loading-image>
+                     ${renderLoadingPlaceholder(locale)}
+                     </div>
                 </div>
             </div>
         </div>

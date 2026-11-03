@@ -2,6 +2,28 @@
 (function () {
   'use strict';
   var nativeRAF = window.requestAnimationFrame.bind(window);
+  // Readiness follows the committed preview content, independent of its frozen animation clock.
+  var root = document.documentElement, reported = '', renderAttempt = 0;
+  function report(status) {
+    if (reported === status) return;
+    reported = status;
+    parent.postMessage({ type: 'mp-preview-status', status: status }, '*');
+  }
+  function statusChanged() {
+    if (reported === 'failed') {
+      if (root.dataset && root.dataset.previewStatus !== 'failed') root.dataset.previewStatus = 'failed';
+      return;
+    }
+    var status = root.dataset && root.dataset.previewStatus, attempt = ++renderAttempt;
+    if (status === 'failed') { report('failed'); return; }
+    if (status === 'ready') nativeRAF(function () { nativeRAF(function () {
+      if (attempt === renderAttempt && reported !== 'failed' && root.dataset.previewStatus === 'ready') report('ready');
+    }); });
+  }
+  function failed() { if (root.dataset) root.dataset.previewStatus = 'failed'; report('failed'); }
+  if (window.MutationObserver) new MutationObserver(statusChanged).observe(root, { attributes: true, attributeFilter: ['data-preview-status'] });
+  window.addEventListener('error', failed, true);
+  window.addEventListener('unhandledrejection', failed);
   var now = performance.now.bind(performance), last = now(), time = 0, serial = 0;
   var tasks = new Map(), rafs = new Map(), paused = true, pending = false;
   Object.defineProperty(performance, 'now', { value: function () { return time; } });
@@ -21,12 +43,12 @@
     if (paused) return;
     var current = now(); time += Math.min(current - last, 100); last = current;
     var frame = Array.from(rafs.entries()); rafs.clear();
-    frame.forEach(function (pair) { try { pair[1](time); } catch (e) { console.error(e); } });
+    frame.forEach(function (pair) { try { pair[1](time); } catch (e) { failed(); console.error(e); } });
     Array.from(tasks.entries()).forEach(function (pair) {
       var id = pair[0], task = pair[1];
       if (!tasks.has(id) || task.due > time) return;
       if (task.interval) task.due = time + task.interval; else tasks.delete(id);
-      try { if (typeof task.fn === 'function') task.fn.apply(window, task.args); } catch (e) { console.error(e); }
+      try { if (typeof task.fn === 'function') task.fn.apply(window, task.args); } catch (e) { failed(); console.error(e); }
     });
     schedule();
   }

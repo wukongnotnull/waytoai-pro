@@ -135,6 +135,7 @@ const en = {
   'b.out': 'OUT OF BOUNDS',
   'b.tipoff': 'TIP-OFF',
   'fallback.webgl': "Couldn't start WebGL on this device. Try another browser.",
+  'fallback.contextLost': 'The 3D context was lost. Retry the scene.',
 };
 
 const zh = {
@@ -268,6 +269,7 @@ const zh = {
   'b.out': '出界',
   'b.tipoff': '开球',
   'fallback.webgl': '此设备无法启动 WebGL，请换一个浏览器试试。',
+  'fallback.contextLost': '三维渲染已中断，请重试场景。',
 };
 
 const zhTW = {
@@ -401,6 +403,7 @@ const zhTW = {
   'b.out': '出界',
   'b.tipoff': '開球',
   'fallback.webgl': '此設備無法啟動 WebGL，請換一個瀏覽器試試。',
+  'fallback.contextLost': '三維渲染已中斷，請重試場景。',
 };
 
 export const STRINGS = Object.freeze({ 'zh-TW': Object.freeze(zhTW), zh: Object.freeze(zh), en: Object.freeze(en) });
