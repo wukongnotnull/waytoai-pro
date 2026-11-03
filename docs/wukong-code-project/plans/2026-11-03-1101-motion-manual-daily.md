@@ -111,3 +111,9 @@ CI41586532131两job均143/144测试文件通过、1385/1386测试通过；唯一
 只修测试：bundle执行前在浏览器内同一observer回调同步记录真实path/node状态与DOM身份，真实parent消息调用生产pause API，待native Animation.pause.ready后记录B，parent原生50ms后记录C且严格C=B。early实测dash.021676/scale.521610，未注入动画数值；再由Node执行native MQL并验证原完整墨迹/几何、编辑和键盘操作。Node不再抢200ms窗口；等待预算1500ms未增加。CI无ENV也在既有上传目录保存failure截图/JSON并重抛原错。最终Koko组合37/37 EXIT0；产品CSS/JS及依赖不再变化。
 
 按现有排序规则追加0661d23真实committer时间05:53:22Z的Map/Rail两项实质更新记录，首次收录仍03:18:13Z，其他18新项与旧55项不刷新；新时间契约先1红15绿、补真实commit更新后16/16绿。该记录仅改变两项排序元数据，不改预览、提示词、复制工程及组件实现；完整旧/新交互矩阵仍对应同一build9组件字节，新增三语双尺寸更新排序定向验收单列。
+
+## 第四轮CI仍停发：邮件编辑前缀（2026-11-03 14:22 +08）
+
+41588057736两Node job全量144文件1387Vitest+97Node/46页2147产物通过，Node22 i18n、基线30及旧reduce36通过；完整daily366048ms/2worker19context，719绿1红。Map/Rail两项36/36绿；唯一Email en1280normal最终Undo实际正文保留旧prefix，失败PNG证实同一body字符串而非动画双DOM，slow-copy与Deploy跳过。原788CI文件和failure PNG完整保留。
+
+继续停发并按新spec确定性复现startEditing延迟RAF对原生选区的竞争；不修改测试输入操作来掩盖正文，不重跑旧制品碰运气。原生输入与用户光标/初始焦点契约均须保留，修复后再完成必要验证。
