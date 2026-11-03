@@ -43,7 +43,11 @@ export async function checkKokonut(page,f,e){
   await root.locator('[data-seat=B2]').click();assert.match(await result.innerText(),/Seats: A1, B2/)
   assert.equal(await root.locator('[data-seat=B2]').getAttribute('aria-pressed'),'true')
   assert.match(await root.innerText(),/\$30/)
-  await root.getByRole('button',{name:'Remove A1',exact:true}).click();assert.equal(await seat.getAttribute('aria-pressed'),'false')
+  const remove=root.getByRole('button',{name:'Remove A1',exact:true});await painted(remove)
+  // Entering chips move while the nested scrollers settle. Restore the host
+  // frame after that movement so its sticky toolbar cannot cover the click.
+  const host=page.locator('#detail iframe');if(await host.count())await host.scrollIntoViewIfNeeded()
+  await remove.click();assert.equal(await seat.getAttribute('aria-pressed'),'false')
   await painted(root.locator('[data-seat=B2]'));break
  }
  case 'spending-ring':{

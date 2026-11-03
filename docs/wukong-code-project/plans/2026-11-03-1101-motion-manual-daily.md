@@ -79,3 +79,11 @@ performance工作区8源摘要与报告全一致；11归属文件已独立spec89
 当前全套 `npm test` EXIT0：142文件1378项Vitest、97项Node，0失败/跳过；`npm run build` EXIT0：46页2147产物安全检查；`node scripts/assert-i18n-dist.mjs` EXIT0。第二次完整九库raw Git校验导入和生成2214文件零差异；新两库23个原始blob与本地适配摘要逐项一致。九份当前导出工程独立还原/npm install/Vite build全部EXIT0，254命名文件raw UTF-8/CRLF逐字节一致。证据：`.audit/run-20261103-manual/final-project-tests-v2.log`、`final-build-merged.log`、`final-i18n-v2.log`、`repro-final-v2-result.json`、`new-input-object-verification-v2.json`、`reference-build8-results.json`及`reference-identity.json`。
 
 原生触屏10唯一场景全部有trusted touch+实际几何终态证据，首轮8绿/2个触摸前定位guard失败EXIT1，修正探针可见区域坐标后Map定向2/2 EXIT0；保留原失败，不声称单次10/10退出0。完整矩阵720、原生复制450+旧12、40项生命周期、旧减少动态36及单独慢复制6、最终线上验证仍待执行；当前不称正式新增20达标、不称提速已正式启用。草稿PR只用于运行现有CI，不允许在全部必要门禁通过前合并。完整结果续写issue68，不为结果文案另部署。
+
+## 首轮完整门禁失败与测试根因（2026-11-03 13:25 +08）
+
+草稿PR87首次CI41582566377的Node20/22均失败：1375通过、component-sources三语3项超过既有5秒预算；未触发部署。实际instrument显示fixture先location.hash赋值再手工hashchange，JSDOM另外排入77原生popstate、77额外hashchange和每语35,959次全表filter。仅详情遍历改为history.replaceState+单次显式hash事件，前半真实back/popstate/旧URL测试保留；全部77详情、75次完整代码fetch与复制断言保留，未增加timeout。新计数断言旧实现每语154而非77真实3红，改后15/15绿，单语详情约1975.6ms→972.9ms仅是同机fixture观察，不能外推整轮收益。独立提交445876f。
+
+首轮720完整日常矩阵716绿/4个seat-map normal失败（en/TW两尺寸）；首轮原生复制停于57/450同项。实际图和命中测试证明进入标签移动时嵌套滚动把iframe顶移至-129px，移除标签y36px落入sticky工具栏25–76px，500ms普通click有时未完成自动恢复。新700ms真实chip/opaqueiframe/stickybar fixture先21绿1红，再在共享checkKokonut中等实际可读并恢复存在的hostiframe后普通click；不force、不增500ms点击超时、不降98%可见阈值，不改产品源码。补无host独立工程路径回归，避免将画廊外工程误当嵌套iframe。正常三语两尺寸座位图6/6定向EXIT0。该问题与旧D004真实描边缺失不同，保留两类根因边界。
+
+当前另外真实通过：本地生命周期40+独立nullCanvas触屏、旧Magic/Primitives20+3降级+触屏、旧减少动态36、页脚6、HTTP当前产物186字节校验、单独标记6秒延迟复制6组。截图和首轮失败均保留在.audit/run-20261103-manual；720/450最终重跑及新版CI/部署仍待完成，PR仍为草稿。

@@ -1,6 +1,6 @@
 import {afterAll,afterEach,beforeAll,expect,it} from 'vitest'
 import {chromium} from 'playwright'
-import {assertKokonutRing,assertKokonutProbability,assertKokonutBranchRail,assertKokonutRingLabels,assertKokonutButtonText} from './kokonut-checks.mjs'
+import {assertKokonutRing,assertKokonutProbability,assertKokonutBranchRail,assertKokonutRingLabels,assertKokonutButtonText,checkKokonut} from './kokonut-checks.mjs'
 let browser,page
 beforeAll(async()=>{browser=await chromium.launch()})
 afterEach(async()=>{await page?.close()})
@@ -35,3 +35,24 @@ it('accepts legible ring labels inside the actual arc and viewport',async()=>{aw
 it.each(['oversized','label-transparent','label-clipped'])('rejects compact-ring label defect: %s',async bug=>{await expect(assertKokonutRingLabels(await compactFixture('ring',bug))).rejects.toThrow()})
 it('accepts complete action text inside its real button',async()=>{const f=await compactFixture('button');await assertKokonutButtonText(f.getByRole('button',{name:'Reject all'}))})
 it.each(['wrapped','button-transparent','button-clipped'])('rejects action-label overflow: %s',async bug=>{const f=await compactFixture('button',bug);await expect(assertKokonutButtonText(f.getByRole('button',{name:'Reject all'}))).rejects.toThrow()})
+
+it('waits for an entering seat chip and restores its host frame before an ordinary pointer removal',async()=>{
+ page=await browser.newPage({viewport:{width:800,height:600}})
+ await page.setContent('<style>body{margin:20px}#detail{height:400px;overflow:auto;position:relative}#d-bar{position:sticky;top:0;z-index:2;height:60px;background:white}iframe{display:block;width:600px;height:240px;border:0}</style><div id="detail"><div id="d-bar">Sticky detail toolbar</div><div style="height:80px"></div><iframe sandbox="allow-scripts"></iframe><div style="height:800px"></div></div><script>addEventListener("message",event=>{if(event.data==="chips-entering")document.querySelector("#detail").scrollTop=210})</script>')
+ await page.locator('iframe').evaluate((iframe,html)=>{iframe.srcdoc=html},seatChipHtml())
+ const f=page.frameLocator('iframe');await f.locator('main').waitFor()
+ await expect(checkKokonut(page,f,{slug:'seat-map'})).resolves.toBeUndefined()
+ expect(await f.locator('[data-seat=A1]').getAttribute('aria-pressed')).toBe('false')
+ expect(await f.locator('[data-seat=B2]').getAttribute('aria-pressed')).toBe('true')
+ expect(await f.locator('[data-koko-result]').innerText()).toBe('Seats: B2')
+})
+
+function seatChipHtml(){return `<!doctype html><style>body{margin:0;font:12px Arial}button{height:28px;color:#18181b;background:#eee;border:1px solid #333}#chips{margin-top:40px;height:30px}#remove{animation:enter .7s linear both}@keyframes enter{from{transform:translateY(-8px);opacity:0}to{transform:translateY(0);opacity:1}}</style><main><section data-kokonut="seat-map"><button data-seat="A1" aria-pressed="false">A1</button><button data-seat="A3" aria-disabled="true" aria-pressed="false">Sold</button><button data-seat="B2" aria-pressed="false">B2</button><p id="price">$0</p><div id="chips"></div></section><output data-koko-result>Choose local seats</output></main><script>const a=document.querySelector('[data-seat=A1]'),b=document.querySelector('[data-seat=B2]'),chips=document.querySelector('#chips');function update(){const selected=[a,b].filter(el=>el.getAttribute('aria-pressed')==='true').map(el=>el.dataset.seat);document.querySelector('output').textContent='Seats: '+selected.join(', ');document.querySelector('#price').textContent='$'+selected.length*15}a.onclick=()=>{a.setAttribute('aria-pressed','true');if(!document.querySelector('#remove')){const remove=document.createElement('button');remove.id='remove';remove.ariaLabel='Remove A1';remove.textContent='Remove A1';remove.onclick=()=>{a.setAttribute('aria-pressed','false');remove.remove();update()};chips.append(remove)}update()};b.onclick=()=>{b.setAttribute('aria-pressed','true');update();parent.postMessage('chips-entering','*')}</script>`}
+
+it('keeps standalone seat checks operable without a gallery host iframe',async()=>{
+ page=await browser.newPage({viewport:{width:800,height:600}})
+ await page.setContent(seatChipHtml())
+ await expect(checkKokonut(page,page,{slug:'seat-map'})).resolves.toBeUndefined()
+ expect(await page.locator('[data-seat=A1]').getAttribute('aria-pressed')).toBe('false')
+ expect(await page.locator('[data-seat=B2]').getAttribute('aria-pressed')).toBe('true')
+})
