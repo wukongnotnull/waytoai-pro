@@ -110,6 +110,25 @@ function hasDelete(command) {
 }
 
 describe('official Deploy cannot leave the live site half-updated', () => {
+  it('publishes provenance and reuses only a verified artifact before skipping checks', () => {
+    const changes = namedJob(workflow, 'changes'), build = namedJob(workflow, 'build')
+    expect(changes).toContain('actions: read')
+    expect(changes).toContain('pull-requests: read')
+    expect(changes).toContain('node scripts/ci/promotion.mjs select')
+    expect(changes).toContain("if: steps.promotion.outputs.reuse == 'true'")
+    expect(changes).toContain('artifact_run_id: ${{ steps.promotion.outputs.artifact_run_id }}')
+    expect(changes).toContain('scripts/ci/*.node.mjs')
+    for (const job of ['build', 'browser', 'ci-node20']) {
+      expect(namedJob(workflow, job)).toContain("needs.changes.outputs.reuse != 'true'")
+    }
+    expect(build).toContain('id: dist')
+    expect(build).toContain('node scripts/ci/promotion.mjs manifest')
+    expect(build).toContain('DIST_ARTIFACT_ID: ${{ steps.dist.outputs.artifact-id }}')
+    expect(build).toContain('DIST_ARTIFACT_DIGEST: ${{ steps.dist.outputs.artifact-digest }}')
+    expect(build).toContain('name: release-metadata')
+    expect(build).toContain('path: .audit/release-manifest.json')
+  })
+
   it('gives CI jobs 15 minutes and Deploy 45 for a cold 33MB CJK-font rsync', () => {
     expect(jobTimeoutMinutes(namedJob(workflow, 'ci-node20'))).toBe(15)
     expect(jobTimeoutMinutes(namedJob(workflow, 'build'))).toBe(15)
