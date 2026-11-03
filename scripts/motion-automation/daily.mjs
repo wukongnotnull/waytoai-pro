@@ -15,7 +15,7 @@ for(const locale of locales)for(const width of widths)for(const mode of modes)fo
   if(mode==='toggle')await page.emulateMedia({reducedMotion:'reduce'})
   if(mode!=='normal')await f.locator('html[data-static=true]').waitFor()
   await checkDaily(page,f,e);assert.deepEqual(errors,[])
-  await page.locator('#detail iframe').scrollIntoViewIfNeeded();await page.screenshot({path:out+'/'+name+'.png'});results.push({ref:e.ref,locale:locale||'zh-CN',width,mode,status:'passed'});console.log('Daily passed '+name)
+  await page.locator('#detail iframe').scrollIntoViewIfNeeded();if(e.slug==='domain')await page.waitForTimeout(100);await page.screenshot({path:out+'/'+name+'.png'});results.push({ref:e.ref,locale:locale||'zh-CN',width,mode,status:'passed'});console.log('Daily passed '+name)
  }catch(err){results.push({ref:e.ref,locale:locale||'zh-CN',width,mode,status:'failed',error:String(err),errors});console.error('Daily FAILED '+name+' '+err);await page.screenshot({path:out+'/'+name+'-failed.png'}).catch(()=>{})}
  finally{await context.close()}
 }

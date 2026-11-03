@@ -6,7 +6,12 @@ export async function checkDaily(page,f,e){
  case 'histogram':await f.getByLabel('Minimum price').fill('6');await f.getByLabel('Maximum price').fill('18');await page.waitForTimeout(650);assert.equal(await f.locator('.field-histogram__bar[data-in]').count(),12);assert(await f.locator('.field-histogram__count').evaluate(el=>{const bins=24,counts=Array.from({length:bins},(_,i)=>{const x=i/bins,n=Math.sin(i*9.17)*43758.5;return Math.round(4+70*Math.exp(-(((x-.28)/.17)**2))+24*Math.exp(-(((x-.7)/.1)**2))+(n-Math.floor(n))*10)});return el.textContent===counts.slice(6,18).reduce((a,b)=>a+b,0)+' products'}),'filtered count reaches target');break
  case 'convert':await input.fill('100 c');await page.waitForTimeout(650);assert.match(await f.locator('.field-convert__rows').innerText(),/212.*°F/s);break
  case 'natural-date':await input.fill('tomorrow 9am');await page.waitForTimeout(600);await readable(f.locator('.field-natural-date__chip'));assert.match(await f.locator('.field-natural-date__when').innerText(),/09:00/);break
- case 'domain':await input.fill('sam@');await input.press('End');await input.press('ArrowDown');await input.press('Tab');assert.match(await input.inputValue(),/^sam@.+\./);await readable(f.locator('.field-domain__ok'));break
+ case 'domain':await input.fill('sam@');await input.press('End');await input.press('ArrowDown');await input.press('Tab');assert.match(await input.inputValue(),/^sam@.+\./);await readable(f.locator('.field-domain__ok'));{
+ const path=f.locator('.field-domain__ok path');let dash=1;
+ for(let i=0;i<80;i++){dash=await path.evaluate(el=>parseFloat(getComputedStyle(el).strokeDashoffset));if(dash===0)break;await page.waitForTimeout(25)}
+ assert.equal(dash,0,'Valid email confirmation must actually draw the SVG stroke, including reduced motion');
+ assert.equal(await f.locator('.field-domain__typed').innerText(),await input.inputValue());await readable(input);
+ }break
  case 'strength':await input.fill('Aa1!strong-password');assert.match(await f.locator('.daily-stage').innerText(),/Strong/i);break
  case 'code-slots':await input.fill('123456');assert.equal(await f.locator('.field-code-slots--done').count(),1);assert.equal(await f.locator('.field-code-slots__status').innerText(),'Code complete');await page.waitForTimeout(800);await readable(f.locator('.field-code-slots__tick'));break
  case 'date-range':await f.locator('.field-date-range__day').filter({hasText:/^10$/}).click();await f.locator('.field-date-range__day').filter({hasText:/^20$/}).press('Enter');assert.match(await f.locator('.field-date-range__sum').innerText(),/10 to 20 Nov · 10 nights/);assert(await f.locator('.field-date-range__band').evaluateAll(els=>els.some(el=>+getComputedStyle(el).opacity>0&&el.getBoundingClientRect().width>0)));break
