@@ -94,3 +94,18 @@ test('summary accepts expected skips only and blocks every required failure/canc
   }
   assert.equal(validationSucceeded({}), false)
 })
+
+test('verified promotion permits expected skips but never failed preparation or unexpected jobs', () => {
+  const needs = { changes: { result: 'success', outputs: {
+    scope: 'full', build: 'true', motion: 'true', compatibility: 'true', reuse: 'true', artifact_run_id: '123',
+  } }, build: { result: 'skipped' }, browser: { result: 'skipped' }, 'ci-node20': { result: 'skipped' } }
+  assert.equal(validationSucceeded(needs), true)
+  for (const job of Object.keys(needs)) {
+    const bad = structuredClone(needs); bad[job].result = 'failure'
+    assert.equal(validationSucceeded(bad), false)
+  }
+  for (const patch of [{ artifact_run_id: '' }, { build: 'false' }, { scope: 'docs' }, { reuse: 'invalid' }]) {
+    const bad = structuredClone(needs); Object.assign(bad.changes.outputs, patch)
+    assert.equal(validationSucceeded(bad), false)
+  }
+})

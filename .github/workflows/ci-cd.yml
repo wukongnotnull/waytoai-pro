@@ -30,6 +30,7 @@ permissions:
   contents: read
 
 env:
+  PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.PUBLIC_UMAMI_WEBSITE_ID }}
   DEPLOY_HOST: 118.25.83.245
   DEPLOY_USER: ubuntu
   DEPLOY_PATH: /var/www/waytoai-pro
@@ -43,7 +44,13 @@ jobs:
     name: Select validation scope
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
     outputs:
+      reuse: ${{ steps.promotion.outputs.reuse }}
+      artifact_run_id: ${{ steps.promotion.outputs.artifact_run_id }}
       scope: ${{ steps.scope.outputs.scope }}
       build: ${{ steps.scope.outputs.build }}
       motion: ${{ steps.scope.outputs.motion }}
@@ -62,12 +69,28 @@ jobs:
           EXPECTED_SHA: ${{ inputs.expected_sha }}
         run: test -z "$EXPECTED_SHA" || test "$EXPECTED_SHA" = "$GITHUB_SHA"
       - name: Check scope selection and deployment gate
-        run: node --test scripts/ci/changes.node.mjs
+        run: node --test scripts/ci/*.node.mjs
       - name: Select checks from the complete diff
         id: scope
         env:
           FULL_VALIDATION: ${{ inputs.full_validation }}
         run: node scripts/ci/changes.mjs
+      - name: Select verified PR artifact
+        id: promotion
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FULL_VALIDATION: ${{ inputs.full_validation }}
+          BUILD_REQUIRED: ${{ steps.scope.outputs.build }}
+        run: node scripts/ci/promotion.mjs select
+      - name: Upload promoted dist
+        if: steps.promotion.outputs.reuse == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
       - name: Check documentation diff
         if: steps.scope.outputs.scope == 'docs'
         env:
@@ -77,7 +100,7 @@ jobs:
   ci-node20:
     name: Test & Build (Node 20)
     needs: changes
-    if: needs.changes.outputs.compatibility == 'true'
+    if: needs.changes.outputs.compatibility == 'true' && needs.changes.outputs.reuse != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -118,13 +141,12 @@ jobs:
       - name: Build
         env:
           GH_TOKEN: ${{ github.token }}
-          PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.PUBLIC_UMAMI_WEBSITE_ID }}
         run: npm run build
 
   build:
     name: Scoped tests & production build
     needs: changes
-    if: needs.changes.outputs.build == 'true'
+    if: needs.changes.outputs.build == 'true' && needs.changes.outputs.reuse != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -175,10 +197,10 @@ jobs:
       - name: Build and assert i18n dist
         env:
           GH_TOKEN: ${{ github.token }}
-          PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.PUBLIC_UMAMI_WEBSITE_ID }}
         run: npm run test:i18n-dist
 
       - name: Upload dist artifact
+        id: dist
         uses: actions/upload-artifact@v6
         with:
           name: dist
@@ -187,10 +209,25 @@ jobs:
           compression-level: 0
           retention-days: 3
 
+      - name: Record tested artifact provenance
+        env:
+          DIST_ARTIFACT_ID: ${{ steps.dist.outputs.artifact-id }}
+          DIST_ARTIFACT_DIGEST: ${{ steps.dist.outputs.artifact-digest }}
+        run: node scripts/ci/promotion.mjs manifest
+
+      - name: Upload release metadata
+        uses: actions/upload-artifact@v6
+        with:
+          name: release-metadata
+          path: .audit/release-manifest.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 3
+
   browser:
     name: Motion browser (${{ matrix.suite }})
     needs: [changes, build]
-    if: needs.changes.outputs.motion == 'true'
+    if: needs.changes.outputs.motion == 'true' && needs.changes.outputs.reuse != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:

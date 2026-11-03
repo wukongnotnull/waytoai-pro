@@ -15,3 +15,13 @@
 3. .github/workflows/ci-cd.yml、src/ci-cd-contract.test.js：增加连接断言先红灯；连接元数据生成与 main 晋级、稳定 gate，运行现有契约和 Umami 配置断言。
 4. docs/deploy.md：说明命中条件、外部资源冻结、强制重建、计时口径与未验证线上项；记录证据，git diff --check，提交独立变更并准备 PR/CI。
 5. 检查本地/远程分支、worktree、合并状态和未提交工作，保留仍有用途的工作区；在 #93 与看板记录验证和交付状态。生产验收依授权范围执行。
+
+## 本地实施记录
+
+- spec/计划已先单独提交 df88145；产物逻辑与汇总先 RED 5 项，部署夹具先 RED 6 项，工作流连接先 RED 2 项，随后实现并通过。
+- `node --test scripts/ci/*.node.mjs`：19/19 通过，0 失败/跳过。真实临时 Git/ZIP/文件，覆盖 tree 等价、输入与来源不匹配、过期、API/下载/安全检查失败、ZIP 越界/符号链接/重复路径、原始 Bash 成功与各阶段失败。失败退出码和发布阻断顺序保持。
+- `vitest run src/ci-cd-contract.test.js src/deploy-umami.test.js src/motion-cloud-workflow.test.js`：3 文件、24/24 通过。
+- actionlint、bash -n、git diff --check 通过；未运行无关全站测试或产品浏览器验收。Node 本地 v25.8.1；Vitest 使用现有本地依赖 v4.1.11；远程以锁文件 npm ci 和固定 Node 验证。
+- 两项并行复核：部署计时夹具与既有契约通过；晋级审查结合真实 PR #96/API 响应未发现阻断问题。补正了拒绝候选测试的累积状态，并增加下载中途失败覆盖。
+- Actions summary 的晋级失败原因按 lookup_pr/lookup_run/lookup_artifacts/download_metadata/verify_inputs/download_dist/verify_files/artifact_safety/prepare_dist 标识，保留故障位置而不打印原始 API/凭据。
+- 原始本地输出在 `.audit/release-promotion/`。下一阶段：PR CI 检查真实 metadata 上传；合并后晋级命中与生产计时需实际发布后确认。

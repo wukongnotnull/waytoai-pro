@@ -285,7 +285,7 @@ ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 | 事件 | 行为 |
 |------|------|
 | PR → `main` | 判断范围；纯文档只检查差异，独立产品跑站点测试与构建/三语断言，Motion 或共享改动追加完整测试与并行浏览器验收 |
-| push → `main` | 同上；需要构建且验收通过后执行产物体检 → `scripts/deploy-sync.sh`（先 rsync 到 `~/waytoai-pro.next`，再本机 rsync 写入已有的 `/var/www/waytoai-pro`）→ 线上冒烟测试；纯文档不部署 |
+| push → `main` | 优先晋级同一已合并 PR 的已验收产物；无法匹配时正常验收。需要发布且汇总通过后执行产物体检 → `scripts/deploy-sync.sh`（先 rsync 到 `~/waytoai-pro.next`，再本机 rsync 写入已有的 `/var/www/waytoai-pro`）→ 线上冒烟测试；纯文档不部署 |
 | 手动运行 | 无基线时保守全量；支持 `full_validation`、`expected_sha`、`source_run`，仅 main 验收通过后部署 |
 
 流水线里的几处安全约束：

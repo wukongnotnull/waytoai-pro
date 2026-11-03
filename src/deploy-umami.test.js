@@ -45,9 +45,10 @@ describe('umami deploy assets', () => {
     expect(readme).toContain('moderate')
   })
 
-  it('passes PUBLIC_UMAMI_WEBSITE_ID into both CI builds', () => {
+  it('shares one PUBLIC_UMAMI_WEBSITE_ID across builds and promotion verification', () => {
     const yml = read('.github/workflows/ci-cd.yml')
     const hits = yml.match(/PUBLIC_UMAMI_WEBSITE_ID: \$\{\{ vars\.PUBLIC_UMAMI_WEBSITE_ID \}\}/g) || []
-    expect(hits).toHaveLength(2)
+    expect(hits).toHaveLength(1)
+    expect(yml.split('jobs:')[0]).toContain('PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.PUBLIC_UMAMI_WEBSITE_ID }}')
   })
 })

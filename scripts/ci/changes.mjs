@@ -48,8 +48,11 @@ export function validationSucceeded(needs) {
   if (needs.changes?.result !== 'success' || !['docs', 'site', 'full'].includes(plan?.scope)) return false
   if (!['true', 'false'].includes(plan.build) || !['true', 'false'].includes(plan.motion)
     || !['true', 'false'].includes(plan.compatibility)) return false
+  if (plan.reuse !== undefined && !['true', 'false'].includes(plan.reuse)) return false
+  const reused = plan.reuse === 'true'
+  if (reused && (plan.scope === 'docs' || plan.build !== 'true' || !/^[1-9]\d*$/.test(plan.artifact_run_id))) return false
   return [['build', plan.build], ['browser', plan.motion], ['ci-node20', plan.compatibility]]
-    .every(([job, enabled]) => needs[job]?.result === (enabled === 'true' ? 'success' : 'skipped'))
+    .every(([job, enabled]) => needs[job]?.result === (!reused && enabled === 'true' ? 'success' : 'skipped'))
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
