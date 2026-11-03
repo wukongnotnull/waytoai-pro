@@ -1395,5 +1395,13 @@
     "new": "<AnimatePresence key={!isOpen && (shouldReduceMotion || (typeof document !== \"undefined\" && document.documentElement.classList.contains(\"paused\"))) ? \"picker-closed-static\" : \"picker\"}>\n        {isOpen ? (",
     "expectedCount": 1,
     "why": "Only when the picker is closed under reduced/frozen playback, replace its empty exit boundary to detach nested frozen Motion exits. While open the boundary key stays constant, preserving trigger/menu identity, focus and parent reaction state; normal exit variants/timings remain unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-token-alternatives.tsx",
+    "old": "<AnimatePresence>\n            {open && openSlot && (",
+    "new": "<AnimatePresence key={!open && (reduceMotion || (typeof document !== \"undefined\" && document.documentElement.classList.contains(\"paused\"))) ? \"alternatives-closed-static\" : \"alternatives\"}>\n            {open && openSlot && (",
+    "expectedCount": 1,
+    "why": "When this Alternatives menu has closed during reduced/frozen playback, replace only its empty Presence boundary so the deep paused native exit cannot leave a pointer-blocking listbox. Open key, menu/focus identity, parent token choice and the normal 100ms exit remain unchanged."
   }
 ]

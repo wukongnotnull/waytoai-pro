@@ -72,3 +72,11 @@ HEAD325ca136的1080自动动态、项目1547+97及补充检查通过，不覆盖
 在权威`scripts/data/preview-clock.js`公开仅sandbox内的时间映射函数；只有安装该预览时钟时，组件frame已有Animation.startTime适配器把有限虚拟数值映射到当前原生时间轴。无预览时钟的独立frame、null及不可映射值保持原值；不改动画duration/easing，继续保留暂停、减少动态和仅恢复自己暂停动画的规则。按真实延迟及暂停偏移先RED，再最小校准GREEN；严格Emoji5用例须观察真实running且0<opacity<1中间态。
 
 共享时钟及frame变更使全部外部95、Lucian历史预览验收失效，重新生成产物/当前输入计划，执行全量门禁与普通CI。独立工程不通过iframe集成；先逐字节比较其完整输入与95导出，完全不变且环境/执行器一致时精确复用11独立安装构建，不仅因HEAD变化机械重装。先前110f预览通过报告只保留为历史。
+
+## 校准后存量 Token 菜单的减少动态终态
+
+本修订按用户长期授权直接通过。81df86b 的真实全量 daily 在 Kokonut AI Token 手机390px的 initial/toggle 两例失败；主动停止执行器产生的 page closed 不归产品缺陷。真实鼠标选 warm 后，深层 Alternatives 的100ms exit 被正常暂停规则保持在 .068/16.666ms，listbox DOM仍连接，原生等待300ms仍以 .998833/.739669不透明度遮住 Back to clear；document.elementFromPoint 确认命中旧 option，真实500ms click失败。桌面旧检查因布局不重叠漏过同一幽灵，不能通过撤销时间映射或 force click 掩盖。
+
+仅对该组件第一层 Alternatives Presence 增加 closed-static 边界 key：只有 open已关闭且当前reduce/preview暂停时更换空边界，立即拆除真实深层退出DOM；open时key恒定，保留原菜单节点、键盘焦点与父级选择状态。正常100ms exit、现有来源pin、依赖、原始源码与其他动效不变；通过新增expectedCount1的精确reviewed adaptation及既有raw Git对象校验重新导入生成，禁止手改vendor或产物。
+
+以现daily两例与真实DOM/原生动画记录作RED；GREEN须三语390px initial/toggle六例选择warm后listbox DOM清零、选择值保留、Back可真实点击并还原clear；另正常模式实录100ms菜单渐隐与真正拆除，并验证open中native MQL变化不重挂菜单/不丢焦点。定向证据不能替代后续重新冻结计划与完整门禁。

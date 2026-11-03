@@ -42,3 +42,16 @@ Spec：[本轮设计](../specs/2026-11-03-1816-motion-optimized-round-design.md)
 停止旧110f输入后续检查：live保留548外部+10旧项部分，主动停止exit1；lifecycle已开始60+1自然通过但仅历史，extra/reduced未执行，取消guard的exit1非产品失败。所有失败和诊断误断言保留。共享修复后重跑预览全部失效门禁，旧报告不顶替。独立工程95导出未引入iframeclock/frame，能否复用由完整导出/输入/环境SHA证明，不能只根据HEAD猜。
 
 生成顺序也造成一次可避免的84.404秒全test重复：组件生成已更新clock但Lucian200缓存URL尚未由其原始生成器更新；另误把归档测试保留`.test.js`扩展，触发额外不可执行suite。后者证据字节未变仅改`.txt`归档名；以clean lockedLucian 804 rawGit内容证明运行原`--runtime-only`再生成200文档，先跑缓存/clock/严格native定向检查，再冻结最终全量。此错误纳入重复与整轮时序，不归环境。
+
+
+## Kokonut Token 减少动态深层退出修复
+
+批准spec追加“校准后存量 Token 菜单的减少动态终态”。RED为 .audit/merged-local-daily 的390 initial/toggle原始失败，以及 .audit/merged-token-static-rca/results.json：旧listbox保持连接并阻断真实Back点击，等待native300ms不变。仅新增token Alternatives闭合静态Presence精确规则；锁与raw Git原文保持，按现导入/构建链重生。实际GREEN和输入/生成差异随后记录；当前未将旧失败矩阵记成功。
+
+Token精确修复GREEN：11来源raw Git对象导入EXIT0，输入锁SHA保持19fe85584fd0194ddeeeac7dad5b8f377d97241216423158bdcbefdbae3a211d，Kokonut上游pin及全部originalSha256不变；仅token适配源码及imported-files适配摘要改变，所有vendor/public/dist均由原链生成。component95/11生成EXIT0；Astro46页/2194文件安全检查EXIT0。真实cn/en/zh-TW×390×initial/toggle六例全过：选warm后旧listbox断开/DOM0，Back真实500ms点击还原clear，热度开关与trusted键盘有效。normal专项真实100ms退出running16.6ms/opacity.732214并真正拆除；开放菜单中nativeMQL切换保留同一menu与当前键盘焦点，关闭后选择warm仍在，Back可还原clear。normal首次辅助探针在100ms菜单退出后早读280ms文字opacity.934，原失败保留；最终仅等待真实目标原生动画结束后检查可读，无修改timing/动画值或超时放宽。证据.audit/kokonut-token-static-repair/summary.json、原始RED.audit/merged-token-static-rca；未新增Vitest用例。待root重新冻结输入并完成失效门禁，不能把定向成功等同发布。
+
+## 同期主线与后续证据归属
+
+普通merge81df86b纳入main PR95/f36fc39的静态骨架CSS与README说明，无冲突，无覆盖用户工作。该组合版本1561+97、build2194/i18n全通过；CI41639875844 Node20/22的Run tests均SUCCESS，但随后因Kokonut静态残留停止后续并cancel，不作为最终CI成功。最终结果仍须新冻结全部门禁。另一次归档副本在完整测试运行中被误收录为suite，虽1561项实际全PASS，但总exit1；修正后完整exit0重跑80.436s，失败尝试78.880s与此前84.404s均计入可避免重复，不归环境，也不删日志。
+
+最终动态验收与实测完整墙钟统一维护于[本轮验收记录](https://github.com/wukongnotnull/waytoai-pro/issues/68#issuecomment-6604259214)，文档不为更新最终叙述单独二次发布。此前所有报告都绑定其实际输入/范围/环境；只有完整SHA证明确实未变的参考路径可复用。

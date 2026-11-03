@@ -329,8 +329,12 @@ PR79/main5c79ef5的CI/CD、smoke与127组件资产+9字体资产字节核对通�
 
 详细清单/最近旧ref差异与排除原因见[本轮spec](../../../docs/wukong-code-project/specs/2026-11-03-1816-motion-optimized-round-design.md)、[Smooth检索](../../../docs/wukong-code-project/plans/2026-11-03-1816-motion-source-discovery-smoothui.md)、[Animata检索](../../../docs/wukong-code-project/plans/2026-11-03-1816-motion-source-discovery-animata.md)及[实施/验证记录](../../../docs/wukong-code-project/plans/2026-11-03-1816-motion-optimized-round.md)。提交/CI/正式新增数/真实部署和完整墙钟以这些记录与[issue68](https://github.com/wukongnotnull/waytoai-pro/issues/68)最终验收为准，未验收不计成功。
 
-### 2026-11-03 原生动画时间轴校准（本轮仍待最终发布验收）
+### 2026-11-03 原生动画时间轴校准与静态退出修复
 
 共享预览时钟对外部Motion驱动提供`MP_PREVIEW_CLOCK.toNativeTime`，仅组件frame安装该clock时，将有限虚拟开始时间映射到原生document.timeline；独立参考组件不接入iframe时钟。修复真实加载/暂停偏移造成正常退出直接结束的问题，不更改原duration/easing或降低动态验收。clock/frame单测及真实0/400ms加载与暂停恢复已先RED→GREEN；严格5例必须捕获真实菜单中间paint。
 
 改动`scripts/data/preview-clock.js`后，先用锁定Lucian源码执行上文`--runtime-only`更新200预览的内容版本URL，再运行组件生成和缓存定向测试，随后才冻结跑全量。不能仅重建组件而让旧Lucian文档继续引用旧clock摘要。全部浏览器验收与普通CI/部署结果记录于本轮spec、实施记录和issue68；生成487/95不等于本轮正式20项已发布。
+
+同轮回归还揭示既有`kokonut--ai-token-alternatives`深层退出层在减少动态/暂停时残留，手机会遮挡返回按钮。只对该已关闭菜单切换空Presence边界，开放菜单保持节点和焦点，正常100ms退出保留；通过原raw Git锁和精确reviewed rule生成，不升级上游，也不计入新增20。该pack参考导出10份因此变化，实际重建其1个独立工程；另85导出/10源工程只有完整内容及环境指纹相同才复用。
+
+本节记录实施时已核实的规则与局部证据；本轮最终提交、完整门禁、生产验收和实测墙钟统一追加于[本轮验收记录](https://github.com/wukongnotnull/waytoai-pro/issues/68#issuecomment-6604259214)，该记录未明确完成前不将生成数量视为发布成功。
