@@ -83,8 +83,8 @@
       "source": "components/kokonutui/location-picker.tsx",
       "target": "components/kokonutui/location-picker.tsx",
       "originalSha256": "1ac3f13b530550851d8cb5596601bad6f1612e011287cd6fc5f771939b960e0b",
-      "sha256": "1724d34ddfcf38d30bc926488d208948da437840578b729f8b4b57ab9c5c5687",
-      "adaptation": "module alias only; Reach real local location terminal state synchronously under reduced motion.; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+      "sha256": "c5287b4c1cdb56e679b20b421cacfe85ef6a42be0f3ebf315a1a7254e49ef7f3",
+      "adaptation": "module alias only; Reach real local location terminal state synchronously under reduced motion.; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Keep the complete pickup map and fixed pin inside short preview stages. Reserve room for shell and stage padding plus local status controls; retain the upstream288px map in taller views. The existing ResizeObserver reads the actual clientHeight so curb projection and pointer/keyboard algorithms stay unchanged."
     }
   ]
 }

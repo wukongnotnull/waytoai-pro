@@ -10,6 +10,10 @@
 .kokonut-shell[data-reduced=true] [data-kokonut=amount-pad] .koko-widget div[aria-hidden=true]>span{opacity:1!important;filter:none!important;transform:none!important}
 /* Only token entry nodes whose intended endpoint is opaque and unblurred carry this marker. */
 .kokonut-shell[data-reduced=true] [data-kokonut=ai-token-alternatives] [data-koko-enter=true]{opacity:1!important;filter:none!important}
+/* Existing branch geometry must finish when its drawing clock is frozen.
+   Reduced mode uses full static nodes; normal node hover keeps its1.45 scale. */
+.kokonut-shell[data-reduced=true] [data-kokonut=ai-branches] nav[aria-label="Branches"]>div>svg>path{stroke-dasharray:none!important;stroke-dashoffset:0!important;opacity:1!important}
+.kokonut-shell[data-reduced=true] [data-kokonut=ai-branches] nav[aria-label="Branches"]>div>svg>circle{opacity:1!important;transform:none!important}
 
 /* Keep the complete readout inside the arc, including comparison text. */
 [data-kokonut=spending-ring] [role=slider]{max-width:208px}

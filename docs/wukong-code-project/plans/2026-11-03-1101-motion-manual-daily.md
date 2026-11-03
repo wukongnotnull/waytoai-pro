@@ -95,3 +95,11 @@ Head5116d45：本地最终1380Vitest/142文件+97Node、720/720（278176ms/2work
 9项location-picker失败均390宽三语×三模式：固定针实际中心Y150，但真实祖先clip.bottom146.5，288px地图被短stage裁掉，不归因为CPU。4项ai-branches是cn/en两尺寸toggle：旧SVG轨道dasharray停在0.891–0.987而新增轨道为1，属于中途减少动态未静态完成。原错误、13张失败图、788件CI证据及每step结果位于.audit/run-20261103-manual/pr87-ci-41583885364-*。
 
 按同轮spec修订默认通过继续TDD修复两类原症状。PR87保持draft，未合并/部署，正式新增计数仍待生产确认。下次CI必须使用修复的新输入，不重新运行未修改的失败制品碰运气。
+
+## CI两类产品修复与新制品（2026-11-03 13:52 +08）
+
+Map的三个真实opaque iframe模式在原288px源码均RED；精确追加一条审查规则并经九库raw Git对象重导后，短332×188 viewport显示完整92px地图/固定针，长600×520恢复288px，现有RO resize与原strict projection误差约0.0044px，3/3GREEN。中间fixture将map自身clip等于map高度误写为严格小于，92<92失败保留，改为正确完整包含<=且不加像素容忍；原产品288px的RED仍成立。
+
+分支使用真实当前源码+生产clock/frame，在路径画到约.8486时native切reduce，旧线条/opacity冻结RED；再补更早节点scale未完，path-only版本在1e-4节点几何断言RED。新增精确Rail reduce-only path无断点/offset0/opacity1、circle opacity1/transformnone；normal恢复原inline hover1.45，其他SVG不受影响，编辑/键盘选择新branch仍可用。四个文件组合最终37/37GREEN。新fixture不改旧strictRail8边9节点断言。
+
+新build9 EXIT0（46页2147产物），实际HTTP186/186与当前dist字节一致；新raw对象proof23/23（其余22适配摘要不变，仅Map），9当前参考工程独立安装构建9/9与254命名文件逐字节一致。构建后最终全套、720/450、必要CI和生产验收继续执行；原13组失败未被抹除，未发布。

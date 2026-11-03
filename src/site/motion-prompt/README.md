@@ -282,3 +282,9 @@ PR79/main5c79ef5的CI/CD、smoke与127组件资产+9字体资产字节核对通�
 - validation-plan/daily/live支持两新pack并拒绝未知未实现handler、过期计划或合法子集篡改。共享执行器/生成模板/页脚变更触发全外部集合：当前计划应为75 browser refs×三语双尺寸450及旧12，daily40 refs×三语双尺寸三模式720；逐项新iframe/identity/ready/初始motion与实际视觉终态仍完整。默认2worker、最多3非复制，Clipboard唯一单流。生命周期同样覆盖新pack的真实屏内暂停、像素/时钟、关闭/过滤/恢复及离屏Frame断连。
 
 设计及精确20项/六库检索/最近条目差异/失败修复/验证和耗时见[本轮spec](../../../docs/wukong-code-project/specs/2026-11-03-1101-motion-manual-daily-design.md)与[实施记录](../../../docs/wukong-code-project/plans/2026-11-03-1101-motion-manual-daily.md)。当前本地生成与TDD、生产构建不能代替线上验收；最终正式新增数量、提速正式启用边界及部署结论按[issue #68](https://github.com/wukongnotnull/waytoai-pro/issues/68)后续最终记录确认，保留全部历史失败。
+
+### 同轮CI暴露的真实终态修复
+
+第二轮CI41583885364的720组中有13组失败，本地通过不能代替该结果。定位器固定288px地图在手机短iframe中被裁切，已通过精确审查适配将map按钮高度限定为`clamp(72px, calc(100dvh - 96px), 288px)`；继续使用上游clientWidth/Height及ResizeObserver计算投影，不改世界坐标/吸附算法、不放宽裁切容差。会话分支已有轨道绘制中切reduce时目标未变，不会自动瞬达；新增仅Rail、仅reduce的完整线条/节点CSS，静态节点恢复本征尺寸，正常模式保留原hover1.45，点击/键盘分支选择保留。
+
+真实早/中途native MQL+冻结时钟回归与短/长viewport resize均先红后绿；原始CI13张失败图和所有重试保留。当前参考工程已从新产物重新独立安装构建，完整本地/必要CI/生产结果继续以本轮实施记录和issue68最终记录为准，不能将修复准备状态计为正式20项达标。

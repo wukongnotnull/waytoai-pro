@@ -564,6 +564,7 @@ export default function LocationPicker({
         <button
           aria-label={`Pickup map. ${status === "ready" ? `Pickup at ${address}.` : ""} Drag or use arrow keys to move it.`}
           className="relative block h-72 w-full cursor-grab touch-none select-none overflow-hidden rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 active:cursor-grabbing"
+          style={{ height: "clamp(72px, calc(100dvh - 96px), 288px)" }}
           onKeyDown={onKey}
           onPointerCancel={onUp}
           onPointerDown={onDown}

@@ -645,6 +645,14 @@
     "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
   },
   {
+    "pack": "kokonut",
+    "path": "components/kokonutui/location-picker.tsx",
+    "old": "          className=\"relative block h-72 w-full cursor-grab touch-none select-none overflow-hidden rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 active:cursor-grabbing\"\n          onKeyDown={onKey}",
+    "new": "          className=\"relative block h-72 w-full cursor-grab touch-none select-none overflow-hidden rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 active:cursor-grabbing\"\n          style={{ height: \"clamp(72px, calc(100dvh - 96px), 288px)\" }}\n          onKeyDown={onKey}",
+    "expectedCount": 1,
+    "why": "Keep the complete pickup map and fixed pin inside short preview stages. Reserve room for shell and stage padding plus local status controls; retain the upstream288px map in taller views. The existing ResizeObserver reads the actual clientHeight so curb projection and pointer/keyboard algorithms stay unchanged."
+  },
+  {
     "path": "components/message-actions-clean.tsx",
     "old": "  useEffect(() => {\n    if (!out) return;\n    if (reduced()) { setOut(null); return; }\n    const timer = window.setTimeout(() => setOut(null), 300);\n    return () => window.clearTimeout(timer);\n  }, [out]);",
     "new": "  useEffect(() => {\n    if (!out) return;\n    if (reduced()) { setOut(null); return; }\n    const media = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n    const clearOutgoing = () => { if (media.matches) { window.clearTimeout(timer); setOut(null); } };\n    const timer = window.setTimeout(() => setOut(null), 300);\n    media.addEventListener(\"change\", clearOutgoing);\n    return () => { window.clearTimeout(timer); media.removeEventListener(\"change\", clearOutgoing); };\n  }, [out]);",
