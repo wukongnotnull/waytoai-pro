@@ -7,7 +7,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var root = document.documentElement;
-  if (!CAT || !PROMPT || !MP || !F || !TAX || !SORT || !window.MP_PLAYBACK) {
+  if (!CAT || !PROMPT || !MP || !F || !TAX || !SORT || !window.MP_PLAYBACK || !window.MP_DOM) {
     if (window.MP_GALLERY_LOADING) window.MP_GALLERY_LOADING.fail();
     return;
   }

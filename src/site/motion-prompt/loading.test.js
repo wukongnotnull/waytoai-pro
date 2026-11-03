@@ -26,19 +26,60 @@ describe('gallery loading feedback', () => {
     expect(d.querySelector('script[data-mp-loading]')).not.toBeNull()
     expect(d.querySelector('#grid').children).toHaveLength(0)
   })
-  it('reports directory script failure, and removes its listener after successful initialization', () => {
+  it('removes its failure listener after successful initialization', () => {
     const { w, d, records } = page()
     const bootstrap = d.querySelector('script[data-mp-loading]')
     expect(bootstrap).not.toBeNull()
     w.eval(bootstrap.textContent)
     const host = d.querySelector('#mp-grid-loading'), record = records.get(host)
-    d.querySelector('script[src$="catalog.js"]').dispatchEvent(new w.Event('error'))
-    expect(record.fail).toHaveBeenCalledOnce()
     w.MP_GALLERY_LOADING.ready()
     expect(host.hidden).toBe(true)
     expect(record.ready).toHaveBeenCalledOnce()
     d.querySelector('script[src$="site.js"]').dispatchEvent(new w.Event('error'))
+    expect(record.fail).not.toHaveBeenCalled()
+  })
+  function runDirectory(w, skipped) {
+    w.matchMedia = () => ({ matches: false, addEventListener() {} })
+    w.requestAnimationFrame = () => 0
+    w.cancelAnimationFrame = () => {}
+    w.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, { get: () => () => {} })
+    w.fetch = async () => ({ ok: false, status: 503 })
+    for (const name of ['runtime', 'catalog', 'lucian-catalog', 'components-catalog', 'adapter', 'chronology', 'sorting', 'popularity', 'sort-menu', 'taxonomy-data', 'taxonomy', 'lucian', 'playback', 'site']) {
+      if (name !== skipped) w.eval(read(`assets/${name}.js`))
+    }
+  }
+  it.each(['lucian-catalog', 'components-catalog'])('retains a recoverable %s failure when the remaining real scripts build a partial grid', skipped => {
+    const { w, d, records } = page()
+    w.eval(d.querySelector('script[data-mp-loading]').textContent)
+    const host = d.querySelector('#mp-grid-loading'), record = records.get(host)
+    d.querySelector(`script[src$="/${skipped}.js"]`).dispatchEvent(new w.Event('error'))
+    runDirectory(w, skipped)
+    expect(d.querySelectorAll('.tile').length).toBeGreaterThan(0)
+    expect(record.fail).toHaveBeenCalled()
+    expect(record.ready).not.toHaveBeenCalled()
+    expect(host.hidden).toBe(false)
+    expect(typeof record.options.retry).toBe('function')
+  })
+  it('does not build blank DOM previews when the sandbox adapter could not load', () => {
+    const { w, d, records } = page()
+    w.eval(d.querySelector('script[data-mp-loading]').textContent)
+    const host = d.querySelector('#mp-grid-loading'), record = records.get(host)
+    d.querySelector('script[src$="/lucian.js"]').dispatchEvent(new w.Event('error'))
+    runDirectory(w, 'lucian')
+    expect(record.ready).not.toHaveBeenCalled()
+    expect(record.fail).toHaveBeenCalled()
+    expect(host.hidden).toBe(false)
+    expect(d.querySelectorAll('.tile')).toHaveLength(0)
+  })
+  it('keeps initialization failures sticky even if a late callback reports ready', () => {
+    const { w, d, records } = page()
+    w.eval(d.querySelector('script[data-mp-loading]').textContent)
+    const host = d.querySelector('#mp-grid-loading'), record = records.get(host)
+    w.dispatchEvent(new w.ErrorEvent('error', { filename: 'https://waytoai.cn/motion-prompt/assets/adapter.js', message: 'initialization failed' }))
+    w.MP_GALLERY_LOADING.ready()
     expect(record.fail).toHaveBeenCalledOnce()
+    expect(record.ready).not.toHaveBeenCalled()
+    expect(host.hidden).toBe(false)
   })
   it('reports missing prerequisites instead of returning to an empty directory', () => {
     const { w } = page()
@@ -140,4 +181,17 @@ it('tracks only visible canvas waits, completes after a successful draw, and ret
   expect(detailRecord.ready).toHaveBeenCalledOnce()
   w.location.hash = ''; w.dispatchEvent(new w.HashChangeEvent('hashchange'))
   expect(detailRecord.destroy).toHaveBeenCalledOnce()
+})
+
+it.each(['components', 'lucian'])('installs the failure observer before any preview stylesheet (%s)', family => {
+  const paths = family === 'components'
+    ? JSON.parse(read('components/catalog.json')).map(entry => entry.previewUrl.replace('/motion-prompt/', ''))
+    : JSON.parse(read('lucian/catalog.json')).elements.map(entry => 'lucian/previews/' + entry.no + '.html')
+  for (const path of paths) {
+    const html = read(path)
+    const clock = html.indexOf('clock.js')
+    const stylesheet = html.indexOf('<link rel="stylesheet"')
+    expect(clock, path + ' has an early failure observer').toBeGreaterThan(0)
+    expect(clock, path + ' stylesheet errors must be observed').toBeLessThan(stylesheet)
+  }
 })

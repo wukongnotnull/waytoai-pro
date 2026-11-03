@@ -4,6 +4,7 @@
   if (window.WayToAILoading) return;
   var regions = new WeakMap();
   var images = new WeakSet();
+  var scenes = new WeakSet(), sceneModuleFailed = false;
   var words = {
     'zh-CN': { loading: '正在加载…', slow: '加载较慢，可继续等待或重试。', error: '加载失败，请重试。', slowPassive: '加载较慢，请稍候。', errorPassive: '暂时无法加载。', retry: '重试' },
     'zh-TW': { loading: '正在載入…', slow: '載入較慢，可繼續等待或重試。', error: '載入失敗，請重試。', slowPassive: '載入較慢，請稍候。', errorPassive: '暫時無法載入。', retry: '重試' },
@@ -159,11 +160,35 @@
     if (root.nodeType === 1 && root.matches('img[data-loading-image]')) watchImage(root);
     if (root.querySelectorAll) Array.prototype.forEach.call(root.querySelectorAll('img[data-loading-image]'), watchImage);
   }
+  function watchScene(host) {
+    if (scenes.has(host)) return;
+    scenes.add(host);
+    // A real scene can claim a newly rebuilt host before this observer runs.
+    if (regions.has(host)) return;
+    var controller = mount(host, { kind: 'media', retry: function () { window.location.reload(); } });
+    if (sceneModuleFailed) controller.fail();
+  }
+  function scanResources(root) {
+    root = root || document;
+    scanImages(root);
+    if (root.nodeType === 1 && root.matches('[data-scene-loading-host]')) watchScene(root);
+    if (root.querySelectorAll) Array.prototype.forEach.call(root.querySelectorAll('[data-scene-loading-host]'), watchScene);
+  }
+  // Scene pages have one module entry. Its download can fail before body markup is parsed.
+  document.addEventListener('error', function (event) {
+    var script = event.target;
+    if (!script || !script.matches || !script.matches('script[type="module"][src]')) return;
+    sceneModuleFailed = true;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-scene-loading-host]'), function (host) {
+      var controller = regions.get(host), state = host.getAttribute('data-loading-state');
+      if (controller && (state === 'pending' || state === 'slow')) controller.fail();
+    });
+  }, true);
   window.WayToAILoading = { mount: mount, scanImages: scanImages };
   // Observe streamed body markup: DOMContentLoaded can itself be held by a slow feature module.
   if (window.MutationObserver) new MutationObserver(function (records) {
-    records.forEach(function (record) { Array.prototype.forEach.call(record.addedNodes, scanImages); });
+    records.forEach(function (record) { Array.prototype.forEach.call(record.addedNodes, scanResources); });
   }).observe(document.documentElement, { childList: true, subtree: true });
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { scanImages(); }, { once: true });
-  else scanImages();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { scanResources(); }, { once: true });
+  else scanResources();
 })();

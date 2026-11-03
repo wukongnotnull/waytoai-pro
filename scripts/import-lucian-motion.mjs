@@ -8,7 +8,7 @@ const commit = execFileSync('git', ['-C', source, 'rev-parse', 'HEAD'], {encodin
 if (commit !== '7e339faa1cc5e87496cb7ce556a5b22aadbe76f8') throw new Error('Review and pin the new upstream version before importing')
 const out = resolve('public/motion-prompt/lucian')
 for (const dir of ['previews','code']) mkdirSync(join(out,dir),{recursive:true})
-if (process.argv.includes('--runtime-only')) { writeRuntime(); console.log(`Rebuilt Lucian runtime at ${commit}`); process.exit(0) }
+const runtimeOnly = process.argv.includes('--runtime-only')
 const cn = titles.map(t=>t[0]), tw = titles.map(t=>t[1])
 if(cn.length!==200 || tw.length!==200) throw new Error('Expected 200 translated titles')
 const cats = JSON.parse(read(join(source,'api/v1/index.json'),'utf8')).categories.filter(c=>+c.count && ['text-motion','hero-backgrounds','navigation','scroll-motion','sections-content','social-proof','commerce-pricing','forms-input','app-screens','site-builder-tools','cursor-hover','promos-rewards','data-motion'].includes(c.slug))
@@ -33,9 +33,9 @@ for(const [id,cat,category,title,tags,shape,hash,summary] of rows){
   if(!jsMatch) throw new Error('Missing script '+id)
   const html=code.slice(code.indexOf('<style>'),jsMatch.index).trim()
   const item={html:unbrand(html),js:unbrand(jsMatch[1]),demo:JSON.parse(unbrand(JSON.stringify(demo))),fluid:!!meta.fluid}
-  write(join(out,'code',id+'.txt'),code.replace('<style>', '<style>' + read(join(source,'src/tokens.css'),'utf8') + '</style>\n<style>'))
+  if (!runtimeOnly) write(join(out,'code',id+'.txt'),code.replace('<style>', '<style>' + read(join(source,'src/tokens.css'),'utf8') + '</style>\n<style>'))
   const data=JSON.stringify(item).replace(/</g,'\\u003c')
-  write(join(out,'previews',id+'.html'),`<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Web Motion — ${title.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../frame.css"></head><body data-view="grid"><div class="g-tile"><div class="g-stage"><div class="g-fit${meta.fluid?' is-fluid':''}"></div></div></div><script id="lucian-item" type="application/json">${data}</script><script src="../clock.js"></script><script src="../frame.js"></script></body></html>`)
+  write(join(out,'previews',id+'.html'),`<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Web Motion — ${title.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</title><script src="../clock.js"></script><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../frame.css"></head><body data-view="grid"><div class="g-tile"><div class="g-stage"><div class="g-fit${meta.fluid?' is-fluid':''}"></div></div></div><script id="lucian-item" type="application/json">${data}</script><script src="../frame.js"></script></body></html>`)
   const localized=(a,b,c)=>({'en':a,'zh-CN':b,'zh-TW':c})
   const c=categories.find(c=>c.slug===cat)
   elements.push({id:'L'+id,no:id,pack:'web-motion',renderer:'dom',slug:file.slice(4,-5),category:cat,width:400,height:300,cycle:12,
@@ -44,6 +44,7 @@ for(const [id,cat,category,title,tags,shape,hash,summary] of rows){
     spec:localized([summary],[summary],[summary]),use:localized(category,c['zh-CN'],c['zh-TW']),tags:tags.split(' ')})
 }
 if(elements.length!==200) throw new Error('Expected 200 animation elements')
+if (runtimeOnly) { writeRuntime(); console.log(`Rebuilt 200 Lucian preview documents and runtime at ${commit}`); process.exit(0) }
 const catalog={source:'https://github.com/Seokwoooo/lucian-uxui-prompt',commit,count:200,packs:[{pack:'web-motion',count:200,first:'L201',last:'L400',renderer:'dom',title:{en:'Web Motion','zh-CN':'网页动效','zh-TW':'網頁動效'},categories}],elements}
 write(join(out,'catalog.json'),JSON.stringify(catalog,null,2)+'\n')
 write('public/motion-prompt/assets/lucian-catalog.js',`/* Lucian UX/UI Prompt · MIT © 2026 Seokwoooo · ${commit} */\n(function(){var extra=${JSON.stringify(catalog)};var c=window.MP_CATALOG;c.packs.push(...extra.packs);c.elements.push(...extra.elements);c.count=c.elements.length;})();\n`)

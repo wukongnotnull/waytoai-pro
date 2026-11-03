@@ -8,9 +8,10 @@ let dom
 let doc
 let api
 
-function boot(body = '<div id="host"><p>Already readable</p></div>', lang = 'en') {
+function boot(body = '<div id="host"><p>Already readable</p></div>', lang = 'en', beforeRuntime) {
   dom = new JSDOM(`<!doctype html><html lang="${lang}"><head></head><body>${body}</body></html>`, { runScripts: 'outside-only', url: 'https://example.test/' })
   doc = dom.window.document
+  beforeRuntime?.(dom.window)
   dom.window.eval(runtime)
   api = dom.window.WayToAILoading
   expect(api, 'shared loading controller is available before page scripts').toBeDefined()
@@ -200,5 +201,94 @@ describe('opted-in product images', () => {
     host.querySelector('button').click()
     expect(host.dataset.loadingState).toBe('pending')
     expect(img.getAttribute('src')).toBe('/shot.png')
+  })
+})
+
+
+describe('scene feedback before its entry module is available', () => {
+  function bootStreamingPage() {
+    // A deferred module can keep the loading runtime's DOMContentLoaded handler pending.
+    boot('<p id="intro">Existing page text</p>', 'en', window => {
+      window.document.addEventListener('DOMContentLoaded', event => event.stopImmediatePropagation(), true)
+    })
+  }
+  function appendScene() {
+    const host = doc.createElement('div')
+    host.setAttribute('data-scene-loading-host', '')
+    host.innerHTML = '<canvas aria-hidden="true"></canvas>'
+    doc.body.appendChild(host)
+    return host
+  }
+  function scriptFailure(type = 'module') {
+    const script = doc.createElement('script')
+    script.type = type
+    script.src = '/_astro/Runtime.entry.js'
+    doc.head.appendChild(script)
+    script.dispatchEvent(new dom.window.Event('error'))
+  }
+
+  it('starts scene feedback from streamed markup without waiting for DOMContentLoaded or the scene module', async () => {
+    bootStreamingPage()
+    const host = appendScene()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(host.dataset.loadingState).toBe('pending')
+    expect(doc.querySelector('#intro').textContent).toBe('Existing page text')
+    vi.advanceTimersByTime(200)
+    expect(host.dataset.loadingVisible).toBe('true')
+    vi.advanceTimersByTime(9800)
+    expect(host.dataset.loadingState).toBe('slow')
+    expect(host.querySelector('button').hidden).toBe(false)
+  })
+
+  it('reports an entry module download failure even when it happens before the body host arrives', async () => {
+    bootStreamingPage()
+    scriptFailure()
+    const host = appendScene()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(host.dataset.loadingState).toBe('error')
+    expect(host.querySelector('[data-loading-message]').textContent).toBe('Unable to load. Please retry.')
+    expect(host.querySelector('button').hidden).toBe(false)
+  })
+
+  it('reports entry module failure immediately after a scene host has appeared', async () => {
+    bootStreamingPage()
+    const host = appendScene()
+    await vi.advanceTimersByTimeAsync(0)
+    scriptFailure()
+    expect(host.dataset.loadingState).toBe('error')
+    vi.advanceTimersByTime(11000)
+    expect(host.dataset.loadingState).toBe('error')
+  })
+
+  it('does not confuse a classic script failure with the scene entry module', async () => {
+    bootStreamingPage()
+    scriptFailure('text/javascript')
+    const host = appendScene()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(host.dataset.loadingState).toBe('pending')
+  })
+
+  it('hands the region to the real scene controller without keeping old fallback timers', async () => {
+    bootStreamingPage()
+    const host = appendScene()
+    await vi.advanceTimersByTimeAsync(0)
+    vi.advanceTimersByTime(500)
+    const scene = api.mount(host, { retry() {} })
+    scene.ready()
+    vi.advanceTimersByTime(11000)
+    expect(host.dataset.loadingState).toBe('ready')
+    expect(host.querySelector('[data-loading-feedback]')).toBeNull()
+    scriptFailure()
+    expect(host.dataset.loadingState).toBe('ready')
+  })
+
+  it('does not overwrite a real controller mounted before the mutation observer runs during scene rebuild', async () => {
+    bootStreamingPage()
+    const host = appendScene()
+    api.mount(host, { retry() {} }).ready()
+    await vi.advanceTimersByTimeAsync(0)
+    vi.advanceTimersByTime(11000)
+    expect(host.dataset.loadingState).toBe('ready')
+    expect(host.querySelector('[data-loading-feedback]')).toBeNull()
   })
 })

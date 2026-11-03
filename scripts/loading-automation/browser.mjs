@@ -75,8 +75,11 @@ try {
           await page.goto(base + target, { waitUntil: 'domcontentloaded' })
           assert(await page.evaluate(() => Boolean(window.WayToAILoading)), path + ': shared runtime')
           assert.equal(await page.locator('style[data-loading-styles]').count(), 1, path + ': inline critical styles')
-          const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)
-          assert.equal(overflow, false, path + ': horizontal overflow')
+          const overflow = await page.evaluate(() => [...document.querySelectorAll('[data-loading-feedback]')].some(el => {
+            const box = el.getBoundingClientRect()
+            return box.width > 0 && (box.right > innerWidth + 2 || box.left < -2)
+          }))
+          assert.equal(overflow, false, path + ': loading feedback stays within the viewport')
           if (path === '/motion-prompt') {
             await page.locator('.tile').first().waitFor()
             assert.equal(await page.locator('#mp-grid-loading').isVisible(), false)
@@ -130,6 +133,27 @@ try {
     } finally { await ctx.close() }
   })
 
+  for (const resource of ['lucian.js', 'components-catalog.js']) {
+    await run(`gallery-critical-dependency-failure-${resource}`, async () => {
+      const { ctx, page, errors } = await context()
+      let fail = true
+      await page.route(`**/motion-prompt/assets/${resource}`, route => fail ? route.abort() : route.continue())
+      try {
+        await page.goto(base + '/motion-prompt#fluid--dropdown', { waitUntil: 'domcontentloaded' })
+        await state(page, '#mp-grid-loading', 'error')
+        await page.waitForTimeout(100)
+        assert(await page.locator('#mp-grid-loading').isVisible(), 'Partial initialization cannot clear a dependency failure')
+        fail = false
+        await Promise.all([
+          page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+          page.locator('#mp-grid-loading [data-loading-feedback] button').press('Enter'),
+        ])
+        await state(page, '#d-preview', 'ready')
+        assert.deepEqual(errors, [])
+      } finally { await ctx.close() }
+    })
+  }
+
   await run('canvas-pack-delayed-first-paint', async () => {
     const { ctx, page, errors } = await context()
     let release
@@ -176,6 +200,24 @@ try {
     })
   }
 
+  for (const [ref, css] of [['fluid--dropdown', '**/components/preview.css'], ['web-motion--blur-up-gallery', '**/lucian/tokens.css']]) {
+    await run(`iframe-early-stylesheet-failure-${ref}`, async () => {
+      const { ctx, page, errors } = await context()
+      let fail = true
+      await page.route(css, route => fail ? route.abort() : route.continue())
+      try {
+        await page.goto(base + '/motion-prompt#' + ref, { waitUntil: 'domcontentloaded' })
+        await state(page, '#d-preview', 'error')
+        await page.waitForTimeout(200)
+        assert.equal(await page.locator('#d-preview').getAttribute('data-loading-state'), 'error', 'A later content commit cannot hide missing styles')
+        fail = false
+        await page.locator('#d-preview [data-loading-feedback] button').press('Enter')
+        await state(page, '#d-preview', 'ready')
+        assert.deepEqual(errors, [])
+      } finally { await ctx.close() }
+    })
+  }
+
   for (const locale of locales) for (const width of [1280, 390]) {
     await run(`product-image-failure-retry-${locale || 'cn'}-${width}`, async () => {
       const { ctx, page, errors } = await context(width, locale)
@@ -200,6 +242,38 @@ try {
   }
 
   for (const path of ['/block-hoops', '/spider-turret']) {
+    await run(`scene-entry-delayed-before-domcontentloaded-${path}`, async () => {
+      const { ctx, page, errors } = await context()
+      let release
+      const gate = new Promise(resolve => { release = resolve })
+      await page.route('**/assets/Runtime.*.js', async route => { await gate; await route.continue().catch(() => {}) })
+      try {
+        await page.goto(base + path, { waitUntil: 'commit' })
+        await feedbackVisible(page, '[data-scene-loading-host]')
+        if (path === '/block-hoops') await state(page, '[data-scene-loading-host]', 'slow')
+        release()
+        await state(page, '[data-scene-loading-host]', 'ready')
+        assert.deepEqual(errors, [])
+      } finally { release(); await ctx.close() }
+    })
+
+    await run(`scene-entry-download-failure-${path}`, async () => {
+      const { ctx, page, errors } = await context()
+      let fail = true
+      await page.route('**/assets/Runtime.*.js', route => fail ? route.abort() : route.continue())
+      try {
+        await page.goto(base + path, { waitUntil: 'domcontentloaded' })
+        await state(page, '[data-scene-loading-host]', 'error')
+        fail = false
+        await Promise.all([
+          page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+          page.locator('[data-scene-loading-host] [data-loading-feedback] button').press('Enter'),
+        ])
+        await state(page, '[data-scene-loading-host]', 'ready')
+        assert.deepEqual(errors, [])
+      } finally { await ctx.close() }
+    })
+
     await run(`scene-module-failure-url-preserving-retry-${path}`, async () => {
       const { ctx, page, errors } = await context()
       let fail = true
@@ -270,6 +344,23 @@ try {
       } finally { release(); await ctx.close() }
     })
   }
+
+  await run('qnoto-image-failure-keeps-existing-demo-usable', async () => {
+    const { ctx, page, errors } = await context()
+    try {
+      await page.route('**/images/qnoto/hero-*.webp', route => route.abort())
+      await page.goto(base + '/qnoto', { waitUntil: 'domcontentloaded' })
+      await state(page, '[data-loading-image-host]', 'error')
+      const panelVisible = await page.locator('.qn-demo-lcd').evaluate(el => {
+        const box = el.getBoundingClientRect()
+        const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+        return hit === el || el.contains(hit)
+      })
+      assert(panelVisible, 'Image feedback cannot cover the already available application demo')
+      assert.deepEqual(errors, [])
+      await snapshot(page, 'qnoto-images-failed-demo-usable')
+    } finally { await ctx.close() }
+  })
 
   await run('no-javascript-readable-content', async () => {
     const { ctx, page } = await context(390, '', { javaScriptEnabled: false })

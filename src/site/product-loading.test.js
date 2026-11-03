@@ -24,6 +24,10 @@ for (const locale of ['zh-CN', 'zh-TW', 'en']) {
       if (render === renderQnotoBody) {
         expect(d.querySelector('.qn-demo-mac > .loading-image > .qn-demo-photo')).not.toBeNull()
         expect(d.querySelector('.qn-demo-lcd > .loading-image > .qn-demo-wallpaper')).not.toBeNull()
+        // Each image's feedback belongs below its independently usable sibling
+        // layers, even though the feedback itself uses a positive z-index.
+        expect(d.querySelector('.qn-demo-mac > .loading-image').style.isolation).toBe('isolate')
+        expect(d.querySelector('.qn-demo-lcd > .loading-image').style.isolation).toBe('isolate')
       }
     })
     it.each([renderBlockhoopsBody, renderSpiderTurretBody])('confines 3D loading to its stage', render => {
