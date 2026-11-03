@@ -88,6 +88,7 @@ Warm|温热|溫熱
 Hot|高温|高溫
 Audio is not supported in this browser|此浏览器不支持音频|此瀏覽器不支援音訊
 WebGL is unavailable. Try a browser with hardware acceleration.|无法启动 WebGL，请使用支持硬件加速的浏览器|無法啟動 WebGL，請使用支援硬體加速的瀏覽器
+The 3D context was lost. Retry the scene.|三维渲染已中断，请重试场景。|三維渲染已中斷，請重試場景。
 The 3D context was lost. Reload the page to try again.|三维渲染已中断，请重新加载页面|三維渲染已中斷，請重新載入頁面
 Low frame rate detected. Render quality was reduced; all controls remain available.|检测到帧率较低，已降低画质，所有操作仍可使用|偵測到幀率較低，已降低畫質，所有操作仍可使用
 The interactive scene could not load. Reload the page to try again.|交互场景加载失败，请重新加载页面|互動場景載入失敗，請重新載入頁面

@@ -39,4 +39,9 @@ export function initializeManual(root) {
       }
     }
   })
+  return () => {
+    if (layer.hidden) return
+    layer.hidden = true
+    background.forEach((element, index) => { element.inert = previousInert[index] })
+  }
 }

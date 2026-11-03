@@ -23,6 +23,7 @@ execFileSync(process.execPath,['node_modules/@tailwindcss/cli/dist/index.mjs','-
 let style=read(join(out,'preview.css')).replace(/url\((?:["'])?\/motion-prompt\/components\/InterVariable.ttf(?:["'])?\)/g,`url(data:font/woff2;base64,${readFileSync(join(out,'InterVariable.woff2')).toString('base64')})`)
 write(join(out,'preview.css'),style)
 cpSync('scripts/motion-components/frame.js',join(out,'frame.js'))
+cpSync('scripts/data/preview-clock.js',resolve('public/motion-prompt/lucian/clock.js'))
 const banner='/*! Public component previews; source commits and complete licenses: '+base+'sources.json and '+base+'licenses/. */'
 const bundledPackages=new Set()
 for(const group of Object.keys(sources)){

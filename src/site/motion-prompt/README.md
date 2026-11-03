@@ -55,7 +55,25 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 
 更新流程：先按规则评估候选和重复效果，记录spec及失败测试；核实并更新输入锁和必要导入逻辑，使用干净的专用checkout导入，再重新生成产物并执行分层验证。升级原Motion Prompt时还需对照上游 `index.html` 和 `assets/site.js`，保留本站路径、语言及禁用callback的适配。
 
-### 输入校验（已实现）
+#### 局部加载与恢复（2026-11-03）
+
+全站共用加载控制器和关键 CSS 随 HTML 内联，不依赖图库目录或效果包。`#mp-grid-loading` 在目录脚本前提供三语列表占位，等待约 200ms 才展示静态骨架；目录建立完成后隐藏。目录脚本加载或初始化失败显示错误，重试重新加载当前 URL，保留分类参数与详情深链。HTML 尚未到达或外链 CSS 尚未允许绘制的阶段不能靠站内骨架消除。
+
+Canvas 仅给可见且未被详情覆盖的卡片/详情计时，以成功绘制为就绪，效果包失败或绘制失败提供反馈；隐藏、筛选、离屏和详情切换时销毁计时器。卡片保留整卡单链接，失败时仍可进入详情；重试按钮放在详情内，重新加载对应包，不增加卡片 Tab 停靠点。等待约 10s 后显示加载较慢，允许继续等待或重试；内容就绪立即替换，不设置最短展示时间。
+
+DOM 预览保留 `sandbox="allow-scripts"`，`iframe load` 只同步播放状态，不视为渲染成功。两类沙箱共用的 `clock.js` 在原生绘制边界后发送 `mp-preview-status`（`ready` / `failed`），父适配器验证 `event.source` 对应当前 iframe，旧实例消息不影响新实例。原生绘制通知不使用可暂停的预览时钟，减少动态和暂停状态也能完成。组件沿用 React 宿主已有的 `data-preview-status`；Lucian 在真实挂载/缩放/演示控制建立后标记就绪。资源错误、运行错误和 Promise rejection 发送失败，详情可重新挂载单个 iframe。
+
+`clock.js` 的权威本地源码现在是 `scripts/data/preview-clock.js`；组件构建和 Lucian 导入均复制此文件，不能单独修改产物。Lucian `frame.js` 仍由 `scripts/data/lucian-frame-host.js` 与锁定提交的上游 gallery 引擎生成。仅调整播放器时可执行：
+
+```sh
+node scripts/import-lucian-motion.mjs <锁定版本checkout> --runtime-only
+npm run build:motion-components
+npx vitest run src/site/motion-prompt/loading.test.js src/site/motion-prompt/playback.test.js src/site/motion-prompt/lucian.test.js src/site/motion-prompt/component-sources.test.js
+```
+
+`--runtime-only` 同样检查 Lucian HEAD 必须为 `7e339faa1cc5e87496cb7ce556a5b22aadbe76f8`，只重建 `clock.js`、`frame.js` 和 `frame.css`，不重新导入目录、组件实现或参考代码。本次没有变更参考工程模板、上游版本和许可证；共享加载方案与验收标准见 [spec](../../../docs/wukong-code-project/specs/2026-11-03-1525-loading-skeleton-design.md)，实际执行结果见本轮 QA 记录。
+
+## 输入校验（已实现）
 
 设计与验证过程见 [输入锁定spec](../../../docs/wukong-code-project/specs/2026-11-02-1650-motion-input-lock-design.md) 和 [实施计划](../../../docs/wukong-code-project/plans/2026-11-02-1650-motion-input-lock.md)。
 

@@ -16,6 +16,7 @@
   fitTile(fit.parentNode, fit);
   attachPlayer(fit, 0, 'tile');
   bindTakeover($('.g-tile'));
+  if (document.documentElement.dataset.previewStatus !== 'failed') document.documentElement.dataset.previewStatus = 'ready';
   new ResizeObserver(function () { fitTile(fit.parentNode, fit); }).observe(document.body);
   // Keep demo links and forms inside the preview.
   document.addEventListener('click', function (e) { if (e.target.closest('a[href]')) e.preventDefault(); });

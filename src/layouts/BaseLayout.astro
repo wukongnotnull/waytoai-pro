@@ -2,6 +2,7 @@
 import { htmlLang } from '../i18n/locales.js'
 import { assetUrl, fontAssetName } from '../site/asset-urls.js'
 import { analyticsLoaderHtml, normalizeWebsiteId } from '../site/analytics.js'
+import { loadingHeadHtml } from '../site/loading-state.js'
 
 const { locale, seoHtml, bodyClass } = Astro.props
 const websiteId = normalizeWebsiteId(import.meta.env.PUBLIC_UMAMI_WEBSITE_ID)
@@ -15,6 +16,7 @@ const analyticsHtml = analyticsLoaderHtml({ websiteId })
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.svg">
   <Fragment set:html={seoHtml} />
+  <Fragment set:html={loadingHeadHtml()} />
   <link rel="stylesheet" href={assetUrl(fontAssetName(locale))}>
   <slot name="head" />
   {analyticsHtml ? <Fragment set:html={analyticsHtml} /> : null}

@@ -1,3 +1,4 @@
+import { renderLoadingPlaceholder } from '../loading-state.js'
 import { escapeAttr, escapeHtml } from '../../components/html.js'
 import { TRACK_EVENT, umamiEventAttr } from '../../components/umami-event.js'
 import { getChronoBeeMessages } from '../../i18n/get-chronobee-messages.js'
@@ -124,11 +125,13 @@ export function renderChronoBeeBody(locale = DEFAULT_LOCALE) {
       <div class="cb-shell ds-shell">
         <aside class="cb-hero-shots" aria-label="${escapeAttr(t.heroH1)}" data-hero-carousel>
           <div class="cb-hero-track">
-            <figure class="is-active" data-hero-slide>
-              <img src="${escapeAttr(t.heroShots.record.src)}" alt="${escapeAttr(t.heroShots.record.alt)}" width="1024" height="768" fetchpriority="high" decoding="async">
+            <figure class="is-active loading-image" data-hero-slide data-loading-image-host data-loading-state="pending">
+              <img src="${escapeAttr(t.heroShots.record.src)}" alt="${escapeAttr(t.heroShots.record.alt)}" width="1024" height="768" fetchpriority="high" decoding="async" data-loading-image>
+              ${renderLoadingPlaceholder(locale)}
             </figure>
-            <figure data-hero-slide>
-              <img src="${escapeAttr(t.heroShots.ai.src)}" alt="${escapeAttr(t.heroShots.ai.alt)}" width="1024" height="768" fetchpriority="low" decoding="async">
+            <figure class="loading-image" data-hero-slide data-loading-image-host data-loading-state="pending">
+              <img src="${escapeAttr(t.heroShots.ai.src)}" alt="${escapeAttr(t.heroShots.ai.alt)}" width="1024" height="768" fetchpriority="low" decoding="async" data-loading-image>
+              ${renderLoadingPlaceholder(locale)}
             </figure>
           </div>
           <div class="cb-hero-dots" role="tablist" aria-label="${escapeAttr(t.heroShots.switcher)}">

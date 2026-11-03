@@ -8,6 +8,7 @@ const commit = execFileSync('git', ['-C', source, 'rev-parse', 'HEAD'], {encodin
 if (commit !== '7e339faa1cc5e87496cb7ce556a5b22aadbe76f8') throw new Error('Review and pin the new upstream version before importing')
 const out = resolve('public/motion-prompt/lucian')
 for (const dir of ['previews','code']) mkdirSync(join(out,dir),{recursive:true})
+if (process.argv.includes('--runtime-only')) { writeRuntime(); console.log(`Rebuilt Lucian runtime at ${commit}`); process.exit(0) }
 const cn = titles.map(t=>t[0]), tw = titles.map(t=>t[1])
 if(cn.length!==200 || tw.length!==200) throw new Error('Expected 200 translated titles')
 const cats = JSON.parse(read(join(source,'api/v1/index.json'),'utf8')).categories.filter(c=>+c.count && ['text-motion','hero-backgrounds','navigation','scroll-motion','sections-content','social-proof','commerce-pricing','forms-input','app-screens','site-builder-tools','cursor-hover','promos-rewards','data-motion'].includes(c.slug))
@@ -48,13 +49,17 @@ write(join(out,'catalog.json'),JSON.stringify(catalog,null,2)+'\n')
 write('public/motion-prompt/assets/lucian-catalog.js',`/* Lucian UX/UI Prompt · MIT © 2026 Seokwoooo · ${commit} */\n(function(){var extra=${JSON.stringify(catalog)};var c=window.MP_CATALOG;c.packs.push(...extra.packs);c.elements.push(...extra.elements);c.count=c.elements.length;})();\n`)
 copyFileSync(join(source,'LICENSE'),join(out,'LICENSE.txt'))
 copyFileSync(join(source,'src/tokens.css'),join(out,'tokens.css'))
-// Retain the complete upstream demo operation implementation, including pointer/scroll/keyboard demos.
-const gallery=read(join(source,'src/gallery/gallery.js'),'utf8')
-// Small 16:9 previews must contain the whole demo, even below 20% scale.
-const mount=gallery.slice(gallery.indexOf('  function mountInto('),gallery.indexOf('  /* ---------- 자동 재생:')).replace('k = Math.max(0.2, k);','k = Math.max(0, k);')
-const engine=gallery.slice(gallery.indexOf('  var autoOn ='),gallery.indexOf('  function setAuto(v)'))
-const ghostCSS=read(join(source,'src/gallery/gallery.css'),'utf8').match(/\.g-ghost\{[\s\S]*?@keyframes g-tap\{[^\n]*\}/)[0]
-// The imported functions are wrapped with a small standalone host defined in frame-host.js.
-write(join(out,'frame.js'),read('scripts/data/lucian-frame-host.js','utf8').replace('/* UPSTREAM_ENGINE */',()=>mount+'\n'+engine))
-write(join(out,'frame.css'),read('scripts/data/lucian-frame.css','utf8')+'\n'+ghostCSS)
+writeRuntime()
+function writeRuntime() {
+  copyFileSync('scripts/data/preview-clock.js',join(out,'clock.js'))
+  // Retain the complete upstream demo operation implementation, including pointer/scroll/keyboard demos.
+  const gallery=read(join(source,'src/gallery/gallery.js'),'utf8')
+  // Small 16:9 previews must contain the whole demo, even below 20% scale.
+  const mount=gallery.slice(gallery.indexOf('  function mountInto('),gallery.indexOf('  /* ---------- 자동 재생:')).replace('k = Math.max(0.2, k);','k = Math.max(0, k);')
+  const engine=gallery.slice(gallery.indexOf('  var autoOn ='),gallery.indexOf('  function setAuto(v)'))
+  const ghostCSS=read(join(source,'src/gallery/gallery.css'),'utf8').match(/\.g-ghost\{[\s\S]*?@keyframes g-tap\{[^\n]*\}/)[0]
+  // The imported functions are wrapped with a small standalone host defined in frame-host.js.
+  write(join(out,'frame.js'),read('scripts/data/lucian-frame-host.js','utf8').replace('/* UPSTREAM_ENGINE */',()=>mount+'\n'+engine))
+  write(join(out,'frame.css'),read('scripts/data/lucian-frame.css','utf8')+'\n'+ghostCSS)
+}
 console.log(`Imported ${elements.length} Lucian animations at ${commit}`)

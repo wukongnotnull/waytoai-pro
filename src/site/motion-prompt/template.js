@@ -47,9 +47,10 @@ export default `
       </div>
     </div>
     <div class="wrap" id="mp-results" role="group" data-t-attr="aria-label:resultsLabel">
+      <!-- MP_GRID_LOADING -->
       <div id="grid"></div>
       <p class="empty" id="empty" hidden data-t="empty">No matching samples. Try another name or tag.</p>
-      <noscript><p class="empty">JavaScript is required for animated previews. <a href="/motion-prompt/api/v1/en/catalog.tsv">Download the catalog</a>.</p></noscript>
+      <noscript><style>#mp-grid-loading{display:none}</style><p class="empty">JavaScript is required for animated previews. <a href="/motion-prompt/api/v1/en/catalog.tsv">Download the catalog</a>.</p></noscript>
     </div>
   </section>
 
