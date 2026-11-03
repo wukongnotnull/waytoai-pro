@@ -35,6 +35,7 @@ afterEach(async context=>{
 afterAll(async()=>{await browser?.close();if(server)await new Promise(done=>server.close(done))})
 async function fixture(reduced=false,size={width:344,height:194},lateFrame=false){
  page=await browser.newPage({viewport:{width:700,height:520},reducedMotion:reduced?'reduce':'no-preference'})
+ await page.goto('about:blank')
  await page.goto(fixtureBase+'/parent?width='+size.width+'&height='+size.height+'&late='+(lateFrame?'1':'0'),{waitUntil:'domcontentloaded'})
  const f=page.frameLocator('iframe');await f.locator('html[data-preview-status=ready]').waitFor();await f.getByRole('button',{name:'More reactions',exact:true}).waitFor()
  await page.waitForFunction(()=>window.__emojiReady)
@@ -67,6 +68,22 @@ async function assertClosed(f,trigger,previous){
  expect(await f.getByRole('button',{name:'Celebrate, 4 reactions',exact:true}).getAttribute('aria-pressed')).toBe('true')
  expect((await f.locator('html').evaluate(()=>window.__emojiKeys)).every(e=>e.trusted)).toBe(true)
 }
+async function observeNativeExit(f,pause){
+ if(pause)await page.evaluate(()=>{window.__emojiPartial=null;window.addEventListener('message',event=>{if(event.data?.type==='emoji-real-exit'){window.__emojiPartial=event.data;document.querySelector('iframe').contentWindow.postMessage({type:'mp-lucian-play',playing:false,reducedMotion:false},'*')}})})
+ await f.locator('[role=menu]').evaluate((menu,pause)=>{
+  window.__emojiExit=null;const native=Element.prototype.animate
+  Element.prototype.animate=function(keyframes,options){
+   const animation=native.apply(this,arguments),frames=animation.effect?.getKeyframes(),last=frames?.at(-1)
+   if((this===menu||menu.contains(this))&&Number(last?.opacity)===0)animation.ready.then(()=>{
+    if(!window.__emojiExit&&document.querySelector('[aria-label="More reactions"]').getAttribute('aria-expanded')==='false'&&menu.isConnected&&animation.playState==='running'){
+     window.__emojiExit={connected:true,state:animation.playState,time:animation.currentTime,duration:animation.effect.getTiming().duration,exitOpacity:Number(last.opacity),role:animation.effect.target.getAttribute('role')}
+     if(pause)parent.postMessage({type:'emoji-real-exit',...window.__emojiExit},'*')
+    }
+   })
+   return animation
+  }
+ },pause)
+}
 it('removes the real nested picker after initial-reduce selection instead of retaining a frozen exit ghost',async()=>{
  const f=await fixture(true,{width:344,height:194},true),trigger=await openWithThirdReaction(f),previous=await f.locator('[role=menu]').elementHandle()
  await page.waitForTimeout(100);await installLateFrame(f)
@@ -78,17 +95,10 @@ it('finishes a genuinely started normal exit on native mid-exit reduce without r
  await f.getByRole('menuitem',{name:'React with 👍',exact:true}).press('Enter');await expect.poll(()=>f.locator('[role=menu]').count(),{timeout:700}).toBe(0);await trigger.press('ArrowDown')
  const previous=await f.locator('[role=menu]').elementHandle()
  await expect.poll(()=>f.locator('[role=menu]').evaluate(el=>+getComputedStyle(el).opacity)).toBe(1)
- await page.evaluate(()=>{window.__emojiPartial=null;window.addEventListener('message',event=>{if(event.data?.type==='emoji-real-partial'){window.__emojiPartial=event.data;document.querySelector('iframe').contentWindow.postMessage({type:'mp-lucian-play',playing:false,reducedMotion:false},'*')}})})
- await f.locator('[role=menu]').evaluate(menu=>{
-  window.__emojiExit=null;const sample=()=>{
-   const trigger=document.querySelector('[aria-label="More reactions"]'),opacity=+getComputedStyle(menu).opacity
-   if(trigger.getAttribute('aria-expanded')==='false'&&menu.isConnected&&opacity>0&&opacity<.999){window.__emojiExit={opacity,connected:true,animations:menu.getAnimations({subtree:true}).map(a=>({state:a.playState,time:a.currentTime}))};parent.postMessage({type:'emoji-real-partial',...window.__emojiExit},'*');return}
-   if(menu.isConnected)requestAnimationFrame(sample)
-  };requestAnimationFrame(sample)
- })
+ await observeNativeExit(f,true)
  await f.getByRole('menuitem',{name:'React with 👍',exact:true}).press('Escape')
  await page.waitForFunction(()=>window.__emojiPartial)
- const partial=await page.evaluate(()=>window.__emojiPartial);expect(partial.opacity).toBeGreaterThan(0);expect(partial.opacity).toBeLessThan(.999);expect(partial.animations.some(a=>a.state==='running'&&a.time>0)).toBe(true)
+ const partial=await page.evaluate(()=>window.__emojiPartial);expect(partial).toMatchObject({connected:true,state:'running',exitOpacity:0});expect(partial.time).toBeGreaterThanOrEqual(0);expect(partial.duration).toBeGreaterThan(0)
  await f.locator('html.paused').waitFor();await page.emulateMedia({reducedMotion:'reduce'});await f.locator('html[data-static=true]').waitFor()
  await assertClosed(f,trigger,previous)
 })
@@ -103,7 +113,7 @@ it('keeps every choice painted and at least 98 percent inside the iframe after a
 it('keeps the same open menu and keyboard-active option through native reduce before selection',async()=>{
  const f=await fixture(false),trigger=await openWithThirdReaction(f),menu=await f.locator('[role=menu]').elementHandle()
  await f.getByRole('menuitem',{name:'React with 🎉',exact:true}).press('ArrowRight');await f.getByRole('menuitem',{name:'React with 💡',exact:true}).press('ArrowRight')
- const thumb=f.getByRole('menuitem',{name:'React with 👍',exact:true}),active=await thumb.elementHandle()
+ const thumb=f.locator('[role="menuitem"][aria-label="React with 👍"]'),active=await thumb.elementHandle()
  await page.emulateMedia({reducedMotion:'reduce'});await f.locator('html[data-static=true]').waitFor()
  expect(await menu.evaluate(el=>el.isConnected)).toBe(true);expect(await active.evaluate(el=>el.isConnected&&document.activeElement===el)).toBe(true);expect(await thumb.getAttribute('tabindex')).toBe('0')
  await thumb.press('Enter');await assertClosed(f,trigger,menu)
@@ -113,7 +123,7 @@ it('preserves the normal animated exit and completes the real menu removal with 
  await f.getByRole('menuitem',{name:'React with 👍',exact:true}).press('Enter');await expect.poll(()=>f.locator('[role=menu]').count(),{timeout:700}).toBe(0);await trigger.press('ArrowDown')
  const previous=await f.locator('[role=menu]').elementHandle()
  await expect.poll(()=>f.locator('[role=menu]').evaluate(el=>+getComputedStyle(el).opacity)).toBe(1)
- await f.locator('[role=menu]').evaluate(menu=>{window.__emojiExit=null;const sample=()=>{const p=+getComputedStyle(menu).opacity;if(document.querySelector('[aria-label="More reactions"]').getAttribute('aria-expanded')==='false'&&menu.isConnected&&p>0&&p<.999){window.__emojiExit={opacity:p};return}if(menu.isConnected)requestAnimationFrame(sample)};requestAnimationFrame(sample)})
+ await observeNativeExit(f,false)
  await f.getByRole('menuitem',{name:'React with 👍',exact:true}).press('Escape');await assertClosed(f,trigger,previous)
- expect(await f.locator('html').evaluate(()=>window.__emojiExit?.opacity)).toBeGreaterThan(0)
+ const exit=await f.locator('html').evaluate(()=>window.__emojiExit);expect(exit).toMatchObject({state:'running',exitOpacity:0});expect(exit.duration).toBeGreaterThan(0)
 })

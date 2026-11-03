@@ -1848,6 +1848,22 @@
       "refs": [
         "affectui--email-draft"
       ]
+    },
+    {
+      "commit": "9b150d43cd08e0dc71018666b482b6b6088107cc",
+      "at": "2026-11-03T12:18:42.000Z",
+      "summary": "Correct early Reminder state, remove frozen Emoji exits and fit all Swap controls without fee occlusion; keep normal interactions and immutable addedAt.",
+      "files": [
+        "scripts/motion-components/reviewed-adaptations.json",
+        "scripts/motion-components/smoothui.css",
+        "scripts/motion-components/smoothui-emoji.css",
+        "scripts/motion-components/smoothui-catalog.mjs"
+      ],
+      "refs": [
+        "animata--reminder-scheduler",
+        "smoothui--emoji-reaction",
+        "smoothui--swap-panel"
+      ]
     }
   ],
   "excludedChanges": [
@@ -1910,6 +1926,10 @@
     {
       "commit": "e21d2fd2ae074144ffce4f949c58f8c387cce530",
       "reason": "The other fifty-four component reference exports only carry the unused domain-specific shared CSS rule. Browser check/screenshot changes are validation infrastructure; only movin--domain receives a substantive update record."
+    },
+    {
+      "commit": "9b150d43cd08e0dc71018666b482b6b6088107cc",
+      "reason": "Only the three reviewed repairs materially change items. Other 92 external reference exports inherit narrowly scoped unused SmoothUI CSS; their own implementations, parameters and prompts, plus the original392 items, are unchanged. Preserve their addedAt/updatedAt."
     }
   ]
 }
