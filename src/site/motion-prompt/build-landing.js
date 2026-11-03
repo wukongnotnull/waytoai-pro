@@ -41,7 +41,7 @@ export function renderMotionPromptBody(locale = 'zh-CN') {
   const guideUi = JSON.stringify(detailGuideUi[locale]).replace(/</g, '\\u003c')
   const details = JSON.stringify(Object.fromEntries(Object.entries(detailTranslations).map(([id, entry]) => [id, entry[locale]]).filter(([, value]) => value))).replace(/</g, '\\u003c')
   const guides = JSON.stringify(Object.fromEntries(Object.entries(detailGuides).map(([id, entry]) => [id, entry[locale]]).filter(([, value]) => value))).replace(/</g, '\\u003c')
-  const scripts = ['canvas-i18n', 'runtime', 'character', 'scene', 'catalog', 'lucian-catalog', 'components-catalog', 'adapter', 'taxonomy-data', 'taxonomy', 'lucian', 'playback', 'site'].map(name => `<script defer src="/motion-prompt/assets/${name}.js"></script>`).join('\n')
+  const scripts = ['canvas-i18n', 'runtime', 'character', 'scene', 'catalog', 'lucian-catalog', 'components-catalog', 'adapter', 'chronology', 'sorting', 'popularity', 'sort-menu', 'taxonomy-data', 'taxonomy', 'lucian', 'playback', 'site'].map(name => `<script defer src="/motion-prompt/assets/${name}.js"></script>`).join('\n')
   return { bodyClass: 'ds-product motion-prompt-landing theme-light', html: `${nav}${body}<script type="application/json" id="mp-messages">${json}</script><script type="application/json" id="mp-detail-messages">${details}</script><script type="application/json" id="mp-detail-guides">${guides}</script><script type="application/json" id="mp-guide-ui">${guideUi}</script>${scripts}` }
 }
 export function buildMotionPromptLanding(locale = 'zh-CN') {

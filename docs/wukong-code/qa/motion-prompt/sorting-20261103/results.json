@@ -1,0 +1,133 @@
+{
+  "base": "http://127.0.0.1:4326",
+  "results": [
+    {
+      "locale": "zh-CN",
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "cards": 406,
+      "checks": [
+        "seven modes",
+        "keyboard open/navigation/commit/cancel/focus",
+        "no overflow",
+        "random filter/reload/share",
+        "language switch/back",
+        "empty search",
+        "clipboard",
+        "detail navigation/source",
+        "reduced motion",
+        "popularity empty/valid/failure"
+      ]
+    },
+    {
+      "locale": "zh-CN",
+      "device": "mobile",
+      "viewport": {
+        "width": 320,
+        "height": 780
+      },
+      "cards": 406,
+      "checks": [
+        "seven modes",
+        "keyboard open/navigation/commit/cancel/focus",
+        "no overflow",
+        "random filter/reload/share",
+        "language switch/back",
+        "empty search",
+        "clipboard",
+        "detail navigation/source",
+        "reduced motion",
+        "popularity empty/valid/failure"
+      ]
+    },
+    {
+      "locale": "zh-TW",
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "cards": 406,
+      "checks": [
+        "seven modes",
+        "keyboard open/navigation/commit/cancel/focus",
+        "no overflow",
+        "random filter/reload/share",
+        "language switch/back",
+        "empty search",
+        "clipboard",
+        "detail navigation/source",
+        "reduced motion",
+        "popularity empty/valid/failure"
+      ]
+    },
+    {
+      "locale": "zh-TW",
+      "device": "mobile",
+      "viewport": {
+        "width": 320,
+        "height": 780
+      },
+      "cards": 406,
+      "checks": [
+        "seven modes",
+        "keyboard open/navigation/commit/cancel/focus",
+        "no overflow",
+        "random filter/reload/share",
+        "language switch/back",
+        "empty search",
+        "clipboard",
+        "detail navigation/source",
+        "reduced motion",
+        "popularity empty/valid/failure"
+      ]
+    },
+    {
+      "locale": "en",
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "cards": 406,
+      "checks": [
+        "seven modes",
+        "keyboard open/navigation/commit/cancel/focus",
+        "no overflow",
+        "random filter/reload/share",
+        "language switch/back",
+        "empty search",
+        "clipboard",
+        "detail navigation/source",
+        "reduced motion",
+        "popularity empty/valid/failure"
+      ]
+    },
+    {
+      "locale": "en",
+      "device": "mobile",
+      "viewport": {
+        "width": 320,
+        "height": 780
+      },
+      "cards": 406,
+      "checks": [
+        "seven modes",
+        "keyboard open/navigation/commit/cancel/focus",
+        "no overflow",
+        "random filter/reload/share",
+        "language switch/back",
+        "empty search",
+        "clipboard",
+        "detail navigation/source",
+        "reduced motion",
+        "popularity empty/valid/failure"
+      ]
+    }
+  ],
+  "iframeContextsPreserved": 3,
+  "errors": []
+}

@@ -68,7 +68,7 @@ it('filters both libraries and loads only visible DOM previews, with local detai
   w.IntersectionObserver=class {constructor(cb){this.cb=cb;observers.push(this)}observe(){}disconnect(){}}
   w.fetch=async url=>({ok:true,text:async()=>read(url.replace('/motion-prompt/',''))})
   Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>{copied=text}}})
-  for(const f of ['runtime','catalog','lucian-catalog','adapter','taxonomy-data','taxonomy','lucian','playback','site']) w.eval(read(`assets/${f}.js`))
+  for(const f of ['runtime','catalog','lucian-catalog','adapter','sorting','popularity','taxonomy-data','taxonomy','lucian','playback','site']) w.eval(read(`assets/${f}.js`))
   expect(d.querySelectorAll('.tile')).toHaveLength(392)
   expect(d.querySelectorAll('#packs .chip')).toHaveLength(12)
   expect(d.querySelectorAll('.pack')).toHaveLength(11)
@@ -188,7 +188,7 @@ it('restores category and search history without the removed facet panel',async(
   w.HTMLElement.prototype.scrollIntoView=()=>{}
   w.IntersectionObserver=class {observe(){}disconnect(){}}
   w.matchMedia=()=>({matches:false,addEventListener(){}});w.requestAnimationFrame=()=>0;w.HTMLCanvasElement.prototype.getContext=()=>({});w.fetch=async()=>({ok:true,text:async()=>''})
-  for(const f of ['runtime','catalog','lucian-catalog','adapter','taxonomy-data','taxonomy','lucian','playback','site'])w.eval(read(`assets/${f}.js`))
+  for(const f of ['runtime','catalog','lucian-catalog','adapter','sorting','popularity','taxonomy-data','taxonomy','lucian','playback','site'])w.eval(read(`assets/${f}.js`))
   const visible=()=>Array.from(d.querySelectorAll('.tile-box:not([hidden]) .tile')).map(a=>a.dataset.id)
   expect(d.querySelector('#facet-panel')).toBeNull()
   expect(visible()).toHaveLength(23)
@@ -218,7 +218,7 @@ it.each(['zh-CN', 'zh-TW', 'en'])('uses the shared reading layout for all 392 de
   w.requestAnimationFrame = () => 0
   w.HTMLCanvasElement.prototype.getContext = () => ({})
   w.IntersectionObserver = class { observe(){} disconnect(){} }
-  for (const f of ['runtime','catalog','lucian-catalog','adapter','taxonomy-data','taxonomy','lucian','playback','site']) w.eval(read(`assets/${f}.js`))
+  for (const f of ['runtime','catalog','lucian-catalog','adapter','sorting','popularity','taxonomy-data','taxonomy','lucian','playback','site']) w.eval(read(`assets/${f}.js`))
   const ui = JSON.parse(d.querySelector('#mp-guide-ui').textContent)
   for (const group of w.MP_CATALOG.groups) {
     expect(d.getElementById('group-' + group.pack)?.tagName).toBe('SECTION')

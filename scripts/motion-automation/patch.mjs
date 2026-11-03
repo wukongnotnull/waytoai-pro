@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {isDeepStrictEqual} from 'node:util'
 
-const allowed=[/^public\/motion-prompt\//,/^src\/site\/motion-prompt\//,/^scripts\/vendor\/motion-components\//,/^scripts\/motion-components\/(?!input-lock\.(?:mjs|test\.js)$)/,/^docs\/wukong-code-project\/(specs|plans)\/[^/]*motion[^/]*\.md$/,/^scripts\/(build-motion-components\.mjs|import-motion-components\.mjs|build-motion-detail-fonts\.py)$/,/^src\/styles\/ds\/skins\/motion-prompt-landing\.css$/,/^package(?:-lock)?\.json$/]
+const allowed=[/^public\/motion-prompt\//,/^src\/site\/motion-prompt\//,/^scripts\/vendor\/motion-components\//,/^scripts\/motion-components\/(?!input-lock\.(?:mjs|test\.js)$)/,/^scripts\/motion-sorting\/history\.json$/,/^docs\/wukong-code-project\/(specs|plans)\/[^/]*motion[^/]*\.md$/,/^scripts\/(build-motion-components\.mjs|import-motion-components\.mjs|build-motion-detail-fonts\.py)$/,/^src\/styles\/ds\/skins\/motion-prompt-landing\.css$/,/^package(?:-lock)?\.json$/]
 export function validatePaths(paths){
  for(const path of paths)if(isAbsolute(path)||path.split(/[\\/]/).includes('..')||!allowed.some(re=>re.test(path)))throw new Error('Patch outside motion scope: '+path)
 }

@@ -4,6 +4,8 @@ const old={id:'V001',ref:'velora--old',pack:'velora',slug:'old',source:{upstream
 const added={id:'V005',ref:'velora--new',pack:'velora',slug:'new',source:{upstreamRef:'locked'},parameters:{speed:2}}
 it('allows motion implementation but refuses automation, deployment and unrelated paths',()=>{
  expect(()=>validatePaths(['scripts/motion-components/catalog.mjs','public/motion-prompt/code/new.txt'])).not.toThrow()
+ expect(()=>validatePaths(['scripts/motion-sorting/history.json'])).not.toThrow()
+ for(const p of ['scripts/motion-sorting/build-chronology.mjs','scripts/motion-sorting/popularity.mjs'])expect(()=>validatePaths([p]),p).toThrow()
  for(const p of ['.github/workflows/ci-cd.yml','AGENTS.md','scripts/motion-automation/patch.mjs','src/pages/index.astro','../outside'])expect(()=>validatePaths([p]),p).toThrow()
 })
 it('requires new refs to match actual unique additions and preserve existing entries',()=>{

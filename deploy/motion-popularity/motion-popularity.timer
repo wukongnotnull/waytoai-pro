@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh Motion Prompt copy popularity every hour
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+Unit=motion-popularity.service
+
+[Install]
+WantedBy=timers.target

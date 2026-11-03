@@ -16,6 +16,19 @@ export default `
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
             <input type="search" id="q" aria-controls="grid" autocomplete="off" spellcheck="false" placeholder="Search by name or tag" data-t-attr="placeholder:searchPh">
           </label>
+          <div class="sort-controls" id="mp-sort-controls">
+            <label for="sort" data-t="sortLabel">Sort</label>
+            <select id="sort" aria-controls="grid">
+              <option value="name-asc" data-t="sortNameAsc">Name A–Z</option>
+              <option value="name-desc" data-t="sortNameDesc">Name Z–A</option>
+              <option value="added-desc" data-t="sortAddedDesc">Recently added</option>
+              <option value="added-asc" data-t="sortAddedAsc">Oldest added</option>
+              <option value="updated-desc" data-t="sortUpdatedDesc">Recently updated</option>
+              <option value="random" data-t="sortRandom">Random</option>
+              <option value="popular" data-t="sortPopular">Most copied · 30 days</option>
+            </select>
+            <button type="button" class="btn btn-ghost" id="reshuffle" hidden data-t="reshuffle">Shuffle again</button>
+          </div>
           <button type="button" class="btn btn-ghost playtoggle" id="play" aria-pressed="true">
             <svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="2.5" width="3.6" height="11" rx="1" fill="currentColor"/><rect x="9.4" y="2.5" width="3.6" height="11" rx="1" fill="currentColor"/></svg>
             <svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.6v10.8a.6.6 0 0 0 .9.5l9-5.4a.6.6 0 0 0 0-1l-9-5.4a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg>
@@ -27,6 +40,7 @@ export default `
           <div class="chips chips-sub" id="cats" role="group" aria-label="カテゴリで絞り込む" data-t-attr="aria-label:catFilterLabel" hidden></div>
           <div class="chips chips-sub" id="subcats" role="group" data-t-attr="aria-label:subcatFilterLabel" hidden></div>
           <p class="count" id="count" role="status" aria-live="polite"></p>
+          <p id="sort-status" class="sort-status" role="status" aria-live="polite" hidden></p>
         </div>
       </div>
     </div>
