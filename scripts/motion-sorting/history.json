@@ -521,6 +521,40 @@
         "movin--strength",
         "movin--xy-pad"
       ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "commit": null,
+      "record": "docs/wukong-code-project/specs/2026-11-03-1101-motion-manual-daily-design.md",
+      "at": "2026-11-03T03:18:13.000Z",
+      "summary": "First reviewed local inclusion of ten Kokonut functional controls and ten AffectUI task/message components; upstream publication dates are not claimed. Pending full production acceptance.",
+      "files": [
+        "scripts/motion-components/kokonut-catalog.mjs",
+        "scripts/motion-components/affectui-catalog.mjs",
+        "scripts/motion-components/input-lock.json"
+      ],
+      "refs": [
+        "kokonut--amount-pad",
+        "kokonut--tip-selector",
+        "kokonut--seat-map",
+        "kokonut--spending-ring",
+        "kokonut--save-button",
+        "kokonut--ai-token-alternatives",
+        "kokonut--ai-diff-review",
+        "kokonut--ai-branches",
+        "kokonut--slot-picker",
+        "kokonut--location-picker",
+        "affectui--decision-inbox",
+        "affectui--email-draft",
+        "affectui--smart-recommendation",
+        "affectui--comment-thread",
+        "affectui--tool-call-card",
+        "affectui--message-actions",
+        "affectui--filter-menu",
+        "affectui--notification-stack",
+        "affectui--tips-panel",
+        "affectui--layer-stack"
+      ]
     }
   ],
   "updates": [

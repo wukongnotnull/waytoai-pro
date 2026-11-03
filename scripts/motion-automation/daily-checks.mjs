@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import {readable} from './reduced-checks.mjs'
 export async function checkDaily(page,f,e){
+ if(e.pack==='kokonut'){const {checkKokonut}=await import('./kokonut-checks.mjs');return checkKokonut(page,f,e)}
+ if(e.pack==='affectui'){const {checkAffectui}=await import('./affectui-checks.mjs');return checkAffectui(page,f,e)}
+ if(e.pack&&!['movin','fancy'].includes(e.pack))throw new Error('Unsupported daily check pack: '+e.pack)
  const input=f.locator('input').first(),slug=e.slug
  switch(slug){
  case 'histogram':await f.getByLabel('Minimum price').fill('6');await f.getByLabel('Maximum price').fill('18');await page.waitForTimeout(650);assert.equal(await f.locator('.field-histogram__bar[data-in]').count(),12);assert(await f.locator('.field-histogram__count').evaluate(el=>{const bins=24,counts=Array.from({length:bins},(_,i)=>{const x=i/bins,n=Math.sin(i*9.17)*43758.5;return Math.round(4+70*Math.exp(-(((x-.28)/.17)**2))+24*Math.exp(-(((x-.7)/.1)**2))+(n-Math.floor(n))*10)});return el.textContent===counts.slice(6,18).reduce((a,b)=>a+b,0)+' products'}),'filtered count reaches target');break

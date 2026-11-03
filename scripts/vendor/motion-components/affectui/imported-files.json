@@ -1,0 +1,83 @@
+{
+  "repo": "flohoeller/affectui",
+  "ref": "4b2703160b4f6851accf77f751c4d8c7fd6eb06f",
+  "files": [
+    {
+      "source": "LICENSE",
+      "target": "LICENSE",
+      "originalSha256": "3b02a57acfb985557a9a8244a0e84d8765c10ad4892ab6345c66fd688d998a14",
+      "sha256": "3b02a57acfb985557a9a8244a0e84d8765c10ad4892ab6345c66fd688d998a14",
+      "adaptation": "unchanged"
+    },
+    {
+      "source": "components/decision-inbox-clean.tsx",
+      "target": "components/decision-inbox-clean.tsx",
+      "originalSha256": "ee16580722d7aa5ce9a2319aa030c88cfa7bf119a9a18d31a71a181b1961880e",
+      "sha256": "809472f9982df94506917fc47af176d3cc72432cc8308c8b27da4999859286cc",
+      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
+    },
+    {
+      "source": "components/email-draft-clean.tsx",
+      "target": "components/email-draft-clean.tsx",
+      "originalSha256": "e110146f326967fbe7dd8aa7a0539d9e781c62cfee1ec8f70422cb1d64bba636",
+      "sha256": "19ba1544f8209d5f6831bf63f7e872a7aa9cc29486b2f162873b7d060837c74c",
+      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; React focus at textarea commit works with frozen RAF; original scheduled focus retained for normal mode.; When Email unmount cancels a queued local send, remove MQL listener as well so later reducing motion cannot send a canceled draft."
+    },
+    {
+      "source": "components/smart-recommendation-clean.tsx",
+      "target": "components/smart-recommendation-clean.tsx",
+      "originalSha256": "7185cca85927ef1d33f465f1a0b906987d3f7aefcf35298a59025ebd5c205392",
+      "sha256": "7185cca85927ef1d33f465f1a0b906987d3f7aefcf35298a59025ebd5c205392",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/comment-thread-clean.tsx",
+      "target": "components/comment-thread-clean.tsx",
+      "originalSha256": "0434e205ee0f15dd8913f4bbf4db89367662067144a572d18b9aaa79c233ecfd",
+      "sha256": "81aeee4295fb90deccb12533ffdb9166045f42caf9948bfed0559e30089333d4",
+      "adaptation": "module alias only; Actual native form submission is forbidden by opaque allow-scripts sandbox. Use the existing send handler from a real button without changing permissions.; Preserve Enter reply interaction without attempting native sandbox form submission. Preserve Chinese/Japanese IME composition confirmation.; Reduced motion should scroll to the new local reply directly, not animate native scrolling."
+    },
+    {
+      "source": "components/tool-call-card-clean.tsx",
+      "target": "components/tool-call-card-clean.tsx",
+      "originalSha256": "93f758484bf5521e2a1316d94c28ad7dd8e55aacc44a11795bc57939a12d0d96",
+      "sha256": "93f758484bf5521e2a1316d94c28ad7dd8e55aacc44a11795bc57939a12d0d96",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/message-actions-clean.tsx",
+      "target": "components/message-actions-clean.tsx",
+      "originalSha256": "5a9f9c7d325ab69257f52e3ba2ddc57d07c0058c9de11b234344df86d64050ee",
+      "sha256": "0f3b32e87e974846521d2c727f48172b4c2a2b18b7116a8f5e3b230f60671009",
+      "adaptation": "module alias only; Old outgoing text would remain superimposed when CSS animation and timer are frozen.; Feedback completes directly under reduce; wrapper reports local feedback persistently.; Upstream reports Copied even if native write rejects; keep actual success-only feedback without policy/Clipboard override. Demo omits copy action; full export still must be truthful.; Apply after existing initial-reduce Swap rule. Pending normal swap must remove outgoing React text when native MQL switches to reduce, even if gallery clock freezes the timer. Cleanup cancels both timer and listener."
+    },
+    {
+      "source": "components/filter-menu-clean.tsx",
+      "target": "components/filter-menu-clean.tsx",
+      "originalSha256": "77d27bd862251f0f626ea733cfea2f588e677a8fde6c20a0dcdf118c83ad8769",
+      "sha256": "77d27bd862251f0f626ea733cfea2f588e677a8fde6c20a0dcdf118c83ad8769",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/notification-stack-clean.tsx",
+      "target": "components/notification-stack-clean.tsx",
+      "originalSha256": "fc260428b1bbd7ea9e7ddaf71349130089d36ed7a88ffc6deac9d5c7b19a6bc0",
+      "sha256": "3523ce5c8fbaf106500465d1a68ee75ab2108ef54e0e79c6bef6bd16ef68a21e",
+      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
+    },
+    {
+      "source": "components/tips-panel-clean.tsx",
+      "target": "components/tips-panel-clean.tsx",
+      "originalSha256": "a2bdc4f75da979de58d357f5124a7628238688aeb07f294f5ff8c460987358a0",
+      "sha256": "a2bdc4f75da979de58d357f5124a7628238688aeb07f294f5ff8c460987358a0",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "illustrations/layer-stack.tsx",
+      "target": "illustrations/layer-stack.tsx",
+      "originalSha256": "4f8ea82ab8bca0c3a0a8f802eeaaa733fd2fac09b829f671519adbbaa8466cd6",
+      "sha256": "4f8ea82ab8bca0c3a0a8f802eeaaa733fd2fac09b829f671519adbbaa8466cd6",
+      "adaptation": "module alias only"
+    }
+  ]
+}

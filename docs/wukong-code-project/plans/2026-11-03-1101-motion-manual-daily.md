@@ -1,0 +1,73 @@
+# 手动完整整合执行记录
+
+目标：新正式收录不少于20项，接续performance成果并经现有CI正式启用，记录完整真实耗时。
+
+架构/栈：既有Git锁定快照→源码适配→React/TypeScript/motion本地隔离预览→完整Vite工程；Astro三语图库、Playwright真实验收。
+
+约束：原447/55不得重复计数；提速和修复新增0；三语/静态/字体/构建/真实复制和视觉终态不裁剪；不改沙箱/CSP/clock，不绕过保护；失败停发并保留证据；07:00调度不变。
+
+起始2026-11-03T03:01:40Z；不可变main544babc0f238e16a67308809165f619bcd1b8069。阶段JSON `.audit/run-20261103-manual/timing.json`。
+
+## 接续归属
+
+performance工作区8源摘要与报告全一致；11归属文件已独立spec89aea0c、实现0417299，普通merge最新main b4bd6b7，无冲突，47.16秒提交/合并子阶段，原证据保留。此时仅本地提交，不代表正式启用。当前main排序功能完整保留。
+
+## 实施顺序
+
+1. 持续跨仓库源码/许可/去重，先记录exact20清单/输入范围；扩展锁与同一Git对象导入。
+2. 页脚由当前正式samples和输入锁生成，先失败测试再实现。
+3. 每来源独立演示/三语清单/实际交互和终态断言；本地减少动态适配记录原始/适配摘要。
+4. TDD扩展规划器/new pack handlers；构建生成、排序审查时间、字体及完整工程。
+5. 全量静态测试/Node/build/i18n、计划、全适用本地浏览器/复制/参考工程。
+6. PR/main必要CI、既有部署与完整生产验收；精确汇总与阶段时长，保留全部失败。
+
+## 检索与正式清单
+
+持续检索中。任何未列入已审查精确清单的候选不作为正式新增或页脚来源。
+
+
+### 已审查Kokonut精确清单（实施前决定）
+
+仓库kokonut-labs/kokonutui锁4d497b7b03f02ffd07225e638c0b9ace3f892dbb，MIT ©2025 kokonutUI，本地/tmp/motion-discovery-a-20261103/kokonut干净checkout。K001–K010依次amount-pad、tip-selector、seat-map、spending-ring、save-button、ai-token-alternatives、ai-diff-review、ai-branches、slot-picker、location-picker；每项主路径components/kokonutui/<slug>.tsx，闭包与最近差异由审查JSON逐项补齐。无远图/Canvas/新增npm依赖。slide-to-confirm因冻结时钟下commit等待和cover动画双重依赖暂缓；undo-button因reduce倒计时语义风险暂缓，不降标凑数。三种AI界面仅本地固定数据，非模型接入。
+
+### 已审查AffectUI精确清单（实施前决定）
+
+仓库flohoeller/affectui锁4b2703160b4f6851accf77f751c4d8c7fd6eb06f，MIT ©2026 Florian Höller (adfects)，纯React闭包，无新增包/远程资产。A001–A010精确如下；回调/焦点/离场文本的reduce适配以可复现导入规则记录，不改共享冻结器。
+
+- A001 `decision-inbox`：`components/decision-inbox-clean.tsx`；近似`L279 slot-booking / 052 Accordion`；独立价值：A queue of independent human decisions with two answer paths, queue count and next-row handoff; not selecting a time or toggling static FAQ.
+- A002 `email-draft`：`components/email-draft-clean.tsx`；近似`L274 morphing-button-form`；独立价值：Full drafted-email review editor and reversible receipt; baseline is one-field subscription button, no recipient/tone/attachment workflow.
+- A003 `smart-recommendation`：`components/smart-recommendation-clean.tsx`；近似`053 Dropdown / L217 plan comparison`；独立价值：Recommendation lifecycle combines ranked alternative/signal evidence and reversible acceptance; does not only choose a dropdown item or compare plans.
+- A004 `comment-thread`：`components/comment-thread-clean.tsx`；近似`L215 support-chat / L224 cited-ai-answer`；独立价值：Thread attached to a record, per-reply expandable execution details and inline composer; baseline launcher chat/citation linking is a different output and behavior.
+- A005 `tool-call-card`：`components/tool-call-card-clean.tsx`；近似`L201 automation flow / L224 cited answer`；独立价值：Developer tool call inspector with expandable raw args/results/retry and grouped durations; flow chart and cited prose have no JSON inspector/retry states.
+- A006 `message-actions`：`components/message-actions-clean.tsx`；近似`166 Like button / L224 cited answer`；独立价值：AI message version navigation and structured negative-feedback editor are absent from a single like button or source-preview answer.
+- A007 `filter-menu`：`components/filter-menu-clean.tsx`；近似`061 Filter chips / L305 filter drawer / D014 chips`；独立价值：Persistent keyboard tree and width-measured chip overflow rather than opening a mobile result drawer or free-text tag editor.
+- A008 `notification-stack`：`components/notification-stack-clean.tsx`；近似`056 Toast / L253 purchase notification`；独立价值：User-managed queue of differently sized notices with depth and front-only interaction; baseline is single transient auto-dismiss toast.
+- A009 `tips-panel`：`components/tips-panel-clean.tsx`；近似`068 step indicator / L201 automation flow`；独立价值：Independent actionable onboarding tips with per-tile done states and scrollable grid, not sequential one-way progress pipeline.
+- A010 `layer-stack`：`illustrations/layer-stack.tsx`；近似`L202 isometric data blocks / L213 feature tabs`；独立价值：Exploded architectural layers with exactly one selectable lifted layer; baseline chart changes bar heights by values or shows tab panels.
+
+完整跨库检索与候选对比由审查报告保留，未选项不计入数量和页脚。
+
+## 本轮精确检索和去重证据
+
+共审查Kokonut、AffectUI、Animata、Animate UI、UI Layouts及锁定Fancy六库。Kokonut25个源码候选、第二路21个源码候选保留，正式选择exact20，候选不计入。不可变版本、许可、路径、核心实现、最近旧项与排除理由详下列已审查记录；全部源文件还逐个做raw Git blob原始摘要与适配摘要复核，23文件通过。
+
+- Koko `amount-pad`：近似`movin--calc`；算式求值/单位换算不同；本项货币数字键盘，逗号共享位置、宽度自适应缩放、小数/上限/余额及send本地回调。
+- Koko `tip-selector`：近似`L278`；旧项按席位数量算套餐；本项百分比连贯拖选、预设百分比、凑整小费金额与总额滚动，明确小费确认用途。
+- Koko `seat-map`：近似`L278`；旧项只加减席位人数；本项二维座位布局、禁售/无障碍座位、行拖绘选、孤座提醒、逐座chips和分层价格。
+- Koko `spending-ring`：近似`L204`；旧项预算泡泡重分组；本项可转动/甩动的SVG分段消费环，固定顶部读针与分类吸附，读数跟随过针切换。
+- Koko `save-button`：近似`magicui--animated-subscribe-button`；订阅仅双标签；本项书签丝带勾选、收藏集合popover、切换或新建集合，状态可逆。
+- Koko `ai-token-alternatives`：近似`movin--query`；旧项解析搜索词法；本项逐词候选概率可视化、键盘选择候选、替换词语、编辑chips单独撤销和heat开关。
+- Koko `ai-diff-review`：近似`L325`；旧项X光代码镜头只展示；本项文件/hunk展开，逐文件接受拒绝/撤销与整体决定，输入固定本地代码差异。
+- Koko `ai-branches`：近似`L215`；旧项单线客服会话；本项编辑历史消息创建新分支、兄弟版本前后切换、树形SVG rail和路径选取。
+- Koko `slot-picker`：近似`L279`；旧项单一预约格分裂确认；本项按自由区间计算时长可用起点、日条选择、blocked片段、调整时长后重新吸附时间。
+- Koko `location-picker`：近似`L262`；旧项地图与门店列表联动；本项在纯本地矢量街区拖地图定位固定落针，snap临街上下车点、返回当前位置、地址确认。
+
+明确排除：Animate UI实际MIT+Commons Clause限制组件再分发；Animata若干widgets为静态排版/已有网格叠牌近似；UI Layouts无新增独立价值的备用项及Fancy近似组件不计数；Affect OTP/segmented/ticker/thinking/marquee等分别与已有验证码、tabs、数值滚动、思考指示、跑马灯重复。Koko hold/slide/undo本轮因减少动态下等待冻结时钟或倒计时语义成本暂缓，不能换名凑数。
+
+旧55项仅继承新命名空间CSS和参考配置新增未使用alias，核心实现、参数和三语内容未改，不刷新其item updatedAt；新20以实际reviewed-local-record时间2026-11-03T03:18:13.000Z登记，不声称上游发布日期或生产上线时间。
+
+## 发布前真实失败与适配（开发诊断，均未发布）
+
+初始Affect分类用了不存在的cards/lists等路径，严格taxonomy中止整个父图库；实际VM/pageerror重现，新增全目录真实树路径测试先红再绿，按功能用途修复而未放宽校验。Affect原生表单和Koko新建收藏的submit被allow-scripts沙箱在submit事件前阻止，改为同一source算法的click/Enter+IMEguard，保留原form fallback，不加allow-forms。Koko上游MotionuseReducedMotion只读取初值，局部采用真实MQL订阅；私有SVG/path/bar/opacity初态需要显式静态终态。稳定Presence必须两模式相同Children.map保持Reactkey，实际金额混字/双textarea失败证明了该问题，不能改整体Demo key清空输入掩盖。Affect处理中发送/决策/通知、旧词退场切reduce时由MQL完成/取消回调，不等冻结0ms timer，正常保留原时长。Toolcontainer-type无width导致0px，显式w-full可操作。原始完整/partial错误与修复日志全部在.audit/run-20261103-manual，partial不计矩阵。
+
+参考工程依赖闭包静态失败先证明Affect导出漏motion：虽然上游React-only，共享mount.tsx导入MotionConfig，故完整工程须带固定motion依赖；根项目无新npm依赖。两CIjob新增的真实Chromium单测fixture要求浏览器先安装；仅将Node22旧install前移并为Node20同位置安装，所有测试/构建/专项/保护保持，未新增发布通道或dispatch。

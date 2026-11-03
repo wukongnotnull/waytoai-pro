@@ -5246,5 +5246,2273 @@
         "Respect reduced motion; pause offscreen and preserve keyboard interaction."
       ]
     }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "amount-pad",
+    "id": "K001",
+    "component": "AmountPad",
+    "path": "components/kokonutui/amount-pad.tsx",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "fields"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "金额键盘逐字弹簧重排",
+      "zh-TW": "金額鍵盤逐字彈簧重排",
+      "en": "Spring-reflow Money Keypad"
+    },
+    "meaning": {
+      "zh-CN": "数字键盘插入小数与分组逗号，数字以共享位置重排；长金额自动缩小，发送后显示本地回执。",
+      "zh-TW": "數字鍵盤插入小數與分組逗號，數字以共享位置重排；長金額自動縮小，傳送後顯示本機回執。",
+      "en": "A numeric keypad reflows digits and grouping commas with shared positions, scales long amounts to fit and shows a local send receipt."
+    },
+    "use": {
+      "zh-CN": "用于转账金额输入演示；不同于算式输入，不连接账户或实际转账。",
+      "zh-TW": "用於轉帳金額輸入示範；不同於算式輸入，不連接帳戶或實際轉帳。",
+      "en": "Use for transfer-amount entry rather than arithmetic input. The demo never connects accounts or sends money."
+    },
+    "parameters": {
+      "recipient": {
+        "name": "Maya Local",
+        "handle": "@local"
+      },
+      "currency": "$",
+      "max": 500,
+      "balance": 1000,
+      "presets": [
+        20,
+        50,
+        100
+      ]
+    },
+    "export": "AmountPadDemo",
+    "source": {
+      "repo": "kokonut-labs/kokonutui",
+      "upstreamRef": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "path": "components/kokonutui/amount-pad.tsx",
+      "url": "https://github.com/kokonut-labs/kokonutui/blob/4d497b7b03f02ffd07225e638c0b9ace3f892dbb/components/kokonutui/amount-pad.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 56,
+    "cycle": 8,
+    "ref": "kokonut--amount-pad",
+    "codeUrl": "/motion-prompt/code/kokonut--amount-pad.txt",
+    "previewUrl": "/motion-prompt/components/previews/kokonut--amount-pad.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function AmountPadDemo(){\n const [result,setResult]=useState('Local amount entry')\n return <Shell slug=\"amount-pad\" result={result}><AmountPad {...{\"recipient\":{\"name\":\"Maya Local\",\"handle\":\"@local\"},\"currency\":\"$\",\"max\":500,\"balance\":1000,\"presets\":[20,50,100]}} className=\"koko-widget\" onSend={(amount:number)=>setResult('Sent $'+amount.toFixed(2)+' locally')}/></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
+    "attribution": "MIT © 2025 kokonutUI",
+    "tags": [
+      "Kokonut UI",
+      "amount-pad",
+      "AmountPad",
+      "react"
+    ],
+    "category": "fields",
+    "summary": {
+      "zh-CN": "数字键盘插入小数与分组逗号，数字以共享位置重排；长金额自动缩小，发送后显示本地回执。",
+      "zh-TW": "數字鍵盤插入小數與分組逗號，數字以共享位置重排；長金額自動縮小，傳送後顯示本機回執。",
+      "en": "A numeric keypad reflows digits and grouping commas with shared positions, scales long amounts to fit and shows a local send receipt."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：金额键盘逐字弹簧重排",
+      "zh-TW": "請在我的專案加入這個互動：金額鍵盤逐字彈簧重排",
+      "en": "Add this interaction to my project: Spring-reflow Money Keypad"
+    },
+    "spec": {
+      "zh-CN": [
+        "数字键盘插入小数与分组逗号，数字以共享位置重排；长金额自动缩小，发送后显示本地回执。",
+        "演示参数：{\"recipient\":{\"name\":\"Maya Local\",\"handle\":\"@local\"},\"currency\":\"$\",\"max\":500,\"balance\":1000,\"presets\":[20,50,100]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "數字鍵盤插入小數與分組逗號，數字以共享位置重排；長金額自動縮小，傳送後顯示本機回執。",
+        "示範參數：{\"recipient\":{\"name\":\"Maya Local\",\"handle\":\"@local\"},\"currency\":\"$\",\"max\":500,\"balance\":1000,\"presets\":[20,50,100]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "A numeric keypad reflows digits and grouping commas with shared positions, scales long amounts to fit and shows a local send receipt.",
+        "Demo parameters: {\"recipient\":{\"name\":\"Maya Local\",\"handle\":\"@local\"},\"currency\":\"$\",\"max\":500,\"balance\":1000,\"presets\":[20,50,100]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "tip-selector",
+    "id": "K002",
+    "component": "TipSelector",
+    "path": "components/kokonutui/tip-selector.tsx",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "selection"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "drag"
+      ]
+    },
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "百分比刻度带小费凑整",
+      "zh-TW": "百分比刻度帶小費湊整",
+      "en": "Ruler-based Tip and Round-up"
+    },
+    "meaning": {
+      "zh-CN": "拖曳连续百分比刻度带，选择预设或凑整总额；指针、填充与小费金额同步，确认后切换勾选。",
+      "zh-TW": "拖曳連續百分比刻度帶，選擇預設或湊整總額；指標、填充與小費金額同步，確認後切換勾選。",
+      "en": "Drag a continuous percentage ruler, select a preset or round up the total. Its marker, fill and tip stay synchronized before local confirmation."
+    },
+    "use": {
+      "zh-CN": "用于订单小费调整；演示仅计算本地总额，不执行支付。",
+      "zh-TW": "用於訂單小費調整；示範僅計算本機總額，不執行付款。",
+      "en": "Use for order gratuity selection, with local arithmetic only and no payment."
+    },
+    "parameters": {
+      "subtotal": 40,
+      "recipient": {
+        "name": "Sam",
+        "note": "Local courier demo"
+      },
+      "percents": [
+        10,
+        15,
+        20
+      ],
+      "defaultPercent": 15,
+      "max": 30,
+      "currency": "$"
+    },
+    "export": "TipSelectorDemo",
+    "source": {
+      "repo": "kokonut-labs/kokonutui",
+      "upstreamRef": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "path": "components/kokonutui/tip-selector.tsx",
+      "url": "https://github.com/kokonut-labs/kokonutui/blob/4d497b7b03f02ffd07225e638c0b9ace3f892dbb/components/kokonutui/tip-selector.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 57,
+    "cycle": 8,
+    "ref": "kokonut--tip-selector",
+    "codeUrl": "/motion-prompt/code/kokonut--tip-selector.txt",
+    "previewUrl": "/motion-prompt/components/previews/kokonut--tip-selector.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function TipSelectorDemo(){\n const [result,setResult]=useState('Local gratuity calculator')\n return <Shell slug=\"tip-selector\" result={result}><TipSelector {...{\"subtotal\":40,\"recipient\":{\"name\":\"Sam\",\"note\":\"Local courier demo\"},\"percents\":[10,15,20],\"defaultPercent\":15,\"max\":30,\"currency\":\"$\"}} className=\"koko-widget\" onPay={(total:number)=>setResult('Confirmed $'+total.toFixed(2)+' locally')}/></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
+    "attribution": "MIT © 2025 kokonutUI",
+    "tags": [
+      "Kokonut UI",
+      "tip-selector",
+      "TipSelector",
+      "react"
+    ],
+    "category": "selection",
+    "summary": {
+      "zh-CN": "拖曳连续百分比刻度带，选择预设或凑整总额；指针、填充与小费金额同步，确认后切换勾选。",
+      "zh-TW": "拖曳連續百分比刻度帶，選擇預設或湊整總額；指標、填充與小費金額同步，確認後切換勾選。",
+      "en": "Drag a continuous percentage ruler, select a preset or round up the total. Its marker, fill and tip stay synchronized before local confirmation."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：百分比刻度带小费凑整",
+      "zh-TW": "請在我的專案加入這個互動：百分比刻度帶小費湊整",
+      "en": "Add this interaction to my project: Ruler-based Tip and Round-up"
+    },
+    "spec": {
+      "zh-CN": [
+        "拖曳连续百分比刻度带，选择预设或凑整总额；指针、填充与小费金额同步，确认后切换勾选。",
+        "演示参数：{\"subtotal\":40,\"recipient\":{\"name\":\"Sam\",\"note\":\"Local courier demo\"},\"percents\":[10,15,20],\"defaultPercent\":15,\"max\":30,\"currency\":\"$\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "拖曳連續百分比刻度帶，選擇預設或湊整總額；指標、填充與小費金額同步，確認後切換勾選。",
+        "示範參數：{\"subtotal\":40,\"recipient\":{\"name\":\"Sam\",\"note\":\"Local courier demo\"},\"percents\":[10,15,20],\"defaultPercent\":15,\"max\":30,\"currency\":\"$\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Drag a continuous percentage ruler, select a preset or round up the total. Its marker, fill and tip stay synchronized before local confirmation.",
+        "Demo parameters: {\"subtotal\":40,\"recipient\":{\"name\":\"Sam\",\"note\":\"Local courier demo\"},\"percents\":[10,15,20],\"defaultPercent\":15,\"max\":30,\"currency\":\"$\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "seat-map",
+    "id": "K003",
+    "component": "SeatMap",
+    "path": "components/kokonutui/seat-map.tsx",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "selection"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "drag"
+      ]
+    },
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "行内拖绘多选影院座位",
+      "zh-TW": "行內拖繪多選影院座位",
+      "en": "Paint-to-select Cinema Seats"
+    },
+    "meaning": {
+      "zh-CN": "按座位图选择或沿一行拖绘座位，禁售座位不可选；孤座提示、选择标签和总价共同更新。",
+      "zh-TW": "按座位圖選擇或沿一行拖繪座位，禁售座位不可選；孤座提示、選擇標籤和總價共同更新。",
+      "en": "Select actual seat positions or paint along a row. Sold seats remain blocked while orphan warnings, selected chips and the price update."
+    },
+    "use": {
+      "zh-CN": "用于影院与场馆订位，区别于仅加减人数的价格计算器；所有座位均为本地模拟。",
+      "zh-TW": "用於影院與場館訂位，區別於僅加減人數的價格計算器；所有座位均為本機模擬。",
+      "en": "Use for venue-seat booking rather than a seat-count price calculator. Inventory is fixed local data."
+    },
+    "parameters": {
+      "title": "Local cinema",
+      "subtitle": "Demo screening · 19:30",
+      "tiers": [
+        {
+          "name": "Standard",
+          "price": 15,
+          "rows": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "blocks": [
+        4
+      ],
+      "taken": [
+        "A3"
+      ],
+      "accessible": [
+        "B1"
+      ],
+      "maxSeats": 3,
+      "currency": "$"
+    },
+    "export": "SeatMapDemo",
+    "source": {
+      "repo": "kokonut-labs/kokonutui",
+      "upstreamRef": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "path": "components/kokonutui/seat-map.tsx",
+      "url": "https://github.com/kokonut-labs/kokonutui/blob/4d497b7b03f02ffd07225e638c0b9ace3f892dbb/components/kokonutui/seat-map.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 58,
+    "cycle": 8,
+    "ref": "kokonut--seat-map",
+    "codeUrl": "/motion-prompt/code/kokonut--seat-map.txt",
+    "previewUrl": "/motion-prompt/components/previews/kokonut--seat-map.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function SeatMapDemo(){\n const [result,setResult]=useState('Choose local seats')\n return <Shell slug=\"seat-map\" result={result}><SeatMap {...{\"title\":\"Local cinema\",\"subtitle\":\"Demo screening · 19:30\",\"tiers\":[{\"name\":\"Standard\",\"price\":15,\"rows\":[\"A\",\"B\"]}],\"blocks\":[4],\"taken\":[\"A3\"],\"accessible\":[\"B1\"],\"maxSeats\":3,\"currency\":\"$\"}} className=\"koko-widget\" onChange={(seats:string[])=>setResult('Seats: '+(seats.join(', ')||'none'))} onContinue={(seats:string[],total:number)=>setResult('Reserved '+seats.join(', ')+' · $'+total.toFixed(2)+' locally')}/></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
+    "attribution": "MIT © 2025 kokonutUI",
+    "tags": [
+      "Kokonut UI",
+      "seat-map",
+      "SeatMap",
+      "react"
+    ],
+    "category": "selection",
+    "summary": {
+      "zh-CN": "按座位图选择或沿一行拖绘座位，禁售座位不可选；孤座提示、选择标签和总价共同更新。",
+      "zh-TW": "按座位圖選擇或沿一行拖繪座位，禁售座位不可選；孤座提示、選擇標籤和總價共同更新。",
+      "en": "Select actual seat positions or paint along a row. Sold seats remain blocked while orphan warnings, selected chips and the price update."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：行内拖绘多选影院座位",
+      "zh-TW": "請在我的專案加入這個互動：行內拖繪多選影院座位",
+      "en": "Add this interaction to my project: Paint-to-select Cinema Seats"
+    },
+    "spec": {
+      "zh-CN": [
+        "按座位图选择或沿一行拖绘座位，禁售座位不可选；孤座提示、选择标签和总价共同更新。",
+        "演示参数：{\"title\":\"Local cinema\",\"subtitle\":\"Demo screening · 19:30\",\"tiers\":[{\"name\":\"Standard\",\"price\":15,\"rows\":[\"A\",\"B\"]}],\"blocks\":[4],\"taken\":[\"A3\"],\"accessible\":[\"B1\"],\"maxSeats\":3,\"currency\":\"$\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "按座位圖選擇或沿一行拖繪座位，禁售座位不可選；孤座提示、選擇標籤和總價共同更新。",
+        "示範參數：{\"title\":\"Local cinema\",\"subtitle\":\"Demo screening · 19:30\",\"tiers\":[{\"name\":\"Standard\",\"price\":15,\"rows\":[\"A\",\"B\"]}],\"blocks\":[4],\"taken\":[\"A3\"],\"accessible\":[\"B1\"],\"maxSeats\":3,\"currency\":\"$\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Select actual seat positions or paint along a row. Sold seats remain blocked while orphan warnings, selected chips and the price update.",
+        "Demo parameters: {\"title\":\"Local cinema\",\"subtitle\":\"Demo screening · 19:30\",\"tiers\":[{\"name\":\"Standard\",\"price\":15,\"rows\":[\"A\",\"B\"]}],\"blocks\":[4],\"taken\":[\"A3\"],\"accessible\":[\"B1\"],\"maxSeats\":3,\"currency\":\"$\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "spending-ring",
+    "id": "K004",
+    "component": "SpendingRing",
+    "path": "components/kokonutui/spending-ring.tsx",
+    "taxonomy": {
+      "path": [
+        "data",
+        "charts"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "drag"
+      ]
+    },
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "固定读针消费分段旋环",
+      "zh-TW": "固定讀針消費分段旋環",
+      "en": "Fixed-pointer Spending Ring"
+    },
+    "meaning": {
+      "zh-CN": "拖曳或甩动分段环，分类经过顶部固定读针时更新金额；松开后吸附到分类中心，方向键也可旋转。",
+      "zh-TW": "拖曳或甩動分段環，分類經過頂部固定讀針時更新金額；放開後吸附到分類中心，方向鍵也可旋轉。",
+      "en": "Turn or flick segmented spending arcs under a fixed top marker. The readout follows each category and the ring snaps to a segment center; arrow keys also work."
+    },
+    "use": {
+      "zh-CN": "用于消费分类探索，区别于预算气泡重组与只读饼图；减少动态时直接到达分类角度。",
+      "zh-TW": "用於消費分類探索，區別於預算泡泡重組與唯讀圓餅圖；減少動態時直接到達分類角度。",
+      "en": "Use for spending exploration rather than regrouped budget bubbles or a passive pie. Reduced motion selects the final angle immediately."
+    },
+    "parameters": {
+      "title": "Local spending",
+      "currency": "USD",
+      "categories": [
+        {
+          "name": "Food",
+          "amount": 90,
+          "change": 0,
+          "stroke": "stroke-blue-500",
+          "dot": "bg-blue-500"
+        },
+        {
+          "name": "Travel",
+          "amount": 60,
+          "change": -5,
+          "stroke": "stroke-orange-500",
+          "dot": "bg-orange-500"
+        },
+        {
+          "name": "Tools",
+          "amount": 30,
+          "change": 3,
+          "stroke": "stroke-emerald-500",
+          "dot": "bg-emerald-500"
+        }
+      ]
+    },
+    "export": "SpendingRingDemo",
+    "source": {
+      "repo": "kokonut-labs/kokonutui",
+      "upstreamRef": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "path": "components/kokonutui/spending-ring.tsx",
+      "url": "https://github.com/kokonut-labs/kokonutui/blob/4d497b7b03f02ffd07225e638c0b9ace3f892dbb/components/kokonutui/spending-ring.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 59,
+    "cycle": 8,
+    "ref": "kokonut--spending-ring",
+    "codeUrl": "/motion-prompt/code/kokonut--spending-ring.txt",
+    "previewUrl": "/motion-prompt/components/previews/kokonut--spending-ring.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function SpendingRingDemo(){\n const total={\"title\":\"Local spending\",\"currency\":\"USD\",\"categories\":[{\"name\":\"Food\",\"amount\":90,\"change\":0,\"stroke\":\"stroke-blue-500\",\"dot\":\"bg-blue-500\"},{\"name\":\"Travel\",\"amount\":60,\"change\":-5,\"stroke\":\"stroke-orange-500\",\"dot\":\"bg-orange-500\"},{\"name\":\"Tools\",\"amount\":30,\"change\":3,\"stroke\":\"stroke-emerald-500\",\"dot\":\"bg-emerald-500\"}]}.categories.reduce((sum:number,category:{amount:number})=>sum+category.amount,0)\n const formatted=new Intl.NumberFormat('en-US',{style:'currency',currency:{\"title\":\"Local spending\",\"currency\":\"USD\",\"categories\":[{\"name\":\"Food\",\"amount\":90,\"change\":0,\"stroke\":\"stroke-blue-500\",\"dot\":\"bg-blue-500\"},{\"name\":\"Travel\",\"amount\":60,\"change\":-5,\"stroke\":\"stroke-orange-500\",\"dot\":\"bg-orange-500\"},{\"name\":\"Tools\",\"amount\":30,\"change\":3,\"stroke\":\"stroke-emerald-500\",\"dot\":\"bg-emerald-500\"}]}.currency}).format(total)\n return <Shell slug=\"spending-ring\" result={'Total '+formatted}><SpendingRing {...{\"title\":\"Local spending\",\"currency\":\"USD\",\"categories\":[{\"name\":\"Food\",\"amount\":90,\"change\":0,\"stroke\":\"stroke-blue-500\",\"dot\":\"bg-blue-500\"},{\"name\":\"Travel\",\"amount\":60,\"change\":-5,\"stroke\":\"stroke-orange-500\",\"dot\":\"bg-orange-500\"},{\"name\":\"Tools\",\"amount\":30,\"change\":3,\"stroke\":\"stroke-emerald-500\",\"dot\":\"bg-emerald-500\"}]}} className=\"koko-widget\"/></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
+    "attribution": "MIT © 2025 kokonutUI",
+    "tags": [
+      "Kokonut UI",
+      "spending-ring",
+      "SpendingRing",
+      "react"
+    ],
+    "category": "charts",
+    "summary": {
+      "zh-CN": "拖曳或甩动分段环，分类经过顶部固定读针时更新金额；松开后吸附到分类中心，方向键也可旋转。",
+      "zh-TW": "拖曳或甩動分段環，分類經過頂部固定讀針時更新金額；放開後吸附到分類中心，方向鍵也可旋轉。",
+      "en": "Turn or flick segmented spending arcs under a fixed top marker. The readout follows each category and the ring snaps to a segment center; arrow keys also work."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：固定读针消费分段旋环",
+      "zh-TW": "請在我的專案加入這個互動：固定讀針消費分段旋環",
+      "en": "Add this interaction to my project: Fixed-pointer Spending Ring"
+    },
+    "spec": {
+      "zh-CN": [
+        "拖曳或甩动分段环，分类经过顶部固定读针时更新金额；松开后吸附到分类中心，方向键也可旋转。",
+        "演示参数：{\"title\":\"Local spending\",\"currency\":\"USD\",\"categories\":[{\"name\":\"Food\",\"amount\":90,\"change\":0,\"stroke\":\"stroke-blue-500\",\"dot\":\"bg-blue-500\"},{\"name\":\"Travel\",\"amount\":60,\"change\":-5,\"stroke\":\"stroke-orange-500\",\"dot\":\"bg-orange-500\"},{\"name\":\"Tools\",\"amount\":30,\"change\":3,\"stroke\":\"stroke-emerald-500\",\"dot\":\"bg-emerald-500\"}]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "拖曳或甩動分段環，分類經過頂部固定讀針時更新金額；放開後吸附到分類中心，方向鍵也可旋轉。",
+        "示範參數：{\"title\":\"Local spending\",\"currency\":\"USD\",\"categories\":[{\"name\":\"Food\",\"amount\":90,\"change\":0,\"stroke\":\"stroke-blue-500\",\"dot\":\"bg-blue-500\"},{\"name\":\"Travel\",\"amount\":60,\"change\":-5,\"stroke\":\"stroke-orange-500\",\"dot\":\"bg-orange-500\"},{\"name\":\"Tools\",\"amount\":30,\"change\":3,\"stroke\":\"stroke-emerald-500\",\"dot\":\"bg-emerald-500\"}]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Turn or flick segmented spending arcs under a fixed top marker. The readout follows each category and the ring snaps to a segment center; arrow keys also work.",
+        "Demo parameters: {\"title\":\"Local spending\",\"currency\":\"USD\",\"categories\":[{\"name\":\"Food\",\"amount\":90,\"change\":0,\"stroke\":\"stroke-blue-500\",\"dot\":\"bg-blue-500\"},{\"name\":\"Travel\",\"amount\":60,\"change\":-5,\"stroke\":\"stroke-orange-500\",\"dot\":\"bg-orange-500\"},{\"name\":\"Tools\",\"amount\":30,\"change\":3,\"stroke\":\"stroke-emerald-500\",\"dot\":\"bg-emerald-500\"}]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "save-button",
+    "id": "K005",
+    "component": "SaveButton",
+    "path": "components/kokonutui/save-button.tsx",
+    "taxonomy": {
+      "path": [
+        "actions",
+        "buttons"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "pointer"
+      ]
+    },
+    "triggers": [
+      "click",
+      "pointer"
+    ],
+    "name": {
+      "zh-CN": "丝带书签收藏集合切换",
+      "zh-TW": "絲帶書籤收藏集合切換",
+      "en": "Ribbon Bookmark Collection Picker"
+    },
+    "meaning": {
+      "zh-CN": "点击收藏时丝带形书签从顶部填墨，状态浮层显示当前集合；可以移动到其他集合或新建集合，并可再次取消。",
+      "zh-TW": "點擊收藏時絲帶形書籤從頂部填墨，狀態浮層顯示目前集合；可以移至其他集合或新增集合，並可再次取消。",
+      "en": "Saving fills a ribbon-shaped bookmark from the top and opens a collection status panel. Move the item to another collection, create one or remove the save."
+    },
+    "use": {
+      "zh-CN": "用于内容收藏与归档，区别于只切换两段文字的订阅按钮；集合仅保存在当前演示。",
+      "zh-TW": "用於內容收藏與歸檔，區別於僅切換兩段文字的訂閱按鈕；集合僅保存在目前示範。",
+      "en": "Use for content saving and collection organization rather than a two-label subscription button. Collections stay in this demo."
+    },
+    "parameters": {
+      "collections": [
+        {
+          "id": "ideas",
+          "name": "Ideas",
+          "count": 3,
+          "color": "bg-blue-100"
+        },
+        {
+          "id": "work",
+          "name": "Work",
+          "count": 2,
+          "color": "bg-orange-100"
+        }
+      ],
+      "defaultCollection": "ideas"
+    },
+    "export": "SaveCollectionDemo",
+    "source": {
+      "repo": "kokonut-labs/kokonutui",
+      "upstreamRef": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "path": "components/kokonutui/save-button.tsx",
+      "url": "https://github.com/kokonut-labs/kokonutui/blob/4d497b7b03f02ffd07225e638c0b9ace3f892dbb/components/kokonutui/save-button.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 60,
+    "cycle": 8,
+    "ref": "kokonut--save-button",
+    "codeUrl": "/motion-prompt/code/kokonut--save-button.txt",
+    "previewUrl": "/motion-prompt/components/previews/kokonut--save-button.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function SaveCollectionDemo(){\n const [result,setResult]=useState('No local save')\n return <Shell slug=\"save-button\" result={result}><SaveButton {...{\"collections\":[{\"id\":\"ideas\",\"name\":\"Ideas\",\"count\":3,\"color\":\"bg-blue-100\"},{\"id\":\"work\",\"name\":\"Work\",\"count\":2,\"color\":\"bg-orange-100\"}],\"defaultCollection\":\"ideas\"}} className=\"koko-widget\" onSave={(id:string)=>setResult('Saved to '+id)} onMove={(id:string)=>setResult('Moved to '+id)} onRemove={()=>setResult('Removed local save')}/></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
+    "attribution": "MIT © 2025 kokonutUI",
+    "tags": [
+      "Kokonut UI",
+      "save-button",
+      "SaveButton",
+      "react"
+    ],
+    "category": "buttons",
+    "summary": {
+      "zh-CN": "点击收藏时丝带形书签从顶部填墨，状态浮层显示当前集合；可以移动到其他集合或新建集合，并可再次取消。",
+      "zh-TW": "點擊收藏時絲帶形書籤從頂部填墨，狀態浮層顯示目前集合；可以移至其他集合或新增集合，並可再次取消。",
+      "en": "Saving fills a ribbon-shaped bookmark from the top and opens a collection status panel. Move the item to another collection, create one or remove the save."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：丝带书签收藏集合切换",
+      "zh-TW": "請在我的專案加入這個互動：絲帶書籤收藏集合切換",
+      "en": "Add this interaction to my project: Ribbon Bookmark Collection Picker"
+    },
+    "spec": {
+      "zh-CN": [
+        "点击收藏时丝带形书签从顶部填墨，状态浮层显示当前集合；可以移动到其他集合或新建集合，并可再次取消。",
+        "演示参数：{\"collections\":[{\"id\":\"ideas\",\"name\":\"Ideas\",\"count\":3,\"color\":\"bg-blue-100\"},{\"id\":\"work\",\"name\":\"Work\",\"count\":2,\"color\":\"bg-orange-100\"}],\"defaultCollection\":\"ideas\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "點擊收藏時絲帶形書籤從頂部填墨，狀態浮層顯示目前集合；可以移至其他集合或新增集合，並可再次取消。",
+        "示範參數：{\"collections\":[{\"id\":\"ideas\",\"name\":\"Ideas\",\"count\":3,\"color\":\"bg-blue-100\"},{\"id\":\"work\",\"name\":\"Work\",\"count\":2,\"color\":\"bg-orange-100\"}],\"defaultCollection\":\"ideas\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Saving fills a ribbon-shaped bookmark from the top and opens a collection status panel. Move the item to another collection, create one or remove the save.",
+        "Demo parameters: {\"collections\":[{\"id\":\"ideas\",\"name\":\"Ideas\",\"count\":3,\"color\":\"bg-blue-100\"},{\"id\":\"work\",\"name\":\"Work\",\"count\":2,\"color\":\"bg-orange-100\"}],\"defaultCollection\":\"ideas\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "ai-token-alternatives",
+    "id": "K006",
+    "component": "AITokenAlternatives",
+    "path": "components/kokonutui/ai-token-alternatives.tsx",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "fields"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "逐词概率候选替换与撤销",
+      "zh-TW": "逐詞機率候選替換與復原",
+      "en": "Token Probability Alternatives"
+    },
+    "meaning": {
+      "zh-CN": "回答中的可替换词带概率热度；点击词语展开候选概率条，选择后重写对应词语，并可逐项撤销。",
+      "zh-TW": "回答中的可替換詞帶機率熱度；點擊詞語展開候選機率條，選擇後重寫對應詞語，並可逐項復原。",
+      "en": "Replaceable words expose a probability heatmap. Open a word to compare candidate bars, choose a replacement and revert individual edits."
+    },
+    "use": {
+      "zh-CN": "用于解释与编辑本地生成文本样本；区别于搜索词法补全，不连接模型或宣称真实模型概率。",
+      "zh-TW": "用於解釋與編輯本機生成文字樣本；區別於搜尋詞法補全，不連接模型或宣稱真實模型機率。",
+      "en": "Use to explain and edit a fixed local text sample, rather than query syntax completion. Probabilities are examples and no model is called."
+    },
+    "parameters": {
+      "prompt": "Choose a local launch tone.",
+      "slots": [
+        {
+          "id": "tone",
+          "options": [
+            {
+              "text": "clear",
+              "p": 0.65
+            },
+            {
+              "text": "warm",
+              "p": 0.25
+            },
+            {
+              "text": "brief",
+              "p": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    "export": "TokenAlternativesDemo",
+    "source": {
+      "repo": "kokonut-labs/kokonutui",
+      "upstreamRef": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "path": "components/kokonutui/ai-token-alternatives.tsx",
+      "url": "https://github.com/kokonut-labs/kokonutui/blob/4d497b7b03f02ffd07225e638c0b9ace3f892dbb/components/kokonutui/ai-token-alternatives.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 61,
+    "cycle": 8,
+    "ref": "kokonut--ai-token-alternatives",
+    "codeUrl": "/motion-prompt/code/kokonut--ai-token-alternatives.txt",
+    "previewUrl": "/motion-prompt/components/previews/kokonut--ai-token-alternatives.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function TokenAlternativesDemo(){\n return <Shell slug=\"ai-token-alternatives\"><AITokenAlternatives {...{\"prompt\":\"Choose a local launch tone.\",\"slots\":[{\"id\":\"tone\",\"options\":[{\"text\":\"clear\",\"p\":0.65},{\"text\":\"warm\",\"p\":0.25},{\"text\":\"brief\",\"p\":0.1}]}]}} className=\"koko-widget\" compose={()=>['Choose ',{slot:'tone'},' for the local launch.']}/></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
+    "attribution": "MIT © 2025 kokonutUI",
+    "tags": [
+      "Kokonut UI",
+      "ai-token-alternatives",
+      "AITokenAlternatives",
+      "react"
+    ],
+    "category": "fields",
+    "summary": {
+      "zh-CN": "回答中的可替换词带概率热度；点击词语展开候选概率条，选择后重写对应词语，并可逐项撤销。",
+      "zh-TW": "回答中的可替換詞帶機率熱度；點擊詞語展開候選機率條，選擇後重寫對應詞語，並可逐項復原。",
+      "en": "Replaceable words expose a probability heatmap. Open a word to compare candidate bars, choose a replacement and revert individual edits."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：逐词概率候选替换与撤销",
+      "zh-TW": "請在我的專案加入這個互動：逐詞機率候選替換與復原",
+      "en": "Add this interaction to my project: Token Probability Alternatives"
+    },
+    "spec": {
+      "zh-CN": [
+        "回答中的可替换词带概率热度；点击词语展开候选概率条，选择后重写对应词语，并可逐项撤销。",
+        "演示参数：{\"prompt\":\"Choose a local launch tone.\",\"slots\":[{\"id\":\"tone\",\"options\":[{\"text\":\"clear\",\"p\":0.65},{\"text\":\"warm\",\"p\":0.25},{\"text\":\"brief\",\"p\":0.1}]}]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "回答中的可替換詞帶機率熱度；點擊詞語展開候選機率條，選擇後重寫對應詞語，並可逐項復原。",
+        "示範參數：{\"prompt\":\"Choose a local launch tone.\",\"slots\":[{\"id\":\"tone\",\"options\":[{\"text\":\"clear\",\"p\":0.65},{\"text\":\"warm\",\"p\":0.25},{\"text\":\"brief\",\"p\":0.1}]}]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Replaceable words expose a probability heatmap. Open a word to compare candidate bars, choose a replacement and revert individual edits.",
+        "Demo parameters: {\"prompt\":\"Choose a local launch tone.\",\"slots\":[{\"id\":\"tone\",\"options\":[{\"text\":\"clear\",\"p\":0.65},{\"text\":\"warm\",\"p\":0.25},{\"text\":\"brief\",\"p\":0.1}]}]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "ai-diff-review",
+    "id": "K007",
+    "component": "AIDiffReview",
+    "path": "components/kokonutui/ai-diff-review.tsx",
+    "taxonomy": {
+      "path": [
+        "pages",
+        "apps"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "逐文件代码差异接受拒绝",
+      "zh-TW": "逐檔案程式差異接受拒絕",
+      "en": "Per-file Diff Accept and Reject"
+    },
+    "meaning": {
+      "zh-CN": "展开代码差异区块，接受或拒绝单个文件；动作栏变为可撤销结果，总接受数量与加减行统计同步。",
+      "zh-TW": "展開程式差異區塊，接受或拒絕單一檔案；動作列變為可復原結果，總接受數量與增減行統計同步。",
+      "en": "Expand real diff hunks and accept or reject individual files. Action rows become undo states while decision counts and added/removed totals remain synchronized."
+    },
+    "use": {
+      "zh-CN": "用于编码审阅界面；演示传固定本地差异，不连接AI、不执行代码或写入文件。",
+      "zh-TW": "用於編碼審閱介面；示範傳入固定本機差異，不連接AI、不執行程式或寫入檔案。",
+      "en": "Use for code-review interfaces. The demo supplies fixed local diffs and neither calls AI, executes code nor writes files."
+    },
+    "parameters": {
+      "files": [
+        {
+          "path": "greeting.ts",
+          "created": true,
+          "hunks": [
+            {
+              "start": 1,
+              "lines": [
+                {
+                  "type": "remove",
+                  "text": "export const greeting = \"Hello\""
+                },
+                {
+                  "type": "add",
+                  "text": "export const greeting = \"Welcome\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "style.css",
+          "hunks": [
+            {
+              "start": 1,
+              "lines": [
+                {
+                  "type": "add",
+                  "text": ".greeting { color: #333; }"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "export": "DiffReviewDemo",
+    "source": {
+      "repo": "kokonut-labs/kokonutui",
+      "upstreamRef": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "path": "components/kokonutui/ai-diff-review.tsx",
+      "url": "https://github.com/kokonut-labs/kokonutui/blob/4d497b7b03f02ffd07225e638c0b9ace3f892dbb/components/kokonutui/ai-diff-review.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 62,
+    "cycle": 8,
+    "ref": "kokonut--ai-diff-review",
+    "codeUrl": "/motion-prompt/code/kokonut--ai-diff-review.txt",
+    "previewUrl": "/motion-prompt/components/previews/kokonut--ai-diff-review.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function DiffReviewDemo(){\n const [result,setResult]=useState('Review local code examples')\n return <Shell slug=\"ai-diff-review\" result={result}><AIDiffReview {...{\"files\":[{\"path\":\"greeting.ts\",\"created\":true,\"hunks\":[{\"start\":1,\"lines\":[{\"type\":\"remove\",\"text\":\"export const greeting = \\\"Hello\\\"\"},{\"type\":\"add\",\"text\":\"export const greeting = \\\"Welcome\\\"\"}]}]},{\"path\":\"style.css\",\"hunks\":[{\"start\":1,\"lines\":[{\"type\":\"add\",\"text\":\".greeting { color: #333; }\"}]}]}]}} className=\"koko-widget\" onDecision={(path:string,decision:string)=>setResult(path+': '+decision)}/></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
+    "attribution": "MIT © 2025 kokonutUI",
+    "tags": [
+      "Kokonut UI",
+      "ai-diff-review",
+      "AIDiffReview",
+      "react"
+    ],
+    "category": "apps",
+    "summary": {
+      "zh-CN": "展开代码差异区块，接受或拒绝单个文件；动作栏变为可撤销结果，总接受数量与加减行统计同步。",
+      "zh-TW": "展開程式差異區塊，接受或拒絕單一檔案；動作列變為可復原結果，總接受數量與增減行統計同步。",
+      "en": "Expand real diff hunks and accept or reject individual files. Action rows become undo states while decision counts and added/removed totals remain synchronized."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：逐文件代码差异接受拒绝",
+      "zh-TW": "請在我的專案加入這個互動：逐檔案程式差異接受拒絕",
+      "en": "Add this interaction to my project: Per-file Diff Accept and Reject"
+    },
+    "spec": {
+      "zh-CN": [
+        "展开代码差异区块，接受或拒绝单个文件；动作栏变为可撤销结果，总接受数量与加减行统计同步。",
+        "演示参数：{\"files\":[{\"path\":\"greeting.ts\",\"created\":true,\"hunks\":[{\"start\":1,\"lines\":[{\"type\":\"remove\",\"text\":\"export const greeting = \\\"Hello\\\"\"},{\"type\":\"add\",\"text\":\"export const greeting = \\\"Welcome\\\"\"}]}]},{\"path\":\"style.css\",\"hunks\":[{\"start\":1,\"lines\":[{\"type\":\"add\",\"text\":\".greeting { color: #333; }\"}]}]}]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "展開程式差異區塊，接受或拒絕單一檔案；動作列變為可復原結果，總接受數量與增減行統計同步。",
+        "示範參數：{\"files\":[{\"path\":\"greeting.ts\",\"created\":true,\"hunks\":[{\"start\":1,\"lines\":[{\"type\":\"remove\",\"text\":\"export const greeting = \\\"Hello\\\"\"},{\"type\":\"add\",\"text\":\"export const greeting = \\\"Welcome\\\"\"}]}]},{\"path\":\"style.css\",\"hunks\":[{\"start\":1,\"lines\":[{\"type\":\"add\",\"text\":\".greeting { color: #333; }\"}]}]}]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Expand real diff hunks and accept or reject individual files. Action rows become undo states while decision counts and added/removed totals remain synchronized.",
+        "Demo parameters: {\"files\":[{\"path\":\"greeting.ts\",\"created\":true,\"hunks\":[{\"start\":1,\"lines\":[{\"type\":\"remove\",\"text\":\"export const greeting = \\\"Hello\\\"\"},{\"type\":\"add\",\"text\":\"export const greeting = \\\"Welcome\\\"\"}]}]},{\"path\":\"style.css\",\"hunks\":[{\"start\":1,\"lines\":[{\"type\":\"add\",\"text\":\".greeting { color: #333; }\"}]}]}]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "ai-branches",
+    "id": "K008",
+    "component": "AIBranches",
+    "path": "components/kokonutui/ai-branches.tsx",
+    "taxonomy": {
+      "path": [
+        "pages",
+        "apps"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "历史消息编辑与会话分叉",
+      "zh-TW": "歷史訊息編輯與會話分叉",
+      "en": "Editable Conversation Branches"
+    },
+    "meaning": {
+      "zh-CN": "编辑旧消息创建新会话分支，回复沿当前路径显示；兄弟版本按钮与SVG分支轨道切换路径，保留其他版本。",
+      "zh-TW": "編輯舊訊息建立新對話分支，回覆沿目前路徑顯示；兄弟版本按鈕與SVG分支軌道切換路徑，保留其他版本。",
+      "en": "Editing a previous message creates a new conversation branch. Sibling-version buttons and an SVG branch rail switch the current path while retaining alternatives."
+    },
+    "use": {
+      "zh-CN": "用于会话版本探索，区别于单线客服聊天；回复由本地固定函数生成，不连接模型。",
+      "zh-TW": "用於對話版本探索，區別於單線客服聊天；回覆由本機固定函式產生，不連接模型。",
+      "en": "Use for conversation-version exploration rather than a linear support chat. Replies come from a local deterministic function, not a model."
+    },
+    "parameters": {
+      "title": "Local planning branches",
+      "messages": [
+        {
+          "id": "u1",
+          "role": "user",
+          "text": "Plan a local launch."
+        },
+        {
+          "id": "a1",
+          "role": "assistant",
+          "parent": "u1",
+          "text": "Write a clear launch note."
+        },
+        {
+          "id": "u2",
+          "role": "user",
+          "parent": "a1",
+          "text": "Use a warm tone."
+        },
+        {
+          "id": "a2",
+          "role": "assistant",
+          "parent": "u2",
+          "text": "Welcome everyone to the launch."
+        },
+        {
+          "id": "u2b",
+          "role": "user",
+          "parent": "a1",
+          "text": "Use a brief tone."
+        },
+        {
+          "id": "a2b",
+          "role": "assistant",
+          "parent": "u2b",
+          "text": "Launch today. Try it locally."
+        }
+      ]
+    },
+    "export": "ConversationBranchesDemo",
+    "source": {
+      "repo": "kokonut-labs/kokonutui",
+      "upstreamRef": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "path": "components/kokonutui/ai-branches.tsx",
+      "url": "https://github.com/kokonut-labs/kokonutui/blob/4d497b7b03f02ffd07225e638c0b9ace3f892dbb/components/kokonutui/ai-branches.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 63,
+    "cycle": 8,
+    "ref": "kokonut--ai-branches",
+    "codeUrl": "/motion-prompt/code/kokonut--ai-branches.txt",
+    "previewUrl": "/motion-prompt/components/previews/kokonut--ai-branches.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function ConversationBranchesDemo(){\n return <Shell slug=\"ai-branches\"><AIBranches {...{\"title\":\"Local planning branches\",\"messages\":[{\"id\":\"u1\",\"role\":\"user\",\"text\":\"Plan a local launch.\"},{\"id\":\"a1\",\"role\":\"assistant\",\"parent\":\"u1\",\"text\":\"Write a clear launch note.\"},{\"id\":\"u2\",\"role\":\"user\",\"parent\":\"a1\",\"text\":\"Use a warm tone.\"},{\"id\":\"a2\",\"role\":\"assistant\",\"parent\":\"u2\",\"text\":\"Welcome everyone to the launch.\"},{\"id\":\"u2b\",\"role\":\"user\",\"parent\":\"a1\",\"text\":\"Use a brief tone.\"},{\"id\":\"a2b\",\"role\":\"assistant\",\"parent\":\"u2b\",\"text\":\"Launch today. Try it locally.\"}]}} className=\"koko-widget\" reply={(prompt:string)=>'Local reply: '+prompt}/></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
+    "attribution": "MIT © 2025 kokonutUI",
+    "tags": [
+      "Kokonut UI",
+      "ai-branches",
+      "AIBranches",
+      "react"
+    ],
+    "category": "apps",
+    "summary": {
+      "zh-CN": "编辑旧消息创建新会话分支，回复沿当前路径显示；兄弟版本按钮与SVG分支轨道切换路径，保留其他版本。",
+      "zh-TW": "編輯舊訊息建立新對話分支，回覆沿目前路徑顯示；兄弟版本按鈕與SVG分支軌道切換路徑，保留其他版本。",
+      "en": "Editing a previous message creates a new conversation branch. Sibling-version buttons and an SVG branch rail switch the current path while retaining alternatives."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：历史消息编辑与会话分叉",
+      "zh-TW": "請在我的專案加入這個互動：歷史訊息編輯與會話分叉",
+      "en": "Add this interaction to my project: Editable Conversation Branches"
+    },
+    "spec": {
+      "zh-CN": [
+        "编辑旧消息创建新会话分支，回复沿当前路径显示；兄弟版本按钮与SVG分支轨道切换路径，保留其他版本。",
+        "演示参数：{\"title\":\"Local planning branches\",\"messages\":[{\"id\":\"u1\",\"role\":\"user\",\"text\":\"Plan a local launch.\"},{\"id\":\"a1\",\"role\":\"assistant\",\"parent\":\"u1\",\"text\":\"Write a clear launch note.\"},{\"id\":\"u2\",\"role\":\"user\",\"parent\":\"a1\",\"text\":\"Use a warm tone.\"},{\"id\":\"a2\",\"role\":\"assistant\",\"parent\":\"u2\",\"text\":\"Welcome everyone to the launch.\"},{\"id\":\"u2b\",\"role\":\"user\",\"parent\":\"a1\",\"text\":\"Use a brief tone.\"},{\"id\":\"a2b\",\"role\":\"assistant\",\"parent\":\"u2b\",\"text\":\"Launch today. Try it locally.\"}]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "編輯舊訊息建立新對話分支，回覆沿目前路徑顯示；兄弟版本按鈕與SVG分支軌道切換路徑，保留其他版本。",
+        "示範參數：{\"title\":\"Local planning branches\",\"messages\":[{\"id\":\"u1\",\"role\":\"user\",\"text\":\"Plan a local launch.\"},{\"id\":\"a1\",\"role\":\"assistant\",\"parent\":\"u1\",\"text\":\"Write a clear launch note.\"},{\"id\":\"u2\",\"role\":\"user\",\"parent\":\"a1\",\"text\":\"Use a warm tone.\"},{\"id\":\"a2\",\"role\":\"assistant\",\"parent\":\"u2\",\"text\":\"Welcome everyone to the launch.\"},{\"id\":\"u2b\",\"role\":\"user\",\"parent\":\"a1\",\"text\":\"Use a brief tone.\"},{\"id\":\"a2b\",\"role\":\"assistant\",\"parent\":\"u2b\",\"text\":\"Launch today. Try it locally.\"}]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Editing a previous message creates a new conversation branch. Sibling-version buttons and an SVG branch rail switch the current path while retaining alternatives.",
+        "Demo parameters: {\"title\":\"Local planning branches\",\"messages\":[{\"id\":\"u1\",\"role\":\"user\",\"text\":\"Plan a local launch.\"},{\"id\":\"a1\",\"role\":\"assistant\",\"parent\":\"u1\",\"text\":\"Write a clear launch note.\"},{\"id\":\"u2\",\"role\":\"user\",\"parent\":\"a1\",\"text\":\"Use a warm tone.\"},{\"id\":\"a2\",\"role\":\"assistant\",\"parent\":\"u2\",\"text\":\"Welcome everyone to the launch.\"},{\"id\":\"u2b\",\"role\":\"user\",\"parent\":\"a1\",\"text\":\"Use a brief tone.\"},{\"id\":\"a2b\",\"role\":\"assistant\",\"parent\":\"u2b\",\"text\":\"Launch today. Try it locally.\"}]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "slot-picker",
+    "id": "K009",
+    "component": "SlotPicker",
+    "path": "components/kokonutui/slot-picker.tsx",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "selection"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "drag"
+      ]
+    },
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "按空闲区间吸附预约时段",
+      "zh-TW": "按空閒區間吸附預約時段",
+      "en": "Gap-aware Appointment Slot Picker"
+    },
+    "meaning": {
+      "zh-CN": "在日程时间轨道拖放预约块，已占用区间被排除；更改时长后重新计算可放置起点，并吸附到最近空档。",
+      "zh-TW": "在行程時間軌道拖放預約區塊，已佔用區間被排除；更改時長後重新計算可放置起點，並吸附至最近空檔。",
+      "en": "Place and drag an appointment on a day rail with blocked intervals. Changing duration recomputes legal starts and snaps the meeting to the nearest gap."
+    },
+    "use": {
+      "zh-CN": "用于按实际空闲区间预约，区别于简单预约格确认；日期固定2026年11月，本地确认不创建真实日程。",
+      "zh-TW": "用於按實際空閒區間預約，區別於簡單預約格確認；日期固定2026年11月，本機確認不建立真實行程。",
+      "en": "Use for availability-aware booking rather than a single confirm tile. Dates are fixed to November 2026 and confirmation creates no real event."
+    },
+    "parameters": {
+      "host": {
+        "name": "Sam Local",
+        "title": "Local review",
+        "city": "Shanghai",
+        "offset": 0
+      },
+      "days": [
+        {
+          "date": "2026-11-03",
+          "open": [
+            540,
+            720
+          ],
+          "busy": [
+            [
+              600,
+              630
+            ]
+          ]
+        },
+        {
+          "date": "2026-11-04",
+          "open": [
+            540,
+            720
+          ],
+          "busy": [
+            [
+              570,
+              600
+            ]
+          ]
+        }
+      ],
+      "durations": [
+        30,
+        60
+      ],
+      "timezone": "Local demo"
+    },
+    "export": "SlotPickerDemo",
+    "source": {
+      "repo": "kokonut-labs/kokonutui",
+      "upstreamRef": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "path": "components/kokonutui/slot-picker.tsx",
+      "url": "https://github.com/kokonut-labs/kokonutui/blob/4d497b7b03f02ffd07225e638c0b9ace3f892dbb/components/kokonutui/slot-picker.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 64,
+    "cycle": 8,
+    "ref": "kokonut--slot-picker",
+    "codeUrl": "/motion-prompt/code/kokonut--slot-picker.txt",
+    "previewUrl": "/motion-prompt/components/previews/kokonut--slot-picker.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function SlotPickerDemo(){\n const [result,setResult]=useState('Choose a local appointment')\n return <Shell slug=\"slot-picker\" result={result}><SlotPicker {...{\"host\":{\"name\":\"Sam Local\",\"title\":\"Local review\",\"city\":\"Shanghai\",\"offset\":0},\"days\":[{\"date\":\"2026-11-03\",\"open\":[540,720],\"busy\":[[600,630]]},{\"date\":\"2026-11-04\",\"open\":[540,720],\"busy\":[[570,600]]}],\"durations\":[30,60],\"timezone\":\"Local demo\"}} className=\"koko-widget\" onBook={(slot:{date:string,start:number,minutes:number})=>setResult('Booked '+slot.date+' '+slot.start+' for '+slot.minutes+' min locally')}/></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
+    "attribution": "MIT © 2025 kokonutUI",
+    "tags": [
+      "Kokonut UI",
+      "slot-picker",
+      "SlotPicker",
+      "react"
+    ],
+    "category": "selection",
+    "summary": {
+      "zh-CN": "在日程时间轨道拖放预约块，已占用区间被排除；更改时长后重新计算可放置起点，并吸附到最近空档。",
+      "zh-TW": "在行程時間軌道拖放預約區塊，已佔用區間被排除；更改時長後重新計算可放置起點，並吸附至最近空檔。",
+      "en": "Place and drag an appointment on a day rail with blocked intervals. Changing duration recomputes legal starts and snaps the meeting to the nearest gap."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：按空闲区间吸附预约时段",
+      "zh-TW": "請在我的專案加入這個互動：按空閒區間吸附預約時段",
+      "en": "Add this interaction to my project: Gap-aware Appointment Slot Picker"
+    },
+    "spec": {
+      "zh-CN": [
+        "在日程时间轨道拖放预约块，已占用区间被排除；更改时长后重新计算可放置起点，并吸附到最近空档。",
+        "演示参数：{\"host\":{\"name\":\"Sam Local\",\"title\":\"Local review\",\"city\":\"Shanghai\",\"offset\":0},\"days\":[{\"date\":\"2026-11-03\",\"open\":[540,720],\"busy\":[[600,630]]},{\"date\":\"2026-11-04\",\"open\":[540,720],\"busy\":[[570,600]]}],\"durations\":[30,60],\"timezone\":\"Local demo\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "在行程時間軌道拖放預約區塊，已佔用區間被排除；更改時長後重新計算可放置起點，並吸附至最近空檔。",
+        "示範參數：{\"host\":{\"name\":\"Sam Local\",\"title\":\"Local review\",\"city\":\"Shanghai\",\"offset\":0},\"days\":[{\"date\":\"2026-11-03\",\"open\":[540,720],\"busy\":[[600,630]]},{\"date\":\"2026-11-04\",\"open\":[540,720],\"busy\":[[570,600]]}],\"durations\":[30,60],\"timezone\":\"Local demo\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Place and drag an appointment on a day rail with blocked intervals. Changing duration recomputes legal starts and snaps the meeting to the nearest gap.",
+        "Demo parameters: {\"host\":{\"name\":\"Sam Local\",\"title\":\"Local review\",\"city\":\"Shanghai\",\"offset\":0},\"days\":[{\"date\":\"2026-11-03\",\"open\":[540,720],\"busy\":[[600,630]]},{\"date\":\"2026-11-04\",\"open\":[540,720],\"busy\":[[570,600]]}],\"durations\":[30,60],\"timezone\":\"Local demo\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "location-picker",
+    "id": "K010",
+    "component": "LocationPicker",
+    "path": "components/kokonutui/location-picker.tsx",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "selection"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "drag"
+      ]
+    },
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "固定落针街区上车点吸附",
+      "zh-TW": "固定落針街區上車點吸附",
+      "en": "Curb-snapping Pickup Point Map"
+    },
+    "meaning": {
+      "zh-CN": "在本地矢量街区拖动地图，固定落针抬起，松开后吸附到临街上车点；地址滚入并可确认或返回原位。",
+      "zh-TW": "在本機向量街區拖曳地圖，固定落針抬起，放開後吸附到臨街上車點；地址滾入並可確認或回到原位。",
+      "en": "Drag a local vector street map beneath a fixed pin. On release the pin lands at a nearby curb, rolls in its address and allows confirmation or return to the start."
+    },
+    "use": {
+      "zh-CN": "用于上车点选择，区别于门店地图和列表联动；地图与地址均为本地模拟，不申请定位或调用地图服务。",
+      "zh-TW": "用於上車點選擇，區別於門市地圖與清單連動；地圖與地址均為本機模擬，不申請定位或呼叫地圖服務。",
+      "en": "Use for pickup-point selection rather than a store map/list. Streets and addresses are local examples with no geolocation permission or map service."
+    },
+    "parameters": {},
+    "export": "LocationPickerDemo",
+    "source": {
+      "repo": "kokonut-labs/kokonutui",
+      "upstreamRef": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "path": "components/kokonutui/location-picker.tsx",
+      "url": "https://github.com/kokonut-labs/kokonutui/blob/4d497b7b03f02ffd07225e638c0b9ace3f892dbb/components/kokonutui/location-picker.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 65,
+    "cycle": 8,
+    "ref": "kokonut--location-picker",
+    "codeUrl": "/motion-prompt/code/kokonut--location-picker.txt",
+    "previewUrl": "/motion-prompt/components/previews/kokonut--location-picker.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function LocationPickerDemo(){\n const [result,setResult]=useState('Choose a local curb')\n return <Shell slug=\"location-picker\" result={result}><LocationPicker {...{}} className=\"koko-widget\" onConfirm={(pickup:{address:string})=>setResult('Pickup: '+pickup.address+' · local demo')}/></Shell>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
+    "attribution": "MIT © 2025 kokonutUI",
+    "tags": [
+      "Kokonut UI",
+      "location-picker",
+      "LocationPicker",
+      "react"
+    ],
+    "category": "selection",
+    "summary": {
+      "zh-CN": "在本地矢量街区拖动地图，固定落针抬起，松开后吸附到临街上车点；地址滚入并可确认或返回原位。",
+      "zh-TW": "在本機向量街區拖曳地圖，固定落針抬起，放開後吸附到臨街上車點；地址滾入並可確認或回到原位。",
+      "en": "Drag a local vector street map beneath a fixed pin. On release the pin lands at a nearby curb, rolls in its address and allows confirmation or return to the start."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：固定落针街区上车点吸附",
+      "zh-TW": "請在我的專案加入這個互動：固定落針街區上車點吸附",
+      "en": "Add this interaction to my project: Curb-snapping Pickup Point Map"
+    },
+    "spec": {
+      "zh-CN": [
+        "在本地矢量街区拖动地图，固定落针抬起，松开后吸附到临街上车点；地址滚入并可确认或返回原位。",
+        "演示参数：{}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "在本機向量街區拖曳地圖，固定落針抬起，放開後吸附到臨街上車點；地址滾入並可確認或回到原位。",
+        "示範參數：{}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Drag a local vector street map beneath a fixed pin. On release the pin lands at a nearby curb, rolls in its address and allows confirmation or return to the start.",
+        "Demo parameters: {}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "affectui",
+    "slug": "decision-inbox",
+    "id": "A001",
+    "export": "DecisionInboxDemo",
+    "component": "DecisionInbox",
+    "path": "components/decision-inbox-clean.tsx",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "submission"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "待决事项确认折叠队列",
+      "zh-TW": "待決事項確認摺疊佇列",
+      "en": "Confirm-and-fold Decision Queue"
+    },
+    "meaning": {
+      "zh-CN": "双答案按钮改为确认行，剩余计数更新；已答行收起并展开下一待决行。",
+      "zh-TW": "雙答案按鈕改為確認列，剩餘計數更新；已答列收起並展開下一待決列。",
+      "en": "Two answer buttons become a confirmation; the remaining count updates, the answered row folds and the next decision opens."
+    },
+    "use": {
+      "zh-CN": "用于本地演示人工决策队列；不执行真实审批或远程动作。",
+      "zh-TW": "用於本機示範人工決策佇列；不執行真實審批或遠端動作。",
+      "en": "Use for human decision queues. This demo records local choices only."
+    },
+    "parameters": {
+      "decisions": [
+        {
+          "id": "layout",
+          "title": "Use the compact layout?",
+          "detail": "Choose one option for this local preview.",
+          "primary": "Use compact",
+          "secondary": "Keep spacious"
+        },
+        {
+          "id": "digest",
+          "title": "Prepare a weekly digest?",
+          "detail": "This choice does not send any message.",
+          "primary": "Prepare digest",
+          "secondary": "Skip digest",
+          "collapsed": true
+        },
+        {
+          "id": "archive",
+          "title": "Archive resolved samples?",
+          "primary": "Archive samples",
+          "secondary": "Keep samples",
+          "collapsed": true
+        }
+      ]
+    },
+    "source": {
+      "repo": "flohoeller/affectui",
+      "upstreamRef": "4b2703160b4f6851accf77f751c4d8c7fd6eb06f",
+      "path": "components/decision-inbox-clean.tsx",
+      "url": "https://github.com/flohoeller/affectui/blob/4b2703160b4f6851accf77f751c4d8c7fd6eb06f/components/decision-inbox-clean.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 66,
+    "cycle": 8,
+    "ref": "affectui--decision-inbox",
+    "codeUrl": "/motion-prompt/code/affectui--decision-inbox.txt",
+    "previewUrl": "/motion-prompt/components/previews/affectui--decision-inbox.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0",
+    "usage": "export function DecisionInboxDemo() { return <Preview body={DecisionBody} title=\"Confirm-and-fold Decision Queue\" /> }\n\nfunction EmailBody() {\n  const [result, setResult] = useState('No email is sent by this preview')\n  const tones = [\n    { id: 'friendly', label: 'Friendly', body: contact => `Hi ${contact.name}, please review the local design notes.` },\n    { id: 'short', label: 'Short', body: contact => `${contact.name}: local notes are ready.` },\n  ]\n  return <><EmailDraft {...{\"reference\":\"DRAFT-104\",\"account\":\"Local design review\",\"amount\":\"Preview\",\"status\":\"Ready for review\",\"agent\":\"Local draft assistant\",\"contacts\":[{\"name\":\"Sam Lee\",\"email\":\"sam@example.com\"},{\"name\":\"Ari Chen\",\"email\":\"ari@example.com\"}],\"attachment\":\"design-notes.pdf\",\"link\":{\"label\":\"Review notes\",\"href\":\"#local-notes\"}}} tones={tones} onSend={email => setResult(`Simulated send: ${email.to.email}`)} onDiscard={() => setResult('Local draft discarded')} /><Result>{result}</Result></>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/affectui.txt",
+    "attribution": "MIT © 2026 Florian Höller (adfects)",
+    "tags": [
+      "AffectUI",
+      "decision-inbox",
+      "DecisionInbox",
+      "react"
+    ],
+    "category": "submission",
+    "summary": {
+      "zh-CN": "双答案按钮改为确认行，剩余计数更新；已答行收起并展开下一待决行。",
+      "zh-TW": "雙答案按鈕改為確認列，剩餘計數更新；已答列收起並展開下一待決列。",
+      "en": "Two answer buttons become a confirmation; the remaining count updates, the answered row folds and the next decision opens."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：待决事项确认折叠队列",
+      "zh-TW": "請在我的專案加入這個互動：待決事項確認摺疊佇列",
+      "en": "Add this interaction to my project: Confirm-and-fold Decision Queue"
+    },
+    "spec": {
+      "zh-CN": [
+        "双答案按钮改为确认行，剩余计数更新；已答行收起并展开下一待决行。",
+        "演示参数：{\"decisions\":[{\"id\":\"layout\",\"title\":\"Use the compact layout?\",\"detail\":\"Choose one option for this local preview.\",\"primary\":\"Use compact\",\"secondary\":\"Keep spacious\"},{\"id\":\"digest\",\"title\":\"Prepare a weekly digest?\",\"detail\":\"This choice does not send any message.\",\"primary\":\"Prepare digest\",\"secondary\":\"Skip digest\",\"collapsed\":true},{\"id\":\"archive\",\"title\":\"Archive resolved samples?\",\"primary\":\"Archive samples\",\"secondary\":\"Keep samples\",\"collapsed\":true}]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "雙答案按鈕改為確認列，剩餘計數更新；已答列收起並展開下一待決列。",
+        "示範參數：{\"decisions\":[{\"id\":\"layout\",\"title\":\"Use the compact layout?\",\"detail\":\"Choose one option for this local preview.\",\"primary\":\"Use compact\",\"secondary\":\"Keep spacious\"},{\"id\":\"digest\",\"title\":\"Prepare a weekly digest?\",\"detail\":\"This choice does not send any message.\",\"primary\":\"Prepare digest\",\"secondary\":\"Skip digest\",\"collapsed\":true},{\"id\":\"archive\",\"title\":\"Archive resolved samples?\",\"primary\":\"Archive samples\",\"secondary\":\"Keep samples\",\"collapsed\":true}]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Two answer buttons become a confirmation; the remaining count updates, the answered row folds and the next decision opens.",
+        "Demo parameters: {\"decisions\":[{\"id\":\"layout\",\"title\":\"Use the compact layout?\",\"detail\":\"Choose one option for this local preview.\",\"primary\":\"Use compact\",\"secondary\":\"Keep spacious\"},{\"id\":\"digest\",\"title\":\"Prepare a weekly digest?\",\"detail\":\"This choice does not send any message.\",\"primary\":\"Prepare digest\",\"secondary\":\"Skip digest\",\"collapsed\":true},{\"id\":\"archive\",\"title\":\"Archive resolved samples?\",\"primary\":\"Archive samples\",\"secondary\":\"Keep samples\",\"collapsed\":true}]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "affectui",
+    "slug": "email-draft",
+    "id": "A002",
+    "export": "EmailDraftDemo",
+    "component": "EmailDraft",
+    "path": "components/email-draft-clean.tsx",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "submission"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "邮件草稿编辑与可撤销收据",
+      "zh-TW": "郵件草稿編輯與可復原收據",
+      "en": "Editable Email Draft and Undo Receipt"
+    },
+    "meaning": {
+      "zh-CN": "切换收件人与语气、编辑正文、移除附件；发送或丢弃时折为收据，可撤销还原。",
+      "zh-TW": "切換收件者與語氣、編輯內文、移除附件；傳送或捨棄時摺為收據，可復原。",
+      "en": "Switch recipient and tone, edit text and remove attachments; send or discard folds the draft into a reversible receipt."
+    },
+    "use": {
+      "zh-CN": "用于邮件草稿人工审核；发送仅改变本地状态，不传送邮件。",
+      "zh-TW": "用於郵件草稿人工審閱；傳送僅改變本機狀態，不傳送郵件。",
+      "en": "Use for reviewing drafted email. Send changes local demo state and never sends email."
+    },
+    "parameters": {
+      "reference": "DRAFT-104",
+      "account": "Local design review",
+      "amount": "Preview",
+      "status": "Ready for review",
+      "agent": "Local draft assistant",
+      "contacts": [
+        {
+          "name": "Sam Lee",
+          "email": "sam@example.com"
+        },
+        {
+          "name": "Ari Chen",
+          "email": "ari@example.com"
+        }
+      ],
+      "attachment": "design-notes.pdf",
+      "link": {
+        "label": "Review notes",
+        "href": "#local-notes"
+      }
+    },
+    "source": {
+      "repo": "flohoeller/affectui",
+      "upstreamRef": "4b2703160b4f6851accf77f751c4d8c7fd6eb06f",
+      "path": "components/email-draft-clean.tsx",
+      "url": "https://github.com/flohoeller/affectui/blob/4b2703160b4f6851accf77f751c4d8c7fd6eb06f/components/email-draft-clean.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 67,
+    "cycle": 8,
+    "ref": "affectui--email-draft",
+    "codeUrl": "/motion-prompt/code/affectui--email-draft.txt",
+    "previewUrl": "/motion-prompt/components/previews/affectui--email-draft.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0",
+    "usage": "export function EmailDraftDemo() { return <Preview body={EmailBody} title=\"Editable Email Draft and Undo Receipt\" /> }\n\nfunction RecommendationBody() {\n  const [result, setResult] = useState('No recommendation accepted')\n  return <><SmartRecommendation {...{\"title\":\"Choose a sync strategy\",\"options\":[{\"id\":\"incremental\",\"label\":\"Incremental sync\",\"reason\":\"Only a few sample rows changed.\",\"signal\":3},{\"id\":\"full\",\"label\":\"Full refresh\",\"reason\":\"Rebuild every sample row from scratch.\",\"signal\":1}]}} onAccept={option => setResult(`Accepted: ${option.id}`)} onUndo={() => setResult('Local acceptance undone')} /><Result>{result}</Result></>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/affectui.txt",
+    "attribution": "MIT © 2026 Florian Höller (adfects)",
+    "tags": [
+      "AffectUI",
+      "email-draft",
+      "EmailDraft",
+      "react"
+    ],
+    "category": "submission",
+    "summary": {
+      "zh-CN": "切换收件人与语气、编辑正文、移除附件；发送或丢弃时折为收据，可撤销还原。",
+      "zh-TW": "切換收件者與語氣、編輯內文、移除附件；傳送或捨棄時摺為收據，可復原。",
+      "en": "Switch recipient and tone, edit text and remove attachments; send or discard folds the draft into a reversible receipt."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：邮件草稿编辑与可撤销收据",
+      "zh-TW": "請在我的專案加入這個互動：郵件草稿編輯與可復原收據",
+      "en": "Add this interaction to my project: Editable Email Draft and Undo Receipt"
+    },
+    "spec": {
+      "zh-CN": [
+        "切换收件人与语气、编辑正文、移除附件；发送或丢弃时折为收据，可撤销还原。",
+        "演示参数：{\"reference\":\"DRAFT-104\",\"account\":\"Local design review\",\"amount\":\"Preview\",\"status\":\"Ready for review\",\"agent\":\"Local draft assistant\",\"contacts\":[{\"name\":\"Sam Lee\",\"email\":\"sam@example.com\"},{\"name\":\"Ari Chen\",\"email\":\"ari@example.com\"}],\"attachment\":\"design-notes.pdf\",\"link\":{\"label\":\"Review notes\",\"href\":\"#local-notes\"}}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "切換收件者與語氣、編輯內文、移除附件；傳送或捨棄時摺為收據，可復原。",
+        "示範參數：{\"reference\":\"DRAFT-104\",\"account\":\"Local design review\",\"amount\":\"Preview\",\"status\":\"Ready for review\",\"agent\":\"Local draft assistant\",\"contacts\":[{\"name\":\"Sam Lee\",\"email\":\"sam@example.com\"},{\"name\":\"Ari Chen\",\"email\":\"ari@example.com\"}],\"attachment\":\"design-notes.pdf\",\"link\":{\"label\":\"Review notes\",\"href\":\"#local-notes\"}}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Switch recipient and tone, edit text and remove attachments; send or discard folds the draft into a reversible receipt.",
+        "Demo parameters: {\"reference\":\"DRAFT-104\",\"account\":\"Local design review\",\"amount\":\"Preview\",\"status\":\"Ready for review\",\"agent\":\"Local draft assistant\",\"contacts\":[{\"name\":\"Sam Lee\",\"email\":\"sam@example.com\"},{\"name\":\"Ari Chen\",\"email\":\"ari@example.com\"}],\"attachment\":\"design-notes.pdf\",\"link\":{\"label\":\"Review notes\",\"href\":\"#local-notes\"}}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "affectui",
+    "slug": "smart-recommendation",
+    "id": "A003",
+    "export": "SmartRecommendationDemo",
+    "component": "SmartRecommendation",
+    "path": "components/smart-recommendation-clean.tsx",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "selection"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "信号分级建议与替代采纳",
+      "zh-TW": "訊號分級建議與替代採納",
+      "en": "Signal-ranked Recommendation and Undo"
+    },
+    "meaning": {
+      "zh-CN": "展开理由，替代选项更换说明和信号条；采纳改为确认，可撤销。",
+      "zh-TW": "展開理由，替代選項更換說明和訊號條；採納改為確認，可復原。",
+      "en": "Open the reason; alternatives replace the reason and signal bars; accept shows confirmation with undo."
+    },
+    "use": {
+      "zh-CN": "用于可解释的产品建议；信号级别为预设样例，不是模型置信度。",
+      "zh-TW": "用於可解釋的產品建議；訊號等級為預設範例，不是模型信賴度。",
+      "en": "Use for explainable recommendations. Signal levels are preset sample data, not model confidence."
+    },
+    "parameters": {
+      "title": "Choose a sync strategy",
+      "options": [
+        {
+          "id": "incremental",
+          "label": "Incremental sync",
+          "reason": "Only a few sample rows changed.",
+          "signal": 3
+        },
+        {
+          "id": "full",
+          "label": "Full refresh",
+          "reason": "Rebuild every sample row from scratch.",
+          "signal": 1
+        }
+      ]
+    },
+    "source": {
+      "repo": "flohoeller/affectui",
+      "upstreamRef": "4b2703160b4f6851accf77f751c4d8c7fd6eb06f",
+      "path": "components/smart-recommendation-clean.tsx",
+      "url": "https://github.com/flohoeller/affectui/blob/4b2703160b4f6851accf77f751c4d8c7fd6eb06f/components/smart-recommendation-clean.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 68,
+    "cycle": 8,
+    "ref": "affectui--smart-recommendation",
+    "codeUrl": "/motion-prompt/code/affectui--smart-recommendation.txt",
+    "previewUrl": "/motion-prompt/components/previews/affectui--smart-recommendation.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0",
+    "usage": "export function SmartRecommendationDemo() { return <Preview body={RecommendationBody} title=\"Signal-ranked Recommendation and Undo\" /> }\n\nfunction ThreadBody() {\n  const config = {\"title\":\"Design review\",\"currentUserName\":\"Sam\",\"assistantName\":\"Local assistant\"}\n  const [messages] = useState(() => [\n    { id: 'review-request', author: { name: config.currentUserName }, createdAt: Date.now(), text: 'Please review this local sample.' },\n    { id: 'review-result', author: { name: config.assistantName, assistant: true }, createdAt: Date.now(), text: 'The sample is ready.', status: 'Two local checks completed', details: ['Checked readable content', 'Checked local sample states'] },\n  ])\n  return <CommentThread title={config.title} currentUser={{ name: config.currentUserName }} assistant={{ name: config.assistantName, assistant: true }} messages={messages} onReply={text => ({ id: `reply-${Date.now()}`, author: { name: config.assistantName, assistant: true }, createdAt: Date.now(), text: `Local reply: ${text}`, status: 'Local reply prepared', details: ['No network request was made'] })} />\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/affectui.txt",
+    "attribution": "MIT © 2026 Florian Höller (adfects)",
+    "tags": [
+      "AffectUI",
+      "smart-recommendation",
+      "SmartRecommendation",
+      "react"
+    ],
+    "category": "selection",
+    "summary": {
+      "zh-CN": "展开理由，替代选项更换说明和信号条；采纳改为确认，可撤销。",
+      "zh-TW": "展開理由，替代選項更換說明和訊號條；採納改為確認，可復原。",
+      "en": "Open the reason; alternatives replace the reason and signal bars; accept shows confirmation with undo."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：信号分级建议与替代采纳",
+      "zh-TW": "請在我的專案加入這個互動：訊號分級建議與替代採納",
+      "en": "Add this interaction to my project: Signal-ranked Recommendation and Undo"
+    },
+    "spec": {
+      "zh-CN": [
+        "展开理由，替代选项更换说明和信号条；采纳改为确认，可撤销。",
+        "演示参数：{\"title\":\"Choose a sync strategy\",\"options\":[{\"id\":\"incremental\",\"label\":\"Incremental sync\",\"reason\":\"Only a few sample rows changed.\",\"signal\":3},{\"id\":\"full\",\"label\":\"Full refresh\",\"reason\":\"Rebuild every sample row from scratch.\",\"signal\":1}]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "展開理由，替代選項更換說明和訊號條；採納改為確認，可復原。",
+        "示範參數：{\"title\":\"Choose a sync strategy\",\"options\":[{\"id\":\"incremental\",\"label\":\"Incremental sync\",\"reason\":\"Only a few sample rows changed.\",\"signal\":3},{\"id\":\"full\",\"label\":\"Full refresh\",\"reason\":\"Rebuild every sample row from scratch.\",\"signal\":1}]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Open the reason; alternatives replace the reason and signal bars; accept shows confirmation with undo.",
+        "Demo parameters: {\"title\":\"Choose a sync strategy\",\"options\":[{\"id\":\"incremental\",\"label\":\"Incremental sync\",\"reason\":\"Only a few sample rows changed.\",\"signal\":3},{\"id\":\"full\",\"label\":\"Full refresh\",\"reason\":\"Rebuild every sample row from scratch.\",\"signal\":1}]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "affectui",
+    "slug": "comment-thread",
+    "id": "A004",
+    "export": "CommentThreadDemo",
+    "component": "CommentThread",
+    "path": "components/comment-thread-clean.tsx",
+    "taxonomy": {
+      "path": [
+        "pages",
+        "apps"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "回复追加与执行详情对话串",
+      "zh-TW": "回覆追加與執行詳情討論串",
+      "en": "Reply Thread with Expandable Details"
+    },
+    "meaning": {
+      "zh-CN": "提交本地回复会追加消息和示例答复；助手状态可展开执行明细，对话高度随内容调整。",
+      "zh-TW": "提交本機回覆會追加訊息和範例答覆；助手狀態可展開執行明細，對話高度隨內容調整。",
+      "en": "Submit a local reply to append messages; assistant status expands execution details while the thread height adapts."
+    },
+    "use": {
+      "zh-CN": "用于记录内的讨论与执行报告；答复是本地固定样例，不调用AI服务。",
+      "zh-TW": "用於記錄內的討論與執行報告；答覆是本機固定範例，不呼叫AI服務。",
+      "en": "Use for record discussions and execution reports. Replies are fixed local samples without an AI service."
+    },
+    "parameters": {
+      "title": "Design review",
+      "currentUserName": "Sam",
+      "assistantName": "Local assistant"
+    },
+    "source": {
+      "repo": "flohoeller/affectui",
+      "upstreamRef": "4b2703160b4f6851accf77f751c4d8c7fd6eb06f",
+      "path": "components/comment-thread-clean.tsx",
+      "url": "https://github.com/flohoeller/affectui/blob/4b2703160b4f6851accf77f751c4d8c7fd6eb06f/components/comment-thread-clean.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 69,
+    "cycle": 8,
+    "ref": "affectui--comment-thread",
+    "codeUrl": "/motion-prompt/code/affectui--comment-thread.txt",
+    "previewUrl": "/motion-prompt/components/previews/affectui--comment-thread.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0",
+    "usage": "export function CommentThreadDemo() { return <Preview body={ThreadBody} title=\"Reply Thread with Expandable Details\" /> }\n\nfunction ToolBody() {\n  const [status, setStatus] = useState<'error' | 'success'>('error')\n  return <><ToolCallCard {...{\"name\":\"inspect_layout\",\"summary\":\"Inspect a local layout sample\",\"defaultOpen\":true,\"duration\":320,\"maxCodeHeight\":96,\"args\":{\"sample\":\"motion-preview\",\"width\":390},\"error\":\"Local sample failed; retry to inspect the result.\"}} className=\"w-full\" status={status} error={status === 'error' ? {\"name\":\"inspect_layout\",\"summary\":\"Inspect a local layout sample\",\"defaultOpen\":true,\"duration\":320,\"maxCodeHeight\":96,\"args\":{\"sample\":\"motion-preview\",\"width\":390},\"error\":\"Local sample failed; retry to inspect the result.\"}.error : undefined} result={status === 'success' ? { checked: true, sample: 'motion-preview', layout: { width: 390, overflow: false }, notes: ['Local result', 'No external tool was called', 'Inspect the full JSON block'] } : undefined} onRetry={() => setStatus('success')} />\n    <Result>{status === 'success' ? 'Local retry completed' : 'Local retry available'}</Result></>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/affectui.txt",
+    "attribution": "MIT © 2026 Florian Höller (adfects)",
+    "tags": [
+      "AffectUI",
+      "comment-thread",
+      "CommentThread",
+      "react"
+    ],
+    "category": "apps",
+    "summary": {
+      "zh-CN": "提交本地回复会追加消息和示例答复；助手状态可展开执行明细，对话高度随内容调整。",
+      "zh-TW": "提交本機回覆會追加訊息和範例答覆；助手狀態可展開執行明細，對話高度隨內容調整。",
+      "en": "Submit a local reply to append messages; assistant status expands execution details while the thread height adapts."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：回复追加与执行详情对话串",
+      "zh-TW": "請在我的專案加入這個互動：回覆追加與執行詳情討論串",
+      "en": "Add this interaction to my project: Reply Thread with Expandable Details"
+    },
+    "spec": {
+      "zh-CN": [
+        "提交本地回复会追加消息和示例答复；助手状态可展开执行明细，对话高度随内容调整。",
+        "演示参数：{\"title\":\"Design review\",\"currentUserName\":\"Sam\",\"assistantName\":\"Local assistant\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "提交本機回覆會追加訊息和範例答覆；助手狀態可展開執行明細，對話高度隨內容調整。",
+        "示範參數：{\"title\":\"Design review\",\"currentUserName\":\"Sam\",\"assistantName\":\"Local assistant\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Submit a local reply to append messages; assistant status expands execution details while the thread height adapts.",
+        "Demo parameters: {\"title\":\"Design review\",\"currentUserName\":\"Sam\",\"assistantName\":\"Local assistant\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "affectui",
+    "slug": "tool-call-card",
+    "id": "A005",
+    "export": "ToolCallCardDemo",
+    "component": "ToolCallCard",
+    "path": "components/tool-call-card-clean.tsx",
+    "taxonomy": {
+      "path": [
+        "overlays",
+        "feedback"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "工具调用参数结果与重试",
+      "zh-TW": "工具呼叫參數結果與重試",
+      "en": "Tool Arguments, Results and Retry"
+    },
+    "meaning": {
+      "zh-CN": "展开工具调用的JSON参数、结果和截断内容；错误可重试为成功，状态图标实际绘制。",
+      "zh-TW": "展開工具呼叫的JSON參數、結果和截斷內容；錯誤可重試為成功，狀態圖示實際繪製。",
+      "en": "Expand JSON arguments and results, reveal capped blocks and retry an error into a drawn success state."
+    },
+    "use": {
+      "zh-CN": "用于开发者工具调用检查；重试仅切换本地样例，内层复制如受限会如实反馈。",
+      "zh-TW": "用於開發者工具呼叫檢查；重試僅切換本機範例，內層複製若受限會如實回饋。",
+      "en": "Use for developer tool inspection. Retry switches local samples; restricted inner copying never claims success."
+    },
+    "parameters": {
+      "name": "inspect_layout",
+      "summary": "Inspect a local layout sample",
+      "defaultOpen": true,
+      "duration": 320,
+      "maxCodeHeight": 96,
+      "args": {
+        "sample": "motion-preview",
+        "width": 390
+      },
+      "error": "Local sample failed; retry to inspect the result."
+    },
+    "source": {
+      "repo": "flohoeller/affectui",
+      "upstreamRef": "4b2703160b4f6851accf77f751c4d8c7fd6eb06f",
+      "path": "components/tool-call-card-clean.tsx",
+      "url": "https://github.com/flohoeller/affectui/blob/4b2703160b4f6851accf77f751c4d8c7fd6eb06f/components/tool-call-card-clean.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 70,
+    "cycle": 8,
+    "ref": "affectui--tool-call-card",
+    "codeUrl": "/motion-prompt/code/affectui--tool-call-card.txt",
+    "previewUrl": "/motion-prompt/components/previews/affectui--tool-call-card.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0",
+    "usage": "export function ToolCallCardDemo() { return <Preview body={ToolBody} title=\"Tool Arguments, Results and Retry\" /> }\n\nfunction ActionsBody() {\n  const [versions, setVersions] = useState(['A short local answer.', 'A revised local answer with more detail.'])\n  const [version, setVersion] = useState(0)\n  const [speaking, setSpeaking] = useState(false)\n  const [feedback, setFeedback] = useState('No feedback recorded')\n  return <div data-ui-message style={{ background: '#fff', border: '1px solid #e4e4e7', borderRadius: 10, padding: 12 }}>\n    <MessageText version={version}><p className=\"affectui-message-text\" style={{ margin: '0 0 12px', lineHeight: 1.6 }}>{versions[version]}</p></MessageText>\n    <MessageActions {...{\"actions\":[\"regenerate\",\"feedback\",\"speak\"],\"reasons\":[\"Correctness\",\"Too long\",\"Other\"],\"quiet\":false}} text={versions[version]} versions={versions} version={version} onVersionChange={setVersion} onRegenerate={() => { const next = [...versions, `Local generated version ${versions.length + 1}.`]; setVersions(next); setVersion(next.length - 1) }} onFeedback={(kind, reason) => setFeedback(reason ? `${kind}: ${reason}` : kind ?? 'Feedback removed')} speaking={speaking} onSpeak={setSpeaking} />\n    <Result>{feedback} · Playback preview {speaking ? 'on' : 'off'} (silent)</Result>\n  </div>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/affectui.txt",
+    "attribution": "MIT © 2026 Florian Höller (adfects)",
+    "tags": [
+      "AffectUI",
+      "tool-call-card",
+      "ToolCallCard",
+      "react"
+    ],
+    "category": "feedback",
+    "summary": {
+      "zh-CN": "展开工具调用的JSON参数、结果和截断内容；错误可重试为成功，状态图标实际绘制。",
+      "zh-TW": "展開工具呼叫的JSON參數、結果和截斷內容；錯誤可重試為成功，狀態圖示實際繪製。",
+      "en": "Expand JSON arguments and results, reveal capped blocks and retry an error into a drawn success state."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：工具调用参数结果与重试",
+      "zh-TW": "請在我的專案加入這個互動：工具呼叫參數結果與重試",
+      "en": "Add this interaction to my project: Tool Arguments, Results and Retry"
+    },
+    "spec": {
+      "zh-CN": [
+        "展开工具调用的JSON参数、结果和截断内容；错误可重试为成功，状态图标实际绘制。",
+        "演示参数：{\"name\":\"inspect_layout\",\"summary\":\"Inspect a local layout sample\",\"defaultOpen\":true,\"duration\":320,\"maxCodeHeight\":96,\"args\":{\"sample\":\"motion-preview\",\"width\":390},\"error\":\"Local sample failed; retry to inspect the result.\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "展開工具呼叫的JSON參數、結果和截斷內容；錯誤可重試為成功，狀態圖示實際繪製。",
+        "示範參數：{\"name\":\"inspect_layout\",\"summary\":\"Inspect a local layout sample\",\"defaultOpen\":true,\"duration\":320,\"maxCodeHeight\":96,\"args\":{\"sample\":\"motion-preview\",\"width\":390},\"error\":\"Local sample failed; retry to inspect the result.\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Expand JSON arguments and results, reveal capped blocks and retry an error into a drawn success state.",
+        "Demo parameters: {\"name\":\"inspect_layout\",\"summary\":\"Inspect a local layout sample\",\"defaultOpen\":true,\"duration\":320,\"maxCodeHeight\":96,\"args\":{\"sample\":\"motion-preview\",\"width\":390},\"error\":\"Local sample failed; retry to inspect the result.\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "affectui",
+    "slug": "message-actions",
+    "id": "A006",
+    "export": "MessageActionsDemo",
+    "component": "MessageActions",
+    "path": "components/message-actions-clean.tsx",
+    "taxonomy": {
+      "path": [
+        "actions",
+        "buttons"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "消息版本切换与分层反馈",
+      "zh-TW": "訊息版本切換與分層回饋",
+      "en": "Message Versions and Feedback Reasons"
+    },
+    "meaning": {
+      "zh-CN": "再生成增加本地版本，前后按钮交叉淡入正文；负反馈展开原因和自定义字段，播放按钮切换静态等化器。",
+      "zh-TW": "重新產生增加本機版本，前後按鈕交叉淡入內文；負回饋展開原因和自訂欄位，播放按鈕切換靜態等化器。",
+      "en": "Regenerate adds a local version; previous and next crossfade text; negative feedback expands reasons and a custom field; playback toggles an equalizer."
+    },
+    "use": {
+      "zh-CN": "用于AI消息操作栏示意；文本版本固定本地生成，播放仅状态预览，不发声、不调用模型。",
+      "zh-TW": "用於AI訊息操作列示意；文字版本固定本機產生，播放僅狀態預覽，不發聲、不呼叫模型。",
+      "en": "Use for AI message action bars. Versions are fixed local samples and playback is silent state preview."
+    },
+    "parameters": {
+      "actions": [
+        "regenerate",
+        "feedback",
+        "speak"
+      ],
+      "reasons": [
+        "Correctness",
+        "Too long",
+        "Other"
+      ],
+      "quiet": false
+    },
+    "source": {
+      "repo": "flohoeller/affectui",
+      "upstreamRef": "4b2703160b4f6851accf77f751c4d8c7fd6eb06f",
+      "path": "components/message-actions-clean.tsx",
+      "url": "https://github.com/flohoeller/affectui/blob/4b2703160b4f6851accf77f751c4d8c7fd6eb06f/components/message-actions-clean.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 71,
+    "cycle": 8,
+    "ref": "affectui--message-actions",
+    "codeUrl": "/motion-prompt/code/affectui--message-actions.txt",
+    "previewUrl": "/motion-prompt/components/previews/affectui--message-actions.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0",
+    "usage": "export function MessageActionsDemo() { return <Preview body={ActionsBody} title=\"Message Versions and Feedback Reasons\" /> }\n\nfunction FilterBody() {\n  const [value, setValue] = useState({})\n  return <><FilterMenu {...{\"title\":\"Sample filters\",\"groups\":[{\"id\":\"priority\",\"label\":\"Priority\",\"chipPrefix\":\"Priority: \",\"options\":[{\"id\":\"high\",\"label\":\"High\"},{\"id\":\"low\",\"label\":\"Low\"}]},{\"id\":\"state\",\"label\":\"State\",\"chipPrefix\":\"State: \",\"options\":[{\"id\":\"open\",\"label\":\"Open\"},{\"id\":\"closed\",\"label\":\"Closed\"}]}],\"defaultOpen\":[\"priority\",\"state\"]}} onChange={setValue} /><Result>Selected filters: {JSON.stringify(value)}</Result></>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/affectui.txt",
+    "attribution": "MIT © 2026 Florian Höller (adfects)",
+    "tags": [
+      "AffectUI",
+      "message-actions",
+      "MessageActions",
+      "react"
+    ],
+    "category": "buttons",
+    "summary": {
+      "zh-CN": "再生成增加本地版本，前后按钮交叉淡入正文；负反馈展开原因和自定义字段，播放按钮切换静态等化器。",
+      "zh-TW": "重新產生增加本機版本，前後按鈕交叉淡入內文；負回饋展開原因和自訂欄位，播放按鈕切換靜態等化器。",
+      "en": "Regenerate adds a local version; previous and next crossfade text; negative feedback expands reasons and a custom field; playback toggles an equalizer."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：消息版本切换与分层反馈",
+      "zh-TW": "請在我的專案加入這個互動：訊息版本切換與分層回饋",
+      "en": "Add this interaction to my project: Message Versions and Feedback Reasons"
+    },
+    "spec": {
+      "zh-CN": [
+        "再生成增加本地版本，前后按钮交叉淡入正文；负反馈展开原因和自定义字段，播放按钮切换静态等化器。",
+        "演示参数：{\"actions\":[\"regenerate\",\"feedback\",\"speak\"],\"reasons\":[\"Correctness\",\"Too long\",\"Other\"],\"quiet\":false}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "重新產生增加本機版本，前後按鈕交叉淡入內文；負回饋展開原因和自訂欄位，播放按鈕切換靜態等化器。",
+        "示範參數：{\"actions\":[\"regenerate\",\"feedback\",\"speak\"],\"reasons\":[\"Correctness\",\"Too long\",\"Other\"],\"quiet\":false}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Regenerate adds a local version; previous and next crossfade text; negative feedback expands reasons and a custom field; playback toggles an equalizer.",
+        "Demo parameters: {\"actions\":[\"regenerate\",\"feedback\",\"speak\"],\"reasons\":[\"Correctness\",\"Too long\",\"Other\"],\"quiet\":false}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "affectui",
+    "slug": "filter-menu",
+    "id": "A007",
+    "export": "FilterMenuDemo",
+    "component": "FilterMenu",
+    "path": "components/filter-menu-clean.tsx",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "filters"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "键盘分组筛选与溢出标签",
+      "zh-TW": "鍵盤分組篩選與溢出標籤",
+      "en": "Keyboard Filter Groups and Overflow Chips"
+    },
+    "meaning": {
+      "zh-CN": "折叠分组复选框可用方向键移动；选中项生成单行标签，超宽折为+N，可逐项移除或清空。",
+      "zh-TW": "摺疊分組核取方塊可用方向鍵移動；選中項目產生單行標籤，超寬摺為+N，可逐項移除或清空。",
+      "en": "Arrow keys navigate collapsible checkbox groups; selected filters form measured single-line chips with +N overflow, remove and clear."
+    },
+    "use": {
+      "zh-CN": "用于多条件筛选面板；本例只展示选择值，不过滤远程数据。",
+      "zh-TW": "用於多條件篩選面板；本例只展示選擇值，不篩選遠端資料。",
+      "en": "Use for compound filter panels. This example exposes chosen values without filtering remote data."
+    },
+    "parameters": {
+      "title": "Sample filters",
+      "groups": [
+        {
+          "id": "priority",
+          "label": "Priority",
+          "chipPrefix": "Priority: ",
+          "options": [
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "low",
+              "label": "Low"
+            }
+          ]
+        },
+        {
+          "id": "state",
+          "label": "State",
+          "chipPrefix": "State: ",
+          "options": [
+            {
+              "id": "open",
+              "label": "Open"
+            },
+            {
+              "id": "closed",
+              "label": "Closed"
+            }
+          ]
+        }
+      ],
+      "defaultOpen": [
+        "priority",
+        "state"
+      ]
+    },
+    "source": {
+      "repo": "flohoeller/affectui",
+      "upstreamRef": "4b2703160b4f6851accf77f751c4d8c7fd6eb06f",
+      "path": "components/filter-menu-clean.tsx",
+      "url": "https://github.com/flohoeller/affectui/blob/4b2703160b4f6851accf77f751c4d8c7fd6eb06f/components/filter-menu-clean.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 72,
+    "cycle": 8,
+    "ref": "affectui--filter-menu",
+    "codeUrl": "/motion-prompt/code/affectui--filter-menu.txt",
+    "previewUrl": "/motion-prompt/components/previews/affectui--filter-menu.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0",
+    "usage": "export function FilterMenuDemo() { return <Preview body={FilterBody} title=\"Keyboard Filter Groups and Overflow Chips\" /> }\n\nfunction NoticesBody() {\n  const [dismissed, setDismissed] = useState(0)\n  return <><NotificationStack {...{\"notices\":[{\"id\":\"notice-one\",\"badge\":\"Local notice\",\"title\":\"First sample notice\",\"text\":\"Dismiss this front card to reveal the next one.\",\"pattern\":\"orbit\"},{\"id\":\"notice-two\",\"badge\":\"Update\",\"title\":\"Second sample notice\",\"text\":\"This card has moved forward in the stack.\",\"pattern\":\"grid\"},{\"id\":\"notice-three\",\"badge\":\"Ready\",\"title\":\"Last sample notice\",\"text\":\"The stack becomes empty after this card.\",\"pattern\":\"rays\"}]}} onDismiss={() => setDismissed(value => value + 1)} /><Result>Dismissed notices: {dismissed}</Result></>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/affectui.txt",
+    "attribution": "MIT © 2026 Florian Höller (adfects)",
+    "tags": [
+      "AffectUI",
+      "filter-menu",
+      "FilterMenu",
+      "react"
+    ],
+    "category": "filters",
+    "summary": {
+      "zh-CN": "折叠分组复选框可用方向键移动；选中项生成单行标签，超宽折为+N，可逐项移除或清空。",
+      "zh-TW": "摺疊分組核取方塊可用方向鍵移動；選中項目產生單行標籤，超寬摺為+N，可逐項移除或清空。",
+      "en": "Arrow keys navigate collapsible checkbox groups; selected filters form measured single-line chips with +N overflow, remove and clear."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：键盘分组筛选与溢出标签",
+      "zh-TW": "請在我的專案加入這個互動：鍵盤分組篩選與溢出標籤",
+      "en": "Add this interaction to my project: Keyboard Filter Groups and Overflow Chips"
+    },
+    "spec": {
+      "zh-CN": [
+        "折叠分组复选框可用方向键移动；选中项生成单行标签，超宽折为+N，可逐项移除或清空。",
+        "演示参数：{\"title\":\"Sample filters\",\"groups\":[{\"id\":\"priority\",\"label\":\"Priority\",\"chipPrefix\":\"Priority: \",\"options\":[{\"id\":\"high\",\"label\":\"High\"},{\"id\":\"low\",\"label\":\"Low\"}]},{\"id\":\"state\",\"label\":\"State\",\"chipPrefix\":\"State: \",\"options\":[{\"id\":\"open\",\"label\":\"Open\"},{\"id\":\"closed\",\"label\":\"Closed\"}]}],\"defaultOpen\":[\"priority\",\"state\"]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "摺疊分組核取方塊可用方向鍵移動；選中項目產生單行標籤，超寬摺為+N，可逐項移除或清空。",
+        "示範參數：{\"title\":\"Sample filters\",\"groups\":[{\"id\":\"priority\",\"label\":\"Priority\",\"chipPrefix\":\"Priority: \",\"options\":[{\"id\":\"high\",\"label\":\"High\"},{\"id\":\"low\",\"label\":\"Low\"}]},{\"id\":\"state\",\"label\":\"State\",\"chipPrefix\":\"State: \",\"options\":[{\"id\":\"open\",\"label\":\"Open\"},{\"id\":\"closed\",\"label\":\"Closed\"}]}],\"defaultOpen\":[\"priority\",\"state\"]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Arrow keys navigate collapsible checkbox groups; selected filters form measured single-line chips with +N overflow, remove and clear.",
+        "Demo parameters: {\"title\":\"Sample filters\",\"groups\":[{\"id\":\"priority\",\"label\":\"Priority\",\"chipPrefix\":\"Priority: \",\"options\":[{\"id\":\"high\",\"label\":\"High\"},{\"id\":\"low\",\"label\":\"Low\"}]},{\"id\":\"state\",\"label\":\"State\",\"chipPrefix\":\"State: \",\"options\":[{\"id\":\"open\",\"label\":\"Open\"},{\"id\":\"closed\",\"label\":\"Closed\"}]}],\"defaultOpen\":[\"priority\",\"state\"]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "affectui",
+    "slug": "notification-stack",
+    "id": "A008",
+    "export": "NotificationStackDemo",
+    "component": "NotificationStack",
+    "path": "components/notification-stack-clean.tsx",
+    "taxonomy": {
+      "path": [
+        "overlays",
+        "feedback"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "逐张移除的通知景深栈",
+      "zh-TW": "逐張移除的通知景深堆疊",
+      "en": "Dismissible Depth-stack Notices"
+    },
+    "meaning": {
+      "zh-CN": "后排通知缩小露边且不可操作；关闭前排时滑离，下一张前进并按真实高度调整容器。",
+      "zh-TW": "後排通知縮小露邊且不可操作；關閉前排時滑離，下一張前進並按真實高度調整容器。",
+      "en": "Rear notices peek at smaller scale and stay inert; dismissing the front advances the next card and adapts the stack height."
+    },
+    "use": {
+      "zh-CN": "用于需要逐张处理的通知队列；不请求通知权限、不发送系统通知。",
+      "zh-TW": "用於需要逐張處理的通知佇列；不請求通知權限、不傳送系統通知。",
+      "en": "Use for notices handled one by one. No system notification permission or delivery is involved."
+    },
+    "parameters": {
+      "notices": [
+        {
+          "id": "notice-one",
+          "badge": "Local notice",
+          "title": "First sample notice",
+          "text": "Dismiss this front card to reveal the next one.",
+          "pattern": "orbit"
+        },
+        {
+          "id": "notice-two",
+          "badge": "Update",
+          "title": "Second sample notice",
+          "text": "This card has moved forward in the stack.",
+          "pattern": "grid"
+        },
+        {
+          "id": "notice-three",
+          "badge": "Ready",
+          "title": "Last sample notice",
+          "text": "The stack becomes empty after this card.",
+          "pattern": "rays"
+        }
+      ]
+    },
+    "source": {
+      "repo": "flohoeller/affectui",
+      "upstreamRef": "4b2703160b4f6851accf77f751c4d8c7fd6eb06f",
+      "path": "components/notification-stack-clean.tsx",
+      "url": "https://github.com/flohoeller/affectui/blob/4b2703160b4f6851accf77f751c4d8c7fd6eb06f/components/notification-stack-clean.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 73,
+    "cycle": 8,
+    "ref": "affectui--notification-stack",
+    "codeUrl": "/motion-prompt/code/affectui--notification-stack.txt",
+    "previewUrl": "/motion-prompt/components/previews/affectui--notification-stack.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0",
+    "usage": "export function NotificationStackDemo() { return <Preview body={NoticesBody} title=\"Dismissible Depth-stack Notices\" /> }\n\nfunction TipsBody() {\n  const [closed, setClosed] = useState(false)\n  return closed ? <Result>Local tips closed</Result> : <TipsPanel {...{\"title\":\"Try these local tips\",\"tips\":[{\"id\":\"shortcuts\",\"title\":\"Keyboard shortcuts\",\"description\":\"Enable shortcut hints for this sample.\",\"action\":\"Enable hints\",\"doneLabel\":\"Hints enabled\",\"primary\":true},{\"id\":\"compact\",\"title\":\"Compact display\",\"description\":\"Choose a compact view in this sample.\",\"action\":\"Use compact view\",\"doneLabel\":\"Compact selected\"},{\"id\":\"review\",\"title\":\"Review notes\",\"description\":\"Mark the sample notes as reviewed.\",\"action\":\"Mark reviewed\",\"doneLabel\":\"Reviewed\"}]}} onClose={() => setClosed(true)} />\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/affectui.txt",
+    "attribution": "MIT © 2026 Florian Höller (adfects)",
+    "tags": [
+      "AffectUI",
+      "notification-stack",
+      "NotificationStack",
+      "react"
+    ],
+    "category": "feedback",
+    "summary": {
+      "zh-CN": "后排通知缩小露边且不可操作；关闭前排时滑离，下一张前进并按真实高度调整容器。",
+      "zh-TW": "後排通知縮小露邊且不可操作；關閉前排時滑離，下一張前進並按真實高度調整容器。",
+      "en": "Rear notices peek at smaller scale and stay inert; dismissing the front advances the next card and adapts the stack height."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：逐张移除的通知景深栈",
+      "zh-TW": "請在我的專案加入這個互動：逐張移除的通知景深堆疊",
+      "en": "Add this interaction to my project: Dismissible Depth-stack Notices"
+    },
+    "spec": {
+      "zh-CN": [
+        "后排通知缩小露边且不可操作；关闭前排时滑离，下一张前进并按真实高度调整容器。",
+        "演示参数：{\"notices\":[{\"id\":\"notice-one\",\"badge\":\"Local notice\",\"title\":\"First sample notice\",\"text\":\"Dismiss this front card to reveal the next one.\",\"pattern\":\"orbit\"},{\"id\":\"notice-two\",\"badge\":\"Update\",\"title\":\"Second sample notice\",\"text\":\"This card has moved forward in the stack.\",\"pattern\":\"grid\"},{\"id\":\"notice-three\",\"badge\":\"Ready\",\"title\":\"Last sample notice\",\"text\":\"The stack becomes empty after this card.\",\"pattern\":\"rays\"}]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "後排通知縮小露邊且不可操作；關閉前排時滑離，下一張前進並按真實高度調整容器。",
+        "示範參數：{\"notices\":[{\"id\":\"notice-one\",\"badge\":\"Local notice\",\"title\":\"First sample notice\",\"text\":\"Dismiss this front card to reveal the next one.\",\"pattern\":\"orbit\"},{\"id\":\"notice-two\",\"badge\":\"Update\",\"title\":\"Second sample notice\",\"text\":\"This card has moved forward in the stack.\",\"pattern\":\"grid\"},{\"id\":\"notice-three\",\"badge\":\"Ready\",\"title\":\"Last sample notice\",\"text\":\"The stack becomes empty after this card.\",\"pattern\":\"rays\"}]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Rear notices peek at smaller scale and stay inert; dismissing the front advances the next card and adapts the stack height.",
+        "Demo parameters: {\"notices\":[{\"id\":\"notice-one\",\"badge\":\"Local notice\",\"title\":\"First sample notice\",\"text\":\"Dismiss this front card to reveal the next one.\",\"pattern\":\"orbit\"},{\"id\":\"notice-two\",\"badge\":\"Update\",\"title\":\"Second sample notice\",\"text\":\"This card has moved forward in the stack.\",\"pattern\":\"grid\"},{\"id\":\"notice-three\",\"badge\":\"Ready\",\"title\":\"Last sample notice\",\"text\":\"The stack becomes empty after this card.\",\"pattern\":\"rays\"}]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "affectui",
+    "slug": "tips-panel",
+    "id": "A009",
+    "export": "TipsPanelDemo",
+    "component": "TipsPanel",
+    "path": "components/tips-panel-clean.tsx",
+    "taxonomy": {
+      "path": [
+        "overlays",
+        "feedback"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "操作提示网格与完成计数",
+      "zh-TW": "操作提示網格與完成計數",
+      "en": "Actionable Tip Grid and Completion Count"
+    },
+    "meaning": {
+      "zh-CN": "响应式提示网格错时显现；每项操作变为完成反馈并更新计数，标题和关闭行固定、列表独立滚动。",
+      "zh-TW": "響應式提示網格錯時顯現；每項操作變為完成回饋並更新計數，標題和關閉列固定、清單獨立捲動。",
+      "en": "A responsive tip grid staggers in; each action becomes a completion state and updates the count while the list scrolls independently."
+    },
+    "use": {
+      "zh-CN": "用于可独立完成的引导建议；动作只改变本地完成状态。",
+      "zh-TW": "用於可獨立完成的引導建議；動作只改變本機完成狀態。",
+      "en": "Use for independent onboarding tips. Actions change local completion state only."
+    },
+    "parameters": {
+      "title": "Try these local tips",
+      "tips": [
+        {
+          "id": "shortcuts",
+          "title": "Keyboard shortcuts",
+          "description": "Enable shortcut hints for this sample.",
+          "action": "Enable hints",
+          "doneLabel": "Hints enabled",
+          "primary": true
+        },
+        {
+          "id": "compact",
+          "title": "Compact display",
+          "description": "Choose a compact view in this sample.",
+          "action": "Use compact view",
+          "doneLabel": "Compact selected"
+        },
+        {
+          "id": "review",
+          "title": "Review notes",
+          "description": "Mark the sample notes as reviewed.",
+          "action": "Mark reviewed",
+          "doneLabel": "Reviewed"
+        }
+      ]
+    },
+    "source": {
+      "repo": "flohoeller/affectui",
+      "upstreamRef": "4b2703160b4f6851accf77f751c4d8c7fd6eb06f",
+      "path": "components/tips-panel-clean.tsx",
+      "url": "https://github.com/flohoeller/affectui/blob/4b2703160b4f6851accf77f751c4d8c7fd6eb06f/components/tips-panel-clean.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 74,
+    "cycle": 8,
+    "ref": "affectui--tips-panel",
+    "codeUrl": "/motion-prompt/code/affectui--tips-panel.txt",
+    "previewUrl": "/motion-prompt/components/previews/affectui--tips-panel.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0",
+    "usage": "export function TipsPanelDemo() { return <Preview body={TipsBody} title=\"Actionable Tip Grid and Completion Count\" /> }\n\nfunction LayersBody() {\n  const [picked, setPicked] = useState(0)\n  return <><style>{`.affectui-layers .ui-lyr-title{font-size:clamp(11px,calc(14 * var(--u)),14px)}.affectui-layers .ui-lyr-hint{font-size:clamp(9px,calc(12 * var(--u)),12px)}`}</style><LayerStack {...{\"items\":[{\"title\":\"Events\",\"hint\":\"Input\",\"icon\":\"bolt\"},{\"title\":\"Data\",\"hint\":\"Context\",\"icon\":\"database\"},{\"title\":\"Connections\",\"hint\":\"APIs\",\"icon\":\"plug\"},{\"title\":\"Models\",\"hint\":\"Routing\",\"icon\":\"spark\"},{\"title\":\"Tracing\",\"hint\":\"Output\",\"icon\":\"pulse\"}],\"defaultIndex\":0,\"interval\":2600}} className=\"affectui-layers\" onChange={setPicked} /><Result>Selected layer: {picked + 1}</Result></>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/affectui.txt",
+    "attribution": "MIT © 2026 Florian Höller (adfects)",
+    "tags": [
+      "AffectUI",
+      "tips-panel",
+      "TipsPanel",
+      "react"
+    ],
+    "category": "feedback",
+    "summary": {
+      "zh-CN": "响应式提示网格错时显现；每项操作变为完成反馈并更新计数，标题和关闭行固定、列表独立滚动。",
+      "zh-TW": "響應式提示網格錯時顯現；每項操作變為完成回饋並更新計數，標題和關閉列固定、清單獨立捲動。",
+      "en": "A responsive tip grid staggers in; each action becomes a completion state and updates the count while the list scrolls independently."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：操作提示网格与完成计数",
+      "zh-TW": "請在我的專案加入這個互動：操作提示網格與完成計數",
+      "en": "Add this interaction to my project: Actionable Tip Grid and Completion Count"
+    },
+    "spec": {
+      "zh-CN": [
+        "响应式提示网格错时显现；每项操作变为完成反馈并更新计数，标题和关闭行固定、列表独立滚动。",
+        "演示参数：{\"title\":\"Try these local tips\",\"tips\":[{\"id\":\"shortcuts\",\"title\":\"Keyboard shortcuts\",\"description\":\"Enable shortcut hints for this sample.\",\"action\":\"Enable hints\",\"doneLabel\":\"Hints enabled\",\"primary\":true},{\"id\":\"compact\",\"title\":\"Compact display\",\"description\":\"Choose a compact view in this sample.\",\"action\":\"Use compact view\",\"doneLabel\":\"Compact selected\"},{\"id\":\"review\",\"title\":\"Review notes\",\"description\":\"Mark the sample notes as reviewed.\",\"action\":\"Mark reviewed\",\"doneLabel\":\"Reviewed\"}]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "響應式提示網格錯時顯現；每項操作變為完成回饋並更新計數，標題和關閉列固定、清單獨立捲動。",
+        "示範參數：{\"title\":\"Try these local tips\",\"tips\":[{\"id\":\"shortcuts\",\"title\":\"Keyboard shortcuts\",\"description\":\"Enable shortcut hints for this sample.\",\"action\":\"Enable hints\",\"doneLabel\":\"Hints enabled\",\"primary\":true},{\"id\":\"compact\",\"title\":\"Compact display\",\"description\":\"Choose a compact view in this sample.\",\"action\":\"Use compact view\",\"doneLabel\":\"Compact selected\"},{\"id\":\"review\",\"title\":\"Review notes\",\"description\":\"Mark the sample notes as reviewed.\",\"action\":\"Mark reviewed\",\"doneLabel\":\"Reviewed\"}]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "A responsive tip grid staggers in; each action becomes a completion state and updates the count while the list scrolls independently.",
+        "Demo parameters: {\"title\":\"Try these local tips\",\"tips\":[{\"id\":\"shortcuts\",\"title\":\"Keyboard shortcuts\",\"description\":\"Enable shortcut hints for this sample.\",\"action\":\"Enable hints\",\"doneLabel\":\"Hints enabled\",\"primary\":true},{\"id\":\"compact\",\"title\":\"Compact display\",\"description\":\"Choose a compact view in this sample.\",\"action\":\"Use compact view\",\"doneLabel\":\"Compact selected\"},{\"id\":\"review\",\"title\":\"Review notes\",\"description\":\"Mark the sample notes as reviewed.\",\"action\":\"Mark reviewed\",\"doneLabel\":\"Reviewed\"}]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "affectui",
+    "slug": "layer-stack",
+    "id": "A010",
+    "export": "LayerStackDemo",
+    "component": "LayerStack",
+    "path": "illustrations/layer-stack.tsx",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "shapes"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "逐层提起的能力架构图",
+      "zh-TW": "逐層提起的能力架構圖",
+      "en": "Selectable Exploded Capability Layers"
+    },
+    "meaning": {
+      "zh-CN": "点击或方向键选中能力，对应等距层上提并发光，其他层让位，右侧选中条同步移动。",
+      "zh-TW": "點擊或方向鍵選中能力，對應等距圖層上提並發光，其他圖層讓位，右側選中條同步移動。",
+      "en": "Click or arrow through capabilities to lift the corresponding isometric layer, open gaps and move the selected-row pill."
+    },
+    "use": {
+      "zh-CN": "用于最多五层的产品架构讲解；是局部交互插图，不是实际页面导航。",
+      "zh-TW": "用於最多五層的產品架構講解；是區域互動插圖，不是實際頁面導覽。",
+      "en": "Use for explaining up to five product layers. This is an interactive illustration, not page navigation."
+    },
+    "parameters": {
+      "items": [
+        {
+          "title": "Events",
+          "hint": "Input",
+          "icon": "bolt"
+        },
+        {
+          "title": "Data",
+          "hint": "Context",
+          "icon": "database"
+        },
+        {
+          "title": "Connections",
+          "hint": "APIs",
+          "icon": "plug"
+        },
+        {
+          "title": "Models",
+          "hint": "Routing",
+          "icon": "spark"
+        },
+        {
+          "title": "Tracing",
+          "hint": "Output",
+          "icon": "pulse"
+        }
+      ],
+      "defaultIndex": 0,
+      "interval": 2600
+    },
+    "source": {
+      "repo": "flohoeller/affectui",
+      "upstreamRef": "4b2703160b4f6851accf77f751c4d8c7fd6eb06f",
+      "path": "illustrations/layer-stack.tsx",
+      "url": "https://github.com/flohoeller/affectui/blob/4b2703160b4f6851accf77f751c4d8c7fd6eb06f/illustrations/layer-stack.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 75,
+    "cycle": 8,
+    "ref": "affectui--layer-stack",
+    "codeUrl": "/motion-prompt/code/affectui--layer-stack.txt",
+    "previewUrl": "/motion-prompt/components/previews/affectui--layer-stack.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0",
+    "usage": "export function LayerStackDemo() { return <Preview body={LayersBody} title=\"Selectable Exploded Capability Layers\" /> }",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/affectui.txt",
+    "attribution": "MIT © 2026 Florian Höller (adfects)",
+    "tags": [
+      "AffectUI",
+      "layer-stack",
+      "LayerStack",
+      "react"
+    ],
+    "category": "shapes",
+    "summary": {
+      "zh-CN": "点击或方向键选中能力，对应等距层上提并发光，其他层让位，右侧选中条同步移动。",
+      "zh-TW": "點擊或方向鍵選中能力，對應等距圖層上提並發光，其他圖層讓位，右側選中條同步移動。",
+      "en": "Click or arrow through capabilities to lift the corresponding isometric layer, open gaps and move the selected-row pill."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：逐层提起的能力架构图",
+      "zh-TW": "請在我的專案加入這個互動：逐層提起的能力架構圖",
+      "en": "Add this interaction to my project: Selectable Exploded Capability Layers"
+    },
+    "spec": {
+      "zh-CN": [
+        "点击或方向键选中能力，对应等距层上提并发光，其他层让位，右侧选中条同步移动。",
+        "演示参数：{\"items\":[{\"title\":\"Events\",\"hint\":\"Input\",\"icon\":\"bolt\"},{\"title\":\"Data\",\"hint\":\"Context\",\"icon\":\"database\"},{\"title\":\"Connections\",\"hint\":\"APIs\",\"icon\":\"plug\"},{\"title\":\"Models\",\"hint\":\"Routing\",\"icon\":\"spark\"},{\"title\":\"Tracing\",\"hint\":\"Output\",\"icon\":\"pulse\"}],\"defaultIndex\":0,\"interval\":2600}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "點擊或方向鍵選中能力，對應等距圖層上提並發光，其他圖層讓位，右側選中條同步移動。",
+        "示範參數：{\"items\":[{\"title\":\"Events\",\"hint\":\"Input\",\"icon\":\"bolt\"},{\"title\":\"Data\",\"hint\":\"Context\",\"icon\":\"database\"},{\"title\":\"Connections\",\"hint\":\"APIs\",\"icon\":\"plug\"},{\"title\":\"Models\",\"hint\":\"Routing\",\"icon\":\"spark\"},{\"title\":\"Tracing\",\"hint\":\"Output\",\"icon\":\"pulse\"}],\"defaultIndex\":0,\"interval\":2600}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Click or arrow through capabilities to lift the corresponding isometric layer, open gaps and move the selected-row pill.",
+        "Demo parameters: {\"items\":[{\"title\":\"Events\",\"hint\":\"Input\",\"icon\":\"bolt\"},{\"title\":\"Data\",\"hint\":\"Context\",\"icon\":\"database\"},{\"title\":\"Connections\",\"hint\":\"APIs\",\"icon\":\"plug\"},{\"title\":\"Models\",\"hint\":\"Routing\",\"icon\":\"spark\"},{\"title\":\"Tracing\",\"hint\":\"Output\",\"icon\":\"pulse\"}],\"defaultIndex\":0,\"interval\":2600}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
   }
 ]

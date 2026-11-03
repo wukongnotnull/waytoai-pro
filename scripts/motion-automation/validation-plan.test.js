@@ -126,3 +126,38 @@ it('recomputes required scope instead of trusting a nonempty subset of legitimat
  put('.audit/plan.json',{...plan(),browserRefs:['movin--domain'],dailyRefs:['movin--domain'],fullRegression:false})
  expect(()=>selectValidationEntries(catalog,{kind:'daily',planPath:join(cwd,'.audit/plan.json'),cwd})).toThrow(/scope|required|plan/i)
 }))
+
+it('includes both new supported packs in planned and default daily coverage',async()=>fixture(async({cwd,put,execute,plan})=>{
+ const {selectValidationEntries}=await import('./validation-plan.mjs')
+ const added=[entry('kokonut','command-search'),entry('affectui','segmented-control')],next=[...original,...added]
+ put('public/motion-prompt/components/catalog.json',next)
+ expect(execute().status).toBe(0)
+ const p=plan(),addedRefs=added.map(e=>e.ref)
+ expect(p.newRefs).toEqual(addedRefs)
+ expect(p.dailyRefs).toEqual(expect.arrayContaining(addedRefs))
+ expect(p.additionalChecksRequired).toEqual([])
+ expect(selectValidationEntries(next,{kind:'daily'}).map(e=>e.ref)).toEqual([...original.filter(e=>['movin','fancy'].includes(e.pack)),...added].map(e=>e.ref))
+ expect(selectValidationEntries(next,{kind:'daily',planPath:join(cwd,'.audit/plan.json'),cwd}).map(e=>e.ref)).toEqual(p.dailyRefs)
+}))
+
+it('plans all 75 live entries and 40 daily entries for a shared change without accepting a trimmed new-pack scope',async()=>fixture(async({cwd,put,git,execute,plan})=>{
+ const {selectValidationEntries}=await import('./validation-plan.mjs')
+ const old=[...Array.from({length:35},(_,i)=>entry('velora','old-'+i)),...Array.from({length:18},(_,i)=>entry('movin','old-'+i)),...Array.from({length:2},(_,i)=>entry('fancy','old-'+i))]
+ put('public/motion-prompt/components/catalog.json',old);git('add','public/motion-prompt/components/catalog.json');git('commit','-qm','55 accepted entries')
+ const added=['kokonut','affectui'].flatMap(pack=>Array.from({length:10},(_,i)=>entry(pack,'new-'+i))),next=[...old,...added]
+ put('public/motion-prompt/components/catalog.json',next);put('src/site/motion-prompt/gallery.js','changed shared renderer')
+ expect(execute().status).toBe(0)
+ const p=plan();expect(p.fullRegression).toBe(true);expect(p.browserRefs).toHaveLength(75);expect(p.dailyRefs).toHaveLength(40)
+ expect(p.newRefs).toEqual(added.map(e=>e.ref));expect(p.additionalChecksRequired).toEqual([])
+ expect(p.dailyRefs.length*3*2*3).toBe(720);expect(p.browserRefs.length*3*2).toBe(450);expect(p.legacyRefs.length*3*2).toBe(12)
+ put('.audit/plan.json',{...p,dailyRefs:p.dailyRefs.filter(ref=>!ref.startsWith('kokonut--'))})
+ expect(()=>selectValidationEntries(next,{kind:'daily',planPath:join(cwd,'.audit/plan.json'),cwd})).toThrow(/scope|required|plan/i)
+}))
+
+it('keeps unsupported future packs flagged and refuses selecting them as supported daily checks',async()=>fixture(async({put,execute,plan})=>{
+ const {selectValidationEntries}=await import('./validation-plan.mjs')
+ const next=[...original,entry('not-supported','strength')]
+ put('public/motion-prompt/components/catalog.json',next);expect(execute().status).toBe(0)
+ expect(plan().additionalChecksRequired).toEqual(['not-supported--strength'])
+ expect(()=>selectValidationEntries(next,{kind:'daily',refs:'not-supported--strength'})).toThrow(/unknown/i)
+}))

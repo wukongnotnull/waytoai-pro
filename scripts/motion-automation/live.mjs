@@ -12,14 +12,17 @@ const base=(process.env.MOTION_LIVE_BASE||'https://waytoai.cn').replace(/\/$/,''
 const output=process.env.MOTION_LIVE_OUTPUT||'.audit/live-previews';mkdirSync(output,{recursive:true})
 const startedAt=new Date().toISOString(),started=performance.now(),expectedLegacyCases=12,results=[],legacyResults=[]
 let browser,failure,currentCase,expectedCases=0
+function validateCheckCoverage(catalog,baseline){
+ // A source router executes its dedicated checks; unknown sources still need
+ // explicit baseline actions and cannot inherit another pack's slug handler.
+ const builtin=new Set(['velora--magnetic-button','velora--text-reveal','velora--aurora-background','velora--file-drop','fluid--tabs','fluid--dropdown','fluid--slider','libraries--border-beam','libraries--liquid-gooey','libraries--metal-fx'])
+ for(const entry of catalog)assert(['magicui','primitives','movin','fancy','kokonut','affectui'].includes(entry.pack)||builtin.has(entry.ref)||baseline.report.checks.some(c=>c.ref===entry.ref&&c.steps?.length),'Missing component interaction check: '+entry.ref)
+}
 try{
  const catalog=selectValidationEntries(JSON.parse(readFileSync('public/motion-prompt/components/catalog.json','utf8')),{kind:'live',refs:process.env.MOTION_LIVE_REFS,planPath:process.env.MOTION_VALIDATION_PLAN})
  const baseline=JSON.parse(readFileSync('scripts/motion-automation/baseline-checks.json','utf8'))
  expectedCases=catalog.length*6
- // Original source checks below are explicit refs. Newly added source controls
- // need their own handler or baseline actions, rather than a pack-wide exemption.
- const builtin=new Set(['velora--magnetic-button','velora--text-reveal','velora--aurora-background','velora--file-drop','fluid--tabs','fluid--dropdown','fluid--slider','libraries--border-beam','libraries--liquid-gooey','libraries--metal-fx'])
- for(const entry of catalog)assert(['magicui','primitives','movin','fancy'].includes(entry.pack)||builtin.has(entry.ref)||baseline.report.checks.some(c=>c.ref===entry.ref&&c.steps?.length),'Missing component interaction check: '+entry.ref)
+ validateCheckCoverage(catalog,baseline)
  browser=await chromium.launch({headless:true})
  for(const locale of['','/en','/zh-TW'])for(const width of[1280,390]){
   const context=await browser.newContext({viewport:{width,height:844},permissions:['clipboard-write']})
@@ -46,7 +49,7 @@ try{
    const fonts=await frame.locator('body').evaluate(async()=>{await document.fonts.ready;await document.fonts.load('12px Inter');return [...document.fonts].filter(f=>f.family==='Inter').map(f=>f.status)})
    assert(fonts.length&&fonts.every(status=>status==='loaded'),entry.ref+' Inter font')
    if(entry.pack==='magicui'||entry.pack==='primitives')await checkExtra(page,frame,entry)
-   if(['movin','fancy'].includes(entry.pack))await checkDaily(page,frame,entry)
+   if(['movin','fancy','kokonut','affectui'].includes(entry.pack))await checkDaily(page,frame,entry)
    const check=baseline.report.checks.find(c=>c.ref===entry.ref)
    if(check)for(const step of check.steps){await frame.locator(step.selector).click();const target=frame.locator(step.expect.selector);if(step.expect.textIncludes)await target.filter({hasText:step.expect.textIncludes}).waitFor();if(step.expect.attribute){for(let i=0;i<50;i++){if(await target.getAttribute(step.expect.attribute)===String(step.expect.value))break;await page.waitForTimeout(100)}assert.equal(await target.getAttribute(step.expect.attribute),String(step.expect.value))}}
    if(entry.slug==='magnetic-button'){await frame.locator('[data-slot=magnetic-button]').click();await frame.locator('.demo-note').filter({hasText:'Clicked 1'}).waitFor()}

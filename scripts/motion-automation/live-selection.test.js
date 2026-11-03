@@ -43,3 +43,20 @@ it('replaces an old passed report with failure when the browser cannot start',()
   expect(report.failure).toMatch(/launch|executable/i)
  }finally{rmSync(root,{recursive:true,force:true})}
 })
+
+it.each(['kokonut','affectui'])('recognizes the %s dedicated check route before starting a browser',pack=>{
+ const root=mkdtempSync(join(tmpdir(),'motion-live-new-pack-'))
+ try{
+  const slug='dedicated-control',ref=pack+'--'+slug
+  mkdirSync(join(root,'public/motion-prompt/components'),{recursive:true})
+  mkdirSync(join(root,'scripts/motion-automation'),{recursive:true})
+  writeFileSync(join(root,'public/motion-prompt/components/catalog.json'),JSON.stringify([{ref,pack,slug}]))
+  writeFileSync(join(root,'scripts/motion-automation/baseline-checks.json'),JSON.stringify({report:{checks:[]}}))
+  const r=spawnSync(process.execPath,[resolve('scripts/motion-automation/live.mjs')],{cwd:root,encoding:'utf8',env:{...process.env,MOTION_LIVE_BASE:'http://127.0.0.1:1',MOTION_LIVE_OUTPUT:join(root,'out'),PLAYWRIGHT_BROWSERS_PATH:join(root,'absent-browsers')}})
+  expect(r.status).not.toBe(0)
+  expect(r.stderr).not.toMatch(/missing.*interaction|interaction.*missing/i)
+  expect(r.stderr).toMatch(/browserType.launch|executable.*exist/i)
+  const report=JSON.parse(readFileSync(join(root,'out/results.json'),'utf8'))
+  expect(report.status).toBe('failed');expect(report.expectedCases).toBe(6);expect(report.results).toEqual([])
+ }finally{rmSync(root,{recursive:true,force:true})}
+})

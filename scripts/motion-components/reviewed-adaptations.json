@@ -1,0 +1,695 @@
+[
+  {
+    "path": "components/decision-inbox-clean.tsx",
+    "old": "window.setTimeout(",
+    "new": "motionDelay(",
+    "expectedCount": 1,
+    "pack": "affectui"
+  },
+  {
+    "path": "components/decision-inbox-clean.tsx",
+    "old": "export type Decision = {",
+    "new": "\n// WayToAI: reduced/static previews finish delayed state transitions synchronously.\nconst motionPending = new Map<number, () => void>();\nfunction motionCancel(timer: number) {\n  motionPending.get(timer)?.();\n  window.clearTimeout(timer);\n}\nfunction motionDelay(callback: () => void, delay: number) {\n  const media = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n  if (media.matches || document.documentElement.dataset.static === \"true\") { callback(); return 0; }\n  let done = false, timer = 0;\n  const cleanup = () => { media.removeEventListener(\"change\", changed); motionPending.delete(timer); window.clearTimeout(timer); };\n  const finish = () => { if (done) return; done = true; cleanup(); callback(); };\n  const changed = () => { if (media.matches) finish(); };\n  timer = window.setTimeout(finish, delay);\n  motionPending.set(timer, cleanup);\n  media.addEventListener(\"change\", changed);\n  return timer;\n}\n\nexport type Decision = {",
+    "expectedCount": 1,
+    "orderNote": "apply helper insertion AFTER window.setTimeout replacement to avoid recursion",
+    "pack": "affectui"
+  },
+  {
+    "path": "components/email-draft-clean.tsx",
+    "old": "window.setTimeout(",
+    "new": "motionDelay(",
+    "expectedCount": 1,
+    "pack": "affectui"
+  },
+  {
+    "path": "components/email-draft-clean.tsx",
+    "old": "export type DraftContact = { name: string; email: string };",
+    "new": "\n// WayToAI: reduced/static previews finish delayed state transitions synchronously.\nconst motionPending = new Map<number, () => void>();\nfunction motionCancel(timer: number) {\n  motionPending.get(timer)?.();\n  window.clearTimeout(timer);\n}\nfunction motionDelay(callback: () => void, delay: number) {\n  const media = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n  if (media.matches || document.documentElement.dataset.static === \"true\") { callback(); return 0; }\n  let done = false, timer = 0;\n  const cleanup = () => { media.removeEventListener(\"change\", changed); motionPending.delete(timer); window.clearTimeout(timer); };\n  const finish = () => { if (done) return; done = true; cleanup(); callback(); };\n  const changed = () => { if (media.matches) finish(); };\n  timer = window.setTimeout(finish, delay);\n  motionPending.set(timer, cleanup);\n  media.addEventListener(\"change\", changed);\n  return timer;\n}\n\nexport type DraftContact = { name: string; email: string };",
+    "expectedCount": 1,
+    "orderNote": "apply helper insertion AFTER window.setTimeout replacement to avoid recursion",
+    "pack": "affectui"
+  },
+  {
+    "path": "components/notification-stack-clean.tsx",
+    "old": "window.setTimeout(",
+    "new": "motionDelay(",
+    "expectedCount": 1,
+    "pack": "affectui"
+  },
+  {
+    "path": "components/notification-stack-clean.tsx",
+    "old": "export type NoticePattern = \"orbit\" | \"grid\" | \"rays\";",
+    "new": "\n// WayToAI: reduced/static previews finish delayed state transitions synchronously.\nconst motionPending = new Map<number, () => void>();\nfunction motionCancel(timer: number) {\n  motionPending.get(timer)?.();\n  window.clearTimeout(timer);\n}\nfunction motionDelay(callback: () => void, delay: number) {\n  const media = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n  if (media.matches || document.documentElement.dataset.static === \"true\") { callback(); return 0; }\n  let done = false, timer = 0;\n  const cleanup = () => { media.removeEventListener(\"change\", changed); motionPending.delete(timer); window.clearTimeout(timer); };\n  const finish = () => { if (done) return; done = true; cleanup(); callback(); };\n  const changed = () => { if (media.matches) finish(); };\n  timer = window.setTimeout(finish, delay);\n  motionPending.set(timer, cleanup);\n  media.addEventListener(\"change\", changed);\n  return timer;\n}\n\nexport type NoticePattern = \"orbit\" | \"grid\" | \"rays\";",
+    "expectedCount": 1,
+    "orderNote": "apply helper insertion AFTER window.setTimeout replacement to avoid recursion",
+    "pack": "affectui"
+  },
+  {
+    "path": "components/email-draft-clean.tsx",
+    "old": "<textarea\n                    ref={textRef}",
+    "new": "<textarea\n                    autoFocus\n                    ref={textRef}",
+    "expectedCount": 1,
+    "why": "React focus at textarea commit works with frozen RAF; original scheduled focus retained for normal mode.",
+    "pack": "affectui"
+  },
+  {
+    "path": "components/message-actions-clean.tsx",
+    "old": "    if (!out) return;\n    const timer = window.setTimeout(() => setOut(null), 300);",
+    "new": "    if (!out) return;\n    if (reduced()) { setOut(null); return; }\n    const timer = window.setTimeout(() => setOut(null), 300);",
+    "expectedCount": 1,
+    "why": "Old outgoing text would remain superimposed when CSS animation and timer are frozen.",
+    "pack": "affectui"
+  },
+  {
+    "path": "components/message-actions-clean.tsx",
+    "old": "    if (!sent) return;\n    const t = window.setTimeout(() => setPanel(false), reduced() ? 1200 : 1500);",
+    "new": "    if (!sent) return;\n    if (reduced()) { setPanel(false); return; }\n    const t = window.setTimeout(() => setPanel(false), 1500);",
+    "expectedCount": 1,
+    "why": "Feedback completes directly under reduce; wrapper reports local feedback persistently.",
+    "pack": "affectui"
+  },
+  {
+    "path": "components/message-actions-clean.tsx",
+    "old": "  const copy = () => {\n    try {\n      if (text !== undefined) navigator.clipboard?.writeText(text).catch(() => {});\n    } catch {\n      // No clipboard here (insecure page, old browser) – the check still confirms the press\n    }\n    onCopy?.(text);\n    setCopied(Date.now());\n    announce(\"Copied\");\n  };",
+    "new": "  const copy = async () => {\n    try {\n      if (text === undefined || !navigator.clipboard?.writeText) { announce(\"Copy unavailable\"); return; }\n      await navigator.clipboard.writeText(text);\n      onCopy?.(text);\n      setCopied(Date.now());\n      announce(\"Copied\");\n    } catch { announce(\"Copy unavailable\"); }\n  };",
+    "expectedCount": 1,
+    "why": "Upstream reports Copied even if native write rejects; keep actual success-only feedback without policy/Clipboard override. Demo omits copy action; full export still must be truthful.",
+    "pack": "affectui"
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/location-picker.tsx",
+    "old": "    const land = () => {\n      setLifted(false);",
+    "new": "    const land = () => {\n      setLifted(false);\n      // WayToAI: the preview reduced clock cannot run even a zero-delay timeout.\n      if (reduceMotion) { setStop(next); setStatus(\"ready\"); return; }",
+    "expectedCount": 1,
+    "why": "Reach real local location terminal state synchronously under reduced motion."
+  },
+  {
+    "path": "components/comment-thread-clean.tsx",
+    "old": "<button type=\"submit\" className=\"ui-ctc__send\" aria-label=\"Send reply\" disabled={!draft.trim() || thinking}>",
+    "new": "<button type=\"button\" className=\"ui-ctc__send\" aria-label=\"Send reply\" onClick={send} disabled={!draft.trim() || thinking}>",
+    "expectedCount": 1,
+    "why": "Actual native form submission is forbidden by opaque allow-scripts sandbox. Use the existing send handler from a real button without changing permissions.",
+    "pack": "affectui"
+  },
+  {
+    "path": "components/comment-thread-clean.tsx",
+    "old": "onChange={(e) => setDraft(e.target.value)}\n            placeholder=",
+    "new": "onChange={(e) => setDraft(e.target.value)}\n            onKeyDown={(e) => { if (e.key === \"Enter\" && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }}\n            placeholder=",
+    "expectedCount": 1,
+    "why": "Preserve Enter reply interaction without attempting native sandbox form submission. Preserve Chinese/Japanese IME composition confirmation.",
+    "pack": "affectui"
+  },
+  {
+    "path": "components/comment-thread-clean.tsx",
+    "old": "behavior: \"smooth\"",
+    "new": "behavior: window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches || document.documentElement.dataset.static === \"true\" ? \"instant\" : \"smooth\"",
+    "expectedCount": 1,
+    "why": "Reduced motion should scroll to the new local reply directly, not animate native scrolling.",
+    "pack": "affectui"
+  },
+  {
+    "path": "components/email-draft-clean.tsx",
+    "old": "timers.current.forEach((t) => window.clearTimeout(t))",
+    "new": "timers.current.forEach((t) => motionCancel(t))",
+    "expectedCount": 1,
+    "why": "When Email unmount cancels a queued local send, remove MQL listener as well so later reducing motion cannot send a canceled draft.",
+    "pack": "affectui"
+  },
+  {
+    "pack": "kokonut",
+    "path": "lib/utils.ts",
+    "old": "import { clsx, type ClassValue } from 'clsx'\nimport { twMerge } from 'tailwind-merge'\nexport function cn(...inputs: ClassValue[]) { return twMerge(clsx(inputs)) }\n",
+    "new": "import { clsx, type ClassValue } from 'clsx'\nimport { twMerge } from 'tailwind-merge'\nexport function cn(...inputs: ClassValue[]) { return twMerge(clsx(inputs)) }\n\n// WayToAI reduced-motion adaptation: subscribe to current preference, preserve state.\nimport {Children,cloneElement,createElement,isValidElement,useSyncExternalStore} from 'react'\nimport {AnimatePresence as MotionPresence} from 'motion/react'\nexport function isReducedMotion(){return typeof window!=='undefined'&&(window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.static==='true')}\nconst subscribeReduced=(notify:()=>void)=>{const media=window.matchMedia('(prefers-reduced-motion: reduce)');media.addEventListener('change',notify);return()=>media.removeEventListener('change',notify)}\nexport function useReducedMotion(){return useSyncExternalStore(subscribeReduced,isReducedMotion,()=>false)}\nexport function reducedInitial(value:any){return isReducedMotion()?false:value}\nexport function reducedTransition(value:any){return isReducedMotion()?{duration:0,delay:0,type:false}:value}\nexport function PreviewPresence({children,...props}:any){\n const reduced=useReducedMotion()\n const content=Children.map(children,child=>reduced&&isValidElement(child)?cloneElement(child as any,{initial:false,exit:undefined,transition:{duration:0,delay:0,type:false}}):child)\n return createElement(MotionPresence,{...props,initial:reduced?false:props.initial,mode:reduced?'sync':props.mode},content)\n}\n",
+    "expectedCount": 1,
+    "why": "Add live system-reduce subscription and state-preserving reduced Motion initial/transition/presence adapters; normal Motion is unchanged. Map children in both modes so React keys and private drafts stay stable during preference changes."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/amount-pad.tsx",
+    "old": "import {\n  AnimatePresence,\n  animate,\n  motion,\n  useMotionValue,\n  useReducedMotion,\n} from \"motion/react\";",
+    "new": "import { animate, motion, useMotionValue } from \"motion/react\";\nimport { useReducedMotion, PreviewPresence as AnimatePresence, reducedInitial, reducedTransition } from \"@kokonut/lib/utils\";",
+    "expectedCount": 1,
+    "why": "Use reactive reduce preference and stable presence; preserve every normal upstream Motion API."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/amount-pad.tsx",
+    "old": "initial={{ opacity: 0 }}",
+    "new": "initial={reducedInitial({ opacity: 0 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/amount-pad.tsx",
+    "old": "initial={{ opacity: 0, y: -22, filter: \"blur(2px)\" }}",
+    "new": "initial={reducedInitial({ opacity: 0, y: -22, filter: \"blur(2px)\" })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/amount-pad.tsx",
+    "old": "initial={{ opacity: 0, y: 6 }}",
+    "new": "initial={reducedInitial({ opacity: 0, y: 6 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/amount-pad.tsx",
+    "old": "initial={{ opacity: 0, y: 10 }}",
+    "new": "initial={reducedInitial({ opacity: 0, y: 10 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/amount-pad.tsx",
+    "old": "transition={{ duration: 0.15 }}",
+    "new": "transition={reducedTransition({ duration: 0.15 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/amount-pad.tsx",
+    "old": "transition={{\n                  default: digitIn,\n                  layout: slide,\n                  filter: { duration: 0.16 },\n                }}",
+    "new": "transition={reducedTransition({\n                  default: digitIn,\n                  layout: slide,\n                  filter: { duration: 0.16 },\n                })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/amount-pad.tsx",
+    "old": "transition={{ duration: 0.18, ease: EASE_OUT }}",
+    "new": "transition={reducedTransition({ duration: 0.18, ease: EASE_OUT })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/amount-pad.tsx",
+    "old": "transition={{ duration: 0.2, ease: EASE_OUT }}",
+    "new": "transition={reducedTransition({ duration: 0.2, ease: EASE_OUT })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/tip-selector.tsx",
+    "old": "import {\n  AnimatePresence,\n  animate,\n  motion,\n  useMotionValue,\n  useReducedMotion,\n  useTransform,\n} from \"motion/react\";",
+    "new": "import { animate, motion, useMotionValue, useTransform } from \"motion/react\";\nimport { useReducedMotion, PreviewPresence as AnimatePresence, reducedInitial, reducedTransition } from \"@kokonut/lib/utils\";",
+    "expectedCount": 1,
+    "why": "Use reactive reduce preference and stable presence; preserve every normal upstream Motion API."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/tip-selector.tsx",
+    "old": "initial={{ y: `${70 * direction}%`, opacity: 0 }}",
+    "new": "initial={reducedInitial({ y: `${70 * direction}%`, opacity: 0 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/tip-selector.tsx",
+    "old": "initial={{ opacity: 0, y: 8 }}",
+    "new": "initial={reducedInitial({ opacity: 0, y: 8 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/tip-selector.tsx",
+    "old": "transition={\n                  reduceMotion\n                    ? { duration: 0 }\n                    : { duration: 0.22, ease: EASE_OUT, delay: column * 0.01 }\n                }",
+    "new": "transition={reducedTransition(\n                  reduceMotion\n                    ? { duration: 0 }\n                    : { duration: 0.22, ease: EASE_OUT, delay: column * 0.01 }\n                )}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/tip-selector.tsx",
+    "old": "transition={{ duration: reduceMotion ? 0 : 0.18, ease: EASE_OUT }}",
+    "new": "transition={reducedTransition({ duration: reduceMotion ? 0 : 0.18, ease: EASE_OUT })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/seat-map.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { useReducedMotion, PreviewPresence as AnimatePresence, reducedInitial, reducedTransition } from \"@kokonut/lib/utils\";",
+    "expectedCount": 1,
+    "why": "Use reactive reduce preference and stable presence; preserve every normal upstream Motion API."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/seat-map.tsx",
+    "old": "initial={{ opacity: 0 }}",
+    "new": "initial={reducedInitial({ opacity: 0 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/seat-map.tsx",
+    "old": "initial={{ opacity: 0, y: -8, filter: \"blur(2px)\" }}",
+    "new": "initial={reducedInitial({ opacity: 0, y: -8, filter: \"blur(2px)\" })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/seat-map.tsx",
+    "old": "initial={{ opacity: 0, y: 4 }}",
+    "new": "initial={reducedInitial({ opacity: 0, y: 4 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/seat-map.tsx",
+    "old": "transition={{ duration: 0.22, ease: EASE_OUT }}",
+    "new": "transition={reducedTransition({ duration: 0.22, ease: EASE_OUT })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/seat-map.tsx",
+    "old": "transition={{ duration: 0.18, ease: EASE_OUT }}",
+    "new": "transition={reducedTransition({ duration: 0.18, ease: EASE_OUT })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/save-button.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { useReducedMotion, PreviewPresence as AnimatePresence, reducedInitial, reducedTransition } from \"@kokonut/lib/utils\";",
+    "expectedCount": 1,
+    "why": "Use reactive reduce preference and stable presence; preserve every normal upstream Motion API."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/save-button.tsx",
+    "old": "initial={{ y: saved ? 14 : -14, opacity: 0 }}",
+    "new": "initial={reducedInitial({ y: saved ? 14 : -14, opacity: 0 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/save-button.tsx",
+    "old": "initial={{ opacity: 0, y: -6, scale: 0.97 }}",
+    "new": "initial={reducedInitial({ opacity: 0, y: -6, scale: 0.97 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/save-button.tsx",
+    "old": "initial={{ y: 10, opacity: 0 }}",
+    "new": "initial={reducedInitial({ y: 10, opacity: 0 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/save-button.tsx",
+    "old": "initial={{ opacity: 0, x: 4 }}",
+    "new": "initial={reducedInitial({ opacity: 0, x: 4 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/save-button.tsx",
+    "old": "transition={ribbonTransition}",
+    "new": "transition={reducedTransition(ribbonTransition)}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/save-button.tsx",
+    "old": "transition={swap}",
+    "new": "transition={reducedTransition(swap)}",
+    "expectedCount": 2,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/save-button.tsx",
+    "old": "transition={\n              reduceMotion ? { duration: 0 } : { duration: 0.2, ease: EASE_OUT }\n            }",
+    "new": "transition={reducedTransition(\n              reduceMotion ? { duration: 0 } : { duration: 0.2, ease: EASE_OUT }\n            )}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/save-button.tsx",
+    "old": "transition={\n                reduceMotion\n                  ? { duration: 0 }\n                  : { duration: 0.26, ease: EASE_OUT }\n              }",
+    "new": "transition={reducedTransition(\n                reduceMotion\n                  ? { duration: 0 }\n                  : { duration: 0.26, ease: EASE_OUT }\n              )}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/save-button.tsx",
+    "old": "transition={{ duration: 0.14, ease: EASE_OUT }}",
+    "new": "transition={reducedTransition({ duration: 0.14, ease: EASE_OUT })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-token-alternatives.tsx",
+    "old": "import {\n  AnimatePresence,\n  MotionConfig,\n  motion,\n  useReducedMotion,\n} from \"motion/react\";",
+    "new": "import { MotionConfig, motion } from \"motion/react\";\nimport { useReducedMotion, PreviewPresence as AnimatePresence, reducedInitial, reducedTransition } from \"@kokonut/lib/utils\";",
+    "expectedCount": 1,
+    "why": "Use reactive reduce preference and stable presence; preserve every normal upstream Motion API."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-token-alternatives.tsx",
+    "old": "initial={{ opacity: 0, scale: 0.97, y: -4 }}",
+    "new": "initial={reducedInitial({ opacity: 0, scale: 0.97, y: -4 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-token-alternatives.tsx",
+    "old": "initial={{ scaleX: 0 }}",
+    "new": "initial={reducedInitial({ scaleX: 0 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-token-alternatives.tsx",
+    "old": "initial={{ opacity: 0 }}",
+    "new": "initial={reducedInitial({ opacity: 0 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-token-alternatives.tsx",
+    "old": "transition={{ duration: 0.16, ease: EASE_OUT }}",
+    "new": "transition={reducedTransition({ duration: 0.16, ease: EASE_OUT })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-token-alternatives.tsx",
+    "old": "transition={{ duration: 0.25, ease: EASE_OUT }}",
+    "new": "transition={reducedTransition({ duration: 0.25, ease: EASE_OUT })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-token-alternatives.tsx",
+    "old": "transition={{ duration: 0.18, ease: EASE_OUT }}",
+    "new": "transition={reducedTransition({ duration: 0.18, ease: EASE_OUT })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-diff-review.tsx",
+    "old": "import {\n  AnimatePresence,\n  MotionConfig,\n  motion,\n  useReducedMotion,\n} from \"motion/react\";",
+    "new": "import { MotionConfig, motion } from \"motion/react\";\nimport { useReducedMotion, PreviewPresence as AnimatePresence, reducedInitial, reducedTransition } from \"@kokonut/lib/utils\";",
+    "expectedCount": 1,
+    "why": "Use reactive reduce preference and stable presence; preserve every normal upstream Motion API."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-diff-review.tsx",
+    "old": "initial={{ opacity: 0, y: 3 }}",
+    "new": "initial={reducedInitial({ opacity: 0, y: 3 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-diff-review.tsx",
+    "old": "initial={{ height: 0, opacity: 0 }}",
+    "new": "initial={reducedInitial({ height: 0, opacity: 0 })}",
+    "expectedCount": 2,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-diff-review.tsx",
+    "old": "initial={{ opacity: 0, filter: \"blur(2px)\" }}",
+    "new": "initial={reducedInitial({ opacity: 0, filter: \"blur(2px)\" })}",
+    "expectedCount": 5,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-diff-review.tsx",
+    "old": "transition={{ duration: 0.2, ease: EASE_OUT }}",
+    "new": "transition={reducedTransition({ duration: 0.2, ease: EASE_OUT })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-diff-review.tsx",
+    "old": "transition={\n        reduce\n          ? { duration: 0 }\n          : {\n              height: HEIGHT_SPRING,\n              opacity: open ? SWAP_IN : SWAP_OUT,\n            }\n      }",
+    "new": "transition={reducedTransition(\n        reduce\n          ? { duration: 0 }\n          : {\n              height: HEIGHT_SPRING,\n              opacity: open ? SWAP_IN : SWAP_OUT,\n            }\n      )}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-diff-review.tsx",
+    "old": "transition={reduce ? { duration: 0 } : SWAP_IN}",
+    "new": "transition={reducedTransition(reduce ? { duration: 0 } : SWAP_IN)}",
+    "expectedCount": 2,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-diff-review.tsx",
+    "old": "transition={SWAP_IN}",
+    "new": "transition={reducedTransition(SWAP_IN)}",
+    "expectedCount": 2,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-branches.tsx",
+    "old": "import {\n  AnimatePresence,\n  MotionConfig,\n  motion,\n  useReducedMotion,\n} from \"motion/react\";",
+    "new": "import { MotionConfig, motion } from \"motion/react\";\nimport { useReducedMotion, PreviewPresence as AnimatePresence, reducedInitial, reducedTransition } from \"@kokonut/lib/utils\";",
+    "expectedCount": 1,
+    "why": "Use reactive reduce preference and stable presence; preserve every normal upstream Motion API."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-branches.tsx",
+    "old": "initial={{ opacity: 0, x: 4 }}",
+    "new": "initial={reducedInitial({ opacity: 0, x: 4 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-branches.tsx",
+    "old": "initial={{ pathLength: 0, opacity: 0 }}",
+    "new": "initial={reducedInitial({ pathLength: 0, opacity: 0 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-branches.tsx",
+    "old": "initial={{ scale: 0.5, opacity: 0 }}",
+    "new": "initial={reducedInitial({ scale: 0.5, opacity: 0 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-branches.tsx",
+    "old": "transition={{ duration: 0.28, ease: EASE_OUT }}",
+    "new": "transition={reducedTransition({ duration: 0.28, ease: EASE_OUT })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-branches.tsx",
+    "old": "transition={{ duration: 0.15, ease: EASE_OUT }}",
+    "new": "transition={reducedTransition({ duration: 0.15, ease: EASE_OUT })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-branches.tsx",
+    "old": "transition={{ duration: 0.4, ease: EASE_OUT }}",
+    "new": "transition={reducedTransition({ duration: 0.4, ease: EASE_OUT })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-branches.tsx",
+    "old": "transition={{ duration: 0.2, ease: EASE_OUT }}",
+    "new": "transition={reducedTransition({ duration: 0.2, ease: EASE_OUT })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-branches.tsx",
+    "old": "initial=\"from\"",
+    "new": "initial={reducedInitial(\"from\")}",
+    "expectedCount": 1,
+    "why": "Private variant entrance becomes a visible terminal state under reduced motion."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/slot-picker.tsx",
+    "old": "import {\n  AnimatePresence,\n  motion,\n  type Transition,\n  useReducedMotion,\n} from \"motion/react\";",
+    "new": "import { motion, type Transition } from \"motion/react\";\nimport { useReducedMotion, PreviewPresence as AnimatePresence, reducedInitial, reducedTransition } from \"@kokonut/lib/utils\";",
+    "expectedCount": 1,
+    "why": "Use reactive reduce preference and stable presence; preserve every normal upstream Motion API."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/slot-picker.tsx",
+    "old": "initial={{ opacity: 0, y: 8 }}",
+    "new": "initial={reducedInitial({ opacity: 0, y: 8 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/slot-picker.tsx",
+    "old": "initial={{ opacity: 0, y: 6 }}",
+    "new": "initial={reducedInitial({ opacity: 0, y: 6 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/slot-picker.tsx",
+    "old": "initial={{ y: (start - from) * PX, height: minutes * PX }}",
+    "new": "initial={reducedInitial({ y: (start - from) * PX, height: minutes * PX })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/slot-picker.tsx",
+    "old": "transition={spring}",
+    "new": "transition={reducedTransition(spring)}",
+    "expectedCount": 3,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/slot-picker.tsx",
+    "old": "transition={fade}",
+    "new": "transition={reducedTransition(fade)}",
+    "expectedCount": 2,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/location-picker.tsx",
+    "old": "import {\n  AnimatePresence,\n  animate,\n  motion,\n  useMotionValue,\n  useReducedMotion,\n  useTransform,\n} from \"motion/react\";",
+    "new": "import { animate, motion, useMotionValue, useTransform } from \"motion/react\";\nimport { useReducedMotion, PreviewPresence as AnimatePresence, reducedInitial, reducedTransition } from \"@kokonut/lib/utils\";",
+    "expectedCount": 1,
+    "why": "Use reactive reduce preference and stable presence; preserve every normal upstream Motion API."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/location-picker.tsx",
+    "old": "initial={{ opacity: 0, y: 8 }}",
+    "new": "initial={reducedInitial({ opacity: 0, y: 8 })}",
+    "expectedCount": 2,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/location-picker.tsx",
+    "old": "transition={spring}",
+    "new": "transition={reducedTransition(spring)}",
+    "expectedCount": 2,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/location-picker.tsx",
+    "old": "transition={{ duration: reduceMotion ? 0 : 0.18, ease: EASE_OUT }}",
+    "new": "transition={reducedTransition({ duration: reduceMotion ? 0 : 0.18, ease: EASE_OUT })}",
+    "expectedCount": 2,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/location-picker.tsx",
+    "old": "transition={{ duration: reduceMotion ? 0 : 0.2 }}",
+    "new": "transition={reducedTransition({ duration: reduceMotion ? 0 : 0.2 })}",
+    "expectedCount": 1,
+    "why": "Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+  },
+  {
+    "path": "components/message-actions-clean.tsx",
+    "old": "  useEffect(() => {\n    if (!out) return;\n    if (reduced()) { setOut(null); return; }\n    const timer = window.setTimeout(() => setOut(null), 300);\n    return () => window.clearTimeout(timer);\n  }, [out]);",
+    "new": "  useEffect(() => {\n    if (!out) return;\n    if (reduced()) { setOut(null); return; }\n    const media = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n    const clearOutgoing = () => { if (media.matches) { window.clearTimeout(timer); setOut(null); } };\n    const timer = window.setTimeout(() => setOut(null), 300);\n    media.addEventListener(\"change\", clearOutgoing);\n    return () => { window.clearTimeout(timer); media.removeEventListener(\"change\", clearOutgoing); };\n  }, [out]);",
+    "expectedCount": 1,
+    "why": "Apply after existing initial-reduce Swap rule. Pending normal swap must remove outgoing React text when native MQL switches to reduce, even if gallery clock freezes the timer. Cleanup cancels both timer and listener.",
+    "pack": "affectui"
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/save-button.tsx",
+    "old": "const create = (event: FormEvent) =>",
+    "new": "const create = (event: Pick<FormEvent, \"preventDefault\">) =>",
+    "expectedCount": 1,
+    "why": "Use the same collection-create algorithm from real click/Enter with IME guard in opaque allow-scripts sandbox; preserve ordinary form fallback and original value state."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/save-button.tsx",
+    "old": "create: (event: FormEvent) => void;",
+    "new": "create: (event: Pick<FormEvent, \"preventDefault\">) => void;",
+    "expectedCount": 1,
+    "why": "Use the same collection-create algorithm from real click/Enter with IME guard in opaque allow-scripts sandbox; preserve ordinary form fallback and original value state."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/save-button.tsx",
+    "old": "type=\"submit\"",
+    "new": "type=\"button\"\n              onClick={create}",
+    "expectedCount": 1,
+    "why": "Use the same collection-create algorithm from real click/Enter with IME guard in opaque allow-scripts sandbox; preserve ordinary form fallback and original value state."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/save-button.tsx",
+    "old": "onChange={(event) => setDraft(event.target.value)}\n          placeholder=\"New collection\"",
+    "new": "onChange={(event) => setDraft(event.target.value)}\n          onKeyDown={(event) => { if (event.key === \"Enter\" && !event.nativeEvent.isComposing) { event.preventDefault(); create(event); } }}\n          placeholder=\"New collection\"",
+    "expectedCount": 1,
+    "why": "Use the same collection-create algorithm from real click/Enter with IME guard in opaque allow-scripts sandbox; preserve ordinary form fallback and original value state."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-token-alternatives.tsx",
+    "old": "  const enter = {\n",
+    "new": "  const enter = {\n    \"data-koko-enter\": \"true\",\n",
+    "expectedCount": 1,
+    "why": "Mark only TokenView entry spread nodes which always animate to opacity1/filter blur0; a local reduce selector settles these after dynamic MQL freeze without overriding confidence bars/heat colors/intentional opacity."
+  }
+]

@@ -4,13 +4,13 @@
 
 ## 当前来源与目录
 
-当前已部署物理目录为原 Motion Prompt 192项、Lucian 200项和外部组件35项，共427项；此前合格基线407项及后续20项的生产验收历史保留在下文，最终状态以最新修复记录及#68为准。这些数量不是未来收录上限。
+当前构建目录为原 Motion Prompt 192项、Lucian 200项和外部组件75项，共467项。此前447项/55外部组件（含PR79/D004批次20项）已正式生产验收；本轮新增20项的正式收录与部署验收状态以文末本轮记录及#68最终验收为准，不能仅按生成数量宣称完成。这些数量不是未来收录上限。
 
 | 来源 | 锁定版本 | 本地完整许可 |
 | --- | --- | --- |
 | [showheyohtaki/motion-prompt](https://github.com/showheyohtaki/motion-prompt) | `7819d3879eb7d5a1475c11c001bedffb5cab64af` | `public/motion-prompt/LICENSE.txt`（MIT，©2026 Shohei Ohtaki） |
 | [Seokwoooo/lucian-uxui-prompt](https://github.com/Seokwoooo/lucian-uxui-prompt) | `7e339faa1cc5e87496cb7ce556a5b22aadbe76f8` | `public/motion-prompt/lucian/LICENSE.txt`（MIT，©2026 Seokwoooo） |
-| Velora、Fluid、Libraries.dev、Magic UI、Motion Primitives | `scripts/motion-components/input-lock.json`（权威输入锁）；vendor下 `sources.json` 为兼容构建的生成清单 | `public/motion-prompt/components/licenses/` |
+| Velora、Fluid、Libraries.dev、Magic UI、Motion Primitives、Movin、Fancy、Kokonut、AffectUI | `scripts/motion-components/input-lock.json`（权威输入锁）；vendor下 `sources.json` 为兼容构建的生成清单 | `public/motion-prompt/components/licenses/` |
 
 Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interface 001–200。首批9项为Velora Magnetic Button / Text Reveal / Aurora Background、Fluid Tabs / Dropdown / Slider、Libraries.dev Border Beam / Liquid Gooey / Metal FX。第二批新增5项见下表。之后PR #75单独新增V005拖入发光文件选择区（`velora--file-drop`，表单/字段），仅列出本地文件名和大小，不读取内容或上传；此项属于本轮20项之前的15外部组件基线。Libraries仅使用公共源码及自建演示，未引入Pro预设、Studio导出或ML模型。
 
@@ -44,14 +44,14 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 
 | 入口 | 当前职责 |
 | --- | --- |
-| `scripts/import-motion-components.mjs <velora> <fluid> <libraries> <magicui> <primitives> <movin> <fancy> <magicui checkout> <primitives checkout>` | 按 `input-lock.json` 校验五个checkout的HEAD及干净状态，从原始Git对象创建临时快照，再导入公共源码、Fluid registry依赖闭包及Inter字体；将 `@/` 别名改为来源命名空间 |
+| `scripts/import-motion-components.mjs <velora> <fluid> <libraries> <magicui> <primitives> <movin> <fancy> <kokonut> <affectui>` | 按 `input-lock.json` 校验九个checkout的HEAD及干净状态，从原始Git对象创建临时快照，再导入公共源码、Fluid registry依赖闭包及Inter字体；将 `@/` 别名改为来源命名空间 |
 | `scripts/vendor/motion-components/` | 已导入源码、字体、许可和兼容输出 `sources.json`（repo/ref）；权威输入锁位于 `scripts/motion-components/input-lock.json`，记录版本、快照范围和Inter许可来源/摘要 |
 | `scripts/motion-components/catalog.mjs`、`settings.mjs`、各来源TSX | 三语目录、分类、真实参数和本站演示；共享宿主 `mount.tsx`、`frame.js` 以及隔离样式 |
 | `scripts/build-motion-components.mjs` / `npm run build:motion-components` | 从本地输入生成IIFE bundle、预览HTML、CSS/字体、目录、许可及多文件参考代码；`theme.css`也是生成文件 |
 | `scripts/import-lucian-motion.mjs <checkout>` | 按锁定版本生成Lucian目录、200个预览、MIT参考代码及播放器 |
 | `scripts/build-motion-named-code.mjs` | 原集合命名参考代码；重新导入Lucian后执行，更新 `public/motion-prompt/code/` |
 
-当前外部组件导入器和生成器专用于五个来源，新增两个来源保留逐文件原始/适配摘要，见vendor的`imported-files.json`。增加来源或条目需要审查导入、依赖、许可、主题、计数和生成代码，不是只添加目录数据。具体缺口见文末待办。
+当前外部组件导入器和生成器支持输入锁中的九个来源，新增来源保留逐文件原始/适配摘要，见vendor的`imported-files.json`。增加来源或条目需要审查导入、依赖、许可、主题、计数和生成代码，不是只添加目录数据。具体缺口见文末待办。
 
 更新流程：先按规则评估候选和重复效果，记录spec及失败测试；核实并更新输入锁和必要导入逻辑，使用干净的专用checkout导入，再重新生成产物并执行分层验证。升级原Motion Prompt时还需对照上游 `index.html` 和 `assets/site.js`，保留本站路径、语言及禁用callback的适配。
 
@@ -59,7 +59,7 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 
 设计与验证过程见 [输入锁定spec](../../../docs/wukong-code-project/specs/2026-11-02-1650-motion-input-lock-design.md) 和 [实施计划](../../../docs/wukong-code-project/plans/2026-11-02-1650-motion-input-lock.md)。
 
-- `input-lock.json`记录五库repo/ref及快照路径；`input-lock.mjs`在任何vendor写入前校验全部来源和独立本地输入。拒绝错误HEAD、修改/暂存/删除及未跟踪文件；不会自动清理checkout，无关未跟踪文件也须自行处理。
+- `input-lock.json`记录九库repo/ref及快照路径；`input-lock.mjs`在任何vendor写入前校验全部来源和独立本地输入。拒绝错误HEAD、修改/暂存/删除及未跟踪文件；不会自动清理checkout，无关未跟踪文件也须自行处理。
 - 实际导入从锁定提交的原始Git tree/blob对象建立临时快照，不读取工作区源码，不应用archive属性、工作区过滤或本地Git replacement。即使assume-unchanged隐藏了本地修改，也不会导入那份修改。快照中缺少锁定路径或含不支持的链接/子模块时失败；结束或抛错后清理临时快照。
 - Inter许可锁定官方提交 `3ac1bd32a473ea60d40d8f444820247e96dd7e70`，本地 `fluid/Inter-LICENSE.txt` 的SHA-256必须匹配锁文件。导入不再联网请求master；许可缺失或被修改时，在写入vendor前失败。恢复时按锁定URL取回并核对摘要，不应只修改摘要以接受未经核实的文本。
 - 输入锁升级后同步审查路径及许可来源。源字体字节由Fluid的锁定提交约束；npm构建依赖沿用 `package-lock.json`。导出参考工程的依赖锁定不属于本次校验范围。
@@ -260,3 +260,17 @@ PR79/main5c79ef5的CI/CD、smoke与127组件资产+9字体资产字节核对通�
 ### D004续发授权与验收入口
 
 用户已明确授权“续发修复并复验 D004”，因此继续已准备的两条隔离CSS与真实描边终态门禁；上节19项/停发为历史失败状态，最终修复CI、部署与生产验收结果以[修复验证记录](../../../docs/wukong-code-project/plans/2026-11-03-motion-domain-reduced.md)和[issue #68](https://github.com/wukongnotnull/waytoai-pro/issues/68)后续记录为准。物理目录仍447项，不把修复计为新增。
+
+
+## 手动完整批次与提速接续（2026-11-03 11:01）
+
+本轮从不可变main544babc（含PR82排序）接续performance现有成果，未重复导入PR79/D004已验收20项。提速spec89aea0c/实现0417299及普通合并b4bd6b7保留独立边界；新执行器本地可用不等于已正式启用，须经PR/main必要CI、既有部署及适用生产验收，并确认后续本地任务实际使用已验证版本。07:00原调度不变。完整墙钟自2026-11-03T03:01:40Z计，首次接续/合入/切换成本单列；历史90m42s/109m28s仅观察参考，后者含D004诊断修复，不能用本地720/360耗时替代整轮或无等价条件计算固定收益。
+
+- 新来源Kokonut `kokonut-labs/kokonutui@4d497b7b03f02ffd07225e638c0b9ace3f892dbb`，MIT ©2025 kokonutUI，K001–K010：amount-pad、tip-selector、seat-map、spending-ring、save-button、ai-token-alternatives、ai-diff-review、ai-branches、slot-picker、location-picker。
+- 新来源AffectUI `flohoeller/affectui@4b2703160b4f6851accf77f751c4d8c7fd6eb06f`，MIT ©2026 Florian Höller (adfects)，A001–A010：decision-inbox、email-draft、smart-recommendation、comment-thread、tool-call-card、message-actions、filter-menu、notification-stack、tips-panel、layer-stack。
+- 旧七来源SHA及npm依赖锁保持；两新来源通过相同raw Git对象校验和逐文件原始/适配摘要。AffectUI上游本体仅React；本站完整参考工程仍携带共享宿主MotionConfig实际使用的motion，不能漏掉这条依赖。`reviewed-adaptations.json`精确匹配次数不符即拒绝导入，记录减少动态同步完成、焦点、文本离场清理、真实复制失败反馈和本地定位终态。正常模式保留原交互；仅本地固定数据，无AI/支付/邮件/地图服务、模型、远图或新字体。金额、座位、预约和决策均为本地演示回调。
+- 三语内容、既有用途分类、真实隔离预览、命名工程、参数和末尾来源/完整MIT+Inter OFL对应同一实现。条目不得按卡片外壳或库名分类；所有路径先经实际taxonomy tree校验，非法路径会阻止父图库初始化而不是静默落入别类。新20项的实际首次本地审查时间以dated spec的reviewed-local-record记录，非上游发布时间。
+- 页脚现在在构建时从实际正式samples和输入锁推导准确owner/repo及GitHub链接，保留原Motion Prompt/Lucian、去重同仓库，锁中未使用的候选排除，三语同清单；详情尾部来源/许可仍独立保留。Animate UI实际Commons Clause限制完整组件再分发，未收录也不列页脚。
+- validation-plan/daily/live支持两新pack并拒绝未知未实现handler、过期计划或合法子集篡改。共享执行器/生成模板/页脚变更触发全外部集合：当前计划应为75 browser refs×三语双尺寸450及旧12，daily40 refs×三语双尺寸三模式720；逐项新iframe/identity/ready/初始motion与实际视觉终态仍完整。默认2worker、最多3非复制，Clipboard唯一单流。生命周期同样覆盖新pack的真实屏内暂停、像素/时钟、关闭/过滤/恢复及离屏Frame断连。
+
+设计及精确20项/六库检索/最近条目差异/失败修复/验证和耗时见[本轮spec](../../../docs/wukong-code-project/specs/2026-11-03-1101-motion-manual-daily-design.md)与[实施记录](../../../docs/wukong-code-project/plans/2026-11-03-1101-motion-manual-daily.md)。当前本地生成与TDD、生产构建不能代替线上验收；最终正式新增数量、提速正式启用边界及部署结论按[issue #68](https://github.com/wukongnotnull/waytoai-pro/issues/68)后续最终记录确认，保留全部历史失败。
