@@ -1930,6 +1930,10 @@
     {
       "commit": "9b150d43cd08e0dc71018666b482b6b6088107cc",
       "reason": "Only the three reviewed repairs materially change items. Other 92 external reference exports inherit narrowly scoped unused SmoothUI CSS; their own implementations, parameters and prompts, plus the original392 items, are unchanged. Preserve their addedAt/updatedAt."
+    },
+    {
+      "commit": "622fa42b602c8bb9772d737357eb56e8f73ca67f",
+      "reason": "Shared preview clock/native-timeline calibration and validation fixtures fix runtime scheduling without changing individual item source, parameters or prompts. Preserve item addedAt/updatedAt; the separately reviewed Reminder, Swap and Emoji repairs remain recorded at 9b150d4."
     }
   ]
 }
