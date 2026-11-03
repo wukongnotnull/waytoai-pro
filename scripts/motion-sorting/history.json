@@ -1864,6 +1864,17 @@
         "smoothui--emoji-reaction",
         "smoothui--swap-panel"
       ]
+    },
+    {
+      "commit": "d0e8a9393f90405e38159e7f0db6b122ef104ea1",
+      "at": "2026-11-03T13:10:48.000Z",
+      "summary": "Remove the closed token alternatives menu under reduced motion or pause while preserving normal exit, selection and focus.",
+      "files": [
+        "scripts/motion-components/reviewed-adaptations.json"
+      ],
+      "refs": [
+        "kokonut--ai-token-alternatives"
+      ]
     }
   ],
   "excludedChanges": [
@@ -1934,6 +1945,10 @@
     {
       "commit": "622fa42b602c8bb9772d737357eb56e8f73ca67f",
       "reason": "Shared preview clock/native-timeline calibration and validation fixtures fix runtime scheduling without changing individual item source, parameters or prompts. Preserve item addedAt/updatedAt; the separately reviewed Reminder, Swap and Emoji repairs remain recorded at 9b150d4."
+    },
+    {
+      "commit": "d0e8a9393f90405e38159e7f0db6b122ef104ea1",
+      "reason": "Only kokonut--ai-token-alternatives changes visible behavior. The other nine Kokonut reference exports inherit its unused source closure and keep their original dates; other 85 external exports are byte-identical. This existing-item repair is not part of the new twenty."
     }
   ]
 }
