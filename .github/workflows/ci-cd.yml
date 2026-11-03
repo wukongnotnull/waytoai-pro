@@ -4,6 +4,10 @@ run-name: CI/CD ${{ inputs.source_run || github.event_name }}
 on:
   workflow_dispatch:
     inputs:
+      full_validation:
+        description: Force all tests, browsers and Node compatibility checks
+        type: boolean
+        default: false
       expected_sha:
         description: Expected main commit for a cloud publication
         type: string
@@ -35,8 +39,45 @@ env:
   MIN_FILE_COUNT: "30"
 
 jobs:
+  changes:
+    name: Select validation scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      scope: ${{ steps.scope.outputs.scope }}
+      build: ${{ steps.scope.outputs.build }}
+      motion: ${{ steps.scope.outputs.motion }}
+      compatibility: ${{ steps.scope.outputs.compatibility }}
+      blockhoops: ${{ steps.scope.outputs.blockhoops }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Check expected publication commit
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: test -z "$EXPECTED_SHA" || test "$EXPECTED_SHA" = "$GITHUB_SHA"
+      - name: Check scope selection and deployment gate
+        run: node --test scripts/ci/changes.node.mjs
+      - name: Select checks from the complete diff
+        id: scope
+        env:
+          FULL_VALIDATION: ${{ inputs.full_validation }}
+        run: node scripts/ci/changes.mjs
+      - name: Check documentation diff
+        if: steps.scope.outputs.scope == 'docs'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: git diff --check "$BASE_SHA" "$GITHUB_SHA" --
+
   ci-node20:
     name: Test & Build (Node 20)
+    needs: changes
+    if: needs.changes.outputs.compatibility == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -80,13 +121,12 @@ jobs:
           PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.PUBLIC_UMAMI_WEBSITE_ID }}
         run: npm run build
 
-  ci:
-    name: Test & Build
+  build:
+    name: Scoped tests & production build
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
     runs-on: ubuntu-latest
-    # The full required daily matrix grew from 720 to 1080 cases. Previous
-    # successful job 41590963657 took 12m49s (daily 6m35s); keep every gate
-    # and individual assertion timeout, with room for the larger matrix.
-    timeout-minutes: 20
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -117,9 +157,19 @@ jobs:
         run: npm ci
 
       - name: Install cloud browser
+        if: needs.changes.outputs.scope == 'full'
         run: npx playwright install --with-deps chromium
 
-      - name: Run tests
+      - name: Run site tests
+        if: needs.changes.outputs.scope == 'site'
+        run: npx vitest run src
+
+      - name: Run affected Blockhoops tests
+        if: needs.changes.outputs.scope == 'site' && needs.changes.outputs.blockhoops == 'true'
+        run: npm run test:blockhoops
+
+      - name: Run full tests
+        if: needs.changes.outputs.scope == 'full'
         run: npm test
 
       - name: Build and assert i18n dist
@@ -128,22 +178,78 @@ jobs:
           PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.PUBLIC_UMAMI_WEBSITE_ID }}
         run: npm run test:i18n-dist
 
-      - name: Validate baseline interactive previews
-        run: node scripts/motion-automation/browser.mjs --baseline
-
-      - name: Validate reduced-motion terminal states
-        run: node scripts/motion-automation/reduced.mjs --local
-
-      - name: Validate daily component interactions and reduced states
-        run: node scripts/motion-automation/daily.mjs --local
-
-      - name: Validate slow reference copying
-        run: node scripts/motion-automation/copy-slow.mjs --local
-
-      - uses: actions/upload-artifact@v6
-        if: always()
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v6
         with:
-          name: baseline-browser-evidence
+          name: dist
+          path: dist/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  browser:
+    name: Motion browser (${{ matrix.suite }})
+    needs: [changes, build]
+    if: needs.changes.outputs.motion == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: baseline
+            locale: cn
+          - suite: reduced
+            locale: cn
+          - suite: copy
+            locale: cn
+          - suite: daily-cn
+            locale: cn
+          - suite: daily-en
+            locale: en
+          - suite: daily-tw
+            locale: zh-TW
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v7
+        with:
+          name: dist
+          path: dist
+      - name: Use reference data from the tested build
+        run: |
+          cp dist/motion-prompt/components/catalog.json public/motion-prompt/components/catalog.json
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          const file = 'motion-prompt/code/primitives--toolbar-dynamic.txt'
+          // Match Response.text(): decode UTF-8 and consume a leading BOM.
+          // The served dist artifact remains byte-for-byte unchanged.
+          writeFileSync('public/' + file, new TextDecoder().decode(readFileSync('dist/' + file)))
+          NODE
+      - run: npx playwright install --with-deps chromium
+      - name: Run browser suite
+        env:
+          BROWSER_SUITE: ${{ matrix.suite }}
+          MOTION_DAILY_LOCALES: ${{ matrix.locale }}
+        run: |
+          case "$BROWSER_SUITE" in
+            baseline) node scripts/motion-automation/browser.mjs --baseline ;;
+            reduced) node scripts/motion-automation/reduced.mjs --local ;;
+            copy) node scripts/motion-automation/copy-slow.mjs --local ;;
+            daily-*) node scripts/motion-automation/daily.mjs --local ;;
+            *) exit 1 ;;
+          esac
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: browser-evidence-${{ matrix.suite }}
           path: |
             .audit/screenshots
             .audit/reduced-previews
@@ -153,18 +259,25 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-      - name: Upload dist artifact
-        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v6
+  ci:
+    name: Test & Build
+    needs: [changes, build, browser, ci-node20]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
         with:
-          name: dist
-          path: dist/
-          retention-days: 3
+          persist-credentials: false
+      - name: Require all selected checks to succeed
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: node scripts/ci/changes.mjs --gate
 
   deploy:
     name: Deploy to server
-    needs: ci
-    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    needs: [changes, ci]
+    if: ${{ !cancelled() && needs.ci.result == 'success' && needs.changes.outputs.build == 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     # 15 minutes was not enough for the first 33MB CJK-font dist (Noto
     # woff/woff2) from a GitHub-hosted runner. Run 33486380486 was cancelled

@@ -57,3 +57,9 @@ Token精确修复GREEN：11来源raw Git对象导入EXIT0，输入锁SHA保持19
 最终动态验收与实测完整墙钟统一维护于[本轮验收记录](https://github.com/wukongnotnull/waytoai-pro/issues/68#issuecomment-6604259214)，文档不为更新最终叙述单独二次发布。此前所有报告都绑定其实际输入/范围/环境；只有完整SHA证明确实未变的参考路径可复用。
 
 Kokonut修复提交d0e8a939真实时间13:10:48Z单独更新token条目，保留其addedAt与其他9项日期。原先历史CI修复测试把旧批次“除此之外从不再更新”错误应用于当前总历史，因此新全量出现1项真实旧断言不适用；保留该历史20项原始数量/时间断言，限定到06:32:13Z审查快照，通用最新更新规则与真实生成记录继续验当前总历史。这个预检顺序遗漏也计入返工，不归环境；修订后先跑完整排序契约再继续。
+
+## 主线PR94分层CI的合并
+
+main又并入PR94至0922719。以普通merge解决CI契约与loading夹具两处冲突：完整保留主线changes→build/六组browser/Node20→稳定Test & Build汇总→原部署保护。真实selector对本轮497路径及共享clock均判full/build+motion+compatibility+blockhoops全true，不缩Motion或Node20验收。原串行Node22预算20的容量依据已过时；改采主线build15/每browser15/汇总5、Node20 15/Deploy45，三语daily各360合计1080并行，无减少case、单项超时或断言。共享dist产物/BOM消费解析/selected成功与unselected明确skip检查保持。
+
+loading冲突整合采用主线全catalog+真实懒加载模型，替换本轮首末代表行夹具：初态offscreen0 iframe，单DOM卡可见才创建1个allow-scripts iframe，离屏卸载且目录错误持续；完整旧14项断言均保留且扩充，不缩目录、不增超时。此为更准确的测试资源模型，需定向和实际CI确认。PR DIRTY期间不会触发pull_request工作流，e2e54/c200没有CI run，不能称CI排队或通过。

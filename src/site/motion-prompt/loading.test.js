@@ -40,40 +40,51 @@ describe('gallery loading feedback', () => {
     scriptByPath(d, '/motion-prompt/assets/site.js').dispatchEvent(new w.Event('error'))
     expect(record.fail).not.toHaveBeenCalled()
   })
-  function runDirectory(w, skipped, representativeRows = false) {
+  function runDirectory(w, skipped) {
+    // JSDOM has no viewport observer. Model the normal lazy-preview path so a
+    // catalog failure does not create then discard hundreds of hidden iframes.
+    let intersect
+    w.history.replaceState(null, '', '/motion-prompt/')
+    w.IntersectionObserver = class { constructor(fn) { intersect = fn } observe() {} disconnect() {} }
     w.matchMedia = () => ({ matches: false, addEventListener() {} })
     w.requestAnimationFrame = () => 0
     w.cancelAnimationFrame = () => {}
     w.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, { get: () => () => {} })
     w.fetch = async () => ({ ok: false, status: 503 })
     for (const name of ['runtime', 'catalog', 'lucian-catalog', 'components-catalog', 'adapter', 'chronology', 'sorting', 'popularity', 'sort-menu', 'taxonomy-data', 'taxonomy', 'lucian', 'playback', 'site']) {
-      // Failure recovery depends on real scripts and remaining pack types, not
-      // rendering hundreds of duplicate rows in jsdom. Full-catalog rendering
-      // remains covered by the reading/taxonomy contracts and browser matrix.
-      if (name === 'site' && representativeRows) {
-        const firstByPack = new Set(), lastByPack = new Map()
-        for (const entry of w.MP_CATALOG.elements) lastByPack.set(entry.pack, entry)
-        w.MP_CATALOG.elements = w.MP_CATALOG.elements.filter(entry => {
-          const first = !firstByPack.has(entry.pack)
-          firstByPack.add(entry.pack)
-          return first || lastByPack.get(entry.pack) === entry
-        })
-      }
       if (name !== skipped) w.eval(read(`assets/${name}.js`))
     }
+    return intersect
   }
   it.each(['lucian-catalog', 'components-catalog'])('retains a recoverable %s failure when the remaining real scripts build a partial grid', skipped => {
     const { w, d, records } = page()
     w.eval(d.querySelector('script[data-mp-loading]').textContent)
     const host = d.querySelector('#mp-grid-loading'), record = records.get(host)
     scriptByPath(d, `/motion-prompt/assets/${skipped}.js`).dispatchEvent(new w.Event('error'))
-    runDirectory(w, skipped, true)
-    expect(d.querySelectorAll('.tile')).toHaveLength(w.MP_CATALOG.elements.length)
-    expect(new Set(w.MP_CATALOG.elements.map(entry => entry.pack)).size).toBeGreaterThan(1)
+    const createElement = vi.spyOn(d, 'createElement')
+    const intersect = runDirectory(w, skipped)
+    const tiles = [...d.querySelectorAll('.tile')]
+    expect(tiles.length).toBeGreaterThan(0)
+    expect(tiles).toHaveLength(w.MP_CATALOG.elements.length)
+    // This directory failure case must not eagerly create every offscreen preview.
+    const framesCreated = () => createElement.mock.calls.filter(([tag]) => tag === 'iframe').length
+    expect(framesCreated()).toBe(0)
     expect(record.fail).toHaveBeenCalled()
     expect(record.ready).not.toHaveBeenCalled()
     expect(host.hidden).toBe(false)
     expect(typeof record.options.retry).toBe('function')
+
+    // Keep the real preview adapter exercised: one visible card mounts once,
+    // leaves the viewport cleanly, and cannot clear the directory's sticky error.
+    const tile = tiles.find(node => node._tile.el.renderer === 'dom')
+    expect(tile).toBeDefined()
+    intersect([{ target: tile, isIntersecting: true }])
+    expect(framesCreated()).toBe(1)
+    expect(tile.querySelector('iframe').getAttribute('sandbox')).toBe('allow-scripts')
+    intersect([{ target: tile, isIntersecting: false }])
+    expect(tile.querySelector('iframe')).toBeNull()
+    expect(record.ready).not.toHaveBeenCalled()
+    expect(host.hidden).toBe(false)
   })
   it('does not build blank DOM previews when the sandbox adapter could not load', () => {
     const { w, d, records } = page()

@@ -80,3 +80,7 @@ HEAD325ca136的1080自动动态、项目1547+97及补充检查通过，不覆盖
 仅对该组件第一层 Alternatives Presence 增加 closed-static 边界 key：只有 open已关闭且当前reduce/preview暂停时更换空边界，立即拆除真实深层退出DOM；open时key恒定，保留原菜单节点、键盘焦点与父级选择状态。正常100ms exit、现有来源pin、依赖、原始源码与其他动效不变；通过新增expectedCount1的精确reviewed adaptation及既有raw Git对象校验重新导入生成，禁止手改vendor或产物。
 
 以现daily两例与真实DOM/原生动画记录作RED；GREEN须三语390px initial/toggle六例选择warm后listbox DOM清零、选择值保留、Back可真实点击并还原clear；另正常模式实录100ms菜单渐隐与真正拆除，并验证open中native MQL变化不重挂菜单/不丢焦点。定向证据不能替代后续重新冻结计划与完整门禁。
+
+### 同期主线分层CI规则优先
+
+PR94的完整主线CI和强化loading夹具经合并采用。该批Motion源码/共享clock必须选择full，不得利用分层选择少测；六浏览器任务使用同一dist，三语daily各360合计1080。稳定汇总Test & Build将选中失败/取消/意外跳过判失败，未选中只允许明确skip，部署保持main与全部成功条件及现有通道。原串行20分钟容量说明作为历史；现Node22 build与各browser15、汇总5。loading采用主线全部真实catalog+可见性模型，不再采用首末代表行夹具；仍无超时增加、mock媒体/动画或降低产品验收。按长期授权直接通过。
