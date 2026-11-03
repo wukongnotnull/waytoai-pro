@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { build } from 'esbuild'
 import { samples,sourceNames } from './motion-components/catalog.mjs'
 const out=resolve('public/motion-prompt/components'),vendor=resolve('scripts/vendor/motion-components'),base='/motion-prompt/components/'
+const aliases={'@velora':join(vendor,'velora'),'@fluid':join(vendor,'fluid'),'@magicui':join(vendor,'magicui/apps/www'),'@primitives':join(vendor,'primitives'),'@movin':join(vendor,'movin'),'@fancy':join(vendor,'fancy/src')}
 const sources=JSON.parse(readFileSync(join(vendor,'sources.json'),'utf8'))
 const read=p=>readFileSync(p,'utf8'),write=(p,s)=>{mkdirSync(dirname(p),{recursive:true});writeFileSync(p,s)}
 function css(obj){return Object.entries(obj).map(([k,v])=>typeof v==='object'?`${k}{${css(v)}}`:`${k}:${v};`).join('\n')}
@@ -25,8 +26,8 @@ cpSync('scripts/motion-components/frame.js',join(out,'frame.js'))
 const banner='/*! Public component previews; source commits and complete licenses: '+base+'sources.json and '+base+'licenses/. */'
 const bundledPackages=new Set()
 for(const group of Object.keys(sources)){
-  const result=await build({entryPoints:[`scripts/motion-components/${group}.tsx`],outfile:join(out,group+'.js'),bundle:true,metafile:true,format:'iife',jsx:'automatic',minify:true,legalComments:'linked',banner:{js:banner},define:{'process.env.NODE_ENV':'"production"','import.meta.hot':'undefined',__VOICE_SURFACE__:'false'},alias:{'@velora':join(vendor,'velora'),'@fluid':join(vendor,'fluid')}})
-  for(const input of Object.keys(result.metafile.inputs)){const match=input.match(/^node_modules\/((?:@[^/]+\/)?[^/]+)\//);if(match)bundledPackages.add(match[1])}
+  const result=await build({entryPoints:[`scripts/motion-components/${group}.tsx`],outfile:join(out,group+'.js'),bundle:true,metafile:true,format:'iife',jsx:'automatic',minify:true,legalComments:'linked',banner:{js:banner},define:{'process.env.NODE_ENV':'"production"','import.meta.hot':'undefined',__VOICE_SURFACE__:'false'},alias:aliases})
+  for(const input of Object.keys(result.metafile.inputs)){const match=input.match(/(?:^|\/)node_modules\/((?:@[^/]+\/)?[^/]+)\//);if(match)bundledPackages.add(match[1])}
 }
 function files(dir){return readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(e=>e.isDirectory()?files(join(dir,e.name)):[join(dir,e.name)])}
 const licenses={
@@ -34,6 +35,11 @@ const licenses={
   fluid:read(join(vendor,'fluid/LICENSE'))+'\n\nInter Variable\n'+read(join(vendor,'fluid/Inter-LICENSE.txt')),
   libraries:[...new Set(samples.filter(s=>s.pack==='libraries').map(s=>s.path.split('/')[1]))].map(n=>n+'\n'+read(join(vendor,'libraries',n,'LICENSE'))).join('\n\n')+'\n\n'+read(join(vendor,'libraries/metal-fx/NOTICE')),
 }
+licenses.magicui=read(join(vendor,'magicui/LICENSE'))
+licenses.movin=read(join(vendor,'movin/LICENSE'))
+licenses.fancy=read(join(vendor,'fancy/LICENSE'))
+licenses.primitives=read(join(vendor,'primitives/LICENSE'))
+for(const group of ['velora','libraries','magicui','primitives','movin','fancy'])licenses[group]+='\n\nInter Variable\n'+read(join(vendor,'fluid/Inter-LICENSE.txt'))
 // Shader dependency contains the full Apache license required by the NOTICE.
 const apache=read('node_modules/@paper-design/shaders/LICENSE')
 licenses.libraries+='\n\nPaper Design Shaders\n'+apache
@@ -48,28 +54,33 @@ for(const name of [...bundledPackages].sort()){
 }
 write(join(out,'licenses/third-party.txt'),thirdParty)
 for(const [group,text] of Object.entries(licenses))write(join(out,'licenses',group+'.txt'),text)
-const npmDeps=Object.keys(JSON.parse(read('package.json')).devDependencies).filter(n=>['react','react-dom','motion','clsx','tailwind-merge','lucide-react','@paper-design/shaders'].includes(n)||n.startsWith('@radix-ui/'))
+// The same CSS embeds Inter in every group, so every export carries its OFL.
+const npmDeps=Object.keys(JSON.parse(read('package.json')).devDependencies).filter(n=>['react','react-dom','motion','clsx','tailwind-merge','lucide-react','@paper-design/shaders','react-use-measure','class-variance-authority'].includes(n)||n.startsWith('@radix-ui/'))
 const deps=Object.fromEntries(npmDeps.map(n=>[n,JSON.parse(read('node_modules/'+n+'/package.json')).version]))
-const attributions={velora:'MIT © 2026 Aigars Silkalns',fluid:'MIT © 2026 Micka Touillaud',libraries:'MIT © 2026 Jakub Antalik / Jakub'}
+const attributions={velora:'MIT © 2026 Aigars Silkalns',fluid:'MIT © 2026 Micka Touillaud',libraries:'MIT © 2026 Jakub Antalik / Jakub',magicui:'MIT © Magic UI',primitives:'MIT © 2024 ibelick',movin:'MIT-0 · Movin',fancy:'MIT © 2024 Daniel Petho'}
 const catalog=samples.map((s,i)=>{
   const ref=s.pack+'--'+s.slug,source={repo:sources[s.pack].repo,upstreamRef:sources[s.pack].ref,path:s.path,url:`https://github.com/${sources[s.pack].repo}/blob/${sources[s.pack].ref}/${s.path}`}
-  const params=JSON.stringify(s.parameters),license=s.slug==='metal-fx'?'MIT + Apache-2.0 / Paper Design NOTICE':'MIT'
+  const params=JSON.stringify(s.parameters),license=s.pack==='movin'?'MIT-0':s.slug==='metal-fx'?'MIT + Apache-2.0 / Paper Design NOTICE':'MIT'
   const local=`/motion-prompt/code/${ref}.txt`
   let usage=read(`scripts/motion-components/${s.pack}.tsx`).match(new RegExp('export function '+s.export+'\\([\\s\\S]*?(?=\\nexport function|\\nmount\\()'))[0].trim()
   usage=usage.replace('settings.tabs.idPrefix',JSON.stringify('sample-tabs')).replace(/settings\['([^']+)'\]|settings\.(\w+)/g,(_,a,b)=>JSON.stringify(samples.find(x=>x.slug===(a||b)).parameters))
   const libraryPackage=s.pack==='libraries'?JSON.parse(read(join(vendor,'libraries',s.path.split('/')[1],'package.json'))):null
-  const install='npm install '+(libraryPackage?`react@${deps.react} react-dom@${deps['react-dom']} ${libraryPackage.name}@${libraryPackage.version}`:s.pack==='velora'?`react@${deps.react} react-dom@${deps['react-dom']} motion@${deps.motion} clsx@${deps.clsx} tailwind-merge@${deps['tailwind-merge']}`:Object.entries(deps).filter(([n])=>n!=='@paper-design/shaders').map(([n,v])=>n+'@'+v).join(' '))
+  const additional=['magicui','primitives','movin','fancy'].includes(s.pack)
+  const common=s.pack==='movin'?['react','react-dom','motion']:['react','react-dom','motion','clsx','tailwind-merge']
+  const extras={velora:[],fluid:['lucide-react','@radix-ui/react-dropdown-menu','@radix-ui/react-scroll-area','@radix-ui/react-slider','@radix-ui/react-tabs'],libraries:['@paper-design/shaders'],magicui:['lucide-react','class-variance-authority','@radix-ui/react-accordion','@radix-ui/react-scroll-area','@radix-ui/react-slot'],primitives:['lucide-react','react-use-measure'],movin:[],fancy:[]}
+  const projectDeps=Object.fromEntries([...common,...extras[s.pack]].map(name=>[name,deps[name]]))
+  const install='npm install '+(additional?Object.entries(projectDeps).map(([n,v])=>n+'@'+v).join(' '):libraryPackage?`react@${deps.react} react-dom@${deps['react-dom']} ${libraryPackage.name}@${libraryPackage.version}`:s.pack==='velora'?`react@${deps.react} react-dom@${deps['react-dom']} motion@${deps.motion} clsx@${deps.clsx} tailwind-merge@${deps['tailwind-merge']}`:Object.entries(projectDeps).map(([n,v])=>n+'@'+v).join(' '))
   const entry={...s,source,renderer:'dom',runtime:'React / TypeScript',width:576,height:324,no:i+1,cycle:8,ref,codeUrl:local,previewUrl:base+'previews/'+ref+'.html',install,usage,license,licenseUrl:base+'licenses/'+s.pack+'.txt',attribution:attributions[s.pack],tags:[sourceNames[s.pack],s.slug,s.component,'react'],category:s.taxonomy[1],taxonomy:{path:s.taxonomy,techniques:[],triggers:s.triggers}}
   entry.summary=s.meaning
   entry.ask=Object.fromEntries(['zh-CN','zh-TW','en'].map(lang=>[lang,(lang==='en'?'Add this interaction to my project: ':lang==='zh-TW'?'請在我的專案加入這個互動：':'请在我的项目加入这个交互：')+s.name[lang]]))
   entry.spec=Object.fromEntries(['zh-CN','zh-TW','en'].map(lang=>[lang,[s.meaning[lang],(lang==='en'?'Demo parameters: ':lang==='zh-TW'?'示範參數：':'演示参数：')+params,(lang==='en'?'Respect reduced motion; pause offscreen and preserve keyboard interaction.':lang==='zh-TW'?'遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。':'遵循减少动态偏好；离开画面时暂停，保留键盘交互。')]]))
   write(join(out,'previews',ref+'.html'),`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${s.name.en}</title><link rel="stylesheet" href="${base}preview.css"><script src="/motion-prompt/lucian/clock.js"></script></head><body data-sample="${s.slug}"><div id="root"><p>Loading ${s.name.en}…</p></div><script src="${base+s.pack}.js"></script><script src="${base}frame.js"></script></body></html>\n`)
   const sourceFiles=files(join(vendor,s.pack)).filter(p=>/\.[tj]sx?$/.test(p))
-  const projectFiles=[`scripts/motion-components/${s.pack}.tsx`,'scripts/motion-components/mount.tsx','scripts/motion-components/settings.mjs',...sourceFiles]
-  const packageJson={private:true,type:'module',scripts:{dev:'vite --host 127.0.0.1'},dependencies:deps,devDependencies:{vite:JSON.parse(read('node_modules/vite/package.json')).version}}
+  const projectFiles=[`scripts/motion-components/${s.pack}.tsx`,'scripts/motion-components/mount.tsx',...(['movin','fancy'].includes(s.pack)?['scripts/motion-components/daily-catalog.mjs']:['scripts/motion-components/settings.mjs',...(additional?['scripts/motion-components/extra-catalog.mjs']:[])]),...sourceFiles,...(['movin','fancy'].includes(s.pack)?[join(vendor,s.pack,'imported-files.json')]:[])]
+  const packageJson={private:true,type:'module',scripts:{dev:'vite --host 127.0.0.1'},dependencies:projectDeps,devDependencies:{vite:JSON.parse(read('node_modules/vite/package.json')).version}}
   const index=`<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="./preview.css"></head><body data-sample="${s.slug}"><div id="root"></div><script type="module" src="/scripts/motion-components/${s.pack}.tsx"></script></body></html>`
-  const vite=`import {defineConfig} from 'vite'; import {resolve} from 'node:path'; export default defineConfig({define:{__VOICE_SURFACE__:false},esbuild:{jsx:'automatic'},resolve:{alias:{'@velora':resolve('scripts/vendor/motion-components/velora'),'@fluid':resolve('scripts/vendor/motion-components/fluid')}}});`
-  const sections=[`Motion Prompt — ${s.name.en}\nSource: ${source.repo}\nCommit: ${source.upstreamRef}\nSource file: ${source.url}\n${entry.attribution}\nLicense: ${license}\n\nRebuild this same demo: create the named files below, npm install, npm run dev.\nThe public upstream algorithms are unchanged; @/ module aliases are mapped locally. Demo content and isolated styles are site adaptations.\n${install}\nParameters: ${params}\nFluid uses vendored registry code, not an npm package. Libraries public npm packages are alternatives to the included vendored source.\n\n`,'===== package.json =====\n'+JSON.stringify(packageJson,null,2),'===== index.html =====\n'+index,'===== vite.config.js =====\n'+vite,...projectFiles.map(p=>'===== '+relative(resolve('.'),resolve(p))+' =====\n'+read(p)), '===== preview.css =====\n'+style,'===== LICENSES.txt =====\n'+licenses[s.pack]+'\n\n'+thirdParty]
+  const vite=`import {defineConfig} from 'vite'; import {resolve} from 'node:path'; export default defineConfig({define:{__VOICE_SURFACE__:false},esbuild:{jsx:'automatic'},resolve:{alias:{'@velora':resolve('scripts/vendor/motion-components/velora'),'@fluid':resolve('scripts/vendor/motion-components/fluid'),'@magicui':resolve('scripts/vendor/motion-components/magicui/apps/www'),'@primitives':resolve('scripts/vendor/motion-components/primitives'),'@movin':resolve('scripts/vendor/motion-components/movin'),'@fancy':resolve('scripts/vendor/motion-components/fancy/src')}}});`
+  const sections=[`Motion Prompt — ${s.name.en}\nSource: ${source.repo}\nCommit: ${source.upstreamRef}\nSource file: ${source.url}\n${entry.attribution}\nLicense: ${license}\n\nRebuild this same demo: create the named files below, npm install, npm run dev.\n${['movin','fancy'].includes(s.pack)?'Upstream sources and explicit local adaptations are recorded in imported-files.json; @/ aliases are mapped locally.':'The public upstream algorithms are unchanged; @/ module aliases are mapped locally.'} Demo content and isolated styles are site adaptations.\n${install}\nParameters: ${params}\nFluid uses vendored registry code, not an npm package. Libraries public npm packages are alternatives to the included vendored source.\n\n`,'===== package.json =====\n'+JSON.stringify(packageJson,null,2),'===== index.html =====\n'+index,'===== vite.config.js =====\n'+vite,...projectFiles.map(p=>'===== '+relative(resolve('.'),resolve(p))+' =====\n'+read(p)), '===== preview.css =====\n'+style,'===== LICENSES.txt =====\n'+licenses[s.pack]+'\n\n'+thirdParty]
   write('public'+local,sections.join('\n\n')+'\n')
   return entry
 })

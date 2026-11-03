@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { createServer } from 'node:net'
 import { spawn, spawnSync } from 'node:child_process'
 import assert from 'node:assert/strict'
+import { motionCspProbes, motionCspErrors } from './motion-csp.mjs'
 
 const binary = process.argv[2] || 'nginx'
 const root = mkdtempSync(join(tmpdir(), 'waytoai-nginx-test-'))
@@ -40,17 +41,23 @@ const publicPaths = ['index.html', 'en/index.html', 'zh-TW/index.html', 'assets/
   'assets/site.css', 'assets/font.woff2', 'images/photo.webp', 'downloads/qnoto.dmg',
   '.well-known/security.txt']
 for (const path of publicPaths) put(`public/${path}`)
+for (const {path} of motionCspProbes) {
+  const pathname = new URL(path, 'http://fixture').pathname
+  put('public'+pathname+(pathname.split('/').at(-1).includes('.')?'':'/index.html'))
+}
 put('public/404.html', 'not found')
 put('acme/.well-known/acme-challenge/test-token', 'challenge')
 put('public/motion-prompt/popularity.json', '{"bootstrap":true}')
 put('runtime/motion-popularity/.private', 'must stay private')
 put('runtime/motion-popularity/private.json', 'must stay private')
 const frameMap = source.match(/map \$request_uri \$motion_prompt_frames\s*\{[\s\S]*?\}/)?.[0] || ''
+const fontMap = source.match(/map \$request_uri \$motion_prompt_fonts\s*\{[\s\S]*?\}/)?.[0] || ''
 const config = join(root, 'nginx.conf')
 writeFileSync(config, `pid "${root}/nginx.pid";\nerror_log stderr;\nevents {}\nhttp {
 access_log off;
 map $sent_http_content_type $cache_control { default ""; }
 ${frameMap}
+${fontMap}
 ${server}
 }`)
 let child
@@ -102,6 +109,12 @@ try {
   count += 1
   for (const path of ['/motion-popularity/popularity.json', '/motion-popularity/private.json', '/motion-prompt/private.json', '/motion-prompt/popularity.json/private.json']) {
     assert.equal((await fetch(`${base}${path}`, { redirect: 'manual' })).status, 404, `must not expose runtime siblings: ${path}`)
+    count += 1;
+  }
+  for (const expected of motionCspProbes) {
+    const response = await fetch(base+expected.path)
+    assert.equal(response.status, 200, expected.path)
+    assert.deepEqual(motionCspErrors(response.headers.get('content-security-policy'), expected), [], expected.path)
     count += 1
   }
   console.log(`nginx safety: ${count} real HTTP checks passed; planted files denied`)

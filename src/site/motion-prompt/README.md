@@ -4,15 +4,15 @@
 
 ## 当前来源与目录
 
-当前基线为原 Motion Prompt 192项、Lucian 200项和外部组件14项，共406项；这些数量是版本快照，不是未来收录上限。
+当前已部署物理目录为原 Motion Prompt 192项、Lucian 200项和外部组件35项，共427项；此前合格基线407项及后续20项的生产验收历史保留在下文，最终状态以最新修复记录及#68为准。这些数量不是未来收录上限。
 
 | 来源 | 锁定版本 | 本地完整许可 |
 | --- | --- | --- |
 | [showheyohtaki/motion-prompt](https://github.com/showheyohtaki/motion-prompt) | `7819d3879eb7d5a1475c11c001bedffb5cab64af` | `public/motion-prompt/LICENSE.txt`（MIT，©2026 Shohei Ohtaki） |
 | [Seokwoooo/lucian-uxui-prompt](https://github.com/Seokwoooo/lucian-uxui-prompt) | `7e339faa1cc5e87496cb7ce556a5b22aadbe76f8` | `public/motion-prompt/lucian/LICENSE.txt`（MIT，©2026 Seokwoooo） |
-| Velora、Fluid、Libraries.dev | `scripts/motion-components/input-lock.json`（权威输入锁）；vendor下 `sources.json` 为兼容构建的生成清单 | `public/motion-prompt/components/licenses/` |
+| Velora、Fluid、Libraries.dev、Magic UI、Motion Primitives | `scripts/motion-components/input-lock.json`（权威输入锁）；vendor下 `sources.json` 为兼容构建的生成清单 | `public/motion-prompt/components/licenses/` |
 
-Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interface 001–200。首批9项为Velora Magnetic Button / Text Reveal / Aurora Background、Fluid Tabs / Dropdown / Slider、Libraries.dev Border Beam / Liquid Gooey / Metal FX。第二批新增5项见下表。Libraries仅使用公共源码及自建演示，未引入Pro预设、Studio导出或ML模型。
+Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interface 001–200。首批9项为Velora Magnetic Button / Text Reveal / Aurora Background、Fluid Tabs / Dropdown / Slider、Libraries.dev Border Beam / Liquid Gooey / Metal FX。第二批新增5项见下表。之后PR #75单独新增V005拖入发光文件选择区（`velora--file-drop`，表单/字段），仅列出本地文件名和大小，不读取内容或上传；此项属于本轮20项之前的15外部组件基线。Libraries仅使用公共源码及自建演示，未引入Pro预设、Studio导出或ML模型。
 
 `public/motion-prompt/` 是本页静态资源根目录，以下 `assets/` 路径均相对此目录；普通JS主图库由Astro registry/ProductLayout渲染，不调用上游本机agent callback。
 
@@ -30,18 +30,28 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 
 高亮笔和轮换提示输入框因已有近似项暂缓，未发布的voice-ring workspace包未接入。本批设计与去重依据见 [spec](../../../docs/wukong-code-project/specs/2026-11-02-1700-motion-components-batch-two-design.md)，过程与验证见 [计划](../../../docs/wukong-code-project/plans/2026-11-02-1700-motion-components-batch-two.md)。
 
+## 本机每日批次：文件拖放区（2026-11-02）
+
+**首轮线上故障（保留历史）**：PR #75 / main `cd32465` 的CI/CD与全站smoke通过，但三语父页面CSP仍仅允许`/motion-prompt/lucian/previews/`，浏览器拒绝外部组件的`/motion-prompt/components/previews/`。V005线上交互验收失败，其他外部组件路径也被该规则阻止。当时已停止后续发布。本次按用户要求修复限定目录策略，安装后仍需线上真实预览/字体复验，不得用全站smoke代替。诊断见#68最新评论及隔离工作区`.audit/file-drop-online-diagnostic.json`。该失败记录随本次CSP修复保留为历史；修复结果以#68及CSP验证记录为准。
+
+新增 `velora--file-drop` / V005「拖入发光文件选择区」，归既有输入与表单/输入框与辅助（`forms/fields`）。拖入文件时区域抬升发光，点击或键盘打开真实文件选择器，列出文件名与大小。仅处理本地File对象，不读内容、不上传；不声明类型校验或上传进度。沿用Velora锁定提交，输入锁仅增加该源码范围，通过Git对象快照导入；未升级版本或新增依赖。上游预览：[File Drop](https://velora.colorlib.com/components/file-drop)。本站紧凑样式支持小预览及列表内部滚动。
+
+本轮只收录1项：方向遮罩与L335、对比滑块与087、步骤进度与068近似而暂缓。Fluid InputCopy因新增Tooltip依赖及沙箱剪贴板专项需求暂缓，Libraries未发布voice-ring、Pro及模型仍不接入。第二批5项已由PR #69合并发布，不重复导入。
+
+验证：1125项Vitest、97项Node全通过；生产构建46页、2004文件安全检查、i18n断言通过。V005与Velora磁吸按钮代表工程均独立还原、安装并构建。简繁CJK字形检查无缺字。三语1280/390宽度浏览器覆盖原生选择器键盘、拖放抬升、多文件、取消/空选保留、提示词和工程复制、暂停/减少动态、过滤卸载、末尾来源与布局；复验第二批5项及旧Canvas/DOM。截图/日志位于隔离工作区 `.audit/screenshots/file-drop-*.png` 与 `.audit/file-drop-*.log`。发布结果写入[实施记录](../../../docs/wukong-code-project/plans/2026-11-02-2215-motion-file-drop.md)，设计见[spec](../../../docs/wukong-code-project/specs/2026-11-02-2215-motion-file-drop-design.md)。
+
 ## 导入与生成入口
 
 | 入口 | 当前职责 |
 | --- | --- |
-| `scripts/import-motion-components.mjs <velora checkout> <fluid checkout> <libraries checkout>` | 按 `input-lock.json` 校验三个checkout的HEAD及干净状态，从原始Git对象创建临时快照，再导入公共源码、Fluid registry依赖闭包及Inter字体；将 `@/` 别名改为来源命名空间 |
+| `scripts/import-motion-components.mjs <velora> <fluid> <libraries> <magicui> <primitives> <movin> <fancy> <magicui checkout> <primitives checkout>` | 按 `input-lock.json` 校验五个checkout的HEAD及干净状态，从原始Git对象创建临时快照，再导入公共源码、Fluid registry依赖闭包及Inter字体；将 `@/` 别名改为来源命名空间 |
 | `scripts/vendor/motion-components/` | 已导入源码、字体、许可和兼容输出 `sources.json`（repo/ref）；权威输入锁位于 `scripts/motion-components/input-lock.json`，记录版本、快照范围和Inter许可来源/摘要 |
 | `scripts/motion-components/catalog.mjs`、`settings.mjs`、各来源TSX | 三语目录、分类、真实参数和本站演示；共享宿主 `mount.tsx`、`frame.js` 以及隔离样式 |
 | `scripts/build-motion-components.mjs` / `npm run build:motion-components` | 从本地输入生成IIFE bundle、预览HTML、CSS/字体、目录、许可及多文件参考代码；`theme.css`也是生成文件 |
 | `scripts/import-lucian-motion.mjs <checkout>` | 按锁定版本生成Lucian目录、200个预览、MIT参考代码及播放器 |
 | `scripts/build-motion-named-code.mjs` | 原集合命名参考代码；重新导入Lucian后执行，更新 `public/motion-prompt/code/` |
 
-当前外部组件导入器和生成器专用于三个来源，增加来源或条目需要审查导入、依赖、许可、主题、计数和生成代码，不是只添加目录数据。具体缺口见文末待办。
+当前外部组件导入器和生成器专用于五个来源，新增两个来源保留逐文件原始/适配摘要，见vendor的`imported-files.json`。增加来源或条目需要审查导入、依赖、许可、主题、计数和生成代码，不是只添加目录数据。具体缺口见文末待办。
 
 更新流程：先按规则评估候选和重复效果，记录spec及失败测试；核实并更新输入锁和必要导入逻辑，使用干净的专用checkout导入，再重新生成产物并执行分层验证。升级原Motion Prompt时还需对照上游 `index.html` 和 `assets/site.js`，保留本站路径、语言及禁用callback的适配。
 
@@ -49,7 +59,7 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 
 设计与验证过程见 [输入锁定spec](../../../docs/wukong-code-project/specs/2026-11-02-1650-motion-input-lock-design.md) 和 [实施计划](../../../docs/wukong-code-project/plans/2026-11-02-1650-motion-input-lock.md)。
 
-- `input-lock.json`记录三库repo/ref及快照路径；`input-lock.mjs`在任何vendor写入前校验全部来源和独立本地输入。拒绝错误HEAD、修改/暂存/删除及未跟踪文件；不会自动清理checkout，无关未跟踪文件也须自行处理。
+- `input-lock.json`记录五库repo/ref及快照路径；`input-lock.mjs`在任何vendor写入前校验全部来源和独立本地输入。拒绝错误HEAD、修改/暂存/删除及未跟踪文件；不会自动清理checkout，无关未跟踪文件也须自行处理。
 - 实际导入从锁定提交的原始Git tree/blob对象建立临时快照，不读取工作区源码，不应用archive属性、工作区过滤或本地Git replacement。即使assume-unchanged隐藏了本地修改，也不会导入那份修改。快照中缺少锁定路径或含不支持的链接/子模块时失败；结束或抛错后清理临时快照。
 - Inter许可锁定官方提交 `3ac1bd32a473ea60d40d8f444820247e96dd7e70`，本地 `fluid/Inter-LICENSE.txt` 的SHA-256必须匹配锁文件。导入不再联网请求master；许可缺失或被修改时，在写入vendor前失败。恢复时按锁定URL取回并核对摘要，不应只修改摘要以接受未经核实的文本。
 - 输入锁升级后同步审查路径及许可来源。源字体字节由Fluid的锁定提交约束；npm构建依赖沿用 `package-lock.json`。导出参考工程的依赖锁定不属于本次校验范围。
@@ -98,7 +108,7 @@ Umami 3.3.1 公共 track API 内部会吞掉部分网络错误，完成 Promise 
 
 全部条目通过独立 `provenance` 提供来源仓库、锁定版本URL、许可说明和本地全文链接；`site.js`将其放在 `#d-body` 最后一个元素 `#d-source`，位于说明和复制区域之后。`source`仍控制新增组件专用提示词，不能给旧条目补同名字段而改变其提示词分支。
 
-外部组件复制代码由命名文件组成，目标是还原Vite工程，包含源码、CSS、实际参数、依赖、别名配置和许可；安装及运行方式在导出文本中。第二批5份导出工程已在独立临时目录安装、构建通过；当前持续自动测试仍只覆盖文本/文件契约，尚未形成自动重建命令，见待办。提示词采用当前路由语言，给出对应函数、参数、安装依赖、版本和本地预览/代码链接；不将iframe作为产品集成方案。
+外部组件复制代码由命名文件组成，目标是还原Vite工程，包含源码、CSS、实际参数、依赖、别名配置和许可；安装及运行方式在导出文本中。第二批5份导出工程已在独立临时目录安装、构建通过；现在提供独立重建命令，尚未接入持续CI，见下文和待办。提示词采用当前路由语言，给出对应函数、参数、安装依赖、版本和本地预览/代码链接；不将iframe作为产品集成方案。
 
 许可产物保留来源全文、Inter许可及实际打包npm依赖许可；Metal FX同时含Paper Design shader的Apache全文与NOTICE。`react-remove-scroll-bar`缺失的npm包许可由vendor下带来源记录的固定版本许可补齐，不依赖运行时联网。
 
@@ -106,7 +116,7 @@ Umami 3.3.1 公共 track API 内部会吞掉部分网络错误，完成 Promise 
 
 - `detail-translations.json`保存详情翻译，条目内 `source` 是英文内容指纹，供测试识别上游变化；它与运行时组件的 `source` 字段用途不同。英文原始数据和源码保留，详情说明与复制提示词采用路由语言，不调用在线翻译。
 - `detail-guides.json`保存精编指南（当前简中L373），其他条目复用单列阅读结构；`detail-guide-ui.json`提供分语言章节与提示。指南按summary/use/ask/spec及已审标签生成，不将Canvas观看参考描述为可操作组件，不为没有多方案的条目增加选型表。
-- `build-landing.js`只注入当前语言内容；详情正文680px、16:9预览、同排复制按钮。中文内容变化后运行 `python3 scripts/build-motion-detail-fonts.py`，检查补充字体各字重覆盖；共享CJK内容变化时按需运行 `npm run fonts:subset`。补充字体只写页面自有字体，不修改共享字库。
+- `build-landing.js`只注入当前语言内容；详情正文680px、16:9预览、同排复制按钮。中文内容变化后运行 `python3 scripts/build-motion-detail-fonts.py`，生成输入包含详情翻译和生成组件目录，检查补充字体各字重覆盖；共享CJK内容变化时按需运行 `npm run fonts:subset`。补充字体只写页面自有字体，不修改共享字库。
 - DOM定位保留已有运行时id。页头仅本页通过 `idPrefix: 'mp'`标识；`group-{slug}`、`tiles-{slug}`、`card-{ref}`、`preview-{ref}`、`title-{ref}`跨语言稳定，卡片保持单一整卡链接及Tab停靠点。
 - `d-preview`更新名称和data-preview；Canvas用img语义，DOM用group保留交互。指南id为 `guide-{ref}-{key}`，保留标题关联。不为定位增加包裹层、toolbar或整表live region；涉及Codex Annotate命中时在实际选取界面验证。
 
@@ -120,7 +130,7 @@ Umami 3.3.1 公共 track API 内部会吞掉部分网络错误，完成 Promise 
 3. 运行 `npm run build`，然后 `node scripts/assert-i18n-dist.mjs`，检查退出码与失败数。构建自动执行组件生成；`prebuild`还包含Qnoto下载同步，依赖gh CLI/API。组件生成需要Python fontTools/brotli和已安装的npm依赖，外部环境故障需分别记录归因。
 4. 浏览器逐项检查新增/升级效果及适用的三语、桌面/手机、键盘、复制、暂停、减少动态、离屏与失败回退；抽查旧Canvas/DOM代表项。共享分类、渲染、复制或署名变化时扩大回归，检查URL恢复和详情末尾署名，保存截图。
    排序浏览器回归：构建后启动 `npx astro preview --host 127.0.0.1 --port 4326`，再执行 `node scripts/motion-sorting/browser.mjs`；默认生成三语桌面/320px手机截图和结果 JSON，包含七种排序、随机还原、语言切换、复制/详情、减少动态、热门数据及失败回退，并检查可见 iframe 移动时的上下文。
-5. 新增或修改导出模板按AGENTS要求实际还原、安装并构建参考工程；当前没有自动命令，不能以已有文本测试通过替代此项验证。记录代表项及特殊依赖覆盖情况。
+5. 新增或修改导出模板按AGENTS要求实际还原、安装并构建参考工程；使用`node scripts/motion-automation/rebuild-reference.mjs <refs...>`，不能以已有文本测试通过替代实际安装构建。记录代表项及特殊依赖覆盖情况。
 6. 检查完整变更/暂存区，包含新增文件；区分本站代码格式问题与保留上游文本中的空白。同步spec、验证记录和对应issue，按授权提交交付。
 
 ## 已知实现缺口与后续待办
@@ -130,12 +140,103 @@ Umami 3.3.1 公共 track API 内部会吞掉部分网络错误，完成 Promise 
 | 待办 | 当前证据 | 后续验收方向 |
 | --- | --- | --- |
 | 许可和来源测试支持实际类型 | 全量provenance测试强制MIT文本、GitHub URL及40位SHA | 按真实来源版本及许可清单验证，支持合法非MIT来源；未知或不兼容时拒绝收录 |
-| 解耦三库导入与生成 | importer固定三个位置参数和组件集（版本已移入输入锁），builder仍有三来源的主题/许可/别名与依赖分支 | 按来源配置扩展，新增条目无需复制整段来源专用逻辑；不破坏已有产物 |
+| 解耦来源导入与生成 | importer按锁顺序接收五个位置参数，组件、许可、样式适配仍有来源分支；builder仍有来源主题/许可/别名与依赖分支 | 按来源配置扩展，新增条目无需复制整段来源专用逻辑；不破坏已有产物 |
 | 补齐可追溯清单 | 输入锁已有repo/ref、快照范围及Inter许可来源/摘要；逐项实际导入文件、版权和依赖许可仍散落于脚本和产物 | 关联记录覆盖逐项导入范围、适配、版权与第三方许可 |
-| 实际重建导出工程 | 现有测试只检查package.json、源码/许可文本和文件标记 | 从导出文本还原临时工程并安装构建，共享模板代表项及特殊依赖路径分别覆盖 |
+| 将工程重建接入持续CI | 已有`node scripts/motion-automation/rebuild-reference.mjs <refs...>`，本批五来源代表独立安装构建通过；尚未自动接入CI | 按共享模板及特殊构建路径持续验证，不能以文本测试代替实际构建 |
 
 来源计数、全量条目数和生成日志已按samples/目录计算，历史392项专项断言保留。后续优先完善参考工程持续自动重建检查，再将许可断言改为清单驱动。上述事项继续在 [GitHub #68](https://github.com/wukongnotnull/waytoai-pro/issues/68) 跟踪。
 
 ## 每日云端整合
 
 GitHub Actions + Codex执行入口、权限分工、试跑/调度门禁及故障处理见 [云端运行指南](../../../docs/motion-cloud-automation.md)。云端每次读取本页与AGENTS最新规则；不依赖本机文件、浏览器会话或外部本地skill。首次完整云端试跑成功后才停用本机任务。
+
+
+## 生产CSP与验收
+
+权威配置`deploy/nginx/waytoai-pro.conf`仅在三语图库父页允许Lucian与components两个预览目录，内嵌Inter的`data:`字体仅限components预览HTML；其他页面/资源继续禁止iframe且字体仅self。保持原有allow-scripts沙箱。更新配置需按`docs/deploy.md`备份安装、nginx -t后reload，静态部署不会自动安装它。部署smoke已增加策略范围精确检查，但仍必须逐项检查实际线上预览、交互和字体；修复验证见[记录](../../../docs/wukong-code-project/plans/2026-11-02-2215-motion-csp.md)。本次实现与实际安装/线上验收状态分开记录，未验收不得标记成功。
+
+完整实际浏览器命令：`node scripts/motion-automation/live.mjs`（默认生产站）；逐项覆盖当前外部目录×三语×1280/390、字体实际加载、交互、真实Clipboard API写入、暂停/减少动态和末尾来源，并抽查旧Canvas/Lucian。截图和JSON结果在`.audit/live-previews/`，仅本地调试可用`MOTION_LIVE_BASE`指向preview服务；验收记录必须区分本地与生产。
+
+
+## 本机每日跨库批次：20项（2026-11-02）
+
+相对407项基线新增20项（Magic UI 13、Motion Primitives 7），目录427项/35外部组件；旧文件拖放区V005、CSP恢复、字体和播放器修复不计新增。源码锁、实际导入文件和适配记录已落地；正式验收和发布最终状态见[实施记录](../../../docs/wukong-code-project/plans/2026-11-02-2235-motion-multi-repository.md)，不要把构建成功等同于线上验收。全部候选差异及暂缓理由见[检索记录](../../../docs/wukong-code-project/plans/2026-11-02-2235-motion-source-discovery.md)与[spec](../../../docs/wukong-code-project/specs/2026-11-02-2235-motion-multi-repository-design.md)。
+
+| ID / 深链 | 新增效果 | 既有用途分类 |
+| --- | --- | --- |
+| M001 / `magicui--glyph-matrix` | 独立突变字符矩阵 | 图形与装饰/背景与氛围 |
+| M002 / `magicui--flickering-grid` | 随机闪烁方格背景 | 图形与装饰/背景与氛围 |
+| M003 / `magicui--light-rays` | 顶部摆动体积光束 | 图形与装饰/背景与氛围 |
+| M004 / `magicui--warp-background` | 四壁透视流光隧道 | 图形与装饰/背景与氛围 |
+| M005 / `magicui--meteors` | 可转向斜行流星雨 | 图形与装饰/背景与氛围 |
+| M006 / `magicui--line-shadow-text` | 流动斜线字影 | 文字与排版/标题与字形 |
+| M007 / `magicui--interactive-hover-button` | 圆点铺底箭头按钮 | 按钮与操作/按钮 |
+| M008 / `magicui--animated-circular-progress-bar` | 间隙双弧百分比仪表 | 浮层与消息/状态反馈 |
+| M009 / `magicui--file-tree` | 层级文件夹展开树 | 导航与定位/菜单与入口 |
+| M010 / `magicui--animated-subscribe-button` | 双向标签订阅按钮 | 按钮与操作/按钮 |
+| M011 / `magicui--cool-mode` | 按住持续重力喷粒按钮 | 按钮与操作/按钮 |
+| M012 / `magicui--sparkles-text` | 文字四角星闪烁 | 文字与排版/标题与字形 |
+| M013 / `magicui--retro-grid` | 向前流动透视地平面 | 图形与装饰/背景与氛围 |
+| P001 / `primitives--text-morph` | 共同字母共享位置变形 | 文字与排版/标题与字形 |
+| P002 / `primitives--sliding-number` | 逐位弹簧滚动数值 | 数据与图表/数字与指标 |
+| P003 / `primitives--toolbar-dynamic` | 工具栏横向扩展搜索 | 导航与定位/菜单与入口 |
+| P004 / `primitives--toolbar-expandable` | 工具栏上展自适应面板 | 导航与定位/菜单与入口 |
+| P005 / `primitives--morphing-popover` | 触发器同位变形浮层 | 浮层与消息/面板与对话框 |
+| P006 / `primitives--progressive-blur` | 分层渐进模糊遮罩 | 图片、视频与媒体/图片与画廊 |
+| P007 / `primitives--text-shimmer-wave` | 逐字景深微光波 | 文字与排版/标题与字形 |
+
+- Magic UI锁定`cb679056c9a8dd92598fee0299ba1af14ec1482f`，Motion Primitives锁定`120f64f6ca60348e251f929e9c81f11ccbe45eda`；均为MIT但按实际版权保留原文，不推测Magic UI年份。原三库不升级。
+- `imported-files.json`记录原始和适配后的SHA-256，导入仍从Git blob快照，cn只保留组件工具实现，样式仅抽取必要关键帧。新增依赖在package-lock，工程按来源选择实际依赖；所有内嵌Inter工程附OFL许可。
+- 演示容器、参数控件、手机布局、焦点/Escape补充、减少动态静态状态为本站适配。Progressive Blur本体为渐进模糊层，显隐按钮为本站动画适配；不将它写成上游自带互动。光束使用暗色容器保留screen混合对比。Canvas能力缺失保留可读背景/参数，RetroGrid沿用上游CSS后备。
+- `frame.js`仅记录并恢复自身暂停的WAAPI动画，避免快速切换/减少动态后停在透明初帧；保留父级暂停及组件主动暂停。此次共享播放器变化需全35组件回归，不能只测新增20项。
+- 新增生命周期命令`node scripts/motion-automation/extra-lifecycle.mjs`验证20项真实像素/时钟暂停、减少动态可操作、筛选及实际滚动卸载、3个能力降级及触摸按钮。与`live.mjs`一样默认生产站；本地设置`MOTION_LIVE_BASE`，输出路径可显式区分，禁止把本地截图当线上证据。
+
+
+## 本轮生产验收阻塞（2026-11-02T23:59:06.902208+08:00，本地续记）
+
+PR #77已合并，main `766358469130604aa0b8f8501848752f3865bdf1` 经CI/CD部署；线上物理目录427项/35外部组件包含本批20项。**这20项尚未通过最终生产验收，本轮未达到至少20项正式新增验收目标，不能把目录数量当成正式完成数量。** 此处记录在发现失败后本地保存，尚未再次提交/发布；最新线上结论也同步到[issue #68](https://github.com/wukongnotnull/waytoai-pro/issues/68)。
+
+- 减少动态真实截图与几何检查确认3项失败：P003 `toolbar-dynamic` 展开后仍98px而非300px，搜索框被挤窄；P004 `toolbar-expandable` 内容容器高度0，文字虽在DOM且opacity1仍被裁切；P006 `progressive-blur` 点击Reveal后8层opacity仍全1，没有解除遮罩。先前生命周期检查只验证元素存在/输入值，没有验证可见终态，不能据其20条pass日志宣称减少动态完整通过。
+- 生产正常交互完整复跑197/210组合通过后，M008繁中390参考代码复制遭浏览器 `Write permission denied`，原生后备复制也返回false；所有对应代码请求HTTP200、document.hasFocus=true。该权限阻塞与上述3项产品回归分开记录，不降低权限策略或伪造复制成功。首次旧Dropdown复制等待超时，后6组专项真实写入通过，原始失败保留。
+- PR/main CI、1141 Vitest+97 Node、生产构建/i18n、5份参考工程、本地210组、生产smoke均通过，不能覆盖生产减少动态行为失败。生产20项时钟/像素冻结、过滤/离屏及3能力降级/触摸检查通过，但更严格的减少动态交互检查失败。
+- 已停止本轮一切后续发布动作，保留当前部署和本地成果，没有再部署相同产物。下一步先补有效可见区域/容器尺寸/遮罩真实终态失败回归，再为3项实现减少动态即时状态，完成全量本地及生产复验后才能重新认定达标。
+
+诊断与截图：隔离工作区`.audit/twenty-production-reduced-diagnostic/`、`twenty-reduced-final-failures.log`、`twenty-production-final-previews/copy-failure.json/png`。完整本地与生产日志分开保存；最终状态见[实施记录](../../../docs/wukong-code-project/plans/2026-11-02-2235-motion-multi-repository.md)。
+
+
+## 减少动态修复与完整复验（2026-11-03）
+
+用户已明确授权继续上轮失败后的修复/完整复验发布。上文生产失败为历史记录，未被删除；本节修复不新增条目、不升级上游、依赖或输入锁，也不修改全局时钟/原生动画暂停守卫及服务器策略。
+
+- P003/P004宿主用现有`usePreviewMotion`输出本站`data-reduced`，隔离CSS按实际打开状态直接提供搜索98/300px宽度、自然内容高度及可见文字；四工具的同键/外点/Escape关闭也即时生效，不等待被冻结的退出动画。P006输出遮罩开关状态，使减少动态下8层直接到达0/1透明度，保留原mask与backdropFilter。独立参考工程同样生效，不依赖图库html上的状态。
+- 原生代码复制现在在点击处理器内立即启动`clipboard.write(ClipboardItem)`，将同一代码缓存Promise转换为text/plain Blob，避免等慢网络后才发起写入。提示词复制不变，旧API及真实失败后备保留，不读取剪贴板，不放宽Permissions-Policy。故障注入实测延迟6秒提供数据仍可完成真实原生写入；正常生产验收不拦截响应。
+- 新持续命令：`node scripts/motion-automation/reduced.mjs --local`，三语×双尺寸×首次reduce/动态切换共36组，检查真实几何与所有裁切祖先的可见交集、关闭/重开、8层终态；`node scripts/motion-automation/copy-slow.mjs --local`检查6组慢资源复制。省略`--local`默认直连生产（慢复制命令明确属于故障注入，不能代替未改响应的live验收）。现有CI浏览器阶段新增这两项并保存截图产物。
+- `live.mjs`与`extra-lifecycle.mjs`复用严格减少动态检查；`live.mjs`观察实际writeText/write成功结果，新增旧Canvas/Lucian三语双尺寸12组完整复制，保持生产read权限限制。
+
+本地1144 Vitest+97 Node、46页/2050文件构建+i18n、严格36组、慢复制6组、本地210组+12旧集合复制、20项生命周期与3降级/touch通过。五来源代表及三修复项共7工程独立安装构建，修复3工程在脱离图库的双尺寸浏览器也通过；手机修复截图已实际查看。PR/CI/部署和最终生产结果以[实施记录](../../../docs/wukong-code-project/plans/2026-11-03-0007-motion-reduced-fix.md)及[issue #68](https://github.com/wukongnotnull/waytoai-pro/issues/68)的后续记录为准，不能以本地通过先称线上恢复。
+
+
+## 每日跨仓库批次（2026-11-03）
+
+基线main bbc802d：PR77/78原20项已最终生产验收，总427项/35外部组件。历史失败和修复记录保留，不能把下述新20项与原批次重复计数。本批生成目录为447项/55外部组件，**正式新增计数和真实发布结果由[issue #68](https://github.com/wukongnotnull/waytoai-pro/issues/68)的最终验收记录确认；仅生成目录不能计数**。
+
+本轮设计见[spec](../../../docs/wukong-code-project/specs/2026-11-03-motion-daily-design.md)，六仓库检索/20项逐项去重/实施和验证见[计划](../../../docs/wukong-code-project/plans/2026-11-03-motion-daily.md)。Movin18项与Fancy2项各按实际许可保存，旧五来源版本未变。新来源均经同一原始Git快照校验，`imported-files.json`保留每份原始与适配摘要。导入器现在按输入锁的来源顺序接收七个checkout。
+
+- Movin：`raza-ahmed/movin-components@1f39ba4f4debacdbede03d66897f5b11fe241ce9`，**MIT-0（MIT No Attribution）**，本地全文`/motion-prompt/components/licenses/movin.txt`；D001–D018依次histogram/convert/natural-date/domain/strength/code-slots/date-range/dial-time/xy-pad/calc/scrub/angle/redact/chips/match/query/combination/haiku。
+- Fancy：`danielpetho/fancy@f9f62c61207b2dd3210476dd98af3c9a5be24094`，MIT ©2024 Daniel Petho，本地全文`/motion-prompt/components/licenses/fancy.txt`；Y001 elastic-line、Y002 screensaver。只导入两组件及三hooks/cn，不导入网站、外部字体或物理引擎。
+- 三语名称/规格/介绍/用途/提示词、真实本地可操作预览和命名参考工程均由源码生成，保留既有分类及末尾来源许可；不增加来源筛选。价格分布等选择组件在forms/selection，其他输入在forms/fields；弹性线在graphics/shapes，边界反弹在graphics/basics。
+- 本站适配：独立滚动演示容器与手机布局；俳句印章留出空间；histogram减少动态即时总数；chips每次编辑读取当前减少动态，避免冻结退出回调；XY Pad保留双轴原生操作，减少动态或无Canvas时由同一数值状态定位DOM圆点；Fancy减少动态保留静态形态和参数控件。导出工程含相同适配与Inter OFL。
+- 新命令`node scripts/motion-automation/daily.mjs --local`：20×三语×双尺寸×正常/初始reduce/动态reduce=360组真实交互及可见终态，加入既有CI。省略--local默认生产。`daily-lifecycle.mjs`检查像素/时钟暂停、过滤/真实离屏卸载、Canvas能力缺失与原生触摸；生产/本地输出必须用不同目录。普通`live.mjs`已覆盖新来源正常交互及真实原生复制。
+- 构建器识别共享node_modules安装中实际打包路径，完整保留第三方许可证；回归检查react/react-dom许可文本，不能只保留来源许可。参考工程独立安装构建与实际Git blob摘要比较另有记录。
+
+日期解析和俳句音节估算仅英语；日历固定2026年11月；redact只遮盖视觉，原文仍在DOM；combination任意三值可打开，无鉴权能力。上述限制同时写入三语用途。暂停测试保留首次失败诊断；query截图边缘9像素出现最大1RGB级的合成舍入差，几何/计算样式/动画/时钟均不变，单独记录此量化边界（其他条目仍逐字节相等）。最终验收与线上结果以issue #68后续记录为准。
+
+### 本批最终验收未达标与本地修复（2026-11-03）
+
+PR79/main5c79ef5的CI/CD、smoke与127组件资产+9字体资产字节核对通过，物理20项已部署；追加真实SVG终态检查发现D004域名补全减少动态下确认勾号不绘制：正常6组通过、reduce12组失败。旧360组合仅检查SVG尺寸，未覆盖描边墨迹，不能据其通过认定20正式达标。**本轮正式合格19项，D004暂缓，缺1项；批次未完成。**
+
+已按失败停发规则停止后续发布。仅在本地分支准备两条CSS静态终态规则及持续stroke断言，本地18组/全量测试/构建/独立参考工程通过，尚未推送或部署。真实线上仍是未修复版本，不把本地结果当生产恢复。后续优先续作该修复，不重复导入本批20项；修复不增加卡片数。详见[修复spec](../../../docs/wukong-code-project/specs/2026-11-03-motion-domain-reduced-design.md)、[验证与发布边界](../../../docs/wukong-code-project/plans/2026-11-03-motion-domain-reduced.md)及[issue #68](https://github.com/wukongnotnull/waytoai-pro/issues/68)。
+
+### D004续发授权与验收入口
+
+用户已明确授权“续发修复并复验 D004”，因此继续已准备的两条隔离CSS与真实描边终态门禁；上节19项/停发为历史失败状态，最终修复CI、部署与生产验收结果以[修复验证记录](../../../docs/wukong-code-project/plans/2026-11-03-motion-domain-reduced.md)和[issue #68](https://github.com/wukongnotnull/waytoai-pro/issues/68)后续记录为准。物理目录仍447项，不把修复计为新增。

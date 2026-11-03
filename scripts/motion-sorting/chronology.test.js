@@ -63,9 +63,42 @@ test('uses reviewed substantive updates for only affected items', () => {
   }
   expect(result['camera2--extreme-close-up'].updatedAt).toBe('2026-11-02T05:22:14.000Z')
   expect(result['camera2--deep-focus'].updatedAt).toBe('2026-11-02T03:52:56.000Z')
-  for (const entry of entries.filter(entry => entry.source)) {
-    expect(result[`${entry.pack}--${entry.slug}`].updatedAt).toBe('2026-11-02T09:27:18.000Z')
+  for (const addition of history.additions.slice(1, 3)) {
+    for (const ref of addition.refs) expect(result[ref].updatedAt).toBe('2026-11-02T15:25:40.000Z')
   }
+})
+
+test('appends the three merged inclusion batches without changing prior inclusion times', () => {
+  expect(history.reviewedThrough).toBe('e19ad5a5a32cf6108d672df3c1b6b3b2c0ea5ccb')
+  expect(history.additions.slice(3, 6).map(({ commit, at, refs }) => [commit, at, refs.length])).toEqual([
+    ['cd48014928c3f98e27b6ae51cd191082a5b4d93a', '2026-11-02T13:57:40.000Z', 1],
+    ['7b6147584997b557b1e49ca93a146cee5e48c0c8', '2026-11-02T15:25:40.000Z', 20],
+    ['a5614b47d7456f825c229fa1b709b5f2ea3fdd6f', '2026-11-02T23:27:14.000Z', 20],
+  ])
+  expect(history.additions[3].refs).toEqual(['velora--file-drop'])
+  expect(new Set(history.additions[4].refs.map(ref => ref.split('--')[0]))).toEqual(new Set(['magicui', 'primitives']))
+  expect(new Set(history.additions[5].refs.map(ref => ref.split('--')[0]))).toEqual(new Set(['fancy', 'movin']))
+  const result = createChronology(entries, history)
+  for (const addition of history.additions) {
+    for (const ref of addition.refs) expect(result[ref].addedAt).toBe(addition.at)
+  }
+})
+
+test('limits merged substantive updates to affected complete projects and domain repair', () => {
+  const result = createChronology(entries, history)
+  expect(result['velora--file-drop']).toEqual({ addedAt: '2026-11-02T13:57:40.000Z', updatedAt: '2026-11-02T15:25:40.000Z' })
+  for (const entry of entries.filter(entry => entry.pack === 'primitives')) {
+    expect(result[`primitives--${entry.slug}`].updatedAt).toBe('2026-11-02T16:34:37.000Z')
+  }
+  for (const entry of entries.filter(entry => entry.pack === 'magicui')) {
+    expect(result[`magicui--${entry.slug}`].updatedAt).toBe('2026-11-02T15:25:40.000Z')
+  }
+  for (const entry of entries.filter(entry => ['movin', 'fancy'].includes(entry.pack))) {
+    const ref = `${entry.pack}--${entry.slug}`
+    expect(result[ref].updatedAt).toBe(ref === 'movin--domain' ? '2026-11-03T00:43:57.000Z' : '2026-11-02T23:27:14.000Z')
+  }
+  const repair = history.updates.find(event => event.commit === 'e21d2fd2ae074144ffce4f949c58f8c387cce530')
+  expect(repair.refs).toEqual(['movin--domain'])
 })
 
 test('requires a real inclusion record for a new catalog item', () => {
@@ -140,18 +173,32 @@ test('rejects missing, bogus or empty reviewed local spec records', () => {
   }
 })
 
-test('rebuilds from checked-in records without a Git repository or executable', () => {
+test.each([false, true])('rebuilds without Git, including reviewed local records: %s', reviewedLocalRecord => {
   const directory = mkdtempSync(join(tmpdir(), 'motion-chronology-'))
   temporary.push(directory)
-  for (const file of ['scripts/motion-sorting/history.json', ...['catalog', 'lucian-catalog', 'components-catalog'].map(name => `public/motion-prompt/assets/${name}.js`)]) {
+  const source = structuredClone(history)
+  const catalog = [...entries]
+  for (const file of [...['catalog', 'lucian-catalog', 'components-catalog'].map(name => `public/motion-prompt/assets/${name}.js`), ...new Set([...source.additions, ...source.updates].filter(event => event.basis === 'reviewed-local-record').map(event => event.record))]) {
     mkdirSync(resolve(directory, file, '..'), { recursive: true })
     cpSync(join(root, file), join(directory, file))
   }
+  if (reviewedLocalRecord) {
+    const record = 'docs/wukong-code-project/specs/2026-11-03-motion-gitless-inclusion-design.md'
+    mkdirSync(resolve(directory, record, '..'), { recursive: true })
+    writeFileSync(join(directory, record), '# Confirmed local inclusion\n\nReviewed before its first commit.\n')
+    source.additions.push({ ...event('2026-11-03T01:00:00.000Z', ['demo--new']), commit: null, basis: 'reviewed-local-record', record })
+    catalog.push({ pack: 'demo', slug: 'new' })
+    const file = join(directory, 'public/motion-prompt/assets/components-catalog.js')
+    writeFileSync(file, readFileSync(file, 'utf8') + '\nwindow.MP_CATALOG.elements.push({pack:"demo",slug:"new"});\n')
+  }
+  mkdirSync(join(directory, 'scripts/motion-sorting'), { recursive: true })
+  writeFileSync(join(directory, 'scripts/motion-sorting/history.json'), JSON.stringify(source))
   const run = args => spawnSync(process.execPath, [join(root, 'scripts/motion-sorting/build-chronology.mjs'), ...args], { cwd: directory, env: { ...process.env, PATH: directory }, encoding: 'utf8' })
   const generated = run([])
   expect(generated.status, generated.stderr).toBe(0)
   const output = join(directory, 'public/motion-prompt/assets/chronology.js')
-  expect(readFileSync(output, 'utf8')).toBe(readFileSync(join(root, 'public/motion-prompt/assets/chronology.js'), 'utf8'))
+  expect(readFileSync(output, 'utf8')).toBe(renderChronology(createChronology(catalog, source, { root: directory })))
+  if (!reviewedLocalRecord) expect(readFileSync(output, 'utf8')).toBe(readFileSync(join(root, 'public/motion-prompt/assets/chronology.js'), 'utf8'))
   expect(run(['--check']).status).toBe(0)
   writeFileSync(output, 'stale')
   const stale = run(['--check'])

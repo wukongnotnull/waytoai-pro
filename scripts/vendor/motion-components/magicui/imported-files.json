@@ -1,0 +1,132 @@
+{
+  "repo": "magicuidesign/magicui",
+  "ref": "cb679056c9a8dd92598fee0299ba1af14ec1482f",
+  "files": [
+    {
+      "source": "LICENSE.md",
+      "target": "LICENSE",
+      "originalSha256": "0147b84235ed916b8b4e89c1f80655351c5afe7d211b629be61f553a227b34ba",
+      "sha256": "0147b84235ed916b8b4e89c1f80655351c5afe7d211b629be61f553a227b34ba",
+      "adaptation": "unchanged"
+    },
+    {
+      "source": "apps/www/lib/utils.ts",
+      "target": "apps/www/lib/utils.ts",
+      "originalSha256": "e7c07dc285a0a7ad16ca4c94204ca97cb94face47004827fc6bece0d28a9394c",
+      "sha256": "00708463d307471ed1a3ac36642e9c00a766730d7be61e2351f283a580017ea6",
+      "adaptation": "retain only upstream cn function; omit website/server helpers"
+    },
+    {
+      "source": "apps/www/components/ui/button.tsx",
+      "target": "apps/www/components/ui/button.tsx",
+      "originalSha256": "881fabaf889450b7c671ffabe455bd4b4d101c36f80868f1bf4819ba5f4f4886",
+      "sha256": "dac9767cd82f55f7881e08509043d05c69f2b5eb343e9f392dfb15684988e0d1",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "apps/www/components/ui/scroll-area.tsx",
+      "target": "apps/www/components/ui/scroll-area.tsx",
+      "originalSha256": "1a06e1b69040141acc38f0b80f6c850396bbc697486819c438a34b8a70598cc0",
+      "sha256": "2f520c4b4f6658689194f302e52e525bd73f3fbc947fdf9ac8887596861aef19",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "apps/www/styles/globals.css",
+      "target": "theme.css",
+      "originalSha256": "b290ad71358829d043a8453924e0b97878596294849de34ea08451412fd760f2",
+      "sha256": "d1d9e225c2e7cf0fb053935eafbfd6f799462773f4664cf4c1ec9550fe4811f3",
+      "adaptation": "select four required animation variables and keyframes only"
+    },
+    {
+      "source": "apps/www/registry/magicui/glyph-matrix.tsx",
+      "target": "apps/www/registry/magicui/glyph-matrix.tsx",
+      "originalSha256": "0c4c11f8a81dab493b0adbf9ed3dd7342c64fd8957926a4e39b31294b1853633",
+      "sha256": "4886711ab52c5340fb31fdb4c141ecf968382ea6efbca15eb5e688a82e787344",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "apps/www/registry/magicui/flickering-grid.tsx",
+      "target": "apps/www/registry/magicui/flickering-grid.tsx",
+      "originalSha256": "16e5ee59fda4298a8e2210b38ad260b9c278ab8cf4a0817ed410d9e78edbdc3b",
+      "sha256": "5662408ae8001fe11dd6b6a62acfd411d219df1cac1cc11f606d61629731b6b5",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "apps/www/registry/magicui/light-rays.tsx",
+      "target": "apps/www/registry/magicui/light-rays.tsx",
+      "originalSha256": "e0b8d42d19a7b05b80f69bf023dadc24143d6b7b75da113bd158eddbf36d46bf",
+      "sha256": "22de7803ba7a9062272394d984605353084f68d18467a8e221a15701ad1d9504",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "apps/www/registry/magicui/warp-background.tsx",
+      "target": "apps/www/registry/magicui/warp-background.tsx",
+      "originalSha256": "ca2d664c7ca43fcf9d59a20a484be9945a1ffc4a835f8a9e6bbb039c93249a39",
+      "sha256": "f25c4009d731cad3a4265de2c6755ef6b149491b183b9ac83f4411e87a9f71c4",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "apps/www/registry/magicui/meteors.tsx",
+      "target": "apps/www/registry/magicui/meteors.tsx",
+      "originalSha256": "0730d0d6449fb3fb098a5e9edc80d066bdf06ebbb1d1e598b8fb6a10ff4a5ff9",
+      "sha256": "d4d35e69db29850ecb2d123bb244e500d37e1e0b54c83c3e6c5b04c6e0b57a1c",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "apps/www/registry/magicui/line-shadow-text.tsx",
+      "target": "apps/www/registry/magicui/line-shadow-text.tsx",
+      "originalSha256": "5103c5e2c2d30325d8581c1d172837b0040810f7361080208ecba1556bd52afa",
+      "sha256": "d5d50484dd8dd50a253924e7bc9aecc10addef18de2d3b20dc13826dc841c6da",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "apps/www/registry/magicui/interactive-hover-button.tsx",
+      "target": "apps/www/registry/magicui/interactive-hover-button.tsx",
+      "originalSha256": "ab16b3a2efea7fcc84a0eddeb7dad5304b403f89d22e056427fd3f905baaa0de",
+      "sha256": "654d7e75e1d53be85c31268183e84ef748530a54c97258f97021bcf6899c73ad",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "apps/www/registry/magicui/animated-circular-progress-bar.tsx",
+      "target": "apps/www/registry/magicui/animated-circular-progress-bar.tsx",
+      "originalSha256": "c7f974283804607484afba34a5886af027cb58528a1987f392c35a577a77a782",
+      "sha256": "c810a47181bea0cef01b6ccff3c114a1457387f99424ba3eb1527d8a368a2de5",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "apps/www/registry/magicui/file-tree.tsx",
+      "target": "apps/www/registry/magicui/file-tree.tsx",
+      "originalSha256": "19f8c8923a3aba1ef840b8a2c0eca1c7e4772f850140c38a532c0cb2d4d20875",
+      "sha256": "feed94bcd069ea80473ce54f0d3a6a163598457dfc581d1dd98068607c830a34",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "apps/www/registry/magicui/animated-subscribe-button.tsx",
+      "target": "apps/www/registry/magicui/animated-subscribe-button.tsx",
+      "originalSha256": "c441fd29a120f50c8030250a938c6082e7220108a8e3d0e8f8e969a215b90c85",
+      "sha256": "77efddd410699375cd22f98e82e331279d3be3bf596b73da8b0e2b8252fd30a5",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "apps/www/registry/magicui/cool-mode.tsx",
+      "target": "apps/www/registry/magicui/cool-mode.tsx",
+      "originalSha256": "becd2f4a1438403960739d12b6cfc19fe8ebb0e769238f6b0266a202d425a5e2",
+      "sha256": "becd2f4a1438403960739d12b6cfc19fe8ebb0e769238f6b0266a202d425a5e2",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "apps/www/registry/magicui/sparkles-text.tsx",
+      "target": "apps/www/registry/magicui/sparkles-text.tsx",
+      "originalSha256": "bab902a2260bcf17ae0065d13e0a231ddc0ec3a9ab74da164998ed1d4a330697",
+      "sha256": "3de185a470eec0e55c9b67ec54f432d5323500a944e74274e24afa9136d5f4ca",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "apps/www/registry/magicui/retro-grid.tsx",
+      "target": "apps/www/registry/magicui/retro-grid.tsx",
+      "originalSha256": "7434890f7345291453245866ae78f3f8d622a75a4e3b806729ca33c995ef6142",
+      "sha256": "620a5860e26efe8d11802b6d8f9481cb968cf7370d060d02bf9971db1273dbe2",
+      "adaptation": "module alias only"
+    }
+  ]
+}

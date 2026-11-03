@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedThrough": "e1fd9081c59395a5a07041a25d29bbcb77c22ce9",
+  "reviewedThrough": "e19ad5a5a32cf6108d672df3c1b6b3b2c0ea5ccb",
   "timeBasis": "Repository Git committer date, normalized to UTC; first recorded inclusion, not upstream publication or production deployment.",
   "additions": [
     {
@@ -440,6 +440,86 @@
         "libraries--thinking-orbs",
         "libraries--voice-glow",
         "velora--animated-beam"
+      ]
+    },
+    {
+      "commit": "cd48014928c3f98e27b6ae51cd191082a5b4d93a",
+      "at": "2026-11-02T13:57:40.000Z",
+      "summary": "First local inclusion of Velora lift-and-glow file selection with its locked source, runnable preview and reference project.",
+      "files": [
+        "scripts/motion-components/catalog.mjs",
+        "scripts/motion-components/velora.tsx",
+        "scripts/vendor/motion-components/velora/components/file-drop.tsx",
+        "public/motion-prompt/assets/components-catalog.js"
+      ],
+      "refs": [
+        "velora--file-drop"
+      ]
+    },
+    {
+      "commit": "7b6147584997b557b1e49ca93a146cee5e48c0c8",
+      "at": "2026-11-02T15:25:40.000Z",
+      "summary": "First local inclusion of thirteen Magic UI and seven Motion Primitives examples with pinned source implementations, previews and complete reference projects.",
+      "files": [
+        "scripts/motion-components/extra-catalog.mjs",
+        "scripts/motion-components/magicui.tsx",
+        "scripts/motion-components/primitives.tsx",
+        "public/motion-prompt/assets/components-catalog.js"
+      ],
+      "refs": [
+        "magicui--animated-circular-progress-bar",
+        "magicui--animated-subscribe-button",
+        "magicui--cool-mode",
+        "magicui--file-tree",
+        "magicui--flickering-grid",
+        "magicui--glyph-matrix",
+        "magicui--interactive-hover-button",
+        "magicui--light-rays",
+        "magicui--line-shadow-text",
+        "magicui--meteors",
+        "magicui--retro-grid",
+        "magicui--sparkles-text",
+        "magicui--warp-background",
+        "primitives--morphing-popover",
+        "primitives--progressive-blur",
+        "primitives--sliding-number",
+        "primitives--text-morph",
+        "primitives--text-shimmer-wave",
+        "primitives--toolbar-dynamic",
+        "primitives--toolbar-expandable"
+      ]
+    },
+    {
+      "commit": "a5614b47d7456f825c229fa1b709b5f2ea3fdd6f",
+      "at": "2026-11-02T23:27:14.000Z",
+      "summary": "First local inclusion of eighteen Movin input interactions and two Fancy physics examples with pinned source implementations, previews and complete reference projects.",
+      "files": [
+        "scripts/motion-components/daily-catalog.mjs",
+        "scripts/motion-components/movin.tsx",
+        "scripts/motion-components/fancy.tsx",
+        "public/motion-prompt/assets/components-catalog.js"
+      ],
+      "refs": [
+        "fancy--elastic-line",
+        "fancy--screensaver",
+        "movin--angle",
+        "movin--calc",
+        "movin--chips",
+        "movin--code-slots",
+        "movin--combination",
+        "movin--convert",
+        "movin--date-range",
+        "movin--dial-time",
+        "movin--domain",
+        "movin--haiku",
+        "movin--histogram",
+        "movin--match",
+        "movin--natural-date",
+        "movin--query",
+        "movin--redact",
+        "movin--scrub",
+        "movin--strength",
+        "movin--xy-pad"
       ]
     }
   ],
@@ -1590,6 +1670,91 @@
         "velora--magnetic-button",
         "velora--text-reveal"
       ]
+    },
+    {
+      "commit": "cd48014928c3f98e27b6ae51cd191082a5b4d93a",
+      "at": "2026-11-02T13:57:40.000Z",
+      "summary": "The four existing Velora reference projects gain the FileDrop sibling demo, required source and settings in their complete same-pack exports; original addedAt remains unchanged.",
+      "files": [
+        "scripts/motion-components/velora.tsx",
+        "scripts/vendor/motion-components/velora/components/file-drop.tsx",
+        "public/motion-prompt/code/velora--animated-beam.txt",
+        "public/motion-prompt/code/velora--aurora-background.txt",
+        "public/motion-prompt/code/velora--magnetic-button.txt",
+        "public/motion-prompt/code/velora--text-reveal.txt"
+      ],
+      "refs": [
+        "velora--animated-beam",
+        "velora--aurora-background",
+        "velora--magnetic-button",
+        "velora--text-reveal"
+      ]
+    },
+    {
+      "commit": "7b6147584997b557b1e49ca93a146cee5e48c0c8",
+      "at": "2026-11-02T15:25:40.000Z",
+      "summary": "All fifteen prior component reference projects receive per-pack dependency closures and build configuration corrections; complete bundled third-party licenses and Inter OFL are also corrected where required. These are substantive reference-project changes, not an installation command reorder alone.",
+      "files": [
+        "scripts/build-motion-components.mjs",
+        "public/motion-prompt/code/fluid--tabs.txt",
+        "public/motion-prompt/code/libraries--border-beam.txt",
+        "public/motion-prompt/code/velora--file-drop.txt",
+        "public/motion-prompt/components/licenses/third-party.txt"
+      ],
+      "refs": [
+        "fluid--carousel-dots",
+        "fluid--dropdown",
+        "fluid--slider",
+        "fluid--tabs",
+        "fluid--thinking-indicator",
+        "libraries--border-beam",
+        "libraries--liquid-gooey",
+        "libraries--metal-fx",
+        "libraries--thinking-orbs",
+        "libraries--voice-glow",
+        "velora--animated-beam",
+        "velora--aurora-background",
+        "velora--file-drop",
+        "velora--magnetic-button",
+        "velora--text-reveal"
+      ]
+    },
+    {
+      "commit": "a447cc0a008f930c187e01e0514cf9e155fef7dc",
+      "at": "2026-11-02T16:34:37.000Z",
+      "summary": "The three reduced-motion toolbar/blur terminal-state repairs change primitives.tsx and the matching selectors. All seven complete Primitives reference projects contain that same repaired pack implementation; unrelated packs only carry unused shared selectors and are excluded.",
+      "files": [
+        "scripts/motion-components/primitives.tsx",
+        "scripts/motion-components/preview.css",
+        "public/motion-prompt/components/catalog.json",
+        "public/motion-prompt/code/primitives--text-morph.txt",
+        "public/motion-prompt/code/primitives--toolbar-dynamic.txt",
+        "public/motion-prompt/code/primitives--toolbar-expandable.txt",
+        "public/motion-prompt/code/primitives--progressive-blur.txt"
+      ],
+      "refs": [
+        "primitives--morphing-popover",
+        "primitives--progressive-blur",
+        "primitives--sliding-number",
+        "primitives--text-morph",
+        "primitives--text-shimmer-wave",
+        "primitives--toolbar-dynamic",
+        "primitives--toolbar-expandable"
+      ]
+    },
+    {
+      "commit": "e21d2fd2ae074144ffce4f949c58f8c387cce530",
+      "at": "2026-11-03T00:43:57.000Z",
+      "summary": "Domain completion now draws the confirmation SVG stroke as a static final state under reduced motion. The targeted selector changes only movin--domain behavior; its presence in the other shared reference stylesheets does not refresh those items.",
+      "files": [
+        "scripts/motion-components/preview.css",
+        "public/motion-prompt/components/preview.css",
+        "public/motion-prompt/code/movin--domain.txt",
+        "scripts/motion-automation/daily-checks.mjs"
+      ],
+      "refs": [
+        "movin--domain"
+      ]
     }
   ],
   "excludedChanges": [
@@ -1628,6 +1793,30 @@
     {
       "commit": "87df5a36d3a49fcc14ac026a660dcb7483adc2a6",
       "reason": "Automation workflow/proposal infrastructure only; no catalog content change."
+    },
+    {
+      "commit": "cd48014928c3f98e27b6ae51cd191082a5b4d93a",
+      "reason": "Existing Fluid and Libraries exports only inherit an unused file-drop setting and file-drop-only CSS. Those items receive no update record; same-pack Velora source changes are recorded separately."
+    },
+    {
+      "commit": "9a521768fb9de84a75b1e081dcf48b7799409548",
+      "reason": "Production preview/font CSP correction and deployment safety checks only; no item content change."
+    },
+    {
+      "commit": "7b6147584997b557b1e49ca93a146cee5e48c0c8",
+      "reason": "Shared preview animation pause/resume scheduling is resource management, not an item content update. The separate substantive reference dependency/configuration/license corrections update only the fifteen prior component projects."
+    },
+    {
+      "commit": "a447cc0a008f930c187e01e0514cf9e155fef7dc",
+      "reason": "Shared copy activation and automation checks do not refresh any item. Outside Primitives, generated reference files only inherit unused Primitives-specific CSS selectors; those unrelated packs are excluded."
+    },
+    {
+      "commit": "a5614b47d7456f825c229fa1b709b5f2ea3fdd6f",
+      "reason": "The thirty-five prior component exports only gain unused Movin/Fancy aliases and unrelated namespaced CSS. Their item implementations, dependency closures and prompts are unchanged; only the twenty new refs receive addition records."
+    },
+    {
+      "commit": "e21d2fd2ae074144ffce4f949c58f8c387cce530",
+      "reason": "The other fifty-four component reference exports only carry the unused domain-specific shared CSS rule. Browser check/screenshot changes are validation infrastructure; only movin--domain receives a substantive update record."
     }
   ]
 }

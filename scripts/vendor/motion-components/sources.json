@@ -10,5 +10,21 @@
   "libraries": {
     "repo": "Jakubantalik/Libraries.dev",
     "ref": "bad63221ebafa08d830586aa1721ecbd4ea02fcb"
+  },
+  "magicui": {
+    "repo": "magicuidesign/magicui",
+    "ref": "cb679056c9a8dd92598fee0299ba1af14ec1482f"
+  },
+  "primitives": {
+    "repo": "ibelick/motion-primitives",
+    "ref": "120f64f6ca60348e251f929e9c81f11ccbe45eda"
+  },
+  "movin": {
+    "repo": "raza-ahmed/movin-components",
+    "ref": "1f39ba4f4debacdbede03d66897f5b11fe241ce9"
+  },
+  "fancy": {
+    "repo": "danielpetho/fancy",
+    "ref": "f9f62c61207b2dd3210476dd98af3c9a5be24094"
   }
 }

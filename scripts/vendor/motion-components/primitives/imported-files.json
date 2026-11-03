@@ -1,0 +1,76 @@
+{
+  "repo": "ibelick/motion-primitives",
+  "ref": "120f64f6ca60348e251f929e9c81f11ccbe45eda",
+  "files": [
+    {
+      "source": "LICENCE.md",
+      "target": "LICENSE",
+      "originalSha256": "f668f5ef3635eb906f10b1eea9a32e449eb6e1a183ab6879ef6d56c0980dd2f3",
+      "sha256": "f668f5ef3635eb906f10b1eea9a32e449eb6e1a183ab6879ef6d56c0980dd2f3",
+      "adaptation": "unchanged"
+    },
+    {
+      "source": "lib/utils.ts",
+      "target": "lib/utils.ts",
+      "originalSha256": "9304a861c8673bee09e0f12de31773abbde503b02e59dfd74763ddec2e37cf05",
+      "sha256": "00708463d307471ed1a3ac36642e9c00a766730d7be61e2351f283a580017ea6",
+      "adaptation": "retain only upstream cn function; omit website/server helpers"
+    },
+    {
+      "source": "hooks/useClickOutside.tsx",
+      "target": "hooks/useClickOutside.tsx",
+      "originalSha256": "a239b751802f4a67e13d962bdf18118f7b24c7806a3f2ab3c41eca199d624445",
+      "sha256": "a239b751802f4a67e13d962bdf18118f7b24c7806a3f2ab3c41eca199d624445",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/core/text-morph.tsx",
+      "target": "components/core/text-morph.tsx",
+      "originalSha256": "e3839272d22e1b041378263019d0716a29a8b99656b64eb385b66402698c9294",
+      "sha256": "3a455a325d8bf51101f33feef7d2abda7edb9bb8802e8e1cbe8fd1e8913a1391",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/core/sliding-number.tsx",
+      "target": "components/core/sliding-number.tsx",
+      "originalSha256": "cc30412f3ee6d925457e8559b7cda36faf3330e29da1e832b7a3e3bd087a6290",
+      "sha256": "cc30412f3ee6d925457e8559b7cda36faf3330e29da1e832b7a3e3bd087a6290",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/core/toolbar-dynamic.tsx",
+      "target": "components/core/toolbar-dynamic.tsx",
+      "originalSha256": "96ddeb748b166d7d14906800239ba1cc03ec452f007405677e5626814ae20046",
+      "sha256": "0cf23c1f1d71888afd8610650efa10dab61c697484c0f40de680a88ed6413b37",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/core/toolbar-expandable.tsx",
+      "target": "components/core/toolbar-expandable.tsx",
+      "originalSha256": "00dafdb8ab9c667a8460b693ac7dfdab4f04057251cd374a5887aecfc103d5e1",
+      "sha256": "af8eec8418117606e23f7726601b5e34d3409b19270eb63964c5af0135c9274b",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/core/morphing-popover.tsx",
+      "target": "components/core/morphing-popover.tsx",
+      "originalSha256": "72811cafa2d38d548919e2742325a5360dbd698ca19baf5d1af4c3417e8c425c",
+      "sha256": "3d102a9dd1c390b0879d259325925bd0d9657df23aa9006e897e09d2fe8c3a61",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/core/progressive-blur.tsx",
+      "target": "components/core/progressive-blur.tsx",
+      "originalSha256": "28271af357f7f52bf69e6f13f3b0ac33042204e8338427881c28456419b936cd",
+      "sha256": "c22b9472cc98ba27f948da4c017f7cb34b972467a873d34e5ca89a7646f256c2",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/core/text-shimmer-wave.tsx",
+      "target": "components/core/text-shimmer-wave.tsx",
+      "originalSha256": "d2b8c2e8a5bd24ce75ded6ea559d7f660ce947e75ea9cf2be092e07f19ccb78f",
+      "sha256": "2f4fe69550f17454afa39f9a5ed77f2dd970fa66cfda728dbe86bc7a54fe24c6",
+      "adaptation": "module alias only"
+    }
+  ]
+}

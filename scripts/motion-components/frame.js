@@ -5,12 +5,44 @@
   document.documentElement.dataset.interactive=String(interactive);
   var reduced=matchMedia('(prefers-reduced-motion: reduce)');
   var parentReduced=false;
-  function staticMode(){document.documentElement.dataset.static=String(reduced.matches||parentReduced)}
+  var heldAnimations=new Set();
+  function shouldHold(){return document.documentElement.classList.contains('paused')||reduced.matches||parentReduced}
+  function syncAnimations(){
+    var hold=shouldHold();
+    if(hold){
+      document.getAnimations().forEach(function(a){if(a.playState==='running'){heldAnimations.add(a);a.pause()}});
+    }else{
+      heldAnimations.forEach(function(a){if(a.playState==='paused')a.play()});
+      heldAnimations.clear();
+    }
+  }
+  // Native animations may be created after the child-list observer has run.
+  // Keep that creation boundary in the same paused clock, within this iframe.
+  var nativeAnimate=Element.prototype.animate;
+  if(nativeAnimate)Element.prototype.animate=function(){
+    var animation=nativeAnimate.apply(this,arguments);
+    if(shouldHold()&&animation.playState==='running'){heldAnimations.add(animation);animation.pause()}
+    return animation;
+  };
+  // Motion's transform driver can also create an idle Animation and start it
+  // by assigning startTime, or call play after element.animate has returned.
+  if(window.Animation){
+    var animationPrototype=Animation.prototype,nativePlay=animationPrototype.play;
+    animationPrototype.play=function(){
+      var result=nativePlay.apply(this,arguments);
+      if(shouldHold()&&this.playState==='running'){heldAnimations.add(this);this.pause()}
+      return result;
+    };
+    var startTime=Object.getOwnPropertyDescriptor(animationPrototype,'startTime');
+    if(startTime&&startTime.set&&startTime.configurable)Object.defineProperty(animationPrototype,'startTime',{
+      configurable:true,enumerable:startTime.enumerable,get:startTime.get,
+      set:function(value){startTime.set.call(this,value);if(shouldHold()&&this.playState==='running'){heldAnimations.add(this);this.pause()}}
+    });
+  }
+  function staticMode(){document.documentElement.dataset.static=String(reduced.matches||parentReduced);syncAnimations()}
   staticMode();reduced.addEventListener('change',staticMode);
   window.addEventListener('message',function(e){if(e.source===parent&&e.data&&e.data.type==='mp-lucian-play'){parentReduced=!!e.data.reducedMotion;staticMode()}});
-  new MutationObserver(function(){
-    if(document.documentElement.classList.contains('paused')||reduced.matches||parentReduced)document.getAnimations().forEach(function(a){if(a.playState==='running')a.pause()});
-  }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});
+  new MutationObserver(syncAnimations).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});
   document.addEventListener('click',function(e){var a=e.target.closest('a');if(a)e.preventDefault()});
   document.addEventListener('submit',function(e){e.preventDefault()});
   window.addEventListener('error',function(){document.documentElement.dataset.previewStatus='failed'});
