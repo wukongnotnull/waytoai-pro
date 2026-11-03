@@ -177,7 +177,7 @@
   document.addEventListener('visibilitychange', syncPreviews);
 
   // ------------------------------------------------------------------ gallery
-  var grid = $('#grid');
+  var grid = $('#grid'), allList;
   var popularity = { scores: {}, status: 'popularEmpty', checkedAt: 0, expiresAt: 0, pending: null, timer: 0 };
   function expirePopularity() {
     if (!popularity.expiresAt || Date.now() < popularity.expiresAt) return false;
@@ -187,15 +187,12 @@
   }
   function applySort() {
     expirePopularity();
-    var ranks = {};
-    CAT.groups.forEach(function (group, i) { ranks[group.pack] = i; });
     tiles.sort(function (a, b) {
-      return ranks[a.el.group] - ranks[b.el.group] || SORT.compare(a.el, b.el, state.sort, state.seed, popularity.scores);
+      return SORT.compare(a.el, b.el, state.sort, state.seed, popularity.scores);
     });
-    CAT.groups.forEach(function (group) {
-      var list = $('#tiles-' + group.pack), next = list.firstElementChild;
-      tiles.forEach(function (tl) {
-        if (tl.el.group !== group.pack) return;
+    function place(list, entries) {
+      var next = list.firstElementChild;
+      entries.forEach(function (tl) {
         if (tl.box !== next) {
           // moveBefore preserves live iframe state in supporting browsers.
           if (list.moveBefore) list.moveBefore(tl.box, next);
@@ -203,6 +200,12 @@
         }
         next = tl.box.nextElementSibling;
       });
+    }
+    var all = !state.path.length;
+    allList.hidden = !all;
+    if (all) place(allList, tiles);
+    else CAT.groups.forEach(function (group) {
+      place($('#tiles-' + group.pack), tiles.filter(function (tl) { return tl.el.group === group.pack; }));
     });
     order = tiles.map(function (tl) { return tl.el.id; });
     $('#sort').value = state.sort;
@@ -246,6 +249,8 @@
     if (window.MP_DOM) tiles.forEach(function (tl) { if (tl.el.renderer === 'dom') window.MP_DOM.clear(tl.stage); });
     tiles = [];
     grid.textContent = '';
+    allList = h('div', { class: 'tiles tiles-all', id: 'tiles-all', role: 'list', 'aria-labelledby': 'gallery-h' });
+    grid.appendChild(allList);
     CAT.groups.forEach(function (p) {
       var list = h('div', { class: 'tiles', id: 'tiles-' + p.pack, role: 'list', 'aria-labelledby': 'pack-' + p.pack });
       galleryElements.forEach(function (el) {
@@ -294,7 +299,7 @@
       tl.box.hidden = !ok;
       if (ok) shown.push(tl.el.id);
     });
-    $$('.pack', grid).forEach(function (sec) { sec.hidden = !$('.tile-box:not([hidden])', sec); });
+    $$('.pack', grid).forEach(function (sec) { sec.hidden = !state.path.length || !$('.tile-box:not([hidden])', sec); });
     $('#empty').hidden = shown.length > 0;
     syncPreviews();
     $('#count').textContent = shown.length === CAT.count ? t('count', { n: CAT.count }) : t('countOf', { n: shown.length, total: CAT.count });
