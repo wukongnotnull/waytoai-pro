@@ -1,0 +1,103 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+ ❯ src/components/spotlight-stories/frame.test.js (2 tests | 2 failed) 57ms
+     × keeps an accessible static composition, four captions and escaped localized copy inside one shell 55ms
+     × gives all four acts one twelve-second clock with closed opacity windows and no overlapping held captions 1ms
+ ❯ src/components/spotlight-stories/integration.test.js (7 tests | 3 failed) 390ms
+     × keeps the original three pilots inside the complete thirteen-story catalog and preserves navigation 37ms
+     × keeps the original three pilots inside the complete thirteen-story catalog and preserves navigation 28ms
+     × keeps the original three pilots inside the complete thirteen-story catalog and preserves navigation 23ms
+ ❯ src/components/spotlight-stories/ratio.test.js (6 tests | 3 failed) 468ms
+     × contains all thirteen narratives without allowing their intrinsic height to resize the frame 51ms
+     × contains all thirteen narratives without allowing their intrinsic height to resize the frame 33ms
+     × contains all thirteen narratives without allowing their intrinsic height to resize the frame 29ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/spotlight-stories/frame.test.js > extended story shell and synchronized sequence > keeps an accessible static composition, four captions and escaped localized copy inside one shell
+AssertionError: expected undefined to be 'A "story" <demo>' // Object.is equality
+
+- Expected:
+"A \"story\" <demo>"
+
++ Received:
+undefined
+
+ ❯ src/components/spotlight-stories/frame.test.js:11:47
+      9|     const document = new JSDOM(renderStoryFrame('example', copy, '<svg…
+     10|     const story = document.querySelector('#story-example')
+     11|     expect(story?.getAttribute('aria-label')).toBe(copy.label)
+       |                                               ^
+     12|     expect(story?.dataset.spotlightStory).toBe('example')
+     13|     expect(story?.getAttribute('role')).toBe('img')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/components/spotlight-stories/frame.test.js > extended story shell and synchronized sequence > gives all four acts one twelve-second clock with closed opacity windows and no overlapping held captions
+AssertionError: expected +0 to be 12000 // Object.is equality
+
+- Expected
++ Received
+
+- 12000
++ 0
+
+ ❯ src/components/spotlight-stories/frame.test.js:22:27
+     20|   it('gives all four acts one twelve-second clock with closed opacity …
+     21|     const plot = storySequence([show('result', .7)])
+     22|     expect(plot.duration).toBe(12000)
+       |                           ^
+     23|     expect(plot.tracks.map(t => t.part)).toEqual(['result', 'caption-1…
+     24|     for (const track of plot.tracks) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/components/spotlight-stories/integration.test.js > homepage story pilots in zh-CN > keeps the original three pilots inside the complete thirteen-story catalog and preserves navigation
+ FAIL  src/components/spotlight-stories/integration.test.js > homepage story pilots in zh-TW > keeps the original three pilots inside the complete thirteen-story catalog and preserves navigation
+ FAIL  src/components/spotlight-stories/integration.test.js > homepage story pilots in en > keeps the original three pilots inside the complete thirteen-story catalog and preserves navigation
+AssertionError: expected <div …(5)>…(3)</div>
+…(2) to have a length of 13 but got 3
+
+- Expected
++ Received
+
+- 13
++ 3
+
+ ❯ src/components/spotlight-stories/integration.test.js:26:73
+     24|     it('keeps the original three pilots inside the complete thirteen-s…
+     25|       const document = new JSDOM(buildHomeHtml(locale)).window.document
+     26|       expect(document.querySelectorAll('#work [data-spotlight-story]')…
+       |                                                                         ^
+     27|       expect(document.querySelectorAll('#work .chronobee-spotlight')).…
+     28|       for (const [path, id] of Object.entries(pilots)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/components/spotlight-stories/ratio.test.js > zh-CN work illustration frames > contains all thirteen narratives without allowing their intrinsic height to resize the frame
+ FAIL  src/components/spotlight-stories/ratio.test.js > zh-TW work illustration frames > contains all thirteen narratives without allowing their intrinsic height to resize the frame
+ FAIL  src/components/spotlight-stories/ratio.test.js > en work illustration frames > contains all thirteen narratives without allowing their intrinsic height to resize the frame
+AssertionError: expected 3 to be 13 // Object.is equality
+
+- Expected
++ Received
+
+- 13
++ 3
+
+ ❯ src/components/spotlight-stories/ratio.test.js:28:30
+     26|       const { window } = new JSDOM(`<style>${styles}</style>${buildHom…
+     27|       const stories = [...window.document.querySelectorAll('[data-spot…
+     28|       expect(stories.length).toBe(13)
+       |                              ^
+     29|       for (const story of stories) {
+     30|         const style = window.getComputedStyle(story)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  8 failed | 7 passed (15)
+   Start at  19:39:22
+   Duration  1.47s (transform 199ms, setup 0ms, import 2.40s, tests 916ms, environment 0ms)

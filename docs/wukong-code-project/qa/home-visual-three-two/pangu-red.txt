@@ -1,0 +1,62 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+ ❯ src/components/spotlight-stories/pangu.test.js (16 tests | 3 failed) 261ms
+     × uses the landscape frame for the scene and an internal 36px caption row 5ms
+     × uses the extra three-to-two height for larger rules, source passages and limits 1ms
+     × keeps the internal caption footer compact after the shared homepage styles load 81ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/spotlight-stories/pangu.test.js > Pangu story > uses the landscape frame for the scene and an internal 36px caption row
+AssertionError: expected ' position: relative; display: grid; g…' to match /grid-template-rows:\s*minmax\(0,\s*1f…/
+
+- Expected:
+/grid-template-rows:\s*minmax\(0,\s*1fr\)\s+36px/
+
++ Received:
+" position: relative; display: grid; grid-template-rows: minmax(0, 1fr) 32px; height: 100%; min-width: 0; min-height: 0; "
+
+ ❯ src/components/spotlight-stories/pangu.test.js:172:41
+    170|     expect(declaration('presentation')).toMatch(/height:\s*100%/)
+    171|     expect(declaration('presentation')).toMatch(/display:\s*grid/)
+    172|     expect(declaration('presentation')).toMatch(/grid-template-rows:\s…
+       |                                         ^
+    173|     expect(declaration('scene')).toMatch(/min-height:\s*0/)
+    174|     expect(css).not.toMatch(/(?:min-)?height:\s*(?:390|410|420)px|aspe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/components/spotlight-stories/pangu.test.js > Pangu story > uses the extra three-to-two height for larger rules, source passages and limits
+AssertionError: expected 13 to be greater than or equal to 14
+ ❯ src/components/spotlight-stories/pangu.test.js:184:45
+    182|     const declaration = selector => css.match(new RegExp(`${selector}\…
+    183|     const minimum = selector => Number(declaration(selector).match(/fo…
+    184|     expect(minimum('\\.story-pangu__rule')).toBeGreaterThanOrEqual(14)
+       |                                             ^
+    185|     expect(minimum('\\.story-pangu__paper strong')).toBeGreaterThanOrE…
+    186|     for (const part of ['passage', 'extract', 'framework', 'boundary']…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/components/spotlight-stories/pangu.test.js > Pangu story > keeps the internal caption footer compact after the shared homepage styles load
+AssertionError: expected '32px' to be '36px' // Object.is equality
+
+Expected: "36px"
+Received: "32px"
+
+ ❯ src/components/spotlight-stories/pangu.test.js:198:27
+    196|     const footer = window.getComputedStyle(window.document.querySelect…
+    197|     expect(footer.minHeight, 'shared captions cannot restore the old 3…
+    198|     expect(footer.height).toBe('36px')
+       |                           ^
+    199|     expect(footer.marginTop).toBe('0px')
+    200|     expect(footer.paddingTop).toBe('0px')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 13 passed (16)
+   Start at  19:23:15
+   Duration  1.18s (transform 31ms, setup 0ms, import 767ms, tests 261ms, environment 0ms)

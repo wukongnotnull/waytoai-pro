@@ -1,0 +1,33 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+ ❯ src/components/spotlight-stories/ratio.test.js (6 tests | 3 failed) 682ms
+     × gives all thirteen illustrations a border-box 3:2 frame without a competing minimum height 187ms
+     × gives all thirteen illustrations a border-box 3:2 frame without a competing minimum height 64ms
+     × gives all thirteen illustrations a border-box 3:2 frame without a competing minimum height 189ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/spotlight-stories/ratio.test.js > zh-CN work illustration frames > gives all thirteen illustrations a border-box 3:2 frame without a competing minimum height
+ FAIL  src/components/spotlight-stories/ratio.test.js > zh-TW work illustration frames > gives all thirteen illustrations a border-box 3:2 frame without a competing minimum height
+ FAIL  src/components/spotlight-stories/ratio.test.js > en work illustration frames > gives all thirteen illustrations a border-box 3:2 frame without a competing minimum height
+AssertionError: features: expected '16 / 9' to be '3 / 2' // Object.is equality
+
+Expected: "3 / 2"
+Received: "16 / 9"
+
+ ❯ src/components/spotlight-stories/ratio.test.js:18:66
+     16|       for (const frame of frames) {
+     17|         const style = window.getComputedStyle(frame)
+     18|         expect(style.aspectRatio, frame.dataset.spotlightVisual).toBe(…
+       |                                                                  ^
+     19|         expect(style.boxSizing).toBe('border-box')
+     20|         expect(parseFloat(style.minHeight)).toBe(0)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  19:21:49
+   Duration  1.81s (transform 93ms, setup 0ms, import 918ms, tests 682ms, environment 0ms)

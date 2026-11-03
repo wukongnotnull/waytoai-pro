@@ -1,0 +1,232 @@
+{
+  "after": {
+    "frames": [
+      {
+        "error": 0.0009765625,
+        "height": 55.6953125,
+        "overflow": [
+          false,
+          true
+        ],
+        "width": 99.015625
+      },
+      {
+        "error": 0.00732421875,
+        "height": 306.65625,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 0.00732421875,
+        "height": 306.65625,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 0.00732421875,
+        "height": 306.65625,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 0.00732421875,
+        "height": 306.65625,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 0.00732421875,
+        "height": 306.65625,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 0.00732421875,
+        "height": 306.65625,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 0.00732421875,
+        "height": 306.65625,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 0.00732421875,
+        "height": 306.65625,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 0.00732421875,
+        "height": 306.65625,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 0.00732421875,
+        "height": 306.65625,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 0.00732421875,
+        "height": 306.65625,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      }
+    ],
+    "mainWidth": 1328,
+    "pageWidth": 1629,
+    "viewport": 1440
+  },
+  "before": {
+    "frames": [
+      {
+        "error": 177.4912109375,
+        "height": 233.1875,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 99.015625
+      },
+      {
+        "error": 130.66357421875,
+        "height": 176,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 130.66357421875,
+        "height": 176,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 130.66357421875,
+        "height": 176,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 128.14013671875,
+        "height": 178.5234375,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 130.66357421875,
+        "height": 176,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 130.66357421875,
+        "height": 176,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 130.66357421875,
+        "height": 176,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 130.66357421875,
+        "height": 176,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 128.27294921875,
+        "height": 178.390625,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 129.66357421875,
+        "height": 177,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      },
+      {
+        "error": 130.66357421875,
+        "height": 176,
+        "overflow": [
+          false,
+          false
+        ],
+        "width": 545.1796875
+      }
+    ],
+    "mainWidth": 1328,
+    "pageWidth": 1629,
+    "viewport": 1440
+  }
+}

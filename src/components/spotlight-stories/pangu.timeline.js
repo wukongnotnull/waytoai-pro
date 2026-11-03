@@ -1,0 +1,125 @@
+// One linear 12-second clock. The paper bridges the turn while the result archives.
+const appear = (part, from) => ({
+  part,
+  keyframes: [
+    { offset: 0, opacity: 0, transform: 'translateY(10px)' },
+    { offset: from, opacity: 0, transform: 'translateY(10px)' },
+    { offset: from + 0.025, opacity: 1, transform: 'translateY(0px)' },
+    { offset: 0.925, opacity: 1, transform: 'translateY(0px)' },
+    { offset: 0.985, opacity: 0, transform: 'translateY(16px)' },
+    { offset: 1, opacity: 0, transform: 'translateY(10px)' },
+  ],
+})
+const caption = (number, from, to) => ({
+  part: `caption-${number}`,
+  keyframes: [
+    { offset: 0, opacity: 0 },
+    { offset: from, opacity: 0 },
+    { offset: from + 0.015, opacity: 1 },
+    { offset: to - 0.015, opacity: 1 },
+    { offset: to, opacity: 0 },
+    { offset: 1, opacity: 0 },
+  ],
+})
+const read = (part, from) => ({
+  part,
+  keyframes: [
+    { offset: 0, opacity: 0, transform: 'scaleX(.94)' },
+    { offset: from, opacity: 0, transform: 'scaleX(.94)' },
+    { offset: from + 0.02, opacity: 1, transform: 'scaleX(1)' },
+    { offset: from + 0.055, opacity: 1, transform: 'scaleX(1)' },
+    { offset: from + 0.075, opacity: 0, transform: 'scaleX(1)' },
+    { offset: 1, opacity: 0, transform: 'scaleX(.94)' },
+  ],
+})
+
+export const panguTimeline = {
+  duration: 12000,
+  tracks: [
+    {
+      part: 'material',
+      keyframes: [
+        { offset: 0, opacity: 1, transform: 'translate(0px, 0px) rotate(-5deg) scale(1)' },
+        { offset: 0.16, opacity: 1, transform: 'translate(0px, 0px) rotate(-5deg) scale(1.035)' },
+        { offset: 0.27, opacity: 0.24, transform: 'translate(-12px, -28px) rotate(-9deg) scale(.82)' },
+        { offset: 0.925, opacity: 0.24, transform: 'translate(-12px, -28px) rotate(-9deg) scale(.82)' },
+        { offset: 0.95, opacity: 0.4, transform: 'translate(-9px, -21px) rotate(-8deg) scale(.86)' },
+        { offset: 0.98, opacity: 0.8, transform: 'translate(-3px, -7px) rotate(-6deg) scale(.96)' },
+        { offset: 1, opacity: 1, transform: 'translate(0px, 0px) rotate(-5deg) scale(1)' },
+      ],
+    },
+    read('reading', 0.035),
+    read('reading-route', 0.105),
+    ...[1, 2].map((number, index) => ({
+      part: `extract-${number}`,
+      keyframes: [
+        { offset: 0, opacity: 0, transform: 'translate(-12px, -15px) rotate(-5deg)' },
+        { offset: 0.165 + index * 0.035, opacity: 0, transform: 'translate(-12px, -15px) rotate(-5deg)' },
+        { offset: 0.195 + index * 0.035, opacity: 1, transform: 'translate(0px, 0px) rotate(0deg)' },
+        { offset: 0.265, opacity: 1, transform: 'translate(0px, 0px) rotate(0deg)' },
+        { offset: 0.28, opacity: 0, transform: 'translate(0px, 6px) rotate(0deg)' },
+        { offset: 1, opacity: 0, transform: 'translate(-12px, -15px) rotate(-5deg)' },
+      ],
+    })),
+    {
+      part: 'model',
+      keyframes: [
+        { offset: 0, opacity: 0, transform: 'translateY(20px) rotate(3deg) scale(.94)' },
+        { offset: 0.16, opacity: 0, transform: 'translateY(20px) rotate(3deg) scale(.94)' },
+        { offset: 0.205, opacity: 1, transform: 'translateY(0px) rotate(-2deg) scale(1)' },
+        { offset: 0.535, opacity: 1, transform: 'translateY(0px) rotate(-2deg) scale(1)' },
+        { offset: 0.565, opacity: 1, transform: 'translateY(-5px) rotate(0deg) scale(1.035)' },
+        { offset: 0.61, opacity: 1, transform: 'translateY(0px) rotate(-2deg) scale(1)' },
+        { offset: 0.925, opacity: 1, transform: 'translateY(0px) rotate(-2deg) scale(1)' },
+        { offset: 0.95, opacity: 0.8, transform: 'translate(8px, 5px) rotate(-1deg) scale(.985)' },
+        { offset: 0.985, opacity: 0, transform: 'translate(26px, 18px) rotate(1deg) scale(.94)' },
+        { offset: 1, opacity: 0, transform: 'translateY(20px) rotate(3deg) scale(.94)' },
+      ],
+    },
+    appear('rule', 0.285),
+    appear('boundary', 0.285),
+    appear('question', 0.35),
+    appear('map', 0.39),
+    appear('blocked', 0.445),
+    {
+      part: 'route-old',
+      keyframes: [
+        { offset: 0, opacity: 0 },
+        { offset: 0.415, opacity: 0 },
+        { offset: 0.44, opacity: 1 },
+        { offset: 0.54, opacity: 1 },
+        { offset: 0.595, opacity: 0.28 },
+        { offset: 0.925, opacity: 0.28 },
+        { offset: 0.985, opacity: 0 },
+        { offset: 1, opacity: 0 },
+      ],
+    },
+    appear('rule-focus', 0.54),
+    appear('invoke', 0.54),
+    appear('route-new-1', 0.6),
+    appear('route-new-2', 0.64),
+    appear('route-new-3', 0.685),
+    {
+      part: 'traveler',
+      easing: 'linear',
+      keyframes: [
+        { offset: 0, opacity: 0, transform: 'translate(0px, 0px)' },
+        { offset: 0.42, opacity: 0, transform: 'translate(0px, 0px)' },
+        { offset: 0.44, opacity: 1, transform: 'translate(0px, 0px)' },
+        { offset: 0.515, opacity: 1, transform: 'translate(118px, -12px)' },
+        { offset: 0.61, opacity: 1, transform: 'translate(118px, -12px)' },
+        { offset: 0.655, opacity: 1, transform: 'translate(66px, 48px)' },
+        { offset: 0.705, opacity: 1, transform: 'translate(225px, 29px)' },
+        { offset: 0.75, opacity: 1, transform: 'translate(305px, -32px)' },
+        { offset: 0.925, opacity: 1, transform: 'translate(305px, -32px)' },
+        { offset: 0.985, opacity: 0, transform: 'translate(305px, -26px)' },
+        { offset: 1, opacity: 0, transform: 'translate(0px, 0px)' },
+      ],
+    },
+    appear('reached', 0.725),
+    caption(1, 0.015, 0.245),
+    caption(2, 0.255, 0.385),
+    caption(3, 0.40, 0.555),
+    caption(4, 0.57, 0.975),
+  ],
+}

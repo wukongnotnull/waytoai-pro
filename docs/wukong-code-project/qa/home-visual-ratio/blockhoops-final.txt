@@ -1,0 +1,161 @@
+
+> waytoai-pro@1.0.0 test:blockhoops
+> node --test scripts/blockhoops-tests/*.node.mjs
+
+(node:62281) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro/src/site/blockhoops/experience.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ games finish and wins are recorded, then the game restarts (1.140334ms)
+✔ possession ownership never conflicts (0.800333ms)
+✔ both teams score, always through the basket they attack (0.191042ms)
+✔ shot value matches the release spot relative to the scored basket arc (0.200291ms)
+✔ score only moves through score events, once per basket (0.377709ms)
+✔ conceding team inbounds from behind the baseline of the basket scored on (0.412375ms)
+✔ out-of-bounds goes to the other team near the exit and never behind a backboard (0.125625ms)
+✔ steals and defensive rebounds start a transition toward the other basket (21.727666ms)
+✔ defense protects the basket it defends when shots go up (0.7425ms)
+✔ both hoops see rim, backboard and net interactions (0.183542ms)
+✔ players avoid clustering under either basket (0.387791ms)
+✔ no half-court check-ball or clearing logic remains (9.388083ms)
+✔ a new sim can resume a saved win record (0.263125ms)
+✔ passes reach a teammate other than the passer, and inbounds are caught in bounds (0.562875ms)
+(node:62282) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro/src/site/blockhoops/sim/ai.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ defensive assignments are unique and pick the closest overall matching (1.827459ms)
+✔ off-ball spots are unique, never reuse the handler spot, and stay away from the rim (1.344666ms)
+✔ transition lanes give each runner a distinct lane, wide on both sides plus a trailer (0.173208ms)
+✔ man defense sits between the man and the basket being defended (0.118375ms)
+✔ retreat spots are deep on the defended side and distinct per slot (0.094916ms)
+(node:62283) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro/src/site/blockhoops/sim/boxscore.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ tallyEvent counts attempts, makes, deep shots, rebounds, steals and live passes (1.760833ms)
+✔ tallyEvent never mutates the box it is given (0.10175ms)
+✔ boxRows formats the five rows and marks the leader of each (1.934125ms)
+✔ boxRows handles a team with no attempts (0.17775ms)
+✔ the sim keeps a per-game box that matches its own events and resets on restart (295.194458ms)
+(node:62284) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro/src/site/blockhoops/sim/sim.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ rules game: custom win score ends the game there (1.05625ms)
+✔ rules game: a ball through the wrong rim is worth the inside value (0.865625ms)
+✔ sim uses rule point values from the release spot (140.80725ms)
+✔ autoRestart off keeps the final on screen (73.459458ms)
+✔ restartSim applies new rules to the next game and keeps the record (68.835875ms)
+✔ setTuning updates one team live and sanitizes input (0.199209ms)
+✔ accuracy slider changes field goal percentage (287.650709ms)
+✔ defense slider changes how often a team forces steals (286.455417ms)
+✔ passing slider changes how often a team passes (331.478333ms)
+✔ shooting slider changes how quickly a team shoots (225.062709ms)
+✔ rules set mid-game wait for the next game, but auto restart applies now (48.477583ms)
+(node:62285) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro/src/site/blockhoops/audio/cues.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a swish plays the swish and a cheer; a rim-in plays the net sound instead (1.802917ms)
+✔ game events map to whistle, squeak and buzzer (0.099959ms)
+✔ physics contacts become rim, board and bounce cues (0.117583ms)
+✔ repeated contacts of one kind are rate limited per hoop (0.120375ms)
+✔ dribble bounces play at most one dribble per frame, quieter than a loose bounce (0.099208ms)
+✔ planCues is pure (0.106083ms)
+(node:62286) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro/src/site/blockhoops/env/presets.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ three times of day and three weathers (1.699167ms)
+✔ every combination yields a complete, valid environment (5.799ms)
+✔ night is darker than dusk, dusk darker than day; lamps and windows do the opposite (2.3835ms)
+✔ heavier weather means more rain, a wetter court, dimmer sun, closer fog and greyer sky (0.299ms)
+✔ the default environment is today's look: dusk and clear (0.423792ms)
+✔ unknown values fall back to dusk and clear (0.323875ms)
+(node:62287) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro/src/site/blockhoops/sim/geometry.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ hoops sit at opposite ends, 1.575 m in from each baseline (0.977458ms)
+✔ local frame points u toward center court for both hoops and round-trips (0.178833ms)
+✔ shot value is 2 beyond the 6 m arc and 1 inside, per basket (0.107ms)
+✔ in-bounds check uses court lines (0.08725ms)
+✔ sideline exit gives a sideline inbound spot just outside the line (3.413166ms)
+✔ baseline exit never produces a spot behind the backboard (0.153875ms)
+✔ baseline inbound spot is behind the requested basket, off to the side (0.114625ms)
+(node:62288) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro/src/site/blockhoops/experience.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Chinese and English dictionaries cover exactly the same keys, all non-empty (2.154542ms)
+✔ placeholders match between languages (0.278083ms)
+✔ translate fills placeholders and falls back to English, then to the key (0.147041ms)
+✔ resolveLang honours an explicit choice and otherwise follows the browser (0.120041ms)
+✔ every matchup, box-score row, game state and banner has text in both languages (0.282625ms)
+✔ every data-i18n key used in index.html exists (0.189833ms)
+✔ language preference defaults to auto and is validated (0.271708ms)
+(node:62289) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro/src/site/blockhoops/sim/physics.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ stepBall does not mutate its input (1.136375ms)
+✔ a ball dropped through the centre of each rim counts once for that hoop only (12.067791ms)
+✔ a ball moving up through the rim is not a basket (0.256375ms)
+✔ rim collisions work at both hoops (8.607458ms)
+✔ backboards reflect the ball back toward the court at both ends (4.075541ms)
+✔ floor bounce keeps the ball above the floor and loses energy (7.831125ms)
+✔ solveLaunch lands the ball on the target after the flight time (0.164375ms)
+(node:62290) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro/src/site/blockhoops/ui/preferences.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ defaults: 1x, auto camera, minimap, shadows and effects on, no rotation, sound off (2.524792ms)
+✔ stored prefs are validated field by field (0.341ms)
+✔ garbage input falls back to defaults (0.142ms)
+✔ sound prefs: boolean switch and volume clamped to 0..1 (0.127583ms)
+(node:62291) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro/src/site/blockhoops/sim/presets.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ every matchup has a unique id and valid tuning for both teams (text lives in i18n) (2.087ms)
+✔ matchupTuning returns fresh copies for both teams (0.79975ms)
+✔ findMatchup recognises the active preset, including swapped sides (0.218166ms)
+✔ swapTuning exchanges the two teams without mutating input (0.098125ms)
+✔ the mismatch preset makes the stronger side win most games (397.737375ms)
+(node:62292) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro/src/site/blockhoops/sim/rules.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ teams attack fixed, opposite baskets (3.223167ms)
+✔ a new game starts dead with a baseline inbound pending, then inbounds into live play (0.214083ms)
+✔ releasing a shot records value and the shooter team basket (0.94ms)
+✔ the defense cannot release a shot (0.080417ms)
+✔ made basket awards the attacking team, then the conceding team inbounds behind that baseline (0.162667ms)
+✔ a basket is counted at most once (0.096041ms)
+✔ a ball through the other rim scores for the team attacking that rim (0.092542ms)
+✔ missed shot becomes a rebound and cannot score afterwards (0.083375ms)
+✔ defensive rebound flips possession and is flagged as a transition (0.117667ms)
+✔ steal flips possession immediately (0.11725ms)
+✔ possession cannot be gained during a shot in flight or a dead ball (0.209333ms)
+✔ out of bounds gives the ball to the other team at the exit spot (0.121041ms)
+✔ first to 11 wins with no two-point margin needed, and wins are recorded (0.13825ms)
+✔ a 2 from 10 also ends the game at 12 (0.064458ms)
+✔ a fumbled pass or poke turns live play into a loose-ball rebound state (0.054625ms)
+(node:62293) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro/src/site/blockhoops/sim/settings.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ defaults match the street rules: 11 to win, 1 inside, 2 outside, auto restart (6.151584ms)
+✔ sanitizeRules keeps valid values and falls back field by field (0.271958ms)
+✔ outside value is never lower than the inside value (0.364916ms)
+✔ sanitizeTuning clamps sliders to 0.25..2 and rejects junk (0.193458ms)
+✔ sanitizers return new objects (0.178417ms)
+ℹ tests 97
+ℹ suites 0
+ℹ pass 97
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1658.264041

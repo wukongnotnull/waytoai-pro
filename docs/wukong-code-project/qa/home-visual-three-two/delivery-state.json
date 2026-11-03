@@ -1,0 +1,28 @@
+{
+  "htmlStyle": null,
+  "paused": "false",
+  "reduced": false,
+  "stories": [
+    {
+      "id": "story-blockhoops",
+      "states": [],
+      "tracks": 0
+    },
+    {
+      "id": "story-qnoto",
+      "states": [],
+      "tracks": 0
+    },
+    {
+      "id": "story-pangu",
+      "states": [
+        "running"
+      ],
+      "tracks": 23
+    }
+  ],
+  "viewport": [
+    1038,
+    954
+  ]
+}

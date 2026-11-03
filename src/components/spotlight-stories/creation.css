@@ -1,0 +1,28 @@
+.creation-scene { color: var(--text); font-family: var(--font-sans); stroke-width: 1.8; }
+.creation-paper { fill: var(--surface); stroke: var(--text); }
+.creation-card { fill: var(--surface-hover); stroke: var(--border-hover); }
+.creation-ink { fill: none; stroke: var(--text); }
+.creation-guide { fill: none; stroke: var(--border-hover); stroke-dasharray: 5 7; }
+.creation-solid { fill: var(--text); stroke: var(--text); }
+.creation-accent { fill: none; stroke: var(--accent-strong); stroke-width: 2.5; }
+.creation-accent-fill { fill: var(--accent); stroke: var(--text); }
+.creation-selection { fill: none; stroke: var(--accent-strong); stroke-width: 4; }
+.creation-key { fill: var(--text); stroke: none; font-size: 28px; font-weight: var(--fw-medium); }
+.creation-small { fill: var(--text-muted); stroke: none; font: 22px var(--font-mono); }
+.creation-copy { color: var(--text); font-size: 28px; line-height: 1.2; overflow-wrap: anywhere; }
+.creation-centered { text-align: center; background: var(--surface); }
+.creation-edited { border-bottom: 3px solid var(--accent); }
+.creation-initial, .creation-transient { opacity: 0; }
+.creation-result { opacity: 1; }
+.creation-orbiter { transform: translate(76px, 0px); transform-box: view-box; transform-origin: 0 0; }
+.creation-chassis { fill: var(--surface); stroke: var(--text); stroke-width: 2.2; }
+.creation-limb { fill: none; stroke: var(--text); stroke-width: 11; }
+.creation-joint { fill: var(--surface-hover); stroke: var(--text); stroke-width: 3; }
+.creation-spider-limb { transform-box: view-box; transform-origin: var(--creation-joint-x) var(--creation-joint-y); }
+.creation-spider-limb--1 { transform: translate(-40px, 10px); }
+.creation-spider-limb--2 { transform: translate(-40px, -12px); }
+.creation-spider-limb--3 { transform: translate(40px, 10px); }
+.creation-spider-limb--4 { transform: translate(40px, -12px); }
+.creation-spider-head, .creation-spider-target { transform-box: view-box; transform-origin: 300px 180px; }
+.creation-spider-shell { transform: translateY(-44px); transform-box: view-box; transform-origin: 0 0; }
+.creation-spider-base { transform: translateY(16px); transform-box: view-box; transform-origin: 0 0; }

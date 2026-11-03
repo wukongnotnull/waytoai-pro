@@ -1,0 +1,25 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+ ❯ src/components/spotlight-stories/blockhoops.test.js (10 tests | 1 failed) 246ms
+     × fits the complete court beside its information in the shared landscape frame 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/spotlight-stories/blockhoops.test.js > Block Hoops story > fits the complete court beside its information in the shared landscape frame
+AssertionError: expected null not to be null
+ ❯ src/components/spotlight-stories/blockhoops.test.js:59:25
+     57|     const story = parse().querySelector('.story-blockhoops')
+     58|     const sidebar = story.querySelector('.bh-sidebar')
+     59|     expect(sidebar).not.toBeNull()
+       |                         ^
+     60|     expect(sidebar.querySelector('.bh-header')).not.toBeNull()
+     61|     expect(sidebar.querySelector('.bh-controls')).not.toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  18:40:15
+   Duration  1.30s (transform 40ms, setup 0ms, import 867ms, tests 246ms, environment 0ms)

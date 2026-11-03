@@ -1,3 +1,5 @@
+import { getSpotlightStoryTimeline } from './spotlight-stories/timelines.js'
+
 const mounted = new WeakMap()
 const cycle = (start, ...poses) => [start, ...poses, { ...start }]
 
@@ -97,14 +99,18 @@ export function initSpotlightMotion(root = document) {
   const preference = view?.matchMedia?.('(prefers-reduced-motion: reduce)')
   const toggle = root.querySelector('[data-spotlight-toggle]')
   const toggleLabel = toggle?.querySelector('[data-spotlight-toggle-label]')
-  const records = [...root.querySelectorAll('[data-spotlight-visual]')].map(visual => ({
-    visual,
-    card: visual.closest('.chronobee-spotlight'),
-    parts: [...visual.querySelectorAll('[data-motion]')],
-    visible: !Observer,
-    requested: false,
-    animations: [],
-  })).filter(record => record.card && record.parts.some(part => typeof part.animate === 'function'))
+  const records = [...root.querySelectorAll('[data-spotlight-visual]')].map(visual => {
+    const story = visual.querySelector('[data-spotlight-story]')
+    const plot = getSpotlightStoryTimeline(story?.dataset.spotlightStory)
+    return {
+      visual, story, plot,
+      card: visual.closest('.chronobee-spotlight'),
+      parts: [...visual.querySelectorAll(plot ? '[data-story-part]' : '[data-motion]')],
+      visible: !Observer,
+      requested: false,
+      animations: [],
+    }
+  }).filter(record => record.card && record.parts.some(part => typeof part.animate === 'function'))
   if (!records.length) {
     if (toggle) toggle.hidden = true
     return () => {}
@@ -129,6 +135,25 @@ export function initSpotlightMotion(root = document) {
   }
 
   function createLoops(record) {
+    if (record.plot) {
+      for (const track of record.plot.tracks) {
+        for (const part of record.story.querySelectorAll(`[data-story-part="${track.part}"]`)) {
+          if (typeof part.animate !== 'function') continue
+          const animation = part.animate(track.keyframes, {
+            duration: record.plot.duration,
+            delay: 0,
+            easing: track.easing || 'linear',
+            iterations: Infinity,
+            fill: 'none',
+          })
+          // Pause at the same origin before sync() starts every plot track together.
+          animation.pause()
+          animation.currentTime = 0
+          record.animations.push(animation)
+        }
+      }
+      return
+    }
     for (const part of record.parts) {
       if (typeof part.animate !== 'function') continue
       const name = part.dataset.motion
@@ -146,9 +171,11 @@ export function initSpotlightMotion(root = document) {
 
   function replay(record) {
     if (disposed || manuallyPaused || preference?.matches || doc.hidden) return
-    cancel(record)
     record.requested = true
-    createLoops(record)
+    if (!record.plot) {
+      cancel(record)
+      createLoops(record)
+    }
     sync(record)
   }
 

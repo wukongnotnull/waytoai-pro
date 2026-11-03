@@ -1,0 +1,514 @@
+{
+  "id": "qnoto",
+  "tracks": 33,
+  "durations": [
+    12000
+  ],
+  "sameInstances": true,
+  "samples": [
+    {
+      "elapsed": 4,
+      "time": 84,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "想法来了，工作先别停"
+      ]
+    },
+    {
+      "elapsed": 254,
+      "time": 334,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "想法来了，工作先别停"
+      ]
+    },
+    {
+      "elapsed": 504,
+      "time": 584,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "想法来了，工作先别停"
+      ]
+    },
+    {
+      "elapsed": 754,
+      "time": 834,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "想法来了，工作先别停"
+      ]
+    },
+    {
+      "elapsed": 1003,
+      "time": 1083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "想法来了，工作先别停"
+      ]
+    },
+    {
+      "elapsed": 1254,
+      "time": 1334,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "想法来了，工作先别停"
+      ]
+    },
+    {
+      "elapsed": 1504,
+      "time": 1584,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "想法来了，工作先别停"
+      ]
+    },
+    {
+      "elapsed": 1754,
+      "time": 1834,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "想法来了，工作先别停"
+      ]
+    },
+    {
+      "elapsed": 2004,
+      "time": 2084,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "想法来了，工作先别停"
+      ]
+    },
+    {
+      "elapsed": 2253,
+      "time": 2333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "想法来了，工作先别停"
+      ]
+    },
+    {
+      "elapsed": 2504,
+      "time": 2584,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 2754,
+      "time": 2834,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "移到刘海，随手写下来"
+      ]
+    },
+    {
+      "elapsed": 3004,
+      "time": 3084,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "移到刘海，随手写下来"
+      ]
+    },
+    {
+      "elapsed": 3254,
+      "time": 3334,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "移到刘海，随手写下来"
+      ]
+    },
+    {
+      "elapsed": 3504,
+      "time": 3584,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "移到刘海，随手写下来"
+      ]
+    },
+    {
+      "elapsed": 3754,
+      "time": 3834,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "移到刘海，随手写下来"
+      ]
+    },
+    {
+      "elapsed": 4005,
+      "time": 4084,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "移到刘海，随手写下来"
+      ]
+    },
+    {
+      "elapsed": 4254,
+      "time": 4334,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "移到刘海，随手写下来"
+      ]
+    },
+    {
+      "elapsed": 4504,
+      "time": 4584,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "移到刘海，随手写下来"
+      ]
+    },
+    {
+      "elapsed": 4754,
+      "time": 4834,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "移到刘海，随手写下来"
+      ]
+    },
+    {
+      "elapsed": 5004,
+      "time": 5084,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "移到刘海，随手写下来"
+      ]
+    },
+    {
+      "elapsed": 5253,
+      "time": 5333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "移到刘海，随手写下来"
+      ]
+    },
+    {
+      "elapsed": 5504,
+      "time": 5584,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "移到刘海，随手写下来"
+      ]
+    },
+    {
+      "elapsed": 5755,
+      "time": 5834,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "移到刘海，随手写下来"
+      ]
+    },
+    {
+      "elapsed": 6005,
+      "time": 6084,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "移到刘海，随手写下来"
+      ]
+    },
+    {
+      "elapsed": 6254,
+      "time": 6334,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "停笔即存，本机Markdown"
+      ]
+    },
+    {
+      "elapsed": 6504,
+      "time": 6584,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "停笔即存，本机Markdown"
+      ]
+    },
+    {
+      "elapsed": 6754,
+      "time": 6834,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "停笔即存，本机Markdown"
+      ]
+    },
+    {
+      "elapsed": 7004,
+      "time": 7084,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "停笔即存，本机Markdown"
+      ]
+    },
+    {
+      "elapsed": 7254,
+      "time": 7334,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "停笔即存，本机Markdown"
+      ]
+    },
+    {
+      "elapsed": 7504,
+      "time": 7584,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "停笔即存，本机Markdown"
+      ]
+    },
+    {
+      "elapsed": 7754,
+      "time": 7834,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 8004,
+      "time": 8084,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "收回笔记，继续手头的事"
+      ]
+    },
+    {
+      "elapsed": 8254,
+      "time": 8334,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "收回笔记，继续手头的事"
+      ]
+    },
+    {
+      "elapsed": 8504,
+      "time": 8584,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "收回笔记，继续手头的事"
+      ]
+    },
+    {
+      "elapsed": 8754,
+      "time": 8834,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "收回笔记，继续手头的事"
+      ]
+    },
+    {
+      "elapsed": 9004,
+      "time": 9084,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "收回笔记，继续手头的事"
+      ]
+    },
+    {
+      "elapsed": 9253,
+      "time": 9333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "收回笔记，继续手头的事"
+      ]
+    },
+    {
+      "elapsed": 9503,
+      "time": 9583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "收回笔记，继续手头的事"
+      ]
+    },
+    {
+      "elapsed": 9754,
+      "time": 9801,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "收回笔记，继续手头的事"
+      ]
+    },
+    {
+      "elapsed": 10004,
+      "time": 10084,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "收回笔记，继续手头的事"
+      ]
+    },
+    {
+      "elapsed": 10255,
+      "time": 10334,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "收回笔记，继续手头的事"
+      ]
+    },
+    {
+      "elapsed": 10504,
+      "time": 10584,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "收回笔记，继续手头的事"
+      ]
+    },
+    {
+      "elapsed": 10754,
+      "time": 10834,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "收回笔记，继续手头的事"
+      ]
+    },
+    {
+      "elapsed": 11004,
+      "time": 11084,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "收回笔记，继续手头的事"
+      ]
+    },
+    {
+      "elapsed": 11255,
+      "time": 11333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "收回笔记，继续手头的事"
+      ]
+    },
+    {
+      "elapsed": 11504,
+      "time": 11584,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "收回笔记，继续手头的事"
+      ]
+    },
+    {
+      "elapsed": 11758,
+      "time": 11834,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 12004,
+      "time": 12084,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "想法来了，工作先别停"
+      ]
+    },
+    {
+      "elapsed": 12255,
+      "time": 12334,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "想法来了，工作先别停"
+      ]
+    },
+    {
+      "elapsed": 12504,
+      "time": 12584,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "想法来了，工作先别停"
+      ]
+    }
+  ]
+}

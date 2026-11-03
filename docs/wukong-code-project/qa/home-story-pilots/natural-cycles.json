@@ -1,0 +1,504 @@
+[
+  {
+    "id": "qnoto",
+    "tracks": 28,
+    "uniqueDurations": [
+      12000
+    ],
+    "samples": [
+      {
+        "elapsed": 2,
+        "time": 92,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "想法来了，工作先别停"
+        ]
+      },
+      {
+        "elapsed": 1002,
+        "time": 1092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "想法来了，工作先别停"
+        ]
+      },
+      {
+        "elapsed": 2003,
+        "time": 2093,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "想法来了，工作先别停"
+        ]
+      },
+      {
+        "elapsed": 3001,
+        "time": 3091,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "移到刘海，随手写下来"
+        ]
+      },
+      {
+        "elapsed": 4002,
+        "time": 4091,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "移到刘海，随手写下来"
+        ]
+      },
+      {
+        "elapsed": 5004,
+        "time": 5092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "移到刘海，随手写下来"
+        ]
+      },
+      {
+        "elapsed": 6003,
+        "time": 6091,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "移到刘海，随手写下来"
+        ]
+      },
+      {
+        "elapsed": 7002,
+        "time": 7092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "停笔即存，本机Markdown"
+        ]
+      },
+      {
+        "elapsed": 8002,
+        "time": 8091,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "停笔即存，本机Markdown"
+        ]
+      },
+      {
+        "elapsed": 9002,
+        "time": 9092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "收回笔记，继续手头的事"
+        ]
+      },
+      {
+        "elapsed": 10001,
+        "time": 10091,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "收回笔记，继续手头的事"
+        ]
+      },
+      {
+        "elapsed": 11000,
+        "time": 11091,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "收回笔记，继续手头的事"
+        ]
+      },
+      {
+        "elapsed": 12004,
+        "time": 12092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "想法来了，工作先别停"
+        ]
+      }
+    ],
+    "sameInstances": true
+  },
+  {
+    "id": "blockhoops",
+    "tracks": 28,
+    "uniqueDurations": [
+      12000
+    ],
+    "samples": [
+      {
+        "elapsed": 4,
+        "time": 92,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "持球受阻，接应还没出现"
+        ]
+      },
+      {
+        "elapsed": 1004,
+        "time": 1092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "持球受阻，接应还没出现"
+        ]
+      },
+      {
+        "elapsed": 2005,
+        "time": 2092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "持球受阻，接应还没出现"
+        ]
+      },
+      {
+        "elapsed": 3004,
+        "time": 3092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "调整偏好，让球流动起来"
+        ]
+      },
+      {
+        "elapsed": 4004,
+        "time": 4092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "调整偏好，让球流动起来"
+        ]
+      },
+      {
+        "elapsed": 5004,
+        "time": 5092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "队友接应，连续传导"
+        ]
+      },
+      {
+        "elapsed": 6005,
+        "time": 6092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "队友接应，连续传导"
+        ]
+      },
+      {
+        "elapsed": 7005,
+        "time": 7092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "队友接应，连续传导"
+        ]
+      },
+      {
+        "elapsed": 8004,
+        "time": 8092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "队友接应，连续传导"
+        ]
+      },
+      {
+        "elapsed": 9004,
+        "time": 9092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "配合，为出手创造空间"
+        ]
+      },
+      {
+        "elapsed": 10004,
+        "time": 10092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "配合，为出手创造空间"
+        ]
+      },
+      {
+        "elapsed": 11004,
+        "time": 11092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "配合，为出手创造空间"
+        ]
+      },
+      {
+        "elapsed": 12004,
+        "time": 12092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "持球受阻，接应还没出现"
+        ]
+      }
+    ],
+    "sameInstances": true
+  },
+  {
+    "id": "pangu",
+    "tracks": 19,
+    "uniqueDurations": [
+      12000
+    ],
+    "samples": [
+      {
+        "elapsed": 2,
+        "time": 83,
+        "spread": 0,
+        "running": true,
+        "caption": []
+      },
+      {
+        "elapsed": 1005,
+        "time": 1092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "01把零散材料读成线索"
+        ]
+      },
+      {
+        "elapsed": 2003,
+        "time": 2083,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "01把零散材料读成线索"
+        ]
+      },
+      {
+        "elapsed": 3005,
+        "time": 3092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "02提炼规则，也保留边界"
+        ]
+      },
+      {
+        "elapsed": 4005,
+        "time": 4092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "02提炼规则，也保留边界"
+        ]
+      },
+      {
+        "elapsed": 5004,
+        "time": 5091,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "03新问题来了，原路受阻"
+        ]
+      },
+      {
+        "elapsed": 6005,
+        "time": 6092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "03新问题来了，原路受阻"
+        ]
+      },
+      {
+        "elapsed": 7005,
+        "time": 7092,
+        "spread": 0,
+        "running": true,
+        "caption": []
+      },
+      {
+        "elapsed": 8005,
+        "time": 8092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "04换一条路，目标仍在"
+        ]
+      },
+      {
+        "elapsed": 9006,
+        "time": 9091,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "04换一条路，目标仍在"
+        ]
+      },
+      {
+        "elapsed": 10006,
+        "time": 10092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "04换一条路，目标仍在"
+        ]
+      },
+      {
+        "elapsed": 11005,
+        "time": 11092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "04换一条路，目标仍在"
+        ]
+      },
+      {
+        "elapsed": 12007,
+        "time": 12092,
+        "spread": 0,
+        "running": true,
+        "caption": []
+      }
+    ],
+    "sameInstances": true
+  },
+  {
+    "id": "qnoto",
+    "tracks": 28,
+    "uniqueDurations": [
+      12000
+    ],
+    "samples": [
+      {
+        "elapsed": 3,
+        "time": 92,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "想法来了，工作先别停"
+        ]
+      },
+      {
+        "elapsed": 1004,
+        "time": 1092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "想法来了，工作先别停"
+        ]
+      },
+      {
+        "elapsed": 2004,
+        "time": 2092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "想法来了，工作先别停"
+        ]
+      },
+      {
+        "elapsed": 3004,
+        "time": 3092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "移到刘海，随手写下来"
+        ]
+      },
+      {
+        "elapsed": 4004,
+        "time": 4092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "移到刘海，随手写下来"
+        ]
+      },
+      {
+        "elapsed": 5003,
+        "time": 5092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "移到刘海，随手写下来"
+        ]
+      },
+      {
+        "elapsed": 6004,
+        "time": 6092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "移到刘海，随手写下来"
+        ]
+      },
+      {
+        "elapsed": 7003,
+        "time": 7091,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "停笔即存，本机Markdown"
+        ]
+      },
+      {
+        "elapsed": 8004,
+        "time": 8092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "停笔即存，本机Markdown"
+        ]
+      },
+      {
+        "elapsed": 9003,
+        "time": 9091,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "收回笔记，继续手头的事"
+        ]
+      },
+      {
+        "elapsed": 10004,
+        "time": 10092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "收回笔记，继续手头的事"
+        ]
+      },
+      {
+        "elapsed": 11004,
+        "time": 11092,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "收回笔记，继续手头的事"
+        ]
+      },
+      {
+        "elapsed": 12003,
+        "time": 12091,
+        "spread": 0,
+        "running": true,
+        "caption": [
+          "想法来了，工作先别停"
+        ]
+      }
+    ],
+    "sameInstances": true
+  }
+]

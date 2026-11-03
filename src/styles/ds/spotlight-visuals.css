@@ -1,3 +1,6 @@
+@import './spotlight-stories.css';
+@import './spotlight-catalog.css';
+
 /* Shared work-card illustrations for the homepage and design-system showcase. */
 .product-spotlight-git {
   display: flex;
@@ -61,11 +64,15 @@
 
 /* Work-card illustrations: small studies on paper, with motion inside the frame. */
 .product-spotlight-visual {
+  position: relative;
+  box-sizing: border-box;
+  aspect-ratio: 3 / 2;
+  container-type: inline-size;
   display: grid;
   place-items: center;
   min-width: 0;
-  min-height: 11rem;
-  padding: var(--space-4);
+  min-height: 0;
+  padding: var(--space-2);
   border: var(--border-w) solid var(--border);
   border-radius: var(--radius-md);
   background: var(--background);
@@ -119,7 +126,7 @@
 .product-spotlight-visual .product-spotlight-distill {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
   padding: 0;
   border: 0;
   background: transparent;
@@ -128,7 +135,7 @@
 .product-spotlight-features > svg {
   width: 100%;
   max-width: 19rem;
-  max-height: 6rem;
+  max-height: 4rem;
 }
 
 .ps-feature-labels,
@@ -252,7 +259,7 @@
 .product-spotlight-visual .psb-cell {
   display: grid;
   grid-template-columns: 1fr auto;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-1) var(--space-2);
   background: var(--card);
 }
 
@@ -277,7 +284,7 @@
 .psb-art-3::after { width: 24%; height: .35rem; left: 25%; top: .65rem; background: var(--accent); border: 0; }
 
 @media (max-width: 575.98px) {
-  .product-spotlight-visual { padding: var(--space-3); }
+  .product-spotlight-visual { padding: var(--space-2); }
   .product-spotlight-visual .psw-stage { padding: var(--space-3) var(--space-2); }
 }
 

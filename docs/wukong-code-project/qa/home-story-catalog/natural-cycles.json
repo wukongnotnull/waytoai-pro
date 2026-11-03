@@ -1,0 +1,9072 @@
+[
+  {
+    "id": "motion-prompt",
+    "samples": [
+      {
+        "captions": [
+          "空白画面，还缺一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 250,
+        "time": 258.2760000129696
+      },
+      {
+        "captions": [
+          "空白画面，还缺一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 503,
+        "time": 508.37600001296954
+      },
+      {
+        "captions": [
+          "空白画面，还缺一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 754,
+        "time": 758.2760000129696
+      },
+      {
+        "captions": [
+          "空白画面，还缺一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1005,
+        "time": 1008.2760000129696
+      },
+      {
+        "captions": [
+          "空白画面，还缺一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1256,
+        "time": 1258.3760000129696
+      },
+      {
+        "captions": [
+          "空白画面，还缺一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1507,
+        "time": 1508.3760000129698
+      },
+      {
+        "captions": [
+          "空白画面，还缺一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1758,
+        "time": 1766.6760000129696
+      },
+      {
+        "captions": [
+          "空白画面，还缺一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2009,
+        "time": 2016.57600001297
+      },
+      {
+        "captions": [
+          "空白画面，还缺一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2260,
+        "time": 2265.8760000129696
+      },
+      {
+        "captions": [
+          "空白画面，还缺一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2510,
+        "time": 2515.8760000129696
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2762,
+        "time": 2766.57600001297
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3012,
+        "time": 3016.6760000129693
+      },
+      {
+        "captions": [
+          "浏览样板，选中轨道运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3263,
+        "time": 3266.6760000129693
+      },
+      {
+        "captions": [
+          "浏览样板，选中轨道运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3515,
+        "time": 3516.6760000129693
+      },
+      {
+        "captions": [
+          "浏览样板，选中轨道运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3766,
+        "time": 3766.67600001297
+      },
+      {
+        "captions": [
+          "浏览样板，选中轨道运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4017,
+        "time": 4016.2760000129697
+      },
+      {
+        "captions": [
+          "浏览样板，选中轨道运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4270,
+        "time": 4274.97600001297
+      },
+      {
+        "captions": [
+          "浏览样板，选中轨道运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4521,
+        "time": 4525.176000012969
+      },
+      {
+        "captions": [
+          "浏览样板，选中轨道运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4772,
+        "time": 4774.97600001297
+      },
+      {
+        "captions": [
+          "浏览样板，选中轨道运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5024,
+        "time": 5024.97600001297
+      },
+      {
+        "captions": [
+          "浏览样板，选中轨道运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5276,
+        "time": 5274.97600001297
+      },
+      {
+        "captions": [
+          "浏览样板，选中轨道运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5527,
+        "time": 5532.87600001297
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5777,
+        "time": 5783.27600001297
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6028,
+        "time": 6032.97600001297
+      },
+      {
+        "captions": [
+          "复制提示词和参数，交给AI"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6279,
+        "time": 6283.37600001297
+      },
+      {
+        "captions": [
+          "复制提示词和参数，交给AI"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6530,
+        "time": 6533.476000012969
+      },
+      {
+        "captions": [
+          "复制提示词和参数，交给AI"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6782,
+        "time": 6783.37600001297
+      },
+      {
+        "captions": [
+          "复制提示词和参数，交给AI"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7033,
+        "time": 7040.776000012969
+      },
+      {
+        "captions": [
+          "复制提示词和参数，交给AI"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7283,
+        "time": 7291.176000012969
+      },
+      {
+        "captions": [
+          "复制提示词和参数，交给AI"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7534,
+        "time": 7540.77600001297
+      },
+      {
+        "captions": [
+          "复制提示词和参数，交给AI"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7785,
+        "time": 7791.67600001297
+      },
+      {
+        "captions": [
+          "复制提示词和参数，交给AI"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8036,
+        "time": 8041.67600001297
+      },
+      {
+        "captions": [
+          "复制提示词和参数，交给AI"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8287,
+        "time": 8291.67600001297
+      },
+      {
+        "captions": [
+          "复制提示词和参数，交给AI"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8538,
+        "time": 8541.67600001297
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8789,
+        "time": 8791.67600001297
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9041,
+        "time": 9041.47600001297
+      },
+      {
+        "captions": [
+          "在新画面复用同一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9292,
+        "time": 9300.07600001297
+      },
+      {
+        "captions": [
+          "在新画面复用同一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9543,
+        "time": 9549.47600001297
+      },
+      {
+        "captions": [
+          "在新画面复用同一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9793,
+        "time": 9799.97600001297
+      },
+      {
+        "captions": [
+          "在新画面复用同一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10044,
+        "time": 10049.97600001297
+      },
+      {
+        "captions": [
+          "在新画面复用同一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10294,
+        "time": 10299.97600001297
+      },
+      {
+        "captions": [
+          "在新画面复用同一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10545,
+        "time": 10550.476000012968
+      },
+      {
+        "captions": [
+          "在新画面复用同一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10797,
+        "time": 10799.17600001297
+      },
+      {
+        "captions": [
+          "在新画面复用同一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11047,
+        "time": 11049.87600001297
+      },
+      {
+        "captions": [
+          "在新画面复用同一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11298,
+        "time": 11299.97600001297
+      },
+      {
+        "captions": [
+          "在新画面复用同一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11549,
+        "time": 11549.97600001297
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11802,
+        "time": 11808.37600001297
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12053,
+        "time": 12058.37600001297
+      },
+      {
+        "captions": [
+          "空白画面，还缺一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12304,
+        "time": 12308.276000012973
+      },
+      {
+        "captions": [
+          "空白画面，还缺一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12555,
+        "time": 12558.276000012973
+      },
+      {
+        "captions": [
+          "空白画面，还缺一种运动"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12807,
+        "time": 12808.276000012973
+      }
+    ]
+  },
+  {
+    "id": "spider-turret",
+    "samples": [
+      {
+        "captions": [
+          "一台机器人，四足与关节"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 251,
+        "time": 266.65900002480566
+      },
+      {
+        "captions": [
+          "一台机器人，四足与关节"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 502,
+        "time": 516.6590000248057
+      },
+      {
+        "captions": [
+          "一台机器人，四足与关节"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 753,
+        "time": 765.9590000248055
+      },
+      {
+        "captions": [
+          "一台机器人，四足与关节"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1004,
+        "time": 1016.7590000248056
+      },
+      {
+        "captions": [
+          "一台机器人，四足与关节"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1255,
+        "time": 1266.6590000248057
+      },
+      {
+        "captions": [
+          "一台机器人，四足与关节"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1506,
+        "time": 1515.7590000248042
+      },
+      {
+        "captions": [
+          "一台机器人，四足与关节"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1758,
+        "time": 1774.8590000248043
+      },
+      {
+        "captions": [
+          "一台机器人，四足与关节"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2009,
+        "time": 2024.559000024805
+      },
+      {
+        "captions": [
+          "一台机器人，四足与关节"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2260,
+        "time": 2274.959000024804
+      },
+      {
+        "captions": [
+          "一台机器人，四足与关节"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2511,
+        "time": 2524.959000024804
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2762,
+        "time": 2774.959000024804
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3013,
+        "time": 3024.859000024804
+      },
+      {
+        "captions": [
+          "交替迈步，转动头部"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3264,
+        "time": 3274.959000024804
+      },
+      {
+        "captions": [
+          "交替迈步，转动头部"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3514,
+        "time": 3524.559000024805
+      },
+      {
+        "captions": [
+          "交替迈步，转动头部"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3768,
+        "time": 3783.359000024806
+      },
+      {
+        "captions": [
+          "交替迈步，转动头部"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4019,
+        "time": 4033.359000024806
+      },
+      {
+        "captions": [
+          "交替迈步，转动头部"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4270,
+        "time": 4283.459000024805
+      },
+      {
+        "captions": [
+          "交替迈步，转动头部"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4521,
+        "time": 4533.359000024806
+      },
+      {
+        "captions": [
+          "交替迈步，转动头部"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4772,
+        "time": 4783.359000024806
+      },
+      {
+        "captions": [
+          "交替迈步，转动头部"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5023,
+        "time": 5033.359000024806
+      },
+      {
+        "captions": [
+          "交替迈步，转动头部"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5276,
+        "time": 5291.659000024804
+      },
+      {
+        "captions": [
+          "交替迈步，转动头部"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5527,
+        "time": 5541.659000024804
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5777,
+        "time": 5791.059000024806
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6028,
+        "time": 6041.659000024804
+      },
+      {
+        "captions": [
+          "移动目标，瞄准随之调整"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6279,
+        "time": 6291.659000024804
+      },
+      {
+        "captions": [
+          "移动目标，瞄准随之调整"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6530,
+        "time": 6541.659000024804
+      },
+      {
+        "captions": [
+          "移动目标，瞄准随之调整"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6782,
+        "time": 6791.159000024805
+      },
+      {
+        "captions": [
+          "移动目标，瞄准随之调整"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7034,
+        "time": 7049.959000024806
+      },
+      {
+        "captions": [
+          "移动目标，瞄准随之调整"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7285,
+        "time": 7299.959000024806
+      },
+      {
+        "captions": [
+          "移动目标，瞄准随之调整"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7535,
+        "time": 7549.959000024806
+      },
+      {
+        "captions": [
+          "移动目标，瞄准随之调整"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7786,
+        "time": 7800.059000024806
+      },
+      {
+        "captions": [
+          "移动目标，瞄准随之调整"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8037,
+        "time": 8049.359000024804
+      },
+      {
+        "captions": [
+          "移动目标，瞄准随之调整"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8289,
+        "time": 8299.959000024806
+      },
+      {
+        "captions": [
+          "移动目标，瞄准随之调整"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8540,
+        "time": 8550.059000024807
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8792,
+        "time": 8808.259000024806
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9043,
+        "time": 9057.459000024806
+      },
+      {
+        "captions": [
+          "展开分件，再装回同一机体"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9294,
+        "time": 9308.359000024804
+      },
+      {
+        "captions": [
+          "展开分件，再装回同一机体"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9545,
+        "time": 9558.359000024804
+      },
+      {
+        "captions": [
+          "展开分件，再装回同一机体"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9796,
+        "time": 9808.259000024806
+      },
+      {
+        "captions": [
+          "展开分件，再装回同一机体"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10047,
+        "time": 10058.259000024806
+      },
+      {
+        "captions": [
+          "展开分件，再装回同一机体"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10299,
+        "time": 10307.659000024803
+      },
+      {
+        "captions": [
+          "展开分件，再装回同一机体"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10551,
+        "time": 10566.659000024809
+      },
+      {
+        "captions": [
+          "展开分件，再装回同一机体"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10802,
+        "time": 10816.359000024804
+      },
+      {
+        "captions": [
+          "展开分件，再装回同一机体"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11053,
+        "time": 11066.659000024809
+      },
+      {
+        "captions": [
+          "展开分件，再装回同一机体"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11303,
+        "time": 11316.759000024806
+      },
+      {
+        "captions": [
+          "展开分件，再装回同一机体"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11554,
+        "time": 11566.759000024806
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11806,
+        "time": 11816.759000024806
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12057,
+        "time": 12066.659000024809
+      },
+      {
+        "captions": [
+          "一台机器人，四足与关节"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12307,
+        "time": 12316.659000024809
+      },
+      {
+        "captions": [
+          "一台机器人，四足与关节"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12558,
+        "time": 12574.959000024804
+      },
+      {
+        "captions": [
+          "一台机器人，四足与关节"
+        ],
+        "clockSpread": 0,
+        "count": 16,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12809,
+        "time": 12824.159000024803
+      }
+    ]
+  },
+  {
+    "id": "git-graph",
+    "samples": [
+      {
+        "captions": [
+          "提交很多，关系还不清楚"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 250,
+        "time": 266.708000016397
+      },
+      {
+        "captions": [
+          "提交很多，关系还不清楚"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 501,
+        "time": 516.6080000163972
+      },
+      {
+        "captions": [
+          "提交很多，关系还不清楚"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 753,
+        "time": 766.0080000163987
+      },
+      {
+        "captions": [
+          "提交很多，关系还不清楚"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1004,
+        "time": 1016.6080000163972
+      },
+      {
+        "captions": [
+          "提交很多，关系还不清楚"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1256,
+        "time": 1266.7080000163971
+      },
+      {
+        "captions": [
+          "提交很多，关系还不清楚"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1507,
+        "time": 1516.4080000163976
+      },
+      {
+        "captions": [
+          "提交很多，关系还不清楚"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1758,
+        "time": 1775.008000016399
+      },
+      {
+        "captions": [
+          "提交很多，关系还不清楚"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2011,
+        "time": 2024.9080000163992
+      },
+      {
+        "captions": [
+          "提交很多，关系还不清楚"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2261,
+        "time": 2274.9080000163995
+      },
+      {
+        "captions": [
+          "提交很多，关系还不清楚"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2511,
+        "time": 2525.008000016399
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2762,
+        "time": 2775.008000016399
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3013,
+        "time": 3024.9080000163995
+      },
+      {
+        "captions": [
+          "顺着节点，看清分支"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3264,
+        "time": 3274.7080000163996
+      },
+      {
+        "captions": [
+          "顺着节点，看清分支"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3516,
+        "time": 3525.108000016399
+      },
+      {
+        "captions": [
+          "顺着节点，看清分支"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3768,
+        "time": 3782.9080000163985
+      },
+      {
+        "captions": [
+          "顺着节点，看清分支"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4018,
+        "time": 4033.3080000163977
+      },
+      {
+        "captions": [
+          "顺着节点，看清分支"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4268,
+        "time": 4283.408000016398
+      },
+      {
+        "captions": [
+          "顺着节点，看清分支"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4520,
+        "time": 4533.308000016397
+      },
+      {
+        "captions": [
+          "顺着节点，看清分支"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4770,
+        "time": 4783.408000016398
+      },
+      {
+        "captions": [
+          "顺着节点，看清分支"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5021,
+        "time": 5033.108000016398
+      },
+      {
+        "captions": [
+          "顺着节点，看清分支"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5273,
+        "time": 5283.308000016397
+      },
+      {
+        "captions": [
+          "顺着节点，看清分支"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5524,
+        "time": 5533.008000016398
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5775,
+        "time": 5782.708000016399
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6027,
+        "time": 6041.608000016396
+      },
+      {
+        "captions": [
+          "选中提交，展开文件变更"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6277,
+        "time": 6291.5080000164
+      },
+      {
+        "captions": [
+          "选中提交，展开文件变更"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6528,
+        "time": 6541.008000016397
+      },
+      {
+        "captions": [
+          "选中提交，展开文件变更"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6779,
+        "time": 6791.608000016396
+      },
+      {
+        "captions": [
+          "选中提交，展开文件变更"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7030,
+        "time": 7041.708000016399
+      },
+      {
+        "captions": [
+          "选中提交，展开文件变更"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7281,
+        "time": 7291.3080000164
+      },
+      {
+        "captions": [
+          "选中提交，展开文件变更"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7533,
+        "time": 7541.1080000164
+      },
+      {
+        "captions": [
+          "选中提交，展开文件变更"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7785,
+        "time": 7800.008000016398
+      },
+      {
+        "captions": [
+          "选中提交，展开文件变更"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8035,
+        "time": 8050.008000016398
+      },
+      {
+        "captions": [
+          "选中提交，展开文件变更"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8285,
+        "time": 8299.908000016401
+      },
+      {
+        "captions": [
+          "选中提交，展开文件变更"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8536,
+        "time": 8550.008000016398
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8787,
+        "time": 8799.908000016401
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9038,
+        "time": 9050.008000016398
+      },
+      {
+        "captions": [
+          "分支与合流，一图读懂"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9289,
+        "time": 9300.008000016398
+      },
+      {
+        "captions": [
+          "分支与合流，一图读懂"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9541,
+        "time": 9550.008000016398
+      },
+      {
+        "captions": [
+          "分支与合流，一图读懂"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9793,
+        "time": 9808.308000016395
+      },
+      {
+        "captions": [
+          "分支与合流，一图读懂"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10043,
+        "time": 10057.8080000164
+      },
+      {
+        "captions": [
+          "分支与合流，一图读懂"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10293,
+        "time": 10308.4080000164
+      },
+      {
+        "captions": [
+          "分支与合流，一图读懂"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10545,
+        "time": 10558.4080000164
+      },
+      {
+        "captions": [
+          "分支与合流，一图读懂"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10796,
+        "time": 10808.308000016395
+      },
+      {
+        "captions": [
+          "分支与合流，一图读懂"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11047,
+        "time": 11058.308000016395
+      },
+      {
+        "captions": [
+          "分支与合流，一图读懂"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11298,
+        "time": 11308.308000016395
+      },
+      {
+        "captions": [
+          "分支与合流，一图读懂"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11549,
+        "time": 11557.608000016402
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11801,
+        "time": 11808.4080000164
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12051,
+        "time": 12066.708000016397
+      },
+      {
+        "captions": [
+          "提交很多，关系还不清楚"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12302,
+        "time": 12316.708000016397
+      },
+      {
+        "captions": [
+          "提交很多，关系还不清楚"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12553,
+        "time": 12566.708000016397
+      },
+      {
+        "captions": [
+          "提交很多，关系还不清楚"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12804,
+        "time": 12816.8080000164
+      }
+    ]
+  },
+  {
+    "id": "chronobee",
+    "samples": [
+      {
+        "captions": [
+          "一天零散，时间去了哪里"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 251,
+        "time": 258.3610000225747
+      },
+      {
+        "captions": [
+          "一天零散，时间去了哪里"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 501,
+        "time": 507.76100002256896
+      },
+      {
+        "captions": [
+          "一天零散，时间去了哪里"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 752,
+        "time": 758.3610000225747
+      },
+      {
+        "captions": [
+          "一天零散，时间去了哪里"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1003,
+        "time": 1008.3610000225748
+      },
+      {
+        "captions": [
+          "一天零散，时间去了哪里"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1254,
+        "time": 1257.4610000225732
+      },
+      {
+        "captions": [
+          "一天零散，时间去了哪里"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1505,
+        "time": 1508.2610000225714
+      },
+      {
+        "captions": [
+          "一天零散，时间去了哪里"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1756,
+        "time": 1758.361000022575
+      },
+      {
+        "captions": [
+          "一天零散，时间去了哪里"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2008,
+        "time": 2008.361000022575
+      },
+      {
+        "captions": [
+          "一天零散，时间去了哪里"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2260,
+        "time": 2266.661000022566
+      },
+      {
+        "captions": [
+          "一天零散，时间去了哪里"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2511,
+        "time": 2516.661000022566
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2762,
+        "time": 2766.661000022566
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3013,
+        "time": 3016.661000022566
+      },
+      {
+        "captions": [
+          "选定当前任务，开始计时"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3264,
+        "time": 3266.661000022566
+      },
+      {
+        "captions": [
+          "选定当前任务，开始计时"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3515,
+        "time": 3516.7610000225695
+      },
+      {
+        "captions": [
+          "选定当前任务，开始计时"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3767,
+        "time": 3766.661000022566
+      },
+      {
+        "captions": [
+          "选定当前任务，开始计时"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4019,
+        "time": 4024.961000022571
+      },
+      {
+        "captions": [
+          "选定当前任务，开始计时"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4270,
+        "time": 4275.061000022575
+      },
+      {
+        "captions": [
+          "选定当前任务，开始计时"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4520,
+        "time": 4525.061000022575
+      },
+      {
+        "captions": [
+          "选定当前任务，开始计时"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4771,
+        "time": 4774.961000022571
+      },
+      {
+        "captions": [
+          "选定当前任务，开始计时"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5022,
+        "time": 5024.961000022571
+      },
+      {
+        "captions": [
+          "选定当前任务，开始计时"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5273,
+        "time": 5275.061000022575
+      },
+      {
+        "captions": [
+          "选定当前任务，开始计时"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5524,
+        "time": 5525.061000022575
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5775,
+        "time": 5774.961000022571
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6028,
+        "time": 6033.361000022566
+      },
+      {
+        "captions": [
+          "记下的时间，归入今天"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6278,
+        "time": 6283.361000022566
+      },
+      {
+        "captions": [
+          "记下的时间，归入今天"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6529,
+        "time": 6533.061000022571
+      },
+      {
+        "captions": [
+          "记下的时间，归入今天"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6780,
+        "time": 6783.261000022577
+      },
+      {
+        "captions": [
+          "记下的时间，归入今天"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7031,
+        "time": 7033.361000022566
+      },
+      {
+        "captions": [
+          "记下的时间，归入今天"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7282,
+        "time": 7283.361000022566
+      },
+      {
+        "captions": [
+          "记下的时间，归入今天"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7534,
+        "time": 7541.461000022565
+      },
+      {
+        "captions": [
+          "记下的时间，归入今天"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7784,
+        "time": 7791.461000022565
+      },
+      {
+        "captions": [
+          "记下的时间，归入今天"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8035,
+        "time": 8041.661000022572
+      },
+      {
+        "captions": [
+          "记下的时间，归入今天"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8286,
+        "time": 8291.661000022572
+      },
+      {
+        "captions": [
+          "记下的时间，归入今天"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8536,
+        "time": 8541.661000022572
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8788,
+        "time": 8791.661000022572
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9039,
+        "time": 9041.661000022572
+      },
+      {
+        "captions": [
+          "回看类别，看清时间去向"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9290,
+        "time": 9291.661000022572
+      },
+      {
+        "captions": [
+          "回看类别，看清时间去向"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9542,
+        "time": 9541.16100002257
+      },
+      {
+        "captions": [
+          "回看类别，看清时间去向"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9794,
+        "time": 9800.16100002257
+      },
+      {
+        "captions": [
+          "回看类别，看清时间去向"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10045,
+        "time": 10050.061000022566
+      },
+      {
+        "captions": [
+          "回看类别，看清时间去向"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10296,
+        "time": 10300.061000022566
+      },
+      {
+        "captions": [
+          "回看类别，看清时间去向"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10547,
+        "time": 10550.061000022566
+      },
+      {
+        "captions": [
+          "回看类别，看清时间去向"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10798,
+        "time": 10800.061000022566
+      },
+      {
+        "captions": [
+          "回看类别，看清时间去向"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11049,
+        "time": 11050.461000022566
+      },
+      {
+        "captions": [
+          "回看类别，看清时间去向"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11300,
+        "time": 11300.061000022566
+      },
+      {
+        "captions": [
+          "回看类别，看清时间去向"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11551,
+        "time": 11558.361000022573
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11807,
+        "time": 11808.461000022577
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12059,
+        "time": 12058.261000022569
+      },
+      {
+        "captions": [
+          "一天零散，时间去了哪里"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12310,
+        "time": 12315.761000022576
+      },
+      {
+        "captions": [
+          "一天零散，时间去了哪里"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12561,
+        "time": 12566.361000022567
+      },
+      {
+        "captions": [
+          "一天零散，时间去了哪里"
+        ],
+        "clockSpread": 0,
+        "count": 13,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12812,
+        "time": 12816.761000022569
+      }
+    ]
+  },
+  {
+    "id": "vole",
+    "samples": [
+      {
+        "captions": [
+          "文件散落，先扫描候选"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 250,
+        "time": 266.68400000986026
+      },
+      {
+        "captions": [
+          "文件散落，先扫描候选"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 501,
+        "time": 515.7840000098588
+      },
+      {
+        "captions": [
+          "文件散落，先扫描候选"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 752,
+        "time": 766.6840000098603
+      },
+      {
+        "captions": [
+          "文件散落，先扫描候选"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1003,
+        "time": 1016.6840000098604
+      },
+      {
+        "captions": [
+          "文件散落，先扫描候选"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1254,
+        "time": 1266.584000009857
+      },
+      {
+        "captions": [
+          "文件散落，先扫描候选"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1506,
+        "time": 1516.6840000098605
+      },
+      {
+        "captions": [
+          "文件散落，先扫描候选"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1757,
+        "time": 1766.7840000098636
+      },
+      {
+        "captions": [
+          "文件散落，先扫描候选"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2008,
+        "time": 2016.6840000098605
+      },
+      {
+        "captions": [
+          "文件散落，先扫描候选"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2260,
+        "time": 2274.38400000986
+      },
+      {
+        "captions": [
+          "文件散落，先扫描候选"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2510,
+        "time": 2524.38400000986
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2760,
+        "time": 2774.9840000098516
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3010,
+        "time": 3025.084000009855
+      },
+      {
+        "captions": [
+          "生成plan，逐项看清"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3261,
+        "time": 3274.9840000098516
+      },
+      {
+        "captions": [
+          "生成plan，逐项看清"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3512,
+        "time": 3524.2840000098568
+      },
+      {
+        "captions": [
+          "生成plan，逐项看清"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3763,
+        "time": 3774.1840000098537
+      },
+      {
+        "captions": [
+          "生成plan，逐项看清"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4014,
+        "time": 4024.984000009851
+      },
+      {
+        "captions": [
+          "生成plan，逐项看清"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4265,
+        "time": 4274.984000009852
+      },
+      {
+        "captions": [
+          "生成plan，逐项看清"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4516,
+        "time": 4525.084000009855
+      },
+      {
+        "captions": [
+          "生成plan，逐项看清"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4769,
+        "time": 4783.284000009857
+      },
+      {
+        "captions": [
+          "生成plan，逐项看清"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5019,
+        "time": 5033.384000009861
+      },
+      {
+        "captions": [
+          "生成plan，逐项看清"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5270,
+        "time": 5283.384000009861
+      },
+      {
+        "captions": [
+          "生成plan，逐项看清"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5521,
+        "time": 5533.284000009857
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5772,
+        "time": 5783.284000009857
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6023,
+        "time": 6033.484000009864
+      },
+      {
+        "captions": [
+          "保留项目，再审阅计划"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6274,
+        "time": 6283.284000009857
+      },
+      {
+        "captions": [
+          "保留项目，再审阅计划"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6525,
+        "time": 6541.484000009859
+      },
+      {
+        "captions": [
+          "保留项目，再审阅计划"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6778,
+        "time": 6791.684000009852
+      },
+      {
+        "captions": [
+          "保留项目，再审阅计划"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7029,
+        "time": 7041.584000009862
+      },
+      {
+        "captions": [
+          "保留项目，再审阅计划"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7280,
+        "time": 7291.684000009852
+      },
+      {
+        "captions": [
+          "保留项目，再审阅计划"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7531,
+        "time": 7541.784000009855
+      },
+      {
+        "captions": [
+          "保留项目，再审阅计划"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7782,
+        "time": 7791.684000009852
+      },
+      {
+        "captions": [
+          "保留项目，再审阅计划"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8033,
+        "time": 8049.184000009859
+      },
+      {
+        "captions": [
+          "保留项目，再审阅计划"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8286,
+        "time": 8300.084000009861
+      },
+      {
+        "captions": [
+          "保留项目，再审阅计划"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8537,
+        "time": 8549.584000009858
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8788,
+        "time": 8799.384000009852
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9038,
+        "time": 9049.484000009856
+      },
+      {
+        "captions": [
+          "执行已审阅计划，可恢复"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9290,
+        "time": 9299.684000009862
+      },
+      {
+        "captions": [
+          "执行已审阅计划，可恢复"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9540,
+        "time": 9549.984000009856
+      },
+      {
+        "captions": [
+          "执行已审阅计划，可恢复"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9791,
+        "time": 9807.48400000985
+      },
+      {
+        "captions": [
+          "执行已审阅计划，可恢复"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10043,
+        "time": 10057.984000009852
+      },
+      {
+        "captions": [
+          "执行已审阅计划，可恢复"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10295,
+        "time": 10308.18400000986
+      },
+      {
+        "captions": [
+          "执行已审阅计划，可恢复"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10546,
+        "time": 10558.284000009862
+      },
+      {
+        "captions": [
+          "执行已审阅计划，可恢复"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10796,
+        "time": 10808.18400000986
+      },
+      {
+        "captions": [
+          "执行已审阅计划，可恢复"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11048,
+        "time": 11058.384000009852
+      },
+      {
+        "captions": [
+          "执行已审阅计划，可恢复"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11299,
+        "time": 11308.284000009862
+      },
+      {
+        "captions": [
+          "执行已审阅计划，可恢复"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11550,
+        "time": 11566.684000009858
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11801,
+        "time": 11815.984000009865
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12051,
+        "time": 12066.684000009858
+      },
+      {
+        "captions": [
+          "文件散落，先扫描候选"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12302,
+        "time": 12316.684000009858
+      },
+      {
+        "captions": [
+          "文件散落，先扫描候选"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12553,
+        "time": 12566.684000009858
+      },
+      {
+        "captions": [
+          "文件散落，先扫描候选"
+        ],
+        "clockSpread": 0,
+        "count": 10,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12804,
+        "time": 12816.184000009856
+      }
+    ]
+  },
+  {
+    "id": "wukong-code",
+    "samples": [
+      {
+        "captions": [
+          "需求模糊，先明确目标"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 251,
+        "time": 266.2860000134515
+      },
+      {
+        "captions": [
+          "需求模糊，先明确目标"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 501,
+        "time": 516.5860000134472
+      },
+      {
+        "captions": [
+          "需求模糊，先明确目标"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 752,
+        "time": 766.6860000134506
+      },
+      {
+        "captions": [
+          "需求模糊，先明确目标"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1003,
+        "time": 1016.6860000134506
+      },
+      {
+        "captions": [
+          "需求模糊，先明确目标"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1254,
+        "time": 1265.8860000134382
+      },
+      {
+        "captions": [
+          "需求模糊，先明确目标"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1505,
+        "time": 1516.7860000134397
+      },
+      {
+        "captions": [
+          "需求模糊，先明确目标"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1756,
+        "time": 1766.1860000134482
+      },
+      {
+        "captions": [
+          "需求模糊，先明确目标"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2008,
+        "time": 2016.5860000134471
+      },
+      {
+        "captions": [
+          "需求模糊，先明确目标"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2259,
+        "time": 2274.8860000134387
+      },
+      {
+        "captions": [
+          "需求模糊，先明确目标"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2509,
+        "time": 2524.9860000134418
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2760,
+        "time": 2774.9860000134418
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3010,
+        "time": 3024.8860000134387
+      },
+      {
+        "captions": [
+          "写下spec，让验收可检查"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3261,
+        "time": 3274.9860000134418
+      },
+      {
+        "captions": [
+          "写下spec，让验收可检查"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3513,
+        "time": 3525.0860000134453
+      },
+      {
+        "captions": [
+          "写下spec，让验收可检查"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3765,
+        "time": 3774.9860000134418
+      },
+      {
+        "captions": [
+          "写下spec，让验收可检查"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4016,
+        "time": 4025.0860000134458
+      },
+      {
+        "captions": [
+          "写下spec，让验收可检查"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4267,
+        "time": 4283.386000013451
+      },
+      {
+        "captions": [
+          "写下spec，让验收可检查"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4517,
+        "time": 4533.286000013448
+      },
+      {
+        "captions": [
+          "写下spec，让验收可检查"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4768,
+        "time": 4783.386000013451
+      },
+      {
+        "captions": [
+          "写下spec，让验收可检查"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5020,
+        "time": 5033.286000013448
+      },
+      {
+        "captions": [
+          "写下spec，让验收可检查"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5271,
+        "time": 5283.086000013441
+      },
+      {
+        "captions": [
+          "写下spec，让验收可检查"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5522,
+        "time": 5533.286000013448
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5773,
+        "time": 5783.286000013448
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6024,
+        "time": 6032.986000013451
+      },
+      {
+        "captions": [
+          "先见失败，再补上实现"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6275,
+        "time": 6283.286000013448
+      },
+      {
+        "captions": [
+          "先见失败，再补上实现"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6527,
+        "time": 6541.686000013442
+      },
+      {
+        "captions": [
+          "先见失败，再补上实现"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6778,
+        "time": 6791.586000013439
+      },
+      {
+        "captions": [
+          "先见失败，再补上实现"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7030,
+        "time": 7041.586000013439
+      },
+      {
+        "captions": [
+          "先见失败，再补上实现"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7281,
+        "time": 7291.786000013445
+      },
+      {
+        "captions": [
+          "先见失败，再补上实现"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7532,
+        "time": 7541.686000013442
+      },
+      {
+        "captions": [
+          "先见失败，再补上实现"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7783,
+        "time": 7791.686000013442
+      },
+      {
+        "captions": [
+          "先见失败，再补上实现"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8034,
+        "time": 8049.986000013448
+      },
+      {
+        "captions": [
+          "先见失败，再补上实现"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8285,
+        "time": 8299.986000013447
+      },
+      {
+        "captions": [
+          "先见失败，再补上实现"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8536,
+        "time": 8549.986000013447
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8787,
+        "time": 8799.986000013447
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9038,
+        "time": 9049.986000013449
+      },
+      {
+        "captions": [
+          "同一测试通过，再评审验证"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9289,
+        "time": 9299.986000013449
+      },
+      {
+        "captions": [
+          "同一测试通过，再评审验证"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9541,
+        "time": 9549.986000013449
+      },
+      {
+        "captions": [
+          "同一测试通过，再评审验证"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9793,
+        "time": 9808.18600001345
+      },
+      {
+        "captions": [
+          "同一测试通过，再评审验证"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10044,
+        "time": 10058.386000013445
+      },
+      {
+        "captions": [
+          "同一测试通过，再评审验证"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10295,
+        "time": 10308.386000013445
+      },
+      {
+        "captions": [
+          "同一测试通过，再评审验证"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10546,
+        "time": 10558.18600001345
+      },
+      {
+        "captions": [
+          "同一测试通过，再评审验证"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10797,
+        "time": 10807.986000013443
+      },
+      {
+        "captions": [
+          "同一测试通过，再评审验证"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11047,
+        "time": 11058.28600001344
+      },
+      {
+        "captions": [
+          "同一测试通过，再评审验证"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11299,
+        "time": 11307.88600001344
+      },
+      {
+        "captions": [
+          "同一测试通过，再评审验证"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11551,
+        "time": 11566.686000013447
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11802,
+        "time": 11816.686000013447
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12053,
+        "time": 12066.586000013443
+      },
+      {
+        "captions": [
+          "需求模糊，先明确目标"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12304,
+        "time": 12315.88600001345
+      },
+      {
+        "captions": [
+          "需求模糊，先明确目标"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12556,
+        "time": 12566.686000013447
+      },
+      {
+        "captions": [
+          "需求模糊，先明确目标"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12807,
+        "time": 12815.88600001345
+      }
+    ]
+  },
+  {
+    "id": "image-inspirer",
+    "samples": [
+      {
+        "captions": [
+          "一个想法，还没有具体画面"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 251,
+        "time": 258.57900000613654
+      },
+      {
+        "captions": [
+          "一个想法，还没有具体画面"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 502,
+        "time": 508.279000006155
+      },
+      {
+        "captions": [
+          "一个想法，还没有具体画面"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 753,
+        "time": 758.3790000061583
+      },
+      {
+        "captions": [
+          "一个想法，还没有具体画面"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1003,
+        "time": 1008.3790000061584
+      },
+      {
+        "captions": [
+          "一个想法，还没有具体画面"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1254,
+        "time": 1258.5790000061363
+      },
+      {
+        "captions": [
+          "一个想法，还没有具体画面"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1505,
+        "time": 1508.5790000061363
+      },
+      {
+        "captions": [
+          "一个想法，还没有具体画面"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1756,
+        "time": 1757.8790000061415
+      },
+      {
+        "captions": [
+          "一个想法，还没有具体画面"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2008,
+        "time": 2008.5790000061363
+      },
+      {
+        "captions": [
+          "一个想法，还没有具体画面"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2259,
+        "time": 2266.9790000061594
+      },
+      {
+        "captions": [
+          "一个想法，还没有具体画面"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2510,
+        "time": 2516.8790000061563
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2761,
+        "time": 2766.8790000061563
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3013,
+        "time": 3016.9790000061594
+      },
+      {
+        "captions": [
+          "浏览案例，选中城市方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3264,
+        "time": 3266.8790000061563
+      },
+      {
+        "captions": [
+          "浏览案例，选中城市方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3516,
+        "time": 3516.9790000061594
+      },
+      {
+        "captions": [
+          "浏览案例，选中城市方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3768,
+        "time": 3775.279000006151
+      },
+      {
+        "captions": [
+          "浏览案例，选中城市方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4020,
+        "time": 4025.1790000061474
+      },
+      {
+        "captions": [
+          "浏览案例，选中城市方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4271,
+        "time": 4275.179000006147
+      },
+      {
+        "captions": [
+          "浏览案例，选中城市方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4524,
+        "time": 4525.179000006147
+      },
+      {
+        "captions": [
+          "浏览案例，选中城市方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4775,
+        "time": 4783.2790000061605
+      },
+      {
+        "captions": [
+          "浏览案例，选中城市方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5027,
+        "time": 5033.579000006142
+      },
+      {
+        "captions": [
+          "浏览案例，选中城市方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5278,
+        "time": 5282.979000006151
+      },
+      {
+        "captions": [
+          "浏览案例，选中城市方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5529,
+        "time": 5533.579000006142
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5780,
+        "time": 5783.579000006142
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6031,
+        "time": 6033.579000006142
+      },
+      {
+        "captions": [
+          "保留城市主体，改写画面风格"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6282,
+        "time": 6283.579000006142
+      },
+      {
+        "captions": [
+          "保留城市主体，改写画面风格"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6535,
+        "time": 6541.779000006159
+      },
+      {
+        "captions": [
+          "保留城市主体，改写画面风格"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6786,
+        "time": 6791.979000006137
+      },
+      {
+        "captions": [
+          "保留城市主体，改写画面风格"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7037,
+        "time": 7041.879000006162
+      },
+      {
+        "captions": [
+          "保留城市主体，改写画面风格"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7288,
+        "time": 7291.879000006162
+      },
+      {
+        "captions": [
+          "保留城市主体，改写画面风格"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7539,
+        "time": 7541.879000006162
+      },
+      {
+        "captions": [
+          "保留城市主体，改写画面风格"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7790,
+        "time": 7791.979000006137
+      },
+      {
+        "captions": [
+          "保留城市主体，改写画面风格"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8041,
+        "time": 8041.979000006137
+      },
+      {
+        "captions": [
+          "保留城市主体，改写画面风格"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8293,
+        "time": 8300.279000006156
+      },
+      {
+        "captions": [
+          "保留城市主体，改写画面风格"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8544,
+        "time": 8550.179000006154
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8795,
+        "time": 8800.179000006154
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9046,
+        "time": 9050.279000006156
+      },
+      {
+        "captions": [
+          "从案例出发，形成自己的方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9297,
+        "time": 9300.07900000615
+      },
+      {
+        "captions": [
+          "从案例出发，形成自己的方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9548,
+        "time": 9549.679000006136
+      },
+      {
+        "captions": [
+          "从案例出发，形成自己的方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9800,
+        "time": 9800.279000006156
+      },
+      {
+        "captions": [
+          "从案例出发，形成自己的方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10052,
+        "time": 10058.579000006148
+      },
+      {
+        "captions": [
+          "从案例出发，形成自己的方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10303,
+        "time": 10308.479000006144
+      },
+      {
+        "captions": [
+          "从案例出发，形成自己的方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10554,
+        "time": 10558.579000006148
+      },
+      {
+        "captions": [
+          "从案例出发，形成自己的方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10806,
+        "time": 10808.579000006148
+      },
+      {
+        "captions": [
+          "从案例出发，形成自己的方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11058,
+        "time": 11058.379000006142
+      },
+      {
+        "captions": [
+          "从案例出发，形成自己的方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11309,
+        "time": 11316.87900000614
+      },
+      {
+        "captions": [
+          "从案例出发，形成自己的方向"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11560,
+        "time": 11566.979000006142
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11812,
+        "time": 11816.979000006142
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12064,
+        "time": 12066.87900000614
+      },
+      {
+        "captions": [
+          "一个想法，还没有具体画面"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12315,
+        "time": 12316.87900000614
+      },
+      {
+        "captions": [
+          "一个想法，还没有具体画面"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12566,
+        "time": 12566.579000006155
+      },
+      {
+        "captions": [
+          "一个想法，还没有具体画面"
+        ],
+        "clockSpread": 0,
+        "count": 12,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12816,
+        "time": 12816.87900000614
+      }
+    ]
+  },
+  {
+    "id": "niukx",
+    "samples": [
+      {
+        "captions": [
+          "人和话题，还散在各处"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 251,
+        "time": 266.6960000022698
+      },
+      {
+        "captions": [
+          "人和话题，还散在各处"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 503,
+        "time": 517.4960000022679
+      },
+      {
+        "captions": [
+          "人和话题，还散在各处"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 755,
+        "time": 766.6960000022698
+      },
+      {
+        "captions": [
+          "人和话题，还散在各处"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1006,
+        "time": 1016.4960000022916
+      },
+      {
+        "captions": [
+          "人和话题，还散在各处"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1256,
+        "time": 1266.1960000022816
+      },
+      {
+        "captions": [
+          "人和话题，还散在各处"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1508,
+        "time": 1516.1960000022816
+      },
+      {
+        "captions": [
+          "人和话题，还散在各处"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1758,
+        "time": 1774.9960000022895
+      },
+      {
+        "captions": [
+          "人和话题，还散在各处"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2010,
+        "time": 2015.996000002275
+      },
+      {
+        "captions": [
+          "人和话题，还散在各处"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2262,
+        "time": 2274.39600000227
+      },
+      {
+        "captions": [
+          "人和话题，还散在各处"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2513,
+        "time": 2524.9960000022893
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2764,
+        "time": 2774.796000002283
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3015,
+        "time": 3024.9960000022893
+      },
+      {
+        "captions": [
+          "建立一个自己的社区空间"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3267,
+        "time": 3283.296000002281
+      },
+      {
+        "captions": [
+          "建立一个自己的社区空间"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3519,
+        "time": 3533.3960000022844
+      },
+      {
+        "captions": [
+          "建立一个自己的社区空间"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3769,
+        "time": 3783.496000002287
+      },
+      {
+        "captions": [
+          "建立一个自己的社区空间"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4020,
+        "time": 4032.596000002286
+      },
+      {
+        "captions": [
+          "建立一个自己的社区空间"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4271,
+        "time": 4283.396000002284
+      },
+      {
+        "captions": [
+          "建立一个自己的社区空间"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4522,
+        "time": 4533.396000002284
+      },
+      {
+        "captions": [
+          "建立一个自己的社区空间"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4773,
+        "time": 4783.396000002284
+      },
+      {
+        "captions": [
+          "建立一个自己的社区空间"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5024,
+        "time": 5033.396000002284
+      },
+      {
+        "captions": [
+          "建立一个自己的社区空间"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5277,
+        "time": 5291.396000002265
+      },
+      {
+        "captions": [
+          "建立一个自己的社区空间"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5527,
+        "time": 5541.796000002279
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5779,
+        "time": 5791.596000002272
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6030,
+        "time": 6041.096000002284
+      },
+      {
+        "captions": [
+          "发布话题，有人接上想法"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6280,
+        "time": 6291.6960000022755
+      },
+      {
+        "captions": [
+          "发布话题，有人接上想法"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6531,
+        "time": 6541.596000002272
+      },
+      {
+        "captions": [
+          "发布话题，有人接上想法"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6783,
+        "time": 6790.99600000228
+      },
+      {
+        "captions": [
+          "发布话题，有人接上想法"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7035,
+        "time": 7049.996000002267
+      },
+      {
+        "captions": [
+          "发布话题，有人接上想法"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7286,
+        "time": 7299.896000002292
+      },
+      {
+        "captions": [
+          "发布话题，有人接上想法"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7537,
+        "time": 7549.896000002292
+      },
+      {
+        "captions": [
+          "发布话题，有人接上想法"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7787,
+        "time": 7799.996000002267
+      },
+      {
+        "captions": [
+          "发布话题，有人接上想法"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8039,
+        "time": 8049.896000002292
+      },
+      {
+        "captions": [
+          "发布话题，有人接上想法"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8291,
+        "time": 8299.996000002267
+      },
+      {
+        "captions": [
+          "发布话题，有人接上想法"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8543,
+        "time": 8558.396000002289
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8794,
+        "time": 8808.396000002289
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9045,
+        "time": 9057.696000002266
+      },
+      {
+        "captions": [
+          "一次次交流，让连接留下来"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9297,
+        "time": 9308.296000002289
+      },
+      {
+        "captions": [
+          "一次次交流，让连接留下来"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9548,
+        "time": 9558.296000002289
+      },
+      {
+        "captions": [
+          "一次次交流，让连接留下来"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9800,
+        "time": 9815.896000002283
+      },
+      {
+        "captions": [
+          "一次次交流，让连接留下来"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10053,
+        "time": 10066.996000002291
+      },
+      {
+        "captions": [
+          "一次次交流，让连接留下来"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10304,
+        "time": 10316.196000002265
+      },
+      {
+        "captions": [
+          "一次次交流，让连接留下来"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10555,
+        "time": 10566.69600000228
+      },
+      {
+        "captions": [
+          "一次次交流，让连接留下来"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10806,
+        "time": 10816.196000002265
+      },
+      {
+        "captions": [
+          "一次次交流，让连接留下来"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11057,
+        "time": 11066.69600000228
+      },
+      {
+        "captions": [
+          "一次次交流，让连接留下来"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11310,
+        "time": 11316.796000002283
+      },
+      {
+        "captions": [
+          "一次次交流，让连接留下来"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11562,
+        "time": 11574.296000002278
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11813,
+        "time": 11824.996000002271
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12064,
+        "time": 12074.896000002267
+      },
+      {
+        "captions": [
+          "人和话题，还散在各处"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12316,
+        "time": 12324.996000002271
+      },
+      {
+        "captions": [
+          "人和话题，还散在各处"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12568,
+        "time": 12583.296000002292
+      },
+      {
+        "captions": [
+          "人和话题，还散在各处"
+        ],
+        "clockSpread": 0,
+        "count": 14,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12819,
+        "time": 12832.796000002276
+      }
+    ]
+  },
+  {
+    "id": "knowledge",
+    "samples": [
+      {
+        "captions": [
+          "有个问题，不知从哪开始"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 250,
+        "time": 259.04800000498085
+      },
+      {
+        "captions": [
+          "有个问题，不知从哪开始"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 503,
+        "time": 509.14800000498417
+      },
+      {
+        "captions": [
+          "有个问题，不知从哪开始"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 755,
+        "time": 758.6480000049676
+      },
+      {
+        "captions": [
+          "有个问题，不知从哪开始"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1006,
+        "time": 1009.0480000049808
+      },
+      {
+        "captions": [
+          "有个问题，不知从哪开始"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1257,
+        "time": 1259.0480000049808
+      },
+      {
+        "captions": [
+          "有个问题，不知从哪开始"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1509,
+        "time": 1517.4480000049757
+      },
+      {
+        "captions": [
+          "有个问题，不知从哪开始"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1759,
+        "time": 1767.4480000049757
+      },
+      {
+        "captions": [
+          "有个问题，不知从哪开始"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2010,
+        "time": 2017.348000004972
+      },
+      {
+        "captions": [
+          "有个问题，不知从哪开始"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2261,
+        "time": 2267.348000004972
+      },
+      {
+        "captions": [
+          "有个问题，不知从哪开始"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2512,
+        "time": 2517.4480000049753
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2763,
+        "time": 2767.4480000049753
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3015,
+        "time": 3016.948000004987
+      },
+      {
+        "captions": [
+          "找到课程、文档和案例"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3267,
+        "time": 3267.4480000049753
+      },
+      {
+        "captions": [
+          "找到课程、文档和案例"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3518,
+        "time": 3517.4480000049753
+      },
+      {
+        "captions": [
+          "找到课程、文档和案例"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3770,
+        "time": 3775.748000004967
+      },
+      {
+        "captions": [
+          "找到课程、文档和案例"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4022,
+        "time": 4025.748000004967
+      },
+      {
+        "captions": [
+          "找到课程、文档和案例"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4273,
+        "time": 4276.14800000498
+      },
+      {
+        "captions": [
+          "找到课程、文档和案例"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4525,
+        "time": 4525.648000004992
+      },
+      {
+        "captions": [
+          "找到课程、文档和案例"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4776,
+        "time": 4784.14800000499
+      },
+      {
+        "captions": [
+          "找到课程、文档和案例"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5026,
+        "time": 5034.0480000049865
+      },
+      {
+        "captions": [
+          "找到课程、文档和案例"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5277,
+        "time": 5284.0480000049865
+      },
+      {
+        "captions": [
+          "找到课程、文档和案例"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5528,
+        "time": 5534.0480000049865
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5778,
+        "time": 5783.54800000497
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6029,
+        "time": 6033.448000004966
+      },
+      {
+        "captions": [
+          "打开案例，把步骤学明白"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6280,
+        "time": 6283.748000004976
+      },
+      {
+        "captions": [
+          "打开案例，把步骤学明白"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6531,
+        "time": 6534.0480000049865
+      },
+      {
+        "captions": [
+          "打开案例，把步骤学明白"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6783,
+        "time": 6784.0480000049865
+      },
+      {
+        "captions": [
+          "打开案例，把步骤学明白"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7033,
+        "time": 7042.348000004978
+      },
+      {
+        "captions": [
+          "打开案例，把步骤学明白"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7284,
+        "time": 7292.348000004978
+      },
+      {
+        "captions": [
+          "打开案例，把步骤学明白"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7535,
+        "time": 7541.848000004989
+      },
+      {
+        "captions": [
+          "打开案例，把步骤学明白"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7785,
+        "time": 7792.348000004978
+      },
+      {
+        "captions": [
+          "打开案例，把步骤学明白"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8036,
+        "time": 8042.448000004981
+      },
+      {
+        "captions": [
+          "打开案例，把步骤学明白"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8288,
+        "time": 8291.54800000498
+      },
+      {
+        "captions": [
+          "打开案例，把步骤学明白"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8539,
+        "time": 8541.84800000499
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8790,
+        "time": 8792.44800000498
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9042,
+        "time": 9050.748000004973
+      },
+      {
+        "captions": [
+          "带回任务，一步步用起来"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9294,
+        "time": 9300.648000004969
+      },
+      {
+        "captions": [
+          "带回任务，一步步用起来"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9545,
+        "time": 9550.748000004973
+      },
+      {
+        "captions": [
+          "带回任务，一步步用起来"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9796,
+        "time": 9800.448000004992
+      },
+      {
+        "captions": [
+          "带回任务，一步步用起来"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10047,
+        "time": 10050.448000004992
+      },
+      {
+        "captions": [
+          "带回任务，一步步用起来"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10298,
+        "time": 10300.748000004973
+      },
+      {
+        "captions": [
+          "带回任务，一步步用起来"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10549,
+        "time": 10550.248000004984
+      },
+      {
+        "captions": [
+          "带回任务，一步步用起来"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10800,
+        "time": 10809.148000004969
+      },
+      {
+        "captions": [
+          "带回任务，一步步用起来"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11054,
+        "time": 11059.048000004992
+      },
+      {
+        "captions": [
+          "带回任务，一步步用起来"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11304,
+        "time": 11308.848000004986
+      },
+      {
+        "captions": [
+          "带回任务，一步步用起来"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11556,
+        "time": 11559.048000004992
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11807,
+        "time": 11809.048000004992
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12058,
+        "time": 12058.64800000498
+      },
+      {
+        "captions": [
+          "有个问题，不知从哪开始"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12309,
+        "time": 12317.348000004984
+      },
+      {
+        "captions": [
+          "有个问题，不知从哪开始"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12562,
+        "time": 12567.54800000499
+      },
+      {
+        "captions": [
+          "有个问题，不知从哪开始"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12814,
+        "time": 12817.54800000499
+      }
+    ]
+  },
+  {
+    "id": "community",
+    "samples": [
+      {
+        "captions": [
+          "做到这里，卡住了"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 251,
+        "time": 258.4370000032834
+      },
+      {
+        "captions": [
+          "做到这里，卡住了"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 502,
+        "time": 508.83700000326826
+      },
+      {
+        "captions": [
+          "做到这里，卡住了"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 754,
+        "time": 758.8370000032683
+      },
+      {
+        "captions": [
+          "做到这里，卡住了"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1005,
+        "time": 1008.8370000032684
+      },
+      {
+        "captions": [
+          "做到这里，卡住了"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1256,
+        "time": 1257.9370000032668
+      },
+      {
+        "captions": [
+          "做到这里，卡住了"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1508,
+        "time": 1508.737000003265
+      },
+      {
+        "captions": [
+          "做到这里，卡住了"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 1760,
+        "time": 1767.1370000032596
+      },
+      {
+        "captions": [
+          "做到这里，卡住了"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2011,
+        "time": 2016.237000003258
+      },
+      {
+        "captions": [
+          "做到这里，卡住了"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2261,
+        "time": 2267.237000003263
+      },
+      {
+        "captions": [
+          "做到这里，卡住了"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2513,
+        "time": 2517.1370000032593
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 2764,
+        "time": 2767.237000003263
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3016,
+        "time": 3017.1370000032593
+      },
+      {
+        "captions": [
+          "把具体问题带进交流"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3267,
+        "time": 3275.2370000032724
+      },
+      {
+        "captions": [
+          "把具体问题带进交流"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3517,
+        "time": 3525.337000003276
+      },
+      {
+        "captions": [
+          "把具体问题带进交流"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 3769,
+        "time": 3775.537000003282
+      },
+      {
+        "captions": [
+          "把具体问题带进交流"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4020,
+        "time": 4025.537000003282
+      },
+      {
+        "captions": [
+          "把具体问题带进交流"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4270,
+        "time": 4275.137000003269
+      },
+      {
+        "captions": [
+          "把具体问题带进交流"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4521,
+        "time": 4525.537000003283
+      },
+      {
+        "captions": [
+          "把具体问题带进交流"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 4772,
+        "time": 4774.937000003263
+      },
+      {
+        "captions": [
+          "把具体问题带进交流"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5023,
+        "time": 5025.4370000032795
+      },
+      {
+        "captions": [
+          "把具体问题带进交流"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5276,
+        "time": 5283.937000003278
+      },
+      {
+        "captions": [
+          "把具体问题带进交流"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5527,
+        "time": 5533.037000003276
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 5777,
+        "time": 5783.837000003274
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6028,
+        "time": 6033.337000003257
+      },
+      {
+        "captions": [
+          "讨论思路，找到下一步"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6279,
+        "time": 6283.837000003274
+      },
+      {
+        "captions": [
+          "讨论思路，找到下一步"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6531,
+        "time": 6533.43700000326
+      },
+      {
+        "captions": [
+          "讨论思路，找到下一步"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 6783,
+        "time": 6783.837000003274
+      },
+      {
+        "captions": [
+          "讨论思路，找到下一步"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7035,
+        "time": 7042.237000003269
+      },
+      {
+        "captions": [
+          "讨论思路，找到下一步"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7286,
+        "time": 7291.737000003281
+      },
+      {
+        "captions": [
+          "讨论思路，找到下一步"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7537,
+        "time": 7542.137000003266
+      },
+      {
+        "captions": [
+          "讨论思路，找到下一步"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 7787,
+        "time": 7792.237000003269
+      },
+      {
+        "captions": [
+          "讨论思路，找到下一步"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8038,
+        "time": 8042.137000003266
+      },
+      {
+        "captions": [
+          "讨论思路，找到下一步"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8289,
+        "time": 8292.137000003266
+      },
+      {
+        "captions": [
+          "讨论思路，找到下一步"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8541,
+        "time": 8542.137000003266
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 8793,
+        "time": 8800.53700000326
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9046,
+        "time": 9050.437000003283
+      },
+      {
+        "captions": [
+          "动手试，再带回实践反馈"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9298,
+        "time": 9300.53700000326
+      },
+      {
+        "captions": [
+          "动手试，再带回实践反馈"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9549,
+        "time": 9550.437000003283
+      },
+      {
+        "captions": [
+          "动手试，再带回实践反馈"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 9801,
+        "time": 9808.83700000328
+      },
+      {
+        "captions": [
+          "动手试，再带回实践反馈"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10051,
+        "time": 10058.83700000328
+      },
+      {
+        "captions": [
+          "动手试，再带回实践反馈"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10302,
+        "time": 10308.737000003275
+      },
+      {
+        "captions": [
+          "动手试，再带回实践反馈"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10553,
+        "time": 10558.83700000328
+      },
+      {
+        "captions": [
+          "动手试，再带回实践反馈"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 10804,
+        "time": 10808.83700000328
+      },
+      {
+        "captions": [
+          "动手试，再带回实践反馈"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11055,
+        "time": 11058.83700000328
+      },
+      {
+        "captions": [
+          "动手试，再带回实践反馈"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11306,
+        "time": 11308.737000003275
+      },
+      {
+        "captions": [
+          "动手试，再带回实践反馈"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11557,
+        "time": 11558.737000003275
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 11808,
+        "time": 11808.937000003283
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12058,
+        "time": 12067.137000003271
+      },
+      {
+        "captions": [
+          "做到这里，卡住了"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12308,
+        "time": 12317.137000003271
+      },
+      {
+        "captions": [
+          "做到这里，卡住了"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12559,
+        "time": 12566.437000003276
+      },
+      {
+        "captions": [
+          "做到这里，卡住了"
+        ],
+        "clockSpread": 0,
+        "count": 11,
+        "environmentOpacity": 1,
+        "overflow": [
+          false,
+          false
+        ],
+        "sameInstances": true,
+        "states": [
+          "running"
+        ],
+        "t": 12810,
+        "time": 12817.137000003271
+      }
+    ]
+  }
+]

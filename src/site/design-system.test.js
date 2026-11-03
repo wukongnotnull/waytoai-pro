@@ -109,4 +109,18 @@ describe('design system showcase', () => {
     expect(root.innerHTML).toContain('href="/qnoto"')
     expect(root.innerHTML).not.toContain('href="/zh-TW/qnoto"')
   })
+
+  it('gives work illustrations the full width of compact specimen cards', () => {
+    const style = document.createElement('style')
+    style.textContent = ['../styles/_components.css', '../styles/ds-showcase.css']
+      .map(path => readFileSync(resolve(here, path), 'utf8')).join('\n')
+    document.head.append(style)
+    try {
+      const card = root.querySelector('.ds-card-grid > .chronobee-spotlight')
+      expect(card.querySelector('.product-spotlight-visual')).not.toBeNull()
+      expect(getComputedStyle(card).gridTemplateColumns).toBe('minmax(0, 1fr)')
+    } finally {
+      style.remove()
+    }
+  })
 })

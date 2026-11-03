@@ -1,0 +1,169 @@
+{
+  "lifecycle": {
+    "after": 117.5719999795315,
+    "frozen": 117.5719999795315,
+    "frozenProgress": true,
+    "initial": 100.97199997953132,
+    "offscreenPaused": true,
+    "resumed": true,
+    "sameInstances": true
+  },
+  "pause": {
+    "pressed": "true",
+    "states": [
+      "paused"
+    ]
+  },
+  "keyboard": {
+    "label": "暂停动画",
+    "pressed": "false"
+  },
+  "reduced": {
+    "hidden": true,
+    "stories": [
+      {
+        "captions": [
+          "在新画面复用同一种运动"
+        ],
+        "id": "story-motion-prompt",
+        "overflow": [
+          false,
+          false
+        ],
+        "tracks": 0
+      },
+      {
+        "captions": [
+          "配合，为出手创造空间"
+        ],
+        "id": "story-blockhoops",
+        "overflow": [
+          false,
+          false
+        ],
+        "tracks": 0
+      },
+      {
+        "captions": [
+          "展开分件，再装回同一机体"
+        ],
+        "id": "story-spider-turret",
+        "overflow": [
+          false,
+          false
+        ],
+        "tracks": 0
+      },
+      {
+        "captions": [
+          "分支与合流，一图读懂"
+        ],
+        "id": "story-git-graph",
+        "overflow": [
+          false,
+          false
+        ],
+        "tracks": 0
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "id": "story-qnoto",
+        "overflow": [
+          false,
+          false
+        ],
+        "tracks": 0
+      },
+      {
+        "captions": [
+          "回看类别，看清时间去向"
+        ],
+        "id": "story-chronobee",
+        "overflow": [
+          false,
+          false
+        ],
+        "tracks": 0
+      },
+      {
+        "captions": [
+          "执行已审阅计划，可恢复"
+        ],
+        "id": "story-vole",
+        "overflow": [
+          false,
+          false
+        ],
+        "tracks": 0
+      },
+      {
+        "captions": [
+          "同一测试通过，再评审验证"
+        ],
+        "id": "story-wukong-code",
+        "overflow": [
+          false,
+          false
+        ],
+        "tracks": 0
+      },
+      {
+        "captions": [
+          "从案例出发，形成自己的方向"
+        ],
+        "id": "story-image-inspirer",
+        "overflow": [
+          false,
+          false
+        ],
+        "tracks": 0
+      },
+      {
+        "captions": [
+          "一次次交流，让连接留下来"
+        ],
+        "id": "story-niukx",
+        "overflow": [
+          false,
+          false
+        ],
+        "tracks": 0
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "id": "story-pangu",
+        "overflow": [
+          false,
+          false
+        ],
+        "tracks": 0
+      },
+      {
+        "captions": [
+          "带回任务，一步步用起来"
+        ],
+        "id": "story-knowledge",
+        "overflow": [
+          false,
+          false
+        ],
+        "tracks": 0
+      },
+      {
+        "captions": [
+          "动手试，再带回实践反馈"
+        ],
+        "id": "story-community",
+        "overflow": [
+          false,
+          false
+        ],
+        "tracks": 0
+      }
+    ]
+  }
+}

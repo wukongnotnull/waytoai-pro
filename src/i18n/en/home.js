@@ -1,3 +1,5 @@
+import { homeStories } from './home-stories.js'
+
 export const home = {
   meta: {
     title: 'WayToAI — AI learning and products for fans | by WuKongNotNull',
@@ -103,6 +105,7 @@ export const home = {
     title: 'My Work',
     subtitle: 'Bringing ideas to life with AI',
     motion: { pause: 'Pause animations', play: 'Play animations' },
+    stories: homeStories,
     spotlights: [
       {"kicker": "AI motion library", "title": "Motion Prompt", "description": "Explore 392 animated examples of camera moves, web effects and UI motion. Copy prompts for your AI.", "cta": "Explore Motion Prompt →", "path": "/motion-prompt/", "visual": "features", "features": ["392", "Canvas + DOM", "MIT"]},
       {"kicker": "Interactive 3D artwork", "title": "Block Hoops", "description": "Watch autonomous 4v4 basketball on a floating city block. Tune team AI, rules, time and weather.", "cta": "Experience Block Hoops →", "path": "/block-hoops/", "visual": "blockhoops"},

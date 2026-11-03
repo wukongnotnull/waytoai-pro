@@ -1,0 +1,54 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+ ❯ src/components/spotlight-stories/ratio.test.js (6 tests | 6 failed) 443ms
+     × gives all thirteen illustrations a border-box 16:9 frame without a competing minimum height 205ms
+     × contains the three narrative compositions without allowing their intrinsic height to resize the frame 68ms
+     × gives all thirteen illustrations a border-box 16:9 frame without a competing minimum height 47ms
+     × contains the three narrative compositions without allowing their intrinsic height to resize the frame 45ms
+     × gives all thirteen illustrations a border-box 16:9 frame without a competing minimum height 41ms
+     × contains the three narrative compositions without allowing their intrinsic height to resize the frame 35ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/spotlight-stories/ratio.test.js > zh-CN work illustration frames > gives all thirteen illustrations a border-box 16:9 frame without a competing minimum height
+ FAIL  src/components/spotlight-stories/ratio.test.js > zh-TW work illustration frames > gives all thirteen illustrations a border-box 16:9 frame without a competing minimum height
+ FAIL  src/components/spotlight-stories/ratio.test.js > en work illustration frames > gives all thirteen illustrations a border-box 16:9 frame without a competing minimum height
+AssertionError: features: expected 'auto' to be '16 / 9' // Object.is equality
+
+Expected: "16 / 9"
+Received: "auto"
+
+ ❯ src/components/spotlight-stories/ratio.test.js:18:66
+     16|       for (const frame of frames) {
+     17|         const style = window.getComputedStyle(frame)
+     18|         expect(style.aspectRatio, frame.dataset.spotlightVisual).toBe(…
+       |                                                                  ^
+     19|         expect(style.boxSizing).toBe('border-box')
+     20|         expect(parseFloat(style.minHeight)).toBe(0)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/components/spotlight-stories/ratio.test.js > zh-CN work illustration frames > contains the three narrative compositions without allowing their intrinsic height to resize the frame
+ FAIL  src/components/spotlight-stories/ratio.test.js > zh-TW work illustration frames > contains the three narrative compositions without allowing their intrinsic height to resize the frame
+ FAIL  src/components/spotlight-stories/ratio.test.js > en work illustration frames > contains the three narrative compositions without allowing their intrinsic height to resize the frame
+AssertionError: story-blockhoops: expected 'relative' to be 'absolute' // Object.is equality
+
+Expected: "absolute"
+Received: "relative"
+
+ ❯ src/components/spotlight-stories/ratio.test.js:31:42
+     29|       for (const story of stories) {
+     30|         const style = window.getComputedStyle(story)
+     31|         expect(style.position, story.id).toBe('absolute')
+       |                                          ^
+     32|         expect(style.width, story.id).toBe('auto')
+     33|         expect(style.height, story.id).toBe('auto')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  18:39:21
+   Duration  1.03s (transform 92ms, setup 0ms, import 444ms, tests 443ms, environment 0ms)

@@ -1,0 +1,508 @@
+{
+  "id": "blockhoops",
+  "tracks": 28,
+  "durations": [
+    12000
+  ],
+  "sameInstances": true,
+  "samples": [
+    {
+      "elapsed": 2,
+      "time": 83,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "持球受阻，接应还没出现"
+      ]
+    },
+    {
+      "elapsed": 251,
+      "time": 333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "持球受阻，接应还没出现"
+      ]
+    },
+    {
+      "elapsed": 501,
+      "time": 583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "持球受阻，接应还没出现"
+      ]
+    },
+    {
+      "elapsed": 751,
+      "time": 833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "持球受阻，接应还没出现"
+      ]
+    },
+    {
+      "elapsed": 1007,
+      "time": 1083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "持球受阻，接应还没出现"
+      ]
+    },
+    {
+      "elapsed": 1251,
+      "time": 1333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "持球受阻，接应还没出现"
+      ]
+    },
+    {
+      "elapsed": 1502,
+      "time": 1583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "持球受阻，接应还没出现"
+      ]
+    },
+    {
+      "elapsed": 1751,
+      "time": 1833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "持球受阻，接应还没出现"
+      ]
+    },
+    {
+      "elapsed": 2003,
+      "time": 2083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "持球受阻，接应还没出现"
+      ]
+    },
+    {
+      "elapsed": 2251,
+      "time": 2333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 2502,
+      "time": 2583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 2752,
+      "time": 2824,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "调整偏好，让球流动起来"
+      ]
+    },
+    {
+      "elapsed": 3001,
+      "time": 3083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "调整偏好，让球流动起来"
+      ]
+    },
+    {
+      "elapsed": 3251,
+      "time": 3333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "调整偏好，让球流动起来"
+      ]
+    },
+    {
+      "elapsed": 3501,
+      "time": 3583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "调整偏好，让球流动起来"
+      ]
+    },
+    {
+      "elapsed": 3751,
+      "time": 3833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "调整偏好，让球流动起来"
+      ]
+    },
+    {
+      "elapsed": 4000,
+      "time": 4083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "调整偏好，让球流动起来"
+      ]
+    },
+    {
+      "elapsed": 4251,
+      "time": 4333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 4501,
+      "time": 4583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 4751,
+      "time": 4833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "队友接应，连续传导"
+      ]
+    },
+    {
+      "elapsed": 5001,
+      "time": 5083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "队友接应，连续传导"
+      ]
+    },
+    {
+      "elapsed": 5259,
+      "time": 5342,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "队友接应，连续传导"
+      ]
+    },
+    {
+      "elapsed": 5500,
+      "time": 5583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "队友接应，连续传导"
+      ]
+    },
+    {
+      "elapsed": 5751,
+      "time": 5833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "队友接应，连续传导"
+      ]
+    },
+    {
+      "elapsed": 6001,
+      "time": 6083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "队友接应，连续传导"
+      ]
+    },
+    {
+      "elapsed": 6251,
+      "time": 6333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "队友接应，连续传导"
+      ]
+    },
+    {
+      "elapsed": 6502,
+      "time": 6583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "队友接应，连续传导"
+      ]
+    },
+    {
+      "elapsed": 6751,
+      "time": 6833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "队友接应，连续传导"
+      ]
+    },
+    {
+      "elapsed": 7001,
+      "time": 7083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "队友接应，连续传导"
+      ]
+    },
+    {
+      "elapsed": 7250,
+      "time": 7333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "队友接应，连续传导"
+      ]
+    },
+    {
+      "elapsed": 7501,
+      "time": 7583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "队友接应，连续传导"
+      ]
+    },
+    {
+      "elapsed": 7751,
+      "time": 7833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "队友接应，连续传导"
+      ]
+    },
+    {
+      "elapsed": 8001,
+      "time": 8083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "队友接应，连续传导"
+      ]
+    },
+    {
+      "elapsed": 8251,
+      "time": 8333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 8501,
+      "time": 8583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 8751,
+      "time": 8833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "配合，为出手创造空间"
+      ]
+    },
+    {
+      "elapsed": 9001,
+      "time": 9083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "配合，为出手创造空间"
+      ]
+    },
+    {
+      "elapsed": 9250,
+      "time": 9333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "配合，为出手创造空间"
+      ]
+    },
+    {
+      "elapsed": 9501,
+      "time": 9583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "配合，为出手创造空间"
+      ]
+    },
+    {
+      "elapsed": 9759,
+      "time": 9842,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "配合，为出手创造空间"
+      ]
+    },
+    {
+      "elapsed": 10001,
+      "time": 10083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "配合，为出手创造空间"
+      ]
+    },
+    {
+      "elapsed": 10251,
+      "time": 10333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "配合，为出手创造空间"
+      ]
+    },
+    {
+      "elapsed": 10501,
+      "time": 10583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "配合，为出手创造空间"
+      ]
+    },
+    {
+      "elapsed": 10751,
+      "time": 10833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "配合，为出手创造空间"
+      ]
+    },
+    {
+      "elapsed": 11001,
+      "time": 11083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "配合，为出手创造空间"
+      ]
+    },
+    {
+      "elapsed": 11250,
+      "time": 11333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "配合，为出手创造空间"
+      ]
+    },
+    {
+      "elapsed": 11501,
+      "time": 11583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "配合，为出手创造空间"
+      ]
+    },
+    {
+      "elapsed": 11751,
+      "time": 11833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "配合，为出手创造空间"
+      ]
+    },
+    {
+      "elapsed": 12001,
+      "time": 12083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "持球受阻，接应还没出现"
+      ]
+    },
+    {
+      "elapsed": 12251,
+      "time": 12333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "持球受阻，接应还没出现"
+      ]
+    },
+    {
+      "elapsed": 12500,
+      "time": 12583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "持球受阻，接应还没出现"
+      ]
+    }
+  ]
+}

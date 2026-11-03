@@ -1,0 +1,1965 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+10 │ @import 'bootstrap/scss/functions';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 10:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │ @import 'bootstrap/scss/variables';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 11:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+12 │ @import 'bootstrap/scss/variables-dark';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 12:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+13 │ @import 'bootstrap/scss/maps';
+   │         ^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 13:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+14 │ @import 'bootstrap/scss/mixins';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 14:9  root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$value"): $value; else: $arg)
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:55  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$key"): $key; else: if($arg == "$value", $value, $arg))
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:30  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($l1 > $l2): divide($l1 + 0.05, $l2 + 0.05); else: divide($l2 + 0.05, $l1 + 0.05))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+177 │   @return if($l1 > $l2, divide($l1 + .05, $l2 + .05), divide($l2 + .05, $l1 + .05));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 177:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass(divide($value, 255) < 0.04045): divide(divide($value, 255), 12.92); else: nth($_luminance-list, $value + 1))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+191 │     $value: if(divide($value, 255) < .04045, divide(divide($value, 255), 12.92), nth($_luminance-list, $value + 1));
+    │             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 191:13  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($weight > 0): shade-color($color, $weight); else: tint-color($color, -$weight))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+217 │   @return if($weight > 0, shade-color($color, $weight), tint-color($color, -$weight));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 217:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+207 │   @return mix(white, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 207:11  tint-color()
+    node_modules/bootstrap/scss/_variables.scss 79:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+212 │   @return mix(black, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 212:11  shade-color()
+    node_modules/bootstrap/scss/_variables.scss 84:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+342 │ $light-bg-subtle:         mix($gray-100, $white) !default;
+    │                           ^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_variables.scss 342:27  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                              ^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:30  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                                                   ^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:51  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+185 │     "r": red($color),
+    │          ^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 185:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+186 │     "g": green($color),
+    │          ^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 186:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: blue() is deprecated. Suggestion:
+
+color.channel($color, "blue", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+187 │     "b": blue($color)
+    │          ^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 187:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │           ^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:11   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │                        ^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:24   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+WARNING: 230 repetitive deprecation warnings omitted.
+Run in verbose mode to see all warnings.
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+10 │ @import 'bootstrap/scss/functions';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 10:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │ @import 'bootstrap/scss/variables';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 11:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+12 │ @import 'bootstrap/scss/variables-dark';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 12:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+13 │ @import 'bootstrap/scss/maps';
+   │         ^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 13:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+14 │ @import 'bootstrap/scss/mixins';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 14:9  root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$value"): $value; else: $arg)
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:55  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$key"): $key; else: if($arg == "$value", $value, $arg))
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:30  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($l1 > $l2): divide($l1 + 0.05, $l2 + 0.05); else: divide($l2 + 0.05, $l1 + 0.05))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+177 │   @return if($l1 > $l2, divide($l1 + .05, $l2 + .05), divide($l2 + .05, $l1 + .05));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 177:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass(divide($value, 255) < 0.04045): divide(divide($value, 255), 12.92); else: nth($_luminance-list, $value + 1))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+191 │     $value: if(divide($value, 255) < .04045, divide(divide($value, 255), 12.92), nth($_luminance-list, $value + 1));
+    │             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 191:13  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($weight > 0): shade-color($color, $weight); else: tint-color($color, -$weight))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+217 │   @return if($weight > 0, shade-color($color, $weight), tint-color($color, -$weight));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 217:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+207 │   @return mix(white, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 207:11  tint-color()
+    node_modules/bootstrap/scss/_variables.scss 79:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+212 │   @return mix(black, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 212:11  shade-color()
+    node_modules/bootstrap/scss/_variables.scss 84:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+342 │ $light-bg-subtle:         mix($gray-100, $white) !default;
+    │                           ^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_variables.scss 342:27  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                              ^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:30  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                                                   ^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:51  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+185 │     "r": red($color),
+    │          ^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 185:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+186 │     "g": green($color),
+    │          ^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 186:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: blue() is deprecated. Suggestion:
+
+color.channel($color, "blue", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+187 │     "b": blue($color)
+    │          ^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 187:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │           ^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:11   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │                        ^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:24   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+WARNING: 230 repetitive deprecation warnings omitted.
+Run in verbose mode to see all warnings.
+
+ ❯ src/i18n/cjk-autospace-copy.test.js (36 tests | 7 failed) 103ms
+     × zh-CN/home-stories-creation.js 没有汉字与拉丁之间的半角空格 11ms
+     × zh-CN/home-stories.js 没有汉字与拉丁之间的半角空格 6ms
+     × zh-CN/home.js 没有汉字与拉丁之间的半角空格 18ms
+     × zh-TW/home-stories-creation.js 没有汉字与拉丁之间的半角空格 1ms
+     × zh-TW/home-stories.js 没有汉字与拉丁之间的半角空格 1ms
+     × zh-TW/home.js 没有汉字与拉丁之间的半角空格 2ms
+     × 中文首页仅已批准的个人介绍使用句号 1ms
+ ❯ src/styles/hero-buttons-size.test.js (6 tests | 1 failed) 20ms
+     × includes core sections and card counts from live data 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/i18n/cjk-autospace-copy.test.js > 中文文案：去 CJK–Latin 手工空格 > zh-CN/home-stories-creation.js 没有汉字与拉丁之间的半角空格
+AssertionError: zh-CN/home-stories-creation.js 存在手工空格：
+[
+  [
+    "features.handoff",
+    "交给 AI"
+  ]
+]: expected [ [ 'features.handoff', '交给 AI' ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "features.handoff",
++     "交给 AI",
++   ],
++ ]
+
+ ❯ src/i18n/cjk-autospace-copy.test.js:91:11
+     89|           offenders,
+     90|           `${locale}/${file} 存在手工空格：\n${JSON.stringify(offenders, null…
+     91|         ).toEqual([])
+       |           ^
+     92|       })
+     93|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/i18n/cjk-autospace-copy.test.js > 中文文案：去 CJK–Latin 手工空格 > zh-CN/home-stories.js 没有汉字与拉丁之间的半角空格
+AssertionError: zh-CN/home-stories.js 存在手工空格：
+[
+  [
+    "features.handoff",
+    "交给 AI"
+  ]
+]: expected [ [ 'features.handoff', '交给 AI' ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "features.handoff",
++     "交给 AI",
++   ],
++ ]
+
+ ❯ src/i18n/cjk-autospace-copy.test.js:91:11
+     89|           offenders,
+     90|           `${locale}/${file} 存在手工空格：\n${JSON.stringify(offenders, null…
+     91|         ).toEqual([])
+       |           ^
+     92|       })
+     93|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/i18n/cjk-autospace-copy.test.js > 中文文案：去 CJK–Latin 手工空格 > zh-CN/home.js 没有汉字与拉丁之间的半角空格
+AssertionError: zh-CN/home.js 存在手工空格：
+[
+  [
+    "products.stories.features.handoff",
+    "交给 AI"
+  ]
+]: expected [ [ …(2) ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "products.stories.features.handoff",
++     "交给 AI",
++   ],
++ ]
+
+ ❯ src/i18n/cjk-autospace-copy.test.js:91:11
+     89|           offenders,
+     90|           `${locale}/${file} 存在手工空格：\n${JSON.stringify(offenders, null…
+     91|         ).toEqual([])
+       |           ^
+     92|       })
+     93|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/i18n/cjk-autospace-copy.test.js > 中文文案：去 CJK–Latin 手工空格 > zh-TW/home-stories-creation.js 没有汉字与拉丁之间的半角空格
+AssertionError: zh-TW/home-stories-creation.js 存在手工空格：
+[
+  [
+    "features.handoff",
+    "交給 AI"
+  ]
+]: expected [ [ 'features.handoff', '交給 AI' ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "features.handoff",
++     "交給 AI",
++   ],
++ ]
+
+ ❯ src/i18n/cjk-autospace-copy.test.js:91:11
+     89|           offenders,
+     90|           `${locale}/${file} 存在手工空格：\n${JSON.stringify(offenders, null…
+     91|         ).toEqual([])
+       |           ^
+     92|       })
+     93|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/i18n/cjk-autospace-copy.test.js > 中文文案：去 CJK–Latin 手工空格 > zh-TW/home-stories.js 没有汉字与拉丁之间的半角空格
+AssertionError: zh-TW/home-stories.js 存在手工空格：
+[
+  [
+    "features.handoff",
+    "交給 AI"
+  ]
+]: expected [ [ 'features.handoff', '交給 AI' ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "features.handoff",
++     "交給 AI",
++   ],
++ ]
+
+ ❯ src/i18n/cjk-autospace-copy.test.js:91:11
+     89|           offenders,
+     90|           `${locale}/${file} 存在手工空格：\n${JSON.stringify(offenders, null…
+     91|         ).toEqual([])
+       |           ^
+     92|       })
+     93|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/i18n/cjk-autospace-copy.test.js > 中文文案：去 CJK–Latin 手工空格 > zh-TW/home.js 没有汉字与拉丁之间的半角空格
+AssertionError: zh-TW/home.js 存在手工空格：
+[
+  [
+    "products.stories.features.handoff",
+    "交給 AI"
+  ]
+]: expected [ [ …(2) ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "products.stories.features.handoff",
++     "交給 AI",
++   ],
++ ]
+
+ ❯ src/i18n/cjk-autospace-copy.test.js:91:11
+     89|           offenders,
+     90|           `${locale}/${file} 存在手工空格：\n${JSON.stringify(offenders, null…
+     91|         ).toEqual([])
+       |           ^
+     92|       })
+     93|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/i18n/cjk-autospace-copy.test.js > 中文文案：去 CJK–Latin 手工空格 > 中文首页仅已批准的个人介绍使用句号
+AssertionError: zh-CN [
+  [
+    "products.stories.features.label",
+    "Motion Prompt剧情示意：从空白画布出发，选中轨道运动样板，复制提示词与参数给AI，在新画面复用同一种运动语言。"
+  ],
+  [
+    "products.stories.features.steps[0]",
+    "空白画面，还缺一种运动。"
+  ],
+  [
+    "products.stories.features.steps[1]",
+    "浏览样板，选中轨道运动。"
+  ],
+  [
+    "products.stories.features.steps[2]",
+    "复制提示词和参数，交给AI。"
+  ],
+  [
+    "products.stories.features.steps[3]",
+    "在新画面复用同一种运动。"
+  ],
+  [
+    "products.stories.spider-turret.label",
+    "Spider Turret剧情示意：同一台虚构四足机器人迈步和转向，跟随移动目标瞄准，再展开组件并重新装回。"
+  ],
+  [
+    "products.stories.spider-turret.steps[0]",
+    "一台机器人，四足与关节。"
+  ],
+  [
+    "products.stories.spider-turret.steps[1]",
+    "交替迈步，转动头部。"
+  ],
+  [
+    "products.stories.spider-turret.steps[2]",
+    "移动目标，瞄准随之调整。"
+  ],
+  [
+    "products.stories.spider-turret.steps[3]",
+    "展开分件，再装回同一机体。"
+  ],
+  [
+    "products.stories.prompt-board.label",
+    "灵感绘剧情示意：模糊想法从不同案例中找到城市方向，选中同一城市案例并修改提示词风格，形成自己的城市画面。"
+  ],
+  [
+    "products.stories.prompt-board.steps[0]",
+    "一个想法，还没有具体画面。"
+  ],
+  [
+    "products.stories.prompt-board.steps[1]",
+    "浏览案例，选中城市方向。"
+  ],
+  [
+    "products.stories.prompt-board.steps[2]",
+    "保留城市主体，改写画面风格。"
+  ],
+  [
+    "products.stories.prompt-board.steps[3]",
+    "从案例出发，形成自己的方向。"
+  ],
+  [
+    "products.stories.git-graph.label",
+    "Wukong Git Graph：从提交列表看清分支与合流，选择一个提交查看文件变更，全程只读。"
+  ],
+  [
+    "products.stories.tape.label",
+    "Chrono Bee：零散的一天从当前任务开始计时，时间段进入当天时间线，再按类别回看时间去向，本地优先。"
+  ],
+  [
+    "products.stories.plan-apply.label",
+    "Vole：扫描散落文件，先预览清理计划并保留项目文件，执行已审阅计划后候选进入可恢复的废纸篓。"
+  ],
+  [
+    "products.stories.engineering-pipeline.label",
+    "Wukong Code：同一个导出任务从模糊需求到明确验收，先看到测试失败，再实现并让同一测试通过，最后评审验证。"
+  ],
+  [
+    "products.stories.constellation.label",
+    "NiukX剧情示意：零散的人和话题聚成自己的社区，发布话题后相互回复，逐步形成连接。"
+  ],
+  [
+    "products.stories.knowledge.label",
+    "AI之道知识库剧情示意：带着问题寻找课程、文档和案例，从公开入口学习一个案例，再将步骤用于任务；会员入口仍保留权限边界。"
+  ],
+  [
+    "products.stories.community.label",
+    "AI之道社群剧情示意：实践遇到具体卡点，提出问题后交流思路，把建议落实为一步行动，再反馈实践结果；非真实聊天记录。"
+  ]
+]: expected [ [ …(2) ], [ …(2) ], [ …(2) ], …(19) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "products.stories.features.label",
++     "Motion Prompt剧情示意：从空白画布出发，选中轨道运动样板，复制提示词与参数给AI，在新画面复用同一种运动语言。",
++   ],
++   [
++     "products.stories.features.steps[0]",
++     "空白画面，还缺一种运动。",
++   ],
++   [
++     "products.stories.features.steps[1]",
++     "浏览样板，选中轨道运动。",
++   ],
++   [
++     "products.stories.features.steps[2]",
++     "复制提示词和参数，交给AI。",
++   ],
++   [
++     "products.stories.features.steps[3]",
++     "在新画面复用同一种运动。",
++   ],
++   [
++     "products.stories.spider-turret.label",
++     "Spider Turret剧情示意：同一台虚构四足机器人迈步和转向，跟随移动目标瞄准，再展开组件并重新装回。",
++   ],
++   [
++     "products.stories.spider-turret.steps[0]",
++     "一台机器人，四足与关节。",
++   ],
++   [
++     "products.stories.spider-turret.steps[1]",
++     "交替迈步，转动头部。",
++   ],
++   [
++     "products.stories.spider-turret.steps[2]",
++     "移动目标，瞄准随之调整。",
++   ],
++   [
++     "products.stories.spider-turret.steps[3]",
++     "展开分件，再装回同一机体。",
++   ],
++   [
++     "products.stories.prompt-board.label",
++     "灵感绘剧情示意：模糊想法从不同案例中找到城市方向，选中同一城市案例并修改提示词风格，形成自己的城市画面。",
++   ],
++   [
++     "products.stories.prompt-board.steps[0]",
++     "一个想法，还没有具体画面。",
++   ],
++   [
++     "products.stories.prompt-board.steps[1]",
++     "浏览案例，选中城市方向。",
++   ],
++   [
++     "products.stories.prompt-board.steps[2]",
++     "保留城市主体，改写画面风格。",
++   ],
++   [
++     "products.stories.prompt-board.steps[3]",
++     "从案例出发，形成自己的方向。",
++   ],
++   [
++     "products.stories.git-graph.label",
++     "Wukong Git Graph：从提交列表看清分支与合流，选择一个提交查看文件变更，全程只读。",
++   ],
++   [
++     "products.stories.tape.label",
++     "Chrono Bee：零散的一天从当前任务开始计时，时间段进入当天时间线，再按类别回看时间去向，本地优先。",
++   ],
++   [
++     "products.stories.plan-apply.label",
++     "Vole：扫描散落文件，先预览清理计划并保留项目文件，执行已审阅计划后候选进入可恢复的废纸篓。",
++   ],
++   [
++     "products.stories.engineering-pipeline.label",
++     "Wukong Code：同一个导出任务从模糊需求到明确验收，先看到测试失败，再实现并让同一测试通过，最后评审验证。",
++   ],
++   [
++     "products.stories.constellation.label",
++     "NiukX剧情示意：零散的人和话题聚成自己的社区，发布话题后相互回复，逐步形成连接。",
++   ],
++   [
++     "products.stories.knowledge.label",
++     "AI之道知识库剧情示意：带着问题寻找课程、文档和案例，从公开入口学习一个案例，再将步骤用于任务；会员入口仍保留权限边界。",
++   ],
++   [
++     "products.stories.community.label",
++     "AI之道社群剧情示意：实践遇到具体卡点，提出问题后交流思路，把建议落实为一步行动，再反馈实践结果；非真实聊天记录。",
++   ],
++ ]
+
+ ❯ src/i18n/cjk-autospace-copy.test.js:103:76
+    101|       const offenders = collectStrings(catalog).filter(([key, s]) =>
+    102|         s.includes('。') && !isApprovedHero(locale, key, s))
+    103|       expect(offenders, `${locale} ${JSON.stringify(offenders, null, 2…
+       |                                                                            ^
+    104|       const actual = Object.fromEntries(collectStrings(catalog))
+    105|       for (const [key, value] of Object.entries(APPROVED_HERO[locale])…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/styles/hero-buttons-size.test.js > buildHomeHtml smoke > includes core sections and card counts from live data
+AssertionError: expected '\n    <nav class="navbar navbar-expan…' to contain 'product-spotlight-plan'
+
+- Expected
++ Received
+
+- product-spotlight-plan
++
++     <nav class="navbar navbar-expand-lg navbar-light fixed-top">
++         <div class="container">
++             <a class="navbar-brand" href="/">
++                 <img class="navbar-brand-mark" src="/favicon.svg" width="28" height="28" alt="" aria-hidden="true">
++                 AI之道
++             </a>
++             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="打开菜单">
++                 <span class="navbar-toggler-icon" aria-hidden="true"></span>
++             </button>
++             <div class="collapse navbar-collapse" id="navbarNav">
++                 <ul class="navbar-nav ms-auto">
++                     <li class="nav-item">
++                     <a class="nav-link" href="#home">首页</a>
++                 </li>
++ <li class="nav-item">
++                     <a class="nav-link" href="#about">关于</a>
++                 </li>
++ <li class="nav-item">
++                     <a class="nav-link" href="#work">作品</a>
++                 </li>
++ <li class="nav-item">
++                     <a class="nav-link" href="#services">服务</a>
++                 </li>
++ <li class="nav-item">
++                     <a class="nav-link" href="#contact">会员</a>
++                 </li>
++ <li class="nav-item">
++                     <a class="nav-link" href="https://niukx.waytoai.cn/waytoai">社区</a>
++                 </li>
++                 </ul>
++                 <div class="lang-switcher" role="navigation" aria-label="语言"><a class="lang-switcher-link" href="/" aria-current="page">简</a><span class="lang-switcher-sep" aria-hidden="true">|</span><a class="lang-switcher-link" href="/zh-TW">繁</a><span class="lang-switcher-sep" aria-hidden="true">|</span><a class="lang-switcher-link" href="/en">EN</a></div>
++             </div>
++         </div>
++     </nav>
++     <section id="home" class="hero-section">
++         <button class="hero-butterfly" data-butterfly type="button" disabled hidden aria-label="标题上的蝴蝶">
++             <span class="butterfly-art" aria-hidden="true">
++                 <img class="butterfly-wing butterfly-wing-left" src="/images/portrait/butterfly.webp" width="320" height="320" alt="">
++                 <img class="butterfly-wing butterfly-wing-right" src="/images/portrait/butterfly.webp" width="320" height="320" alt="">
++                 <span class="butterfly-side">
++                     <img class="butterfly-side-body" src="/images/portrait/butterfly-side.webp" width="320" height="320" alt="">
++                     <img class="butterfly-side-wing" src="/images/portrait/butterfly-side.webp" width="320" height="320" alt="">
++                 </span>
++                 <img class="butterfly-body" src="/images/portrait/butterfly.webp" width="320" height="320" alt="">
++             </span>
++         </button>
++         <span class="portrait-music" data-portrait-music aria-hidden="true" hidden><span>♪</span><span>♫</span><span>♪</span></span>
++         <div class="container hero-layout">
++             <h1 class="hero-title">你<span data-butterfly-anchor>好</span>，我是<br><span class="text-gradient">悟空非空也</span></h1>
++             <div class="hero-portrait" data-portrait-labels="{&quot;butterfly&quot;:&quot;标题上的蝴蝶&quot;,&quot;title&quot;:&quot;悟空的互动头像，可以拖拽脸部，眼睛会跟随鼠标&quot;,&quot;fallback&quot;:&quot;悟空的肖像&quot;,&quot;pulling&quot;:&quot;轻一点，我有点弹性！&quot;,&quot;reset&quot;:&quot;恢复原状，重新打个招呼&quot;,&quot;rest&quot;:&quot;正在和你对视&quot;,&quot;angry&quot;:&quot;哼，再盯着我就生气啦&quot;,&quot;shock&quot;:&quot;诶？你抓住我了！&quot;,&quot;ouch&quot;:&quot;轻一点，脸被你拉长啦！&quot;,&quot;dizzy&quot;:&quot;略略略，晕乎乎～&quot;}">
++                 <div class="portrait-stage">
++                     <div class="portrait-orb" aria-hidden="true"></div>
++                     <img class="portrait-fallback" src="/images/portrait/portrait-comic.webp" width="1254" height="1254" alt="悟空的肖像" fetchpriority="high">
++                     <div class="portrait-frame" aria-hidden="true"></div>
++                     <canvas class="portrait-canvas" aria-label="悟空的互动头像，可以拖拽脸部，眼睛会跟随鼠标" tabindex="0"></canvas>
++                     <div class="portrait-status" data-portrait-status aria-live="polite">正在和你对视</div>
++                 </div>
++             </div>
++             <div class="hero-content">
++                 <div class="hero-copy">
++                     <p>我是<strong class="hero-intro-emphasis">AI之道创始人</strong>，也是一名 AI 实践者、独立开发者 。喜欢探索新技术，更关心它们能解决什么实际问题。</p>
++                     <p>我做笔记、时间记录、AI 编程等方向的工具，也把实践中的方法和经验整理成内容。做出实用的东西，把方法讲清楚，是我想持续做的事。</p>
++                     <p>如果你也想把 AI 用到工作和生活中，可以从 AI之道的课程、文档和案例开始。想进一步交流，也可以了解社群和答疑服务。</p>
++                 </div>
++                 <div class="hero-buttons">
++                     <a href="#work" class="btn btn-primary btn-lg" data-umami-event="cta-products">看看我的作品</a>
++                             <a href="https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf" class="btn btn-outline-light btn-lg" target="_blank" rel="noopener noreferrer" data-umami-event="cta-feishu-wiki">浏览 AI 知识库</a>
++                 </div>
++             </div>
++         </div>
++     </section>
++     <section id="about" class="theme-dark">
++         <div class="container">
++             <header class="section-header">
++     <h2 class="section-title">关于AI之道</h2>
++
++     <p class="section-subtitle">专注人工智能技术学习与应用</p>
++   </header>
++             <div class="row align-items-center">
++                 <div class="col-lg-6">
++                     <div class="about-content">
++                         <div class="about-pillars">
++                             <div class="about-pillar">
++                                 <h3>使命</h3>
++                                 <p>畅学AI，为职场和生活赋能</p>
++                             </div>
++                             <div class="about-pillar">
++                                 <h3>愿景</h3>
++                                 <p>掌控未来，从<strong>AI之道</strong>开始</p>
++                             </div>
++                         </div>
++                         <div class="stats-row">
++                             <div class="stat-item"><h4>100+</h4><p>成功项目</p></div>
++ <div class="stat-item"><h4>50+</h4><p>合作伙伴</p></div>
++ <div class="stat-item"><h4>15+年</h4><p>行业经验</p></div>
++                         </div>
++                     </div>
++                 </div>
++                 <div class="col-lg-6">
++                     <div class="tech-grid">
++                         <div class="tech-item">AGI</div>
++ <div class="tech-item">LLM</div>
++ <div class="tech-item">智能体</div>
++ <div class="tech-item">AI编程</div>
++ <div class="tech-item">AI教学</div>
++ <div class="tech-item">AI定制</div>
++                     </div>
++                 </div>
++             </div>
++         </div></section>
++     <section id="work">
++         <div class="container">
++             <header class="section-header">
++     <h2 class="section-title">我的作品</h2>
++     <div class="section-divider" aria-hidden="true"></div>
++     <p class="section-subtitle">用 AI 把想法做出来</p>
++   </header>
++             <div class="product-motion-controls">
++                 <button type="button" class="btn btn-tertiary product-motion-toggle" data-spotlight-toggle hidden aria-pressed="false" data-pause-label="暂停动画" data-play-label="播放动画">
++                     <svg class="product-motion-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg>
++                     <svg class="product-motion-play" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg>
++                     <span data-spotlight-toggle-label>暂停动画</span>
++                 </button>
++             </div>
++             <div class="product-spotlight-grid">
++             <a class="chronobee-spotlight" href="/motion-prompt" data-umami-event="cta-product-motion-prompt">
++     <div class="product-spotlight-visual product-spotlight-visual--story" data-spotlight-visual="features">
++       <div class="spotlight-story story-extended story-motion-prompt" id="story-motion-prompt" data-spotlight-story="motion-prompt" role="img" aria-label="Motion Prompt剧情示意：从空白画布出发，选中轨道运动样板，复制提示词与参数给AI，在新画面复用同一种运动语言。">
++     <div class="story-extended__meta" aria-hidden="true"><span>剧情示意</span><code>Motion Prompt</code></div>
++     <div class="story-extended__stage" aria-hidden="true"><svg class="creation-scene" viewBox="0 0 600 320" width="600" height="320" preserveAspectRatio="xMidYMid meet" fill="none" focusable="false">
++     <rect class="creation-paper" x="360" y="58" width="228" height="236" rx="9"/>
++     <text class="creation-key" x="365" y="43">新画面</text>
++     <g class="creation-initial" data-story-part="mp-blank"><path class="creation-guide" d="M393 92h160v160H393Z M393 92l160 160m0-160L393 252"/><foreignObject x="375" y="218" width="198" height="54"><div class="creation-copy creation-centered">从空白开始</div></foreignObject></g>
++     <g data-story-part="mp-gallery">
++       <rect class="creation-paper" x="12" y="58" width="230" height="236" rx="9"/>
++       <text class="creation-key" x="17" y="43">动效样板</text>
++       <rect class="creation-card" x="28" y="77" width="82" height="65" rx="4"/><path class="creation-ink" d="M40 110q12-33 24 0t24 0"/>
++       <rect class="creation-card" x="129" y="77" width="95" height="65" rx="4"/><path class="creation-ink" d="M145 95h29v29h-29Zm22 11h37v24h-37Z"/>
++       <g transform="translate(126 213)" data-creation-motion="orbit"><ellipse class="creation-guide" rx="76" ry="45"/><ellipse class="creation-guide" rx="45" ry="76" transform="rotate(45)"/><circle class="creation-solid" r="12"/><g class="creation-orbiter" data-story-part="mp-sample-orbiter"><circle class="creation-accent-fill" r="13"/><path class="creation-ink" d="M-5 0H5M0-5V5"/></g></g>
++     </g>
++     <rect class="creation-selection" data-story-part="mp-selection" x="27" y="151" width="199" height="133" rx="6"/>
++     <g class="creation-transient" data-story-part="mp-prompt"><path class="creation-paper" d="M193 75h151l23 23v142H193Z M344 75v23h23"/><text class="creation-key" x="208" y="113">提示词</text><foreignObject x="208" y="126" width="145" height="79"><div class="creation-copy">轨道一周，回到起点</div></foreignObject><text class="creation-small" x="208" y="225">2.4 s · orbit</text></g>
++     <g class="creation-transient" data-story-part="mp-transfer"><path class="creation-accent-fill" d="M250 238h25l9 9v31h-34Z M275 238v9h9"/><path class="creation-ink" d="M258 256h17m-17 9h12"/></g>
++     <g class="creation-result" data-story-part="mp-result">
++       <g transform="translate(474 175)" data-creation-motion="orbit"><ellipse class="creation-guide" rx="76" ry="45"/><ellipse class="creation-guide" rx="45" ry="76" transform="rotate(45)"/><circle class="creation-solid" r="12"/><g class="creation-orbiter" data-story-part="mp-result-orbiter"><circle class="creation-accent-fill" r="13"/><path class="creation-ink" d="M-5 0H5M0-5V5"/></g></g>
++       <text class="creation-key" x="375" y="278">复用运动</text>
++     </g>
++     <g class="creation-result" data-story-part="mp-link"><path class="creation-accent" d="M246 278h100m-13-10 13 10-13 10"/><text class="creation-small" x="261" y="309">交给 AI</text></g>
++   </svg></div>
++     <div class="story-captions story-extended__captions" aria-hidden="true"><span class="story-caption" data-story-part="caption-1">空白画面，还缺一种运动。</span><span class="story-caption" data-story-part="caption-2">浏览样板，选中轨道运动。</span><span class="story-caption" data-story-part="caption-3">复制提示词和参数，交给AI。</span><span class="story-caption" data-story-part="caption-4">在新画面复用同一种运动。</span></div>
++   </div>
++     </div>
++     <div class="chronobee-spotlight-copy">
++       <p class="chronobee-spotlight-kicker">动态灵感库</p>
++       <h3>Motion Prompt</h3>
++       <p>392个动态示例，探索镜头语言、网页特效与UI动效，复制提示词交给AI</p>
++       <span class="chronobee-spotlight-cta">探索Motion Prompt →</span>
++     </div>
++   </a>
++ <a class="chronobee-spotlight" href="/block-hoops" data-umami-event="cta-product-blockhoops">
++     <div class="product-spotlight-visual product-spotlight-visual--story" data-spotlight-visual="blockhoops">
++       <div class="spotlight-story story-blockhoops" id="story-blockhoops" data-spotlight-story="blockhoops" role="img" aria-label="Block Hoops：4v4比赛中持球受阻，调整传球偏好后队友接应、连续传导，创造出手机会">
++     <div class="story-stage bh-stage" aria-hidden="true">
++       <svg viewBox="0 0 600 360" width="600" height="360" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" fill="none">
++         <g data-story-part="camera" class="bh-camera">
++           <g class="bh-neighborhood">
++             <path class="bh-street" d="M35 184 322 70 577 211 294 333Z"/>
++             <g transform="translate(64 151)" class="bh-building">
++     <path class="bh-city-face" d="M0 0V-61l32 -13V-13Z"/>
++     <path class="bh-city-side" d="M32 -13V-74l20 11V-7Z"/>
++     <path class="bh-city-roof" d="M0 -61l32 -13 20 11 -32 13Z"/>
++     <path class="bh-city-windows" d="M8 -48l16 -7M8 -36l16 -7M8 -24l16 -7"/>
++   </g>
++             <g transform="translate(121 127)" class="bh-building">
++     <path class="bh-city-face" d="M0 0V-46l31 -12V-12Z"/>
++     <path class="bh-city-side" d="M31 -12V-58l20 11V-7Z"/>
++     <path class="bh-city-roof" d="M0 -46l31 -12 20 11 -31 12Z"/>
++     <path class="bh-city-windows" d="M8 -33l15 -6M8 -21l15 -6M8 -9l15 -6"/>
++   </g>
++             <g transform="translate(177 103)" class="bh-building">
++     <path class="bh-city-face" d="M0 0V-61l33 -13V-13Z"/>
++     <path class="bh-city-side" d="M33 -13V-74l20 11V-7Z"/>
++     <path class="bh-city-roof" d="M0 -61l33 -13 20 11 -33 13Z"/>
++     <path class="bh-city-windows" d="M8 -48l17 -7M8 -36l17 -7M8 -24l17 -7"/>
++   </g>
++             <g transform="translate(224 84)" class="bh-building">
++     <path class="bh-city-face" d="M0 0V-43l27 -11V-11Z"/>
++     <path class="bh-city-side" d="M27 -11V-54l20 11V-7Z"/>
++     <path class="bh-city-roof" d="M0 -43l27 -11 20 11 -27 11Z"/>
++     <path class="bh-city-windows" d="M8 -30l11 -5M8 -18l11 -5M8 -6l11 -5"/>
++   </g>
++             <g transform="translate(461 138)" class="bh-building">
++     <path class="bh-city-face" d="M0 0V-74l34 -14V-14Z"/>
++     <path class="bh-city-side" d="M34 -14V-88l20 11V-7Z"/>
++     <path class="bh-city-roof" d="M0 -74l34 -14 20 11 -34 14Z"/>
++     <path class="bh-city-windows" d="M8 -61l18 -8M8 -49l18 -8M8 -37l18 -8"/>
++   </g>
++             <g transform="translate(511 166)" class="bh-building">
++     <path class="bh-city-face" d="M0 0V-48l24 -10V-10Z"/>
++     <path class="bh-city-side" d="M24 -10V-58l20 11V-7Z"/>
++     <path class="bh-city-roof" d="M0 -48l24 -10 20 11 -24 10Z"/>
++     <path class="bh-city-windows" d="M8 -35l8 -4M8 -23l8 -4M8 -11l8 -4"/>
++   </g>
++             <path class="bh-city-detail" d="M44 161v-45l14 -6 M43 117l15 -6 M537 179v-46l14 6 M537 138l15 6"/>
++             <g class="bh-tree"><path d="M277 75V48 M282 74V52"/><path class="bh-canopy" d="M264 48l11 -19 15 9 -3 18 -16 5Z"/></g>
++             <g class="bh-tree"><path d="M553 196v-25"/><path class="bh-canopy" d="M541 166l12 -17 13 9 -2 18 -14 3Z"/></g>
++             <g class="bh-stands">
++               <path class="bh-stand-top" d="M112 143 276 82 293 91 129 153Z"/>
++               <path class="bh-stand-front" d="M129 153 293 91v8L129 161Z"/>
++               <path class="bh-stand-top" d="M118 154 282 93l17 9 -164 61Z"/>
++               <path class="bh-stand-front" d="M135 163 299 102v8l-164 61Z"/>
++               <g transform="translate(145 143)"><path class="bh-spectator" d="M-4 2l1 -10 6 -2 3 9Z"/><circle class="bh-spectator-head" cy="-14" r="3.5"/><path d="M-2 3l2 5 5 -2"/></g><g transform="translate(169 134)"><path class="bh-spectator" d="M-4 2l1 -10 6 -2 3 9Z"/><circle class="bh-spectator-head" cy="-14" r="3.5"/><path d="M-2 3l2 5 5 -2"/></g><g transform="translate(193 125)"><path class="bh-spectator" d="M-4 2l1 -10 6 -2 3 9Z"/><circle class="bh-spectator-head" cy="-14" r="3.5"/><path d="M-2 3l2 5 5 -2"/></g><g transform="translate(217 116)"><path class="bh-spectator" d="M-4 2l1 -10 6 -2 3 9Z"/><circle class="bh-spectator-head" cy="-14" r="3.5"/><path d="M-2 3l2 5 5 -2"/></g><g transform="translate(241 107)"><path class="bh-spectator" d="M-4 2l1 -10 6 -2 3 9Z"/><circle class="bh-spectator-head" cy="-14" r="3.5"/><path d="M-2 3l2 5 5 -2"/></g><g transform="translate(265 98)"><path class="bh-spectator" d="M-4 2l1 -10 6 -2 3 9Z"/><circle class="bh-spectator-head" cy="-14" r="3.5"/><path d="M-2 3l2 5 5 -2"/></g>
++             </g>
++           </g>
++           <path class="bh-platform-front" d="M56 185 296 319v16L56 201Z"/>
++           <path class="bh-platform-side" d="M296 319 559 219v16L296 335Z"/>
++           <path class="bh-platform-top" d="M56 185 319 85 559 219 296 319Z"/>
++           <path class="bh-court-fill" d="M77 186 324 92 538 211 291 305Z"/>
++           <g class="bh-court-lines">
++             <path d="M77 186 324 92 538 211 291 305Z M201 139 415 258"/>
++             <ellipse cx="308" cy="198" rx="36" ry="19" transform="rotate(28 308 198)"/>
++             <path d="M107 174l49 28 36 -14 -49 -28Z M473 187l-48 19 49 27 48 -18Z"/>
++             <path d="M146 160q91 8 67 68 M472 169q-100 11 -63 73"/>
++             <path class="bh-key-fill" d="M91 181l25 -10 49 27 -25 10Z M487 197l35 19 -24 9 -35 -19Z"/>
++             <path d="M72 198l24 13 M80 195l24 13 M297 326l15 -6 M319 318l15 -6 M341 310l15 -6"/>
++           </g>
++           <g class="bh-hoop bh-hoop-distant">
++             <path class="bh-support" d="M88 193V119l25 14"/>
++             <path class="bh-backboard" d="M105 116l28 15v26l-28 -15Z"/>
++             <path class="bh-board-mark" d="M114 130l11 6v10l-11 -6Z"/>
++             <ellipse class="bh-rim" cx="128" cy="151" rx="11" ry="4"/>
++             <path class="bh-net" d="M118 151l4 12 12 0 5 -12 M122 152l5 11 6 -11"/>
++           </g>
++           <path class="bh-pass-trail" data-story-part="first-pass-trail" data-story-action="pass" data-pass-from="sparks-1" data-pass-to="sparks-2" d="M250 230Q274 173 331 180"/>
++           <path class="bh-pass-trail" data-story-part="second-pass-trail" data-story-action="pass" data-pass-from="sparks-2" data-pass-to="sparks-3" d="M331 180Q392 170 438 218"/>
++           <g data-story-part="blocked-lane" class="bh-blocked-lane"><path d="M251 220l26 -8 M266 207l12 12 M278 207l-12 12"/></g>
++           <g class="bh-owner-cue" data-story-part="owner-1"><ellipse cx="238" cy="247" rx="16" ry="6"/><path d="M219 247h-5 M257 247h5"/></g>
++           <g class="bh-owner-cue" data-story-part="owner-2"><ellipse cx="319" cy="197" rx="16" ry="6"/><path d="M300 197h-5 M338 197h5"/></g>
++           <g data-story-part="open-shot" class="bh-open-shot"><ellipse cx="426" cy="235" rx="22" ry="9"/><path d="M407 223l-6 -6 M447 222l7 -6"/></g>
++           <g transform="translate(404 157)" data-story-player="sparks-4" data-story-team="sparks">
++     <g class="bh-player bh-player-sparks" data-story-part="player-sparks-4" style="--bh-player-x:7px;--bh-player-y:5px">
++       <ellipse class="bh-player-base" cx="0" cy="0" rx="10" ry="3"/>
++       <path class="bh-legs" d="M-6 -14l5 -1 1 13 -5 1Z M2 -15l5 1 3 12 -5 1Z"/>
++       <path class="bh-shoes" d="M-6 -3l6 1 1 3 -10 -1Z M5 -3l5 1 4 3 -10 -1Z"/>
++       <path class="bh-jersey" d="M-7 -29l12 -2 5 18 -16 3 -3 -11Z"/>
++       <path class="bh-jersey-side" d="M5 -31l5 3 4 15 -4 0Z"/>
++       <path class="bh-arm" d="M-7 -25l-4 9 6 3"/>
++       <g>
++         <path class="bh-arm" d="M8 -26l5 3 -1 6"/><circle class="bh-hand" data-story-hand="sparks-4" cx="12" cy="-17" r="1.8"/>
++       </g>
++       <path class="bh-head-front" d="M-6 -40l10 -3 1 12 -10 3Z"/>
++       <path class="bh-head-side" d="M4 -43l6 4 0 11 -5 -3Z"/>
++       <path class="bh-hair" d="M-6 -40l4 -5 10 -2 2 8 -6 -4Z"/>
++       <text class="bh-number" x="0" y="-17" text-anchor="middle">12</text>
++     </g>
++   </g>
++           <g transform="translate(441 168)" data-story-player="tides-4" data-story-team="tides">
++     <g class="bh-player bh-player-tides" data-story-part="player-tides-4" style="--bh-player-x:15px;--bh-player-y:16px">
++       <ellipse class="bh-player-base" cx="0" cy="0" rx="10" ry="3"/>
++       <path class="bh-legs" d="M-6 -14l5 -1 1 13 -5 1Z M2 -15l5 1 3 12 -5 1Z"/>
++       <path class="bh-shoes" d="M-6 -3l6 1 1 3 -10 -1Z M5 -3l5 1 4 3 -10 -1Z"/>
++       <path class="bh-jersey" d="M-7 -29l12 -2 5 18 -16 3 -3 -11Z"/>
++       <path class="bh-jersey-side" d="M5 -31l5 3 4 15 -4 0Z"/>
++       <path class="bh-arm" d="M-7 -26l-9 -5 -3 -7 M9 -27l8 -8 0 -5"/>
++       <g>
++
++       </g>
++       <path class="bh-head-front" d="M-6 -40l10 -3 1 12 -10 3Z"/>
++       <path class="bh-head-side" d="M4 -43l6 4 0 11 -5 -3Z"/>
++       <path class="bh-hair" d="M-6 -40l4 -5 10 -2 2 8 -6 -4Z"/>
++       <text class="bh-number" x="0" y="-17" text-anchor="middle">12</text>
++     </g>
++   </g>
++           <g transform="translate(302 165)" data-story-player="sparks-2" data-story-team="sparks">
++     <g class="bh-player bh-player-sparks" data-story-part="player-sparks-2" style="--bh-player-x:17px;--bh-player-y:32px">
++       <ellipse class="bh-player-base" cx="0" cy="0" rx="10" ry="3"/>
++       <path class="bh-legs" d="M-6 -14l5 -1 1 13 -5 1Z M2 -15l5 1 3 12 -5 1Z"/>
++       <path class="bh-shoes" d="M-6 -3l6 1 1 3 -10 -1Z M5 -3l5 1 4 3 -10 -1Z"/>
++       <path class="bh-jersey" d="M-7 -29l12 -2 5 18 -16 3 -3 -11Z"/>
++       <path class="bh-jersey-side" d="M5 -31l5 3 4 15 -4 0Z"/>
++       <path class="bh-arm" d="M-7 -25l-4 9 6 3"/>
++       <g data-story-part="receiving-arm" class="bh-receiving-arm">
++         <path class="bh-arm" d="M8 -26l5 3 -1 6"/><circle class="bh-hand" data-story-hand="sparks-2" cx="12" cy="-17" r="1.8"/>
++       </g>
++       <path class="bh-head-front" d="M-6 -40l10 -3 1 12 -10 3Z"/>
++       <path class="bh-head-side" d="M4 -43l6 4 0 11 -5 -3Z"/>
++       <path class="bh-hair" d="M-6 -40l4 -5 10 -2 2 8 -6 -4Z"/>
++       <text class="bh-number" x="0" y="-17" text-anchor="middle">06</text>
++     </g>
++   </g>
++           <g transform="translate(337 175)" data-story-player="tides-2" data-story-team="tides">
++     <g class="bh-player bh-player-tides" data-story-part="player-tides-2" style="--bh-player-x:6px;--bh-player-y:40px">
++       <ellipse class="bh-player-base" cx="0" cy="0" rx="10" ry="3"/>
++       <path class="bh-legs" d="M-6 -14l5 -1 1 13 -5 1Z M2 -15l5 1 3 12 -5 1Z"/>
++       <path class="bh-shoes" d="M-6 -3l6 1 1 3 -10 -1Z M5 -3l5 1 4 3 -10 -1Z"/>
++       <path class="bh-jersey" d="M-7 -29l12 -2 5 18 -16 3 -3 -11Z"/>
++       <path class="bh-jersey-side" d="M5 -31l5 3 4 15 -4 0Z"/>
++       <path class="bh-arm" d="M-7 -26l-9 -5 -3 -7 M9 -27l8 -8 0 -5"/>
++       <g>
++
++       </g>
++       <path class="bh-head-front" d="M-6 -40l10 -3 1 12 -10 3Z"/>
++       <path class="bh-head-side" d="M4 -43l6 4 0 11 -5 -3Z"/>
++       <path class="bh-hair" d="M-6 -40l4 -5 10 -2 2 8 -6 -4Z"/>
++       <text class="bh-number" x="0" y="-17" text-anchor="middle">06</text>
++     </g>
++   </g>
++           <g transform="translate(269 238)" data-story-player="tides-1" data-story-team="tides">
++     <g class="bh-player bh-player-tides" data-story-part="player-tides-1" style="--bh-player-x:19px;--bh-player-y:7px">
++       <ellipse class="bh-player-base" cx="0" cy="0" rx="10" ry="3"/>
++       <path class="bh-legs" d="M-6 -14l5 -1 1 13 -5 1Z M2 -15l5 1 3 12 -5 1Z"/>
++       <path class="bh-shoes" d="M-6 -3l6 1 1 3 -10 -1Z M5 -3l5 1 4 3 -10 -1Z"/>
++       <path class="bh-jersey" d="M-7 -29l12 -2 5 18 -16 3 -3 -11Z"/>
++       <path class="bh-jersey-side" d="M5 -31l5 3 4 15 -4 0Z"/>
++       <path class="bh-arm" d="M-7 -26l-9 -5 -3 -7 M9 -27l8 -8 0 -5"/>
++       <g>
++
++       </g>
++       <path class="bh-head-front" d="M-6 -40l10 -3 1 12 -10 3Z"/>
++       <path class="bh-head-side" d="M4 -43l6 4 0 11 -5 -3Z"/>
++       <path class="bh-hair" d="M-6 -40l4 -5 10 -2 2 8 -6 -4Z"/>
++       <text class="bh-number" x="0" y="-17" text-anchor="middle">01</text>
++     </g>
++   </g>
++           <g transform="translate(238 247)" data-story-player="sparks-1" data-story-team="sparks">
++     <g class="bh-player bh-player-sparks" data-story-part="player-sparks-1" style="--bh-player-x:0px;--bh-player-y:0px">
++       <ellipse class="bh-player-base" cx="0" cy="0" rx="10" ry="3"/>
++       <path class="bh-legs" d="M-6 -14l5 -1 1 13 -5 1Z M2 -15l5 1 3 12 -5 1Z"/>
++       <path class="bh-shoes" d="M-6 -3l6 1 1 3 -10 -1Z M5 -3l5 1 4 3 -10 -1Z"/>
++       <path class="bh-jersey" d="M-7 -29l12 -2 5 18 -16 3 -3 -11Z"/>
++       <path class="bh-jersey-side" d="M5 -31l5 3 4 15 -4 0Z"/>
++       <path class="bh-arm" d="M-7 -25l-4 9 6 3"/>
++       <g>
++         <path class="bh-arm" d="M8 -26l5 3 -1 6"/><circle class="bh-hand" data-story-hand="sparks-1" cx="12" cy="-17" r="1.8"/>
++       </g>
++       <path class="bh-head-front" d="M-6 -40l10 -3 1 12 -10 3Z"/>
++       <path class="bh-head-side" d="M4 -43l6 4 0 11 -5 -3Z"/>
++       <path class="bh-hair" d="M-6 -40l4 -5 10 -2 2 8 -6 -4Z"/>
++       <text class="bh-number" x="0" y="-17" text-anchor="middle">01</text>
++     </g>
++   </g>
++           <g transform="translate(373 272)" data-story-player="sparks-3" data-story-team="sparks">
++     <g class="bh-player bh-player-sparks" data-story-part="player-sparks-3" style="--bh-player-x:53px;--bh-player-y:-37px">
++       <ellipse class="bh-player-base" cx="0" cy="0" rx="10" ry="3"/>
++       <path class="bh-legs" d="M-6 -14l5 -1 1 13 -5 1Z M2 -15l5 1 3 12 -5 1Z"/>
++       <path class="bh-shoes" d="M-6 -3l6 1 1 3 -10 -1Z M5 -3l5 1 4 3 -10 -1Z"/>
++       <path class="bh-jersey" d="M-7 -29l12 -2 5 18 -16 3 -3 -11Z"/>
++       <path class="bh-jersey-side" d="M5 -31l5 3 4 15 -4 0Z"/>
++       <path class="bh-arm" d="M-7 -25l-4 9 6 3"/>
++       <g data-story-part="shooting-arm" class="bh-shooting-arm">
++         <path class="bh-arm" d="M8 -26l5 3 -1 6"/><circle class="bh-hand" data-story-hand="sparks-3" cx="12" cy="-17" r="1.8"/>
++       </g>
++       <path class="bh-head-front" d="M-6 -40l10 -3 1 12 -10 3Z"/>
++       <path class="bh-head-side" d="M4 -43l6 4 0 11 -5 -3Z"/>
++       <path class="bh-hair" d="M-6 -40l4 -5 10 -2 2 8 -6 -4Z"/>
++       <text class="bh-number" x="0" y="-17" text-anchor="middle">09</text>
++     </g>
++   </g>
++           <g transform="translate(408 272)" data-story-player="tides-3" data-story-team="tides">
++     <g class="bh-player bh-player-tides" data-story-part="player-tides-3" style="--bh-player-x:-13px;--bh-player-y:-9px">
++       <ellipse class="bh-player-base" cx="0" cy="0" rx="10" ry="3"/>
++       <path class="bh-legs" d="M-6 -14l5 -1 1 13 -5 1Z M2 -15l5 1 3 12 -5 1Z"/>
++       <path class="bh-shoes" d="M-6 -3l6 1 1 3 -10 -1Z M5 -3l5 1 4 3 -10 -1Z"/>
++       <path class="bh-jersey" d="M-7 -29l12 -2 5 18 -16 3 -3 -11Z"/>
++       <path class="bh-jersey-side" d="M5 -31l5 3 4 15 -4 0Z"/>
++       <path class="bh-arm" d="M-7 -26l-9 -5 -3 -7 M9 -27l8 -8 0 -5"/>
++       <g>
++
++       </g>
++       <path class="bh-head-front" d="M-6 -40l10 -3 1 12 -10 3Z"/>
++       <path class="bh-head-side" d="M4 -43l6 4 0 11 -5 -3Z"/>
++       <path class="bh-hair" d="M-6 -40l4 -5 10 -2 2 8 -6 -4Z"/>
++       <text class="bh-number" x="0" y="-17" text-anchor="middle">09</text>
++     </g>
++   </g>
++           <g class="bh-hoop bh-hoop-near">
++             <path class="bh-support" d="M521 227v-76l-25 11"/>
++             <path class="bh-hoop-foot" d="M511 226l11 -4 13 7 -11 4Z"/>
++             <path class="bh-backboard" d="M477 144l36 19v26l-36 -19Z"/>
++             <path class="bh-board-mark" d="M488 158l15 8v11l-15 -8Z"/>
++             <ellipse class="bh-rim" cx="488" cy="177" rx="11" ry="4"/>
++             <path class="bh-net" d="M477 177l5 14 12 0 5 -14 M481 179l7 12 6 -12"/>
++           </g>
++           <path class="bh-shot-trail" data-story-part="shot-trail" d="M442.169 203.498Q443 110 485 149"/>
++           <g class="bh-ball" data-story-part="ball">
++     <circle r="6.5"/><path d="M-6 0H6 M0 -6V6 M-4 -5Q3 0-4 5 M4 -5Q-3 0 4 5"/>
++   </g>
++           <g class="bh-court-sign" transform="translate(131 259) rotate(29)"><path d="M-5 -15h72v24H-5Z"/><text x="30" y="1" text-anchor="middle">4 × 4</text></g>
++           <path class="bh-ground-ticks" d="M45 231l15 8 M58 225l8 4 M513 278l17 -7 M514 286l8 -3"/>
++         </g>
++       </svg>
++     </div>
++     <div class="bh-sidebar" aria-hidden="true">
++       <div class="bh-header">
++         <span class="bh-mode">4v4 · 策略演示</span><span class="bh-sample">剧情示意</span>
++         <div class="bh-scoreboard"><span class="bh-team bh-team-sparks"><i></i>SPARKS</span><strong>03 : 02</strong><span class="bh-team bh-team-tides">TIDES<i></i></span></div>
++       </div>
++       <div class="bh-controls">
++         <div class="bh-control-heading"><strong>传球偏好</strong><span class="bh-ai"><i></i>AI自动运行</span></div>
++         <div class="bh-slider"><span class="bh-slider-fill" data-story-part="passing-fill"></span><span class="bh-slider-knob" data-story-part="passing-knob"><i></i></span><span class="bh-pointer" data-story-part="pointer"><svg viewBox="0 0 24 28"><path d="M3 2v20l5 -5 4 8 5 -3 -4 -8h7Z"/></svg></span></div>
++         <div class="bh-control-scale"><span>少传球 <span class="bh-value" data-story-part="value-before">0.65</span></span><span><span class="bh-value" data-story-part="value-after">1.55</span> 多传球</span></div>
++       </div>
++     </div>
++     <div class="story-captions bh-captions" aria-hidden="true"><span class="story-caption bh-caption" data-story-caption="1" data-story-part="caption-1">持球受阻，接应还没出现</span><span class="story-caption bh-caption" data-story-caption="2" data-story-part="caption-2">调整偏好，让球流动起来</span><span class="story-caption bh-caption" data-story-caption="3" data-story-part="caption-3">队友接应，连续传导</span><span class="story-caption bh-caption bh-caption-result" data-story-caption="4" data-story-part="caption-4">配合，为出手创造空间</span></div>
++   </div>
++     </div>
++     <div class="chronobee-spotlight-copy">
++       <p class="chronobee-spotlight-kicker">交互式3D创意作品</p>
++       <h3>Block Hoops</h3>
++       <p>在悬浮街区观看4v4篮球赛，调整球队AI、比赛规则与昼夜天气</p>
++       <span class="chronobee-spotlight-cta">体验Block Hoops →</span>
++     </div>
++   </a>
++ <a class="chronobee-spotlight" href="/spider-turret" data-umami-event="cta-product-spider-turret">
++     <div class="product-spotlight-visual product-spotlight-visual--story" data-spotlight-visual="spider-turret">
++       <div class="spotlight-story story-extended story-spider-turret" id="story-spider-turret" data-spotlight-story="spider-turret" role="img" aria-label="Spider Turret剧情示意：同一台虚构四足机器人迈步和转向，跟随移动目标瞄准，再展开组件并重新装回。">
++     <div class="story-extended__meta" aria-hidden="true"><span>剧情示意</span><code>Spider Turret</code></div>
++     <div class="story-extended__stage" aria-hidden="true"><svg class="creation-scene" viewBox="0 0 600 320" width="600" height="320" preserveAspectRatio="xMidYMid meet" fill="none" focusable="false">
++     <text class="creation-key" x="20" y="37">四足机械体</text>
++     <ellipse class="creation-guide" cx="300" cy="242" rx="191" ry="55"/><path class="creation-guide" d="M72 244h456M300 185v117m-104-84 211 53m-211 0 211-53"/>
++     <g data-creation-robot="spider">
++       <g class="creation-spider-limb creation-spider-limb--1" data-creation-limb="1" data-story-part="st-leg-1" style="--creation-joint-x:260px;--creation-joint-y:198px"><path class="creation-limb" d="M260 198 212 224 168 270"/><path class="creation-ink" d="M157 270h27"/><circle class="creation-joint" cx="260" cy="198" r="9"/></g><g class="creation-spider-limb creation-spider-limb--2" data-creation-limb="2" data-story-part="st-leg-2" style="--creation-joint-x:282px;--creation-joint-y:179px"><path class="creation-limb" d="M282 179 235 154 186 190"/><path class="creation-ink" d="M175 190h25"/><circle class="creation-joint" cx="282" cy="179" r="9"/></g><g class="creation-spider-limb creation-spider-limb--3" data-creation-limb="3" data-story-part="st-leg-3" style="--creation-joint-x:340px;--creation-joint-y:198px"><path class="creation-limb" d="M340 198 388 224 432 270"/><path class="creation-ink" d="M420 270h27"/><circle class="creation-joint" cx="340" cy="198" r="9"/></g><g class="creation-spider-limb creation-spider-limb--4" data-creation-limb="4" data-story-part="st-leg-4" style="--creation-joint-x:318px;--creation-joint-y:179px"><path class="creation-limb" d="M318 179 365 154 414 190"/><path class="creation-ink" d="M402 190h25"/><circle class="creation-joint" cx="318" cy="179" r="9"/></g>
++       <g class="creation-spider-base" data-story-part="st-base"><path class="creation-chassis" d="m235 190 65-26 65 26v30l-65 28-65-28Z"/><path class="creation-ink" d="m235 190 65 30 65-30m-65 30v28"/><circle class="creation-accent-fill" cx="300" cy="206" r="9"/></g>
++       <g class="creation-spider-head" data-story-part="st-head">
++         <g class="creation-spider-shell" data-story-part="st-shell"><path class="creation-chassis" d="M243 145q3-54 58-57 57 2 62 57v41q-60 31-120 0Z"/><path class="creation-ink" d="M243 145q60 27 120 0M267 118h68m-34 0v35"/><path class="creation-accent" d="M271 119h59m-29 0v25"/><circle class="creation-joint" cx="345" cy="151" r="16"/><path class="creation-chassis" d="m350 139 52-18 14 8-52 23Zm14 13 52-23v20l-52 21Z"/><path class="creation-ink" d="m375 137 29-10m-29 20 29-10m-29 20 29-10"/></g>
++         <g class="creation-transient" data-story-part="st-aim"><path class="creation-guide creation-accent" d="M411 126 470 88"/></g>
++       </g>
++     </g>
++     <g class="creation-transient creation-spider-target" data-story-part="st-target"><circle class="creation-accent" cx="470" cy="88" r="23"/><path class="creation-accent" d="M437 88h20m26 0h20M470 55v20m0 26v20"/></g>
++     <g class="creation-result" data-story-part="st-guides"><path class="creation-guide" d="M300 77v47m-86 28 35 21m102 0 35-21M263 233l-20 25m94-25 20 25"/><path class="creation-accent" d="m295 83 5-6 5 6m-86 72-5-3 1 7m166-4 5-3-1 7"/></g>
++     <text class="creation-key creation-result" data-story-part="st-parts-label" x="354" y="37">分件观察</text>
++     <text class="creation-key creation-transient" data-story-part="st-aim-label" x="374" y="302">跟随目标</text>
++   </svg></div>
++     <div class="story-captions story-extended__captions" aria-hidden="true"><span class="story-caption" data-story-part="caption-1">一台机器人，四足与关节。</span><span class="story-caption" data-story-part="caption-2">交替迈步，转动头部。</span><span class="story-caption" data-story-part="caption-3">移动目标，瞄准随之调整。</span><span class="story-caption" data-story-part="caption-4">展开分件，再装回同一机体。</span></div>
++   </div>
++     </div>
++     <div class="chronobee-spotlight-copy">
++       <p class="chronobee-spotlight-kicker">交互式3D创意作品</p>
++       <h3>Spider Turret</h3>
++       <p>在浏览器中探索四足机器人，体验机械动作、实时瞄准与爆炸图</p>
++       <span class="chronobee-spotlight-cta">体验Spider Turret →</span>
++     </div>
++   </a>
++ <a class="chronobee-spotlight" href="/wukong-git-graph" data-umami-event="cta-product-wukong-git-graph">
++     <div class="product-spotlight-visual product-spotlight-visual--story" data-spotlight-visual="git-graph">
++       <div class="spotlight-story story-extended story-git-graph" id="story-git-graph" data-spotlight-story="git-graph" role="img" aria-label="Wukong Git Graph：从提交列表看清分支与合流，选择一个提交查看文件变更，全程只读。">
++     <div class="story-extended__meta" aria-hidden="true"><span>剧情示意</span><code>Wukong Git Graph</code></div>
++     <div class="story-extended__stage" aria-hidden="true"><svg class="tools-scene" viewBox="0 0 600 320" width="600" height="320" preserveAspectRatio="xMidYMid meet" fill="none" focusable="false">
++     <path class="tool-ground" d="M25 310H575"/>
++     <g class="tg-list" data-story-part="commit-list">
++       <rect class="tool-panel" x="35" y="30" width="245" height="258" rx="8"/>
++       <text x="55" y="70">提交历史</text>
++       <path class="tool-rule" d="M55 94H257M95 121h143M95 185h128M95 249h143"/>
++       <circle class="tool-node" cx="67" cy="117" r="8"/><circle class="tool-node" cx="67" cy="181" r="8"/><circle class="tool-node" cx="67" cy="245" r="8"/>
++       <text class="tool-micro" x="95" y="152">a3e901f</text><text class="tool-micro" x="95" y="216">90bf6d2</text><text class="tool-micro" x="95" y="280">72ef330</text>
++     </g>
++     <g class="tg-graph" data-story-part="graph">
++       <path class="tg-main" d="M80 245V65"/>
++       <circle class="tool-node" cx="80" cy="245" r="10"/><circle class="tool-node" cx="80" cy="155" r="10"/><circle class="tool-node" cx="80" cy="65" r="10"/>
++       <text class="tool-code" x="35" y="295">main</text><text class="tool-code" x="154" y="295">feature</text>
++       <path class="tg-branch" data-story-part="feature-branch" d="M80 245C80 218 220 230 220 200V125"/>
++       <circle class="tg-feature-node" data-story-part="feature-node-1" cx="220" cy="200" r="11"/>
++       <circle class="tg-feature-node" data-story-part="feature-node-2" cx="220" cy="125" r="11"/>
++       <path class="tg-branch" data-story-part="merge-link" d="M220 125C220 86 80 105 80 65"/>
++       <g class="tg-selected" data-story-part="commit-selected" data-commit="a3e901f"><circle cx="220" cy="125" r="23"/><path d="M243 125H306"/></g>
++     </g>
++     <g class="tg-diff" data-story-part="file-diff" data-commit="a3e901f" data-tools-result>
++       <rect class="tool-panel" x="310" y="42" width="265" height="221" rx="8"/>
++       <text x="330" y="81">文件变更</text>
++       <text class="tool-micro" x="330" y="115">选中提交</text>
++       <path class="tool-rule" d="M330 132H555"/>
++       <text class="tool-code" x="330" y="167">src/nav.js</text>
++       <text class="tool-large" x="330" y="210">+12 −4</text>
++       <path class="tg-added" d="M330 234h191M330 247h146"/>
++     </g>
++     <g class="tg-trace" data-story-part="trace-dot"><circle r="7"/></g>
++     <text class="tool-note" x="330" y="298" data-readonly>只读查看</text>
++   </svg></div>
++     <div class="story-captions story-extended__captions" aria-hidden="true"><span class="story-caption" data-story-part="caption-1">提交很多，关系还不清楚</span><span class="story-caption" data-story-part="caption-2">顺着节点，看清分支</span><span class="story-caption" data-story-part="caption-3">选中提交，展开文件变更</span><span class="story-caption" data-story-part="caption-4">分支与合流，一图读懂</span></div>
++   </div>
++     </div>
++     <div class="chronobee-spotlight-copy">
++       <p class="chronobee-spotlight-kicker">Codex · Claude Code</p>
++       <h3>Wukong Git Graph</h3>
++       <p>在Codex或Claude Code里，把提交、分支与变更文件连成一张清晰的Git图</p>
++       <span class="chronobee-spotlight-cta">了解Wukong Git Graph →</span>
++     </div>
++   </a>
++ <a class="chronobee-spotlight" href="/qnoto" data-umami-event="cta-product-qnoto">
++     <div class="product-spotlight-visual product-spotlight-visual--story" data-spotlight-visual="notch-hover">
++       <div class="spotlight-story story-qnoto" data-spotlight-story="qnoto" id="story-qnoto" role="img" aria-label="Qnoto：工作中随手记下灵感，停笔自动保存为本机Markdown，收回笔记后继续工作">
++     <div class="qnoto-scene-meta" aria-hidden="true"><span>剧情示意</span><span>Qnoto / .md</span></div>
++     <div class="story-stage qnoto-stage" aria-hidden="true">
++       <svg viewBox="-20 0 640 380" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" fill="none" focusable="false">
++         <defs><clipPath id="story-qnoto-pages-clip"><rect x="157" y="99" width="286" height="124" rx="4"/></clipPath></defs>
++         <g class="qnoto-camera" data-story-part="scene-camera">
++           <rect class="qnoto-monitor" x="27" y="19" width="546" height="278" rx="13"/>
++           <rect class="qnoto-desktop" x="36" y="28" width="528" height="260" rx="7"/>
++           <path class="qnoto-menu-rule" d="M36 57H564"/>
++           <path class="qnoto-os-symbol" d="M52 38h7v7h-7Zm9 0h7v7h-7Zm-9 9h7v7h-7Zm9 0h7v7h-7Z"/>
++           <path class="qnoto-menu-lines" d="M82 44h29m12 0h19m12 0h22M464 43h6m4 0h6"/>
++           <text class="qnoto-clock" x="539" y="48" text-anchor="end">09:41</text>
++
++           <g class="qnoto-workspace" data-story-part="workspace">
++             <rect class="qnoto-window" x="66" y="83" width="470" height="192" rx="8"/>
++             <path class="qnoto-window-rule" d="M66 119H536M139 119V275"/>
++             <g class="qnoto-window-controls"><circle cx="82" cy="101" r="3"/><circle cx="94" cy="101" r="3"/><circle cx="106" cy="101" r="3"/></g>
++             <text class="qnoto-work-title" x="150" y="108">今日工作</text>
++             <path class="qnoto-tool-lines" d="M476 101h10m-5-5v10m22-10v10m-5-5h10"/>
++             <g class="qnoto-sidebar">
++               <rect x="78" y="136" width="48" height="23" rx="4"/>
++               <path d="M88 145h8m-8 5h22m-22 27h22m-22 24h22m-22 24h16"/>
++               <path class="qnoto-sidebar-mark" d="M79 174h2m-2 24h2m-2 24h2"/>
++             </g>
++             <path class="qnoto-document-rules" d="M164 146h84m-84 11h49m-49 23h171m-171 12h201m-201 12h135"/>
++             <rect class="qnoto-document-stamp" x="433" y="137" width="77" height="56" rx="4"/>
++             <path class="qnoto-mini-map" d="m443 181 16-24 18 12 13-21 11 33m-58-24h59m-32-10v34"/>
++             <foreignObject class="qnoto-work-copy" data-story-part="workspace-line" x="164" y="211" width="347" height="60"><div class="qnoto-work-line">把想法做出来</div></foreignObject>
++             <g class="qnoto-resume-mark" data-story-part="work-resumed"><path d="m146 236 5 5 9-11"/></g>
++             <path class="qnoto-work-caret" data-story-part="work-caret" d="M381 223V246"/>
++           </g>
++
++           <path class="qnoto-notch" d="M250 28h100v9a12 12 0 0 1-12 12h-76a12 12 0 0 1-12-12Z"/>
++           <circle class="qnoto-camera-lens" cx="326" cy="37" r="2"/>
++           <rect class="qnoto-notch-focus" data-story-part="notch-focus" x="246" y="25" width="108" height="28" rx="10"/>
++           <g class="qnoto-inspiration" data-story-part="inspiration">
++             <path class="qnoto-idea-paper" d="m73 150 165-5 5 65-165 5Z"/>
++             <path class="qnoto-bulb" d="M89 177c-9-9 3-22 12-15 6 5 3 11-1 15v5H90Zm2 10h8m-5-35v-5m-15 15-4-3m33 1 4-3"/>
++             <foreignObject x="110" y="158" width="122" height="54"><div class="qnoto-idea-text">有个想法</div></foreignObject>
++           </g>
++
++           <g class="qnoto-note" data-story-part="note-panel">
++             <path class="qnoto-note-paper" d="M163 57h274a15 15 0 0 1 15 15v162a12 12 0 0 1-12 12H160a12 12 0 0 1-12-12V72a15 15 0 0 1 15-15Z"/>
++             <path class="qnoto-note-rule" d="M148 96H452"/>
++             <g class="qnoto-note-dots"><circle cx="171" cy="77" r="3.5"/><circle cx="185" cy="77" r="3.5"/><circle cx="199" cy="77" r="3.5"/></g>
++             <text class="qnoto-note-brand" x="300" y="83" text-anchor="middle">Qnoto</text>
++             <g class="qnoto-add-action" data-story-part="new-note-action">
++               <rect class="qnoto-add-focus" data-story-part="new-note-focus" x="417" y="65" width="24" height="24" rx="5"/>
++               <path d="M423 77h12m-6-6v12"/>
++             </g>
++             <g clip-path="url(#story-qnoto-pages-clip)">
++               <g class="qnoto-old-page" data-story-part="old-page">
++                 <rect class="qnoto-page-paper" x="157" y="100" width="286" height="123" rx="4"/>
++                 <text class="qnoto-note-title" x="169" y="125">灵感</text>
++                 <foreignObject x="168" y="136" width="270" height="90"><div class="qnoto-note-writing qnoto-note-retained">先做一个小原型</div></foreignObject>
++               </g>
++               <g class="qnoto-new-page" data-story-part="new-page">
++                 <rect class="qnoto-page-paper" x="157" y="100" width="286" height="123" rx="4"/>
++                 <text class="qnoto-note-title" x="169" y="125">灵感</text>
++                 <foreignObject x="168" y="136" width="270" height="90"><div class="qnoto-note-writing qnoto-note-typed"><span data-story-part="note-type-0">先<i class="qnoto-note-caret" data-story-part="note-caret-0"></i></span><span data-story-part="note-type-1">做<i class="qnoto-note-caret" data-story-part="note-caret-1"></i></span><span data-story-part="note-type-2">一<i class="qnoto-note-caret" data-story-part="note-caret-2"></i></span><span data-story-part="note-type-3">个<i class="qnoto-note-caret" data-story-part="note-caret-3"></i></span><span data-story-part="note-type-4">小<i class="qnoto-note-caret" data-story-part="note-caret-4"></i></span><span data-story-part="note-type-5">原型<i class="qnoto-note-caret" data-story-part="note-caret-5"></i></span></div></foreignObject>
++               </g>
++             </g>
++             <path class="qnoto-format-tools" d="M170 230h10m-7-4-2 8m6-8-2 8m22-8v8m0-8h3a2 2 0 0 1 0 4h-3m0 0h4a2 2 0 0 1 0 4h-4m23-8-3 8m-3-8h6m-9 8h6m21-8v8m-3-8h6m-6 8h6"/>
++             <path class="qnoto-note-fold" d="M426 232h12"/>
++           </g>
++           <g class="qnoto-pointer" data-story-part="pointer"><path d="m0 0 1 24 6-7 7 11 5-3-7-10 10-2Z"/></g>
++         </g>
++
++         <path class="qnoto-file-lead" data-story-part="file-lead" d="M451 260v19q0 23-23 23H268q-18 0-18 20v12"/>
++         <g class="qnoto-save-transfer" data-story-part="save-transfer"><path d="M-8-10H4l5 5v15H-8ZM4-10v6h5M-4 2h9M-4 6h6"/></g>
++         <g class="qnoto-file-proof" data-story-part="save-proof">
++           <rect class="qnoto-proof-paper" x="225" y="310" width="335" height="53" rx="5"/>
++           <path class="qnoto-file-icon" d="M240 322h14l7 7v22h-21Zm14 0v8h7"/>
++           <path class="qnoto-file-check" data-story-part="file-check" d="m245 341 4 4 7-8"/>
++           <text class="qnoto-save-title" x="274" y="333">已留在本机</text>
++           <text class="qnoto-file-name" x="274" y="352">ideas.md</text>
++           <text class="qnoto-local-label" x="373" y="352">本机Markdown</text>
++         </g>
++       </svg>
++     </div>
++     <div class="story-captions qnoto-caption" aria-hidden="true"><span class="story-caption" data-story-part="caption-1">想法来了，工作先别停</span><span class="story-caption" data-story-part="caption-2">移到刘海，随手写下来</span><span class="story-caption" data-story-part="caption-3">停笔即存，本机Markdown</span><span class="story-caption" data-story-part="caption-4">收回笔记，继续手头的事</span></div>
++   </div>
++     </div>
++     <div class="chronobee-spotlight-copy">
++       <p class="chronobee-spotlight-kicker">随手笔记</p>
++       <h3>Qnoto</h3>
++       <p>鼠标移到刘海，笔记立刻展开，本机Markdown速记</p>
++       <span class="chronobee-spotlight-cta">了解Qnoto →</span>
++     </div>
++   </a>
++ <a class="chronobee-spotlight" href="/chronobee" data-umami-event="cta-product-chronobee">
++     <div class="product-spotlight-visual product-spotlight-visual--story" data-spotlight-visual="tape">
++       <div class="spotlight-story story-extended story-chronobee" id="story-chronobee" data-spotlight-story="chronobee" role="img" aria-label="Chrono Bee：零散的一天从当前任务开始计时，时间段进入当天时间线，再按类别回看时间去向，本地优先。">
++     <div class="story-extended__meta" aria-hidden="true"><span>剧情示意</span><code>Chrono Bee</code></div>
++     <div class="story-extended__stage" aria-hidden="true"><svg class="tools-scene" viewBox="0 0 600 320" width="600" height="320" preserveAspectRatio="xMidYMid meet" fill="none" focusable="false">
++     <text class="tool-title" x="40" y="36">今天</text>
++     <circle class="tc-clock" cx="120" cy="137" r="77"/>
++     <path class="tool-rule" d="M120 69v10M188 137h-10M120 205v-10M52 137h10"/>
++     <g class="tc-hand" data-story-part="clock-hand"><path d="M120 137V91M120 137l29 14"/></g>
++     <g class="tc-scattered" data-story-part="scattered-time">
++       <g transform="translate(297 43) rotate(-6)"><rect class="tool-panel" width="134" height="58" rx="5"/><text x="15" y="38">专注</text></g>
++       <g transform="translate(421 116) rotate(7)"><rect class="tool-panel" width="134" height="58" rx="5"/><text x="15" y="38">学习</text></g>
++       <g transform="translate(297 186) rotate(-3)"><rect class="tool-panel" width="134" height="58" rx="5"/><text x="15" y="38">休息</text></g>
++     </g>
++     <g class="tc-active" data-story-part="active-task"><text x="120" y="188" text-anchor="middle">专注</text></g>
++     <g class="tc-time-zero" data-story-part="timer-zero"><rect class="tool-time-cover" x="57" y="110" width="126" height="52"/><text class="tool-large" x="120" y="147" text-anchor="middle">00:00</text></g>
++     <g class="tc-time" data-story-part="elapsed-time"><rect class="tool-time-cover" x="57" y="110" width="126" height="52"/><text class="tool-large" x="120" y="147" text-anchor="middle">00:25</text></g>
++     <g class="tc-review" data-story-part="time-review" data-tools-result>
++       <rect class="tool-panel" x="270" y="42" width="300" height="182" rx="8"/>
++       <text class="tool-title" x="290" y="80">时间去向</text>
++       <text x="290" y="119">专注</text><rect class="tc-bar-focus" x="405" y="103" width="140" height="14" rx="3"/>
++       <text x="290" y="161">学习</text><rect class="tc-bar-learn" x="405" y="145" width="93" height="14" rx="3"/>
++       <text x="290" y="203">休息</text><rect class="tc-bar-rest" x="405" y="187" width="60" height="14" rx="3"/>
++     </g>
++     <g data-day-timeline>
++       <path class="tool-ground" d="M35 300H570M45 294v12M225 294v12M415 294v12M555 294v12"/>
++       <g class="tc-day-edge" data-story-part="day-rest"><rect x="45" y="250" width="130" height="36" rx="4"/><text x="110" y="277" text-anchor="middle">休息</text></g>
++       <g class="tc-day-edge" data-story-part="day-learn"><rect x="425" y="250" width="130" height="36" rx="4"/><text x="490" y="277" text-anchor="middle">学习</text></g>
++       <g class="tc-recorded" data-story-part="recorded-block"><rect width="150" height="36" rx="4"/><text x="75" y="27" text-anchor="middle">专注</text></g>
++     </g>
++     <text class="tool-note" x="290" y="32" data-local-first>本地优先</text>
++   </svg></div>
++     <div class="story-captions story-extended__captions" aria-hidden="true"><span class="story-caption" data-story-part="caption-1">一天零散，时间去了哪里</span><span class="story-caption" data-story-part="caption-2">选定当前任务，开始计时</span><span class="story-caption" data-story-part="caption-3">记下的时间，归入今天</span><span class="story-caption" data-story-part="caption-4">回看类别，看清时间去向</span></div>
++   </div>
++     </div>
++     <div class="chronobee-spotlight-copy">
++       <p class="chronobee-spotlight-kicker">时间记录</p>
++       <h3>Chrono Bee</h3>
++       <p>记录时间去向，复盘每一天，本地优先的跨端时间记录工具</p>
++       <span class="chronobee-spotlight-cta">了解Chrono Bee →</span>
++     </div>
++   </a>
++ <a class="chronobee-spotlight" href="/vole" data-umami-event="cta-product-vole">
++     <div class="product-spotlight-visual product-spotlight-visual--story" data-spotlight-visual="plan-apply">
++       <div class="spotlight-story story-extended story-vole" id="story-vole" data-spotlight-story="vole" role="img" aria-label="Vole：扫描散落文件，先预览清理计划并保留项目文件，执行已审阅计划后候选进入可恢复的废纸篓。">
++     <div class="story-extended__meta" aria-hidden="true"><span>剧情示意</span><code>Vole</code></div>
++     <div class="story-extended__stage" aria-hidden="true"><svg class="tools-scene" viewBox="0 0 600 320" width="600" height="320" preserveAspectRatio="xMidYMid meet" fill="none" focusable="false">
++     <g data-kept-project><rect class="tv-kept" x="25" y="35" width="195" height="89" rx="7"/><text x="37" y="71">保留项目</text><path class="tv-folder" d="M46 88h43l12 10h78v18H46Z"/><text class="tool-micro" x="56" y="113">project/</text></g>
++     <path class="tool-ground" d="M25 307H345"/>
++     <g class="tv-plan" data-story-part="cleanup-plan">
++       <rect class="tool-panel" x="230" y="35" width="340" height="195" rx="8"/>
++       <text class="tool-title" x="250" y="75">预览计划</text><text class="tool-code" x="250" y="111">plan.json</text>
++       <path class="tool-rule" d="M250 125H550"/><text x="250" y="159">候选文件</text><text class="tool-code" x="250" y="190">.cache/ · logs/</text>
++       <g class="tv-reviewed" data-story-part="plan-reviewed"><path d="m505 88 10 11 22-27"/><text x="250" y="221">已审阅</text></g>
++     </g>
++     <g class="tv-scan" data-story-part="scan-beam"><path d="M25 0H200"/></g>
++     <g class="tv-apply" data-story-part="apply-reviewed-plan"><path d="m32 277 9 10 16-21"/><text x="68" y="290">执行计划</text></g>
++     <g class="tv-trash" data-trash data-tools-result><path class="tool-panel" d="M380 237h195v66H380Z"/><path class="tv-restore" d="M386 260v-19h19m-19 0 16 16"/><text x="477" y="313" text-anchor="middle">可恢复</text></g>
++     <g class="tv-file tv-cache" data-story-part="candidate-cache" data-source=".cache/" data-destination="trash" data-recoverable="true"><path class="tool-paper" d="M0 0h40l14 14v22H0ZM40 0v14h14"/><path class="tool-rule" d="M10 22h30M10 30h22"/></g>
++     <g class="tv-file tv-logs" data-story-part="candidate-logs" data-source="logs/" data-destination="trash" data-recoverable="true"><path class="tool-paper" d="M0 0h40l14 14v22H0ZM40 0v14h14"/><path class="tool-rule" d="M10 22h30M10 30h22"/></g>
++   </svg></div>
++     <div class="story-captions story-extended__captions" aria-hidden="true"><span class="story-caption" data-story-part="caption-1">文件散落，先扫描候选</span><span class="story-caption" data-story-part="caption-2">生成plan，逐项看清</span><span class="story-caption" data-story-part="caption-3">保留项目，再审阅计划</span><span class="story-caption" data-story-part="caption-4">执行已审阅计划，可恢复</span></div>
++   </div>
++     </div>
++     <div class="chronobee-spotlight-copy">
++       <p class="chronobee-spotlight-kicker">文件整理</p>
++       <h3>Vole</h3>
++       <p>先看清，再动手，macOS CLI与App哪里都能用</p>
++       <span class="chronobee-spotlight-cta">了解Vole →</span>
++     </div>
++   </a>
++ <a class="chronobee-spotlight" href="/wukong-code" data-umami-event="cta-product-wukong-code">
++     <div class="product-spotlight-visual product-spotlight-visual--story" data-spotlight-visual="engineering-pipeline">
++       <div class="spotlight-story story-extended story-wukong-code" id="story-wukong-code" data-spotlight-story="wukong-code" role="img" aria-label="Wukong Code：同一个导出任务从模糊需求到明确验收，先看到测试失败，再实现并让同一测试通过，最后评审验证。">
++     <div class="story-extended__meta" aria-hidden="true"><span>剧情示意</span><code>Wukong Code</code></div>
++     <div class="story-extended__stage" aria-hidden="true"><svg class="tools-scene" viewBox="0 0 600 320" width="600" height="320" preserveAspectRatio="xMidYMid meet" fill="none" focusable="false">
++     <g class="tw-task"><rect class="tool-panel" x="25" y="45" width="175" height="244" rx="8"/><text class="tool-micro" x="43" y="77">01 / TASK</text><foreignObject x="42" y="141" width="143" height="88"><div class="tw-task-copy">导出文件</div></foreignObject><g class="tw-question" data-story-part="task-question"><text x="113" y="139" text-anchor="middle">?</text></g></g>
++     <g class="tw-spec" data-story-part="acceptance-spec"><rect class="tool-panel" x="225" y="30" width="350" height="72" rx="7"/><text class="tool-micro" x="242" y="59">SPEC</text><text x="242" y="88">文件可读 · 测试可验</text></g>
++     <g class="tw-test" data-test-id="export-file"><rect class="tool-panel" x="225" y="120" width="350" height="105" rx="7"/><text class="tool-code" x="243" y="157">export.test.js</text>
++       <g class="tw-fail" data-story-part="test-failed"><path d="m250 180 18 18m-18 0 18-18"/><text class="tool-large" x="294" y="207">失败</text></g>
++       <g class="tw-pass" data-story-part="test-passed" data-tools-result><path d="m246 187 12 12 24-29"/><text class="tool-large" x="294" y="207">通过</text></g>
++     </g>
++     <g class="tw-implementation" data-story-part="implementation" data-implements="export-file"><rect x="42" y="239" width="141" height="37" rx="4"/><text x="57" y="267">+ file</text></g>
++     <g class="tw-review" data-story-part="review-verified"><rect class="tool-panel" x="225" y="246" width="350" height="46" rx="6"/><text x="400" y="278" text-anchor="middle">评审与验证</text></g>
++     <g class="tw-handoff" data-story-part="spec-handoff"><path d="M0 0h15l7 7v21H0ZM15 0v8h7M5 14h11M5 20h8"/></g>
++   </svg></div>
++     <div class="story-captions story-extended__captions" aria-hidden="true"><span class="story-caption" data-story-part="caption-1">需求模糊，先明确目标</span><span class="story-caption" data-story-part="caption-2">写下spec，让验收可检查</span><span class="story-caption" data-story-part="caption-3">先见失败，再补上实现</span><span class="story-caption" data-story-part="caption-4">同一测试通过，再评审验证</span></div>
++   </div>
++     </div>
++     <div class="chronobee-spotlight-copy">
++       <p class="chronobee-spotlight-kicker">AI编程工作流</p>
++       <h3>Wukong Code</h3>
++       <p>让编程智能体遵循设计、TDD、评审与验证，完成可靠的软件工程交付</p>
++       <span class="chronobee-spotlight-cta">了解Wukong Code →</span>
++     </div>
++   </a>
++ <a class="chronobee-spotlight" href="/image-inspirer" data-umami-event="cta-product-image-inspirer">
++     <div class="product-spotlight-visual product-spotlight-visual--story" data-spotlight-visual="prompt-board">
++       <div class="spotlight-story story-extended story-image-inspirer" id="story-image-inspirer" data-spotlight-story="image-inspirer" role="img" aria-label="灵感绘剧情示意：模糊想法从不同案例中找到城市方向，选中同一城市案例并修改提示词风格，形成自己的城市画面。">
++     <div class="story-extended__meta" aria-hidden="true"><span>剧情示意</span><code>灵感绘</code></div>
++     <div class="story-extended__stage" aria-hidden="true"><svg class="creation-scene" viewBox="0 0 600 320" width="600" height="320" preserveAspectRatio="xMidYMid meet" fill="none" focusable="false">
++     <g class="creation-initial" data-story-part="ic-idea"><path class="creation-paper" d="M38 60q-20-35 17-45 17-22 45-7 36-10 50 20 30 19 10 45l-27 8-14 19-2-19H65Z"/><text class="creation-key" x="81" y="57">?</text><foreignObject x="185" y="15" width="260" height="60"><div class="creation-copy">想画什么？</div></foreignObject></g>
++     <g data-story-part="ic-gallery">
++       <text class="creation-key" x="23" y="52">画面案例</text>
++       <rect class="creation-paper" x="24" y="85" width="142" height="205" rx="6"/><rect class="creation-paper" x="184" y="85" width="142" height="205" rx="6"/>
++       <g data-creation-subject="city"><g transform="translate(34 106) scale(.68)"><g transform="translate(0 0)"><path class="creation-card" d="m0 128 86-37 91 45-87 37Z"/><path class="creation-chassis" d="M16 129V67l38-17 31 17v62l-36 17Z M94 131V37l37-16 29 18v92l-36 17Z"/><path class="creation-ink" d="m16 67 33 18 36-18m-36 18v61m45-109 30 18 36-16m-36 16v93M27 92l12 6m-12 10 12 6m67-38 9 5m-9 11 9 5"/><path class="creation-accent" d="m53 50 0-24m77-5V3"/></g></g><text class="creation-key" x="42" y="271">城市</text></g>
++       <path class="creation-card" d="m195 225 37-83 29 43 25-33 28 73Z"/><path class="creation-ink" d="m219 171 13-29 14 22m28 4 12-16 13 27"/><circle class="creation-accent-fill" cx="287" cy="117" r="12"/>
++     </g>
++     <rect class="creation-selection" data-story-part="ic-selection" x="18" y="79" width="154" height="217" rx="7"/>
++     <g class="creation-transient" data-story-part="ic-prompt" data-creation-subject="city"><path class="creation-paper" d="M163 34h177l20 20v235H163Z M340 34v20h20"/><foreignObject x="179" y="57" width="166" height="77"><div class="creation-copy">修改提示词</div></foreignObject><path class="creation-guide" d="M179 139h164m-164 88h164"/><foreignObject class="creation-transient" data-story-part="ic-prompt-before" x="179" y="154" width="166" height="69"><div class="creation-copy">等距城市</div></foreignObject><foreignObject class="creation-result" data-story-part="ic-prompt-after" x="179" y="154" width="166" height="69"><div class="creation-copy creation-edited">纸艺城市</div></foreignObject><path class="creation-ink" d="M179 247h124m-124 13h90"/></g>
++     <g class="creation-transient" data-story-part="ic-pencil"><path class="creation-accent-fill" d="m294 205 31-38 10 9-32 38-16 7Z"/><path class="creation-ink" d="m294 205 9 9m18-42 10 9"/></g>
++     <g class="creation-result" data-story-part="ic-result" data-creation-subject="city"><text class="creation-key" x="369" y="52">自己的方向</text><rect class="creation-paper" x="365" y="79" width="221" height="217" rx="6"/><g transform="translate(386 110)" data-creation-variant="paper-city"><path class="creation-card" d="m0 128 86-37 91 45-87 37Z"/><path class="creation-chassis" d="M16 129V67l38-17 31 17v62l-36 17Z M94 131V37l37-16 29 18v92l-36 17Z"/><path class="creation-ink" d="m16 67 33 18 36-18m-36 18v61m45-109 30 18 36-16m-36 16v93M27 92l12 6m-12 10 12 6m67-38 9 5m-9 11 9 5"/><path class="creation-accent-fill" d="m6 68 48-39 40 38-43 18Z m79-30 47-31 39 32-47 16Z"/><path class="creation-accent" d="M3 158q78-48 176 0"/></g><path class="creation-accent" d="m375 282 7 7 14-17"/></g>
++   </svg></div>
++     <div class="story-captions story-extended__captions" aria-hidden="true"><span class="story-caption" data-story-part="caption-1">一个想法，还没有具体画面。</span><span class="story-caption" data-story-part="caption-2">浏览案例，选中城市方向。</span><span class="story-caption" data-story-part="caption-3">保留城市主体，改写画面风格。</span><span class="story-caption" data-story-part="caption-4">从案例出发，形成自己的方向。</span></div>
++   </div>
++     </div>
++     <div class="chronobee-spotlight-copy">
++       <p class="chronobee-spotlight-kicker">图像提示词</p>
++       <h3>灵感绘</h3>
++       <p>1538个案例，看得见、学得会、改得了</p>
++       <span class="chronobee-spotlight-cta">了解灵感绘 →</span>
++     </div>
++   </a>
++ <a class="chronobee-spotlight" href="/niukx" data-umami-event="cta-product-niukx">
++     <div class="product-spotlight-visual product-spotlight-visual--story" data-spotlight-visual="constellation">
++       <div class="spotlight-story story-extended story-niukx" id="story-niukx" data-spotlight-story="niukx" role="img" aria-label="NiukX剧情示意：零散的人和话题聚成自己的社区，发布话题后相互回复，逐步形成连接。">
++     <div class="story-extended__meta" aria-hidden="true"><span>剧情示意</span><code>NiukX</code></div>
++     <div class="story-extended__stage" aria-hidden="true"><svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid meet" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
++     <g class="plat-environment" data-platform-environment><ellipse cx="300" cy="282" rx="253" ry="24"/><path d="M40 174h42M519 174h42M300 20v22"/></g>
++     <g class="nx-connections" data-story-part="connections" data-platform-result>
++       <path d="M100 80 180 108M500 80 420 108M100 235 180 220M500 235 420 220"/>
++       <circle cx="100" cy="80" r="24"/><circle cx="500" cy="80" r="24"/><circle cx="100" cy="235" r="24"/><circle cx="500" cy="235" r="24"/>
++       <text class="plat-detail" x="300" y="306" text-anchor="middle">连接</text>
++     </g>
++     <g data-niukx-space>
++       <g class="nx-room" data-story-part="room"><rect class="plat-paper" x="180" y="64" width="240" height="186" rx="12"/><path d="M180 116h240"/><text class="plat-label" x="300" y="102" text-anchor="middle">我的社区</text></g>
++       <g class="nx-post plat-motion" data-story-part="post"><rect class="plat-paper" width="220" height="58" rx="6"/><path class="plat-accent" d="M0 0h220"/><text class="plat-label" x="110" y="38" text-anchor="middle">做个小工具</text></g>
++       <g class="nx-reply-one plat-motion" data-story-part="reply-1"><path class="plat-paper" d="M0 0h100v40H21L9 50V40H0Z"/><text class="plat-detail" x="50" y="29" text-anchor="middle">有想法</text></g>
++       <g class="nx-reply-two plat-motion" data-story-part="reply-2"><path class="plat-paper" d="M0 0h108v40H96v10L84 40H0Z"/><path class="plat-check" d="m19 21 7 7 15-17M59 20h29M73 6v28"/></g>
++     </g>
++     <g class="plat-person plat-motion nx-person-one" data-niukx-person="1" data-story-part="person-1">
++     <circle class="plat-paper" cy="-1" r="17"/><path class="plat-person-hair" d="M-17-3q1-23 27-13l7 12-12-5-22 6Z"/>
++     <path class="plat-person-body" d="M-24 51v-17q2-18 24-18t24 18v17Z"/><path d="M-11 33v18M11 33v18"/>
++   </g>
++     <g class="plat-person plat-motion nx-person-two" data-niukx-person="2" data-story-part="person-2">
++     <circle class="plat-paper" cy="-1" r="17"/><path class="plat-person-hair" d="M-17-3q1-23 27-13l7 12-12-5-22 6Z"/>
++     <path class="plat-person-body" d="M-24 51v-17q2-18 24-18t24 18v17Z"/><path d="M-11 33v18M11 33v18"/>
++   </g>
++     <g class="plat-person plat-motion nx-person-three" data-niukx-person="3" data-story-part="person-3">
++     <circle class="plat-paper" cy="-1" r="17"/><path class="plat-person-hair" d="M-17-3q1-23 27-13l7 12-12-5-22 6Z"/>
++     <path class="plat-person-body" d="M-24 51v-17q2-18 24-18t24 18v17Z"/><path d="M-11 33v18M11 33v18"/>
++   </g>
++     <g class="plat-person plat-motion nx-person-four" data-niukx-person="4" data-story-part="person-4">
++     <circle class="plat-paper" cy="-1" r="17"/><path class="plat-person-hair" d="M-17-3q1-23 27-13l7 12-12-5-22 6Z"/>
++     <path class="plat-person-body" d="M-24 51v-17q2-18 24-18t24 18v17Z"/><path d="M-11 33v18M11 33v18"/>
++   </g>
++     <g class="nx-flow plat-motion plat-transient" data-story-part="flow"><circle class="plat-accent-fill" r="6"/></g>
++   </svg></div>
++     <div class="story-captions story-extended__captions" aria-hidden="true"><span class="story-caption" data-story-part="caption-1">人和话题，还散在各处</span><span class="story-caption" data-story-part="caption-2">建立一个自己的社区空间</span><span class="story-caption" data-story-part="caption-3">发布话题，有人接上想法</span><span class="story-caption" data-story-part="caption-4">一次次交流，让连接留下来</span></div>
++   </div>
++     </div>
++     <div class="chronobee-spotlight-copy">
++       <p class="chronobee-spotlight-kicker">社区平台</p>
++       <h3>NiukX</h3>
++       <p>想开社区或加入别人的，也可以自己搭一份社区平台</p>
++       <span class="chronobee-spotlight-cta">了解NiukX →</span>
++     </div>
++   </a>
++ <a class="chronobee-spotlight" href="/pangu-distill" data-umami-event="cta-product-pangu-distill">
++     <div class="product-spotlight-visual product-spotlight-visual--story" data-spotlight-visual="distill-layers">
++       <div class="spotlight-story story-pangu" id="story-pangu" data-spotlight-story="pangu" role="img" aria-label="盘古蒸馏：从长期主义材料提炼“坚持不等于不改地图”的启发式模型，在新问题中调整路径、保留目标">
++     <div class="story-pangu__presentation" aria-hidden="true">
++       <span class="story-pangu__sample">剧情示意</span>
++       <div class="story-pangu__scene">
++         <svg class="story-pangu__table" viewBox="0 0 600 360" focusable="false">
++           <path class="story-pangu__table-edge" d="M36 108 381 36 573 252 221 336 36 125Z"/>
++           <path class="story-pangu__table-top" d="m36 108 345-72 192 199-352 84Z"/>
++           <path class="story-pangu__table-rule" d="m66 137 345-72M92 165l344-72M120 195l343-73M148 225l342-73M177 256l340-74"/>
++         </svg>
++         <div class="story-pangu__material" data-story-part="material">
++           <div class="story-pangu__paper-back"></div>
++           <div class="story-pangu__paper">
++             <span class="story-pangu__folio">01 / 03</span>
++             <strong>长期主义</strong>
++             <div class="story-pangu__passages"><span class="story-pangu__passage story-pangu__passage--1" data-pangu-source-index="0">坚持方向<i class="story-pangu__reading" data-story-part="reading"></i></span><span class="story-pangu__passage story-pangu__passage--2" data-pangu-source-index="1">观察变化</span><span class="story-pangu__passage story-pangu__passage--3" data-pangu-source-index="2">调整路径<i class="story-pangu__reading" data-story-part="reading-route"></i></span></div>
++           </div>
++         </div>
++         <div class="story-pangu__model" data-story-part="model">
++           <div class="story-pangu__model-binding"><span>◈</span><span>SKILL.md</span><span>03</span></div>
++           <p class="story-pangu__framework">可激活的思维框架</p>
++           <div class="story-pangu__decision">
++             <div class="story-pangu__evidence"><span class="story-pangu__extract" data-story-part="extract-1" data-pangu-source-index="0">坚持方向</span><span class="story-pangu__extract" data-story-part="extract-2" data-pangu-source-index="2">调整路径</span></div>
++             <p class="story-pangu__rule" data-story-part="rule">坚持 ≠ 不改地图</p>
++             <p class="story-pangu__boundary" data-story-part="boundary"><span>↳</span> 启发式 · 有边界</p>
++             <i class="story-pangu__rule-focus" data-story-part="rule-focus"></i>
++           </div>
++           <span class="story-pangu__model-notch"></span>
++         </div>
++         <div class="story-pangu__question" data-story-part="question"><span>?</span><p>这条路走不通了？</p></div>
++         <svg class="story-pangu__invocation" data-story-part="invoke" viewBox="-120 0 620 280" preserveAspectRatio="xMidYMid meet" focusable="false">
++           <path data-pangu-invoke-compact d="M0 130V249H166V198"/>
++           <path d="m154 210 12-12 12 12"/>
++           <rect x="20" y="234" width="150" height="32" rx="5"/>
++           <path d="m28 249 5 5 8-11"/>
++           <text x="47" y="257">SKILL.md</text>
++         </svg>
++         <div class="story-pangu__map" data-story-part="map">
++           <svg viewBox="0 0 500 280" focusable="false">
++             <path class="story-pangu__map-side" d="m24 123 271-97 190 96v17L214 253 24 141Z"/>
++             <path class="story-pangu__map-top" d="m24 123 271-97 190 96-271 114Z"/>
++             <g class="story-pangu__map-grid">
++               <path d="m69 107 190 95M115 91l189 92M160 74l189 91M205 58l189 88M250 42l189 85M62 143l271-99M100 166l272-103M138 188l272-106M176 211 448 101"/>
++             </g>
++             <g class="story-pangu__map-blocks">
++               <path class="story-pangu__building-face" d="m127 94 32-12 27 14v29l-32 12-27-14Z"/>
++               <path class="story-pangu__building-roof" d="m127 94 32-12 27 14-32 12Z"/>
++               <path d="m154 108 0 29M135 107l9 5m19 3 13-5"/>
++               <path class="story-pangu__building-face" d="m320 78 25-9 27 13v23l-25 10-27-14Z"/>
++               <path class="story-pangu__building-roof" d="m320 78 25-9 27 13-25 10Z"/>
++               <path d="m347 92 0 23"/>
++             </g>
++             <g class="story-pangu__old-road" data-story-part="route-old"><path d="m100 150 305-32"/></g>
++             <g class="story-pangu__new-road" data-story-part="route-new-1" data-pangu-reroute><path d="M218 138 L166 198"/></g>
++             <g class="story-pangu__new-road" data-story-part="route-new-2" data-pangu-reroute><path d="M166 198 L325 179"/></g>
++             <g class="story-pangu__new-road" data-story-part="route-new-3" data-pangu-reroute><path d="M325 179 L405 118"/></g>
++             <g data-pangu-origin class="story-pangu__origin"><ellipse cx="100" cy="150" rx="12" ry="6"/><circle cx="100" cy="150" r="3"/><path d="M77 169h45"/><text x="77" y="185">01</text></g>
++             <g class="story-pangu__blocked" data-story-part="blocked">
++               <path class="story-pangu__barrier-top" d="m236 109 13-5 35 19-13 5Z"/>
++               <path class="story-pangu__barrier-face" d="m236 109 35 19v28l-35-19Z"/>
++               <path class="story-pangu__barrier-side" d="m271 128 13-5v27l-13 6Z"/>
++               <path class="story-pangu__barrier-cross" d="m247 123 14 19m-14-12 14 5"/>
++               <text x="257" y="91" text-anchor="middle">受阻</text>
++             </g>
++             <g class="story-pangu__goal" data-pangu-goal>
++               <ellipse cx="405" cy="118" rx="17" ry="8"/>
++               <path d="M405 117V68l29 10-29 11"/>
++               <text x="399" y="55" text-anchor="middle">目标</text>
++             </g>
++             <g class="story-pangu__traveler" data-story-part="traveler">
++               <ellipse cx="100" cy="150" rx="9" ry="4"/>
++               <path d="M94 143v-10l6-4 6 4v10l-6 4Z"/>
++               <circle cx="100" cy="126" r="6"/>
++             </g>
++           </svg>
++           <span class="story-pangu__reached" data-story-part="reached"><span>↗</span>调整路径，保留目标</span>
++         </div>
++       </div>
++       <div class="story-captions story-pangu__captions"><p class="story-caption story-pangu__caption story-pangu__caption--1" data-story-part="caption-1"><span>01</span>把零散材料读成线索</p><p class="story-caption story-pangu__caption story-pangu__caption--2" data-story-part="caption-2"><span>02</span>提炼规则，也保留边界</p><p class="story-caption story-pangu__caption story-pangu__caption--3" data-story-part="caption-3"><span>03</span>新问题来了，原路受阻</p><p class="story-caption story-pangu__caption story-pangu__caption--4" data-story-part="caption-4"><span>04</span>换一条路，目标仍在</p></div>
++     </div>
++   </div>
++     </div>
++     <div class="chronobee-spotlight-copy">
++       <p class="chronobee-spotlight-kicker">思维框架</p>
++       <h3>盘古蒸馏</h3>
++       <p>从任意对象，提取可运行的思维框架</p>
++       <span class="chronobee-spotlight-cta">了解盘古蒸馏 →</span>
++     </div>
++   </a>
++                 <a class="chronobee-spotlight" href="https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf" target="_blank" rel="noopener noreferrer" data-umami-event="cta-feishu-wiki">
++     <div class="product-spotlight-visual product-spotlight-visual--story" data-spotlight-visual="knowledge">
++       <div class="spotlight-story story-extended story-knowledge" id="story-knowledge" data-spotlight-story="knowledge" role="img" aria-label="AI之道知识库剧情示意：带着问题寻找课程、文档和案例，从公开入口学习一个案例，再将步骤用于任务；会员入口仍保留权限边界。">
++     <div class="story-extended__meta" aria-hidden="true"><span>剧情示意</span><code>AI之道知识库</code></div>
++     <div class="story-extended__stage" aria-hidden="true"><svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid meet" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
++     <g class="plat-environment" data-platform-environment><path d="M16 318h568M208 76v224"/></g>
++     <g data-knowledge-access="public">
++       <rect class="plat-paper" x="20" y="14" width="174" height="42" rx="21"/><text class="plat-detail" x="107" y="44" text-anchor="middle">公开</text>
++       <g data-knowledge-source="course"><path class="plat-paper" d="M20 82h54l10-7h110v53H20Z"/><path class="plat-muted" d="M36 96h16M36 106h16"/><text class="plat-label" x="65" y="114" text-anchor="start">课程</text></g><g data-knowledge-source="document"><path class="plat-paper" d="M20 136h54l10-7h110v53H20Z"/><path class="plat-muted" d="M36 150h16M36 160h16"/><text class="plat-label" x="65" y="168" text-anchor="start">文档</text></g><g data-knowledge-source="case"><path class="plat-paper" d="M20 190h54l10-7h110v53H20Z"/><path class="plat-muted" d="M36 204h16M36 214h16"/><text class="plat-label" x="65" y="222" text-anchor="start">案例</text></g>
++       <g class="kn-source-focus plat-motion" data-story-part="source-focus"><rect x="16" y="78" width="182" height="54" rx="5"/></g>
++     </g>
++     <g class="kn-member" data-knowledge-access="member" data-knowledge-locked>
++       <rect class="plat-paper" x="20" y="270" width="174" height="42" rx="5"/><rect x="34" y="285" width="22" height="17" rx="2"/><path d="M38 285v-7a7 7 0 0 1 14 0v7"/><text class="plat-detail" x="67" y="300" text-anchor="start">会员</text>
++     </g>
++     <g class="kn-question plat-initial" data-story-part="question"><path class="plat-paper" d="M213 10h224v47H290l-18 14V57h-59Z"/><text class="plat-detail" x="325" y="43" text-anchor="middle">怎么开始？</text></g>
++     <g class="kn-book plat-motion" data-story-part="open-case" data-platform-result>
++       <path class="plat-paper" d="M0 10q48-20 97 0 48-20 97 0v154q-49-16-97 0-49-16-97 0Z"/><path d="M97 10v154"/>
++       <rect class="kn-lesson-label" x="12" y="27" width="170" height="49" rx="3"/><text class="plat-label" x="97" y="62" text-anchor="middle">学会三步</text>
++       <path class="plat-muted" d="M18 96h61M18 119h61M18 142h61M115 96h61M115 119h61M115 142h61"/>
++     </g>
++     <g class="kn-task" data-platform-result><rect class="plat-paper" x="440" y="78" width="144" height="184" rx="7"/><text class="plat-label" x="512" y="113" text-anchor="middle">用于任务</text>
++       <rect class="kn-checkbox" x="456" y="142" width="24" height="24" rx="3"/><path class="plat-muted" d="M493 154h73"/><path class="plat-check" data-story-part="check-1" d="m460 154 6 7 11-15"/><rect class="kn-checkbox" x="456" y="184" width="24" height="24" rx="3"/><path class="plat-muted" d="M493 196h73"/><path class="plat-check" data-story-part="check-2" d="m460 196 6 7 11-15"/><rect class="kn-checkbox" x="456" y="226" width="24" height="24" rx="3"/><path class="plat-muted" d="M493 238h73"/><path class="plat-check" data-story-part="check-3" d="m460 238 6 7 11-15"/>
++     </g>
++     <g class="kn-takeaway plat-motion plat-transient" data-story-part="takeaway"><path class="plat-paper" d="M0 0h26l10 10v32H0ZM26 0v10h10"/><path class="plat-check" d="m7 24 6 6 15-17"/></g>
++   </svg></div>
++     <div class="story-captions story-extended__captions" aria-hidden="true"><span class="story-caption" data-story-part="caption-1">有个问题，不知从哪开始</span><span class="story-caption" data-story-part="caption-2">找到课程、文档和案例</span><span class="story-caption" data-story-part="caption-3">打开案例，把步骤学明白</span><span class="story-caption" data-story-part="caption-4">带回任务，一步步用起来</span></div>
++   </div>
++     </div>
++     <div class="chronobee-spotlight-copy">
++       <p class="chronobee-spotlight-kicker">AI学习资源</p>
++       <h3>AI之道知识库</h3>
++       <p>粉丝专享的AI / AGI知识库</p>
++       <span class="chronobee-spotlight-cta">浏览知识库 →</span>
++     </div>
++   </a>
++ <a class="chronobee-spotlight" href="https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=17fu40ee-44f2-4bf1-bddd-cc76cce37296" target="_blank" rel="noopener noreferrer" data-umami-event="cta-feishu-community">
++     <div class="product-spotlight-visual product-spotlight-visual--story" data-spotlight-visual="community">
++       <div class="spotlight-story story-extended story-community" id="story-community" data-spotlight-story="community" role="img" aria-label="AI之道社群剧情示意：实践遇到具体卡点，提出问题后交流思路，把建议落实为一步行动，再反馈实践结果；非真实聊天记录。">
++     <div class="story-extended__meta" aria-hidden="true"><span>剧情示意</span><code>AI之道社群</code></div>
++     <div class="story-extended__stage" aria-hidden="true"><svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid meet" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
++     <g class="plat-environment" data-platform-environment><path d="M8 304h584M40 292h111M480 175h104"/></g>
++     <g class="cm-practice"><rect class="plat-paper" x="20" y="183" width="137" height="102" rx="6"/><path class="plat-muted" d="M42 205h88M83 229h48M83 251h36"/><rect x="42" y="219" width="25" height="25" rx="3"/>
++       <g class="plat-initial" data-story-part="blocker"><path d="m45 222 19 19m0-19-19 19"/></g>
++       <path class="plat-check" data-story-part="practice-fixed" data-platform-result d="m46 231 6 7 13-17"/>
++     </g>
++     <g class="plat-person plat-motion cm-practitioner" data-community-person="practitioner">
++     <circle class="plat-paper" cy="-1" r="17"/><path class="plat-person-hair" d="M-17-3q1-23 27-13l7 12-12-5-22 6Z"/>
++     <path class="plat-person-body" d="M-24 51v-17q2-18 24-18t24 18v17Z"/><path d="M-11 33v18M11 33v18"/>
++   </g>
++     <g class="plat-person plat-motion cm-peer" data-community-person="peer">
++     <circle class="plat-paper" cy="-1" r="17"/><path class="plat-person-hair" d="M-17-3q1-23 27-13l7 12-12-5-22 6Z"/>
++     <path class="plat-person-body" d="M-24 51v-17q2-18 24-18t24 18v17Z"/><path d="M-11 33v18M11 33v18"/>
++   </g>
++     <g class="cm-question plat-motion" data-story-part="question"><path class="plat-paper" d="M0 0h228v60H37L16 75V60H0Z"/><text class="plat-label" x="114" y="39" text-anchor="middle">如何拆解？</text></g>
++     <g class="cm-answer" data-story-part="answer"><path class="plat-paper" d="M205 105h264v64h-24l15 14-37-14H205Z"/><text class="plat-label" x="337" y="147" text-anchor="middle">先做最小一步</text></g>
++     <g class="cm-action plat-motion" data-story-part="action" data-community-action data-platform-result>
++       <path class="plat-paper" d="M0 0h136v96H0Z"/><path class="plat-accent" d="M0 0h136"/><text class="plat-detail" x="68" y="34" text-anchor="middle">行动</text>
++       <rect x="18" y="55" width="27" height="27" rx="3"/><path class="plat-muted" d="M58 68h59"/><path class="plat-check" data-story-part="action-check" d="m23 67 7 8 14-19"/>
++     </g>
++     <g class="cm-feedback plat-motion" data-story-part="feedback" data-platform-result><path class="plat-paper" d="M0 0h164v58H99l-17 15V58H0Z"/><text class="plat-label" x="82" y="39" text-anchor="middle">试过了</text></g>
++   </svg></div>
++     <div class="story-captions story-extended__captions" aria-hidden="true"><span class="story-caption" data-story-part="caption-1">做到这里，卡住了</span><span class="story-caption" data-story-part="caption-2">把具体问题带进交流</span><span class="story-caption" data-story-part="caption-3">讨论思路，找到下一步</span><span class="story-caption" data-story-part="caption-4">动手试，再带回实践反馈</span></div>
++   </div>
++     </div>
++     <div class="chronobee-spotlight-copy">
++       <p class="chronobee-spotlight-kicker">交流与答疑</p>
++       <h3>AI之道社群</h3>
++       <p>汇聚一堂探讨AI前沿技术、行业应用、发展趋势</p>
++       <span class="chronobee-spotlight-cta">加入社群 →</span>
++     </div>
++   </a>
++             </div>
++         </div></section>
++     <section id="services">
++         <div class="container">
++             <header class="section-header">
++     <h2 class="section-title">我的服务</h2>
++     <div class="section-divider" aria-hidden="true"></div>
++     <p class="section-subtitle">全方位AI解决方案</p>
++   </header>
++             <div class="row g-3">
++                 <div class="col-lg-4 col-md-6">
++                     <a class="service-card" href="#" data-bs-toggle="modal" data-bs-target="#qywxModal"><span class="cta-hit" aria-hidden="true" data-umami-event="cta-consult"></span><div class="service-icon"><svg class="icon" viewBox="0 0 640 512" width="1.25em" height="1em" aria-hidden="true" focusable="false"><path d="M208 352c114.9 0 208-78.8 208-176S322.9 0 208 0S0 78.8 0 176c0 38.6 14.7 74.3 39.6 103.4c-3.5 9.4-8.7 17.7-14.2 24.7c-4.8 6.2-9.7 11-13.3 14.3c-1.8 1.6-3.3 2.9-4.3 3.7c-.5 .4-.9 .7-1.1 .8l-.2 .2s0 0 0 0s0 0 0 0C1 327.2-1.4 334.4 .8 340.9S9.1 352 16 352c21.8 0 43.8-5.6 62.1-12.5c9.2-3.5 17.8-7.4 25.2-11.4C134.1 343.3 169.8 352 208 352zM448 176c0 112.3-99.1 196.9-216.5 207C255.8 457.4 336.4 512 432 512c38.2 0 73.9-8.7 104.7-23.9c7.5 4 16 7.9 25.2 11.4c18.3 6.9 40.3 12.5 62.1 12.5c6.9 0 13.1-4.5 15.2-11.1c2.1-6.6-.2-13.8-5.8-17.9c0 0 0 0 0 0s0 0 0 0l-.2-.2c-.2-.2-.6-.4-1.1-.8c-1-.8-2.5-2-4.3-3.7c-3.6-3.3-8.5-8.1-13.3-14.3c-5.5-7-10.7-15.4-14.2-24.7c24.9-29 39.6-64.7 39.6-103.4c0-92.8-84.9-168.9-192.6-175.5c.4 5.1 .6 10.3 .6 15.5z"/></svg></div>
++     <h4>1v1咨询答疑服务</h4>
++     <p>学习和落地卡住，直接问专家</p></a>
++                 </div>
++ <div class="col-lg-4 col-md-6">
++                     <a class="service-card" href="https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=17fu40ee-44f2-4bf1-bddd-cc76cce37296" target="_blank" rel="noopener noreferrer" data-umami-event="cta-feishu-community"><div class="service-icon"><svg class="icon" viewBox="0 0 640 512" width="1.25em" height="1em" aria-hidden="true" focusable="false"><path d="M144 0a80 80 0 1 1 0 160A80 80 0 1 1 144 0zM512 0a80 80 0 1 1 0 160A80 80 0 1 1 512 0zM0 298.7C0 239.8 47.8 192 106.7 192l42.7 0c15.9 0 31 3.5 44.6 9.7c-1.3 7.2-1.9 14.7-1.9 22.3c0 38.2 16.8 72.5 43.3 96c-.2 0-.4 0-.7 0L21.3 320C9.6 320 0 310.4 0 298.7zM405.3 320c-.2 0-.4 0-.7 0c26.6-23.5 43.3-57.8 43.3-96c0-7.6-.7-15-1.9-22.3c13.6-6.3 28.7-9.7 44.6-9.7l42.7 0C592.2 192 640 239.8 640 298.7c0 11.8-9.6 21.3-21.3 21.3l-213.3 0zM224 224a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zM128 485.3C128 411.7 187.7 352 261.3 352l117.3 0C452.3 352 512 411.7 512 485.3c0 14.7-11.9 26.7-26.7 26.7l-330.7 0c-14.7 0-26.7-11.9-26.7-26.7z"/></svg></div>
++     <h4>私域飞书群服务</h4>
++     <p>进群交流，和同好一起学</p></a>
++                 </div>
++ <div class="col-lg-4 col-md-6">
++                     <a class="service-card" href="https://codecity.feishu.cn/wiki/KPBjw58SsiGZgaki4NocrbvpnHf" target="_blank" rel="noopener noreferrer" data-umami-event="cta-feishu-wiki"><div class="service-icon"><svg class="icon" viewBox="0 0 640 512" width="1.25em" height="1em" aria-hidden="true" focusable="false"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512l388.6 0c1.8 0 3.5-.2 5.3-.5c-76.3-55.1-99.8-141-103.1-200.2c-16.1-4.8-33.1-7.3-50.7-7.3l-91.4 0zm308.8-78.3l-120 48C358 277.4 352 286.2 352 296c0 63.3 25.9 168.8 134.8 214.2c5.9 2.5 12.6 2.5 18.5 0C614.1 464.8 640 359.3 640 296c0-9.8-6-18.6-15.1-22.3l-120-48c-5.7-2.3-12.1-2.3-17.8 0zM591.4 312c-3.9 50.7-27.2 116.7-95.4 149.7l0-187.8L591.4 312z"/></svg></div>
++     <h4>游客专区和会员专区</h4>
++     <p>课程、文档、案例，游客和会员都能看</p></a>
++                 </div>
++ <div class="col-lg-4 col-md-6">
++                     <a class="service-card" href="https://codecity.feishu.cn/wiki/W8dEwBOeWifsjCkX1PQcMaiBnUh" target="_blank" rel="noopener noreferrer"><div class="service-icon"><svg class="icon" viewBox="0 0 512 512" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M96 96c0-35.3 28.7-64 64-64l288 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L80 480c-44.2 0-80-35.8-80-80L0 128c0-17.7 14.3-32 32-32s32 14.3 32 32l0 272c0 8.8 7.2 16 16 16s16-7.2 16-16L96 96zm64 24l0 80c0 13.3 10.7 24 24 24l112 0c13.3 0 24-10.7 24-24l0-80c0-13.3-10.7-24-24-24L184 96c-13.3 0-24 10.7-24 24zm208-8c0 8.8 7.2 16 16 16l48 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16l48 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-48 0c-8.8 0-16 7.2-16 16zM160 304c0 8.8 7.2 16 16 16l256 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-256 0c-8.8 0-16 7.2-16 16zm0 96c0 8.8 7.2 16 16 16l256 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-256 0c-8.8 0-16 7.2-16 16z"/></svg></div>
++     <h4>AI最新资讯</h4>
++     <p>定期更新，跟上AI新动态</p></a>
++                 </div>
++ <div class="col-lg-4 col-md-6">
++                     <a class="service-card" href="https://codecity.feishu.cn/wiki/V7MFwOZa1iLnTzkZfiBc7i15nkb" target="_blank" rel="noopener noreferrer"><div class="service-icon"><svg class="icon" viewBox="0 0 640 512" width="1.25em" height="1em" aria-hidden="true" focusable="false"><path d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9l0 28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5l0-24.6c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"/></svg></div>
++     <h4>AI通识课程</h4>
++     <p>新手入门，把概念和应用讲清楚</p></a>
++                 </div>
++ <div class="col-lg-4 col-md-6">
++                     <div class="service-card"><div class="service-icon"><svg class="icon" viewBox="0 0 640 512" width="1.25em" height="1em" aria-hidden="true" focusable="false"><path d="M160 64c0-35.3 28.7-64 64-64L576 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64l-239.2 0c-11.8-25.5-29.9-47.5-52.4-64l99.6 0 0-32c0-17.7 14.3-32 32-32l64 0c17.7 0 32 14.3 32 32l0 32 64 0 0-288L224 64l0 49.1C205.2 102.2 183.3 96 160 96l0-32zm0 64a96 96 0 1 1 0 192 96 96 0 1 1 0-192zM133.3 352l53.3 0C260.3 352 320 411.7 320 485.3c0 14.7-11.9 26.7-26.7 26.7L26.7 512C11.9 512 0 500.1 0 485.3C0 411.7 59.7 352 133.3 352z"/></svg></div>
++     <h4>AI职业规划与实战</h4>
++     <p>从业者分享实战，帮你规划职业</p></div>
++                 </div>
++             </div>
++         </div></section>
++     <section id="contact">
++         <div class="container">
++             <header class="section-header">
++     <h2 class="section-title">成为会员</h2>
++     <div class="section-divider" aria-hidden="true"></div>
++     <p class="section-subtitle">如何成为官网会员</p>
++   </header>
++             <div class="membership-steps">
++                 <article class="step-card" data-step="1" aria-label="01">
++     <span class="step-index">01</span>
++     <div class="step-content"><p>点击<a href="https://codecity.feishu.cn/wiki/HYjHwRBg2ibgt1kmpEOcscWYnLb" target="_blank" style="color: #0071e3; text-decoration: none;" data-umami-event="cta-membership-terms">链接</a>，阅读 <strong>官网会员</strong> 享受的所有权益和须知</p></div>
++   </article>
++ <article class="step-card" data-step="2" aria-label="02">
++     <span class="step-index">02</span>
++     <div class="step-content"><p class="qrcode-copy">微信号：<span class="qrcode-id">vme99520</span>，扫码添加好友，备注：<strong>付费入会</strong></p>
++                                     <img src="/image/qywx.webp" alt="微信二维码" width="104" height="104"></div>
++   </article>
++ <article class="step-card" data-step="3" aria-label="03">
++     <span class="step-index">03</span>
++     <div class="step-content"><p>成为 <strong>悟空非空也</strong> 好友后，主动邀请你加入 <strong>飞书端会员群</strong>，进群成功后，自动开通 <strong>会员所有权限</strong></p></div>
++   </article>
++ <article class="step-card" data-step="4" aria-label="04">
++     <span class="step-index">04</span>
++     <div class="step-content"><p>恭喜成为官网会员，享受官网所有内容和服务，现在开始你的<strong>AI学习之旅</strong>吧</p></div>
++   </article>
++             </div>
++         </div></section>
++     <div class="modal fade" id="qywxModal" tabindex="-1" aria-labelledby="qywxModalLabel" aria-hidden="true">
++         <div class="modal-dialog modal-dialog-centered">
++             <div class="modal-content">
++                 <div class="modal-header">
++                     <h5 class="modal-title" id="qywxModalLabel">1v1咨询答疑服务</h5>
++                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
++                 </div>
++                 <div class="modal-body">
++                      <p>微信号：vme99520，扫码添加好友，备注：付费入会</p>
++                      <img src="/image/qywx.webp" alt="微信二维码" width="144" height="144" loading="lazy">
++                 </div>
++             </div>
++         </div>
++     </div>
++     <footer class="py-4">
++         <div class="container">
++             <div class="row align-items-center">
++                 <div class="col-lg-6">
++                     <p class="u-mt-3">
++                         <a href="https://beian.mps.gov.cn/#/query/webSearch?code=32011302321693" target="_blank" class="text-muted text-decoration-none me-3">苏公网安备32011302321693</a>
++                         <a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank" class="text-muted text-decoration-none">苏ICP备2021034291号-5</a>
++                     </p>
++                 </div>
++                 <div class="col-lg-6 text-end">
++                     <div class="social-links">
++                         <a href="#" class="text-muted" title="微信公众号" data-bs-toggle="modal" data-bs-target="#wechatModal"><svg class="icon" viewBox="0 0 576 512" width="1.125em" height="1em" role="img" aria-label="微信公众号" focusable="false"><path d="M385.2 167.6c6.4 0 12.6.3 18.8 1.1C387.4 90.3 303.3 32 207.7 32 100.5 32 13 104.8 13 197.4c0 53.4 29.3 97.5 77.9 131.6l-19.3 58.6 68-34.1c24.4 4.8 43.8 9.7 68.2 9.7 6.2 0 12.1-.3 18.3-.8-4-12.9-6.2-26.6-6.2-40.8-.1-84.9 72.9-154 165.3-154zm-104.5-52.9c14.5 0 24.2 9.7 24.2 24.4 0 14.5-9.7 24.2-24.2 24.2-14.8 0-29.3-9.7-29.3-24.2.1-14.7 14.6-24.4 29.3-24.4zm-136.4 48.6c-14.5 0-29.3-9.7-29.3-24.2 0-14.8 14.8-24.4 29.3-24.4 14.8 0 24.4 9.7 24.4 24.4 0 14.6-9.6 24.2-24.4 24.2zM563 319.4c0-77.9-77.9-141.3-165.4-141.3-92.7 0-165.4 63.4-165.4 141.3S305 460.7 397.6 460.7c19.3 0 38.9-5.1 58.6-9.9l53.4 29.3-14.8-48.6C534 402.1 563 363.2 563 319.4zm-219.1-24.5c-9.7 0-19.3-9.7-19.3-19.6 0-9.7 9.7-19.3 19.3-19.3 14.8 0 24.4 9.7 24.4 19.3 0 10-9.7 19.6-24.4 19.6zm107.1 0c-9.7 0-19.3-9.7-19.3-19.6 0-9.7 9.7-19.3 19.3-19.3 14.5 0 24.4 9.7 24.4 19.3.1 10-9.9 19.6-24.4 19.6z"/></svg></a>
++                         <a href="https://www.douyin.com/user/MS4wLjABAAAATbCILLWrC9Z4A58HfH9ErC8VnnAovp8zRnf_BdltpaE" target="_blank" rel="noopener noreferrer" class="text-muted" title="抖音"><svg class="icon" viewBox="0 0 448 512" width="0.875em" height="1em" role="img" aria-label="抖音" focusable="false"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg></a>
++                         <a href="https://www.xiaohongshu.com/user/profile/5ca89c2f000000001100952b" target="_blank" rel="noopener noreferrer" class="text-muted" title="小红书"><svg class="icon" viewBox="0 0 448 512" width="0.875em" height="1em" role="img" aria-label="小红书" focusable="false"><path d="M96 0C43 0 0 43 0 96L0 416c0 53 43 96 96 96l288 0 32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-64c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L384 0 96 0zm0 384l256 0 0 64L96 448c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16zm16 48l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg></a>
++                         <a href="https://space.bilibili.com/456634391" target="_blank" rel="noopener noreferrer" class="text-muted" title="B站"><svg class="icon" viewBox="0 0 512 512" width="1em" height="1em" role="img" aria-label="B站" focusable="false"><path d="M488.6 104.1C505.3 122.2 513 143.8 511.9 169.8V372.2C511.5 398.6 502.7 420.3 485.4 437.3C468.2 454.3 446.3 463.2 419.9 464H92.02C65.57 463.2 43.81 454.2 26.74 436.8C9.682 419.4 .7667 396.5 0 368.2V169.8C.7667 143.8 9.682 122.2 26.74 104.1C43.81 87.75 65.57 78.77 92.02 78H121.4L96.05 52.19C90.3 46.46 87.42 39.19 87.42 30.4C87.42 21.6 90.3 14.34 96.05 8.603C101.8 2.868 109.1 0 117.9 0C126.7 0 134 2.868 139.8 8.603L213.1 78H301.1L375.6 8.603C381.7 2.868 389.2 0 398 0C406.8 0 414.1 2.868 419.9 8.603C425.6 14.34 428.5 21.6 428.5 30.4C428.5 39.19 425.6 46.46 419.9 52.19L394.6 78L423.9 78C450.3 78.77 471.9 87.75 488.6 104.1H488.6zM449.8 173.8C449.4 164.2 446.1 156.4 439.1 150.3C433.9 144.2 425.1 140.9 416.4 140.5H96.05C86.46 140.9 78.6 144.2 72.47 150.3C66.33 156.4 63.07 164.2 62.69 173.8V368.2C62.69 377.4 65.95 385.2 72.47 391.7C78.99 398.2 86.85 401.5 96.05 401.5H416.4C425.6 401.5 433.4 398.2 439.7 391.7C446 385.2 449.4 377.4 449.8 368.2L449.8 173.8zM185.5 216.5C191.8 222.8 195.2 230.6 195.6 239.7V273C195.2 282.2 191.9 289.9 185.8 296.2C179.6 302.5 171.8 305.7 162.2 305.7C152.6 305.7 144.7 302.5 138.6 296.2C132.5 289.9 129.2 282.2 128.8 273V239.7C129.2 230.6 132.6 222.8 138.9 216.5C145.2 210.2 152.1 206.9 162.2 206.5C171.4 206.9 179.2 210.2 185.5 216.5H185.5zM377 216.5C383.3 222.8 386.7 230.6 387.1 239.7V273C386.7 282.2 383.4 289.9 377.3 296.2C371.2 302.5 363.3 305.7 353.7 305.7C344.1 305.7 336.3 302.5 330.1 296.2C323.1 289.9 320.7 282.2 320.4 273V239.7C320.7 230.6 324.1 222.8 330.4 216.5C336.7 210.2 344.5 206.9 353.7 206.5C362.9 206.9 370.7 210.2 377 216.5H377z"/></svg></a>
++                         <a href="https://github.com/WuKongNotNull" target="_blank" rel="noopener noreferrer" class="text-muted" title="GitHub"><svg class="icon" viewBox="0 0 496 512" width="0.9688em" height="1em" role="img" aria-label="GitHub" focusable="false"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></a>
++                         <a href="https://www.youtube.com/channel/UCpk8HowTL4QKVq6K9vWUpnA" target="_blank" rel="noopener noreferrer" class="text-muted" title="YouTube"><svg class="icon" viewBox="0 0 576 512" width="1.125em" height="1em" role="img" aria-label="YouTube" focusable="false"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a>
++                         <a href="https://www.zhihu.com/people/wukongnotnull" target="_blank" rel="noopener noreferrer" class="text-muted" title="知乎"><svg class="icon" viewBox="0 0 640 512" width="1.25em" height="1em" role="img" aria-label="知乎" focusable="false"><path d="M170.54 148.13v217.54l23.43.01 7.71 26.37 42.01-26.37h49.53V148.13H170.54zm97.75 193.93h-27.94l-27.9 17.51-5.08-17.47-11.9-.04V171.75h72.82v170.31zm-118.46-94.39H97.5c1.74-27.1 2.2-51.59 2.2-73.46h51.16s1.97-22.56-8.58-22.31h-88.5c3.49-13.12 7.87-26.66 13.12-40.67 0 0-24.07 0-32.27 21.57-3.39 8.9-13.21 43.14-30.7 78.12 5.89-.64 25.37-1.18 36.84-22.21 2.11-5.89 2.51-6.66 5.14-14.53h28.87c0 10.5-1.2 66.88-1.68 73.44H20.83c-11.74 0-15.56 23.62-15.56 23.62h65.58C66.45 321.1 42.83 363.12 0 396.34c20.49 5.85 40.91-.93 51-9.9 0 0 22.98-20.9 35.59-69.25l53.96 64.94s7.91-26.89-1.24-39.99c-7.58-8.92-28.06-33.06-36.79-41.81L87.9 311.95c4.36-13.98 6.99-27.55 7.87-40.67h61.65s-.09-23.62-7.59-23.62v.01zm412.02-1.6c20.83-25.64 44.98-58.57 44.98-58.57s-18.65-14.8-27.38-4.06c-6 8.15-36.83 48.2-36.83 48.2l19.23 14.43zm-150.09-59.09c-9.01-8.25-25.91 2.13-25.91 2.13s39.52 55.04 41.12 57.45l19.46-13.73s-25.67-37.61-34.66-45.86h-.01zM640 258.35c-19.78 0-130.91.93-131.06.93v-101c4.81 0 12.42-.4 22.85-1.2 40.88-2.41 70.13-4 87.77-4.81 0 0 12.22-27.19-.59-33.44-3.07-1.18-23.17 4.58-23.17 4.58s-165.22 16.49-232.36 18.05c1.6 8.82 7.62 17.08 15.78 19.55 13.31 3.48 22.69 1.7 49.15.89 24.83-1.6 43.68-2.43 56.51-2.43v99.81H351.41s2.82 22.31 25.51 22.85h107.94v70.92c0 13.97-11.19 21.99-24.48 21.12-14.08.11-26.08-1.15-41.69-1.81 1.99 3.97 6.33 14.39 19.31 21.84 9.88 4.81 16.17 6.57 26.02 6.57 29.56 0 45.67-17.28 44.89-45.31v-73.32h122.36c9.68 0 8.7-23.78 8.7-23.78l.03-.01z"/></svg></a>
++                         <a href="https://x.com/wukongnotnull" target="_blank" rel="noopener noreferrer" class="text-muted" title="X"><svg class="icon" viewBox="0 0 512 512" width="1em" height="1em" role="img" aria-label="X" focusable="false"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a>
++                     </div>
++                 </div>
++             </div>
++         </div>
++     </footer>
++
++     <div class="modal fade" id="wechatModal" tabindex="-1" aria-labelledby="wechatModalLabel" aria-hidden="true">
++         <div class="modal-dialog modal-dialog-centered">
++             <div class="modal-content">
++                 <div class="modal-header">
++                     <h5 class="modal-title" id="wechatModalLabel">微信公众号</h5>
++                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
++                 </div>
++                 <div class="modal-body">
++                      <p>微信公众号：wukongnotnull</p>
++                      <img src="/image/gzh.webp" alt="微信公众号二维码" width="144" height="144" loading="lazy">
++                 </div>
++             </div>
++         </div>
++     </div>
++
+
+ ❯ src/styles/hero-buttons-size.test.js:90:18
+     88|     expect((html.match(/chronobee-spotlight"/g) ?? []).length).toBe(13)
+     89|     expect(html).toContain('href="/chronobee"')
+     90|     expect(html).toContain('product-spotlight-plan')
+       |                  ^
+     91|     expect(html).toContain('product-spotlight-pipeline')
+     92|     expect(html).toContain('data-spotlight-story="qnoto"')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed | 124 passed (126)
+      Tests  8 failed | 1292 passed (1300)
+   Start at  19:56:49
+   Duration  22.56s (transform 4.09s, setup 0ms, import 29.21s, tests 77.08s, environment 11.02s)

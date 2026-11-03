@@ -1,0 +1,38 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+ ❯ src/components/spotlight-stories/qnoto.test.js (16 tests | 2 failed) 343ms
+     × reserves separate text bands so metadata and captions cannot overlap the monitor or saved file 20ms
+     × uses the taller mobile frame for readable note text and a complete caption line 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/spotlight-stories/qnoto.test.js > Qnoto story > reserves separate text bands so metadata and captions cannot overlap the monitor or saved file
+AssertionError: expected 18 to be greater than or equal to 20
+ ❯ src/components/spotlight-stories/qnoto.test.js:79:20
+     77|     const bottom = Number.parseFloat(scene.bottom === 'auto' ? scene.i…
+     78|     expect(top).toBeGreaterThanOrEqual(14)
+     79|     expect(bottom).toBeGreaterThanOrEqual(20)
+       |                    ^
+     80|     expect(styleOf('.qnoto-scene-meta').height).toBe('14px')
+     81|     expect(styleOf('.qnoto-caption').height).toBe('20px')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/spotlight-stories/qnoto.test.js > Qnoto story > uses the taller mobile frame for readable note text and a complete caption line
+AssertionError: expected 12 to be greater than or equal to 13
+ ❯ src/components/spotlight-stories/qnoto.test.js:110:25
+    108|     const caption = styleOf('.qnoto-caption')
+    109|     const captionFont = pixels(caption.fontSize)
+    110|     expect(captionFont).toBeGreaterThanOrEqual(13)
+       |                         ^
+    111|     expect(Number.parseFloat(caption.height)).toBeGreaterThanOrEqual(M…
+    112|     const scene = styleOf('.qnoto-stage')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 14 passed (16)
+   Start at  19:23:18
+   Duration  877ms (transform 42ms, setup 0ms, import 377ms, tests 343ms, environment 0ms)

@@ -1,0 +1,15 @@
+
+> waytoai-pro@1.0.0 fonts:subset
+> python3 scripts/subset-cjk-fonts.py
+
+subsetting 1758 code points
+noto-sans-sc-400.woff2: 1142552 -> 261744
+noto-sans-sc-500.woff2: 1159128 -> 265440
+noto-sans-sc-700.woff2: 1172244 -> 268552
+noto-serif-sc-400.woff2: 1507260 -> 339888
+noto-serif-sc-600.woff2: 1528592 -> 345612
+noto-sans-tc-400.woff2: 997024 -> 197116
+noto-sans-tc-500.woff2: 1011016 -> 199772
+noto-sans-tc-700.woff2: 1021008 -> 202008
+noto-serif-tc-400.woff2: 1347644 -> 258440
+noto-serif-tc-600.woff2: 1366148 -> 262280

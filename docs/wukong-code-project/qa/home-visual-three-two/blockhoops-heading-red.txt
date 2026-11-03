@@ -1,0 +1,29 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+ ❯ src/components/spotlight-stories/blockhoops.test.js (13 tests | 1 failed) 311ms
+     × keeps the passing heading whole and lets the AI status move to another line when space is tight 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/spotlight-stories/blockhoops.test.js > Block Hoops story > keeps the passing heading whole and lets the AI status move to another line when space is tight
+AssertionError: expected 'nowrap' to be 'wrap' // Object.is equality
+
+Expected: "wrap"
+Received: "nowrap"
+
+ ❯ src/components/spotlight-stories/blockhoops.test.js:112:55
+    110|     const { window } = new JSDOM(`<style>${css}</style>${renderBlockho…
+    111|     const heading = window.document.querySelector('.bh-control-heading…
+    112|     expect(window.getComputedStyle(heading).flexWrap).toBe('wrap')
+       |                                                       ^
+    113|     expect(window.getComputedStyle(heading.querySelector('strong')).wh…
+    114|     expect(window.getComputedStyle(heading.querySelector('.bh-ai')).wh…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  19:30:04
+   Duration  1.19s (transform 46ms, setup 0ms, import 717ms, tests 311ms, environment 0ms)

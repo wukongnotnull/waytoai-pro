@@ -122,6 +122,10 @@
     gap: var(--gap-m);
 }
 
+.ds-card-grid > .chronobee-spotlight {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .ds-layout-demo {
     border: var(--border-w) dashed var(--border-hover);
     border-radius: var(--radius-lg);

@@ -1,0 +1,49 @@
+/* Product-specific illustrated scenes; the shared frame owns the captions. */
+.tools-scene text { fill: var(--text); font-family: var(--font-sans); font-size: 28px; stroke: none; }
+.tools-scene .tool-title { font-size: 32px; font-weight: var(--fw-medium); }
+.tools-scene .tool-large { font-size: 36px; font-weight: var(--fw-semibold); }
+.tools-scene .tool-code { font-family: var(--font-mono); font-size: 24px; }
+.tools-scene .tool-micro { fill: var(--text-muted); font-size: 22px; }
+.tools-scene .tool-note { fill: var(--text-muted); font-size: 26px; }
+.tools-scene .tool-panel { fill: var(--card); stroke: var(--border-hover); stroke-width: 1.5; }
+.tools-scene .tool-paper { fill: var(--card); stroke: var(--text); stroke-width: 1.8; }
+.tools-scene .tool-rule { stroke: var(--border-hover); stroke-width: 2; }
+.tools-scene .tool-ground { stroke: var(--border-hover); stroke-width: 1.4; }
+.tools-scene .tool-node { fill: var(--card); stroke: var(--text); stroke-width: 3; }
+.tools-scene :is(.tg-main, .tg-branch) { stroke: var(--text); stroke-width: 3; }
+.tools-scene .tg-branch { stroke: var(--accent); }
+.tools-scene .tg-feature-node { fill: var(--accent); stroke: var(--text); stroke-width: 2; }
+.tools-scene .tg-selected { stroke: var(--accent); stroke-width: 2; }
+.tools-scene .tg-added { stroke: var(--accent); stroke-width: 4; }
+.tools-scene .tg-trace { fill: var(--text); stroke: var(--card); stroke-width: 2; opacity: 0; transform-box: view-box; transform-origin: 0 0; }
+.tools-scene .tg-list { opacity: 0; }
+.tools-scene :is(.tg-graph, .tg-branch, .tg-feature-node, .tg-selected, .tg-diff) { opacity: 1; }
+.tools-scene .tc-clock { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
+.tools-scene .tc-hand { stroke: var(--text); stroke-width: 3; transform-box: view-box; transform-origin: 120px 137px; transform: rotate(270deg); }
+.tools-scene .tool-time-cover { fill: var(--surface); }
+.tools-scene :is(.tc-scattered, .tc-time-zero) { opacity: 0; }
+.tools-scene :is(.tc-active, .tc-time, .tc-review, .tc-day-edge, .tc-recorded) { opacity: 1; }
+.tools-scene .tc-bar-focus { fill: var(--accent); }
+.tools-scene .tc-bar-learn { fill: var(--text); }
+.tools-scene .tc-bar-rest { fill: var(--border-hover); }
+.tools-scene .tc-day-edge rect { fill: var(--surface); stroke: var(--border-hover); }
+.tools-scene .tc-recorded { transform-box: view-box; transform-origin: 0 0; transform: translate(225px, 250px); }
+.tools-scene .tc-recorded rect { fill: var(--accent); stroke: var(--text); }
+.tools-scene .tv-kept { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
+.tools-scene .tv-folder { fill: var(--card); stroke: var(--border-hover); }
+.tools-scene .tv-reviewed { stroke: var(--text); stroke-width: 3; }
+.tools-scene .tv-apply { stroke: var(--text); stroke-width: 3; }
+.tools-scene .tv-restore { stroke: var(--accent); stroke-width: 2; }
+.tools-scene .tv-scan { stroke: var(--accent); stroke-width: 2.5; transform-box: view-box; transform-origin: 0 0; opacity: 0; }
+.tools-scene :is(.tv-plan, .tv-reviewed, .tv-apply, .tv-file, .tv-trash) { opacity: 1; }
+.tools-scene .tv-file { transform-box: view-box; transform-origin: 0 0; }
+.tools-scene .tv-cache { transform: translate(415px, 247px); }
+.tools-scene .tv-logs { transform: translate(497px, 247px); }
+.tools-scene .tw-task-copy { color: var(--text); font-family: var(--font-sans); font-size: 32px; font-weight: var(--fw-medium); line-height: 1.2; overflow-wrap: anywhere; }
+.tools-scene .tw-question text { font-size: 68px; }
+.tools-scene :is(.tw-question, .tw-fail, .tw-handoff) { opacity: 0; }
+.tools-scene :is(.tw-spec, .tw-pass, .tw-implementation, .tw-review) { opacity: 1; }
+.tools-scene .tw-fail { stroke: var(--accent); stroke-width: 4; }
+.tools-scene .tw-pass { stroke: var(--text); stroke-width: 4; }
+.tools-scene .tw-implementation rect { fill: var(--accent); stroke: var(--text); }
+.tools-scene .tw-handoff { fill: var(--card); stroke: var(--text); stroke-width: 1.8; transform-box: view-box; transform-origin: 0 0; }

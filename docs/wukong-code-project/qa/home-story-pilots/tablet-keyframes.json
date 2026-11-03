@@ -1,0 +1,54 @@
+[
+  {
+    "id": "qnoto",
+    "time": 7200,
+    "tracks": 28,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "停笔即存，本机Markdown"
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 609,
+      "height": 478
+    }
+  },
+  {
+    "id": "blockhoops",
+    "time": 7200,
+    "tracks": 28,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "队友接应，连续传导"
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 609,
+      "height": 631
+    }
+  },
+  {
+    "id": "pangu",
+    "time": 7200,
+    "tracks": 19,
+    "durations": [
+      12000
+    ],
+    "captions": [],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 609,
+      "height": 478
+    }
+  }
+]

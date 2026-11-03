@@ -1,0 +1,29 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+ ❯ src/site/design-system.test.js (10 tests | 1 failed) 249ms
+     × gives work illustrations the full width of compact specimen cards 79ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/site/design-system.test.js > design system showcase > gives work illustrations the full width of compact specimen cards
+AssertionError: expected 'minmax(0, 1.1fr) minmax(0, 1.4fr)' to be 'minmax(0, 1fr)' // Object.is equality
+
+Expected: "minmax(0, 1fr)"
+Received: "minmax(0, 1.1fr) minmax(0, 1.4fr)"
+
+ ❯ src/site/design-system.test.js:121:58
+    119|       const card = root.querySelector('.ds-card-grid > .chronobee-spot…
+    120|       expect(card.querySelector('.product-spotlight-visual')).not.toBe…
+    121|       expect(getComputedStyle(card).gridTemplateColumns).toBe('minmax(…
+       |                                                          ^
+    122|     } finally {
+    123|       style.remove()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  18:56:54
+   Duration  1.14s (transform 95ms, setup 0ms, import 31ms, tests 249ms, environment 705ms)

@@ -1,0 +1,154 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+ ❯ src/components/spotlight-stories/platforms.test.js (12 tests | 12 failed) 144ms
+     × renders three distinct accessible scenes with four localized captions and no nested interaction 76ms
+     × escapes every localized field, including category names 11ms
+     × renders three distinct accessible scenes with four localized captions and no nested interaction 6ms
+     × escapes every localized field, including category names 7ms
+     × renders three distinct accessible scenes with four localized captions and no nested interaction 10ms
+     × escapes every localized field, including category names 5ms
+   × gives every real motion part one closed 12-second transform/opacity track 4ms
+   × forms a NiukX space before a post arrives, then brings replies from people into that same space 7ms
+   × opens a public case before applying its steps and never animates away the member lock 8ms
+   × turns a concrete community question into one action and sends feedback only after trying it 7ms
+   × keeps environmental artwork continuous and leaves complete static results without a local runtime 1ms
+   × uses defined site tokens and large authored text for the main labels 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/spotlight-stories/platforms.test.js > platform stories in zh-CN > renders three distinct accessible scenes with four localized captions and no nested interaction
+ FAIL  src/components/spotlight-stories/platforms.test.js > platform stories in zh-TW > renders three distinct accessible scenes with four localized captions and no nested interaction
+ FAIL  src/components/spotlight-stories/platforms.test.js > platform stories in en > renders three distinct accessible scenes with four localized captions and no nested interaction
+AssertionError: niukx: expected null not to be null
+ ❯ src/components/spotlight-stories/platforms.test.js:27:31
+     25|         const document = parse(visual, messages[visual])
+     26|         const story = document.querySelector(`#story-${id}.story-exten…
+     27|         expect(story, id).not.toBeNull()
+       |                               ^
+     28|         expect(story.getAttribute('role')).toBe('img')
+     29|         expect(story.getAttribute('aria-label')).toBe(messages[visual]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  src/components/spotlight-stories/platforms.test.js > platform stories in zh-CN > escapes every localized field, including category names
+ FAIL  src/components/spotlight-stories/platforms.test.js > platform stories in zh-TW > escapes every localized field, including category names
+ FAIL  src/components/spotlight-stories/platforms.test.js > platform stories in en > escapes every localized field, including category names
+TypeError: Cannot read properties of null (reading 'getAttribute')
+ ❯ src/components/spotlight-stories/platforms.test.js:44:54
+     42|         const document = parse(visual, copy)
+     43|         expect(document.querySelector('img, script')).toBeNull()
+     44|         expect(document.querySelector('[role="img"]').getAttribute('ar…
+       |                                                      ^
+     45|         expect(document.querySelectorAll('.story-caption')).toHaveLeng…
+     46|         expect([...document.querySelectorAll('.story-caption')].every(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  src/components/spotlight-stories/platforms.test.js > gives every real motion part one closed 12-second transform/opacity track
+AssertionError: expected 0 to be greater than 10
+ ❯ src/components/spotlight-stories/platforms.test.js:57:36
+     55|     const timeline = platformsTimelines[id]
+     56|     expect(timeline.duration).toBe(12000)
+     57|     expect(timeline.tracks.length).toBeGreaterThan(10)
+       |                                    ^
+     58|     const parts = [...document.querySelectorAll('[data-story-part]')].…
+     59|     const targets = timeline.tracks.map(item => item.part)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  src/components/spotlight-stories/platforms.test.js > forms a NiukX space before a post arrives, then brings replies from people into that same space
+AssertionError: expected  to have a length of 4 but got +0
+
+- Expected
++ Received
+
+- 4
++ 0
+
+ ❯ src/components/spotlight-stories/platforms.test.js:77:60
+     75| it('forms a NiukX space before a post arrives, then brings replies fro…
+     76|   const document = parse('constellation')
+     77|   expect(document.querySelectorAll('[data-niukx-person]')).toHaveLengt…
+       |                                                            ^
+     78|   expect(document.querySelector('[data-niukx-space] [data-story-part="…
+     79|   expect(visibleAt('niukx', 'room')).toBeLessThan(visibleAt('niukx', '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  src/components/spotlight-stories/platforms.test.js > opens a public case before applying its steps and never animates away the member lock
+AssertionError: expected null not to be null
+ ❯ src/components/spotlight-stories/platforms.test.js:90:105
+     88| it('opens a public case before applying its steps and never animates a…
+     89|   const document = parse('knowledge')
+     90|   expect(document.querySelector('[data-knowledge-access="public"] [dat…
+       |                                                                                                         ^
+     91|   const locked = document.querySelector('[data-knowledge-access="membe…
+     92|   expect(locked).not.toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  src/components/spotlight-stories/platforms.test.js > turns a concrete community question into one action and sends feedback only after trying it
+AssertionError: expected  to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ src/components/spotlight-stories/platforms.test.js:105:64
+    103| it('turns a concrete community question into one action and sends feed…
+    104|   const document = parse('community')
+    105|   expect(document.querySelectorAll('[data-community-person]')).toHaveL…
+       |                                                                ^
+    106|   expect(document.querySelector('[data-community-action] [data-story-p…
+    107|   expect(visibleAt('community', 'question')).toBeLessThan(visibleAt('c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  src/components/spotlight-stories/platforms.test.js > keeps environmental artwork continuous and leaves complete static results without a local runtime
+AssertionError: expected '/* Original platform stories: a commu…' to match /\.plat-initial[^}]*opacity:\s*0/s
+
+- Expected:
+/\.plat-initial[^}]*opacity:\s*0/s
+
++ Received:
+"/* Original platform stories: a community space, a learning desk and a peer exchange. */
+"
+
+ ❯ src/components/spotlight-stories/platforms.test.js:119:15
+    117|   const css = readFileSync(new URL('./platforms.css', import.meta.url)…
+    118|   const renderer = readFileSync(new URL('./platforms.js', import.meta.…
+    119|   expect(css).toMatch(/\.plat-initial[^}]*opacity:\s*0/s)
+       |               ^
+    120|   expect(css).toMatch(/\.plat-transient[^}]*opacity:\s*0/s)
+    121|   for (const [visual, id] of Object.entries(ids)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  src/components/spotlight-stories/platforms.test.js > uses defined site tokens and large authored text for the main labels
+AssertionError: expected '/* Original platform stories: a commu…' to match /\.plat-label\s*\{[^}]*font-size:\s*3…/s
+
+- Expected:
+/\.plat-label\s*\{[^}]*font-size:\s*30px/s
+
++ Received:
+"/* Original platform stories: a community space, a learning desk and a peer exchange. */
+"
+
+ ❯ src/components/spotlight-stories/platforms.test.js:135:15
+    133|   const tokens = readFileSync(new URL('../../styles/_variables.css', i…
+    134|   for (const [, token] of css.matchAll(/var\((--[\w-]+)\)/g)) expect(t…
+    135|   expect(css).toMatch(/\.plat-label\s*\{[^}]*font-size:\s*30px/s)
+       |               ^
+    136|   expect(css).toMatch(/\.plat-detail\s*\{[^}]*font-size:\s*28px/s)
+    137| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed (12)
+   Start at  19:48:46
+   Duration  1.18s (transform 32ms, setup 0ms, import 817ms, tests 144ms, environment 0ms)
