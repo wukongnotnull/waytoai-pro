@@ -49,7 +49,15 @@
     "old": "<textarea\n                    ref={textRef}",
     "new": "<textarea\n                    autoFocus\n                    ref={textRef}",
     "expectedCount": 1,
-    "why": "React focus at textarea commit works with frozen RAF; original scheduled focus retained for normal mode.",
+    "why": "Native autofocus at textarea commit also works with the frozen preview clock; caret initialization is synchronous in the editing-entry layout effect, with no queued focus or selection reset.",
+    "pack": "affectui"
+  },
+  {
+    "path": "components/email-draft-clean.tsx",
+    "old": "  const startEditing = () => {\n    setEdited(body);\n    setEditing(true);\n    requestAnimationFrame(() => {\n      const el = textRef.current;\n      if (el) {\n        el.focus();\n        el.setSelectionRange(el.value.length, el.value.length);\n      }\n    });\n  };",
+    "new": "  // Initialize the committed editor before native selection and typing can run.\n  // Body edits must never move a user's existing caret or selection.\n  useLayoutEffect(() => {\n    if (!editing) return;\n    const el = textRef.current;\n    if (!el) return;\n    el.focus();\n    el.setSelectionRange(el.value.length, el.value.length);\n  }, [editing]);\n\n  const startEditing = () => {\n    setEdited(body);\n    setEditing(true);\n  };",
+    "expectedCount": 1,
+    "why": "A queued focus RAF can run after native select-all and reset the selection to the end, concatenating the generated draft before replacement text. Focus and initial end-caret are committed synchronously only when editing becomes true, so native selections and body edits take precedence, including with a frozen reduced-motion clock.",
     "pack": "affectui"
   },
   {

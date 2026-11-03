@@ -156,16 +156,19 @@ export function EmailDraft({
     el.style.height = `${el.scrollHeight}px`;
   }, [editing, body]);
 
+  // Initialize the committed editor before native selection and typing can run.
+  // Body edits must never move a user's existing caret or selection.
+  useLayoutEffect(() => {
+    if (!editing) return;
+    const el = textRef.current;
+    if (!el) return;
+    el.focus();
+    el.setSelectionRange(el.value.length, el.value.length);
+  }, [editing]);
+
   const startEditing = () => {
     setEdited(body);
     setEditing(true);
-    requestAnimationFrame(() => {
-      const el = textRef.current;
-      if (el) {
-        el.focus();
-        el.setSelectionRange(el.value.length, el.value.length);
-      }
-    });
   };
 
   const pickTone = (id: string) => {

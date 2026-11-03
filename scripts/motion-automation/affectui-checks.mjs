@@ -52,6 +52,7 @@ export async function checkAffectui(page,f,e){
   await f.getByRole('button',{name:'Edit text',exact:true}).click()
   const edit=f.getByRole('textbox',{name:'Email text',exact:true})
   await edit.fill('Edited locally for Ari.')
+  assert.equal(await edit.inputValue(),'Edited locally for Ari.','Native replacement must not retain the generated prefix')
   await see(page,edit)
   await edit.press('Control+Enter')
   await terminal(page,async()=>assert.equal(await f.locator('.ui-edc').getAttribute('data-phase'),'sent'))
