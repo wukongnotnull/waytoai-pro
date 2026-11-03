@@ -24,3 +24,10 @@
 ## 最终视觉审查后的布局修订（默认通过）
 
 原冻结截图显示Swap换向按钮覆盖Fee金额，短frame最终焦点滚动把支付组裁出；作为发布前阻塞，保留原1080自动PASS及failed视觉报告。真实源fixture中682×384用逐字Range中心的elementFromPoint证明Fee被遮挡，344×194支付标签可见面积为0，先RED再实施。仅本pack CSS给宽框换向按钮独立流空间，短框改为两个资产面板并排、中央44px换向区、44pxReview、36px资产按钮/至少32px输入和≥10px报价，保持identity布局运动。三语介绍相应称两个面板，不声称固定两行。新增终态验收在不滚动各控件的情况下检查pay/receive/input/fee/review同时98%可见，Fee逐字无其他元素覆盖，并校验实际触控尺寸。上游函数/参数/许可不变。修复后所有受影响导出和验证计划重新生成，不将旧图或旧参考安装证据冒称新输入通过。
+
+
+### CI经典滚动条窄框验收补充（默认通过）
+
+Linux CI的390手机真实截图发现Pinned首行1px顶裁、Emoji170px菜单左裁；本地显式15px原生滚动条/稳定gutter实际复现327×184 iframe，不修改字体或任何几何API。Pinned真实stage158高、scrollHeight172、原生焦点后scrollTop9；Emoji生产编译CSS移除了零translate声明，保留的Tailwind --tw-translate-x:-50%在right:0后仍额外左移85px。
+
+验收：以生产实际编译CSS、327×184真实iframe，完整键盘置顶流程后三个实际行高≥44、全部行位于stage内且无纵滚动；展开菜单和全部四个选项沿用readable>0.98及opacity>0.99，不以滚动或阈值放宽绕过。最小范围为本来源短框行padding/gap与picker包装器的Tailwind位移变量归零；normal内层Motion动画保留，许可/来源锁不变。新两项生产CSS回归先2FAIL，保留.audit/ci-smooth-compiled-red.log；统一生成后才核GREEN，不能把临时注入或旧dist当修复发布。

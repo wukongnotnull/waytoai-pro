@@ -84,3 +84,10 @@ HEAD325ca136的1080自动动态、项目1547+97及补充检查通过，不覆盖
 ### 同期主线分层CI规则优先
 
 PR94的完整主线CI和强化loading夹具经合并采用。该批Motion源码/共享clock必须选择full，不得利用分层选择少测；六浏览器任务使用同一dist，三语daily各360合计1080。稳定汇总Test & Build将选中失败/取消/意外跳过判失败，未选中只允许明确skip，部署保持main与全部成功条件及现有通道。原串行20分钟容量说明作为历史；现Node22 build与各browser15、汇总5。loading采用主线全部真实catalog+可见性模型，不再采用首末代表行夹具；仍无超时增加、mock媒体/动画或降低产品验收。按长期授权直接通过。
+
+
+## Diff Review 已退出布局层的点击归属
+
+本修订按长期授权直接通过。真实live在251外部+4旧后/en1280 Reject greeting.ts被Accepted的data-motion-pop-id层拦截500ms，不能归手动取消。锁定Motion的PopChild源码仅在isPresent=false且退出布局时添加该marker，cleanup移除。独立fresh正常交互能通过，不能抹掉原失败；真实快速Accept→已聚焦Undo Enter→父页Pause已复现原同型RED：旧Accepted绝对层paused66.7/120ms仍连接，Reject中心命中Accepted，callback停pending，500ms原生点击失败，继而触发父工具条遮挡。没有改动画值、矩形或force。
+
+仅在本站Kokonut ai-diff-review范围为该真实退出marker设置pointer-events:none，保证已经退出布局的旧决策层不吃掉当前按钮输入。保持正常120ms淡出、当前决定层及Undo的可见性、焦点、键盘与回调；不泛改Presence、时钟或其他来源，不增加aria隐藏/inert。实际source CSS与Smooth两处几何修复走同次生成；GREEN须同一快速暂停链上Reject真实500ms点击成功、旧退出层pointerNone且正常淡出参数保留，并确认marker清除后的当前Undo仍可点击。原本无暂停的正常checkDaily仍复验。

@@ -3,7 +3,7 @@ import {chromium} from 'playwright'
 import {build} from 'esbuild'
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
-import {assertSmoothPainted,assertSmoothRing,assertSmoothSwapLayout} from './smoothui-checks.mjs'
+import {assertSmoothPainted,assertSmoothRing,assertSmoothSwapLayout,checkSmoothui} from './smoothui-checks.mjs'
 let browser,page,bundle
 beforeAll(async()=>{
  const output=await build({entryPoints:['scripts/motion-components/smoothui.tsx'],bundle:true,write:false,format:'iife',jsx:'automatic',minify:true,define:{'process.env.NODE_ENV':'"production"'},alias:{'@smoothui':resolve('scripts/vendor/motion-components/smoothui')}})
@@ -14,14 +14,29 @@ afterEach(async context=>{
  await page?.close();page=null
 })
 afterAll(async()=>{await browser?.close()})
-async function durationFixture(frozen,slug="duration-picker",size={width:560,height:320}){
+async function durationFixture(frozen,slug="duration-picker",size={width:560,height:320},includeSourceCss=true){
  page=await browser.newPage({viewport:{width:700,height:500},reducedMotion:frozen?'reduce':'no-preference'})
  await page.setContent('<iframe sandbox="allow-scripts" style="width:'+size.width+'px;height:'+size.height+'px;border:0"></iframe>')
  const clock=Buffer.from(readFileSync('public/motion-prompt/lucian/clock.js')).toString('base64')
- const style=readFileSync('public/motion-prompt/components/preview.css','utf8')+'\n'+readFileSync('scripts/motion-components/smoothui.css','utf8')
+ const style=readFileSync('public/motion-prompt/components/preview.css','utf8')+(includeSourceCss?'\n'+readFileSync('scripts/motion-components/smoothui.css','utf8'):'')
  await page.locator('iframe').evaluate((iframe,{bundle,clock,style,slug})=>{iframe.srcdoc='<!doctype html><html><head><style>'+style+'</style><script src="data:text/javascript;base64,'+clock+'"></script></head><body data-sample="'+slug+'"><div id="root"></div><script>window.__nativeKeys=[];document.addEventListener("keydown",e=>window.__nativeKeys.push({key:e.key,trusted:e.isTrusted,timeStamp:e.timeStamp,clock:performance.now()}))</script><script src="data:text/javascript;base64,'+bundle+'"></script></body></html>'},{bundle,clock,style,slug})
- const f=page.frameLocator('iframe');if(slug==='duration-picker')await f.getByRole('spinbutton',{name:'minute',exact:true}).waitFor();else if(slug==='book')await f.getByRole('button',{name:'Turn solid book',exact:true}).waitFor();else if(slug==='swap-panel')await f.getByRole('button',{name:'Review swap',exact:true}).waitFor();else if(slug==='emoji-reaction')await f.getByRole('button',{name:'More reactions',exact:true}).waitFor();else throw new Error('Unknown source fixture '+slug);if(!frozen){await page.locator('iframe').evaluate(iframe=>iframe.contentWindow.postMessage({type:'mp-lucian-play',playing:true,reducedMotion:false},'*'));await f.locator('html:not(.paused)').waitFor()}return f
+ const f=page.frameLocator('iframe');if(slug==='duration-picker')await f.getByRole('spinbutton',{name:'minute',exact:true}).waitFor();else if(slug==='book')await f.getByRole('button',{name:'Turn solid book',exact:true}).waitFor();else if(slug==='swap-panel')await f.getByRole('button',{name:'Review swap',exact:true}).waitFor();else if(slug==='emoji-reaction')await f.getByRole('button',{name:'More reactions',exact:true}).waitFor();else if(slug==='pinned-list')await f.getByRole('button',{name:'Pin Plan the release',exact:true}).waitFor();else throw new Error('Unknown source fixture '+slug);if(!frozen){await page.locator('iframe').evaluate(iframe=>iframe.contentWindow.postMessage({type:'mp-lucian-play',playing:true,reducedMotion:false},'*'));await f.locator('html:not(.paused)').waitFor()}return f
 }
+it.each(['pinned-list','emoji-reaction'])('keeps compiled native-scrollbar narrow viewport controls unclipped: %s',async slug=>{
+ // Actual native15px-scrollbar gallery repro measured327×184; use the same
+ // physical iframe viewport and shipped minified CSS, without source overlays.
+ const f=await durationFixture(true,slug,{width:327,height:184},false)
+ if(slug==='pinned-list'){
+  await checkSmoothui(page,f,{slug})
+  const geometry=await f.locator('.smooth-stage').evaluate(stage=>({client:stage.clientHeight,scroll:stage.scrollHeight,rows:[...stage.querySelectorAll('[role=button]')].map(el=>{const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return{height:r.height,top:r.top,bottom:r.bottom,stageTop:s.top,stageBottom:s.bottom}})}))
+  expect(geometry.scroll).toBeLessThanOrEqual(geometry.client)
+  for(const row of geometry.rows){expect(row.height).toBeGreaterThanOrEqual(44);expect(row.top).toBeGreaterThanOrEqual(row.stageTop);expect(row.bottom).toBeLessThanOrEqual(row.stageBottom)}
+ }else{
+  await f.getByRole('button',{name:'More reactions',exact:true}).press('ArrowDown')
+  await assertSmoothPainted(f.getByRole('menu'),{waitMs:0})
+  for(const item of await f.getByRole('menuitem').all())await assertSmoothPainted(item,{waitMs:0})
+ }
+})
 it.each([false,true])('starts a new duration digit window after a real 700ms keyboard gap (frozen=%s)',async frozen=>{
  const f=await durationFixture(frozen),minute=f.getByRole('spinbutton',{name:'minute',exact:true})
  await minute.press('Home');await minute.press('1');expect(await minute.getAttribute('aria-valuenow')).toBe('1')

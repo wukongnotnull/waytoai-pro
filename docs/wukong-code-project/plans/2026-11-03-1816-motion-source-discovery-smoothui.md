@@ -65,3 +65,12 @@ SmoothUI完整源许可落地为 `scripts/vendor/motion-components/smoothui/LICE
 最终冻结new20×简中×双宽×三mode的120原图逐项以不缩放完整iframe接触表审查，11全图复查，保存failed `.audit/final-local-visual-review.{md,json}`，不能把原1080自动通过称完全视觉通过。Swap存在Fee文字被Flip覆盖及短框支付组裁切；Emoji存在选后ghost菜单/右侧裁切，后者由独立验证分工负责真实gallery/完整动画冻结链路修复。
 
 Swap源码fixture真实RED两项：682×384的Fee逐字Range中心hit到了Flip，344×194 pay标签可见比例0（`.audit/smoothui-layout-red.log`）。先加保留严格readable+逐字遮挡+实际控件尺寸的checker，再用仅本pack CSS修复：宽框换向按钮正常流，短框两资产并列并保留原identity布局运动；CTA/Flip44px、资产按钮36px、输入≥32px、报价≥10px。新增首次复验抓到宽框输入仍24px，再补min-height32，没有降低断言。最终Swap源fixture2/2GREEN（`.audit/smoothui-swap-layout-green.log`）。等待root统一raw导入/生成后再验证真实图库；当前GREEN不是旧dist修复声明。
+
+
+### CI手机经典滚动条实际裁切根因
+
+41643412644的英文两张原始失败图已完整打开；三语phone模式同症。保留.audit/ci-smooth-scrollbar-red/results.json：真实15px native scrollbar使iframe327×184，Pinned stage158高/scrollHeight172/scrollTop9，首行实际被顶裁；Emoji菜单170×50到x=-4.59375，被stage左边界5裁切。进一步computed证明popup span仍translate:-50%，生产preview.css将源translate:0 0优化丢弃，right锚之后额外左移85px。
+
+新增两项使用生产编译CSS、不叠加原始样式的327×184回归，真实2FAIL（.audit/ci-smooth-compiled-red.log）。最小CSS将短框Pinned行padding由5改为3px 5px、gap3改2，保留14/12字号与44px触控；仅Emoji包装器显式--tw-translate-x/y:0，使生成器不能靠删除零translate恢复旧Tailwind偏移。未改geometry API、字体、scrollIntoView、沙箱、许可pin或readable>0.98门槛。等待统一生成后的实际GREEN。
+
+- 统一生成后，原327×184生产CSS两项回归2/2GREEN（2.33s）。真实图库两项×双宽×三mode实际12/12PASS（6.798s）；另在与RED相同native15px滚动条布局复验2/2，Pinned三行44px、stage158/scroll158/scrollTop0，Emoji初始两reaction展开菜单x80.40625/y8/w170/h50且wrapper translate0。12图库全图+2native全图均实际打开，证据.audit/ci-smooth-scrollbar-repair-summary.json。此为定向本地GREEN；完整新CI/模板/全量/线上仍由父任务统一执行。

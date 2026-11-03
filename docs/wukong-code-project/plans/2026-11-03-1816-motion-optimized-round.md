@@ -63,3 +63,10 @@ Kokonut修复提交d0e8a939真实时间13:10:48Z单独更新token条目，保留
 main又并入PR94至0922719。以普通merge解决CI契约与loading夹具两处冲突：完整保留主线changes→build/六组browser/Node20→稳定Test & Build汇总→原部署保护。真实selector对本轮497路径及共享clock均判full/build+motion+compatibility+blockhoops全true，不缩Motion或Node20验收。原串行Node22预算20的容量依据已过时；改采主线build15/每browser15/汇总5、Node20 15/Deploy45，三语daily各360合计1080并行，无减少case、单项超时或断言。共享dist产物/BOM消费解析/selected成功与unselected明确skip检查保持。
 
 loading冲突整合采用主线全catalog+真实懒加载模型，替换本轮首末代表行夹具：初态offscreen0 iframe，单DOM卡可见才创建1个allow-scripts iframe，离屏卸载且目录错误持续；完整旧14项断言均保留且扩充，不缩目录、不增超时。此为更准确的测试资源模型，需定向和实际CI确认。PR DIRTY期间不会触发pull_request工作流，e2e54/c200没有CI run，不能称CI排队或通过。
+
+
+## Diff Review 快速反向决定的旧退出层
+
+原publish live实际失败，不是取消；results记录382.825s、251外部+4旧后/en1280 Accepted pop层拦截Reject。三次fresh及一次前序状态重现通过仍保留为有边界的诊断，未据此清除失败。锁定PopChild源码证实marker仅属于已退出布局节点。后续真实快速Accept→Undo原生Enter→父页Pause复现同型RED，旧层paused66.7/120ms，elementFromPoint(Reject中心)=Accepted，500ms失败，callback pending。证据.audit/diff-pop-rapid-pause-red；批准spec已追加。仅增加Kokonut该ref退出marker pointer-events:none，保持正常淡出与当前Undo，不改Motion/时钟。GREEN及同次生成结果待追加。
+
+Diff Review同条件GREEN已实测（exactNode22.23.2）：三CSS统一component/production生成EXIT0后的真实4342，无style注入。快速Accept→Undo→父Pause保持旧pop退出83.3/120ms，pointer-events现为none，Reject真实500ms点击成功回调rejected；该决定层成为当前层后marker=null、Undo pointer=auto且28×28，真实500ms点击还原pending。fresh正常退出仍running33.4/120ms、opacity.182988，保留淡出后旧Accepted DOM0。RED.audit/diff-pop-rapid-pause-red与GREEN.audit/diff-pop-rapid-pause-green保留原生状态、截图及runner.mjs.txt；未改Animation值/矩形、未force/增加超时。仅该ref已退出marker不接收指针，未给当前Undo加aria-hidden/inert。关闭全部浏览器并冻结源码；此定向闭环仍不代替最终重新冻结后的完整门禁。
