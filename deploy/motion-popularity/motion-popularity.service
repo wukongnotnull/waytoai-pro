@@ -1,0 +1,19 @@
+[Unit]
+Description=Export the last 30 days of Motion Prompt copy counts from Umami
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=motion-popularity
+Group=motion-popularity
+WorkingDirectory=/opt/waytoai-motion-popularity
+EnvironmentFile=/etc/motion-popularity.env
+ExecStart=/usr/bin/node /opt/waytoai-motion-popularity/scripts/motion-sorting/popularity.mjs
+TimeoutStartSec=150
+UMask=0022
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/motion-popularity

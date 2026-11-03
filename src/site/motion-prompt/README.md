@@ -60,8 +60,29 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 - `assets/taxonomy-data.js` 维护原集合的分类与技法/触发元数据；外部组件分类在 `scripts/motion-components/catalog.mjs`。每项一条合法路径，当前最多三级；`pack`、`no`、`ref`、`codeUrl`属于来源/渲染契约，不通过重命名pack改分类。
 - 按主要交付对象或完整功能用途分类。通用运动原则归图形/运动基础，真实字段表归数据/数据表；卡片演示外壳不决定组件归属。当前Slider归表单/选择与数值，Border Beam归图形/形状线条粒子，Gooey归导航/菜单，Metal FX归按钮。
 - 当前仅分类和搜索参与过滤，无来源、技法或触发筛选面板。技法、触发元数据继续供搜索与详情使用；不把预览宿主的自动演示误记为组件触发行为。词表当前含42种技法和8种触发方式，可搜索别名。
-- URL用 `category=text/headlines&q=...`；刷新和历史导航恢复分类/搜索，父分类包含后代。旧 `source`、`pack`、`motion`、`trigger` 参数忽略并清理，保留其他参数及详情hash。兄弟条目按英文名A–Z排列，详情导航沿用此顺序。
+- URL用 `category=text/headlines&q=...`；刷新和历史导航恢复分类/搜索，父分类包含后代。旧 `source`、`pack`、`motion`、`trigger` 参数忽略并清理，保留其他参数及详情hash。默认兄弟条目按英文名A–Z排列，可用下述排序菜单调整；详情导航跟随当前结果顺序。
 - adapter生成 `pack--slug` 深链，内部ID保留旧数字链接解析。卡片选择按钮、详情选择按钮和底部已选栏已移除，不读取旧选择记录。
+
+## 七种卡片排序
+
+[排序 spec](../../../docs/wukong-code-project/specs/2026-11-03-0913-motion-card-sorting-design.md) 已由 grilling 共识确认。[实施与验证记录](../../../docs/wukong-code-project/plans/2026-11-03-0913-motion-card-sorting.md) 保留本次证据。
+
+- 搜索旁的排序菜单提供英文名称 A–Z/Z–A、最近添加、最早添加、最近更新、随机排列、热门优先。`assets/sort-menu.js` 保留原生select作为值/change契约和增强失败回退，以页面自有combobox/listbox统一按钮、面板、字体、圆角、边框和黑底反白选中态；`applySort()` 同步当前值。支持方向键/Home/End、前缀定位、确认/取消、Tab离开和外部点击关闭，选中当前项不触发额外change。面板按视口边界限宽和滚动。保留顶层分类分组，每种方式只改变组内卡片顺序；搜索结果和详情前后导航使用同一顺序。同时间/同热度以英文名 A–Z、ref 排定。
+- `sort=name-asc|name-desc|added-desc|added-asc|updated-desc|random|popular`，默认 A–Z 从 URL 省略。随机使用 `seed` 固定本轮顺序；重排按钮生成新种子，筛选、详情、刷新、分享不重新洗牌。非法排序回默认，非法随机种子重新生成；离开随机清理 seed。仅本页的语言链接额外携带 sort/seed，其余查询/详情沿用原有语言切换行为。
+- `assets/sorting.js` 只比较数据，`site.js` 移动现有卡片节点并更新导航，不重建整张图库。支持 `Element.moveBefore` 时保留 iframe 浏览上下文；较旧浏览器用 `insertBefore`，被移动 iframe 可能由浏览器重新加载。卡片/预览节点标识、暂停与减少动态状态仍保留。
+- `scripts/motion-sorting/history.json` 是时间记录来源；`npm run build:motion-sorting` 生成 `assets/chronology.js`，生产 prebuild 会执行。记录覆盖整个实际目录，缺失、重复、悬空或逆序时间报错，不能用构建时间补齐。
+- 历史首次收录及实质更新按真实 Git 记录回填，同批共享时间；不代表上游创作或生产上线时刻。效果、参数、提示词、参考代码、重要说明变化算更新，错字、格式和普通站点样式不算。详细逐提交证据、排除依据、后续维护见 [时间证据](../../../scripts/motion-sorting/chronology-history.md)。
+- 新项首次提交前，向 additions 追加 `basis:"reviewed-local-record"`、`commit:null`、真实 dated spec 的 `record` 路径、实际审查收录 UTC ISO `at`（毫秒 `.000Z`）、summary、files、refs；不得编造尚不存在的自引用提交 SHA。之后保留该审查时间，实质变更向 updates 追加记录，不改原 addedAt。云端只额外允许修改这个 history.json，生成器和热门汇总逻辑继续受保护。
+
+## 热门数据与冷启动
+
+`assets/popularity.js` 仅在正式域名、实际复制成功后上报 Umami `motion-copy` 事件，属性为 `{ref,kind:'prompt'|'code'}`。按北京时间自然日，同浏览器同卡片两种复制各计一次，三语共享 ref 和本地去重记录；Web Locks 可用时协调多标签页，存储不可用回退内存。该去重不是抵抗主动清除存储或伪造请求的防刷系统。
+
+热门排名合计近30天的成功复制事件，每小时由服务端鉴权汇总为 `/motion-prompt/popularity.json`。浏览器不接触凭据、访客明细或 Umami 报表接口，只消费 `{version:1,generatedAt,windowDays:30,scores:{ref:整数}}`。正式快照由真实汇总时间生成；尚未启用统计时，仓库中的引导文件为 `generatedAt:null,scores:{}`，页面显示“统计积累中”并按名称排列。无法加载、过期两小时或非法数据明确回退；请求超过五秒中止。排名到达只更新列表和前后导航，不重建打开的阅读内容。
+
+Umami 3.3.1 公共 track API 内部会吞掉部分网络错误，完成 Promise 仅表示已尝试发送。显式拒绝、脚本未就绪可在下一次复制时重试；被内部吞掉的失败不保证送达，沿用现有统计的最佳努力语义，不影响复制反馈。历史卡片没有旧复制记录，不回填猜测热度。
+
+部署、小时任务、独立于静态发布的数据目录、失败保留上次有效快照及回滚操作见 [热门榜运维指南](../../../deploy/motion-popularity/OPERATIONS.md)。配置和本地夹具测试通过不等于线上采集或定时任务已启用；启用与部署须按对应授权执行。
 
 ## 渲染与视觉边界
 
@@ -94,9 +115,11 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 按改动范围分层验证；以下为当前命令，不表示本次文档整理已重新运行应用测试。
 
 1. 修改/生成后运行 `npx vitest run src/site/motion-prompt`，覆盖目录、分类、本地化、导航、调度、来源展示和复制契约。
+   排序/时间/热门专项还包括 `npx vitest run scripts/motion-sorting src/site/motion-prompt/sorting.test.js src/site/motion-prompt/popularity.test.js`；用 `node scripts/motion-sorting/build-chronology.mjs --check` 检查生成资源。
 2. 运行 `npm test`。资源紧张时改为 `npx vitest run --maxWorkers=2` 加 `npm run test:blockhoops`，两步合起来覆盖全套测试；与生产构建串行，避免争用资源导致超时。
 3. 运行 `npm run build`，然后 `node scripts/assert-i18n-dist.mjs`，检查退出码与失败数。构建自动执行组件生成；`prebuild`还包含Qnoto下载同步，依赖gh CLI/API。组件生成需要Python fontTools/brotli和已安装的npm依赖，外部环境故障需分别记录归因。
 4. 浏览器逐项检查新增/升级效果及适用的三语、桌面/手机、键盘、复制、暂停、减少动态、离屏与失败回退；抽查旧Canvas/DOM代表项。共享分类、渲染、复制或署名变化时扩大回归，检查URL恢复和详情末尾署名，保存截图。
+   排序浏览器回归：构建后启动 `npx astro preview --host 127.0.0.1 --port 4326`，再执行 `node scripts/motion-sorting/browser.mjs`；默认生成三语桌面/320px手机截图和结果 JSON，包含七种排序、随机还原、语言切换、复制/详情、减少动态、热门数据及失败回退，并检查可见 iframe 移动时的上下文。
 5. 新增或修改导出模板按AGENTS要求实际还原、安装并构建参考工程；当前没有自动命令，不能以已有文本测试通过替代此项验证。记录代表项及特殊依赖覆盖情况。
 6. 检查完整变更/暂存区，包含新增文件；区分本站代码格式问题与保留上游文本中的空白。同步spec、验证记录和对应issue，按授权提交交付。
 

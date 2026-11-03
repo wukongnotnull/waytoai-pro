@@ -7,7 +7,7 @@
     "sync:qnoto-dmg": "node scripts/sync-qnoto-dmg.mjs",
     "predev": "node scripts/sync-qnoto-dmg.mjs --optional",
     "dev": "astro dev",
-    "prebuild": "node scripts/sync-qnoto-dmg.mjs && npm run build:motion-components",
+    "prebuild": "node scripts/sync-qnoto-dmg.mjs && npm run build:motion-components && npm run build:motion-sorting",
     "build": "astro build",
     "preview": "astro preview",
     "test": "vitest run && npm run test:blockhoops",
@@ -16,7 +16,8 @@
     "check:artifact": "node scripts/check-artifact-safety.mjs",
     "smoke:deploy": "node scripts/smoke-deploy.mjs",
     "test:blockhoops": "node --test scripts/blockhoops-tests/*.node.mjs",
-    "build:motion-components": "node scripts/build-motion-components.mjs"
+    "build:motion-components": "node scripts/build-motion-components.mjs",
+    "build:motion-sorting": "node scripts/motion-sorting/build-chronology.mjs"
   },
   "engines": {
     "node": ">=20.19.0"

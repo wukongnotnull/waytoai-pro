@@ -67,7 +67,7 @@ it('integrates visibility, filtering, pack readiness and paused detail redraws',
   w.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, { get: (o, key) => o[key] || (() => {}) })
   w.fetch = async () => ({ ok: true, text: async () => 'code' })
   const read = name => readFileSync(new URL(`../../../public/motion-prompt/assets/${name}.js`, import.meta.url), 'utf8')
-  for (const name of ['runtime', 'catalog', 'lucian-catalog', 'adapter', 'taxonomy-data', 'taxonomy', 'lucian', 'playback', 'site']) w.eval(read(name))
+  for (const name of ['runtime', 'catalog', 'lucian-catalog', 'adapter', 'sorting', 'popularity', 'taxonomy-data', 'taxonomy', 'lucian', 'playback', 'site']) w.eval(read(name))
   tick(0)
   expect(queue.size).toBe(0) // unloaded/offscreen packs do not spin
   const tiles = [...d.querySelectorAll('.tile')].filter(a => a._tile.el.renderer !== 'dom').slice(0, 2)
