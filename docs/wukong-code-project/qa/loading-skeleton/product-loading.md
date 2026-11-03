@@ -4,6 +4,8 @@ Date: 2026-11-03
 Workspace: `/Users/wukong/Documents/waytoai-pro-loading-skeleton`
 Spec: `../../specs/2026-11-03-1525-loading-skeleton-design.md`
 
+Root integration, complete browser matrix and final delivery: [verification.md](verification.md).
+
 ## Resource inventory
 
 | Page / resource | Local loading scope | Readiness / retry |

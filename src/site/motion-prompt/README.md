@@ -71,7 +71,7 @@ npm run build:motion-components
 npx vitest run src/site/motion-prompt/loading.test.js src/site/motion-prompt/playback.test.js src/site/motion-prompt/lucian.test.js src/site/motion-prompt/component-sources.test.js
 ```
 
-`--runtime-only` 同样检查 Lucian HEAD 必须为 `7e339faa1cc5e87496cb7ce556a5b22aadbe76f8`，重建 200 份预览 HTML（含早期错误监听的 head 顺序）、`clock.js`、`frame.js` 和 `frame.css`，不重新导入目录清单、组件实现或参考代码。本次没有变更参考工程模板、上游版本和许可证；共享加载方案与验收标准见 [spec](../../../docs/wukong-code-project/specs/2026-11-03-1525-loading-skeleton-design.md)，实际执行结果见本轮 QA 记录。
+`--runtime-only` 同样检查 Lucian HEAD 必须为 `7e339faa1cc5e87496cb7ce556a5b22aadbe76f8`，重建 200 份预览 HTML（含早期错误监听的 head 顺序）、`clock.js`、`frame.js` 和 `frame.css`，不重新导入目录清单、组件实现或参考代码。本次没有变更参考工程模板、上游版本和许可证；共享加载方案与验收标准见 [spec](../../../docs/wukong-code-project/specs/2026-11-03-1525-loading-skeleton-design.md)，实际执行结果见[最终验收记录](../../../docs/wukong-code-project/qa/loading-skeleton/verification.md)。构建后执行 `node scripts/loading-automation/browser.mjs` 验证全站慢加载/失败恢复；历史200项双尺寸加载协议回归使用 `LOADING_BASE_URL=http://127.0.0.1:4352 node scripts/loading-automation/legacy.mjs`，需先启动对应本地preview。
 
 ## 输入校验（已实现）
 
