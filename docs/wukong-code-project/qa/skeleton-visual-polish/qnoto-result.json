@@ -2,6 +2,34 @@
   "viewport": "390x844",
   "locale": "en",
   "delayedResource": "hero-wallpaper.webp",
+  "pendingGeometry": {
+    "host": {
+      "x": 58.1875,
+      "y": 486.140625,
+      "width": 273.9375,
+      "height": 178.0625
+    },
+    "overlay": {
+      "x": 58.1875,
+      "y": 486.140625,
+      "width": 273.9375,
+      "height": 178.0625
+    },
+    "block": {
+      "x": 58.1875,
+      "y": 486.140625,
+      "width": 273.9375,
+      "height": 178.0625
+    },
+    "frame": {
+      "width": 241.094,
+      "height": 156.719,
+      "top": "10.6719px",
+      "left": "16.4219px"
+    },
+    "widthRatio": 0.8801058635637691,
+    "heightRatio": 0.8801347841347841
+  },
   "upperWindowUsableWhilePending": true,
   "slow": {
     "host": {
