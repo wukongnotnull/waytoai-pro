@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readable} from './reduced-checks.mjs'
 export const kokonutSlugs=['amount-pad','tip-selector','seat-map','spending-ring','save-button','ai-token-alternatives','ai-diff-review','ai-branches','slot-picker','location-picker']
 async function until(page,check,label){let error;const end=Date.now()+5000;do{try{return await check()}catch(e){error=e;await page.waitForTimeout(25)}}while(Date.now()<end);throw new Error(label+': '+error)}
-async function painted(locator){await locator.scrollIntoViewIfNeeded();let last;const end=Date.now()+5000;do{try{await readable(locator);assert(await locator.evaluate(el=>{const s=getComputedStyle(el);return parseFloat(s.fontSize)>0&&s.color!=='transparent'&&!/^rgba\([^)]*,\s*0\)$/.test(s.color)}),'Text must have visible ink');return}catch(error){last=error;await new Promise(resolve=>setTimeout(resolve,25))}}while(Date.now()<end);throw last}
+async function painted(locator){let last;const end=Date.now()+5000;do{try{await locator.scrollIntoViewIfNeeded();await readable(locator);assert(await locator.evaluate(el=>{const s=getComputedStyle(el);return parseFloat(s.fontSize)>0&&s.color!=='transparent'&&!/^rgba\([^)]*,\s*0\)$/.test(s.color)}),'Text must have visible ink');return}catch(error){last=error;await new Promise(resolve=>setTimeout(resolve,25))}}while(Date.now()<end);throw last}
 export async function assertKokonutRing(f,selected,angle){
  const dial=f.getByRole('slider',{name:/Spending by category/})
  assert.equal(Number(await dial.getAttribute('aria-valuenow')),selected)
@@ -216,4 +216,3 @@ export async function assertKokonutMapTerminal(map){
  assert(Math.hypot(state.endpoint.x-state.center.x,state.endpoint.y-state.center.y)<1.5,'Actual map translate must put the selected curb under the fixed pin: '+JSON.stringify(state))
  return state
 }
-
