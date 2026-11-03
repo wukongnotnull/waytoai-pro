@@ -120,7 +120,10 @@ it('filters both libraries and loads only visible DOM previews, with local detai
   expect(w.location.hash).toBe('#web-motion--automation-flow')
   expect(d.title).not.toMatch(/#L?\d+/)
   expect(d.querySelector('#d-prompt').textContent).not.toMatch(/#L?\d+|lucian/i)
-  expect(Array.from(d.querySelectorAll('.foot a')).map(a => a.textContent.replace('↗', '').trim())).toEqual(['motion-prompt', 'lucian-uxui-prompt', 'Velora UI', 'Fluid Functionalism', 'Libraries.dev'])
+  const usedRepos = [...new Set(['showheyohtaki/motion-prompt', 'Seokwoooo/lucian-uxui-prompt', ...JSON.parse(read('components/catalog.json')).map(e => e.source.repo)])]
+  const credits = Array.from(d.querySelectorAll('#mp-credit-links a'))
+  expect(credits.map(a => a.textContent.replace('↗', '').trim()).sort()).toEqual(usedRepos.toSorted())
+  expect(credits.map(a => a.href).sort()).toEqual(usedRepos.map(repo => 'https://github.com/' + repo).sort())
   expect(d.querySelector('#q').placeholder).not.toContain('编号')
   w.location.hash='web-motion--underline-styles'; w.dispatchEvent(new w.HashChangeEvent('hashchange'))
   await new Promise(resolve=>setTimeout(resolve,0))

@@ -1,4 +1,6 @@
 // Adapted from Motion Prompt, MIT © 2026 Shohei Ohtaki.
+import { renderSourceCredits } from './source-credits.js'
+
 export default `
 <a class="skip" href="#gallery" data-t="skip">見本の一覧へ移動</a>
 
@@ -58,11 +60,7 @@ export default `
   <div class="wrap foot-in" id="mp-credits">
     <span id="mp-credit-label" data-t="creditsThanks">感谢</span>
     <div class="foot-links" id="mp-credit-links" role="group" aria-labelledby="mp-credit-label">
-      <a id="mp-credit-motion-prompt" href="https://github.com/showheyohtaki/motion-prompt" rel="noopener">motion-prompt<span aria-hidden="true">↗</span></a>
-      <a id="mp-credit-web-motion" href="https://github.com/Seokwoooo/lucian-uxui-prompt" rel="noopener"><span data-t="webMotion">lucian-uxui-prompt</span><span aria-hidden="true">↗</span></a>
-      <a href="https://github.com/ColorlibHQ/velora-ui" rel="noopener">Velora UI<span aria-hidden="true">↗</span></a>
-      <a href="https://github.com/mickadesign/fluid-functionalism" rel="noopener">Fluid Functionalism<span aria-hidden="true">↗</span></a>
-      <a href="https://github.com/Jakubantalik/Libraries.dev" rel="noopener">Libraries.dev<span aria-hidden="true">↗</span></a>
+      ${renderSourceCredits()}
     </div>
   </div>
 </footer>

@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @import "./theme.css";
+@import "./kokonut.css";
 @import "../vendor/motion-components/magicui/theme.css";
 @source "./*.tsx";
 @source "../vendor/motion-components/movin";
@@ -8,6 +9,8 @@
 @source "../vendor/motion-components/fluid";
 @source "../vendor/motion-components/magicui";
 @source "../vendor/motion-components/primitives";
+@source "../vendor/motion-components/kokonut";
+@source "../vendor/motion-components/affectui";
 @font-face{font-family:Inter;src:url('/motion-prompt/components/InterVariable.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}
 :root{font-family:Inter,system-ui,sans-serif;color:#171717;background:#fafafa;--background:#fafafa;--foreground:#171717;--primary:#2563eb;--primary-foreground:#fff;--muted-foreground:#737373;--ring:#6b97ff}
 @theme inline{--color-background:var(--background);--color-foreground:var(--foreground);--color-primary:var(--primary);--color-primary-foreground:var(--primary-foreground);--color-muted-foreground:var(--muted-foreground);--color-ring:var(--ring)}

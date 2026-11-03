@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import {readable} from './reduced-checks.mjs'
 export async function checkDaily(page,f,e){
+ if(e.pack==='kokonut'){const {checkKokonut}=await import('./kokonut-checks.mjs');return checkKokonut(page,f,e)}
+ if(e.pack==='affectui'){const {checkAffectui}=await import('./affectui-checks.mjs');return checkAffectui(page,f,e)}
+ if(e.pack&&!['movin','fancy'].includes(e.pack))throw new Error('Unsupported daily check pack: '+e.pack)
  const input=f.locator('input').first(),slug=e.slug
  switch(slug){
  case 'histogram':await f.getByLabel('Minimum price').fill('6');await f.getByLabel('Maximum price').fill('18');await page.waitForTimeout(650);assert.equal(await f.locator('.field-histogram__bar[data-in]').count(),12);assert(await f.locator('.field-histogram__count').evaluate(el=>{const bins=24,counts=Array.from({length:bins},(_,i)=>{const x=i/bins,n=Math.sin(i*9.17)*43758.5;return Math.round(4+70*Math.exp(-(((x-.28)/.17)**2))+24*Math.exp(-(((x-.7)/.1)**2))+(n-Math.floor(n))*10)});return el.textContent===counts.slice(6,18).reduce((a,b)=>a+b,0)+' products'}),'filtered count reaches target');break
@@ -19,8 +22,27 @@ export async function checkDaily(page,f,e){
  case 'xy-pad':{const pad=f.getByRole('slider');const before=await pad.getAttribute('aria-valuenow');await pad.press('ArrowRight');assert.notEqual(await pad.getAttribute('aria-valuenow'),before);await pad.press('ArrowUp');assert.match(await pad.getAttribute('aria-valuetext'),/resonance 0.37/);const xy=await pad.evaluate(el=>({x:+el.getAttribute('aria-valuenow'),canvas:el.querySelector('canvas')?.toDataURL(),puck:el.querySelector('[data-static-puck]')?.getBoundingClientRect().width}));assert(xy.canvas||xy.puck);if(await f.locator('html').evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.static==='true')){const state=await pad.evaluate(el=>{const p=el.querySelector('[data-static-puck]'),b=el.getBoundingClientRect(),r=p.getBoundingClientRect();return {x:(r.x+r.width/2-b.x)/b.width,y:1-(r.y+r.height/2-b.y)/b.height,w:r.width}});assert(state.w>0&&Math.abs(state.x-.64)<.02&&Math.abs(state.y-.37)<.02,'Reduced puck follows both actual axes')}break}
  case 'calc':await input.fill('12 * 5 + 2');await input.press('Enter');assert.equal(await f.locator('input').first().inputValue(),'62');assert.match(await f.locator('.field-calc__was').innerText(),/12 \* 5 \+ 2/);break
  case 'scrub':await input.press('ArrowUp');assert.equal(await input.inputValue(),'241');await input.press('Shift+ArrowUp');assert.equal(await input.inputValue(),'251');break
- case 'angle':{const dial=f.getByRole('slider');await dial.press('ArrowRight');assert.notEqual(await dial.getAttribute('aria-valuenow'),'135');assert.match(await f.locator('.field-angle__swatch').getAttribute('style'),/linear-gradient/);break}
- case 'redact':await f.getByRole('button',{name:'Reveal',exact:true}).click();assert.equal(await f.locator('.field-redact[data-reveal]').count(),1);await page.waitForTimeout(400);assert.equal(await f.locator('.field-redact__bar').count(),2);break
+ case 'angle':{
+ const dial=f.getByRole('slider');await dial.press('ArrowRight');const angle=Number(await dial.getAttribute('aria-valuenow'))
+ assert(Number.isFinite(angle)&&angle!==135,'Keyboard updates the actual angle');assert.equal(Number(await input.inputValue()),angle,'Numeric input matches the dial')
+ const swatch=f.locator('.field-angle__swatch');await readable(swatch)
+ const gradient=await swatch.evaluate(el=>getComputedStyle(el).backgroundImage),match=gradient.match(/^linear-gradient\(([-\d.]+)deg,/)
+ assert(match&&Number(match[1])===angle,'Visible computed gradient matches the dial: '+gradient)
+ const hand=await f.locator('.field-angle__hand').evaluate(el=>{const m=new DOMMatrixReadOnly(getComputedStyle(el).transform);return (Math.atan2(m.b,m.a)*180/Math.PI+360)%360})
+ assert(Math.abs(((hand-angle+540)%360)-180)<.01,'Rendered pointer matches the dial: '+hand);break
+ }
+ case 'redact':{
+ const area=f.locator('.field-redact__area'),bars=f.locator('.field-redact__bar')
+ for(const [button,size,revealed]of[['Reveal',0,1],['Hide',100,0]]){
+  await f.getByRole('button',{name:button,exact:true}).click();assert.equal(await f.locator('.field-redact[data-reveal]').count(),revealed);assert.equal(await bars.count(),2)
+  let sizes=[];for(let i=0;i<40;i++){sizes=await bars.evaluateAll(els=>els.map(el=>getComputedStyle(el).backgroundSize));if(sizes.every(value=>value===size+'% 100%'))break;await page.waitForTimeout(25)}
+  assert.deepEqual(sizes,Array(2).fill(size+'% 100%'),button+' reaches the actual mask terminal size')
+  await readable(area)
+  const text=await area.evaluate(el=>{const s=getComputedStyle(el),alpha=color=>color==='transparent'?0:color.startsWith('rgba(')?Number(color.split(',').at(-1).slice(0,-1)):color.includes('/')?Number(color.split('/').at(-1).slice(0,-1)):1;return {value:el.value,fontSize:parseFloat(s.fontSize),alpha:Math.min(alpha(s.color),alpha(s.webkitTextFillColor||s.color))}})
+  assert(text.value.length&&text.fontSize>0&&text.alpha>.99,'Textarea contains visibly painted text')
+ }
+ break
+ }
  case 'chips':await input.fill('daily');await input.press('Enter');await f.getByRole('button',{name:'Remove daily',exact:true}).waitFor();await input.press('Backspace');await page.waitForTimeout(450);assert.equal(await input.inputValue(),'daily');assert.equal(await f.getByRole('button',{name:'Remove daily',exact:true}).count(),0);break
  case 'match':await f.locator('input').nth(0).fill('local123');await f.locator('input').nth(1).fill('local123');assert.equal(await f.locator('.field-match[data-done]').count(),1);assert.equal(await f.locator('.field-match__bead[data-on]').count(),8);assert.match(await f.locator('.field-match__status').innerText(),/Passwords match/);break
  case 'query':await input.fill('by:');await input.press('ArrowDown');await input.press('Enter');assert.match(await input.inputValue(),/^by:\w+ /);break

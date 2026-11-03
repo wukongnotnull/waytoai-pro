@@ -128,8 +128,14 @@ it.each(['zh-CN','zh-TW','en'])('mixes all sources in categories, cleans legacy 
   expect(w.location.search).toBe(before)
   d.querySelector('#filter-packs-all').click();q.value='';q.dispatchEvent(new w.Event('input'))
   expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(392+samples.length)
-  for(const e of w.MP_CATALOG.elements.filter(e=>e.source || e.ref==='lp--magnetic-button' || e.ref==='web-motion--blur-up-gallery')){
-    w.location.hash=e.ref;w.dispatchEvent(new w.HashChangeEvent('hashchange'))
+  const detailEntries=w.MP_CATALOG.elements.filter(e=>e.source || e.ref==='lp--magnetic-button' || e.ref==='web-motion--blur-up-gallery')
+  let detailHashChanges=0,detailPopstates=0
+  w.addEventListener('hashchange',()=>{detailHashChanges++})
+  w.addEventListener('popstate',()=>{detailPopstates++})
+  for(const e of detailEntries){
+    // Dispatch one detail-navigation event. Assigning location.hash as well
+    // queues another hashchange and popstate in JSDOM, refiltering all tiles.
+    w.history.replaceState(null,'','#'+e.ref);w.dispatchEvent(new w.HashChangeEvent('hashchange'))
     expect(d.querySelector('#d-source').hidden,e.ref).toBe(false)
     expect(d.querySelector('#d-body').lastElementChild.id).toBe('d-source')
     expect(d.querySelector('#d-source').textContent).toContain(e.provenance.repo)
@@ -144,6 +150,8 @@ it.each(['zh-CN','zh-TW','en'])('mixes all sources in categories, cleans legacy 
     expect(copied).toContain(e.source.upstreamRef);expect(copied).toContain('===== index.html =====')
   }
   dom.window.close()
+  expect(detailHashChanges).toBe(detailEntries.length)
+  expect(detailPopstates).toBe(0)
 })
 it('ships local opaque-origin previews, self-contained fonts and the shader notices',()=>{
   const entries=JSON.parse(read('components/catalog.json'))

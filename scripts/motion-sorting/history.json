@@ -521,6 +521,40 @@
         "movin--strength",
         "movin--xy-pad"
       ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "commit": null,
+      "record": "docs/wukong-code-project/specs/2026-11-03-1101-motion-manual-daily-design.md",
+      "at": "2026-11-03T03:18:13.000Z",
+      "summary": "First reviewed local inclusion of ten Kokonut functional controls and ten AffectUI task/message components; upstream publication dates are not claimed. Pending full production acceptance.",
+      "files": [
+        "scripts/motion-components/kokonut-catalog.mjs",
+        "scripts/motion-components/affectui-catalog.mjs",
+        "scripts/motion-components/input-lock.json"
+      ],
+      "refs": [
+        "kokonut--amount-pad",
+        "kokonut--tip-selector",
+        "kokonut--seat-map",
+        "kokonut--spending-ring",
+        "kokonut--save-button",
+        "kokonut--ai-token-alternatives",
+        "kokonut--ai-diff-review",
+        "kokonut--ai-branches",
+        "kokonut--slot-picker",
+        "kokonut--location-picker",
+        "affectui--decision-inbox",
+        "affectui--email-draft",
+        "affectui--smart-recommendation",
+        "affectui--comment-thread",
+        "affectui--tool-call-card",
+        "affectui--message-actions",
+        "affectui--filter-menu",
+        "affectui--notification-stack",
+        "affectui--tips-panel",
+        "affectui--layer-stack"
+      ]
     }
   ],
   "updates": [
@@ -1754,6 +1788,32 @@
       ],
       "refs": [
         "movin--domain"
+      ]
+    },
+    {
+      "commit": "0661d23eb62d348695691d53570e09d01f22fd50",
+      "at": "2026-11-03T05:53:22.000Z",
+      "summary": "Reviewed CI repairs fit the pickup map into short viewports and complete existing branch rails/nodes when reduced motion interrupts entry. Only these two behaviors changed; shared reference styles do not refresh unrelated cards.",
+      "files": [
+        "scripts/motion-components/kokonut.css",
+        "scripts/motion-components/reviewed-adaptations.json",
+        "scripts/vendor/motion-components/kokonut/components/kokonutui/location-picker.tsx"
+      ],
+      "refs": [
+        "kokonut--ai-branches",
+        "kokonut--location-picker"
+      ]
+    },
+    {
+      "commit": "7b68116d9f0ea03994335da663eb49b1346930ad",
+      "at": "2026-11-03T06:32:13.000Z",
+      "summary": "Initialize the email editor caret synchronously on entering editing, preserving native replacement and later manual cursor selection; sending and undo retain the exact edited body. Only the Email Draft behavior changes, while other shared complete AffectUI exports inherit the repaired pack source.",
+      "files": [
+        "scripts/motion-components/reviewed-adaptations.json",
+        "scripts/vendor/motion-components/affectui/components/email-draft-clean.tsx"
+      ],
+      "refs": [
+        "affectui--email-draft"
       ]
     }
   ],

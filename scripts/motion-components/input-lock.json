@@ -113,6 +113,41 @@
         "src/fancy/components/physics/elastic-line.tsx",
         "src/fancy/components/blocks/screensaver.tsx"
       ]
+    },
+    "kokonut": {
+      "repo": "kokonut-labs/kokonutui",
+      "ref": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "paths": [
+        "LICENSE",
+        "lib/utils.ts",
+        "components/kokonutui/amount-pad.tsx",
+        "components/kokonutui/tip-selector.tsx",
+        "components/kokonutui/seat-map.tsx",
+        "components/kokonutui/spending-ring.tsx",
+        "components/kokonutui/save-button.tsx",
+        "components/kokonutui/ai-token-alternatives.tsx",
+        "components/kokonutui/ai-diff-review.tsx",
+        "components/kokonutui/ai-branches.tsx",
+        "components/kokonutui/slot-picker.tsx",
+        "components/kokonutui/location-picker.tsx"
+      ]
+    },
+    "affectui": {
+      "repo": "flohoeller/affectui",
+      "ref": "4b2703160b4f6851accf77f751c4d8c7fd6eb06f",
+      "paths": [
+        "LICENSE",
+        "components/decision-inbox-clean.tsx",
+        "components/email-draft-clean.tsx",
+        "components/smart-recommendation-clean.tsx",
+        "components/comment-thread-clean.tsx",
+        "components/tool-call-card-clean.tsx",
+        "components/message-actions-clean.tsx",
+        "components/filter-menu-clean.tsx",
+        "components/notification-stack-clean.tsx",
+        "components/tips-panel-clean.tsx",
+        "illustrations/layer-stack.tsx"
+      ]
     }
   },
   "files": {

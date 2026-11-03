@@ -1,0 +1,90 @@
+{
+  "repo": "kokonut-labs/kokonutui",
+  "ref": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+  "files": [
+    {
+      "source": "LICENSE",
+      "target": "LICENSE",
+      "originalSha256": "b2e018ad1fd564608cc1ee0c2ad675ce5202c8ed9f5f68e6d09e7b6bc881d5d2",
+      "sha256": "b2e018ad1fd564608cc1ee0c2ad675ce5202c8ed9f5f68e6d09e7b6bc881d5d2",
+      "adaptation": "unchanged"
+    },
+    {
+      "source": "lib/utils.ts",
+      "target": "lib/utils.ts",
+      "originalSha256": "4acbc7165a8d54738ff62b51414e772c08fe78434e524e6d8770180d3ba2925f",
+      "sha256": "0f3424f0e683a582556f1c0657f32bcb0bb4ad93dbb2a43369169e652e498ec3",
+      "adaptation": "retain only upstream cn function; omit website/server helpers; Add live system-reduce subscription and state-preserving reduced Motion initial/transition/presence adapters; normal Motion is unchanged. Map children in both modes so React keys and private drafts stay stable during preference changes."
+    },
+    {
+      "source": "components/kokonutui/amount-pad.tsx",
+      "target": "components/kokonutui/amount-pad.tsx",
+      "originalSha256": "51bbc53d2688e61f2cd828486a5415e1f1a75053cbb3ac7b77d269fda9349cf0",
+      "sha256": "5447030815cbf48147fe0829504ee338d5c523da1e57c397b24d1885f728b436",
+      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+    },
+    {
+      "source": "components/kokonutui/tip-selector.tsx",
+      "target": "components/kokonutui/tip-selector.tsx",
+      "originalSha256": "58256a922d14b3a33e4b3262b48c03112178d5cfc1e40e4cdbb0ce88d6c92e8a",
+      "sha256": "5dfd1e874fa93ec5f465d5aaffccbe9e3e12d0cc24eab2fbc4c8ab4442d17685",
+      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+    },
+    {
+      "source": "components/kokonutui/seat-map.tsx",
+      "target": "components/kokonutui/seat-map.tsx",
+      "originalSha256": "b691f1db1afdd38261be6d363e15d9fb98830ad4759c213050a3a7451d2864f6",
+      "sha256": "8f9857b2b0c35deffe14d877a09ed7781104d5c44b9b7d24cca5551b479aa6e6",
+      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+    },
+    {
+      "source": "components/kokonutui/spending-ring.tsx",
+      "target": "components/kokonutui/spending-ring.tsx",
+      "originalSha256": "bc9755aed00a0ff886c3c40291f282f61259860ad3d2db0cef10ce5794785755",
+      "sha256": "a0982ef3d2f0e0ae9d65a84784e9f9669450515a639e78a6a79133ab64a8c09e",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/kokonutui/save-button.tsx",
+      "target": "components/kokonutui/save-button.tsx",
+      "originalSha256": "68767231cf177f92ba4a35dfb732aa01f54a6ed8a994c4975d1e7113582c23c4",
+      "sha256": "47cdbf177d37c26688929c293e1449357f228de6c3aa10ea437a6f3b8f0ad5ac",
+      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Use the same collection-create algorithm from real click/Enter with IME guard in opaque allow-scripts sandbox; preserve ordinary form fallback and original value state.; Use the same collection-create algorithm from real click/Enter with IME guard in opaque allow-scripts sandbox; preserve ordinary form fallback and original value state.; Use the same collection-create algorithm from real click/Enter with IME guard in opaque allow-scripts sandbox; preserve ordinary form fallback and original value state.; Use the same collection-create algorithm from real click/Enter with IME guard in opaque allow-scripts sandbox; preserve ordinary form fallback and original value state."
+    },
+    {
+      "source": "components/kokonutui/ai-token-alternatives.tsx",
+      "target": "components/kokonutui/ai-token-alternatives.tsx",
+      "originalSha256": "32dfff31b6900719dc71c3eff8dce97d811c9f4b041d01408425f9b3912bca65",
+      "sha256": "5ed5a8c2ca0b693ebc0a92954c9cd88d43b858574d0eaff3e7701425a2a73604",
+      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Mark only TokenView entry spread nodes which always animate to opacity1/filter blur0; a local reduce selector settles these after dynamic MQL freeze without overriding confidence bars/heat colors/intentional opacity."
+    },
+    {
+      "source": "components/kokonutui/ai-diff-review.tsx",
+      "target": "components/kokonutui/ai-diff-review.tsx",
+      "originalSha256": "35a45bce521039f82c51f7a29948dc8464f240bfce3faad9d850830128c23e14",
+      "sha256": "a374d5fc6840f74aa0e6bc7157bf5dec2b19382229fb14c26a55c4c0c64fdf24",
+      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+    },
+    {
+      "source": "components/kokonutui/ai-branches.tsx",
+      "target": "components/kokonutui/ai-branches.tsx",
+      "originalSha256": "48a7ef3f7cd503e1014c722a3e52977b3eef491088e7720ac4bd63ac8c0be494",
+      "sha256": "bbf02e4dd827bfe28c35058f3ef4eed46872e650efa0b675d7ff5dfcab288c33",
+      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Private variant entrance becomes a visible terminal state under reduced motion."
+    },
+    {
+      "source": "components/kokonutui/slot-picker.tsx",
+      "target": "components/kokonutui/slot-picker.tsx",
+      "originalSha256": "acc516efd1193e46bc12a5f26433dc17d8e39b1fb46c86e28b334f03b44a1963",
+      "sha256": "ae132a51af62ee3fb5093e40b76b8219cf42b7f7885aa50a3f5195bd3b899a3a",
+      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+    },
+    {
+      "source": "components/kokonutui/location-picker.tsx",
+      "target": "components/kokonutui/location-picker.tsx",
+      "originalSha256": "1ac3f13b530550851d8cb5596601bad6f1612e011287cd6fc5f771939b960e0b",
+      "sha256": "c5287b4c1cdb56e679b20b421cacfe85ef6a42be0f3ebf315a1a7254e49ef7f3",
+      "adaptation": "module alias only; Reach real local location terminal state synchronously under reduced motion.; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Keep the complete pickup map and fixed pin inside short preview stages. Reserve room for shell and stage padding plus local status controls; retain the upstream288px map in taller views. The existing ResizeObserver reads the actual clientHeight so curb projection and pointer/keyboard algorithms stay unchanged."
+    }
+  ]
+}

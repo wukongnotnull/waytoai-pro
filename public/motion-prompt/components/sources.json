@@ -26,5 +26,13 @@
   "fancy": {
     "repo": "danielpetho/fancy",
     "ref": "f9f62c61207b2dd3210476dd98af3c9a5be24094"
+  },
+  "kokonut": {
+    "repo": "kokonut-labs/kokonutui",
+    "ref": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb"
+  },
+  "affectui": {
+    "repo": "flohoeller/affectui",
+    "ref": "4b2703160b4f6851accf77f751c4d8c7fd6eb06f"
   }
 }

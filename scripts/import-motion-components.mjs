@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, readdirSync
 import { resolve, dirname, join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { withPinnedInputs } from './motion-components/input-lock.mjs'
+import {adaptReviewedSource} from './motion-components/reviewed-adaptations.mjs'
 const dest = resolve('scripts/vendor/motion-components')
 const lock = JSON.parse(readFileSync('scripts/motion-components/input-lock.json','utf8'))
 withPinnedInputs(lock, Object.fromEntries(Object.keys(lock.sources).map((id,i)=>[id,process.argv[i+2]])), (directories, localFiles) => {
@@ -41,7 +42,7 @@ for(const name of ['border-beam','liquid-gooey','metal-fx','thinking-orbs','voic
 }
 // Additional reviewed MIT sources use the same preflight and raw Git snapshot.
 // Preserve a per-file audit of original bytes and the explicit site adaptations.
-for(const id of ['magicui','primitives','movin','fancy']) {
+for(const id of ['magicui','primitives','movin','fancy','kokonut','affectui']) {
   const source=inputs[id],records=[]
   for(const path of source.paths) {
     const raw=readFileSync(join(source.dir,path)),originalSha256=createHash('sha256').update(raw).digest('hex')
@@ -70,6 +71,8 @@ for(const id of ['magicui','primitives','movin','fancy']) {
         text=text.replace('<canvas ref={canvas} aria-hidden="true" />', '<canvas ref={canvas} aria-hidden="true" /><i data-static-puck="true" className="field-xy-pad__static-puck" style={{left:`${val.x*100}%`,top:`${(1-val.y)*100}%`}} aria-hidden="true"/>')
         adaptation+='; null-Canvas fallback and state-bound DOM puck for reduced motion/capability fallback'
       }
+      const reviewed=adaptReviewedSource(id,path,text);text=reviewed.text
+      if(reviewed.notes.length)adaptation+='; '+reviewed.notes.join('; ')
       bytes=Buffer.from(text)
     }
     if(path==='apps/www/styles/globals.css') {

@@ -68,6 +68,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install cloud browser
+        run: npx playwright install --with-deps chromium
+
       - name: Run tests
         run: npm test
 
@@ -110,6 +113,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install cloud browser
+        run: npx playwright install --with-deps chromium
+
       - name: Run tests
         run: npm test
 
@@ -118,9 +124,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.PUBLIC_UMAMI_WEBSITE_ID }}
         run: npm run test:i18n-dist
-
-      - name: Install cloud browser
-        run: npx playwright install --with-deps chromium
 
       - name: Validate baseline interactive previews
         run: node scripts/motion-automation/browser.mjs --baseline
