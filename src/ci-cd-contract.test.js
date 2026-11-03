@@ -1,4 +1,6 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { tmpdir } from 'node:os'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
@@ -160,7 +162,6 @@ describe('official Deploy cannot leave the live site half-updated', () => {
     expect(browser).toContain('actions/download-artifact@v7')
     expect(browser).toContain('name: dist')
     expect(browser).toContain('cp dist/motion-prompt/components/catalog.json public/motion-prompt/components/catalog.json')
-    expect(browser).toContain('cp dist/motion-prompt/code/primitives--toolbar-dynamic.txt public/motion-prompt/code/primitives--toolbar-dynamic.txt')
     expect(browser).not.toContain('npm run build')
     for (const suite of ['baseline', 'reduced', 'copy', 'daily-cn', 'daily-en', 'daily-tw']) expect(browser).toContain(`suite: ${suite}`)
     for (const locale of ['cn', 'en', 'zh-TW']) expect(browser).toContain(`locale: ${locale}`)
@@ -168,6 +169,25 @@ describe('official Deploy cannot leave the live site half-updated', () => {
     expect(browser).not.toContain('MOTION_DAILY_WIDTHS:')
     expect(browser).not.toContain('MOTION_DAILY_MODES:')
     expect(browser).toContain('name: browser-evidence-${{ matrix.suite }}')
+  })
+
+  it('decodes artifact reference text like browser fetch without altering the served bytes', async () => {
+    const cwd = mkdtempSync(resolve(tmpdir(), 'ci-reference-'))
+    const file = 'motion-prompt/code/primitives--toolbar-dynamic.txt'
+    try {
+      for (const tree of ['dist', 'public']) for (const folder of ['code', 'components']) {
+        mkdirSync(resolve(cwd, tree, 'motion-prompt', folder), { recursive: true })
+      }
+      writeFileSync(resolve(cwd, 'dist/motion-prompt/components/catalog.json'), '[]\n')
+      for (const bom of ['', '\ufeff']) {
+        const bytes = Buffer.from(bom + '参考代码 😀\r\nconst marker = "\ufeff";\n')
+        writeFileSync(resolve(cwd, 'dist', file), bytes)
+        execFileSync('bash', ['-eu', '-c', jobStepRun(namedJob(workflow, 'browser'), 'Use reference data from the tested build')], { cwd })
+        expect(readFileSync(resolve(cwd, 'public', file), 'utf8')).toBe(await new Response(bytes).text())
+        expect(readFileSync(resolve(cwd, 'dist', file)).equals(bytes)).toBe(true)
+      }
+      expect(readFileSync(resolve(cwd, 'public/motion-prompt/components/catalog.json'), 'utf8')).toBe('[]\n')
+    } finally { rmSync(cwd, { recursive: true, force: true }) }
   })
 
   it('keeps official Deploy host, user, path, and SSH secrets unchanged', () => {

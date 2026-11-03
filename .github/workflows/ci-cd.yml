@@ -225,7 +225,13 @@ jobs:
       - name: Use reference data from the tested build
         run: |
           cp dist/motion-prompt/components/catalog.json public/motion-prompt/components/catalog.json
-          cp dist/motion-prompt/code/primitives--toolbar-dynamic.txt public/motion-prompt/code/primitives--toolbar-dynamic.txt
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          const file = 'motion-prompt/code/primitives--toolbar-dynamic.txt'
+          // Match Response.text(): decode UTF-8 and consume a leading BOM.
+          // The served dist artifact remains byte-for-byte unchanged.
+          writeFileSync('public/' + file, new TextDecoder().decode(readFileSync('dist/' + file)))
+          NODE
       - run: npx playwright install --with-deps chromium
       - name: Run browser suite
         env:

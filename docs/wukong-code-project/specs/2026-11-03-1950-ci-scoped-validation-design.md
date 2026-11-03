@@ -45,3 +45,4 @@ PR 比较 base SHA 与当前 merge checkout；push 比较 before 与当前 SHA�
 - 文档同步至 `docs/ci-cd.md` 和 `docs/deploy.md`。远程分支保护接口返回 403，未改仓库设置；保留既有 `Test & Build` 与 `Test & Build (Node 20)` 名称。
 - 用户追加授权：本优化单独提交、推送、创建 PR 并运行一次 CI；不得带入其他未完成工作。使用分支 `codex/ci-cd-scoped-validation` 和独立 worktree，保留原首页和 Motion 工作区；不合并或部署。
 - 远程运行结果和实际耗时追加到 issue #93 与 PR，避免仅为更新计时记录再触发完整 CI。
+- PR #94 首轮遇到既有 loading 测试的 5 秒超时；同提交重跑后 Node 20/22 全部通过。浏览器 copy 分组发现本次跨任务复制的期望文本保留了产物 BOM，而浏览器 `Response.text()` 去掉开头 BOM。修订决定：仅 CI 中的期望文本按浏览器规则解码，保持实际 dist 字节和严格比较断言不变；新增真实执行该工作流步骤的 BOM/无 BOM 回归，确认红灯后修复。属于本次产物交接范围，不修改产品或其他未完成工作。

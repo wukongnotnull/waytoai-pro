@@ -37,7 +37,7 @@ PR 对比 base SHA 与实际 merge checkout，push 对比 before 与当前 SHA�
 
 ## 浏览器与发布
 
-构建成功后上传一次 `dist`，baseline、reduced、copy、daily-cn、daily-en、daily-tw 六个任务下载同一产物并并行执行。daily 只拆语言，仍完整保留每语桌面/手机、normal/initial/toggle；其余三套仍各跑完整三语矩阵。浏览器读取的目录和复制对照文本也同步自该产物，防止与构建前文件不一致。
+构建成功后上传一次 `dist`，baseline、reduced、copy、daily-cn、daily-en、daily-tw 六个任务下载同一产物并并行执行。daily 只拆语言，仍完整保留每语桌面/手机、normal/initial/toggle；其余三套仍各跑完整三语矩阵。浏览器读取的目录和复制对照文本也同步自该产物，防止与构建前文件不一致。复制对照文本使用 `TextDecoder` 按 `Response.text()` 的规则解码 UTF-8 并消费开头 BOM；严格保留其他文本及实际提供给浏览器的 dist 字节。
 
 证据分别保存在 `browser-evidence-<suite>`，失败时同样上传。矩阵 `fail-fast=false`，其他分组继续保留证据。并行减少等待时间，但需要更多同时在线的 runner；队列拥塞和额外依赖安装可能影响实际收益，需远程运行测量，未承诺固定提速比例。
 
