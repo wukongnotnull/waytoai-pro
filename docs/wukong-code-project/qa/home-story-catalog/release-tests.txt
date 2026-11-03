@@ -1,0 +1,8 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro-home-story-release
+
+
+ Test Files  15 passed (15)
+      Tests  165 passed (165)
+   Start at  21:49:17
+   Duration  7.01s (transform 370ms, setup 0ms, import 4.86s, tests 4.88s, environment 1.21s)

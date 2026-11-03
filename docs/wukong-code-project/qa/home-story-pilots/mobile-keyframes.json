@@ -1,0 +1,164 @@
+[
+  {
+    "id": "qnoto",
+    "time": 1500,
+    "tracks": 28,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "想法来了，工作先别停"
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 267
+    }
+  },
+  {
+    "id": "qnoto",
+    "time": 6200,
+    "tracks": 28,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "移到刘海，随手写下来"
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 267
+    }
+  },
+  {
+    "id": "qnoto",
+    "time": 10800,
+    "tracks": 28,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "收回笔记，继续手头的事"
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 267
+    }
+  },
+  {
+    "id": "blockhoops",
+    "time": 1500,
+    "tracks": 28,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "持球受阻，接应还没出现"
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 427
+    }
+  },
+  {
+    "id": "blockhoops",
+    "time": 6200,
+    "tracks": 28,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "队友接应，连续传导"
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 427
+    }
+  },
+  {
+    "id": "blockhoops",
+    "time": 10800,
+    "tracks": 28,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "配合，为出手创造空间"
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 427
+    }
+  },
+  {
+    "id": "pangu",
+    "time": 1500,
+    "tracks": 19,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "01把零散材料读成线索"
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 488
+    }
+  },
+  {
+    "id": "pangu",
+    "time": 6200,
+    "tracks": 19,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "03新问题来了，原路受阻"
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 488
+    }
+  },
+  {
+    "id": "pangu",
+    "time": 10800,
+    "tracks": 19,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "04换一条路，目标仍在"
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 488
+    }
+  }
+]

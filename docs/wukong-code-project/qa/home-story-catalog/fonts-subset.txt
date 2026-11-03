@@ -1,0 +1,15 @@
+
+> waytoai-pro@1.0.0 fonts:subset
+> python3 scripts/subset-cjk-fonts.py
+
+subsetting 1757 shared code points plus locale JSON gaps
+noto-sans-sc-400.woff2: 1142552 -> 262172 (5 JSON gaps)
+noto-sans-sc-500.woff2: 1159128 -> 265656 (5 JSON gaps)
+noto-sans-sc-700.woff2: 1172244 -> 268608 (5 JSON gaps)
+noto-serif-sc-400.woff2: 1507260 -> 340704 (5 JSON gaps)
+noto-serif-sc-600.woff2: 1528592 -> 345668 (5 JSON gaps)
+noto-sans-tc-400.woff2: 997024 -> 197848 (7 JSON gaps)
+noto-sans-tc-500.woff2: 1011016 -> 200460 (7 JSON gaps)
+noto-sans-tc-700.woff2: 1021008 -> 202584 (7 JSON gaps)
+noto-serif-tc-400.woff2: 1347644 -> 259152 (7 JSON gaps)
+noto-serif-tc-600.woff2: 1366148 -> 263228 (7 JSON gaps)

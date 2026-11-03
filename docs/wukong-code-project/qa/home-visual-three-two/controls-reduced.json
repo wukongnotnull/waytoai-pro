@@ -1,0 +1,51 @@
+{
+  "paused": {
+    "pressed": "true",
+    "states": [
+      "paused"
+    ]
+  },
+  "keyboard": {
+    "label": "暂停动画",
+    "pressed": "false"
+  },
+  "reduced": {
+    "hidden": true,
+    "reduced": true,
+    "stories": [
+      {
+        "captions": [
+          "配合，为出手创造空间"
+        ],
+        "id": "story-blockhoops",
+        "overflow": [
+          false,
+          false
+        ],
+        "tracks": 0
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "id": "story-qnoto",
+        "overflow": [
+          false,
+          false
+        ],
+        "tracks": 0
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "id": "story-pangu",
+        "overflow": [
+          false,
+          false
+        ],
+        "tracks": 0
+      }
+    ]
+  }
+}

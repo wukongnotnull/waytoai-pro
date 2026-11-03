@@ -1,0 +1,116 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+ ❯ src/components/spotlight-stories/tools.test.js (18 tests | 17 failed) 161ms
+     × git-graph/zh-CN preserves one accessible image, the complete clock and one static result 66ms
+     × chronobee/zh-CN preserves one accessible image, the complete clock and one static result 6ms
+     × vole/zh-CN preserves one accessible image, the complete clock and one static result 5ms
+     × wukong-code/zh-CN preserves one accessible image, the complete clock and one static result 5ms
+     × git-graph/zh-TW preserves one accessible image, the complete clock and one static result 5ms
+     × chronobee/zh-TW preserves one accessible image, the complete clock and one static result 6ms
+     × vole/zh-TW preserves one accessible image, the complete clock and one static result 6ms
+     × wukong-code/zh-TW preserves one accessible image, the complete clock and one static result 5ms
+     × git-graph/en preserves one accessible image, the complete clock and one static result 5ms
+     × chronobee/en preserves one accessible image, the complete clock and one static result 6ms
+     × vole/en preserves one accessible image, the complete clock and one static result 5ms
+     × wukong-code/en preserves one accessible image, the complete clock and one static result 4ms
+     × escapes every supplied field and uses only authored SVG/DOM with no extra runtime 10ms
+     × traces a feature branch before selecting its commit and revealing that same commit diff 5ms
+     × times a task before moving its recorded block into the day and reviewing categories 9ms
+     × reviews the plan before applying it, keeps the protected project and moves candidates into recoverable trash 4ms
+     × fails the same export test before implementation, passes it afterward, then reviews and verifies 4ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > git-graph/zh-CN preserves one accessible image, the complete clock and one static result
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > chronobee/zh-CN preserves one accessible image, the complete clock and one static result
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > vole/zh-CN preserves one accessible image, the complete clock and one static result
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > wukong-code/zh-CN preserves one accessible image, the complete clock and one static result
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > git-graph/zh-TW preserves one accessible image, the complete clock and one static result
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > chronobee/zh-TW preserves one accessible image, the complete clock and one static result
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > vole/zh-TW preserves one accessible image, the complete clock and one static result
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > wukong-code/zh-TW preserves one accessible image, the complete clock and one static result
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > git-graph/en preserves one accessible image, the complete clock and one static result
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > chronobee/en preserves one accessible image, the complete clock and one static result
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > vole/en preserves one accessible image, the complete clock and one static result
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > wukong-code/en preserves one accessible image, the complete clock and one static result
+AssertionError: expected null not to be null
+ ❯ src/components/spotlight-stories/tools.test.js:33:26
+     31|         const document = documentFor(visual, copy)
+     32|         const root = document.querySelector(`#story-${id}`)
+     33|         expect(root).not.toBeNull()
+       |                          ^
+     34|         expect(root.matches(`.spotlight-story.story-extended.story-${i…
+     35|         expect(root.getAttribute('aria-label')).toBe(copy.label)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > escapes every supplied field and uses only authored SVG/DOM with no extra runtime
+TypeError: Cannot read properties of null (reading 'getAttribute')
+ ❯ src/components/spotlight-stories/tools.test.js:75:52
+     73|       const document = documentFor(visual, copy)
+     74|       expect(document.querySelector('img,script,iframe,image,[onerror]…
+     75|       expect(document.querySelector('[role="img"]').getAttribute('aria…
+       |                                                    ^
+     76|       expect(document.querySelectorAll('.story-caption')).toHaveLength…
+     77|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > traces a feature branch before selecting its commit and revealing that same commit diff
+TypeError: Cannot read properties of undefined (reading 'keyframes')
+ ❯ visibleAt src/components/spotlight-stories/tools.test.js:13:48
+     11| const documentFor = (visual, copy = simplified[visual]) => new JSDOM(t…
+     12| const track = (id, part) => toolsTimelines[id].tracks.find(item => ite…
+     13| const visibleAt = (id, part) => track(id, part).keyframes.find(frame =…
+       |                                                ^
+     14| const styles = () => readFileSync(new URL('./tools.css', import.meta.u…
+     15|   readFileSync(new URL('../../styles/ds/spotlight-catalog.css', import…
+ ❯ src/components/spotlight-stories/tools.test.js:87:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > times a task before moving its recorded block into the day and reviewing categories
+TypeError: Cannot read properties of undefined (reading 'keyframes')
+ ❯ visibleAt src/components/spotlight-stories/tools.test.js:13:48
+     11| const documentFor = (visual, copy = simplified[visual]) => new JSDOM(t…
+     12| const track = (id, part) => toolsTimelines[id].tracks.find(item => ite…
+     13| const visibleAt = (id, part) => track(id, part).keyframes.find(frame =…
+       |                                                ^
+     14| const styles = () => readFileSync(new URL('./tools.css', import.meta.u…
+     15|   readFileSync(new URL('../../styles/ds/spotlight-catalog.css', import…
+ ❯ src/components/spotlight-stories/tools.test.js:100:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > reviews the plan before applying it, keeps the protected project and moves candidates into recoverable trash
+TypeError: Cannot read properties of undefined (reading 'keyframes')
+ ❯ visibleAt src/components/spotlight-stories/tools.test.js:13:48
+     11| const documentFor = (visual, copy = simplified[visual]) => new JSDOM(t…
+     12| const track = (id, part) => toolsTimelines[id].tracks.find(item => ite…
+     13| const visibleAt = (id, part) => track(id, part).keyframes.find(frame =…
+       |                                                ^
+     14| const styles = () => readFileSync(new URL('./tools.css', import.meta.u…
+     15|   readFileSync(new URL('../../styles/ds/spotlight-catalog.css', import…
+ ❯ src/components/spotlight-stories/tools.test.js:113:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  src/components/spotlight-stories/tools.test.js > four original tool stories > fails the same export test before implementation, passes it afterward, then reviews and verifies
+TypeError: Cannot read properties of undefined (reading 'keyframes')
+ ❯ visibleAt src/components/spotlight-stories/tools.test.js:13:48
+     11| const documentFor = (visual, copy = simplified[visual]) => new JSDOM(t…
+     12| const track = (id, part) => toolsTimelines[id].tracks.find(item => ite…
+     13| const visibleAt = (id, part) => track(id, part).keyframes.find(frame =…
+       |                                                ^
+     14| const styles = () => readFileSync(new URL('./tools.css', import.meta.u…
+     15|   readFileSync(new URL('../../styles/ds/spotlight-catalog.css', import…
+ ❯ src/components/spotlight-stories/tools.test.js:131:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  17 failed | 1 passed (18)
+   Start at  19:47:05
+   Duration  967ms (transform 31ms, setup 0ms, import 629ms, tests 161ms, environment 0ms)

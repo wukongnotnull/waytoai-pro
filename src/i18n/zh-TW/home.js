@@ -1,3 +1,5 @@
+import { homeStories } from './home-stories.js'
+
 export const home = {
   meta: {
     title: 'AI之道｜悟空非空也粉絲專享的AI學習與產品',
@@ -103,6 +105,7 @@ export const home = {
     title: '我的作品',
     subtitle: '用 AI 把想法做出來',
     motion: { pause: '暫停動畫', play: '播放動畫' },
+    stories: homeStories,
     spotlights: [
       {"kicker": "動態靈感庫", "title": "Motion Prompt", "description": "392個動態範例，探索鏡頭語言、網頁特效與UI動效，複製提示詞交給AI", "cta": "探索Motion Prompt →", "path": "/motion-prompt/", "visual": "features", "features": ["392", "Canvas + DOM", "MIT"]},
       {"kicker": "互動式3D創意作品", "title": "Block Hoops", "description": "在懸浮街區觀看4v4籃球賽，調整球隊AI、比賽規則與晝夜天氣", "cta": "體驗Block Hoops →", "path": "/block-hoops/", "visual": "blockhoops"},

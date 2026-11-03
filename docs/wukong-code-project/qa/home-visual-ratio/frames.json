@@ -1,0 +1,572 @@
+[
+  {
+    "id": "qnoto",
+    "ms": 2900,
+    "tracks": 33,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "移到刘海，随手写下来"
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "id": "qnoto",
+    "ms": 4320,
+    "tracks": 33,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "移到刘海，随手写下来"
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "id": "qnoto",
+    "ms": 7200,
+    "tracks": 33,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "停笔即存，本机Markdown"
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "id": "qnoto",
+    "ms": 9800,
+    "tracks": 33,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "收回笔记，继续手头的事"
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "id": "blockhoops",
+    "ms": 3800,
+    "tracks": 28,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "Change the passing preference."
+    ],
+    "overflow": {
+      "page": false,
+      "x": true,
+      "y": false
+    }
+  },
+  {
+    "id": "blockhoops",
+    "ms": 6240,
+    "tracks": 28,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "Move. Connect. Pass again."
+    ],
+    "overflow": {
+      "page": false,
+      "x": true,
+      "y": false
+    }
+  },
+  {
+    "id": "blockhoops",
+    "ms": 9800,
+    "tracks": 28,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "Teamwork opens up the shot."
+    ],
+    "overflow": {
+      "page": false,
+      "x": true,
+      "y": false
+    }
+  },
+  {
+    "id": "pangu",
+    "ms": 2850,
+    "tracks": 23,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": true
+    }
+  },
+  {
+    "id": "pangu",
+    "ms": 7100,
+    "tracks": 23,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "04Update the route. Keep the goal."
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": true
+    }
+  },
+  {
+    "id": "pangu",
+    "ms": 9800,
+    "tracks": 23,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "04Update the route. Keep the goal."
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": true
+    }
+  },
+  {
+    "id": "blockhoops",
+    "ms": 3800,
+    "tracks": 28,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "Change the passing preference."
+    ],
+    "overflow": {
+      "page": false,
+      "x": true,
+      "y": false
+    }
+  },
+  {
+    "id": "qnoto",
+    "ms": 4320,
+    "tracks": 33,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "At the notch. Ready to write."
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "id": "qnoto",
+    "ms": 9800,
+    "tracks": 33,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "Close the note. Keep your flow."
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "id": "blockhoops",
+    "ms": 6240,
+    "tracks": 28,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "Move. Connect. Pass again."
+    ],
+    "overflow": {
+      "page": false,
+      "x": true,
+      "y": false
+    }
+  },
+  {
+    "id": "blockhoops",
+    "ms": 9800,
+    "tracks": 28,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "Teamwork opens up the shot."
+    ],
+    "overflow": {
+      "page": false,
+      "x": true,
+      "y": false
+    }
+  },
+  {
+    "id": "pangu",
+    "ms": 7100,
+    "tracks": 23,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "04Update the route. Keep the goal."
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "id": "pangu",
+    "ms": 9800,
+    "tracks": 23,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "04Update the route. Keep the goal."
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "id": "qnoto",
+    "ms": 4320,
+    "tracks": 33,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "frame": {
+      "width": 571.046875,
+      "height": 321.2109375,
+      "error": 0.0029296875
+    },
+    "caption": [
+      "移到刘海，随手写下来"
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "id": "qnoto",
+    "ms": 7200,
+    "tracks": 33,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "frame": {
+      "width": 571.046875,
+      "height": 321.2109375,
+      "error": 0.0029296875
+    },
+    "caption": [
+      "停笔即存，本机Markdown"
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "id": "blockhoops",
+    "ms": 6240,
+    "tracks": 28,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "frame": {
+      "width": 571.046875,
+      "height": 321.2109375,
+      "error": 0.0029296875
+    },
+    "caption": [
+      "队友接应，连续传导"
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "id": "blockhoops",
+    "ms": 9800,
+    "tracks": 28,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "frame": {
+      "width": 571.046875,
+      "height": 321.2109375,
+      "error": 0.0029296875
+    },
+    "caption": [
+      "配合，为出手创造空间"
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "id": "pangu",
+    "ms": 7100,
+    "tracks": 23,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "frame": {
+      "width": 571.046875,
+      "height": 321.2109375,
+      "error": 0.0029296875
+    },
+    "caption": [
+      "04换一条路，目标仍在"
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "id": "pangu",
+    "ms": 9800,
+    "tracks": 23,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "frame": {
+      "width": 571.046875,
+      "height": 321.2109375,
+      "error": 0.0029296875
+    },
+    "caption": [
+      "04换一条路，目标仍在"
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "id": "qnoto",
+    "ms": 7200,
+    "tracks": 33,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "停筆即存，本機Markdown"
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "id": "blockhoops",
+    "ms": 9800,
+    "tracks": 28,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "配合，為出手創造空間"
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "id": "pangu",
+    "ms": 9800,
+    "tracks": 23,
+    "viewport": [
+      390,
+      844
+    ],
+    "frame": {
+      "width": 322,
+      "height": 181.125,
+      "error": 0
+    },
+    "caption": [
+      "04換一條路，目標仍在"
+    ],
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    }
+  }
+]

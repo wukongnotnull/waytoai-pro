@@ -161,7 +161,7 @@ for (const locale of ['zh-CN', 'zh-TW', 'en']) {
     cards.forEach((card, index) => {
       const visual = card.querySelector(':scope > [data-spotlight-visual]')
       expect(visual, entries[index].title).not.toBeNull()
-      expect(visual.querySelector('[data-motion]'), entries[index].title).not.toBeNull()
+      expect(visual.querySelector('[data-motion], [data-story-part]'), entries[index].title).not.toBeNull()
       expect(visual.querySelector('a, button, [tabindex]')).toBeNull()
       expect(card.querySelector('h3').textContent).toBe(entries[index].title)
       expect(card.querySelector('.chronobee-spotlight-copy p:last-of-type').textContent).toBe(entries[index].description)
@@ -171,7 +171,9 @@ for (const locale of ['zh-CN', 'zh-TW', 'en']) {
         expect(card.getAttribute('target')).toBe('_blank')
         expect(card.getAttribute('rel')).toBe('noopener noreferrer')
       }
-      for (const feature of entries[index].features || []) {
+      // Narrative copy replaces the old visual badges; component callers without
+      // localized story copy retain the original accessible feature labels.
+      for (const feature of visual.querySelector('[data-spotlight-story]') ? [] : entries[index].features || []) {
         const label = [...visual.querySelectorAll('span')].find(node => node.textContent === feature)
         expect(label, feature).toBeTruthy()
         expect(label.closest('[aria-hidden="true"]')).toBeNull()

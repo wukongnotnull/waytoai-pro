@@ -1,0 +1,164 @@
+[
+  {
+    "id": "qnoto",
+    "time": 1500,
+    "tracks": 28,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "An idea, mid-flow."
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 264
+    }
+  },
+  {
+    "id": "qnoto",
+    "time": 6200,
+    "tracks": 28,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "At the notch. Ready to write."
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 264
+    }
+  },
+  {
+    "id": "qnoto",
+    "time": 10800,
+    "tracks": 28,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "Close the note. Keep your flow."
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 264
+    }
+  },
+  {
+    "id": "blockhoops",
+    "time": 1500,
+    "tracks": 28,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "The ball is stuck."
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 415
+    }
+  },
+  {
+    "id": "blockhoops",
+    "time": 6200,
+    "tracks": 28,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "Move. Connect. Pass again."
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 415
+    }
+  },
+  {
+    "id": "blockhoops",
+    "time": 10800,
+    "tracks": 28,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "Teamwork opens up the shot."
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 415
+    }
+  },
+  {
+    "id": "pangu",
+    "time": 1500,
+    "tracks": 19,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "01Find the threads in the material."
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 488
+    }
+  },
+  {
+    "id": "pangu",
+    "time": 6200,
+    "tracks": 19,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "03A new problem blocks the route."
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 488
+    }
+  },
+  {
+    "id": "pangu",
+    "time": 10800,
+    "tracks": 19,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "04Update the route. Keep the goal."
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 296,
+      "height": 488
+    }
+  }
+]

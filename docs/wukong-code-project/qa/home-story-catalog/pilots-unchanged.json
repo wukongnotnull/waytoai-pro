@@ -1,0 +1,57 @@
+{
+  "files": {
+    "qnoto.js": {
+      "unchanged": true,
+      "sha256": "57aea5b41c310978f1a4dbe826a104d506c10ed3ad940ea34eadfe1a1f551b4d"
+    },
+    "qnoto.css": {
+      "unchanged": true,
+      "sha256": "e0f6c3fcfd08ed8b808d02260704fc22f0eab50727a3f478977d07397b6b5c1d"
+    },
+    "qnoto.timeline.js": {
+      "unchanged": true,
+      "sha256": "2628d282d4a63fe76e856e1772bcfcdcc294293973f4d086665788e4cd66a063"
+    },
+    "blockhoops.js": {
+      "unchanged": true,
+      "sha256": "f491fbf83ff00892b15ec0f27a62b8a8dfe116eda1e013cf3129e8e65b936615"
+    },
+    "blockhoops.css": {
+      "unchanged": true,
+      "sha256": "5702098e5c3070749d9323095537ae9dc3977cf88e8ebcfe8b4e4d8fda46a7e0"
+    },
+    "blockhoops.timeline.js": {
+      "unchanged": true,
+      "sha256": "3aefb8953e29016f1f28e8c0cb7f39467e1613164ad5d8208ed1cc790c88f10e"
+    },
+    "pangu.js": {
+      "unchanged": true,
+      "sha256": "2a960a27b09f1d5dbfa35f8af8d9a85bb9a8a799fd310326258e6a8194a3eccb"
+    },
+    "pangu.css": {
+      "unchanged": true,
+      "sha256": "9e7ed8a829a9f6d494d3811b6c2f1cb8ae8454df59ecce22f0a037e9069dd42c"
+    },
+    "pangu.timeline.js": {
+      "unchanged": true,
+      "sha256": "1a6083f89fde6a3e5b200dd8ab9cf60ee2e09cbc75155286cfde82e020a79a94"
+    }
+  },
+  "copy": {
+    "zh-CN": {
+      "notch-hover": true,
+      "blockhoops": true,
+      "distill-layers": true
+    },
+    "zh-TW": {
+      "notch-hover": true,
+      "blockhoops": true,
+      "distill-layers": true
+    },
+    "en": {
+      "notch-hover": true,
+      "blockhoops": true,
+      "distill-layers": true
+    }
+  }
+}

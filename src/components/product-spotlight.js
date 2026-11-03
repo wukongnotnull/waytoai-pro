@@ -1,5 +1,6 @@
 import { escapeAttr, escapeHtml } from './html.js'
 import { umamiEventAttr } from './umami-event.js'
+import { renderSpotlightStory } from './spotlight-stories/render.js'
 
 // Static by default. The home client only animates marked parts, never the card.
 function renderTapeVisual() {
@@ -147,12 +148,13 @@ function renderSpotlightVisual(visual, label, features) {
   return renderTapeVisual()
 }
 
-export function renderProductSpotlight({ href, kicker, title, description, cta, visual = 'tape', visualLabel = '', trackEvent, features = [] }) {
+export function renderProductSpotlight({ href, kicker, title, description, cta, visual = 'tape', visualLabel = '', trackEvent, features = [], story }) {
+  const storyHtml = renderSpotlightStory(visual, story)
   const tag = href ? 'a' : 'article'
   const linkAttrs = href ? ` href="${escapeAttr(href)}"${/^https?:\/\//.test(href) ? ' target="_blank" rel="noopener noreferrer"' : ''}${umamiEventAttr(trackEvent)}` : ''
   return `<${tag} class="chronobee-spotlight"${linkAttrs}>
-    <div class="product-spotlight-visual" data-spotlight-visual="${escapeAttr(visual)}">
-      ${renderSpotlightVisual(visual, visualLabel, features)}
+    <div class="product-spotlight-visual${storyHtml ? ' product-spotlight-visual--story' : ''}" data-spotlight-visual="${escapeAttr(visual)}">
+      ${storyHtml || renderSpotlightVisual(visual, visualLabel, features)}
     </div>
     <div class="chronobee-spotlight-copy">
       ${kicker ? `<p class="chronobee-spotlight-kicker">${escapeHtml(kicker)}</p>` : ''}

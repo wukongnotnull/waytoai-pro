@@ -1,0 +1,289 @@
+[
+  {
+    "id": "pangu",
+    "time": 7100,
+    "viewport": [
+      1280,
+      720
+    ],
+    "tracks": 23,
+    "caption": [
+      "04Update the route. Keep the goal."
+    ],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  },
+  {
+    "id": "pangu",
+    "time": 9800,
+    "viewport": [
+      1280,
+      720
+    ],
+    "tracks": 23,
+    "caption": [
+      "04Update the route. Keep the goal."
+    ],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  },
+  {
+    "id": "pangu",
+    "time": 7100,
+    "viewport": [
+      390,
+      844
+    ],
+    "tracks": 23,
+    "caption": [
+      "04Update the route. Keep the goal."
+    ],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  },
+  {
+    "id": "pangu",
+    "time": 9800,
+    "viewport": [
+      390,
+      844
+    ],
+    "tracks": 23,
+    "caption": [
+      "04Update the route. Keep the goal."
+    ],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  },
+  {
+    "id": "qnoto",
+    "time": 3260,
+    "viewport": [
+      390,
+      844
+    ],
+    "tracks": 33,
+    "caption": [
+      "移到瀏海，隨手寫下來"
+    ],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  },
+  {
+    "id": "qnoto",
+    "time": 9800,
+    "viewport": [
+      390,
+      844
+    ],
+    "tracks": 33,
+    "caption": [
+      "收回筆記，繼續手頭的事"
+    ],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  },
+  {
+    "id": "blockhoops",
+    "time": 6240,
+    "viewport": [
+      390,
+      844
+    ],
+    "tracks": 28,
+    "caption": [
+      "隊友接應，連續傳導"
+    ],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  },
+  {
+    "id": "blockhoops",
+    "time": 9800,
+    "viewport": [
+      390,
+      844
+    ],
+    "tracks": 28,
+    "caption": [
+      "配合，為出手創造空間"
+    ],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  },
+  {
+    "id": "pangu",
+    "time": 7100,
+    "viewport": [
+      390,
+      844
+    ],
+    "tracks": 23,
+    "caption": [
+      "04換一條路，目標仍在"
+    ],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  },
+  {
+    "id": "pangu",
+    "time": 9800,
+    "viewport": [
+      390,
+      844
+    ],
+    "tracks": 23,
+    "caption": [
+      "04換一條路，目標仍在"
+    ],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  },
+  {
+    "id": "qnoto",
+    "time": 7100,
+    "viewport": [
+      834,
+      1000
+    ],
+    "tracks": 33,
+    "caption": [
+      "停笔即存，本机Markdown"
+    ],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  },
+  {
+    "id": "blockhoops",
+    "time": 8280,
+    "viewport": [
+      834,
+      1000
+    ],
+    "tracks": 28,
+    "caption": [],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  },
+  {
+    "id": "pangu",
+    "time": 8300,
+    "viewport": [
+      834,
+      1000
+    ],
+    "tracks": 23,
+    "caption": [
+      "04换一条路，目标仍在"
+    ],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  },
+  {
+    "id": "pangu",
+    "time": 8300,
+    "viewport": [
+      834,
+      1000
+    ],
+    "tracks": 23,
+    "caption": [
+      "04换一条路，目标仍在"
+    ],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  },
+  {
+    "id": "qnoto",
+    "time": 7200,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "tracks": 33,
+    "caption": [
+      "停笔即存，本机Markdown"
+    ],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  },
+  {
+    "id": "blockhoops",
+    "time": 9800,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "tracks": 28,
+    "caption": [
+      "配合，为出手创造空间"
+    ],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  },
+  {
+    "id": "pangu",
+    "time": 9800,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "tracks": 23,
+    "caption": [
+      "04换一条路，目标仍在"
+    ],
+    "overflow": {
+      "page": false,
+      "card": false,
+      "frame": false
+    }
+  }
+]

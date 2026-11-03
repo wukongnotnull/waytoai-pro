@@ -1,0 +1,2498 @@
+[
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "在新画面复用同一种运动。"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "motion-prompt",
+    "ms": 9600,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "展开分件，再装回同一机体。"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "spider-turret",
+    "ms": 9600,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 16,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "分支与合流，一图读懂"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "git-graph",
+    "ms": 9600,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "回看类别，看清时间去向"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "chronobee",
+    "ms": 9600,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "执行已审阅计划，可恢复"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "vole",
+    "ms": 9600,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 10,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "同一测试通过，再评审验证"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "wukong-code",
+    "ms": 9600,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "从案例出发，形成自己的方向。"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "image-inspirer",
+    "ms": 9600,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 12,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Reuse the motion in a new study."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "motion-prompt",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Separate parts, then reassemble."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "spider-turret",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 16,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Read branches and merges in one graph."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "git-graph",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Review categories. See your day."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "chronobee",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Apply the reviewed plan. Recoverable."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "vole",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 10,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Same test passes. Review and verify."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "wukong-code",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Make a direction of your own."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "image-inspirer",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 12,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Keep the conversation connected."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "niukx",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 14,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Bring the steps into your own task."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "knowledge",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Try it. Share what happened."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "community",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "一次次交流，让连接留下来"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "niukx",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 14,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "带回任务，一步步用起来"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "knowledge",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "动手试，再带回实践反馈"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "community",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Copy its prompt and parameters."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "motion-prompt",
+    "ms": 7000,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Follow the target with the aim."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "spider-turret",
+    "ms": 7200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 16,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Select a commit. Inspect its files."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "git-graph",
+    "ms": 7000,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Place the recorded time in today."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "chronobee",
+    "ms": 7400,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Keep the project. Review the plan."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "vole",
+    "ms": 7800,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 10,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "See the failure. Implement the fix."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "wukong-code",
+    "ms": 6700,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Keep the city. Change its style."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "image-inspirer",
+    "ms": 7000,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 12,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Post an idea. Others add theirs."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "niukx",
+    "ms": 8500,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 14,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Open a case. Understand the steps."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "knowledge",
+    "ms": 7200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Discuss an approach. Find one step."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "community",
+    "ms": 8400,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "在新画面复用同一种运动"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "motion-prompt",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "展开分件，再装回同一机体"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "spider-turret",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 16,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "分支与合流，一图读懂"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "git-graph",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "回看类别，看清时间去向"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "chronobee",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "执行已审阅计划，可恢复"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "vole",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 10,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "同一测试通过，再评审验证"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "wukong-code",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "从案例出发，形成自己的方向"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "image-inspirer",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 12,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "一次次交流，让连接留下来"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "niukx",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 14,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "带回任务，一步步用起来"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "knowledge",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "动手试，再带回实践反馈"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "community",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "在新画面复用同一种运动"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "motion-prompt",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "展开分件，再装回同一机体"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "spider-turret",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 16,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "分支与合流，一图读懂"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "git-graph",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "回看类别，看清时间去向"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "chronobee",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "执行已审阅计划，可恢复"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "vole",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 10,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "同一测试通过，再评审验证"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "wukong-code",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "从案例出发，形成自己的方向"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "image-inspirer",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 12,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "一次次交流，让连接留下来"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "niukx",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 14,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "带回任务，一步步用起来"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "knowledge",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "动手试，再带回实践反馈"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "community",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "在新畫面重用同一種運動"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "motion-prompt",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "展開分件，再裝回同一機體"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "spider-turret",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 16,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "分支與合流，一圖讀懂"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "git-graph",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "回看類別，看清時間去向"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "chronobee",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "執行已審閱計畫，可復原"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "vole",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 10,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "同一測試通過，再審閱驗證"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "wukong-code",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "從案例出發，形成自己的方向"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "image-inspirer",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 12,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "一次次交流，讓連結留下來"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "niukx",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 14,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "帶回任務，一步步用起來"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "knowledge",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "動手試，再帶回實踐回饋"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "community",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "在新畫面重用同一種運動"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "motion-prompt",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "展開分件，再裝回同一機體"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "spider-turret",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 16,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "分支與合流，一圖讀懂"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "git-graph",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "回看類別，看清時間去向"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "chronobee",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "執行已審閱計畫，可復原"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "vole",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 10,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "同一測試通過，再審閱驗證"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "wukong-code",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "從案例出發，形成自己的方向"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "image-inspirer",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 12,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "一次次交流，讓連結留下來"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "niukx",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 14,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "帶回任務，一步步用起來"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "knowledge",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "動手試，再帶回實踐回饋"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "community",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "Reuse the motion in a new study."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "motion-prompt",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "Separate parts, then reassemble."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "spider-turret",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 16,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "Read branches and merges in one graph."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "git-graph",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "Review categories. See your day."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "chronobee",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "Apply the reviewed plan. Recoverable."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "vole",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 10,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "Same test passes. Review and verify."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "wukong-code",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "Make a direction of your own."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "image-inspirer",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 12,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "Keep the conversation connected."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "niukx",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 14,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "Bring the steps into your own task."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "knowledge",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "Try it. Share what happened."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "community",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Reuse the motion in a new study."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "motion-prompt",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Separate parts, then reassemble."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "spider-turret",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 16,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Read branches and merges in one graph."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "git-graph",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Review categories. See your day."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "chronobee",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 13,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Apply the reviewed plan. Recoverable."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "vole",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 10,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Same test passes. Review and verify."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "wukong-code",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Make a direction of your own."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "image-inspirer",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 12,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Keep the conversation connected."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "niukx",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 14,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Bring the steps into your own task."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "knowledge",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Try it. Share what happened."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "community",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 11,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "执行已审阅计划，可恢复"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "vole",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 10,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "执行已审阅计划，可恢复"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "vole",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 10,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "執行已審閱計畫，可復原"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "vole",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 10,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "執行已審閱計畫，可復原"
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "vole",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 10,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "14px",
+        "text": "Apply the reviewed plan. Recoverable."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666856145,
+      "height": 380.6953125,
+      "width": 571.046875
+    },
+    "id": "vole",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 10,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  {
+    "captions": [
+      {
+        "font": "13px",
+        "text": "Apply the reviewed plan. Recoverable."
+      }
+    ],
+    "frame": {
+      "error": 0.0026041666666571928,
+      "height": 214.6640625,
+      "width": 322
+    },
+    "id": "vole",
+    "ms": 11200,
+    "overflow": {
+      "page": false,
+      "x": false,
+      "y": false
+    },
+    "textOutside": [],
+    "tracks": 10,
+    "viewport": [
+      390,
+      844
+    ]
+  }
+]

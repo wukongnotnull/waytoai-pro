@@ -1,0 +1,32 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+ ❯ src/components/spotlight-stories/blockhoops.test.js (12 tests | 1 failed) 276ms
+     × uses the extra 3:2 height for a full-width readable caption instead of squeezing it into the control column 43ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/spotlight-stories/blockhoops.test.js > Block Hoops story > uses the extra 3:2 height for a full-width readable caption instead of squeezing it into the control column
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/components/spotlight-stories/blockhoops.test.js:84:75
+     82|     const story = window.document.querySelector('.story-blockhoops')
+     83|     const captions = story.querySelector('.bh-captions')
+     84|     expect(captions.parentElement.classList.contains('story-blockhoops…
+       |                                                                           ^
+     85|     expect(captions.getAttribute('aria-hidden')).toBe('true')
+     86|     expect(window.getComputedStyle(captions).gridColumn).toBe('1 / -1')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  19:24:31
+   Duration  1.13s (transform 33ms, setup 0ms, import 677ms, tests 276ms, environment 0ms)

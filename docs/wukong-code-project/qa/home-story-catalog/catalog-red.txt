@@ -1,0 +1,66 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+ ❯ src/components/spotlight-stories/catalog.test.js (6 tests | 6 failed) 246ms
+     × gives every original card a localized, non-interactive narrative with a stable deep link 104ms
+     × registers every animated part exactly once on a closed twelve-second timeline 28ms
+     × gives every original card a localized, non-interactive narrative with a stable deep link 30ms
+     × registers every animated part exactly once on a closed twelve-second timeline 36ms
+     × gives every original card a localized, non-interactive narrative with a stable deep link 22ms
+     × registers every animated part exactly once on a closed twelve-second timeline 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/spotlight-stories/catalog.test.js > zh-CN complete narrative catalog > gives every original card a localized, non-interactive narrative with a stable deep link
+ FAIL  src/components/spotlight-stories/catalog.test.js > zh-TW complete narrative catalog > gives every original card a localized, non-interactive narrative with a stable deep link
+ FAIL  src/components/spotlight-stories/catalog.test.js > en complete narrative catalog > gives every original card a localized, non-interactive narrative with a stable deep link
+AssertionError: expected [ Array(3) ] to deeply equal [ 'blockhoops', 'community', …(11) ]
+
+- Expected
++ Received
+
+  [
+    "blockhoops",
+-   "community",
+-   "constellation",
+    "distill-layers",
+-   "engineering-pipeline",
+-   "features",
+-   "git-graph",
+-   "knowledge",
+    "notch-hover",
+-   "plan-apply",
+-   "prompt-board",
+-   "spider-turret",
+-   "tape",
+  ]
+
+ ❯ src/components/spotlight-stories/catalog.test.js:21:57
+     19|       const { home } = getHomeMessages(locale)
+     20|       expect(cards.length).toBe(13)
+     21|       expect(Object.keys(home.products.stories).sort()).toEqual(Object…
+       |                                                         ^
+     22|       for (const card of cards) {
+     23|         const frame = card.querySelector('[data-spotlight-visual]')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/components/spotlight-stories/catalog.test.js > zh-CN complete narrative catalog > registers every animated part exactly once on a closed twelve-second timeline
+ FAIL  src/components/spotlight-stories/catalog.test.js > zh-TW complete narrative catalog > registers every animated part exactly once on a closed twelve-second timeline
+ FAIL  src/components/spotlight-stories/catalog.test.js > en complete narrative catalog > registers every animated part exactly once on a closed twelve-second timeline
+AssertionError: motion-prompt: expected undefined to be defined
+ ❯ src/components/spotlight-stories/catalog.test.js:40:26
+     38|       for (const [visual, id] of Object.entries(ids)) {
+     39|         const plot = getSpotlightStoryTimeline(id)
+     40|         expect(plot, id).toBeDefined()
+       |                          ^
+     41|         expect(plot.duration, id).toBe(12000)
+     42|         expect(new Set(plot.tracks.map(t => t.part)).size, id).toBe(pl…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  19:46:28
+   Duration  1.39s (transform 92ms, setup 0ms, import 806ms, tests 246ms, environment 0ms)

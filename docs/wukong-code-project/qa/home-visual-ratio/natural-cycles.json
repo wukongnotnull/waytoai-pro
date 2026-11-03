@@ -1,0 +1,2437 @@
+[
+  {
+    "id": "qnoto",
+    "samples": [
+      {
+        "captions": [
+          "想法来了，工作先别停"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 252,
+        "time": 224.70200002766205
+      },
+      {
+        "captions": [
+          "想法来了，工作先别停"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 504,
+        "time": 474.70200002766205
+      },
+      {
+        "captions": [
+          "想法来了，工作先别停"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 755,
+        "time": 723.7020000276608
+      },
+      {
+        "captions": [
+          "想法来了，工作先别停"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 1006,
+        "time": 973.902000027664
+      },
+      {
+        "captions": [
+          "想法来了，工作先别停"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 1257,
+        "time": 1224.1020000276635
+      },
+      {
+        "captions": [
+          "想法来了，工作先别停"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 1508,
+        "time": 1474.702000027662
+      },
+      {
+        "captions": [
+          "想法来了，工作先别停"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 1759,
+        "time": 1723.3020000276615
+      },
+      {
+        "captions": [
+          "想法来了，工作先别停"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 2009,
+        "time": 1981.5020000276604
+      },
+      {
+        "captions": [
+          "想法来了，工作先别停"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 2261,
+        "time": 2233.0020000276604
+      },
+      {
+        "captions": [
+          "想法来了，工作先别停"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 2512,
+        "time": 2483.0020000276604
+      },
+      {
+        "captions": [
+          "移到刘海，随手写下来"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 2763,
+        "time": 2732.9020000276605
+      },
+      {
+        "captions": [
+          "移到刘海，随手写下来"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 3014,
+        "time": 2983.102000027664
+      },
+      {
+        "captions": [
+          "移到刘海，随手写下来"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 3266,
+        "time": 3233.0020000276604
+      },
+      {
+        "captions": [
+          "移到刘海，随手写下来"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 3519,
+        "time": 3491.6020000276617
+      },
+      {
+        "captions": [
+          "移到刘海，随手写下来"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 3770,
+        "time": 3741.3020000276624
+      },
+      {
+        "captions": [
+          "移到刘海，随手写下来"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 4021,
+        "time": 3991.6020000276617
+      },
+      {
+        "captions": [
+          "移到刘海，随手写下来"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 4274,
+        "time": 4241.2020000276625
+      },
+      {
+        "captions": [
+          "移到刘海，随手写下来"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 4525,
+        "time": 4491.602000027662
+      },
+      {
+        "captions": [
+          "移到刘海，随手写下来"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 4776,
+        "time": 4741.302000027663
+      },
+      {
+        "captions": [
+          "移到刘海，随手写下来"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 5029,
+        "time": 4991.302000027663
+      },
+      {
+        "captions": [
+          "移到刘海，随手写下来"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 5280,
+        "time": 5249.602000027661
+      },
+      {
+        "captions": [
+          "移到刘海，随手写下来"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 5531,
+        "time": 5498.002000027661
+      },
+      {
+        "captions": [
+          "移到刘海，随手写下来"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 5783,
+        "time": 5748.302000027664
+      },
+      {
+        "captions": [
+          "移到刘海，随手写下来"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 6035,
+        "time": 6007.902000027663
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 6288,
+        "time": 6257.702000027663
+      },
+      {
+        "captions": [
+          "停笔即存，本机Markdown"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 6539,
+        "time": 6506.7020000276625
+      },
+      {
+        "captions": [
+          "停笔即存，本机Markdown"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 6791,
+        "time": 6756.7020000276625
+      },
+      {
+        "captions": [
+          "停笔即存，本机Markdown"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 7045,
+        "time": 7016.4020000276605
+      },
+      {
+        "captions": [
+          "停笔即存，本机Markdown"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 7297,
+        "time": 7266.302000027661
+      },
+      {
+        "captions": [
+          "停笔即存，本机Markdown"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 7548,
+        "time": 7516.4020000276605
+      },
+      {
+        "captions": [
+          "停笔即存，本机Markdown"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 7800,
+        "time": 7765.802000027662
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 8052,
+        "time": 8015.602000027663
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 8303,
+        "time": 8274.702000027663
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 8553,
+        "time": 8525.002000027662
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 8804,
+        "time": 8774.802000027663
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 9055,
+        "time": 9024.702000027664
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 9306,
+        "time": 9274.702000027664
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 9558,
+        "time": 9524.702000027664
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 9810,
+        "time": 9783.002000027662
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 10062,
+        "time": 10033.002000027662
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 10313,
+        "time": 10281.70200002766
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 10565,
+        "time": 10533.402000027663
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 10815,
+        "time": 10783.002000027662
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 11067,
+        "time": 11031.70200002766
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 11318,
+        "time": 11290.602000027662
+      },
+      {
+        "captions": [
+          "收回笔记，继续手头的事"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 11569,
+        "time": 11541.702000027664
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 11822,
+        "time": 11791.702000027664
+      },
+      {
+        "captions": [
+          "想法来了，工作先别停"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 12074,
+        "time": 12041.702000027664
+      },
+      {
+        "captions": [
+          "想法来了，工作先别停"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 12326,
+        "time": 12291.302000027665
+      },
+      {
+        "captions": [
+          "想法来了，工作先别停"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 12576,
+        "time": 12549.202000027664
+      },
+      {
+        "captions": [
+          "想法来了，工作先别停"
+        ],
+        "clockSpread": 0,
+        "count": 33,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 12827,
+        "time": 12799.70200002766
+      }
+    ]
+  },
+  {
+    "id": "blockhoops",
+    "samples": [
+      {
+        "captions": [
+          "持球受阻，接应还没出现"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 251,
+        "time": 233.44000002327547
+      },
+      {
+        "captions": [
+          "持球受阻，接应还没出现"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 502,
+        "time": 483.5400000232752
+      },
+      {
+        "captions": [
+          "持球受阻，接应还没出现"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 753,
+        "time": 733.3400000232722
+      },
+      {
+        "captions": [
+          "持球受阻，接应还没出现"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 1004,
+        "time": 983.3400000232722
+      },
+      {
+        "captions": [
+          "持球受阻，接应还没出现"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 1256,
+        "time": 1233.4400000232754
+      },
+      {
+        "captions": [
+          "持球受阻，接应还没出现"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 1512,
+        "time": 1490.640000023273
+      },
+      {
+        "captions": [
+          "持球受阻，接应还没出现"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 1764,
+        "time": 1741.740000023274
+      },
+      {
+        "captions": [
+          "持球受阻，接应还没出现"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 2015,
+        "time": 1991.8400000232737
+      },
+      {
+        "captions": [
+          "持球受阻，接应还没出现"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 2270,
+        "time": 2250.040000023272
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 2521,
+        "time": 2500.140000023272
+      },
+      {
+        "captions": [
+          "调整偏好，让球流动起来"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 2774,
+        "time": 2750.140000023272
+      },
+      {
+        "captions": [
+          "调整偏好，让球流动起来"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 3026,
+        "time": 3008.540000023274
+      },
+      {
+        "captions": [
+          "调整偏好，让球流动起来"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 3277,
+        "time": 3258.440000023274
+      },
+      {
+        "captions": [
+          "调整偏好，让球流动起来"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 3529,
+        "time": 3507.540000023276
+      },
+      {
+        "captions": [
+          "调整偏好，让球流动起来"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 3780,
+        "time": 3758.4400000232704
+      },
+      {
+        "captions": [
+          "调整偏好，让球流动起来"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 4031,
+        "time": 4008.540000023274
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 4284,
+        "time": 4266.740000023276
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 4535,
+        "time": 4516.840000023272
+      },
+      {
+        "captions": [
+          "队友接应，连续传导"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 4786,
+        "time": 4766.740000023276
+      },
+      {
+        "captions": [
+          "队友接应，连续传导"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 5038,
+        "time": 5016.740000023276
+      },
+      {
+        "captions": [
+          "队友接应，连续传导"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 5289,
+        "time": 5266.740000023276
+      },
+      {
+        "captions": [
+          "队友接应，连续传导"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 5540,
+        "time": 5516.840000023272
+      },
+      {
+        "captions": [
+          "队友接应，连续传导"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 5792,
+        "time": 5775.140000023271
+      },
+      {
+        "captions": [
+          "队友接应，连续传导"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 6042,
+        "time": 6025.140000023271
+      },
+      {
+        "captions": [
+          "队友接应，连续传导"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 6293,
+        "time": 6275.040000023275
+      },
+      {
+        "captions": [
+          "队友接应，连续传导"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 6544,
+        "time": 6524.2400000232765
+      },
+      {
+        "captions": [
+          "队友接应，连续传导"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 6795,
+        "time": 6775.140000023271
+      },
+      {
+        "captions": [
+          "队友接应，连续传导"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 7046,
+        "time": 7025.140000023271
+      },
+      {
+        "captions": [
+          "队友接应，连续传导"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 7298,
+        "time": 7275.040000023275
+      },
+      {
+        "captions": [
+          "队友接应，连续传导"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 7549,
+        "time": 7532.140000023275
+      },
+      {
+        "captions": [
+          "队友接应，连续传导"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 7801,
+        "time": 7783.540000023272
+      },
+      {
+        "captions": [
+          "队友接应，连续传导"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 8052,
+        "time": 8033.440000023276
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 8304,
+        "time": 8282.140000023275
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 8555,
+        "time": 8533.440000023276
+      },
+      {
+        "captions": [
+          "配合，为出手创造空间"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 8807,
+        "time": 8783.440000023276
+      },
+      {
+        "captions": [
+          "配合，为出手创造空间"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 9057,
+        "time": 9032.640000023272
+      },
+      {
+        "captions": [
+          "配合，为出手创造空间"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 9309,
+        "time": 9291.84000002327
+      },
+      {
+        "captions": [
+          "配合，为出手创造空间"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 9560,
+        "time": 9540.240000023274
+      },
+      {
+        "captions": [
+          "配合，为出手创造空间"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 9812,
+        "time": 9790.440000023274
+      },
+      {
+        "captions": [
+          "配合，为出手创造空间"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 10063,
+        "time": 10042.040000023271
+      },
+      {
+        "captions": [
+          "配合，为出手创造空间"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 10314,
+        "time": 10291.940000023274
+      },
+      {
+        "captions": [
+          "配合，为出手创造空间"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 10566,
+        "time": 10540.740000023276
+      },
+      {
+        "captions": [
+          "配合，为出手创造空间"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 10818,
+        "time": 10800.140000023275
+      },
+      {
+        "captions": [
+          "配合，为出手创造空间"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 11069,
+        "time": 11050.240000023272
+      },
+      {
+        "captions": [
+          "配合，为出手创造空间"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 11320,
+        "time": 11299.34000002327
+      },
+      {
+        "captions": [
+          "配合，为出手创造空间"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 11571,
+        "time": 11549.940000023276
+      },
+      {
+        "captions": [
+          "配合，为出手创造空间"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 11823,
+        "time": 11800.140000023275
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 12075,
+        "time": 12058.640000023275
+      },
+      {
+        "captions": [
+          "持球受阻，接应还没出现"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 12325,
+        "time": 12308.040000023277
+      },
+      {
+        "captions": [
+          "持球受阻，接应还没出现"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 12576,
+        "time": 12557.24000002327
+      },
+      {
+        "captions": [
+          "持球受阻，接应还没出现"
+        ],
+        "clockSpread": 0,
+        "count": 28,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 12827,
+        "time": 12808.440000023274
+      }
+    ]
+  },
+  {
+    "id": "pangu",
+    "samples": [
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 251,
+        "time": 233.16700001722523
+      },
+      {
+        "captions": [
+          "01把零散材料读成线索"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 502,
+        "time": 483.26700001722145
+      },
+      {
+        "captions": [
+          "01把零散材料读成线索"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 754,
+        "time": 732.0670000172242
+      },
+      {
+        "captions": [
+          "01把零散材料读成线索"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 1004,
+        "time": 983.2670000172214
+      },
+      {
+        "captions": [
+          "01把零散材料读成线索"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 1257,
+        "time": 1232.5670000172197
+      },
+      {
+        "captions": [
+          "01把零散材料读成线索"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 1507,
+        "time": 1490.867000017225
+      },
+      {
+        "captions": [
+          "01把零散材料读成线索"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 1758,
+        "time": 1741.4670000172237
+      },
+      {
+        "captions": [
+          "01把零散材料读成线索"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 2008,
+        "time": 1991.6670000172232
+      },
+      {
+        "captions": [
+          "01把零散材料读成线索"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 2259,
+        "time": 2241.0670000172245
+      },
+      {
+        "captions": [
+          "01把零散材料读成线索"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 2510,
+        "time": 2491.967000017219
+      },
+      {
+        "captions": [
+          "01把零散材料读成线索"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 2761,
+        "time": 2740.6670000172253
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 3012,
+        "time": 2991.667000017223
+      },
+      {
+        "captions": [
+          "02提炼规则，也保留边界"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 3263,
+        "time": 3241.4670000172237
+      },
+      {
+        "captions": [
+          "02提炼规则，也保留边界"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 3514,
+        "time": 3491.667000017223
+      },
+      {
+        "captions": [
+          "02提炼规则，也保留边界"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 3767,
+        "time": 3750.067000017225
+      },
+      {
+        "captions": [
+          "02提炼规则，也保留边界"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 4017,
+        "time": 3999.767000017222
+      },
+      {
+        "captions": [
+          "02提炼规则，也保留边界"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 4271,
+        "time": 4250.067000017225
+      },
+      {
+        "captions": [
+          "02提炼规则，也保留边界"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 4522,
+        "time": 4499.967000017222
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 4774,
+        "time": 4748.567000017225
+      },
+      {
+        "captions": [
+          "03新问题来了，原路受阻"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 5025,
+        "time": 5008.367000017223
+      },
+      {
+        "captions": [
+          "03新问题来了，原路受阻"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 5275,
+        "time": 5258.367000017223
+      },
+      {
+        "captions": [
+          "03新问题来了，原路受阻"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 5526,
+        "time": 5508.467000017219
+      },
+      {
+        "captions": [
+          "03新问题来了，原路受阻"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 5777,
+        "time": 5758.367000017223
+      },
+      {
+        "captions": [
+          "03新问题来了，原路受阻"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 6028,
+        "time": 6008.1670000172235
+      },
+      {
+        "captions": [
+          "03新问题来了，原路受阻"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 6280,
+        "time": 6258.367000017223
+      },
+      {
+        "captions": [
+          "03新问题来了，原路受阻"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 6532,
+        "time": 6508.26700001722
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 6783,
+        "time": 6766.667000017222
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 7034,
+        "time": 7016.667000017222
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 7286,
+        "time": 7266.067000017223
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 7538,
+        "time": 7516.767000017225
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 7792,
+        "time": 7774.96700001722
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 8043,
+        "time": 8023.367000017224
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 8294,
+        "time": 8275.067000017223
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 8546,
+        "time": 8525.067000017223
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 8798,
+        "time": 8774.967000017221
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 9055,
+        "time": 9033.367000017222
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 9306,
+        "time": 9283.667000017223
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 9557,
+        "time": 9540.667000017223
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 9813,
+        "time": 9791.66700001722
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 10066,
+        "time": 10049.36700001722
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 10317,
+        "time": 10299.96700001722
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 10570,
+        "time": 10550.167000017223
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 10822,
+        "time": 10799.96700001722
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 11074,
+        "time": 11050.06700001722
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 11325,
+        "time": 11308.36700001722
+      },
+      {
+        "captions": [
+          "04换一条路，目标仍在"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 11578,
+        "time": 11558.36700001722
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 11829,
+        "time": 11808.36700001722
+      },
+      {
+        "captions": [],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 12080,
+        "time": 12058.667000017223
+      },
+      {
+        "captions": [
+          "01把零散材料读成线索"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 12333,
+        "time": 12316.66700001722
+      },
+      {
+        "captions": [
+          "01把零散材料读成线索"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 12584,
+        "time": 12566.46700001722
+      },
+      {
+        "captions": [
+          "01把零散材料读成线索"
+        ],
+        "clockSpread": 0,
+        "count": 23,
+        "overflow": [
+          false,
+          false
+        ],
+        "states": [
+          "running"
+        ],
+        "t": 12835,
+        "time": 12816.66700001722
+      }
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+/* Original platform stories: a community space, a learning desk and a peer exchange. */
+.story-niukx svg, .story-knowledge svg, .story-community svg { stroke: var(--text-muted); stroke-width: 2; }
+.plat-environment { stroke: var(--border-hover); }
+.plat-paper { fill: var(--surface); stroke: var(--text-muted); }
+.plat-label { fill: var(--text); stroke: none; font-family: var(--font-sans); font-size: 30px; font-weight: var(--fw-medium); }
+.plat-detail { fill: var(--text); stroke: none; font-family: var(--font-sans); font-size: 28px; }
+.plat-muted { stroke: var(--border-hover); stroke-width: 3; }
+.plat-accent { stroke: var(--accent); stroke-width: 5; }
+.plat-accent-fill { fill: var(--accent); stroke: var(--surface); }
+.plat-check { stroke: var(--accent-strong); stroke-width: 4; }
+.plat-motion { transform-box: view-box; transform-origin: 0 0; }
+.plat-initial, .plat-transient { opacity: 0; }
+.plat-person-body { fill: var(--border); stroke: var(--text-muted); }
+.plat-person-hair { fill: var(--text); stroke: var(--text); }
+.nx-person-one { transform: translate(100px, 80px); }
+.nx-person-two { transform: translate(500px, 80px); }
+.nx-person-three { transform: translate(100px, 235px); }
+.nx-person-four { transform: translate(500px, 235px); }
+.nx-person-one .plat-person-body, .nx-person-three .plat-person-body { fill: var(--accent); }
+.nx-room > path { stroke: var(--border-hover); }
+.nx-post { transform: translate(190px, 130px) scale(1); }
+.nx-reply-one { transform: translate(190px, 200px) scale(1); }
+.nx-reply-two { transform: translate(302px, 200px) scale(1); }
+.nx-connections { stroke: var(--accent); }
+.nx-connections circle { stroke-width: 1; }
+.kn-source-focus { transform: translate(0px, 108px); stroke: var(--accent); stroke-width: 4; }
+.kn-member { stroke: var(--text-muted); }
+.kn-member .plat-paper { fill: var(--background); }
+.kn-book { transform: translate(226px, 84px) scale(1); }
+.kn-lesson-label { fill: var(--surface); stroke: none; }
+.kn-checkbox { fill: var(--background); stroke: var(--border-hover); }
+.cm-practitioner { transform: translate(89px, 245px); }
+.cm-peer { transform: translate(535px, 112px); }
+.cm-practitioner .plat-person-body { fill: var(--accent); }
+.cm-question { transform: translate(170px, 25px) scale(1); }
+.cm-action { transform: translate(440px, 204px) scale(1); }
+.cm-feedback { transform: translate(20px, 105px) scale(1); }

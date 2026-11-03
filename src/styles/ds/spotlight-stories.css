@@ -1,0 +1,71 @@
+@import '../../components/spotlight-stories/qnoto.css';
+@import '../../components/spotlight-stories/blockhoops.css';
+@import '../../components/spotlight-stories/pangu.css';
+
+/* Narrative pilots share a frame; the individual scenes own their composition. */
+.product-spotlight-grid .chronobee-spotlight:has(.spotlight-story) {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.product-spotlight-visual.product-spotlight-visual--story {
+  min-height: 0;
+  padding: 0;
+}
+
+.product-spotlight-visual--story > .spotlight-story {
+  width: auto;
+  height: auto;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+}
+
+.spotlight-story {
+  position: absolute;
+  inset: var(--space-2);
+  isolation: isolate;
+  color: var(--text);
+  text-align: left;
+}
+
+.story-stage {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+}
+
+.story-stage > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.story-captions {
+  display: grid;
+  align-items: center;
+  min-height: 3.5rem;
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--border-w) solid var(--border);
+}
+
+.story-caption {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: var(--fs-detail-s);
+  line-height: var(--lh-normal);
+  text-wrap: balance;
+}
+
+.story-caption:last-child { opacity: 1; }
+
+@media (max-width: 575.98px) {
+  .product-spotlight-grid .chronobee-spotlight:has(.spotlight-story) {
+    padding: var(--space-4);
+    gap: var(--space-4);
+  }
+}

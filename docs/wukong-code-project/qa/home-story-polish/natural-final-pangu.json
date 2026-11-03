@@ -1,0 +1,504 @@
+{
+  "id": "pangu",
+  "tracks": 23,
+  "durations": [
+    12000
+  ],
+  "sameInstances": true,
+  "samples": [
+    {
+      "elapsed": 6,
+      "time": 83,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 256,
+      "time": 333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "01把零散材料读成线索"
+      ]
+    },
+    {
+      "elapsed": 506,
+      "time": 583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "01把零散材料读成线索"
+      ]
+    },
+    {
+      "elapsed": 756,
+      "time": 833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "01把零散材料读成线索"
+      ]
+    },
+    {
+      "elapsed": 1004,
+      "time": 1075,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "01把零散材料读成线索"
+      ]
+    },
+    {
+      "elapsed": 1255,
+      "time": 1333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "01把零散材料读成线索"
+      ]
+    },
+    {
+      "elapsed": 1506,
+      "time": 1583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "01把零散材料读成线索"
+      ]
+    },
+    {
+      "elapsed": 1756,
+      "time": 1833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "01把零散材料读成线索"
+      ]
+    },
+    {
+      "elapsed": 2006,
+      "time": 2083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "01把零散材料读成线索"
+      ]
+    },
+    {
+      "elapsed": 2256,
+      "time": 2333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "01把零散材料读成线索"
+      ]
+    },
+    {
+      "elapsed": 2506,
+      "time": 2583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "01把零散材料读成线索"
+      ]
+    },
+    {
+      "elapsed": 2755,
+      "time": 2832,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "01把零散材料读成线索"
+      ]
+    },
+    {
+      "elapsed": 3006,
+      "time": 3083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 3256,
+      "time": 3333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "02提炼规则，也保留边界"
+      ]
+    },
+    {
+      "elapsed": 3506,
+      "time": 3583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "02提炼规则，也保留边界"
+      ]
+    },
+    {
+      "elapsed": 3756,
+      "time": 3833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "02提炼规则，也保留边界"
+      ]
+    },
+    {
+      "elapsed": 4005,
+      "time": 4083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "02提炼规则，也保留边界"
+      ]
+    },
+    {
+      "elapsed": 4256,
+      "time": 4333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "02提炼规则，也保留边界"
+      ]
+    },
+    {
+      "elapsed": 4506,
+      "time": 4583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 4755,
+      "time": 4833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 5006,
+      "time": 5083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "03新问题来了，原路受阻"
+      ]
+    },
+    {
+      "elapsed": 5256,
+      "time": 5333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "03新问题来了，原路受阻"
+      ]
+    },
+    {
+      "elapsed": 5506,
+      "time": 5583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "03新问题来了，原路受阻"
+      ]
+    },
+    {
+      "elapsed": 5756,
+      "time": 5833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "03新问题来了，原路受阻"
+      ]
+    },
+    {
+      "elapsed": 6006,
+      "time": 6083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "03新问题来了，原路受阻"
+      ]
+    },
+    {
+      "elapsed": 6256,
+      "time": 6333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "03新问题来了，原路受阻"
+      ]
+    },
+    {
+      "elapsed": 6505,
+      "time": 6583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 6755,
+      "time": 6833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 7006,
+      "time": 7083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 7256,
+      "time": 7333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 7505,
+      "time": 7583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 7756,
+      "time": 7833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 8006,
+      "time": 8083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 8256,
+      "time": 8333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 8506,
+      "time": 8583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 8756,
+      "time": 8833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 9006,
+      "time": 9083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 9256,
+      "time": 9333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 9505,
+      "time": 9583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 9756,
+      "time": 9833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 10006,
+      "time": 10083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 10256,
+      "time": 10333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 10505,
+      "time": 10582,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 10755,
+      "time": 10833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 11006,
+      "time": 11083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 11257,
+      "time": 11333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 11505,
+      "time": 11583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "04换一条路，目标仍在"
+      ]
+    },
+    {
+      "elapsed": 11756,
+      "time": 11833,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 12006,
+      "time": 12083,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": []
+    },
+    {
+      "elapsed": 12256,
+      "time": 12333,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "01把零散材料读成线索"
+      ]
+    },
+    {
+      "elapsed": 12508,
+      "time": 12583,
+      "spread": 0,
+      "running": true,
+      "environment": 1,
+      "caption": [
+        "01把零散材料读成线索"
+      ]
+    }
+  ]
+}

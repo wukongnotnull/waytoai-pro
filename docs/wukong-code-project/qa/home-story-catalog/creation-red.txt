@@ -1,0 +1,195 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+ ❯ src/components/spotlight-stories/creation.test.js (14 tests | 14 failed) 9ms
+     × registers three distinct creation stories and complete matching three-language copy 6ms
+     × zh-CN motion-prompt: preserves the one-image, four-act and closed timeline contract 0ms
+     × zh-CN spider-turret: preserves the one-image, four-act and closed timeline contract 0ms
+     × zh-CN image-inspirer: preserves the one-image, four-act and closed timeline contract 0ms
+     × zh-TW motion-prompt: preserves the one-image, four-act and closed timeline contract 0ms
+     × zh-TW spider-turret: preserves the one-image, four-act and closed timeline contract 0ms
+     × zh-TW image-inspirer: preserves the one-image, four-act and closed timeline contract 0ms
+     × en motion-prompt: preserves the one-image, four-act and closed timeline contract 0ms
+     × en spider-turret: preserves the one-image, four-act and closed timeline contract 0ms
+     × en image-inspirer: preserves the one-image, four-act and closed timeline contract 0ms
+     × Motion Prompt selects the same motion sample before copying, then reuses its orbit on the new canvas 0ms
+     × Spider Turret moves four joints, follows a target, and explodes the same robot before reassembly 0ms
+     × Image Inspirer changes the style of a selected city, keeping the subject through prompt and original result 0ms
+     × escapes all copy and uses authored geometry without a separate animation runtime or remote assets 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/spotlight-stories/creation.test.js > creation story catalog > registers three distinct creation stories and complete matching three-language copy
+AssertionError: expected [] to deeply equal [ 'features', 'prompt-board', …(1) ]
+
+- Expected
++ Received
+
+- [
+-   "features",
+-   "prompt-board",
+-   "spider-turret",
+- ]
++ []
+
+ ❯ src/components/spotlight-stories/creation.test.js:34:51
+     32| describe('creation story catalog', () => {
+     33|   it('registers three distinct creation stories and complete matching …
+     34|     expect(Object.keys(creationRenderers).sort()).toEqual(Object.keys(…
+       |                                                   ^
+     35|     expect(Object.keys(creationTimelines).sort()).toEqual(Object.value…
+     36|     for (const visual of Object.keys(mappings)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  src/components/spotlight-stories/creation.test.js > creation story catalog > zh-CN motion-prompt: preserves the one-image, four-act and closed timeline contract
+ FAIL  src/components/spotlight-stories/creation.test.js > creation story catalog > zh-TW motion-prompt: preserves the one-image, four-act and closed timeline contract
+ FAIL  src/components/spotlight-stories/creation.test.js > creation story catalog > en motion-prompt: preserves the one-image, four-act and closed timeline contract
+AssertionError: features has a real scene renderer: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ documentFor src/components/spotlight-stories/creation.test.js:13:55
+     11| const documentFor = (visual, copy = cn[visual]) => {
+     12|   const html = creationRenderers[visual]?.(copy)
+     13|   expect(html, `${visual} has a real scene renderer`).toBeTruthy()
+       |                                                       ^
+     14|   return new JSDOM(html).window.document
+     15| }
+ ❯ src/components/spotlight-stories/creation.test.js:46:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  src/components/spotlight-stories/creation.test.js > creation story catalog > zh-CN spider-turret: preserves the one-image, four-act and closed timeline contract
+ FAIL  src/components/spotlight-stories/creation.test.js > creation story catalog > zh-TW spider-turret: preserves the one-image, four-act and closed timeline contract
+ FAIL  src/components/spotlight-stories/creation.test.js > creation story catalog > en spider-turret: preserves the one-image, four-act and closed timeline contract
+AssertionError: spider-turret has a real scene renderer: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ documentFor src/components/spotlight-stories/creation.test.js:13:55
+     11| const documentFor = (visual, copy = cn[visual]) => {
+     12|   const html = creationRenderers[visual]?.(copy)
+     13|   expect(html, `${visual} has a real scene renderer`).toBeTruthy()
+       |                                                       ^
+     14|   return new JSDOM(html).window.document
+     15| }
+ ❯ src/components/spotlight-stories/creation.test.js:46:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  src/components/spotlight-stories/creation.test.js > creation story catalog > zh-CN image-inspirer: preserves the one-image, four-act and closed timeline contract
+ FAIL  src/components/spotlight-stories/creation.test.js > creation story catalog > zh-TW image-inspirer: preserves the one-image, four-act and closed timeline contract
+ FAIL  src/components/spotlight-stories/creation.test.js > creation story catalog > en image-inspirer: preserves the one-image, four-act and closed timeline contract
+AssertionError: prompt-board has a real scene renderer: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ documentFor src/components/spotlight-stories/creation.test.js:13:55
+     11| const documentFor = (visual, copy = cn[visual]) => {
+     12|   const html = creationRenderers[visual]?.(copy)
+     13|   expect(html, `${visual} has a real scene renderer`).toBeTruthy()
+       |                                                       ^
+     14|   return new JSDOM(html).window.document
+     15| }
+ ❯ src/components/spotlight-stories/creation.test.js:46:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  src/components/spotlight-stories/creation.test.js > creation story catalog > Motion Prompt selects the same motion sample before copying, then reuses its orbit on the new canvas
+AssertionError: features has a real scene renderer: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ documentFor src/components/spotlight-stories/creation.test.js:13:55
+     11| const documentFor = (visual, copy = cn[visual]) => {
+     12|   const html = creationRenderers[visual]?.(copy)
+     13|   expect(html, `${visual} has a real scene renderer`).toBeTruthy()
+       |                                                       ^
+     14|   return new JSDOM(html).window.document
+     15| }
+ ❯ src/components/spotlight-stories/creation.test.js:77:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  src/components/spotlight-stories/creation.test.js > creation story catalog > Spider Turret moves four joints, follows a target, and explodes the same robot before reassembly
+AssertionError: spider-turret has a real scene renderer: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ documentFor src/components/spotlight-stories/creation.test.js:13:55
+     11| const documentFor = (visual, copy = cn[visual]) => {
+     12|   const html = creationRenderers[visual]?.(copy)
+     13|   expect(html, `${visual} has a real scene renderer`).toBeTruthy()
+       |                                                       ^
+     14|   return new JSDOM(html).window.document
+     15| }
+ ❯ src/components/spotlight-stories/creation.test.js:88:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  src/components/spotlight-stories/creation.test.js > creation story catalog > Image Inspirer changes the style of a selected city, keeping the subject through prompt and original result
+AssertionError: prompt-board has a real scene renderer: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ documentFor src/components/spotlight-stories/creation.test.js:13:55
+     11| const documentFor = (visual, copy = cn[visual]) => {
+     12|   const html = creationRenderers[visual]?.(copy)
+     13|   expect(html, `${visual} has a real scene renderer`).toBeTruthy()
+       |                                                       ^
+     14|   return new JSDOM(html).window.document
+     15| }
+ ❯ src/components/spotlight-stories/creation.test.js:107:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  src/components/spotlight-stories/creation.test.js > creation story catalog > escapes all copy and uses authored geometry without a separate animation runtime or remote assets
+AssertionError: features has a real scene renderer: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ documentFor src/components/spotlight-stories/creation.test.js:13:55
+     11| const documentFor = (visual, copy = cn[visual]) => {
+     12|   const html = creationRenderers[visual]?.(copy)
+     13|   expect(html, `${visual} has a real scene renderer`).toBeTruthy()
+       |                                                       ^
+     14|   return new JSDOM(html).window.document
+     15| }
+ ❯ src/components/spotlight-stories/creation.test.js:122:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  14 failed (14)
+   Start at  19:46:32
+   Duration  513ms (transform 27ms, setup 0ms, import 342ms, tests 9ms, environment 0ms)

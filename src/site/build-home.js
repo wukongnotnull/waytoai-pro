@@ -121,13 +121,14 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
               .map((spotlight) =>
                 renderProductSpotlight({
                   ...spotlight,
+                  story: home.products.stories[spotlight.visual],
                   href: localePath(locale, spotlight.path),
                   trackEvent: homeSpotlightTrackEvent(spotlight.path),
                 })
               )
               .join('\n')}
                 ${home.products.items
-                  .map((product) => renderProductCard({ ...product, trackEvent: homeProductCardTrackEvent(product) }))
+                  .map((product) => renderProductCard({ ...product, trackEvent: homeProductCardTrackEvent(product) }, home.products.stories))
                   .join('\n')}
             </div>
         </div>`

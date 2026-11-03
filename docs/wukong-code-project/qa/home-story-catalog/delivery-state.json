@@ -1,0 +1,25 @@
+{
+  "button": "false",
+  "htmlStyle": null,
+  "motionTracks": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running",
+    "running",
+    "running",
+    "running",
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+  ],
+  "reduced": false,
+  "stories": 13,
+  "viewport": [
+    1440,
+    1000
+  ]
+}

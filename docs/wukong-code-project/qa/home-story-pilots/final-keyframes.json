@@ -1,0 +1,56 @@
+[
+  {
+    "id": "qnoto",
+    "time": 7300,
+    "tracks": 28,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "停笔即存，本机Markdown"
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 545,
+      "height": 437
+    }
+  },
+  {
+    "id": "blockhoops",
+    "time": 9100,
+    "tracks": 28,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "配合，为出手创造空间"
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 545,
+      "height": 593
+    }
+  },
+  {
+    "id": "pangu",
+    "time": 10800,
+    "tracks": 19,
+    "durations": [
+      12000
+    ],
+    "captions": [
+      "04换一条路，目标仍在"
+    ],
+    "pageOverflow": false,
+    "cardOverflow": false,
+    "frameOverflow": false,
+    "rect": {
+      "width": 545,
+      "height": 458
+    }
+  }
+]

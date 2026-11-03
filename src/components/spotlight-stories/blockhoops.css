@@ -1,0 +1,94 @@
+.story-blockhoops {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(4px, 1cqi, 8px);
+  min-width: 0;
+  min-height: 0;
+  color: var(--text);
+}
+
+.bh-sidebar { display: grid; align-content: center; gap: clamp(4px, 1.5cqi, 8px); min-width: 0; min-height: 0; }
+.bh-header { display: grid; gap: 2px; min-width: 0; line-height: 1.1; }
+.bh-mode, .bh-sample { font-size: clamp(9px, 1.8cqi, 11px); }
+.bh-mode, .bh-sample, .bh-ai { color: var(--text-muted); }
+.bh-scoreboard { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2px; margin-top: 2px; font-family: var(--font-mono); }
+.bh-scoreboard strong { grid-area: 2 / 1 / 3 / -1; justify-self: center; padding: 1px 6px; border: var(--border-w) solid var(--border-hover); border-radius: var(--radius-sm); font-size: clamp(11px, 2.1cqi, 13px); letter-spacing: .08em; }
+.bh-team { display: flex; align-items: center; gap: 3px; font-size: clamp(9px, 1.8cqi, 10px); font-weight: var(--fw-semibold); letter-spacing: .02em; }
+.bh-team-tides { justify-content: flex-end; }
+.bh-team i { display: block; flex: 0 0 4px; height: 4px; background: var(--text); }
+.bh-team-sparks i { background: var(--accent); }
+.story-blockhoops .bh-stage { width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.story-blockhoops .bh-stage > svg { display: block; width: 100%; height: 100%; overflow: visible; stroke-linejoin: round; stroke-linecap: round; }
+.bh-camera { transform-box: view-box; transform-origin: 52% 54%; }
+.bh-street { fill: var(--background); stroke: var(--border-hover); stroke-dasharray: 3 5; }
+.bh-building { stroke: var(--text-muted); stroke-width: 1; }
+.bh-city-face { fill: var(--surface); }
+.bh-city-side { fill: var(--border-hover); }
+.bh-city-roof { fill: var(--background); }
+.bh-city-windows { stroke: var(--border-hover); stroke-width: 2; }
+.bh-city-detail, .bh-tree { stroke: var(--text-muted); stroke-width: 2; }
+.bh-canopy { fill: var(--border-hover); stroke: var(--text-muted); }
+.bh-stands { stroke: var(--text-muted); stroke-width: 1.3; }
+.bh-stand-top { fill: var(--background); }
+.bh-stand-front { fill: var(--border-hover); }
+.bh-spectator { fill: var(--accent); }
+.bh-spectator-head { fill: var(--surface); }
+.bh-platform-top { fill: var(--surface); stroke: var(--text); stroke-width: 1.7; }
+.bh-platform-front { fill: var(--border-hover); stroke: var(--text); stroke-width: 1.7; }
+.bh-platform-side { fill: var(--background); stroke: var(--text); stroke-width: 1.7; }
+.bh-court-fill { fill: var(--background); }
+.bh-court-lines { stroke: var(--text-muted); stroke-width: 1.25; }
+.bh-key-fill { fill: var(--border); }
+.bh-hoop { stroke: var(--text); stroke-width: 1.5; }
+.bh-support { stroke-width: 3.5; }
+.bh-backboard { fill: var(--surface); }
+.bh-board-mark { stroke: var(--text-muted); }
+.bh-rim { fill: var(--background); stroke: var(--accent); stroke-width: 2.7; }
+.bh-net { stroke: var(--text-muted); stroke-width: 1; }
+.bh-hoop-foot { fill: var(--text); }
+.bh-player { transform: translate(var(--bh-player-x), var(--bh-player-y)); stroke: var(--text); stroke-width: 1.1; }
+.bh-player-base { fill: var(--surface); stroke: var(--text-muted); stroke-width: 1; }
+.bh-player-sparks .bh-player-base { stroke: var(--accent); }
+.bh-legs, .bh-shoes { fill: var(--text); }
+.bh-jersey { fill: var(--text); }
+.bh-jersey-side { fill: var(--text-muted); }
+.bh-player-sparks .bh-jersey { fill: var(--accent); }
+.bh-player-sparks .bh-jersey-side { fill: var(--accent-strong); }
+.bh-arm { stroke: var(--text); stroke-width: 3.5; }
+.bh-hand { fill: var(--text); }
+.bh-head-front { fill: var(--surface); }
+.bh-head-side { fill: var(--border-hover); }
+.bh-hair { fill: var(--text); }
+.bh-number { fill: var(--background); stroke: none; font-size: 7px; font-family: var(--font-mono); font-weight: var(--fw-bold); }
+.bh-shooting-arm { transform-box: view-box; transform-origin: 8px -26px; transform: rotate(-100deg); }
+.bh-receiving-arm { transform-box: view-box; transform-origin: 8px -26px; }
+.bh-pass-trail { opacity: .32; stroke: var(--accent-strong); stroke-width: 2; stroke-dasharray: 4 6; }
+.bh-blocked-lane { opacity: 0; stroke: var(--text); stroke-width: 2; }
+.bh-open-shot { stroke: var(--accent); stroke-width: 2; }
+.bh-owner-cue { opacity: 0; stroke: var(--accent); stroke-width: 1.8; }
+.bh-ball { fill: var(--accent); stroke: var(--text); stroke-width: 1; transform: translate(485px, 149px); }
+.bh-ball path { fill: none; stroke-width: .8; }
+.bh-shot-trail { stroke: var(--accent-strong); stroke-width: 2; stroke-dasharray: 4 5; }
+.bh-court-sign { fill: var(--surface); stroke: var(--text-muted); stroke-width: 1; }
+.bh-court-sign text { fill: var(--text-muted); stroke: none; font-family: var(--font-mono); font-size: 16px; }
+.bh-ground-ticks { stroke: var(--border-hover); stroke-width: 1.5; }
+.bh-controls { /* Full-width percentage tracks have empty overflow beyond their visible handle and pointer. */ contain: paint; min-width: 0; padding: clamp(4px, 1.5cqi, 8px); border: var(--border-w) solid var(--border-hover); border-radius: var(--radius-sm); background: var(--surface); }
+.bh-control-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px; align-items: center; line-height: 1.1; }
+.bh-control-heading strong { font-size: clamp(10px, 2cqi, 12px); font-weight: var(--fw-semibold); white-space: nowrap; }
+.bh-ai { display: inline-flex; align-items: center; gap: 2px; font-size: clamp(8px, 1.6cqi, 10px); white-space: nowrap; }
+.bh-ai i { flex: 0 0 3px; height: 3px; border-radius: var(--radius-round); background: var(--accent); }
+.bh-slider { position: relative; height: 2px; margin: 8px 3px 7px; background: var(--border-hover); }
+.bh-slider-fill { display: block; width: 100%; height: 100%; background: var(--accent); transform-origin: left center; transform: scaleX(.78); }
+.bh-slider-knob { position: absolute; inset: 0; transform: translateX(78%); }
+.bh-slider-knob i { position: absolute; width: 8px; height: 8px; top: -3px; left: -4px; border: var(--border-w) solid var(--text); border-radius: var(--radius-round); background: var(--surface); }
+.bh-pointer { position: absolute; inset: 0; opacity: 0; transform: translate(78%, -6px); }
+.bh-pointer svg { width: 12px; height: 14px; fill: var(--text); stroke: var(--surface); stroke-width: 1.5; }
+.bh-control-scale { display: grid; gap: 1px; font-size: clamp(9px, 1.8cqi, 10px); line-height: 1.05; color: var(--text-muted); }
+.bh-control-scale > span:last-child { text-align: right; }
+.bh-value { font-family: var(--font-mono); }
+[data-story-part="value-before"] { opacity: .45; }
+[data-story-part="value-after"] { color: var(--text); }
+.story-blockhoops .bh-captions { display: grid; grid-column: 1 / -1; min-height: 0; margin: 0; padding-top: 6px; text-align: left; align-items: start; }
+.story-blockhoops .bh-caption { grid-area: 1 / 1; opacity: 0; font-size: clamp(13px, 2.5cqi, 14px); line-height: 1.25; overflow-wrap: anywhere; }
+.story-blockhoops .bh-caption-result { opacity: 1; }
