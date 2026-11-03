@@ -87,3 +87,11 @@ performance工作区8源摘要与报告全一致；11归属文件已独立spec89
 首轮720完整日常矩阵716绿/4个seat-map normal失败（en/TW两尺寸）；首轮原生复制停于57/450同项。实际图和命中测试证明进入标签移动时嵌套滚动把iframe顶移至-129px，移除标签y36px落入sticky工具栏25–76px，500ms普通click有时未完成自动恢复。新700ms真实chip/opaqueiframe/stickybar fixture先21绿1红，再在共享checkKokonut中等实际可读并恢复存在的hostiframe后普通click；不force、不增500ms点击超时、不降98%可见阈值，不改产品源码。补无host独立工程路径回归，避免将画廊外工程误当嵌套iframe。正常三语两尺寸座位图6/6定向EXIT0。该问题与旧D004真实描边缺失不同，保留两类根因边界。
 
 当前另外真实通过：本地生命周期40+独立nullCanvas触屏、旧Magic/Primitives20+3降级+触屏、旧减少动态36、页脚6、HTTP当前产物186字节校验、单独标记6秒延迟复制6组。截图和首轮失败均保留在.audit/run-20261103-manual；720/450最终重跑及新版CI/部署仍待完成，PR仍为草稿。
+
+## 第二轮CI实际产品失败，继续停发（2026-11-03 13:40 +08）
+
+Head5116d45：本地最终1380Vitest/142文件+97Node、720/720（278176ms/2worker18context）、原生复制450+旧12（686221ms/单路）均EXIT0。CI41583885364两Node job相同测试与46页2147安全产物通过，Node22 i18n、基线30、旧reduce36通过；daily完整720unique实际707绿13红（405599ms/31context），后续slow-copy与Deploy跳过，整体FAILURE。不把本地覆盖率冒充CI/生产通过。
+
+9项location-picker失败均390宽三语×三模式：固定针实际中心Y150，但真实祖先clip.bottom146.5，288px地图被短stage裁掉，不归因为CPU。4项ai-branches是cn/en两尺寸toggle：旧SVG轨道dasharray停在0.891–0.987而新增轨道为1，属于中途减少动态未静态完成。原错误、13张失败图、788件CI证据及每step结果位于.audit/run-20261103-manual/pr87-ci-41583885364-*。
+
+按同轮spec修订默认通过继续TDD修复两类原症状。PR87保持draft，未合并/部署，正式新增计数仍待生产确认。下次CI必须使用修复的新输入，不重新运行未修改的失败制品碰运气。
