@@ -32,3 +32,13 @@ Spec：[本轮设计](../specs/2026-11-03-1816-motion-optimized-round-design.md)
 本地完整浏览器验收与独立环境PR CI可以在同一冻结提交上并行；合并前两者全部成功，任何新失败立即停止合并/部署并重验失效范围。CI或生产结果未明确前不标完成。本文件记录入PR时已核实的事实；实时及最终本地/CI/生产完整矩阵、重试、提交/部署和完整墙钟由[issue68](https://github.com/wukongnotnull/waytoai-pro/issues/68)本轮后续验收评论与持久本轮证据同步，不因更新文档单独重复发布。
 
 持久交付记录根：`/Users/wukong/.codex/automations/motion-prompt/run-20261103-optimized/`；工作树`.audit`原始证据在清理前须完整迁移并逐文件校验，旧失败不能删除或覆写。
+
+## 原生动画时间轴缺陷及最后复验
+
+110f976修复冻结后本机1559+97、1080daily、120图、95参考/11独立build和473fresh repro曾成功；PR CI41635737760的Node20/22各Emoji3+loading1失败，未构建/部署。调查证实clock与原生timeline不同步：真实0/400ms装载对照，旧150ms菜单退出ready已182.1/548.9ms，0中间paint。不能归为单纯fixture噪声或降低中间态断言。
+
+权威preview-clock新增有限时间转换，frame仅装有该clock时映射Animation.startTime；standalone/null/无timeline保持原值，timing/pause不变。新增clock/frame单测真实RED2/旧4PASS，最小实现后连loading14合计20/20GREEN。正式严格Emoji5实际5/5GREEN，真实0/400ms装载及正常/暂停400ms后resume四对照均原150ms、8帧可视渐隐、最终DOM0；证据`.audit/native-timeline-final-preflight`。夹具补真实父页媒体广播且只接受真实running及0<opacity<1，不伪造Animation或媒体值，不提高超时。
+
+停止旧110f输入后续检查：live保留548外部+10旧项部分，主动停止exit1；lifecycle已开始60+1自然通过但仅历史，extra/reduced未执行，取消guard的exit1非产品失败。所有失败和诊断误断言保留。共享修复后重跑预览全部失效门禁，旧报告不顶替。独立工程95导出未引入iframeclock/frame，能否复用由完整导出/输入/环境SHA证明，不能只根据HEAD猜。
+
+生成顺序也造成一次可避免的84.404秒全test重复：组件生成已更新clock但Lucian200缓存URL尚未由其原始生成器更新；另误把归档测试保留`.test.js`扩展，触发额外不可执行suite。后者证据字节未变仅改`.txt`归档名；以clean lockedLucian 804 rawGit内容证明运行原`--runtime-only`再生成200文档，先跑缓存/clock/严格native定向检查，再冻结最终全量。此错误纳入重复与整轮时序，不归环境。

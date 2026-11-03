@@ -46,3 +46,16 @@ it.each(['play','startTime'])('keeps later native %s starts paused, including Mo
  expect(animation.playState).toBe('running')
  dom.window.close()
 })
+
+it('maps numeric starts through the installed preview clock and preserves standalone native starts',()=>{
+ const dom=new JSDOM('<html><body></body></html>',{runScripts:'outside-only',url:'https://example.invalid/?interactive=1'}),w=dom.window
+ w.matchMedia=()=>({matches:false,addEventListener(){}});w.document.getAnimations=()=>[]
+ w.Animation=class{get startTime(){return this._start}set startTime(value){this._start=value}play(){}}
+ w.eval(readFileSync('scripts/motion-components/frame.js','utf8'))
+ try{
+  const animation=new w.Animation();animation.startTime=123;expect(animation.startTime).toBe(123)
+  w.MP_PREVIEW_CLOCK={toNativeTime:value=>Number.isFinite(value)?value+500:value}
+  animation.startTime=123;expect(animation.startTime).toBe(623)
+  animation.startTime=null;expect(animation.startTime).toBe(null)
+ }finally{dom.window.close()}
+})

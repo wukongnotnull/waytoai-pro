@@ -40,13 +40,25 @@ describe('gallery loading feedback', () => {
     scriptByPath(d, '/motion-prompt/assets/site.js').dispatchEvent(new w.Event('error'))
     expect(record.fail).not.toHaveBeenCalled()
   })
-  function runDirectory(w, skipped) {
+  function runDirectory(w, skipped, representativeRows = false) {
     w.matchMedia = () => ({ matches: false, addEventListener() {} })
     w.requestAnimationFrame = () => 0
     w.cancelAnimationFrame = () => {}
     w.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, { get: () => () => {} })
     w.fetch = async () => ({ ok: false, status: 503 })
     for (const name of ['runtime', 'catalog', 'lucian-catalog', 'components-catalog', 'adapter', 'chronology', 'sorting', 'popularity', 'sort-menu', 'taxonomy-data', 'taxonomy', 'lucian', 'playback', 'site']) {
+      // Failure recovery depends on real scripts and remaining pack types, not
+      // rendering hundreds of duplicate rows in jsdom. Full-catalog rendering
+      // remains covered by the reading/taxonomy contracts and browser matrix.
+      if (name === 'site' && representativeRows) {
+        const firstByPack = new Set(), lastByPack = new Map()
+        for (const entry of w.MP_CATALOG.elements) lastByPack.set(entry.pack, entry)
+        w.MP_CATALOG.elements = w.MP_CATALOG.elements.filter(entry => {
+          const first = !firstByPack.has(entry.pack)
+          firstByPack.add(entry.pack)
+          return first || lastByPack.get(entry.pack) === entry
+        })
+      }
       if (name !== skipped) w.eval(read(`assets/${name}.js`))
     }
   }
@@ -55,8 +67,9 @@ describe('gallery loading feedback', () => {
     w.eval(d.querySelector('script[data-mp-loading]').textContent)
     const host = d.querySelector('#mp-grid-loading'), record = records.get(host)
     scriptByPath(d, `/motion-prompt/assets/${skipped}.js`).dispatchEvent(new w.Event('error'))
-    runDirectory(w, skipped)
-    expect(d.querySelectorAll('.tile').length).toBeGreaterThan(0)
+    runDirectory(w, skipped, true)
+    expect(d.querySelectorAll('.tile')).toHaveLength(w.MP_CATALOG.elements.length)
+    expect(new Set(w.MP_CATALOG.elements.map(entry => entry.pack)).size).toBeGreaterThan(1)
     expect(record.fail).toHaveBeenCalled()
     expect(record.ready).not.toHaveBeenCalled()
     expect(host.hidden).toBe(false)

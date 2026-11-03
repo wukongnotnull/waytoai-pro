@@ -18,8 +18,8 @@ beforeAll(async()=>{
   if(url.pathname==='/clock.js'||url.pathname==='/frame.js'){res.setHeader('Content-Type','text/javascript');res.end(readFileSync(url.pathname==='/clock.js'?'public/motion-prompt/lucian/clock.js':'scripts/motion-components/frame.js'));return}
   if(url.pathname==='/preview.css'){res.setHeader('Content-Type','text/css');const extra='scripts/motion-components/smoothui-emoji.css';res.end(readFileSync('public/motion-prompt/components/preview.css','utf8')+'\n'+readFileSync('scripts/motion-components/smoothui.css','utf8')+(existsSync(extra)?'\n'+readFileSync(extra,'utf8'):''));return}
   res.setHeader('Content-Type','text/html; charset=utf-8')
-  if(url.pathname==='/preview'){res.end('<!doctype html><html><head><script src="/clock.js"></script><link rel="stylesheet" href="/preview.css"></head><body data-sample="emoji-reaction"><div id="root"></div><script>window.__emojiKeys=[];document.addEventListener("keydown",e=>window.__emojiKeys.push({key:e.key,trusted:e.isTrusted,timeStamp:e.timeStamp,clock:performance.now()}));<\/script><script src="/bundle.js"></script>'+(url.searchParams.get('late')==='1'?'':'<script src="/frame.js"></script>')+'</body></html>');return}
-  res.end('<!doctype html><style>iframe{width:'+Number(url.searchParams.get('width'))+'px;height:'+Number(url.searchParams.get('height'))+'px;border:0}</style><script>window.__emojiReady=false;addEventListener("message",event=>{if(event.data?.type==="mp-preview-status"&&event.data.status==="ready")window.__emojiReady=true});<\/script><iframe sandbox="allow-scripts" src="/preview?interactive=1&late='+(url.searchParams.get('late')||'0')+'"></iframe>')
+  if(url.pathname==='/preview'){res.end('<!doctype html><html><head><script>window.__emojiNativeRAF=requestAnimationFrame.bind(window);<\/script><script src="/clock.js"></script><link rel="stylesheet" href="/preview.css"></head><body data-sample="emoji-reaction"><div id="root"></div><script>window.__emojiKeys=[];document.addEventListener("keydown",e=>window.__emojiKeys.push({key:e.key,trusted:e.isTrusted,timeStamp:e.timeStamp,clock:performance.now()}));<\/script><script src="/bundle.js"></script>'+(url.searchParams.get('late')==='1'?'':'<script src="/frame.js"></script>')+'</body></html>');return}
+  res.end('<!doctype html><style>iframe{width:'+Number(url.searchParams.get('width'))+'px;height:'+Number(url.searchParams.get('height'))+'px;border:0}</style><script>window.__emojiReady=false;const nativeReduce=matchMedia("(prefers-reduced-motion: reduce)");window.__emojiMedia=[];nativeReduce.addEventListener("change",event=>{window.__emojiMedia.push({matches:event.matches,trusted:event.isTrusted});document.querySelector("iframe").contentWindow.postMessage({type:"mp-lucian-play",playing:!nativeReduce.matches,reducedMotion:nativeReduce.matches},"*")});addEventListener("message",event=>{if(event.data?.type==="mp-preview-status"&&event.data.status==="ready")window.__emojiReady=true});<\/script><iframe sandbox="allow-scripts" src="/preview?interactive=1&late='+(url.searchParams.get('late')||'0')+'"></iframe>')
  })
  await new Promise(done=>server.listen(0,'127.0.0.1',done));fixtureBase='http://127.0.0.1:'+server.address().port;browser=await chromium.launch()
 })
@@ -74,12 +74,15 @@ async function observeNativeExit(f,pause){
   window.__emojiExit=null;const native=Element.prototype.animate
   Element.prototype.animate=function(keyframes,options){
    const animation=native.apply(this,arguments),frames=animation.effect?.getKeyframes(),last=frames?.at(-1)
-   if((this===menu||menu.contains(this))&&Number(last?.opacity)===0)animation.ready.then(()=>{
-    if(!window.__emojiExit&&document.querySelector('[aria-label="More reactions"]').getAttribute('aria-expanded')==='false'&&menu.isConnected&&animation.playState==='running'){
-     window.__emojiExit={connected:true,state:animation.playState,time:animation.currentTime,duration:animation.effect.getTiming().duration,exitOpacity:Number(last.opacity),role:animation.effect.target.getAttribute('role')}
-     if(pause)parent.postMessage({type:'emoji-real-exit',...window.__emojiExit},'*')
-    }
-   })
+   if(this===menu&&Number(last?.opacity)===0)animation.ready.then(()=>{
+    const sample=()=>{
+     const time=animation.currentTime,duration=animation.effect.getTiming().duration,opacity=+getComputedStyle(menu).opacity
+     if(!window.__emojiExit&&document.querySelector('[aria-label="More reactions"]').getAttribute('aria-expanded')==='false'&&menu.isConnected&&animation.playState==='running'&&time>=0&&time<duration&&opacity>0&&opacity<1){
+      window.__emojiExit={connected:true,state:animation.playState,time,duration,opacity,exitOpacity:Number(last.opacity),role:menu.getAttribute('role')}
+      if(pause)parent.postMessage({type:'emoji-real-exit',...window.__emojiExit},'*')
+     }else if(!window.__emojiExit&&menu.isConnected&&animation.playState==='running')window.__emojiNativeRAF(sample)
+    };window.__emojiNativeRAF(sample)
+   }).catch(()=>{})
    return animation
   }
  },pause)
@@ -98,7 +101,7 @@ it('finishes a genuinely started normal exit on native mid-exit reduce without r
  await observeNativeExit(f,true)
  await f.getByRole('menuitem',{name:'React with 👍',exact:true}).press('Escape')
  await page.waitForFunction(()=>window.__emojiPartial)
- const partial=await page.evaluate(()=>window.__emojiPartial);expect(partial).toMatchObject({connected:true,state:'running',exitOpacity:0});expect(partial.time).toBeGreaterThanOrEqual(0);expect(partial.duration).toBeGreaterThan(0)
+ const partial=await page.evaluate(()=>window.__emojiPartial);expect(partial).toMatchObject({connected:true,state:'running',exitOpacity:0});expect(partial.time).toBeGreaterThanOrEqual(0);expect(partial.duration).toBeGreaterThan(0);expect(partial.time).toBeLessThan(partial.duration);expect(partial.opacity).toBeGreaterThan(0);expect(partial.opacity).toBeLessThan(1)
  await f.locator('html.paused').waitFor();await page.emulateMedia({reducedMotion:'reduce'});await f.locator('html[data-static=true]').waitFor()
  await assertClosed(f,trigger,previous)
 })
@@ -125,5 +128,5 @@ it('preserves the normal animated exit and completes the real menu removal with 
  await expect.poll(()=>f.locator('[role=menu]').evaluate(el=>+getComputedStyle(el).opacity)).toBe(1)
  await observeNativeExit(f,false)
  await f.getByRole('menuitem',{name:'React with 👍',exact:true}).press('Escape');await assertClosed(f,trigger,previous)
- const exit=await f.locator('html').evaluate(()=>window.__emojiExit);expect(exit).toMatchObject({state:'running',exitOpacity:0});expect(exit.duration).toBeGreaterThan(0)
+ const exit=await f.locator('html').evaluate(()=>window.__emojiExit);expect(exit).toMatchObject({state:'running',exitOpacity:0});expect(exit.duration).toBeGreaterThan(0);expect(exit.time).toBeLessThan(exit.duration);expect(exit.opacity).toBeGreaterThan(0);expect(exit.opacity).toBeLessThan(1)
 })

@@ -27,6 +27,12 @@
   var now = performance.now.bind(performance), last = now(), time = 0, serial = 0;
   var tasks = new Map(), rafs = new Map(), paused = true, pending = false;
   Object.defineProperty(performance, 'now', { value: function () { return time; } });
+  // Bundled animation drivers timestamp starts with this freezeable clock.
+  // WAAPI still uses the document's native timeline, including load/pause gaps.
+  window.MP_PREVIEW_CLOCK = { toNativeTime: function (value) {
+    var timeline = document.timeline && document.timeline.currentTime;
+    return Number.isFinite(value) && Number.isFinite(timeline) ? value + timeline - time : value;
+  } };
   window.setTimeout = function (fn, delay) {
     var args = Array.prototype.slice.call(arguments, 2), id = ++serial;
     tasks.set(id, { fn: fn, args: args, due: time + Math.max(0, +delay || 0), interval: 0 }); return id;

@@ -326,3 +326,9 @@ PR79/main5c79ef5的CI/CD、smoke与127组件资产+9字体资产字节核对通�
 - Node22 CI总预算由15至20分钟，仅容纳720→1080扩大后的必验矩阵；单case等待、真实断言、步骤和Node20/部署预算不变。比较必须包含搜索、全部返工、等待、CI/CD、生产与清理的完整墙钟；上轮4h58m11s仅观察参考，不能拿局部矩阵宣称整轮收益。
 
 详细清单/最近旧ref差异与排除原因见[本轮spec](../../../docs/wukong-code-project/specs/2026-11-03-1816-motion-optimized-round-design.md)、[Smooth检索](../../../docs/wukong-code-project/plans/2026-11-03-1816-motion-source-discovery-smoothui.md)、[Animata检索](../../../docs/wukong-code-project/plans/2026-11-03-1816-motion-source-discovery-animata.md)及[实施/验证记录](../../../docs/wukong-code-project/plans/2026-11-03-1816-motion-optimized-round.md)。提交/CI/正式新增数/真实部署和完整墙钟以这些记录与[issue68](https://github.com/wukongnotnull/waytoai-pro/issues/68)最终验收为准，未验收不计成功。
+
+### 2026-11-03 原生动画时间轴校准（本轮仍待最终发布验收）
+
+共享预览时钟对外部Motion驱动提供`MP_PREVIEW_CLOCK.toNativeTime`，仅组件frame安装该clock时，将有限虚拟开始时间映射到原生document.timeline；独立参考组件不接入iframe时钟。修复真实加载/暂停偏移造成正常退出直接结束的问题，不更改原duration/easing或降低动态验收。clock/frame单测及真实0/400ms加载与暂停恢复已先RED→GREEN；严格5例必须捕获真实菜单中间paint。
+
+改动`scripts/data/preview-clock.js`后，先用锁定Lucian源码执行上文`--runtime-only`更新200预览的内容版本URL，再运行组件生成和缓存定向测试，随后才冻结跑全量。不能仅重建组件而让旧Lucian文档继续引用旧clock摘要。全部浏览器验收与普通CI/部署结果记录于本轮spec、实施记录和issue68；生成487/95不等于本轮正式20项已发布。
