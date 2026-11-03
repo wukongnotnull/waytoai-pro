@@ -10,7 +10,7 @@ Issue：https://github.com/wukongnotnull/waytoai-pro/issues/89
 
 - 覆盖全站真实等待点；正文、字体、已有有效 fallback 不用骨架隐藏。按钮复制等既有交互不转换为内容骨架。
 - 不新增来源筛选，不改变动效本身、预览参数、核心交互、参考工程和许可；不升级上游依赖；不放宽 sandbox/CSP。
-- 保留当前其他任务的未提交工作。实施位于 origin/main 的独立 codex/loading-skeleton 工作区；本次不包含推送、合并或部署。
+- 保留当前其他任务的未提交工作。实施位于 origin/main 的独立 codex/loading-skeleton 工作区。初次实施不包含发布；2026-11-03用户另行明确“发布该分支”，授权此分支推送、PR/CI、合并及既有生产部署流程。
 
 ## 文件与职责
 
@@ -31,3 +31,7 @@ Issue：https://github.com/wukongnotnull/waytoai-pro/issues/89
 5. 生产验证：运行 npm run build、node scripts/assert-i18n-dist.mjs、npm run check:artifact；记录退出码、数量和外部依赖故障。
 6. 浏览器：对构建站点延迟/阻断同源目录、包、iframe 与产品图；覆盖三语、1280/390、键盘重试、减少动态、详情切换、暂停与复制。保存日志/截图，逐项对照 spec。
 7. 交付：更新指南、验证报告和 issue/Project；本地提交本次文件。检查本地/远程分支合并状态、未提交工作、worktree 占用及证据，再清理能安全确定闲置且已合并的工作区；不推送、合并或部署。
+
+## 发布前暖缓存兼容修复（2026-11-03）
+
+用户已授权发布；线上无明确缓存控制的稳定JS URL已复现旧脚本复用，导致当前HTML生成467卡片后骨架仍等待。先补基线脚本暖缓存→当前HTML的真实浏览器失败回归，以及内容版本哈希/生成稳定性测试；最小实现为site.js、lucian.js、子帧clock.js和Lucian播放器frame.js使用内容SHA256版本query，保留路径与旧协议。通过两个锁定生成入口重建预览，不改参考代码和许可；调整资源拦截测试以匹配版本query，重跑全套、本地加载/交互矩阵及CI，再合并部署并验证线上。

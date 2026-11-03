@@ -4,6 +4,8 @@ import { JSDOM } from 'jsdom'
 import { renderMotionPromptBody } from './build-landing.js'
 const read = name => readFileSync(new URL('../../../public/motion-prompt/' + name, import.meta.url), 'utf8')
 const doms = []
+const scriptByPath = (document, path) => [...document.querySelectorAll('script[src]')]
+  .find(script => new URL(script.src, document.URL).pathname === path)
 afterEach(() => { for (const dom of doms.splice(0)) dom.window.close() })
 function page(locale = 'en') {
   const dom = new JSDOM(`<html lang="${locale}"><body>${renderMotionPromptBody(locale).html}</body></html>`, { url: 'https://waytoai.cn/motion-prompt/#motion--pop-in', runScripts: 'outside-only', pretendToBeVisual: true })
@@ -35,7 +37,7 @@ describe('gallery loading feedback', () => {
     w.MP_GALLERY_LOADING.ready()
     expect(host.hidden).toBe(true)
     expect(record.ready).toHaveBeenCalledOnce()
-    d.querySelector('script[src$="site.js"]').dispatchEvent(new w.Event('error'))
+    scriptByPath(d, '/motion-prompt/assets/site.js').dispatchEvent(new w.Event('error'))
     expect(record.fail).not.toHaveBeenCalled()
   })
   function runDirectory(w, skipped) {
@@ -52,7 +54,7 @@ describe('gallery loading feedback', () => {
     const { w, d, records } = page()
     w.eval(d.querySelector('script[data-mp-loading]').textContent)
     const host = d.querySelector('#mp-grid-loading'), record = records.get(host)
-    d.querySelector(`script[src$="/${skipped}.js"]`).dispatchEvent(new w.Event('error'))
+    scriptByPath(d, `/motion-prompt/assets/${skipped}.js`).dispatchEvent(new w.Event('error'))
     runDirectory(w, skipped)
     expect(d.querySelectorAll('.tile').length).toBeGreaterThan(0)
     expect(record.fail).toHaveBeenCalled()
@@ -64,7 +66,7 @@ describe('gallery loading feedback', () => {
     const { w, d, records } = page()
     w.eval(d.querySelector('script[data-mp-loading]').textContent)
     const host = d.querySelector('#mp-grid-loading'), record = records.get(host)
-    d.querySelector('script[src$="/lucian.js"]').dispatchEvent(new w.Event('error'))
+    scriptByPath(d, '/motion-prompt/assets/lucian.js').dispatchEvent(new w.Event('error'))
     runDirectory(w, 'lucian')
     expect(record.ready).not.toHaveBeenCalled()
     expect(record.fail).toHaveBeenCalled()

@@ -102,8 +102,11 @@ it('renders a source-specific sandbox iframe without changing the legacy Lucian 
   expect(host.querySelector('iframe').getAttribute('src')).toBe('/motion-prompt/lucian/previews/201.html')
   dom.window.close()
 })
+// Each locale visits every source detail plus two legacy details and copies full projects.
+// Keep this integration sweep bounded while allowing CI cold-start CPU and filesystem cost.
 it.each(['zh-CN','zh-TW','en'])('mixes all sources in categories, cleans legacy URLs and keeps details and copy actions in %s',async locale=>{
   const {dom,w}=load(locale,'?category=media&source=velora&pack=lucian'),d=w.document;let copied=''
+  try{
   w.matchMedia=()=>({matches:false,addEventListener(){}})
   w.requestAnimationFrame=()=>0;w.HTMLElement.prototype.scrollIntoView=()=>{}
   w.HTMLCanvasElement.prototype.getContext=()=>({})
@@ -149,10 +152,10 @@ it.each(['zh-CN','zh-TW','en'])('mixes all sources in categories, cleans legacy 
     d.querySelector('#d-copy-code').click();await new Promise(r=>setTimeout(r,0))
     expect(copied).toContain(e.source.upstreamRef);expect(copied).toContain('===== index.html =====')
   }
-  dom.window.close()
   expect(detailHashChanges).toBe(detailEntries.length)
   expect(detailPopstates).toBe(0)
-})
+  }finally{dom.window.close()}
+},20_000)
 it('ships local opaque-origin previews, self-contained fonts and the shader notices',()=>{
   const entries=JSON.parse(read('components/catalog.json'))
   for(const e of entries){

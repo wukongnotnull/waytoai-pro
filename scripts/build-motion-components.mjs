@@ -3,6 +3,7 @@ import { resolve, dirname, join, relative } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { build } from 'esbuild'
 import { samples,sourceNames } from './motion-components/catalog.mjs'
+import { contentVersion } from '../src/site/content-version.js'
 const out=resolve('public/motion-prompt/components'),vendor=resolve('scripts/vendor/motion-components'),base='/motion-prompt/components/'
 const aliases={'@velora':join(vendor,'velora'),'@fluid':join(vendor,'fluid'),'@magicui':join(vendor,'magicui/apps/www'),'@primitives':join(vendor,'primitives'),'@movin':join(vendor,'movin'),'@fancy':join(vendor,'fancy/src'),'@kokonut':join(vendor,'kokonut'),'@affectui':join(vendor,'affectui')}
 const sources=JSON.parse(readFileSync(join(vendor,'sources.json'),'utf8'))
@@ -24,6 +25,8 @@ let style=read(join(out,'preview.css')).replace(/url\((?:["'])?\/motion-prompt\/
 write(join(out,'preview.css'),style)
 cpSync('scripts/motion-components/frame.js',join(out,'frame.js'))
 cpSync('scripts/data/preview-clock.js',resolve('public/motion-prompt/lucian/clock.js'))
+const clockVersion=contentVersion(read('public/motion-prompt/lucian/clock.js'))
+const frameVersion=contentVersion(read(join(out,'frame.js')))
 const banner='/*! Public component previews; source commits and complete licenses: '+base+'sources.json and '+base+'licenses/. */'
 const bundledPackages=new Set()
 for(const group of Object.keys(sources)){
@@ -77,7 +80,7 @@ const catalog=samples.map((s,i)=>{
   entry.summary=s.meaning
   entry.ask=Object.fromEntries(['zh-CN','zh-TW','en'].map(lang=>[lang,(lang==='en'?'Add this interaction to my project: ':lang==='zh-TW'?'請在我的專案加入這個互動：':'请在我的项目加入这个交互：')+s.name[lang]]))
   entry.spec=Object.fromEntries(['zh-CN','zh-TW','en'].map(lang=>[lang,[s.meaning[lang],(lang==='en'?'Demo parameters: ':lang==='zh-TW'?'示範參數：':'演示参数：')+params,(lang==='en'?'Respect reduced motion; pause offscreen and preserve keyboard interaction.':lang==='zh-TW'?'遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。':'遵循减少动态偏好；离开画面时暂停，保留键盘交互。')]]))
-  write(join(out,'previews',ref+'.html'),`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${s.name.en}</title><script src="/motion-prompt/lucian/clock.js"></script><link rel="stylesheet" href="${base}preview.css"></head><body data-sample="${s.slug}"><div id="root"><p>Loading ${s.name.en}…</p></div><script src="${base+s.pack}.js"></script><script src="${base}frame.js"></script></body></html>\n`)
+  write(join(out,'previews',ref+'.html'),`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${s.name.en}</title><script src="/motion-prompt/lucian/clock.js?v=${clockVersion}"></script><link rel="stylesheet" href="${base}preview.css"></head><body data-sample="${s.slug}"><div id="root"><p>Loading ${s.name.en}…</p></div><script src="${base+s.pack}.js"></script><script src="${base}frame.js?v=${frameVersion}"></script></body></html>\n`)
   const sourceFiles=files(join(vendor,s.pack)).filter(p=>/\.[tj]sx?$/.test(p))
   const projectFiles=[`scripts/motion-components/${s.pack}.tsx`,'scripts/motion-components/mount.tsx',...(['kokonut','affectui'].includes(s.pack)?['scripts/motion-components/'+s.pack+'-catalog.mjs']:['movin','fancy'].includes(s.pack)?['scripts/motion-components/daily-catalog.mjs']:['scripts/motion-components/settings.mjs',...(additional?['scripts/motion-components/extra-catalog.mjs']:[])]),...sourceFiles,...(['movin','fancy','kokonut','affectui'].includes(s.pack)?[join(vendor,s.pack,'imported-files.json')]:[])]
   const packageJson={private:true,type:'module',scripts:{dev:'vite --host 127.0.0.1'},dependencies:projectDeps,devDependencies:{vite:JSON.parse(read('node_modules/vite/package.json')).version}}

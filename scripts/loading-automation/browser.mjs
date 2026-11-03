@@ -96,7 +96,7 @@ try {
       const { ctx, page, errors } = await context(width, locale)
       let release
       const gate = new Promise(resolve => { release = resolve })
-      await page.route('**/motion-prompt/assets/site.js', async route => { await gate; await route.continue().catch(() => {}) })
+      await page.route('**/motion-prompt/assets/site.js*', async route => { await gate; await route.continue().catch(() => {}) })
       try {
         await page.goto(base + locale + '/motion-prompt', { waitUntil: 'commit' })
         await feedbackVisible(page, '#mp-grid-loading')
@@ -118,7 +118,7 @@ try {
   await run('gallery-script-failure-keyboard-retry-deep-link', async () => {
     const { ctx, page, errors } = await context()
     let fail = true
-    await page.route('**/motion-prompt/assets/site.js', route => fail ? route.abort() : route.continue())
+    await page.route('**/motion-prompt/assets/site.js*', route => fail ? route.abort() : route.continue())
     try {
       await page.goto(base + '/motion-prompt#lp--magnetic-button', { waitUntil: 'domcontentloaded' })
       await state(page, '#mp-grid-loading', 'error')
@@ -137,7 +137,7 @@ try {
     await run(`gallery-critical-dependency-failure-${resource}`, async () => {
       const { ctx, page, errors } = await context()
       let fail = true
-      await page.route(`**/motion-prompt/assets/${resource}`, route => fail ? route.abort() : route.continue())
+      await page.route(`**/motion-prompt/assets/${resource}*`, route => fail ? route.abort() : route.continue())
       try {
         await page.goto(base + '/motion-prompt#fluid--dropdown', { waitUntil: 'domcontentloaded' })
         await state(page, '#mp-grid-loading', 'error')

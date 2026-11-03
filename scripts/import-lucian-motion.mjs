@@ -3,6 +3,7 @@ import { readFileSync as read, writeFileSync as write, readdirSync, mkdirSync, c
 import { resolve, join } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { titles } from '../src/site/motion-prompt/lucian-labels.js'
+import { contentVersion } from '../src/site/content-version.js'
 const source = resolve(process.argv[2] || '')
 const commit = execFileSync('git', ['-C', source, 'rev-parse', 'HEAD'], {encoding:'utf8'}).trim()
 if (commit !== '7e339faa1cc5e87496cb7ce556a5b22aadbe76f8') throw new Error('Review and pin the new upstream version before importing')
@@ -21,6 +22,10 @@ if(categories.some(c=>!c.en)) throw new Error('Upstream categories changed')
 const rows=read(join(source,'api/v1/en/catalog.tsv'),'utf8').trim().split('\n').slice(2).map(l=>l.split('\t')).filter(r=>+r[0]>=201)
 const files=readdirSync(join(source,'src/elements'))
 const unbrand = text => text.replace(/lucian(?:labs| labs|-labs)?/gi, word => word === word.toUpperCase() ? 'EXAMPLE' : word[0] === word[0].toUpperCase() ? 'Example' : 'example')
+// Build the protocol first: preview URLs must identify these exact output bytes.
+writeRuntime()
+const clockVersion = contentVersion(read(join(out,'clock.js')))
+const frameVersion = contentVersion(read(join(out,'frame.js')))
 const elements=[]
 for(const [id,cat,category,title,tags,shape,hash,summary] of rows){
   const file=files.find(f=>f.startsWith(id+'-'))
@@ -35,7 +40,7 @@ for(const [id,cat,category,title,tags,shape,hash,summary] of rows){
   const item={html:unbrand(html),js:unbrand(jsMatch[1]),demo:JSON.parse(unbrand(JSON.stringify(demo))),fluid:!!meta.fluid}
   if (!runtimeOnly) write(join(out,'code',id+'.txt'),code.replace('<style>', '<style>' + read(join(source,'src/tokens.css'),'utf8') + '</style>\n<style>'))
   const data=JSON.stringify(item).replace(/</g,'\\u003c')
-  write(join(out,'previews',id+'.html'),`<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Web Motion — ${title.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</title><script src="../clock.js"></script><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../frame.css"></head><body data-view="grid"><div class="g-tile"><div class="g-stage"><div class="g-fit${meta.fluid?' is-fluid':''}"></div></div></div><script id="lucian-item" type="application/json">${data}</script><script src="../frame.js"></script></body></html>`)
+  write(join(out,'previews',id+'.html'),`<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Web Motion — ${title.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</title><script src="../clock.js?v=${clockVersion}"></script><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../frame.css"></head><body data-view="grid"><div class="g-tile"><div class="g-stage"><div class="g-fit${meta.fluid?' is-fluid':''}"></div></div></div><script id="lucian-item" type="application/json">${data}</script><script src="../frame.js?v=${frameVersion}"></script></body></html>`)
   const localized=(a,b,c)=>({'en':a,'zh-CN':b,'zh-TW':c})
   const c=categories.find(c=>c.slug===cat)
   elements.push({id:'L'+id,no:id,pack:'web-motion',renderer:'dom',slug:file.slice(4,-5),category:cat,width:400,height:300,cycle:12,
@@ -44,13 +49,12 @@ for(const [id,cat,category,title,tags,shape,hash,summary] of rows){
     spec:localized([summary],[summary],[summary]),use:localized(category,c['zh-CN'],c['zh-TW']),tags:tags.split(' ')})
 }
 if(elements.length!==200) throw new Error('Expected 200 animation elements')
-if (runtimeOnly) { writeRuntime(); console.log(`Rebuilt 200 Lucian preview documents and runtime at ${commit}`); process.exit(0) }
+if (runtimeOnly) { console.log(`Rebuilt 200 Lucian preview documents and runtime at ${commit}`); process.exit(0) }
 const catalog={source:'https://github.com/Seokwoooo/lucian-uxui-prompt',commit,count:200,packs:[{pack:'web-motion',count:200,first:'L201',last:'L400',renderer:'dom',title:{en:'Web Motion','zh-CN':'网页动效','zh-TW':'網頁動效'},categories}],elements}
 write(join(out,'catalog.json'),JSON.stringify(catalog,null,2)+'\n')
 write('public/motion-prompt/assets/lucian-catalog.js',`/* Lucian UX/UI Prompt · MIT © 2026 Seokwoooo · ${commit} */\n(function(){var extra=${JSON.stringify(catalog)};var c=window.MP_CATALOG;c.packs.push(...extra.packs);c.elements.push(...extra.elements);c.count=c.elements.length;})();\n`)
 copyFileSync(join(source,'LICENSE'),join(out,'LICENSE.txt'))
 copyFileSync(join(source,'src/tokens.css'),join(out,'tokens.css'))
-writeRuntime()
 function writeRuntime() {
   copyFileSync('scripts/data/preview-clock.js',join(out,'clock.js'))
   // Retain the complete upstream demo operation implementation, including pointer/scroll/keyboard demos.

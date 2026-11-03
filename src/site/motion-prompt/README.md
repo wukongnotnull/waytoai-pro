@@ -73,6 +73,8 @@ npx vitest run src/site/motion-prompt/loading.test.js src/site/motion-prompt/pla
 
 `--runtime-only` 同样检查 Lucian HEAD 必须为 `7e339faa1cc5e87496cb7ce556a5b22aadbe76f8`，重建 200 份预览 HTML（含早期错误监听的 head 顺序）、`clock.js`、`frame.js` 和 `frame.css`，不重新导入目录清单、组件实现或参考代码。本次没有变更参考工程模板、上游版本和许可证；共享加载方案与验收标准见 [spec](../../../docs/wukong-code-project/specs/2026-11-03-1525-loading-skeleton-design.md)，实际执行结果见[最终验收记录](../../../docs/wukong-code-project/qa/loading-skeleton/verification.md)。构建后执行 `node scripts/loading-automation/browser.mjs` 验证全站慢加载/失败恢复；历史200项双尺寸加载协议回归使用 `LOADING_BASE_URL=http://127.0.0.1:4352 node scripts/loading-automation/legacy.mjs`，需先启动对应本地preview。
 
+加载协议脚本采用内容版本URL：图库 `site.js`/`lucian.js` 由 `src/site/content-version.js` 读取实际字节生成 `v=SHA256前12位`；子帧clock/player由两个生成器在写入本次runtime后计算相同版本。保留旧路径服务，避免回访缓存将新HTML与缺少就绪协议的旧脚本混用。构建后运行 `node scripts/loading-automation/cache-upgrade.mjs`，使用同origin真实HTTP缓存验证从基线升级，不使用会关闭缓存的Playwright路由拦截。
+
 ## 输入校验（已实现）
 
 设计与验证过程见 [输入锁定spec](../../../docs/wukong-code-project/specs/2026-11-02-1650-motion-input-lock-design.md) 和 [实施计划](../../../docs/wukong-code-project/plans/2026-11-02-1650-motion-input-lock.md)。
