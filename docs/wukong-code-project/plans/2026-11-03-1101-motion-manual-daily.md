@@ -103,3 +103,11 @@ Map的三个真实opaque iframe模式在原288px源码均RED；精确追加一�
 分支使用真实当前源码+生产clock/frame，在路径画到约.8486时native切reduce，旧线条/opacity冻结RED；再补更早节点scale未完，path-only版本在1e-4节点几何断言RED。新增精确Rail reduce-only path无断点/offset0/opacity1、circle opacity1/transformnone；normal恢复原inline hover1.45，其他SVG不受影响，编辑/键盘选择新branch仍可用。四个文件组合最终37/37GREEN。新fixture不改旧strictRail8边9节点断言。
 
 新build9 EXIT0（46页2147产物），实际HTTP186/186与当前dist字节一致；新raw对象proof23/23（其余22适配摘要不变，仅Map），9当前参考工程独立安装构建9/9与254命名文件逐字节一致。构建后最终全套、720/450、必要CI和生产验收继续执行；原13组失败未被抹除，未发布。
+
+## 第三轮CI采样前置条件与确定性回归（2026-11-03 14:08 +08）
+
+CI41586532131两job均143/144测试文件通过、1385/1386测试通过；唯一early fixture在native MQL执行之前未捕获200ms普通动画窗口，Map3、Rail mid和normal-scope均绿。97Node及后续构建/浏览器未运行，不能称CI通过，也不把前置条件失败称为新的reduce产品断言失败。
+
+只修测试：bundle执行前在浏览器内同一observer回调同步记录真实path/node状态与DOM身份，真实parent消息调用生产pause API，待native Animation.pause.ready后记录B，parent原生50ms后记录C且严格C=B。early实测dash.021676/scale.521610，未注入动画数值；再由Node执行native MQL并验证原完整墨迹/几何、编辑和键盘操作。Node不再抢200ms窗口；等待预算1500ms未增加。CI无ENV也在既有上传目录保存failure截图/JSON并重抛原错。最终Koko组合37/37 EXIT0；产品CSS/JS及依赖不再变化。
+
+按现有排序规则追加0661d23真实committer时间05:53:22Z的Map/Rail两项实质更新记录，首次收录仍03:18:13Z，其他18新项与旧55项不刷新；新时间契约先1红15绿、补真实commit更新后16/16绿。该记录仅改变两项排序元数据，不改预览、提示词、复制工程及组件实现；完整旧/新交互矩阵仍对应同一build9组件字节，新增三语双尺寸更新排序定向验收单列。

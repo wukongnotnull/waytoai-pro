@@ -101,6 +101,15 @@ test('limits merged substantive updates to affected complete projects and domain
   expect(repair.refs).toEqual(['movin--domain'])
 })
 
+test('records the two reviewed CI repairs without refreshing other new items', () => {
+  const result = createChronology(entries, history)
+  const repaired = new Set(['kokonut--ai-branches', 'kokonut--location-picker'])
+  for (const ref of history.additions.find(event => event.refs.includes('kokonut--ai-branches')).refs) {
+    expect(result[ref].addedAt).toBe('2026-11-03T03:18:13.000Z')
+    expect(result[ref].updatedAt).toBe(repaired.has(ref) ? '2026-11-03T05:53:22.000Z' : result[ref].addedAt)
+  }
+})
+
 test('requires a real inclusion record for a new catalog item', () => {
   expect(() => createChronology([fixtureEntry, { pack: 'demo', slug: 'new' }], fixtureHistory())).toThrow(/Missing chronology addition record for demo--new/)
 })

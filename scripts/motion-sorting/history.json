@@ -1789,6 +1789,20 @@
       "refs": [
         "movin--domain"
       ]
+    },
+    {
+      "commit": "0661d23eb62d348695691d53570e09d01f22fd50",
+      "at": "2026-11-03T05:53:22.000Z",
+      "summary": "Reviewed CI repairs fit the pickup map into short viewports and complete existing branch rails/nodes when reduced motion interrupts entry. Only these two behaviors changed; shared reference styles do not refresh unrelated cards.",
+      "files": [
+        "scripts/motion-components/kokonut.css",
+        "scripts/motion-components/reviewed-adaptations.json",
+        "scripts/vendor/motion-components/kokonut/components/kokonutui/location-picker.tsx"
+      ],
+      "refs": [
+        "kokonut--ai-branches",
+        "kokonut--location-picker"
+      ]
     }
   ],
   "excludedChanges": [
