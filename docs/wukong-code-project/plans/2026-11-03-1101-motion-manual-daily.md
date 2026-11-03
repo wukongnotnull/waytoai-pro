@@ -71,3 +71,11 @@ performance工作区8源摘要与报告全一致；11归属文件已独立spec89
 初始Affect分类用了不存在的cards/lists等路径，严格taxonomy中止整个父图库；实际VM/pageerror重现，新增全目录真实树路径测试先红再绿，按功能用途修复而未放宽校验。Affect原生表单和Koko新建收藏的submit被allow-scripts沙箱在submit事件前阻止，改为同一source算法的click/Enter+IMEguard，保留原form fallback，不加allow-forms。Koko上游MotionuseReducedMotion只读取初值，局部采用真实MQL订阅；私有SVG/path/bar/opacity初态需要显式静态终态。稳定Presence必须两模式相同Children.map保持Reactkey，实际金额混字/双textarea失败证明了该问题，不能改整体Demo key清空输入掩盖。Affect处理中发送/决策/通知、旧词退场切reduce时由MQL完成/取消回调，不等冻结0ms timer，正常保留原时长。Toolcontainer-type无width导致0px，显式w-full可操作。原始完整/partial错误与修复日志全部在.audit/run-20261103-manual，partial不计矩阵。
 
 参考工程依赖闭包静态失败先证明Affect导出漏motion：虽然上游React-only，共享mount.tsx导入MotionConfig，故完整工程须带固定motion依赖；根项目无新npm依赖。两CIjob新增的真实Chromium单测fixture要求浏览器先安装；仅将Node22旧install前移并为Node20同位置安装，所有测试/构建/专项/保护保持，未新增发布通道或dispatch。
+
+## 最终制品本地门禁检查点（2026-11-03 13:11 +08）
+
+接续主线PR85/86后普通合并36041ee；初始04:13Z冻结随后因真实Ring小尺寸文字和Diff按钮换行缺陷重开，修复及重试均计入完整墙钟。Koko展开中目标滚出可见clip的断言改为在同一5秒/98%门槛内重新scroll，不降低阈值，a80bfac保留独立测试提交。
+
+当前全套 `npm test` EXIT0：142文件1378项Vitest、97项Node，0失败/跳过；`npm run build` EXIT0：46页2147产物安全检查；`node scripts/assert-i18n-dist.mjs` EXIT0。第二次完整九库raw Git校验导入和生成2214文件零差异；新两库23个原始blob与本地适配摘要逐项一致。九份当前导出工程独立还原/npm install/Vite build全部EXIT0，254命名文件raw UTF-8/CRLF逐字节一致。证据：`.audit/run-20261103-manual/final-project-tests-v2.log`、`final-build-merged.log`、`final-i18n-v2.log`、`repro-final-v2-result.json`、`new-input-object-verification-v2.json`、`reference-build8-results.json`及`reference-identity.json`。
+
+原生触屏10唯一场景全部有trusted touch+实际几何终态证据，首轮8绿/2个触摸前定位guard失败EXIT1，修正探针可见区域坐标后Map定向2/2 EXIT0；保留原失败，不声称单次10/10退出0。完整矩阵720、原生复制450+旧12、40项生命周期、旧减少动态36及单独慢复制6、最终线上验证仍待执行；当前不称正式新增20达标、不称提速已正式启用。草稿PR只用于运行现有CI，不允许在全部必要门禁通过前合并。完整结果续写issue68，不为结果文案另部署。
