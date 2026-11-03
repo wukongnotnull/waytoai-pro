@@ -1,0 +1,38 @@
+{
+  "viewport": "390x844",
+  "locale": "en",
+  "delayedResource": "hero-wallpaper.webp",
+  "upperWindowUsableWhilePending": true,
+  "slow": {
+    "host": {
+      "x": 58.1875,
+      "y": 486.140625,
+      "width": 273.9375,
+      "height": 178.0625,
+      "right": 332.125,
+      "bottom": 664.203125
+    },
+    "message": {
+      "x": 70.1875,
+      "y": 526.171875,
+      "width": 249.9375,
+      "height": 42,
+      "right": 320.125,
+      "bottom": 568.171875
+    },
+    "retry": {
+      "x": 161.015625,
+      "y": 580.171875,
+      "width": 68.28125,
+      "height": 44,
+      "right": 229.296875,
+      "bottom": 624.171875
+    },
+    "messageFits": true,
+    "retryFits": true,
+    "messageText": "Loading is taking longer. Keep waiting or retry.",
+    "retryText": "Retry"
+  },
+  "releasedReady": true,
+  "status": "passed"
+}
