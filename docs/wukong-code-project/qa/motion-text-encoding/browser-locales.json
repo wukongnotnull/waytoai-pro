@@ -1,0 +1,29 @@
+[
+  {
+    "lang": "zh-CN",
+    "button": "已复制",
+    "charset": "UTF-8",
+    "heading": "五种下划线悬停",
+    "linkInPrompt": true,
+    "copiedExactSource": true,
+    "noBom": true
+  },
+  {
+    "lang": "zh-TW",
+    "button": "已複製",
+    "charset": "UTF-8",
+    "heading": "五種下划線懸停",
+    "linkInPrompt": true,
+    "copiedExactSource": true,
+    "noBom": true
+  },
+  {
+    "lang": "en",
+    "button": "Copied",
+    "charset": "UTF-8",
+    "heading": "Five underline hovers",
+    "linkInPrompt": true,
+    "copiedExactSource": true,
+    "noBom": true
+  }
+]

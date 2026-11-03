@@ -1,0 +1,172 @@
+{
+  "base": "http://127.0.0.1:4326",
+  "results": [
+    {
+      "locale": "zh-CN",
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "cards": 447,
+      "checks": [
+        "seven global modes",
+        "one All list/no category headings",
+        "category/subcategory sorting",
+        "original card/preview nodes",
+        "actual Tab/DOM/detail order",
+        "keyboard open/navigation/commit/cancel/focus",
+        "no overflow",
+        "random filter/category/All/history/reload/share",
+        "language switch/back",
+        "empty search",
+        "clipboard",
+        "detail navigation/source",
+        "filtered-out/numeric deep links",
+        "reduced motion",
+        "popularity empty/valid/failure"
+      ]
+    },
+    {
+      "locale": "zh-CN",
+      "device": "mobile",
+      "viewport": {
+        "width": 320,
+        "height": 780
+      },
+      "cards": 447,
+      "checks": [
+        "seven global modes",
+        "one All list/no category headings",
+        "category/subcategory sorting",
+        "original card/preview nodes",
+        "actual Tab/DOM/detail order",
+        "keyboard open/navigation/commit/cancel/focus",
+        "no overflow",
+        "random filter/category/All/history/reload/share",
+        "language switch/back",
+        "empty search",
+        "clipboard",
+        "detail navigation/source",
+        "filtered-out/numeric deep links",
+        "reduced motion",
+        "popularity empty/valid/failure"
+      ]
+    },
+    {
+      "locale": "zh-TW",
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "cards": 447,
+      "checks": [
+        "seven global modes",
+        "one All list/no category headings",
+        "category/subcategory sorting",
+        "original card/preview nodes",
+        "actual Tab/DOM/detail order",
+        "keyboard open/navigation/commit/cancel/focus",
+        "no overflow",
+        "random filter/category/All/history/reload/share",
+        "language switch/back",
+        "empty search",
+        "clipboard",
+        "detail navigation/source",
+        "filtered-out/numeric deep links",
+        "reduced motion",
+        "popularity empty/valid/failure"
+      ]
+    },
+    {
+      "locale": "zh-TW",
+      "device": "mobile",
+      "viewport": {
+        "width": 320,
+        "height": 780
+      },
+      "cards": 447,
+      "checks": [
+        "seven global modes",
+        "one All list/no category headings",
+        "category/subcategory sorting",
+        "original card/preview nodes",
+        "actual Tab/DOM/detail order",
+        "keyboard open/navigation/commit/cancel/focus",
+        "no overflow",
+        "random filter/category/All/history/reload/share",
+        "language switch/back",
+        "empty search",
+        "clipboard",
+        "detail navigation/source",
+        "filtered-out/numeric deep links",
+        "reduced motion",
+        "popularity empty/valid/failure"
+      ]
+    },
+    {
+      "locale": "en",
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "cards": 447,
+      "checks": [
+        "seven global modes",
+        "one All list/no category headings",
+        "category/subcategory sorting",
+        "original card/preview nodes",
+        "actual Tab/DOM/detail order",
+        "keyboard open/navigation/commit/cancel/focus",
+        "no overflow",
+        "random filter/category/All/history/reload/share",
+        "language switch/back",
+        "empty search",
+        "clipboard",
+        "detail navigation/source",
+        "filtered-out/numeric deep links",
+        "reduced motion",
+        "popularity empty/valid/failure"
+      ]
+    },
+    {
+      "locale": "en",
+      "device": "mobile",
+      "viewport": {
+        "width": 320,
+        "height": 780
+      },
+      "cards": 447,
+      "checks": [
+        "seven global modes",
+        "one All list/no category headings",
+        "category/subcategory sorting",
+        "original card/preview nodes",
+        "actual Tab/DOM/detail order",
+        "keyboard open/navigation/commit/cancel/focus",
+        "no overflow",
+        "random filter/category/All/history/reload/share",
+        "language switch/back",
+        "empty search",
+        "clipboard",
+        "detail navigation/source",
+        "filtered-out/numeric deep links",
+        "reduced motion",
+        "popularity empty/valid/failure"
+      ]
+    }
+  ],
+  "iframe": {
+    "ref": "fluid--tabs",
+    "moveBefore": true,
+    "crossContainer": true,
+    "legacyReload": true,
+    "offscreenRelease": true,
+    "filteredRelease": true,
+    "documentHiddenLifecycle": "controlled event in headless browser",
+    "pauseAndReducedMotion": true
+  },
+  "errors": []
+}

@@ -154,6 +154,12 @@ describe('nginx 404 handling', () => {
   })
 })
 
+describe('nginx text encoding', () => {
+  it('declares UTF-8 on the existing static location serving Motion Prompt text', () => {
+    expect(locationBlock(vhost, '/')).toMatch(/\bcharset\s+utf-8\s*;/)
+  })
+})
+
 describe('nginx security headers on location / and /assets/', () => {
   const htmlHeaders = securityHeaders('/')
   const assetHeaders = securityHeaders('/assets/')
