@@ -9,7 +9,7 @@ function load(locale = 'en', query = '') {
   const page = renderMotionPromptBody(locale)
   const dom = new JSDOM(`<html lang="${locale}"><body>${page.html}</body></html>`, { url:'https://waytoai.cn/motion-prompt/'+query,runScripts:'outside-only',pretendToBeVisual:true })
   const w=dom.window
-  for(const name of ['catalog','lucian-catalog','components-catalog','adapter','taxonomy-data','taxonomy']) {
+  for(const name of ['catalog','lucian-catalog','components-catalog','adapter','sorting','popularity','taxonomy-data','taxonomy']) {
     // A missing generated catalog represents the unimplemented import, not a module error.
     if (existsSync(new URL('assets/'+name+'.js',root))) w.eval(read('assets/'+name+'.js'))
   }
@@ -52,8 +52,8 @@ it.each(['zh-CN','zh-TW','en'])('copies the actual source, parameters and depend
 })
 it('ignores retired source and pack filters while preserving category, search and unrelated query parameters',()=>{
   const {dom,w}=load();const F=w.MP_FILTER
-  expect(F.parse('?source=velora&pack=lucian')).toEqual({path:[],q:''})
-  const s={path:['actions','buttons'],q:'magnetic'}
+  expect(F.parse('?source=velora&pack=lucian')).toEqual({path:[],q:'',sort:'name-asc',seed:''})
+  const s={path:['actions','buttons'],q:'magnetic',sort:'name-asc',seed:''}
   const entries=w.MP_CATALOG.elements.filter(e=>F.matches(e,s))
   expect(entries).toHaveLength(2);expect(entries.some(e=>e.id==='V001')).toBe(true)
   expect(F.parse(F.serialize(s))).toEqual(s)

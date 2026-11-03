@@ -10,7 +10,7 @@ function fixture(clipboard){
  w.Blob=Blob;w.ClipboardItem=class{constructor(data){this.data=data}}
  Object.defineProperty(w.navigator,'clipboard',{value:clipboard})
  let resolve,reject;w.fetch=()=>new Promise((a,b)=>{resolve=a;reject=b})
- for(const name of ['catalog','lucian-catalog','components-catalog','adapter','taxonomy-data','taxonomy','runtime','lucian','playback','site'])w.eval(read(name))
+ for(const name of ['catalog','lucian-catalog','components-catalog','adapter','sorting','popularity','taxonomy-data','taxonomy','runtime','lucian','playback','site'])w.eval(read(name))
  return {dom,w,resolve:text=>resolve({ok:true,text:async()=>text}),reject:error=>reject(error),button:w.document.querySelector('#d-copy-code')}
 }
 it('starts the real clipboard write synchronously before the code fetch resolves',async()=>{

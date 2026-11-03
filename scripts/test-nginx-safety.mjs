@@ -26,7 +26,8 @@ let server = source.slice(start, end)
   .replace(/^\s*listen .*;$/gm, '')
   .replace(/^\s*(?:ssl_\w+|include) .*;$/gm, '')
   .replace('server {', `server {\nlisten 127.0.0.1:${port};`)
-  .replace('root /var/www/waytoai-pro;', `root "${root}/public";`)
+  .replaceAll('root /var/www/waytoai-pro;', `root "${root}/public";`)
+  .replace('root /var/lib;', `root "${root}/runtime";`)
   .replace('root /var/www/html;', `root "${root}/acme";`)
 
 const blocked = [
@@ -46,6 +47,9 @@ for (const {path} of motionCspProbes) {
 }
 put('public/404.html', 'not found')
 put('acme/.well-known/acme-challenge/test-token', 'challenge')
+put('public/motion-prompt/popularity.json', '{"bootstrap":true}')
+put('runtime/motion-popularity/.private', 'must stay private')
+put('runtime/motion-popularity/private.json', 'must stay private')
 const frameMap = source.match(/map \$request_uri \$motion_prompt_frames\s*\{[\s\S]*?\}/)?.[0] || ''
 const fontMap = source.match(/map \$request_uri \$motion_prompt_fonts\s*\{[\s\S]*?\}/)?.[0] || ''
 const config = join(root, 'nginx.conf')
@@ -85,6 +89,27 @@ try {
     const response = await fetch(`${base}${path}`, { redirect: 'manual' })
     assert.equal(response.status, 200, `must preserve public resource: ${path}`)
     count += 1
+  }
+  // Exercise both sides of the actual exact location. Runtime data must survive
+  // replacing the static release, and unrelated runtime files remain unreachable.
+  const popularity = () => fetch(`${base}/motion-prompt/popularity.json`, { redirect: 'manual' })
+  let response = await popularity()
+  assert.equal(response.status, 200)
+  assert.equal(await response.text(), '{"bootstrap":true}')
+  assert.equal(response.headers.get('cache-control'), 'no-cache')
+  assert.equal(response.headers.get('x-content-type-options'), 'nosniff')
+  assert.match(response.headers.get('content-type'), /^application\/json/)
+  count += 1
+  put('runtime/motion-popularity/popularity.json', '{"runtime":true}')
+  put('public/motion-prompt/popularity.json', '{"newRelease":true}')
+  response = await popularity()
+  assert.equal(response.status, 200)
+  assert.equal(await response.text(), '{"runtime":true}')
+  assert.equal(response.headers.get('cache-control'), 'no-cache')
+  count += 1
+  for (const path of ['/motion-popularity/popularity.json', '/motion-popularity/private.json', '/motion-prompt/private.json', '/motion-prompt/popularity.json/private.json']) {
+    assert.equal((await fetch(`${base}${path}`, { redirect: 'manual' })).status, 404, `must not expose runtime siblings: ${path}`)
+    count += 1;
   }
   for (const expected of motionCspProbes) {
     const response = await fetch(base+expected.path)

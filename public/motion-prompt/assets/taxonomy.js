@@ -26,13 +26,17 @@
   function parse(query) {
     var p = new URLSearchParams(String(query || '').replace(/^\?/, ''));
     var path = pathNodes((p.get('category') || '').split('/').filter(Boolean)).map(function (n) { return n.slug; });
-    return { path: path, q: p.get('q') || '' };
+    var sort = window.MP_SORT.normalize(p.get('sort'));
+    return { path: path, q: p.get('q') || '', sort: sort, seed: sort === 'random' ? window.MP_SORT.normalizeSeed(p.get('seed')) : '' };
   }
   function serialize(s, query) {
     var p = new URLSearchParams(String(query || '').replace(/^\?/, ''));
-    ['category', 'motion', 'trigger', 'q', 'pack', 'source'].forEach(function (k) { p.delete(k); });
+    ['category', 'motion', 'trigger', 'q', 'pack', 'source', 'sort', 'seed'].forEach(function (k) { p.delete(k); });
     if (s.path.length) p.set('category', s.path.join('/'));
     if (s.q) p.set('q', s.q);
+    var sort = window.MP_SORT.normalize(s.sort);
+    if (sort !== 'name-asc') p.set('sort', sort);
+    if (sort === 'random' && window.MP_SORT.normalizeSeed(s.seed)) p.set('seed', window.MP_SORT.normalizeSeed(s.seed));
     return p.toString() ? '?' + p.toString() : '';
   }
   C.elements.forEach(function (el) {
