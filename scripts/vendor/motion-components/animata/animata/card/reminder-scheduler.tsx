@@ -1,9 +1,9 @@
 "use client";
 
 import type React from "react";
-import { useEffect, useId, useState } from "react";
+import { useLayoutEffect, useId, useState } from "react";
 
-import { cn, isReducedMotion } from "@animata/lib/utils";
+import { cn } from "@animata/lib/utils";
 
 interface ReminderSchedulerProps {
   isRepeating: boolean;
@@ -110,16 +110,9 @@ function SwapText({
   check,
   ...props
 }: SwapTextProps) {
-  const [active, setActive] = useState<boolean>(() => isReducedMotion() ? Boolean(check) : !check);
-  useEffect(() => {
-    if (isReducedMotion()) { setActive(Boolean(check)); return; }
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let done = false, timer = 0;
-    const finish = () => { if (done) return; done = true; window.clearTimeout(timer); media.removeEventListener("change", changed); setActive(current => !current); };
-    const changed = () => { if (media.matches) finish(); };
-    timer = window.setTimeout(finish, 100);
-    media.addEventListener("change", changed);
-    return () => { done = true; window.clearTimeout(timer); media.removeEventListener("change", changed); };
+  const [active, setActive] = useState<boolean>(Boolean(check));
+  useLayoutEffect(() => {
+    setActive(Boolean(check));
   }, [check]);
   const common = "block transition-transform duration-1000 ease-slow";
   const longWord = finalText.length > initialText.length ? finalText : null;

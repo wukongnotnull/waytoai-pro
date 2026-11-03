@@ -523,7 +523,7 @@ const EmojiPicker = ({
         <SmilePlus aria-hidden="true" className="size-4" />
       </motion.button>
 
-      <AnimatePresence>
+      <AnimatePresence key={!isOpen && (shouldReduceMotion || (typeof document !== "undefined" && document.documentElement.classList.contains("paused"))) ? "picker-closed-static" : "picker"}>
         {isOpen ? (
           // The wrapper carries the offset as padding, not margin, so the
           // pointer never leaves the hover region on its way to the card.

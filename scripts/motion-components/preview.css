@@ -2,6 +2,7 @@
 @import "./theme.css";
 @import "./kokonut.css";
 @import "./smoothui.css";
+@import "./smoothui-emoji.css";
 @import "./animata.css";
 @import "../vendor/motion-components/magicui/theme.css";
 @source "./*.tsx";

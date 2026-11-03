@@ -59,3 +59,9 @@ SmoothUI完整源许可落地为 `scripts/vendor/motion-components/smoothui/LICE
 - 原生触屏候选11case覆盖全部十项（音乐额外play与seek），交由root统一执行；未将候选case当通过。
 
 - build4（10:53:13Z）包含最后资产chip回调后，Swap严格6组合（cn×双宽×正常/初始/中途reduce）全部PASS，退出0，4791ms，单worker/6context。真实资产chip选择、Flip往返、Max50、输入超额错误、有效报价和本地review全部实际验证；证据 `.audit/preflight-smoothui-swap-v4/results.json`。至此本pack实现冻结，最终全量/CI/生产仍由root验收。
+
+## 最终视觉门禁发现的真实阻塞与Swap修复
+
+最终冻结new20×简中×双宽×三mode的120原图逐项以不缩放完整iframe接触表审查，11全图复查，保存failed `.audit/final-local-visual-review.{md,json}`，不能把原1080自动通过称完全视觉通过。Swap存在Fee文字被Flip覆盖及短框支付组裁切；Emoji存在选后ghost菜单/右侧裁切，后者由独立验证分工负责真实gallery/完整动画冻结链路修复。
+
+Swap源码fixture真实RED两项：682×384的Fee逐字Range中心hit到了Flip，344×194 pay标签可见比例0（`.audit/smoothui-layout-red.log`）。先加保留严格readable+逐字遮挡+实际控件尺寸的checker，再用仅本pack CSS修复：宽框换向按钮正常流，短框两资产并列并保留原identity布局运动；CTA/Flip44px、资产按钮36px、输入≥32px、报价≥10px。新增首次复验抓到宽框输入仍24px，再补min-height32，没有降低断言。最终Swap源fixture2/2GREEN（`.audit/smoothui-swap-layout-green.log`）。等待root统一raw导入/生成后再验证真实图库；当前GREEN不是旧dist修复声明。

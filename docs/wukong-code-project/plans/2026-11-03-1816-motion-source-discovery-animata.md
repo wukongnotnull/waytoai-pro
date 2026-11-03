@@ -106,3 +106,13 @@ react-spring：
 - `.audit/animata-clock-face-native-mql-v5/results.json`：选中Sam后真实native系统reduce，原DOM仍连接、aria选择true、scroll0均保留；十二刻度实际半径28.079998–28.080002px（72px钟面），手针全部在面内，0pageerror。normal/reduced两张手机截图均已人工查看，原中心黑花恢复为清晰钟面。
 - 当前source pack、catalog（N009 data/metrics）、CSS和检查器实现冻结。自有browser/context均关闭；没有本代理提交、服务器或新增worktree。只读来源checkout保留给父任务rawGit复现与许可校验。
 - 本阶段是前置稳定/根因复验，不等于全轮完成；完整三语矩阵、独立参考工程、全量项目门禁、CI/部署/线上验收由父任务在冻结输入上继续。以上旧版失败全部保留，不把55/60改写为成功。
+
+### 原freeze最终复制门禁发现Reminder真实状态缺陷（停止发布）
+
+原freeze325ca136的local live在87/570后失败，原日志/失败状态由主任务保留；Root真实native重现确认before读取旧Tu=true，100ms bootstrap先翻false，再trusted Space翻true，300ms后重复preset仍错误。这不只是夹具等待问题。新source fixture使用实际raw-imported Reminder、未修改的production clock、opaque sandbox和真实trusted Space；clock0操作后恢复>220ms：初始7day、快速选择/preset、early nativeMQL三项均实际RED（2个geometry guard过/3个产品断言失败），raw trace/PNG位于`.audit/animata-reminder-native-red/`。v6整包仍50rule，Reminder改正确Boolean(check)初态及useLayoutEffect仅按check绝对赋值，保留真实CSS1000ms翻片；未手改vendor。下一次成功以同回归及真实站点6case为准。原473文件零diff/2860输入证明和旧freeze PASS专项绑定原提交，不能冒称覆盖新输入。
+
+- v6由主任务重新执行raw Git导入后，同一Node22.23.2 source fixture实际5/5通过（2原geometry守卫+3新增产品回归），见`.audit/animata-reminder-native-green/vitest-results.json`。首次paint在preview clock0直接符合传入7day；trusted checkbox/Space均在clock0发生，恢复后实际clock478.10ms的Monthly preset和手动Tu仍正确；另用例nativeMQL切换后clock344.70ms状态及原DOM身份保留。每项原始事件trace及PNG保存，旧RED未覆盖。
+- 该GREEN证明最新导入源码的原生状态修复；当时4342仍是旧Astro bundle，不将source fixture结果冒充站点6组合或最终全量通过。等待主任务联合生成后继续实际站点专项，新增测试和spec/计划均须纳入新冻结输入。
+- 联合repair-build-6成功后，最新4342真实图库专项`.audit/repair-reminder-v6-site/results.json`实际6/6通过、EXIT0（cn×1280/390×normal/initial/toggle，2026-11-03T12:04:56.678Z至12:05:02.562Z，5884ms）。原生Space、Monthly选择、Tu手动选择和reduce模式均保留严格状态/可见终态断言。6个结果按顺序各建并关闭context，任一时刻仅1个context。
+- 独立稳定normal视觉补录`.audit/repair-reminder-v6-normal-visual-v2/`包含手机/桌面各初态与Monthly+手选Tu两图，双宽均通过、0pageerror；已查看手机图，关闭时灰开关/Weekly禁用/off注记/初始三日高亮一致，开启后绿开关/Monthly/4日高亮一致且全可见。首次补图脚本第二宽对同一hash导航保留前一宽手选状态，initial=false断言失败；原`.audit/repair-reminder-v6-normal-visual/`结果保留。另`.audit/reminder-v6-initial-diagnostic/`记录独立初态0/100/1100ms均checked=false、select禁用及7day正确，证实该失败是诊断页面复用；v2每宽先about:blank隔离后通过，未修改产品或常规response。
+- Reminder source pack在该真实根因修复后再次冻结，不新增无实证调整；最终新HEAD复现、全量验收和部署状态仍以主任务后续记录为准。

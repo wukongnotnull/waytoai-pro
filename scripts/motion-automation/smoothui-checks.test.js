@@ -3,7 +3,7 @@ import {chromium} from 'playwright'
 import {build} from 'esbuild'
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
-import {assertSmoothPainted,assertSmoothRing} from './smoothui-checks.mjs'
+import {assertSmoothPainted,assertSmoothRing,assertSmoothSwapLayout} from './smoothui-checks.mjs'
 let browser,page,bundle
 beforeAll(async()=>{
  const output=await build({entryPoints:['scripts/motion-components/smoothui.tsx'],bundle:true,write:false,format:'iife',jsx:'automatic',minify:true,define:{'process.env.NODE_ENV':'"production"'},alias:{'@smoothui':resolve('scripts/vendor/motion-components/smoothui')}})
@@ -14,13 +14,13 @@ afterEach(async context=>{
  await page?.close();page=null
 })
 afterAll(async()=>{await browser?.close()})
-async function durationFixture(frozen,slug="duration-picker"){
+async function durationFixture(frozen,slug="duration-picker",size={width:560,height:320}){
  page=await browser.newPage({viewport:{width:700,height:500},reducedMotion:frozen?'reduce':'no-preference'})
- await page.setContent('<iframe sandbox="allow-scripts" style="width:560px;height:320px;border:0"></iframe>')
+ await page.setContent('<iframe sandbox="allow-scripts" style="width:'+size.width+'px;height:'+size.height+'px;border:0"></iframe>')
  const clock=Buffer.from(readFileSync('public/motion-prompt/lucian/clock.js')).toString('base64')
  const style=readFileSync('public/motion-prompt/components/preview.css','utf8')+'\n'+readFileSync('scripts/motion-components/smoothui.css','utf8')
  await page.locator('iframe').evaluate((iframe,{bundle,clock,style,slug})=>{iframe.srcdoc='<!doctype html><html><head><style>'+style+'</style><script src="data:text/javascript;base64,'+clock+'"></script></head><body data-sample="'+slug+'"><div id="root"></div><script>window.__nativeKeys=[];document.addEventListener("keydown",e=>window.__nativeKeys.push({key:e.key,trusted:e.isTrusted,timeStamp:e.timeStamp,clock:performance.now()}))</script><script src="data:text/javascript;base64,'+bundle+'"></script></body></html>'},{bundle,clock,style,slug})
- const f=page.frameLocator('iframe');if(slug==='duration-picker')await f.getByRole('spinbutton',{name:'minute',exact:true}).waitFor();else if(slug==='book')await f.getByRole('button',{name:'Turn solid book',exact:true}).waitFor();else if(slug==='swap-panel')await f.getByRole('button',{name:'Review swap',exact:true}).waitFor();else throw new Error('Unknown source fixture '+slug);if(!frozen){await page.locator('iframe').evaluate(iframe=>iframe.contentWindow.postMessage({type:'mp-lucian-play',playing:true,reducedMotion:false},'*'));await f.locator('html:not(.paused)').waitFor()}return f
+ const f=page.frameLocator('iframe');if(slug==='duration-picker')await f.getByRole('spinbutton',{name:'minute',exact:true}).waitFor();else if(slug==='book')await f.getByRole('button',{name:'Turn solid book',exact:true}).waitFor();else if(slug==='swap-panel')await f.getByRole('button',{name:'Review swap',exact:true}).waitFor();else if(slug==='emoji-reaction')await f.getByRole('button',{name:'More reactions',exact:true}).waitFor();else throw new Error('Unknown source fixture '+slug);if(!frozen){await page.locator('iframe').evaluate(iframe=>iframe.contentWindow.postMessage({type:'mp-lucian-play',playing:true,reducedMotion:false},'*'));await f.locator('html:not(.paused)').waitFor()}return f
 }
 it.each([false,true])('starts a new duration digit window after a real 700ms keyboard gap (frozen=%s)',async frozen=>{
  const f=await durationFixture(frozen),minute=f.getByRole('spinbutton',{name:'minute',exact:true})
@@ -64,4 +64,24 @@ it('lets a real asset-chip action select the other fixed local asset without a w
  expect(await f.getByRole('button',{name:'Change pay token, currently PTS',exact:true}).count()).toBe(1)
  await f.getByRole('button',{name:'Flip pay and receive tokens',exact:true}).press('Enter')
  expect(await f.getByRole('button',{name:'Change pay token, currently LOC',exact:true}).count()).toBe(1)
+})
+
+it.each([{width:682,height:384},{width:344,height:194}])('keeps both asset groups and exact fee glyphs unobscured with usable controls in a $width×$height frame',async size=>{
+ const f=await durationFixture(true,'swap-panel',size)
+ await f.getByRole('button',{name:'Review swap',exact:true}).press('Enter')
+ await assertSmoothSwapLayout(f)
+})
+
+it('removes the real nested picker DOM after a reduced-mode selection and returns focus',async()=>{
+ const f=await durationFixture(true,'emoji-reaction')
+ await f.getByRole('button',{name:'More reactions',exact:true}).press('ArrowDown')
+ await f.getByRole('menuitem',{name:'React with 👍',exact:true}).press('Enter')
+ expect(await f.getByRole('button',{name:'👍, 1 reaction',exact:true}).getAttribute('aria-pressed')).toBe('true')
+ await expect.poll(()=>f.getByRole('menu').count(),{timeout:700}).toBe(0)
+ expect(await f.getByRole('button',{name:'More reactions',exact:true}).evaluate(el=>document.activeElement===el)).toBe(true)
+})
+it('keeps every real picker option inside a short mobile iframe',async()=>{
+ const f=await durationFixture(true,'emoji-reaction',{width:344,height:194})
+ await f.getByRole('button',{name:'More reactions',exact:true}).press('ArrowDown')
+ for(const item of await f.getByRole('menuitem').all())await assertSmoothPainted(item,{waitMs:0})
 })

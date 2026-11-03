@@ -103,3 +103,26 @@
 [data-smoothui] .smooth-contributions .mt-4{margin-top:4px}
 [data-smoothui] .smooth-wallet>div>button{height:26px;padding-top:3px;padding-bottom:3px}
 @media(max-height:220px){[data-smoothui=wallet-card] .smooth-wallet{width:168px}}
+/* A visible control never covers the fee text beneath the two asset panels. */
+[data-smoothui=swap-panel] .smooth-swap button[aria-label="Flip pay and receive tokens"]{margin:4px 0;width:44px;height:44px;min-height:44px}
+[data-smoothui=swap-panel] .smooth-swap>div>button:last-child{height:44px;min-height:44px}
+@media(max-height:220px){
+ [data-smoothui=swap-panel] .smooth-swap{width:320px}
+ [data-smoothui=swap-panel] .smooth-swap>div{padding:6px}
+ [data-smoothui=swap-panel] .smooth-swap>div>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);position:relative;gap:0;align-items:start}
+ [data-smoothui=swap-panel] .smooth-swap>div>div:first-child>div:first-child{grid-column:1}
+ [data-smoothui=swap-panel] .smooth-swap>div>div:first-child>div:nth-child(2){grid-column:3}
+ [data-smoothui=swap-panel] .smooth-swap>div>div:first-child>div:last-child{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:44px;height:44px}
+ [data-smoothui=swap-panel] .smooth-swap button[aria-label="Flip pay and receive tokens"]{margin:0}
+ [data-smoothui=swap-panel] .smooth-swap label{font-size:10px;line-height:12px}
+ [data-smoothui=swap-panel] .smooth-swap .mb-1{margin-bottom:2px;font-size:10px;line-height:12px}
+ [data-smoothui=swap-panel] .smooth-swap .mt-1{margin-top:2px;font-size:10px;line-height:12px;gap:4px}
+ [data-smoothui=swap-panel] .smooth-swap .rounded-xl.border{height:40px;padding:0 4px;gap:4px}
+ [data-smoothui=swap-panel] .smooth-swap input{height:36px;font-size:16px;line-height:22px}
+ [data-smoothui=swap-panel] .smooth-swap .text-2xl{font-size:16px;line-height:22px}
+ [data-smoothui=swap-panel] .smooth-swap .h-9{height:36px;padding:2px 4px;gap:3px;font-size:11px}
+ [data-smoothui=swap-panel] .smooth-swap>div>div.flex-wrap{margin-top:2px;padding:0;font-size:10px;line-height:12px;column-gap:5px;row-gap:1px}
+ [data-smoothui=swap-panel] .smooth-swap>div>button:last-child{margin-top:4px;height:44px;min-height:44px;font-size:12px}
+ [data-smoothui=swap-panel] .smooth-swap [role=alert]{margin-top:2px;font-size:10px;line-height:12px}
+}
+[data-smoothui=swap-panel] .smooth-swap input{min-height:32px}

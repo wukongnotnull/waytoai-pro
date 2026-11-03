@@ -23,6 +23,22 @@ export async function assertSmoothRing(locator,percent){
  assert(painted.stroke!=='none'&&painted.stroke!=='transparent'&&!/^rgba\([^)]*,\s*0\)$/.test(painted.stroke)&&painted.strokeWidth>0&&painted.strokeOpacity>.99&&painted.opacity>.99&&painted.width>0&&painted.height>0,'Expected an actually painted progress ring')
  assert(Math.abs(painted.dash-painted.array*(1-percent/100))<1,'Progress ring geometry does not match actual selected progress: '+JSON.stringify(painted))
 }
+export async function assertSmoothSwapLayout(frame){
+ const root=frame.locator('[data-smoothui="swap-panel"]')
+ const pay=frame.getByText('You pay',{exact:true}),receive=frame.getByText('You receive',{exact:true}),input=frame.getByRole('textbox'),review=frame.getByRole('button',{name:'Review swap',exact:true}),flip=frame.getByRole('button',{name:'Flip pay and receive tokens',exact:true})
+ for(const el of [pay,receive,input,review,flip])await readable(el)
+ const fee=root.locator('span').filter({hasText:/^Fee 0\.1 (?:LOC|PTS)$/})
+ await readable(fee)
+ const actual=await fee.evaluate(el=>{
+  const ranges=[];const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node
+  while(node=walk.nextNode())for(let i=0;i<node.textContent.length;i++){if(!node.textContent[i].trim())continue;const range=document.createRange();range.setStart(node,i);range.setEnd(node,i+1);const r=range.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);ranges.push({char:node.textContent[i],rect:{x:r.x,y:r.y,width:r.width,height:r.height},uncovered:!!hit&&el.contains(hit),hit:hit?.getAttribute('aria-label')||hit?.tagName})}
+  return {text:el.textContent,ranges,font:parseFloat(getComputedStyle(el).fontSize)}
+ })
+ assert(actual.ranges.length&&actual.ranges.every(r=>r.uncovered),'Actual fee character paint must not be covered by the flip control: '+JSON.stringify(actual))
+ assert(actual.font>=10,'Fee retains a meaningful readable font')
+ const sizes={review:await review.boundingBox(),flip:await flip.boundingBox(),input:await input.boundingBox()}
+ assert(sizes.review.height>=44&&sizes.flip.height>=40&&sizes.input.height>=32,'The compact controls retain usable actual touch geometry: '+JSON.stringify(sizes))
+}
 const resultText=frame=>frame.locator('[data-smooth-result]')
 export async function checkSmoothui(page,frame,entry){
  const slug=entry.slug
@@ -120,7 +136,7 @@ export async function checkSmoothui(page,frame,entry){
   await amount.fill('1000');await frame.getByRole('alert').filter({hasText:'Amount exceeds the local balance'}).waitFor()
   await amount.fill('6');await frame.getByText('3',{exact:true}).waitFor()
   await frame.getByRole('button',{name:'Review swap',exact:true}).press('Enter');await resultText(frame).filter({hasText:'Local quote reviewed · no transaction'}).waitFor()
-  await assertSmoothPainted(frame.getByRole('button',{name:'Review swap',exact:true}));break
+  await assertSmoothPainted(frame.getByRole('button',{name:'Review swap',exact:true}));let layoutError;for(let i=0;i<60;i++){try{await assertSmoothSwapLayout(frame);layoutError=null;break}catch(error){layoutError=error;await page.waitForTimeout(25)}}if(layoutError)throw layoutError;break
  }
  default:throw new Error('Missing real SmoothUI interaction check: '+slug)
  }

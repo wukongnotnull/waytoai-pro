@@ -1199,26 +1199,26 @@
   {
     "pack": "animata",
     "path": "animata/card/reminder-scheduler.tsx",
-    "old": "import { cn } from \"@animata/lib/utils\";",
-    "new": "import { cn, isReducedMotion } from \"@animata/lib/utils\";",
+    "old": "import { useEffect, useId, useState } from \"react\";",
+    "new": "import { useLayoutEffect, useId, useState } from \"react\";",
     "expectedCount": 1,
-    "why": "Read current reduced/static preference for weekday tiles"
+    "why": "Commit actual supplied weekday state before the next native input/paint; no asynchronous initialization may invert a user choice"
   },
   {
     "pack": "animata",
     "path": "animata/card/reminder-scheduler.tsx",
     "old": "useState<boolean>(!check)",
-    "new": "useState<boolean>(() => isReducedMotion() ? Boolean(check) : !check)",
+    "new": "useState<boolean>(Boolean(check))",
     "expectedCount": 1,
-    "why": "Initial reduced/static weekday reflects checked state without frozen timer"
+    "why": "The first rendered weekday state matches the supplied check prop even before the first preview clock tick"
   },
   {
     "pack": "animata",
     "path": "animata/card/reminder-scheduler.tsx",
     "old": "  useEffect(() => {\n    let timeoutId: NodeJS.Timeout;\n    if (check) {\n      timeoutId = setTimeout(() => {\n        setActive((current) => !current);\n      }, 100);\n    } else {\n      timeoutId = setTimeout(() => {\n        setActive((current) => !current);\n      }, 100);\n    }\n    return () => {\n      clearTimeout(timeoutId); // clear the timeout when component unmounts\n    };\n  }, [check]);",
-    "new": "  useEffect(() => {\n    if (isReducedMotion()) { setActive(Boolean(check)); return; }\n    const media = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n    let done = false, timer = 0;\n    const finish = () => { if (done) return; done = true; window.clearTimeout(timer); media.removeEventListener(\"change\", changed); setActive(current => !current); };\n    const changed = () => { if (media.matches) finish(); };\n    timer = window.setTimeout(finish, 100);\n    media.addEventListener(\"change\", changed);\n    return () => { done = true; window.clearTimeout(timer); media.removeEventListener(\"change\", changed); };\n  }, [check]);",
+    "new": "  useLayoutEffect(() => {\n    setActive(Boolean(check));\n  }, [check]);",
     "expectedCount": 1,
-    "why": "Finish a pending real day flip once on native reduce; completed/manual day selections remain untouched"
+    "why": "Apply each changed preset absolutely and synchronously; remove only the 100ms automatic bootstrap inversion, retaining native-click state and the original 1000ms CSS flip transition"
   },
   {
     "pack": "animata",
@@ -1387,5 +1387,13 @@
     "new": "<hr className=\"rounded-lg\" style={{ width: 2, height: Math.max(4, size * 0.08), backgroundColor: textColor }} />",
     "expectedCount": 1,
     "why": "Scale clock mark length with the existing clockSize while leaving all hour/minute/offset calculations unchanged"
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/emoji-reaction/index.tsx",
+    "old": "<AnimatePresence>\n        {isOpen ? (",
+    "new": "<AnimatePresence key={!isOpen && (shouldReduceMotion || (typeof document !== \"undefined\" && document.documentElement.classList.contains(\"paused\"))) ? \"picker-closed-static\" : \"picker\"}>\n        {isOpen ? (",
+    "expectedCount": 1,
+    "why": "Only when the picker is closed under reduced/frozen playback, replace its empty exit boundary to detach nested frozen Motion exits. While open the boundary key stays constant, preserving trigger/menu identity, focus and parent reaction state; normal exit variants/timings remain unchanged."
   }
 ]

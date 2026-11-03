@@ -34,8 +34,8 @@
       "source": "animata/card/reminder-scheduler.tsx",
       "target": "animata/card/reminder-scheduler.tsx",
       "originalSha256": "53e9a5ca4bf42c0f227fe2206f501687c543f87f94451c1826c4aab4dea77ec1",
-      "sha256": "75d1ea6bf5f172b6108f0e6c8cefbe08bd098405f589459227afe06e7006ac58",
-      "adaptation": "module alias only; Read current reduced/static preference for weekday tiles; Initial reduced/static weekday reflects checked state without frozen timer; Finish a pending real day flip once on native reduce; completed/manual day selections remain untouched; Name actual weekday toggle and expose selection"
+      "sha256": "3c4cd385bf867484a13fe92b696730b1742f109d4160d0cc3fb8442dcd911efc",
+      "adaptation": "module alias only; Commit actual supplied weekday state before the next native input/paint; no asynchronous initialization may invert a user choice; The first rendered weekday state matches the supplied check prop even before the first preview clock tick; Apply each changed preset absolutely and synchronously; remove only the 100ms automatic bootstrap inversion, retaining native-click state and the original 1000ms CSS flip transition; Name actual weekday toggle and expose selection"
     },
     {
       "source": "animata/widget/calendar-widget.tsx",

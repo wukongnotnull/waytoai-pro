@@ -8546,9 +8546,9 @@
       "en": "Reordering Asset Swap Quote Panel"
     },
     "meaning": {
-      "zh-CN": "切换支付与接收资产时两行按身份重排，输入与Max按钮驱动滚动报价及费用信息。",
-      "zh-TW": "切換支付與接收資產時兩列按身分重排，輸入與Max按鈕驅動捲動報價及費用資訊。",
-      "en": "Pay and receive assets reorder by identity on flip; amount and Max update a rolling quote with fee and impact details."
+      "zh-CN": "切换支付与接收资产时两个面板按身份重排，输入与Max按钮驱动滚动报价及费用信息。",
+      "zh-TW": "切換支付與接收資產時兩個面板按身分重排，輸入與Max按鈕驅動捲動報價及費用資訊。",
+      "en": "Pay and receive asset panels reorder by identity on flip; amount and Max update a rolling quote with fee and impact details."
     },
     "use": {
       "zh-CN": "用于双资产兑换界面演示；使用固定本地虚构报价，不接钱包、网络或真实交易。",
@@ -8596,9 +8596,9 @@
     ],
     "category": "submission",
     "summary": {
-      "zh-CN": "切换支付与接收资产时两行按身份重排，输入与Max按钮驱动滚动报价及费用信息。",
-      "zh-TW": "切換支付與接收資產時兩列按身分重排，輸入與Max按鈕驅動捲動報價及費用資訊。",
-      "en": "Pay and receive assets reorder by identity on flip; amount and Max update a rolling quote with fee and impact details."
+      "zh-CN": "切换支付与接收资产时两个面板按身份重排，输入与Max按钮驱动滚动报价及费用信息。",
+      "zh-TW": "切換支付與接收資產時兩個面板按身分重排，輸入與Max按鈕驅動捲動報價及費用資訊。",
+      "en": "Pay and receive asset panels reorder by identity on flip; amount and Max update a rolling quote with fee and impact details."
     },
     "ask": {
       "zh-CN": "请在我的项目加入这个交互：双资产换向与本地报价面板",
@@ -8607,17 +8607,17 @@
     },
     "spec": {
       "zh-CN": [
-        "切换支付与接收资产时两行按身份重排，输入与Max按钮驱动滚动报价及费用信息。",
+        "切换支付与接收资产时两个面板按身份重排，输入与Max按钮驱动滚动报价及费用信息。",
         "演示参数：{\"from\":{\"name\":\"Local Credits\",\"symbol\":\"LOC\",\"balance\":100},\"to\":{\"name\":\"Demo Points\",\"symbol\":\"PTS\",\"balance\":50},\"slippage\":0.005}",
         "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
       ],
       "zh-TW": [
-        "切換支付與接收資產時兩列按身分重排，輸入與Max按鈕驅動捲動報價及費用資訊。",
+        "切換支付與接收資產時兩個面板按身分重排，輸入與Max按鈕驅動捲動報價及費用資訊。",
         "示範參數：{\"from\":{\"name\":\"Local Credits\",\"symbol\":\"LOC\",\"balance\":100},\"to\":{\"name\":\"Demo Points\",\"symbol\":\"PTS\",\"balance\":50},\"slippage\":0.005}",
         "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
       ],
       "en": [
-        "Pay and receive assets reorder by identity on flip; amount and Max update a rolling quote with fee and impact details.",
+        "Pay and receive asset panels reorder by identity on flip; amount and Max update a rolling quote with fee and impact details.",
         "Demo parameters: {\"from\":{\"name\":\"Local Credits\",\"symbol\":\"LOC\",\"balance\":100},\"to\":{\"name\":\"Demo Points\",\"symbol\":\"PTS\",\"balance\":50},\"slippage\":0.005}",
         "Respect reduced motion; pause offscreen and preserve keyboard interaction."
       ]

@@ -34,8 +34,8 @@
       "source": "packages/smoothui/components/emoji-reaction/index.tsx",
       "target": "packages/smoothui/components/emoji-reaction/index.tsx",
       "originalSha256": "798a2c9dddc4f3788313301f7d926316f63ff0c786540bd33415b4325846ddae",
-      "sha256": "5f6f2fdf317a7fab2f9cedfa679a7a3db2be08562f49e40c05a46f0b814a1abc",
-      "adaptation": "module alias only; Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change.; Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values.; The picker motion div is nested inside a plain positioning span; a reduced frozen clock cannot advance the closed opacity0 variant. Render its real open variant immediately while preserving normal entrance and keyboard selection."
+      "sha256": "293f70047b7082c5225627fc347a8e02fbda77d30e082a60517d35e716a66b95",
+      "adaptation": "module alias only; Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change.; Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values.; The picker motion div is nested inside a plain positioning span; a reduced frozen clock cannot advance the closed opacity0 variant. Render its real open variant immediately while preserving normal entrance and keyboard selection.; Only when the picker is closed under reduced/frozen playback, replace its empty exit boundary to detach nested frozen Motion exits. While open the boundary key stays constant, preserving trigger/menu identity, focus and parent reaction state; normal exit variants/timings remain unchanged."
     },
     {
       "source": "packages/smoothui/components/vector-editor-toolbar/index.tsx",

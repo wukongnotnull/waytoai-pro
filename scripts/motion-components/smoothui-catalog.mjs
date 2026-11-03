@@ -479,9 +479,9 @@ export const smoothuiSamples = [
       "en": "Reordering Asset Swap Quote Panel"
     },
     "meaning": {
-      "zh-CN": "切换支付与接收资产时两行按身份重排，输入与Max按钮驱动滚动报价及费用信息。",
-      "zh-TW": "切換支付與接收資產時兩列按身分重排，輸入與Max按鈕驅動捲動報價及費用資訊。",
-      "en": "Pay and receive assets reorder by identity on flip; amount and Max update a rolling quote with fee and impact details."
+      "zh-CN": "切换支付与接收资产时两个面板按身份重排，输入与Max按钮驱动滚动报价及费用信息。",
+      "zh-TW": "切換支付與接收資產時兩個面板按身分重排，輸入與Max按鈕驅動捲動報價及費用資訊。",
+      "en": "Pay and receive asset panels reorder by identity on flip; amount and Max update a rolling quote with fee and impact details."
     },
     "use": {
       "zh-CN": "用于双资产兑换界面演示；使用固定本地虚构报价，不接钱包、网络或真实交易。",
