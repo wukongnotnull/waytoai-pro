@@ -120,8 +120,9 @@ it.each(['zh-CN','zh-TW','en'])('mixes all sources in categories, cleans legacy 
   d.querySelector('#filter-packs-navigation').click()
   expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(w.MP_CATALOG.elements.filter(e=>e.taxonomy.path[0]==='navigation').length)
   const q=d.querySelector('#q');q.value='Gooey';q.dispatchEvent(new w.Event('input'))
-  expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(1)
-  expect(d.querySelector('.tile-box:not([hidden]) .tile').dataset.id).toBe('B002')
+  // Both reviewed navigation effects match the same real keyword: the liquid
+  // expanding menu and the independently implemented adhesive icon tabs.
+  expect(Array.from(d.querySelectorAll('.tile-box:not([hidden]) .tile')).map(e=>e.dataset.id).sort()).toEqual(['B002','N007'])
   expect(w.location.search).not.toMatch(/source=|pack=/)
   expect(w.location.search).toContain('category=navigation')
   const before=w.location.search

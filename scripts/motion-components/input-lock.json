@@ -148,6 +148,46 @@
         "components/tips-panel-clean.tsx",
         "illustrations/layer-stack.tsx"
       ]
+    },
+    "smoothui": {
+      "repo": "educlopez/smoothui",
+      "ref": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "paths": [
+        "LICENSE",
+        "packages/smoothui-utils/cn.ts",
+        "packages/smoothui/components/pinned-list/index.tsx",
+        "packages/smoothui/components/duration-picker/index.tsx",
+        "packages/smoothui/components/emoji-reaction/index.tsx",
+        "packages/smoothui/components/vector-editor-toolbar/index.tsx",
+        "packages/smoothui/components/wallet-card/index.tsx",
+        "packages/smoothui/components/dither-chart/index.tsx",
+        "packages/smoothui/components/contribution-graph/index.tsx",
+        "packages/smoothui/components/book/index.tsx",
+        "packages/smoothui/components/music-toggle/index.tsx",
+        "packages/smoothui/components/swap-panel/index.tsx",
+        "packages/smoothui/components/smooth-button/index.tsx",
+        "packages/smoothui/components/smooth-button/smooth-button.base.tsx"
+      ]
+    },
+    "animata": {
+      "repo": "codse/animata",
+      "ref": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+      "paths": [
+        "LICENSE.md",
+        "lib/utils.ts",
+        "animata/widget/water-tracker.tsx",
+        "animata/card/survey-card.tsx",
+        "animata/card/reminder-scheduler.tsx",
+        "animata/widget/calendar-widget.tsx",
+        "animata/card/score-card.tsx",
+        "animata/widget/team-clock.tsx",
+        "animata/tabs/gooey-tabs.tsx",
+        "animata/tabs/shared.ts",
+        "animata/container/sibling-focus-nav.tsx",
+        "animata/graphs/ring-chart.tsx",
+        "animata/graphs/donut-chart.tsx",
+        "animata/background/boids-ecosystem.tsx"
+      ]
     }
   },
   "files": {

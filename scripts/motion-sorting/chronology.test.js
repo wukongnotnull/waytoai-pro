@@ -101,8 +101,10 @@ test('limits merged substantive updates to affected complete projects and domain
   expect(repair.refs).toEqual(['movin--domain'])
 })
 
-test('records reviewed CI repairs without refreshing other new items', () => {
-  const result = createChronology(entries, history)
+test('preserves the original integration CI repair snapshot without refreshing its other new items', () => {
+  // Later, separately reviewed repairs must not rewrite this historical batch.
+  const snapshot = { ...history, updates: history.updates.filter(event => event.at <= '2026-11-03T06:32:13.000Z') }
+  const result = createChronology(entries, snapshot)
   const repaired = new Map([['kokonut--ai-branches', '2026-11-03T05:53:22.000Z'], ['kokonut--location-picker', '2026-11-03T05:53:22.000Z'], ['affectui--email-draft', '2026-11-03T06:32:13.000Z']])
   for (const ref of history.additions.find(event => event.refs.includes('kokonut--ai-branches')).refs) {
     expect(result[ref].addedAt).toBe('2026-11-03T03:18:13.000Z')

@@ -6,7 +6,7 @@ import {resolve,dirname} from 'node:path'
 import {pathToFileURL} from 'node:url'
 
 const catalogPath='public/motion-prompt/components/catalog.json',lockPath='scripts/motion-components/input-lock.json'
-const dailyPacks=new Set(['movin','fancy','kokonut','affectui'])
+const dailyPacks=new Set(['movin','fancy','kokonut','affectui','smoothui','animata'])
 const representatives=['velora--file-drop','fluid--dropdown','libraries--metal-fx','magicui--animated-subscribe-button','primitives--toolbar-dynamic','movin--domain','fancy--elastic-line']
 const canonical=value=>JSON.stringify(value,(_,item)=>item&&typeof item==='object'&&!Array.isArray(item)?Object.fromEntries(Object.entries(item).sort(([a],[b])=>a.localeCompare(b))):item)
 const digest=value=>createHash('sha256').update(value).digest('hex')
@@ -87,7 +87,7 @@ export function createValidationPlan({before,after,changedPaths,base,beforeLock,
  for(const pack of packs){const representative=after.find(e=>e.pack===pack&&representatives.includes(e.ref))||after.find(e=>e.pack===pack);chosen.add(representative.ref)}
  const browserRefs=after.filter(e=>fullRegression||chosen.has(e.ref)).map(e=>e.ref)
  if(!reasons.length)reasons.push('No implementation change; representative browser regressions')
- return {version:1,base,fullRegression,reasons,changedPaths:[...new Set(changedPaths)].sort(),newRefs,updatedRefs,removedRefs,browserRefs,dailyRefs:after.filter(e=>browserRefs.includes(e.ref)&&dailyPacks.has(e.pack)).map(e=>e.ref),legacyRefs:['lp--magnetic-button','web-motion--blur-up-gallery'],additionalChecksRequired:newRefs.filter(ref=>!['velora','fluid','libraries','magicui','primitives','movin','fancy','kokonut','affectui'].includes(current.get(ref).pack)),staticChecks:'full',catalogDigest:digest(canonical(after))}
+ return {version:1,base,fullRegression,reasons,changedPaths:[...new Set(changedPaths)].sort(),newRefs,updatedRefs,removedRefs,browserRefs,dailyRefs:after.filter(e=>browserRefs.includes(e.ref)&&dailyPacks.has(e.pack)).map(e=>e.ref),legacyRefs:['lp--magnetic-button','web-motion--blur-up-gallery'],additionalChecksRequired:newRefs.filter(ref=>!['velora','fluid','libraries','magicui','primitives','movin','fancy','kokonut','affectui','smoothui','animata'].includes(current.get(ref).pack)),staticChecks:'full',catalogDigest:digest(canonical(after))}
 }
 
 export function planValidation({cwd=process.cwd(),base}){

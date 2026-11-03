@@ -336,7 +336,7 @@ export default function AITokenAlternatives({
             )}
           </p>
 
-          <AnimatePresence>
+          <AnimatePresence key={!open && (reduceMotion || (typeof document !== "undefined" && document.documentElement.classList.contains("paused"))) ? "alternatives-closed-static" : "alternatives"}>
             {open && openSlot && (
               <Alternatives
                 current={choice[openSlot.id]}

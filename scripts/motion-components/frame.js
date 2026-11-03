@@ -36,7 +36,11 @@
     var startTime=Object.getOwnPropertyDescriptor(animationPrototype,'startTime');
     if(startTime&&startTime.set&&startTime.configurable)Object.defineProperty(animationPrototype,'startTime',{
       configurable:true,enumerable:startTime.enumerable,get:startTime.get,
-      set:function(value){startTime.set.call(this,value);if(shouldHold()&&this.playState==='running'){heldAnimations.add(this);this.pause()}}
+      set:function(value){
+        var clock=window.MP_PREVIEW_CLOCK;
+        startTime.set.call(this,clock?clock.toNativeTime(value):value);
+        if(shouldHold()&&this.playState==='running'){heldAnimations.add(this);this.pause()}
+      }
     });
   }
   function staticMode(){document.documentElement.dataset.static=String(reduced.matches||parentReduced);syncAnimations()}

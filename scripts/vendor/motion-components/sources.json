@@ -34,5 +34,13 @@
   "affectui": {
     "repo": "flohoeller/affectui",
     "ref": "4b2703160b4f6851accf77f751c4d8c7fd6eb06f"
+  },
+  "smoothui": {
+    "repo": "educlopez/smoothui",
+    "ref": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd"
+  },
+  "animata": {
+    "repo": "codse/animata",
+    "ref": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8"
   }
 }

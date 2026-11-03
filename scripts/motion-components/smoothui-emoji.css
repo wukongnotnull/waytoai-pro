@@ -1,0 +1,3 @@
+/* Picker-only fit and immediate open-state paint inside a paused preview. */
+[data-smoothui="emoji-reaction"] [aria-haspopup="menu"] + span{--tw-translate-x:0;--tw-translate-y:0;left:auto;right:0;translate:0 0;transform:none;max-width:calc(100vw - 16px)}
+html[data-static="true"] [data-smoothui="emoji-reaction"] [aria-haspopup="menu"][aria-expanded="true"] + span [role="menu"],html[data-static="true"] [data-smoothui="emoji-reaction"] [aria-haspopup="menu"][aria-expanded="true"] + span [role="menuitem"],html.paused [data-smoothui="emoji-reaction"] [aria-haspopup="menu"][aria-expanded="true"] + span [role="menu"],html.paused [data-smoothui="emoji-reaction"] [aria-haspopup="menu"][aria-expanded="true"] + span [role="menuitem"]{opacity:1!important;transform:none!important}

@@ -707,5 +707,701 @@
     "new": "  const enter = {\n    \"data-koko-enter\": \"true\",\n",
     "expectedCount": 1,
     "why": "Mark only TokenView entry spread nodes which always animate to opacity1/filter blur0; a local reduce selector settles these after dynamic MQL freeze without overriding confidence bars/heat colors/intentional opacity."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/pinned-list/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/duration-picker/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/emoji-reaction/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/vector-editor-toolbar/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/wallet-card/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/wallet-card/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button",
+    "expectedCount": 1,
+    "why": "Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/dither-chart/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/book/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/music-toggle/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/swap-panel/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/swap-panel/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button",
+    "expectedCount": 1,
+    "why": "Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/smooth-button/smooth-button.base.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui-utils/cn.ts",
+    "old": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+    "new": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\n// WayToAI: react to real reduced-motion changes while keeping component state.\nimport {Children,cloneElement,createElement,isValidElement,useSyncExternalStore} from 'react';\nimport {AnimatePresence as MotionPresence} from 'motion/react';\nexport function isReducedMotion(){return typeof window!==\"undefined\"&&(window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches||document.documentElement.dataset.static===\"true\")}\nconst subscribeReduced=(notify:()=>void)=>{const media=window.matchMedia(\"(prefers-reduced-motion: reduce)\");media.addEventListener(\"change\",notify);return()=>media.removeEventListener(\"change\",notify)};\nexport function useReducedMotion(){return useSyncExternalStore(subscribeReduced,isReducedMotion,()=>false)}\nexport function PreviewPresence({children,...props}:any){const reduced=useReducedMotion();const content=Children.map(children,child=>reduced&&isValidElement(child)?cloneElement(child as any,{initial:false,exit:undefined,transition:{duration:0,delay:0,type:false}}):child);return createElement(MotionPresence,{...props,initial:reduced?false:props.initial,mode:reduced?'sync':props.mode},content)}\n",
+    "expectedCount": 1,
+    "why": "Subscribe to native reduced-motion changes and preserve stable Presence keys/state when the parent preview clock freezes, preserving every normal upstream animation."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/pinned-list/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/duration-picker/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/emoji-reaction/index.tsx",
+    "old": "import {\n  AnimatePresence,\n  motion,\n  useAnimate,\n  useReducedMotion,\n} from \"motion/react\";",
+    "new": "import { motion, useAnimate } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/vector-editor-toolbar/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/wallet-card/index.tsx",
+    "old": "import {\n  AnimatePresence,\n  motion,\n  useMotionTemplate,\n  useMotionValue,\n  useReducedMotion,\n  useSpring,\n} from \"motion/react\";",
+    "new": "import { motion, useMotionTemplate, useMotionValue, useSpring } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/dither-chart/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "import { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/contribution-graph/index.tsx",
+    "old": "import { motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/book/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "import { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/music-toggle/index.tsx",
+    "old": "import {\n  AnimatePresence,\n  motion,\n  useAnimationFrame,\n  useMotionValue,\n  useReducedMotion,\n} from \"motion/react\";",
+    "new": "import { motion, useAnimationFrame, useMotionValue } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/swap-panel/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/smooth-button/smooth-button.base.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/contribution-graph/index.tsx",
+    "old": "  const handleDayHover = (day: ContributionData, event: React.MouseEvent) => {\n    if (showTooltips && day.date) {\n      setHoveredDay(day);\n      setTooltipPosition({ x: event.clientX, y: event.clientY });\n    }\n  };",
+    "new": "  const handleDayHover = (day: ContributionData, event: React.MouseEvent | React.FocusEvent) => {\n    if (showTooltips && day.date) {\n      setHoveredDay(day);\n      const bounds = event.currentTarget.getBoundingClientRect();\n      setTooltipPosition({ x: Math.max(0, Math.min(bounds.left, window.innerWidth - 230)), y: Math.max(48, bounds.top) });\n    }\n  };",
+    "expectedCount": 1,
+    "why": "Anchor the same daily-data tooltip to the focused/tapped cell, including coarse-pointer devices; clamp its viewport position without changing date/intensity algorithms."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/contribution-graph/index.tsx",
+    "old": "                      onMouseEnter={(e) => handleDayHover(dayData, e)}\n                      onMouseLeave={handleDayLeave}",
+    "new": "                      onMouseEnter={(e) => handleDayHover(dayData, e)}\n                      onMouseLeave={handleDayLeave}\n                      onFocus={(e) => handleDayHover(dayData, e)}\n                      onBlur={handleDayLeave}\n                      onClick={(e) => handleDayHover(dayData, e)}\n                      onKeyDown={(e) => { if (e.key === \"Escape\") handleDayLeave(); if (e.key === \" \") e.preventDefault(); }}\n                      tabIndex={showTooltips ? 0 : -1}\n                      role=\"button\"\n                      aria-label={`${formatDate(dayData.date)}: ${getContributionText(dayData.count)}`}",
+    "expectedCount": 1,
+    "why": "Give existing daily tooltip data real focus/tap access in addition to mouse hover. Escape dismisses; preserve original heatmap and full date/count text."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/contribution-graph/index.tsx",
+    "old": "  const [dateString] = currentDate.toISOString().split(\"T\");",
+    "new": "  const dateString = [currentDate.getFullYear(), String(currentDate.getMonth() + 1).padStart(2, \"0\"), String(currentDate.getDate()).padStart(2, \"0\")].join(\"-\");",
+    "expectedCount": 1,
+    "why": "A calendar day is local civil time, not a UTC instant: local midnight in Asia/Shanghai must not become the previous date and lose the supplied daily data."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/contribution-graph/index.tsx",
+    "old": "    const date = new Date(dateString);",
+    "new": "    const date = new Date(dateString + \"T12:00:00\");",
+    "expectedCount": 1,
+    "why": "Format the same civil date in negative UTC offsets without interpreting the bare ISO calendar day as UTC midnight."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/emoji-reaction/index.tsx",
+    "old": "              initial=\"closed\"",
+    "new": "              initial={shouldReduceMotion ? false : \"closed\"}",
+    "expectedCount": 1,
+    "why": "The picker motion div is nested inside a plain positioning span; a reduced frozen clock cannot advance the closed opacity0 variant. Render its real open variant immediately while preserving normal entrance and keyboard selection."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/music-toggle/index.tsx",
+    "old": "            <motion.circle\n              animate={{\n                strokeDashoffset: circumference * (1 - progress),\n              }}\n              className=\"text-brand\"\n              cx=\"50\"\n              cy=\"50\"\n              fill=\"none\"\n              r={RING_RADIUS}\n              stroke=\"currentColor\"\n              strokeDasharray={circumference}\n              strokeLinecap=\"round\"\n              strokeWidth={RING_STROKE_WIDTH}\n              transition={\n                shouldReduceMotion\n                  ? { duration: 0 }\n                  : { duration: 0.25, ease: MOVEMENT_EASE }\n              }\n            />",
+    "new": "            {shouldReduceMotion ? (\n            <circle\n              className=\"text-brand\"\n              cx=\"50\" cy=\"50\" fill=\"none\" r={RING_RADIUS}\n              stroke=\"currentColor\" strokeDasharray={circumference}\n              strokeDashoffset={circumference * (1 - progress)}\n              strokeLinecap=\"round\" strokeWidth={RING_STROKE_WIDTH}\n            />\n            ) : (\n            <motion.circle\n              animate={{\n                strokeDashoffset: circumference * (1 - progress),\n              }}\n              className=\"text-brand\"\n              cx=\"50\"\n              cy=\"50\"\n              fill=\"none\"\n              r={RING_RADIUS}\n              stroke=\"currentColor\"\n              strokeDasharray={circumference}\n              strokeLinecap=\"round\"\n              strokeWidth={RING_STROKE_WIDTH}\n              transition={\n                shouldReduceMotion\n                  ? { duration: 0 }\n                  : { duration: 0.25, ease: MOVEMENT_EASE }\n              }\n            />\n            )}",
+    "expectedCount": 1,
+    "why": "A frozen reduced preview cannot process even a zero-duration Motion RAF. Use an ordinary declarative SVG circle for the current reduced-mode progress only, preserving ring geometry, controlled seek and every normal animation."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/duration-picker/index.tsx",
+    "old": "type TypingState = { index: number; text: string };",
+    "new": "type TypingState = { index: number; text: string; at: number };",
+    "expectedCount": 1,
+    "why": "Use trusted native keyboard event timestamps to expire the existing 600ms two-digit window, including when preview timers are paused/reduced. Do not alter frame clocks, typed values or normal in-window composition."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/duration-picker/index.tsx",
+    "old": "(index: number, digit: string) => {",
+    "new": "(index: number, digit: string, at: number) => {",
+    "expectedCount": 1,
+    "why": "Use trusted native keyboard event timestamps to expire the existing 600ms two-digit window, including when preview timers are paused/reduced. Do not alter frame clocks, typed values or normal in-window composition."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/duration-picker/index.tsx",
+    "old": "if (current && current.index === index && current.text.length === 1) {",
+    "new": "if (current && current.index === index && current.text.length === 1 && at - current.at <= TYPE_BUFFER_TIMEOUT_MS) {",
+    "expectedCount": 1,
+    "why": "Use trusted native keyboard event timestamps to expire the existing 600ms two-digit window, including when preview timers are paused/reduced. Do not alter frame clocks, typed values or normal in-window composition."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/duration-picker/index.tsx",
+    "old": "typingRef.current = { index, text: digit };",
+    "new": "typingRef.current = { index, text: digit, at };",
+    "expectedCount": 1,
+    "why": "Use trusted native keyboard event timestamps to expire the existing 600ms two-digit window, including when preview timers are paused/reduced. Do not alter frame clocks, typed values or normal in-window composition."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/duration-picker/index.tsx",
+    "old": "handleDigit(index, event.key);",
+    "new": "handleDigit(index, event.key, event.timeStamp);",
+    "expectedCount": 1,
+    "why": "Use trusted native keyboard event timestamps to expire the existing 600ms two-digit window, including when preview timers are paused/reduced. Do not alter frame clocks, typed values or normal in-window composition."
+  },
+  {
+    "pack": "animata",
+    "path": "lib/utils.ts",
+    "old": "import { clsx, type ClassValue } from 'clsx'\nimport { twMerge } from 'tailwind-merge'\nexport function cn(...inputs: ClassValue[]) { return twMerge(clsx(inputs)) }\n",
+    "new": "import { clsx, type ClassValue } from 'clsx'\nimport { twMerge } from 'tailwind-merge'\nexport function cn(...inputs: ClassValue[]) { return twMerge(clsx(inputs)) }\n\n// WayToAI reduced-motion adaptation: subscribe to current preference, preserve state.\nimport {Children,cloneElement,createElement,isValidElement,useSyncExternalStore} from 'react'\nimport {AnimatePresence as MotionPresence} from 'motion/react'\nexport function isReducedMotion(){return typeof window!=='undefined'&&(window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.static==='true')}\nconst subscribeReduced=(notify:()=>void)=>{const media=window.matchMedia('(prefers-reduced-motion: reduce)');media.addEventListener('change',notify);return()=>media.removeEventListener('change',notify)}\nexport function useReducedMotion(){return useSyncExternalStore(subscribeReduced,isReducedMotion,()=>false)}\nexport function reducedInitial(value:any){return isReducedMotion()?false:value}\nexport function reducedTransition(value:any){return isReducedMotion()?{duration:0,delay:0,type:false}:value}\nexport function PreviewPresence({children,...props}:any){\n const reduced=useReducedMotion()\n const content=Children.map(children,child=>reduced&&isValidElement(child)?cloneElement(child as any,{initial:false,exit:undefined,transition:{duration:0,delay:0,type:false}}):child)\n return createElement(MotionPresence,{...props,initial:reduced?false:props.initial,mode:reduced?'sync':props.mode},content)\n}\n",
+    "expectedCount": 1,
+    "why": "Use the same live reduced-motion adapter with stable Children.map keys in both modes; preserve existing state and DOM identity"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/calendar-widget.tsx",
+    "old": "import { AnimatePresence, motion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { useReducedMotion, PreviewPresence as AnimatePresence, reducedInitial, reducedTransition, isReducedMotion } from \"@animata/lib/utils\";",
+    "expectedCount": 1,
+    "why": "Preserve normal Motion while providing live reduced/static completion and stable Presence structure"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/calendar-widget.tsx",
+    "old": "initial={{ scale: 0.9, opacity: 0 }}",
+    "new": "initial={reducedInitial({ scale: 0.9, opacity: 0 })}",
+    "expectedCount": 1,
+    "why": "Reduced/static entries paint their actual animate target; normal initial values unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/calendar-widget.tsx",
+    "old": "initial={{ opacity: 0, y: 20 }}",
+    "new": "initial={reducedInitial({ opacity: 0, y: 20 })}",
+    "expectedCount": 1,
+    "why": "Reduced/static entries paint their actual animate target; normal initial values unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/calendar-widget.tsx",
+    "old": "initial={{ opacity: 0, x: -20 }}",
+    "new": "initial={reducedInitial({ opacity: 0, x: -20 })}",
+    "expectedCount": 1,
+    "why": "Reduced/static entries paint their actual animate target; normal initial values unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/calendar-widget.tsx",
+    "old": "initial={{ opacity: 0 }}",
+    "new": "initial={reducedInitial({ opacity: 0 })}",
+    "expectedCount": 1,
+    "why": "Reduced/static entries paint their actual animate target; normal initial values unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/calendar-widget.tsx",
+    "old": "transition={{ duration: 0.3 }}",
+    "new": "transition={reducedTransition({ duration: 0.3 })}",
+    "expectedCount": 1,
+    "why": "Reduced/static transitions have no frozen delay; normal source timing unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/calendar-widget.tsx",
+    "old": "transition={{\n                      type: \"spring\",\n                      stiffness: 300,\n                      damping: 20,\n                    }}",
+    "new": "transition={reducedTransition({\n                      type: \"spring\",\n                      stiffness: 300,\n                      damping: 20,\n                    })}",
+    "expectedCount": 1,
+    "why": "Reduced/static transitions have no frozen delay; normal source timing unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/calendar-widget.tsx",
+    "old": "transition={{ duration: 0.2 }}",
+    "new": "transition={reducedTransition({ duration: 0.2 })}",
+    "expectedCount": 1,
+    "why": "Reduced/static transitions have no frozen delay; normal source timing unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/calendar-widget.tsx",
+    "old": "transition={{ delay: index * 0.1 }}",
+    "new": "transition={reducedTransition({ delay: index * 0.1 })}",
+    "expectedCount": 1,
+    "why": "Reduced/static transitions have no frozen delay; normal source timing unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/card/score-card.tsx",
+    "old": "import { motion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { useReducedMotion, PreviewPresence as AnimatePresence, reducedInitial, reducedTransition, isReducedMotion } from \"@animata/lib/utils\";",
+    "expectedCount": 1,
+    "why": "Preserve normal Motion while providing live reduced/static completion and stable Presence structure"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/card/score-card.tsx",
+    "old": "initial={{ opacity: 0 }}",
+    "new": "initial={reducedInitial({ opacity: 0 })}",
+    "expectedCount": 1,
+    "why": "Reduced/static entries paint their actual animate target; normal initial values unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/card/score-card.tsx",
+    "old": "transition={{ type: \"spring\", stiffness: 200, damping: 20 }}",
+    "new": "transition={reducedTransition({ type: \"spring\", stiffness: 200, damping: 20 })}",
+    "expectedCount": 1,
+    "why": "Reduced/static transitions have no frozen delay; normal source timing unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/card/score-card.tsx",
+    "old": "transition={{ duration: 0.5 }}",
+    "new": "transition={reducedTransition({ duration: 0.5 })}",
+    "expectedCount": 1,
+    "why": "Reduced/static transitions have no frozen delay; normal source timing unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/card/score-card.tsx",
+    "old": "transition={{ duration: 4 }}",
+    "new": "transition={reducedTransition({ duration: 0.2 })}",
+    "expectedCount": 1,
+    "why": "Make the actual scorer notice finish fading before its unchanged 3-second removal; the upstream 4-second entry never reached readable opacity"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "import { AnimatePresence, motion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { useReducedMotion, PreviewPresence as AnimatePresence, reducedInitial, reducedTransition, isReducedMotion } from \"@animata/lib/utils\";",
+    "expectedCount": 1,
+    "why": "Preserve normal Motion while providing live reduced/static completion and stable Presence structure"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "initial={isMobile ? { opacity: 1 } : { width: 0, opacity: 0 }}",
+    "new": "initial={reducedInitial(isMobile ? { opacity: 1 } : { width: 0, opacity: 0 })}",
+    "expectedCount": 1,
+    "why": "Reduced/static entries paint their actual animate target; normal initial values unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "initial={isMobile ? { x: 0 } : { x: \"100%\" }}",
+    "new": "initial={reducedInitial(isMobile ? { x: 0 } : { x: \"100%\" })}",
+    "expectedCount": 1,
+    "why": "Reduced/static entries paint their actual animate target; normal initial values unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "initial={{ opacity: 0, y: 10 }}",
+    "new": "initial={reducedInitial({ opacity: 0, y: 10 })}",
+    "expectedCount": 2,
+    "why": "Reduced/static entries paint their actual animate target; normal initial values unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "transition={{ duration: animationDuration }}",
+    "new": "transition={reducedTransition({ duration: animationDuration })}",
+    "expectedCount": 6,
+    "why": "Reduced/static transitions have no frozen delay; normal source timing unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "transition={{ duration: props.animationDuration }}",
+    "new": "transition={reducedTransition({ duration: props.animationDuration })}",
+    "expectedCount": 3,
+    "why": "Reduced/static transitions have no frozen delay; normal source timing unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "transition={{ duration: 0.3 }}",
+    "new": "transition={reducedTransition({ duration: 0.3 })}",
+    "expectedCount": 2,
+    "why": "Reduced/static transitions have no frozen delay; normal source timing unchanged"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/calendar-widget.tsx",
+    "old": "  const resolvedEvents =",
+    "new": "  useReducedMotion();\n  const resolvedEvents =",
+    "expectedCount": 1,
+    "why": "Subscribe to current system preference without remounting calendar state"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "  const [state, dispatch] =",
+    "new": "  useReducedMotion();\n  const [state, dispatch] =",
+    "expectedCount": 1,
+    "why": "Subscribe to current system preference while preserving user/clock state"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/card/score-card.tsx",
+    "old": "  const [scored, setScored] =",
+    "new": "  useReducedMotion();\n  const [scored, setScored] =",
+    "expectedCount": 1,
+    "why": "Subscribe to native reduced preference during a goal transition"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/card/survey-card.tsx",
+    "old": "ref={containerRef}",
+    "new": "ref={containerRef}\n      tabIndex={0}\n      role=\"group\"\n      aria-label=\"Survey vote results\"",
+    "expectedCount": 1,
+    "why": "Expose existing focus reveal to keyboard and touch"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/card/reminder-scheduler.tsx",
+    "old": "import { useEffect, useId, useState } from \"react\";",
+    "new": "import { useLayoutEffect, useId, useState } from \"react\";",
+    "expectedCount": 1,
+    "why": "Commit actual supplied weekday state before the next native input/paint; no asynchronous initialization may invert a user choice"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/card/reminder-scheduler.tsx",
+    "old": "useState<boolean>(!check)",
+    "new": "useState<boolean>(Boolean(check))",
+    "expectedCount": 1,
+    "why": "The first rendered weekday state matches the supplied check prop even before the first preview clock tick"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/card/reminder-scheduler.tsx",
+    "old": "  useEffect(() => {\n    let timeoutId: NodeJS.Timeout;\n    if (check) {\n      timeoutId = setTimeout(() => {\n        setActive((current) => !current);\n      }, 100);\n    } else {\n      timeoutId = setTimeout(() => {\n        setActive((current) => !current);\n      }, 100);\n    }\n    return () => {\n      clearTimeout(timeoutId); // clear the timeout when component unmounts\n    };\n  }, [check]);",
+    "new": "  useLayoutEffect(() => {\n    setActive(Boolean(check));\n  }, [check]);",
+    "expectedCount": 1,
+    "why": "Apply each changed preset absolutely and synchronously; remove only the 100ms automatic bootstrap inversion, retaining native-click state and the original 1000ms CSS flip transition"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/card/reminder-scheduler.tsx",
+    "old": "        onClick={() => !disableClick && setActive((current) => !current)}",
+    "new": "        aria-label={initialText}\n        aria-pressed={active}\n        onClick={() => !disableClick && setActive((current) => !current)}",
+    "expectedCount": 1,
+    "why": "Name actual weekday toggle and expose selection"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/calendar-widget.tsx",
+    "old": "              data-date={date}",
+    "new": "              data-date={date}\n              aria-label={`Day ${date}`}\n              aria-pressed={selectedDate === date}",
+    "expectedCount": 1,
+    "why": "Accessible real date selection"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/calendar-widget.tsx",
+    "old": "behavior: \"smooth\"",
+    "new": "behavior: isReducedMotion() ? \"instant\" : \"smooth\"",
+    "expectedCount": 1,
+    "why": "Reduced scrolling retains centered date behavior without smooth motion"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/card/score-card.tsx",
+    "old": "          setTimeout(() => {",
+    "new": "          previewAfter(() => {",
+    "expectedCount": 2,
+    "why": "Normal goal delays retained; native reduction flushes pending transitions"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/card/score-card.tsx",
+    "old": "interface Team {",
+    "new": "\nfunction previewAfter(callback: () => void, delay: number) {\n  const media = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n  if (isReducedMotion()) { callback(); return; }\n  let timer = 0, done = false;\n  const finish = () => { if (done) return; done = true; window.clearTimeout(timer); media.removeEventListener(\"change\", changed); callback(); };\n  const changed = () => { if (media.matches) finish(); };\n  timer = window.setTimeout(finish, delay);\n  media.addEventListener(\"change\", changed);\n}\n\ninterface Team {",
+    "expectedCount": 1,
+    "why": "Mid-flight native reduce completes pending local score state without changing normal timers"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/card/score-card.tsx",
+    "old": "animate={{ height: scored ? 160 : 100 }}",
+    "new": "animate={{ height: scored ? 120 : 76 }}",
+    "expectedCount": 1,
+    "why": "Compact the same expanding goal geometry so the real score action fits a short gallery frame"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/card/score-card.tsx",
+    "old": "        className={`rounded-3xl ${scored ?",
+    "new": "        data-scored={scored}\n        className={`rounded-3xl ${scored ?",
+    "expectedCount": 1,
+    "why": "Expose real goal phase to scoped reduced terminal geometry"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/card/score-card.tsx",
+    "old": "        className=\"absolute bottom-4 right-4 rounded-full bg-white p-2\"",
+    "new": "        disabled={scored}\n        aria-label=\"Simulate goal\"\n        className=\"absolute bottom-4 right-4 rounded-full bg-white p-2\"",
+    "expectedCount": 1,
+    "why": "Prevent repeated pending goals and name the local action"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "window.innerWidth < 768",
+    "new": "window.innerWidth <= 420",
+    "expectedCount": 2,
+    "why": "Use iframe breakpoint so desktop sample can demonstrate expansion"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "      className={cn(\"flex cursor-pointer items-center rounded-lg p-3\", \"\")}",
+    "new": "      role=\"button\"\n      tabIndex={0}\n      aria-label={`Select ${props.name}`}\n      aria-pressed={props.isSelected}\n      onKeyDown={(event) => { if (event.key === \"Enter\" || event.key === \" \") { event.preventDefault(); handleClick(); } }}\n      onFocus={handleEnter}\n      onBlur={handleLeave}\n      className={cn(\"flex cursor-pointer items-center rounded-lg p-3\", \"\")}",
+    "expectedCount": 1,
+    "why": "Real member selection supports keyboard while retaining hover and click"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "className=\"absolute top-[50%] h-[100px] w-[5px] origin-bottom rounded-2xl\"",
+    "new": "data-clock-hand=\"hour\"\n          className=\"absolute top-[50%] w-[5px] origin-bottom rounded-2xl\"",
+    "expectedCount": 1,
+    "why": "Scale compact hour hand and identify actual angle for reduced final geometry"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "style={{ transformOrigin: \"50% 0%\", backgroundColor: textColor }}",
+    "new": "style={{ \"--animata-angle\": `${180 + hourDegrees + angle}deg`, height: `${size * 0.28}px`, transformOrigin: \"50% 0%\", backgroundColor: textColor } as React.CSSProperties}",
+    "expectedCount": 1,
+    "why": "Keep actual source hour/offset calculation in reduced terminal transform"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "className=\"absolute top-[50%] h-[120px] w-[4px] origin-bottom rounded-2xl\"",
+    "new": "data-clock-hand=\"minute\"\n          className=\"absolute top-[50%] w-[4px] origin-bottom rounded-2xl\"",
+    "expectedCount": 1,
+    "why": "Scale compact minute hand and retain actual angle"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "            transformOrigin: \"50% 0%\",",
+    "new": "            \"--animata-angle\": `${180 + minuteDegrees}deg`,\n            height: `${size * 0.38}px`,\n            transformOrigin: \"50% 0%\",",
+    "expectedCount": 1,
+    "why": "Expose actual minute angle and prevent compact clipping"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "className=\"absolute top-[50%] w-[2px] origin-bottom rounded-2xl bg-accent\"",
+    "new": "data-clock-hand=\"second\"\n          className=\"absolute top-[50%] w-[2px] origin-bottom rounded-2xl bg-accent\"",
+    "expectedCount": 1,
+    "why": "Identify actual second hand for reduced final geometry"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "style={{ height: `${size * 0.4}px`, transformOrigin: \"50% 0%\" }}",
+    "new": "style={{ \"--animata-angle\": `${180 + secondDegrees}deg`, height: `${size * 0.4}px`, transformOrigin: \"50% 0%\" } as React.CSSProperties}",
+    "expectedCount": 1,
+    "why": "Keep source second angle in reduced terminal transform"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/graphs/donut-chart.tsx",
+    "old": "import { cn } from \"@animata/lib/utils\";",
+    "new": "import { cn, isReducedMotion } from \"@animata/lib/utils\";",
+    "expectedCount": 1,
+    "why": "Read current reduced/static circle state"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/graphs/donut-chart.tsx",
+    "old": "const percentage = shouldUseValue ?",
+    "new": "const percentage = (shouldUseValue || isReducedMotion()) ?",
+    "expectedCount": 1,
+    "why": "Paint actual progress even before frozen entry timer"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/calendar-widget.tsx",
+    "old": "{daySymbols[(index + 4) % 7]}",
+    "new": "{daySymbols[(new Date(year, month - 1, 1).getDay() + index) % 7]}",
+    "expectedCount": 1,
+    "why": "Use the supplied fixed month/year to label each actual weekday accurately; November 2026 starts Sunday rather than the upstream hardcoded Thursday"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "style={{ transform: `rotate(${i * 30}deg) translate(0, -46%)` }}",
+    "new": "style={{ transform: `rotate(${i * 30}deg) translateY(-${size * 0.39}px)` }}",
+    "expectedCount": 1,
+    "why": "Place the actual twelve hour marks near the supplied clockSize rim; percent of the tiny mark itself had clustered them over the hands"
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/team-clock.tsx",
+    "old": "<hr className=\"h-[20px] w-[3px] rounded-lg\" style={{ backgroundColor: textColor }} />",
+    "new": "<hr className=\"rounded-lg\" style={{ width: 2, height: Math.max(4, size * 0.08), backgroundColor: textColor }} />",
+    "expectedCount": 1,
+    "why": "Scale clock mark length with the existing clockSize while leaving all hour/minute/offset calculations unchanged"
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/emoji-reaction/index.tsx",
+    "old": "<AnimatePresence>\n        {isOpen ? (",
+    "new": "<AnimatePresence key={!isOpen && (shouldReduceMotion || (typeof document !== \"undefined\" && document.documentElement.classList.contains(\"paused\"))) ? \"picker-closed-static\" : \"picker\"}>\n        {isOpen ? (",
+    "expectedCount": 1,
+    "why": "Only when the picker is closed under reduced/frozen playback, replace its empty exit boundary to detach nested frozen Motion exits. While open the boundary key stays constant, preserving trigger/menu identity, focus and parent reaction state; normal exit variants/timings remain unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-token-alternatives.tsx",
+    "old": "<AnimatePresence>\n            {open && openSlot && (",
+    "new": "<AnimatePresence key={!open && (reduceMotion || (typeof document !== \"undefined\" && document.documentElement.classList.contains(\"paused\"))) ? \"alternatives-closed-static\" : \"alternatives\"}>\n            {open && openSlot && (",
+    "expectedCount": 1,
+    "why": "When this Alternatives menu has closed during reduced/frozen playback, replace only its empty Presence boundary so the deep paused native exit cannot leave a pointer-blocking listbox. Open key, menu/focus identity, parent token choice and the normal 100ms exit remain unchanged."
   }
 ]

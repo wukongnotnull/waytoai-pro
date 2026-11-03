@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import {readable} from './reduced-checks.mjs'
 export async function checkDaily(page,f,e){
+ if(e.pack==='smoothui'){const {checkSmoothui}=await import('./smoothui-checks.mjs');return checkSmoothui(page,f,e)}
+ if(e.pack==='animata'){const {checkAnimata}=await import('./animata-checks.mjs');return checkAnimata(page,f,e)}
  if(e.pack==='kokonut'){const {checkKokonut}=await import('./kokonut-checks.mjs');return checkKokonut(page,f,e)}
  if(e.pack==='affectui'){const {checkAffectui}=await import('./affectui-checks.mjs');return checkAffectui(page,f,e)}
  if(e.pack&&!['movin','fancy'].includes(e.pack))throw new Error('Unsupported daily check pack: '+e.pack)
