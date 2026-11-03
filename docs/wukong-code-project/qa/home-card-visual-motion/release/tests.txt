@@ -1,0 +1,690 @@
+
+> waytoai-pro@1.0.0 test
+> vitest run && npm run test:blockhoops
+
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro-home-motion-release
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+10 │ @import 'bootstrap/scss/functions';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 10:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │ @import 'bootstrap/scss/variables';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 11:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+12 │ @import 'bootstrap/scss/variables-dark';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 12:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+13 │ @import 'bootstrap/scss/maps';
+   │         ^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 13:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+14 │ @import 'bootstrap/scss/mixins';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 14:9  root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$value"): $value; else: $arg)
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:55  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$key"): $key; else: if($arg == "$value", $value, $arg))
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:30  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($l1 > $l2): divide($l1 + 0.05, $l2 + 0.05); else: divide($l2 + 0.05, $l1 + 0.05))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+177 │   @return if($l1 > $l2, divide($l1 + .05, $l2 + .05), divide($l2 + .05, $l1 + .05));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 177:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass(divide($value, 255) < 0.04045): divide(divide($value, 255), 12.92); else: nth($_luminance-list, $value + 1))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+191 │     $value: if(divide($value, 255) < .04045, divide(divide($value, 255), 12.92), nth($_luminance-list, $value + 1));
+    │             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 191:13  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($weight > 0): shade-color($color, $weight); else: tint-color($color, -$weight))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+217 │   @return if($weight > 0, shade-color($color, $weight), tint-color($color, -$weight));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 217:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+207 │   @return mix(white, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 207:11  tint-color()
+    node_modules/bootstrap/scss/_variables.scss 79:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+212 │   @return mix(black, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 212:11  shade-color()
+    node_modules/bootstrap/scss/_variables.scss 84:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+342 │ $light-bg-subtle:         mix($gray-100, $white) !default;
+    │                           ^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_variables.scss 342:27  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                              ^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:30  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                                                   ^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:51  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+185 │     "r": red($color),
+    │          ^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 185:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+186 │     "g": green($color),
+    │          ^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 186:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: blue() is deprecated. Suggestion:
+
+color.channel($color, "blue", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+187 │     "b": blue($color)
+    │          ^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 187:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │           ^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:11   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │                        ^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:24   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+WARNING: 230 repetitive deprecation warnings omitted.
+Run in verbose mode to see all warnings.
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+10 │ @import 'bootstrap/scss/functions';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 10:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │ @import 'bootstrap/scss/variables';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 11:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+12 │ @import 'bootstrap/scss/variables-dark';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 12:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+13 │ @import 'bootstrap/scss/maps';
+   │         ^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 13:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+14 │ @import 'bootstrap/scss/mixins';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 14:9  root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$value"): $value; else: $arg)
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:55  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$key"): $key; else: if($arg == "$value", $value, $arg))
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:30  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($l1 > $l2): divide($l1 + 0.05, $l2 + 0.05); else: divide($l2 + 0.05, $l1 + 0.05))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+177 │   @return if($l1 > $l2, divide($l1 + .05, $l2 + .05), divide($l2 + .05, $l1 + .05));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 177:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass(divide($value, 255) < 0.04045): divide(divide($value, 255), 12.92); else: nth($_luminance-list, $value + 1))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+191 │     $value: if(divide($value, 255) < .04045, divide(divide($value, 255), 12.92), nth($_luminance-list, $value + 1));
+    │             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 191:13  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($weight > 0): shade-color($color, $weight); else: tint-color($color, -$weight))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+217 │   @return if($weight > 0, shade-color($color, $weight), tint-color($color, -$weight));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 217:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+207 │   @return mix(white, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 207:11  tint-color()
+    node_modules/bootstrap/scss/_variables.scss 79:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+212 │   @return mix(black, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 212:11  shade-color()
+    node_modules/bootstrap/scss/_variables.scss 84:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+342 │ $light-bg-subtle:         mix($gray-100, $white) !default;
+    │                           ^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_variables.scss 342:27  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                              ^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:30  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                                                   ^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:51  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+185 │     "r": red($color),
+    │          ^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 185:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+186 │     "g": green($color),
+    │          ^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 186:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: blue() is deprecated. Suggestion:
+
+color.channel($color, "blue", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+187 │     "b": blue($color)
+    │          ^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 187:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │           ^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:11   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │                        ^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:24   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+WARNING: 230 repetitive deprecation warnings omitted.
+Run in verbose mode to see all warnings.
+
+
+ Test Files  146 passed (146)
+      Tests  1414 passed (1414)
+   Start at  14:59:26
+   Duration  82.87s (transform 1.01s, setup 0ms, import 11.20s, tests 130.42s, environment 4.58s)
+
+
+> waytoai-pro@1.0.0 test:blockhoops
+> node --test scripts/blockhoops-tests/*.node.mjs
+
+(node:36593) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro-home-motion-release/src/site/blockhoops/experience.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro-home-motion-release/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ games finish and wins are recorded, then the game restarts (1.520125ms)
+✔ possession ownership never conflicts (0.859375ms)
+✔ both teams score, always through the basket they attack (0.192667ms)
+✔ shot value matches the release spot relative to the scored basket arc (0.200458ms)
+✔ score only moves through score events, once per basket (0.584084ms)
+✔ conceding team inbounds from behind the baseline of the basket scored on (0.458833ms)
+✔ out-of-bounds goes to the other team near the exit and never behind a backboard (0.130167ms)
+✔ steals and defensive rebounds start a transition toward the other basket (19.832583ms)
+✔ defense protects the basket it defends when shots go up (0.635333ms)
+✔ both hoops see rim, backboard and net interactions (0.169708ms)
+✔ players avoid clustering under either basket (0.377917ms)
+✔ no half-court check-ball or clearing logic remains (4.420875ms)
+✔ a new sim can resume a saved win record (0.217583ms)
+✔ passes reach a teammate other than the passer, and inbounds are caught in bounds (0.28625ms)
+(node:36594) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro-home-motion-release/src/site/blockhoops/sim/ai.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro-home-motion-release/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ defensive assignments are unique and pick the closest overall matching (1.812708ms)
+✔ off-ball spots are unique, never reuse the handler spot, and stay away from the rim (2.356417ms)
+✔ transition lanes give each runner a distinct lane, wide on both sides plus a trailer (0.619625ms)
+✔ man defense sits between the man and the basket being defended (0.310458ms)
+✔ retreat spots are deep on the defended side and distinct per slot (0.266167ms)
+(node:36595) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro-home-motion-release/src/site/blockhoops/sim/boxscore.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro-home-motion-release/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ tallyEvent counts attempts, makes, deep shots, rebounds, steals and live passes (1.722834ms)
+✔ tallyEvent never mutates the box it is given (0.102875ms)
+✔ boxRows formats the five rows and marks the leader of each (0.275041ms)
+✔ boxRows handles a team with no attempts (0.076333ms)
+✔ the sim keeps a per-game box that matches its own events and resets on restart (212.618666ms)
+(node:36596) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro-home-motion-release/src/site/blockhoops/sim/sim.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro-home-motion-release/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ rules game: custom win score ends the game there (1.10125ms)
+✔ rules game: a ball through the wrong rim is worth the inside value (3.769875ms)
+✔ sim uses rule point values from the release spot (103.381292ms)
+✔ autoRestart off keeps the final on screen (39.396875ms)
+✔ restartSim applies new rules to the next game and keeps the record (53.283417ms)
+✔ setTuning updates one team live and sanitizes input (0.200625ms)
+✔ accuracy slider changes field goal percentage (250.389ms)
+✔ defense slider changes how often a team forces steals (223.182125ms)
+✔ passing slider changes how often a team passes (220.408292ms)
+✔ shooting slider changes how quickly a team shoots (214.692208ms)
+✔ rules set mid-game wait for the next game, but auto restart applies now (47.021125ms)
+(node:36597) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro-home-motion-release/src/site/blockhoops/audio/cues.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro-home-motion-release/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a swish plays the swish and a cheer; a rim-in plays the net sound instead (2.12925ms)
+✔ game events map to whistle, squeak and buzzer (0.102584ms)
+✔ physics contacts become rim, board and bounce cues (0.109291ms)
+✔ repeated contacts of one kind are rate limited per hoop (0.119208ms)
+✔ dribble bounces play at most one dribble per frame, quieter than a loose bounce (0.090459ms)
+✔ planCues is pure (0.797958ms)
+(node:36598) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro-home-motion-release/src/site/blockhoops/env/presets.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro-home-motion-release/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ three times of day and three weathers (1.546458ms)
+✔ every combination yields a complete, valid environment (0.6195ms)
+✔ night is darker than dusk, dusk darker than day; lamps and windows do the opposite (0.14375ms)
+✔ heavier weather means more rain, a wetter court, dimmer sun, closer fog and greyer sky (1.023417ms)
+✔ the default environment is today's look: dusk and clear (0.087084ms)
+✔ unknown values fall back to dusk and clear (0.286875ms)
+(node:36599) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro-home-motion-release/src/site/blockhoops/sim/geometry.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro-home-motion-release/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ hoops sit at opposite ends, 1.575 m in from each baseline (0.866041ms)
+✔ local frame points u toward center court for both hoops and round-trips (0.11625ms)
+✔ shot value is 2 beyond the 6 m arc and 1 inside, per basket (0.087917ms)
+✔ in-bounds check uses court lines (0.073584ms)
+✔ sideline exit gives a sideline inbound spot just outside the line (0.115125ms)
+✔ baseline exit never produces a spot behind the backboard (0.072875ms)
+✔ baseline inbound spot is behind the requested basket, off to the side (0.080084ms)
+(node:36600) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro-home-motion-release/src/site/blockhoops/experience.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro-home-motion-release/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Chinese and English dictionaries cover exactly the same keys, all non-empty (2.013458ms)
+✔ placeholders match between languages (0.239208ms)
+✔ translate fills placeholders and falls back to English, then to the key (0.235584ms)
+✔ resolveLang honours an explicit choice and otherwise follows the browser (0.128792ms)
+✔ every matchup, box-score row, game state and banner has text in both languages (0.304584ms)
+✔ every data-i18n key used in index.html exists (0.1735ms)
+✔ language preference defaults to auto and is validated (0.235083ms)
+(node:36601) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro-home-motion-release/src/site/blockhoops/sim/physics.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro-home-motion-release/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ stepBall does not mutate its input (1.047041ms)
+✔ a ball dropped through the centre of each rim counts once for that hoop only (10.494208ms)
+✔ a ball moving up through the rim is not a basket (0.241792ms)
+✔ rim collisions work at both hoops (0.860916ms)
+✔ backboards reflect the ball back toward the court at both ends (0.431125ms)
+✔ floor bounce keeps the ball above the floor and loses energy (3.45525ms)
+✔ solveLaunch lands the ball on the target after the flight time (0.145542ms)
+(node:36602) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro-home-motion-release/src/site/blockhoops/ui/preferences.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro-home-motion-release/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ defaults: 1x, auto camera, minimap, shadows and effects on, no rotation, sound off (1.591791ms)
+✔ stored prefs are validated field by field (0.2725ms)
+✔ garbage input falls back to defaults (0.136208ms)
+✔ sound prefs: boolean switch and volume clamped to 0..1 (0.128875ms)
+(node:36603) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro-home-motion-release/src/site/blockhoops/sim/presets.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro-home-motion-release/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ every matchup has a unique id and valid tuning for both teams (text lives in i18n) (4.541667ms)
+✔ matchupTuning returns fresh copies for both teams (0.1565ms)
+✔ findMatchup recognises the active preset, including swapped sides (0.147541ms)
+✔ swapTuning exchanges the two teams without mutating input (0.08425ms)
+✔ the mismatch preset makes the stronger side win most games (332.285459ms)
+(node:36604) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro-home-motion-release/src/site/blockhoops/sim/rules.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro-home-motion-release/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ teams attack fixed, opposite baskets (1.013458ms)
+✔ a new game starts dead with a baseline inbound pending, then inbounds into live play (0.173709ms)
+✔ releasing a shot records value and the shooter team basket (0.89725ms)
+✔ the defense cannot release a shot (0.0755ms)
+✔ made basket awards the attacking team, then the conceding team inbounds behind that baseline (0.149791ms)
+✔ a basket is counted at most once (0.074583ms)
+✔ a ball through the other rim scores for the team attacking that rim (0.08125ms)
+✔ missed shot becomes a rebound and cannot score afterwards (0.076166ms)
+✔ defensive rebound flips possession and is flagged as a transition (0.101334ms)
+✔ steal flips possession immediately (0.18075ms)
+✔ possession cannot be gained during a shot in flight or a dead ball (0.111333ms)
+✔ out of bounds gives the ball to the other team at the exit spot (0.107125ms)
+✔ first to 11 wins with no two-point margin needed, and wins are recorded (0.13975ms)
+✔ a 2 from 10 also ends the game at 12 (0.074916ms)
+✔ a fumbled pass or poke turns live play into a loose-ball rebound state (0.0615ms)
+(node:36605) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro-home-motion-release/src/site/blockhoops/sim/settings.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro-home-motion-release/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ defaults match the street rules: 11 to win, 1 inside, 2 outside, auto restart (3.251208ms)
+✔ sanitizeRules keeps valid values and falls back field by field (0.145625ms)
+✔ outside value is never lower than the inside value (0.089042ms)
+✔ sanitizeTuning clamps sliders to 0.25..2 and rejects junk (0.13ms)
+✔ sanitizers return new objects (0.103083ms)
+ℹ tests 97
+ℹ suites 0
+ℹ pass 97
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1328.835375

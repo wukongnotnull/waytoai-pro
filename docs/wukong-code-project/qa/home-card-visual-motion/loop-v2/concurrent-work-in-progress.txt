@@ -1,0 +1,725 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+10 │ @import 'bootstrap/scss/functions';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 10:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │ @import 'bootstrap/scss/variables';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 11:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+12 │ @import 'bootstrap/scss/variables-dark';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 12:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+13 │ @import 'bootstrap/scss/maps';
+   │         ^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 13:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+14 │ @import 'bootstrap/scss/mixins';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 14:9  root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$value"): $value; else: $arg)
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:55  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$key"): $key; else: if($arg == "$value", $value, $arg))
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:30  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($l1 > $l2): divide($l1 + 0.05, $l2 + 0.05); else: divide($l2 + 0.05, $l1 + 0.05))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+177 │   @return if($l1 > $l2, divide($l1 + .05, $l2 + .05), divide($l2 + .05, $l1 + .05));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 177:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass(divide($value, 255) < 0.04045): divide(divide($value, 255), 12.92); else: nth($_luminance-list, $value + 1))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+191 │     $value: if(divide($value, 255) < .04045, divide(divide($value, 255), 12.92), nth($_luminance-list, $value + 1));
+    │             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 191:13  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($weight > 0): shade-color($color, $weight); else: tint-color($color, -$weight))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+217 │   @return if($weight > 0, shade-color($color, $weight), tint-color($color, -$weight));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 217:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+207 │   @return mix(white, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 207:11  tint-color()
+    node_modules/bootstrap/scss/_variables.scss 79:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+212 │   @return mix(black, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 212:11  shade-color()
+    node_modules/bootstrap/scss/_variables.scss 84:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+342 │ $light-bg-subtle:         mix($gray-100, $white) !default;
+    │                           ^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_variables.scss 342:27  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                              ^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:30  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                                                   ^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:51  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+185 │     "r": red($color),
+    │          ^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 185:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+186 │     "g": green($color),
+    │          ^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 186:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: blue() is deprecated. Suggestion:
+
+color.channel($color, "blue", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+187 │     "b": blue($color)
+    │          ^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 187:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │           ^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:11   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │                        ^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:24   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+ ❯ src/nginx-headers.test.js (12 tests | 1 failed) 27ms
+     × declares UTF-8 on the existing static location serving Motion Prompt text 8ms
+WARNING: 230 repetitive deprecation warnings omitted.
+Run in verbose mode to see all warnings.
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+10 │ @import 'bootstrap/scss/functions';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 10:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │ @import 'bootstrap/scss/variables';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 11:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+12 │ @import 'bootstrap/scss/variables-dark';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 12:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+13 │ @import 'bootstrap/scss/maps';
+   │         ^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 13:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+14 │ @import 'bootstrap/scss/mixins';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 14:9  root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$value"): $value; else: $arg)
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:55  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$key"): $key; else: if($arg == "$value", $value, $arg))
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:30  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($l1 > $l2): divide($l1 + 0.05, $l2 + 0.05); else: divide($l2 + 0.05, $l1 + 0.05))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+177 │   @return if($l1 > $l2, divide($l1 + .05, $l2 + .05), divide($l2 + .05, $l1 + .05));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 177:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass(divide($value, 255) < 0.04045): divide(divide($value, 255), 12.92); else: nth($_luminance-list, $value + 1))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+191 │     $value: if(divide($value, 255) < .04045, divide(divide($value, 255), 12.92), nth($_luminance-list, $value + 1));
+    │             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 191:13  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($weight > 0): shade-color($color, $weight); else: tint-color($color, -$weight))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+217 │   @return if($weight > 0, shade-color($color, $weight), tint-color($color, -$weight));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 217:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+207 │   @return mix(white, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 207:11  tint-color()
+    node_modules/bootstrap/scss/_variables.scss 79:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+212 │   @return mix(black, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 212:11  shade-color()
+    node_modules/bootstrap/scss/_variables.scss 84:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+342 │ $light-bg-subtle:         mix($gray-100, $white) !default;
+    │                           ^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_variables.scss 342:27  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                              ^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:30  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                                                   ^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:51  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+185 │     "r": red($color),
+    │          ^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 185:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+186 │     "g": green($color),
+    │          ^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 186:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: blue() is deprecated. Suggestion:
+
+color.channel($color, "blue", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+187 │     "b": blue($color)
+    │          ^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 187:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │           ^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:11   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │                        ^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:24   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+WARNING: 230 repetitive deprecation warnings omitted.
+Run in verbose mode to see all warnings.
+
+ ❯ src/site/motion-prompt/text-encoding.test.js (12 tests | 10 failed) 669ms
+     × declares UTF-8 and preserves the decoded source of /motion-prompt/code/web-motion--underline-styles.txt 31ms
+     × declares UTF-8 and preserves the decoded source of /motion-prompt/lucian/code/373.txt 25ms
+     × declares UTF-8 and preserves the decoded source of /motion-prompt/api/v1/zh-CN/e/1.txt 3ms
+     × declares UTF-8 and preserves the decoded source of /motion-prompt/components/licenses/fixture.txt 3ms
+     × preserves HEAD, ETag revalidation and byte ranges on reference code 15ms
+     × declares UTF-8 and preserves the decoded source of /motion-prompt/code/web-motion--underline-styles.txt 80ms
+     × declares UTF-8 and preserves the decoded source of /motion-prompt/lucian/code/373.txt 42ms
+     × declares UTF-8 and preserves the decoded source of /motion-prompt/api/v1/zh-CN/e/1.txt 4ms
+     × declares UTF-8 and preserves the decoded source of /motion-prompt/components/licenses/fixture.txt 3ms
+     × preserves HEAD, ETag revalidation and byte ranges on reference code 3ms
+ ❯ src/components/portrait/physics.test.js (15 tests | 1 failed) 11306ms
+   × a quick large swipe retains its grip along the swept path and then settles 5338ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/nginx-headers.test.js > nginx text encoding > declares UTF-8 on the existing static location serving Motion Prompt text
+AssertionError: expected '\n        try_files $uri $uri/index.h…' to match /\bcharset\s+utf-8\s*;/
+
+- Expected:
+/\bcharset\s+utf-8\s*;/
+
++ Received:
+"
+        try_files $uri $uri/index.html =404;
+        expires off;
+        add_header Cache-Control $cache_control;
+        add_header X-Content-Type-Options nosniff;
+        add_header Referrer-Policy strict-origin-when-cross-origin;
+        add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\";
+        add_header Permissions-Policy \"accelerometer=(), ambient-light-sensor=(), autoplay=(), bluetooth=(), browsing-topics=(), camera=(), clipboard-read=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), hid=(), identity-credentials-get=(), idle-detection=(), interest-cohort=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-create=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), sync-xhr=(), usb=(), web-share=(), window-management=(), xr-spatial-tracking=()\";
+        # script-src / style-src / default-src stay unset: product pages emit
+        # inline <script> (carousel, copy, hero demo, wc-js) and the footer,
+        # membership modal, and design-system use style attributes. Tightening
+        # those would need a nonce or hash pass. clipboard-write is omitted
+        # from Permissions-Policy for the same copy buttons.
+        add_header Content-Security-Policy \"frame-ancestors 'self' https://analytics.waytoai.cn; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://analytics.waytoai.cn; frame-src $motion_prompt_frames; worker-src 'none'; media-src 'none'\";
+    "
+
+ ❯ src/nginx-headers.test.js:159:39
+    157| describe('nginx text encoding', () => {
+    158|   it('declares UTF-8 on the existing static location serving Motion Pr…
+    159|     expect(locationBlock(vhost, '/')).toMatch(/\bcharset\s+utf-8\s*;/)
+       |                                       ^
+    160|   })
+    161| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  src/components/portrait/physics.test.js > a quick large swipe retains its grip along the swept path and then settles
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/components/portrait/physics.test.js:120:5
+    118| });
+    119|
+    120| test('a quick large swipe retains its grip along the swept path and th…
+       |     ^
+    121|  const skin=new module.Skin(64),grabbed=(29*skin.s+32)*2;
+    122|  skin.step(1/120,{x:.5,y:.45,dx:-.5,dy:0});
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  src/site/motion-prompt/text-encoding.test.js > Motion Prompt text encoding on Astro dev > declares UTF-8 and preserves the decoded source of /motion-prompt/code/web-motion--underline-styles.txt
+ FAIL  src/site/motion-prompt/text-encoding.test.js > Motion Prompt text encoding on Astro dev > declares UTF-8 and preserves the decoded source of /motion-prompt/lucian/code/373.txt
+ FAIL  src/site/motion-prompt/text-encoding.test.js > Motion Prompt text encoding on Astro dev > declares UTF-8 and preserves the decoded source of /motion-prompt/api/v1/zh-CN/e/1.txt
+ FAIL  src/site/motion-prompt/text-encoding.test.js > Motion Prompt text encoding on Astro dev > declares UTF-8 and preserves the decoded source of /motion-prompt/components/licenses/fixture.txt
+AssertionError: expected 'text/plain' to be 'text/plain; charset=utf-8' // Object.is equality
+
+Expected: "text/plain; charset=utf-8"
+Received: "text/plain"
+
+ ❯ src/site/motion-prompt/text-encoding.test.js:61:72
+     59|       const response = await fetch(base + path + '?download=1')
+     60|       expect(response.status).toBe(200)
+     61|       if (mode === 'dev') expect(response.headers.get('content-type'))…
+       |                                                                        ^
+     62|       const actual = Buffer.from(await response.arrayBuffer())
+     63|       const expected = Buffer.from(fixtures[path])
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  src/site/motion-prompt/text-encoding.test.js > Motion Prompt text encoding on Astro dev > preserves HEAD, ETag revalidation and byte ranges on reference code
+AssertionError: expected 'text/plain' to be 'text/plain; charset=utf-8' // Object.is equality
+
+Expected: "text/plain; charset=utf-8"
+Received: "text/plain"
+
+ ❯ src/site/motion-prompt/text-encoding.test.js:75:66
+     73|     const head = await fetch(url, { method: 'HEAD' })
+     74|     expect(head.status).toBe(200)
+     75|     if (mode === 'dev') expect(head.headers.get('content-type')).toBe(…
+       |                                                                  ^
+     76|     const expected = Buffer.from((mode === 'preview' ? '\ufeff' : '') …
+     77|     expect(head.headers.get('content-length')).toBe(String(expected.le…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  src/site/motion-prompt/text-encoding.test.js > Motion Prompt text encoding on Astro preview > declares UTF-8 and preserves the decoded source of /motion-prompt/code/web-motion--underline-styles.txt
+ FAIL  src/site/motion-prompt/text-encoding.test.js > Motion Prompt text encoding on Astro preview > declares UTF-8 and preserves the decoded source of /motion-prompt/lucian/code/373.txt
+AssertionError: expected Buffer[ 60, 33, 45, 45, 32, 87, …(8465) ] to deeply equal Buffer[ 239, 187, 191, 60, 33, …(8524) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,7 @@
+  {
+    "data": [
+-     239,
+-     187,
+-     191,
+      60,
+      33,
+      45,
+      45,
+      32,
+
+ ❯ src/site/motion-prompt/text-encoding.test.js:64:22
+     62|       const actual = Buffer.from(await response.arrayBuffer())
+     63|       const expected = Buffer.from(fixtures[path])
+     64|       expect(actual).toEqual(mode === 'preview' ? Buffer.concat([Buffe…
+       |                      ^
+     65|       const decoded = await (await fetch(base + path)).text()
+     66|       expect(decoded).toBe(fixtures[path])
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  src/site/motion-prompt/text-encoding.test.js > Motion Prompt text encoding on Astro preview > declares UTF-8 and preserves the decoded source of /motion-prompt/api/v1/zh-CN/e/1.txt
+AssertionError: expected Buffer[ 47, 47, 32, 228, 184, …(-100) ] to deeply equal Buffer[ 239, 187, 191, 47, 47, …(44) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,7 @@
+  {
+    "data": [
+-     239,
+-     187,
+-     191,
+      47,
+      47,
+      32,
+      228,
+      184,
+
+ ❯ src/site/motion-prompt/text-encoding.test.js:64:22
+     62|       const actual = Buffer.from(await response.arrayBuffer())
+     63|       const expected = Buffer.from(fixtures[path])
+     64|       expect(actual).toEqual(mode === 'preview' ? Buffer.concat([Buffe…
+       |                      ^
+     65|       const decoded = await (await fetch(base + path)).text()
+     66|       expect(decoded).toBe(fixtures[path])
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  src/site/motion-prompt/text-encoding.test.js > Motion Prompt text encoding on Astro preview > declares UTF-8 and preserves the decoded source of /motion-prompt/components/licenses/fixture.txt
+AssertionError: expected Buffer[ 67, 111, 112, 121, 114, …(-78) ] to deeply equal Buffer[ 239, 187, 191, 67, 111, …(-82) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,7 @@
+  {
+    "data": [
+-     239,
+-     187,
+-     191,
+      67,
+      111,
+      112,
+      121,
+      114,
+
+ ❯ src/site/motion-prompt/text-encoding.test.js:64:22
+     62|       const actual = Buffer.from(await response.arrayBuffer())
+     63|       const expected = Buffer.from(fixtures[path])
+     64|       expect(actual).toEqual(mode === 'preview' ? Buffer.concat([Buffe…
+       |                      ^
+     65|       const decoded = await (await fetch(base + path)).text()
+     66|       expect(decoded).toBe(fixtures[path])
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  src/site/motion-prompt/text-encoding.test.js > Motion Prompt text encoding on Astro preview > preserves HEAD, ETag revalidation and byte ranges on reference code
+AssertionError: expected '8565' to be '8568' // Object.is equality
+
+Expected: "8568"
+Received: "8565"
+
+ ❯ src/site/motion-prompt/text-encoding.test.js:77:48
+     75|     if (mode === 'dev') expect(head.headers.get('content-type')).toBe(…
+     76|     const expected = Buffer.from((mode === 'preview' ? '\ufeff' : '') …
+     77|     expect(head.headers.get('content-length')).toBe(String(expected.le…
+       |                                                ^
+     78|     expect(await head.text()).toBe('')
+     79|     const etag = head.headers.get('etag')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+
+ Test Files  3 failed | 111 passed (114)
+      Tests  12 failed | 1149 passed (1161)
+   Start at  12:01:44
+   Duration  32.51s (transform 4.14s, setup 0ms, import 30.21s, tests 87.56s, environment 17.97s)
+

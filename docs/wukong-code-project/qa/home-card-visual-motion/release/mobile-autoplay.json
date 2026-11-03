@@ -1,0 +1,3451 @@
+{
+  "seen": [
+    {
+      "animations": [
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 433.3999999999918
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 433.3999999999918
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 433.3999999999918
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 433.3999999999918
+        }
+      ],
+      "frameTransform": "none",
+      "index": 0,
+      "noOverflow": true,
+      "type": "features",
+      "visibleRatio": 1
+    },
+    {
+      "animations": [
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 424.9999999999971
+        }
+      ],
+      "frameTransform": "none",
+      "index": 1,
+      "noOverflow": true,
+      "type": "blockhoops",
+      "visibleRatio": 1
+    },
+    {
+      "animations": [
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 425.0309999874275
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 425.0309999874275
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 425.0309999874275
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 425.0309999874275
+        }
+      ],
+      "frameTransform": "none",
+      "index": 2,
+      "noOverflow": true,
+      "type": "spider-turret",
+      "visibleRatio": 1
+    },
+    {
+      "animations": [
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 308.14499998405154
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 308.14499998405154
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 308.14499998405154
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 308.14499998405154
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 308.14499998405154
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 308.14499998405154
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 308.14499998405154
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 308.14499998405154
+        }
+      ],
+      "frameTransform": "none",
+      "index": 3,
+      "noOverflow": true,
+      "type": "git-graph",
+      "visibleRatio": 1
+    },
+    {
+      "animations": [
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 400.02599999772315
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 400.02599999772315
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 400.02599999772315
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 400.02599999772315
+        }
+      ],
+      "frameTransform": "none",
+      "index": 4,
+      "noOverflow": true,
+      "type": "notch-hover",
+      "visibleRatio": 0.33837890625
+    },
+    {
+      "animations": [
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 400.0069999826934
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 400.0069999826934
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 400.0069999826934
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 400.0069999826934
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 400.0069999826934
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 400.0069999826934
+        }
+      ],
+      "frameTransform": "none",
+      "index": 5,
+      "noOverflow": true,
+      "type": "tape",
+      "visibleRatio": 1
+    },
+    {
+      "animations": [
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 433.26100000217593
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 433.26100000217593
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 433.26100000217593
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 433.26100000217593
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 433.26100000217593
+        }
+      ],
+      "frameTransform": "none",
+      "index": 6,
+      "noOverflow": true,
+      "type": "plan-apply",
+      "visibleRatio": 1
+    },
+    {
+      "animations": [
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 250.93799999095268
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 250.93799999095268
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 250.93799999095268
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 250.93799999095268
+        }
+      ],
+      "frameTransform": "none",
+      "index": 7,
+      "noOverflow": true,
+      "type": "engineering-pipeline",
+      "visibleRatio": 0.6515447443181818
+    },
+    {
+      "animations": [
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 242.1159999875329
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 242.1159999875329
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 242.1159999875329
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 242.1159999875329
+        }
+      ],
+      "frameTransform": "none",
+      "index": 8,
+      "noOverflow": true,
+      "type": "prompt-board",
+      "visibleRatio": 1
+    },
+    {
+      "animations": [
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 350.0399999750812
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 350.0399999750812
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 350.0399999750812
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 350.0399999750812
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 350.0399999750812
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 350.0399999750812
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 350.0399999750812
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 350.0399999750812
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 350.0399999750812
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 350.0399999750812
+        }
+      ],
+      "frameTransform": "none",
+      "index": 9,
+      "noOverflow": true,
+      "type": "constellation",
+      "visibleRatio": 1
+    },
+    {
+      "animations": [
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 282.89999999999793
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 282.89999999999793
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 282.89999999999793
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 282.89999999999793
+        }
+      ],
+      "frameTransform": "none",
+      "index": 10,
+      "noOverflow": true,
+      "type": "distill-layers",
+      "visibleRatio": 0.8729025492094223
+    },
+    {
+      "animations": [
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 274.29999999999666
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 274.29999999999666
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 274.29999999999666
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 274.29999999999666
+        }
+      ],
+      "frameTransform": "none",
+      "index": 11,
+      "noOverflow": true,
+      "type": "knowledge",
+      "visibleRatio": 1
+    },
+    {
+      "animations": [
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 333.29999999999416
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 333.29999999999416
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 333.29999999999416
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 333.29999999999416
+        },
+        {
+          "infinite": true,
+          "state": "running",
+          "time": 333.29999999999416
+        }
+      ],
+      "frameTransform": "none",
+      "index": 12,
+      "noOverflow": true,
+      "type": "community",
+      "visibleRatio": 1
+    }
+  ],
+  "trace": [
+    {
+      "height": 844,
+      "items": [
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 324.90400000205
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 324.90400000205
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 324.90400000205
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 324.90400000205
+            }
+          ],
+          "frameTransform": "none",
+          "index": 0,
+          "noOverflow": true,
+          "type": "features",
+          "visibleRatio": 0.7590997869318182
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 1,
+          "noOverflow": true,
+          "type": "blockhoops",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 2,
+          "noOverflow": true,
+          "type": "spider-turret",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 3,
+          "noOverflow": true,
+          "type": "git-graph",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            }
+          ],
+          "frameTransform": "none",
+          "index": 4,
+          "noOverflow": true,
+          "type": "notch-hover",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            }
+          ],
+          "frameTransform": "none",
+          "index": 5,
+          "noOverflow": true,
+          "type": "tape",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 6,
+          "noOverflow": true,
+          "type": "plan-apply",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 7,
+          "noOverflow": true,
+          "type": "engineering-pipeline",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 8,
+          "noOverflow": true,
+          "type": "prompt-board",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 9,
+          "noOverflow": true,
+          "type": "constellation",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 10,
+          "noOverflow": true,
+          "type": "distill-layers",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 11,
+          "noOverflow": true,
+          "type": "knowledge",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 12,
+          "noOverflow": true,
+          "type": "community",
+          "visibleRatio": 0
+        }
+      ],
+      "pageOverflow": false,
+      "scrollY": 1519,
+      "touch": 1,
+      "width": 390
+    },
+    {
+      "height": 844,
+      "items": [
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 433.3999999999918
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 433.3999999999918
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 433.3999999999918
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 433.3999999999918
+            }
+          ],
+          "frameTransform": "none",
+          "index": 0,
+          "noOverflow": true,
+          "type": "features",
+          "visibleRatio": 1
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 424.9999999999971
+            }
+          ],
+          "frameTransform": "none",
+          "index": 1,
+          "noOverflow": true,
+          "type": "blockhoops",
+          "visibleRatio": 1
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 2,
+          "noOverflow": true,
+          "type": "spider-turret",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 3,
+          "noOverflow": true,
+          "type": "git-graph",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            }
+          ],
+          "frameTransform": "none",
+          "index": 4,
+          "noOverflow": true,
+          "type": "notch-hover",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            }
+          ],
+          "frameTransform": "none",
+          "index": 5,
+          "noOverflow": true,
+          "type": "tape",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 6,
+          "noOverflow": true,
+          "type": "plan-apply",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 7,
+          "noOverflow": true,
+          "type": "engineering-pipeline",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 8,
+          "noOverflow": true,
+          "type": "prompt-board",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 9,
+          "noOverflow": true,
+          "type": "constellation",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 10,
+          "noOverflow": true,
+          "type": "distill-layers",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 11,
+          "noOverflow": true,
+          "type": "knowledge",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 12,
+          "noOverflow": true,
+          "type": "community",
+          "visibleRatio": 0
+        }
+      ],
+      "pageOverflow": false,
+      "scrollY": 2194.5,
+      "touch": 1,
+      "width": 390
+    },
+    {
+      "height": 844,
+      "items": [
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            }
+          ],
+          "frameTransform": "none",
+          "index": 0,
+          "noOverflow": true,
+          "type": "features",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 7.599999999996499
+            }
+          ],
+          "frameTransform": "none",
+          "index": 1,
+          "noOverflow": true,
+          "type": "blockhoops",
+          "visibleRatio": 0.02521306818181818
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 425.0309999874275
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 425.0309999874275
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 425.0309999874275
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 425.0309999874275
+            }
+          ],
+          "frameTransform": "none",
+          "index": 2,
+          "noOverflow": true,
+          "type": "spider-turret",
+          "visibleRatio": 1
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 425.0309999874275
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 425.0309999874275
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 425.0309999874275
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 425.0309999874275
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 425.0309999874275
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 425.0309999874275
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 425.0309999874275
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 425.0309999874275
+            }
+          ],
+          "frameTransform": "none",
+          "index": 3,
+          "noOverflow": true,
+          "type": "git-graph",
+          "visibleRatio": 0.4459339488636363
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            }
+          ],
+          "frameTransform": "none",
+          "index": 4,
+          "noOverflow": true,
+          "type": "notch-hover",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            }
+          ],
+          "frameTransform": "none",
+          "index": 5,
+          "noOverflow": true,
+          "type": "tape",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 6,
+          "noOverflow": true,
+          "type": "plan-apply",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 7,
+          "noOverflow": true,
+          "type": "engineering-pipeline",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 8,
+          "noOverflow": true,
+          "type": "prompt-board",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 9,
+          "noOverflow": true,
+          "type": "constellation",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 10,
+          "noOverflow": true,
+          "type": "distill-layers",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 11,
+          "noOverflow": true,
+          "type": "knowledge",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 12,
+          "noOverflow": true,
+          "type": "community",
+          "visibleRatio": 0
+        }
+      ],
+      "pageOverflow": false,
+      "scrollY": 2869.5,
+      "touch": 1,
+      "width": 390
+    },
+    {
+      "height": 844,
+      "items": [
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            }
+          ],
+          "frameTransform": "none",
+          "index": 0,
+          "noOverflow": true,
+          "type": "features",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 7.599999999996499
+            }
+          ],
+          "frameTransform": "none",
+          "index": 1,
+          "noOverflow": true,
+          "type": "blockhoops",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            }
+          ],
+          "frameTransform": "none",
+          "index": 2,
+          "noOverflow": true,
+          "type": "spider-turret",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 308.14499998405154
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 308.14499998405154
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 308.14499998405154
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 308.14499998405154
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 308.14499998405154
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 308.14499998405154
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 308.14499998405154
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 308.14499998405154
+            }
+          ],
+          "frameTransform": "none",
+          "index": 3,
+          "noOverflow": true,
+          "type": "git-graph",
+          "visibleRatio": 1
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 308.08999998593833
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 308.08999998593833
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 308.08999998593833
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 308.08999998593833
+            }
+          ],
+          "frameTransform": "none",
+          "index": 4,
+          "noOverflow": true,
+          "type": "notch-hover",
+          "visibleRatio": 1
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 8.300000000000002
+            }
+          ],
+          "frameTransform": "none",
+          "index": 5,
+          "noOverflow": true,
+          "type": "tape",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 6,
+          "noOverflow": true,
+          "type": "plan-apply",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 7,
+          "noOverflow": true,
+          "type": "engineering-pipeline",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 8,
+          "noOverflow": true,
+          "type": "prompt-board",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 9,
+          "noOverflow": true,
+          "type": "constellation",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 10,
+          "noOverflow": true,
+          "type": "distill-layers",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 11,
+          "noOverflow": true,
+          "type": "knowledge",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 12,
+          "noOverflow": true,
+          "type": "community",
+          "visibleRatio": 0
+        }
+      ],
+      "pageOverflow": false,
+      "scrollY": 3545,
+      "touch": 1,
+      "width": 390
+    },
+    {
+      "height": 844,
+      "items": [
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            }
+          ],
+          "frameTransform": "none",
+          "index": 0,
+          "noOverflow": true,
+          "type": "features",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 7.599999999996499
+            }
+          ],
+          "frameTransform": "none",
+          "index": 1,
+          "noOverflow": true,
+          "type": "blockhoops",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            }
+          ],
+          "frameTransform": "none",
+          "index": 2,
+          "noOverflow": true,
+          "type": "spider-turret",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            }
+          ],
+          "frameTransform": "none",
+          "index": 3,
+          "noOverflow": true,
+          "type": "git-graph",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 400.02599999772315
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 400.02599999772315
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 400.02599999772315
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 400.02599999772315
+            }
+          ],
+          "frameTransform": "none",
+          "index": 4,
+          "noOverflow": true,
+          "type": "notch-hover",
+          "visibleRatio": 0.33837890625
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 400.0069999826934
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 400.0069999826934
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 400.0069999826934
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 400.0069999826934
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 400.0069999826934
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 400.0069999826934
+            }
+          ],
+          "frameTransform": "none",
+          "index": 5,
+          "noOverflow": true,
+          "type": "tape",
+          "visibleRatio": 1
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 6,
+          "noOverflow": true,
+          "type": "plan-apply",
+          "visibleRatio": 0.13276811079545456
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 7,
+          "noOverflow": true,
+          "type": "engineering-pipeline",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 8,
+          "noOverflow": true,
+          "type": "prompt-board",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 9,
+          "noOverflow": true,
+          "type": "constellation",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 10,
+          "noOverflow": true,
+          "type": "distill-layers",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 11,
+          "noOverflow": true,
+          "type": "knowledge",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 12,
+          "noOverflow": true,
+          "type": "community",
+          "visibleRatio": 0
+        }
+      ],
+      "pageOverflow": false,
+      "scrollY": 4220,
+      "touch": 1,
+      "width": 390
+    },
+    {
+      "height": 844,
+      "items": [
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            }
+          ],
+          "frameTransform": "none",
+          "index": 0,
+          "noOverflow": true,
+          "type": "features",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 7.599999999996499
+            }
+          ],
+          "frameTransform": "none",
+          "index": 1,
+          "noOverflow": true,
+          "type": "blockhoops",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            }
+          ],
+          "frameTransform": "none",
+          "index": 2,
+          "noOverflow": true,
+          "type": "spider-turret",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            }
+          ],
+          "frameTransform": "none",
+          "index": 3,
+          "noOverflow": true,
+          "type": "git-graph",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            }
+          ],
+          "frameTransform": "none",
+          "index": 4,
+          "noOverflow": true,
+          "type": "notch-hover",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            }
+          ],
+          "frameTransform": "none",
+          "index": 5,
+          "noOverflow": true,
+          "type": "tape",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 433.26100000217593
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 433.26100000217593
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 433.26100000217593
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 433.26100000217593
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 433.26100000217593
+            }
+          ],
+          "frameTransform": "none",
+          "index": 6,
+          "noOverflow": true,
+          "type": "plan-apply",
+          "visibleRatio": 1
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 433.26100000217593
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 433.26100000217593
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 433.26100000217593
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 433.26100000217593
+            }
+          ],
+          "frameTransform": "none",
+          "index": 7,
+          "noOverflow": true,
+          "type": "engineering-pipeline",
+          "visibleRatio": 1
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 8,
+          "noOverflow": true,
+          "type": "prompt-board",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 9,
+          "noOverflow": true,
+          "type": "constellation",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 10,
+          "noOverflow": true,
+          "type": "distill-layers",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 11,
+          "noOverflow": true,
+          "type": "knowledge",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 12,
+          "noOverflow": true,
+          "type": "community",
+          "visibleRatio": 0
+        }
+      ],
+      "pageOverflow": false,
+      "scrollY": 4895,
+      "touch": 1,
+      "width": 390
+    },
+    {
+      "height": 844,
+      "items": [
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            }
+          ],
+          "frameTransform": "none",
+          "index": 0,
+          "noOverflow": true,
+          "type": "features",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 7.599999999996499
+            }
+          ],
+          "frameTransform": "none",
+          "index": 1,
+          "noOverflow": true,
+          "type": "blockhoops",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            }
+          ],
+          "frameTransform": "none",
+          "index": 2,
+          "noOverflow": true,
+          "type": "spider-turret",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            }
+          ],
+          "frameTransform": "none",
+          "index": 3,
+          "noOverflow": true,
+          "type": "git-graph",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            }
+          ],
+          "frameTransform": "none",
+          "index": 4,
+          "noOverflow": true,
+          "type": "notch-hover",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            }
+          ],
+          "frameTransform": "none",
+          "index": 5,
+          "noOverflow": true,
+          "type": "tape",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            }
+          ],
+          "frameTransform": "none",
+          "index": 6,
+          "noOverflow": true,
+          "type": "plan-apply",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 250.93799999095268
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 250.93799999095268
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 250.93799999095268
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 250.93799999095268
+            }
+          ],
+          "frameTransform": "none",
+          "index": 7,
+          "noOverflow": true,
+          "type": "engineering-pipeline",
+          "visibleRatio": 0.6515447443181818
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 242.1159999875329
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 242.1159999875329
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 242.1159999875329
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 242.1159999875329
+            }
+          ],
+          "frameTransform": "none",
+          "index": 8,
+          "noOverflow": true,
+          "type": "prompt-board",
+          "visibleRatio": 1
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 9,
+          "noOverflow": true,
+          "type": "constellation",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 10,
+          "noOverflow": true,
+          "type": "distill-layers",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 11,
+          "noOverflow": true,
+          "type": "knowledge",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 12,
+          "noOverflow": true,
+          "type": "community",
+          "visibleRatio": 0
+        }
+      ],
+      "pageOverflow": false,
+      "scrollY": 5570.5,
+      "touch": 1,
+      "width": 390
+    },
+    {
+      "height": 844,
+      "items": [
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            }
+          ],
+          "frameTransform": "none",
+          "index": 0,
+          "noOverflow": true,
+          "type": "features",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 7.599999999996499
+            }
+          ],
+          "frameTransform": "none",
+          "index": 1,
+          "noOverflow": true,
+          "type": "blockhoops",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            }
+          ],
+          "frameTransform": "none",
+          "index": 2,
+          "noOverflow": true,
+          "type": "spider-turret",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            }
+          ],
+          "frameTransform": "none",
+          "index": 3,
+          "noOverflow": true,
+          "type": "git-graph",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            }
+          ],
+          "frameTransform": "none",
+          "index": 4,
+          "noOverflow": true,
+          "type": "notch-hover",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            }
+          ],
+          "frameTransform": "none",
+          "index": 5,
+          "noOverflow": true,
+          "type": "tape",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            }
+          ],
+          "frameTransform": "none",
+          "index": 6,
+          "noOverflow": true,
+          "type": "plan-apply",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 292.6379999909585
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 292.6379999909585
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 292.6379999909585
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 292.6379999909585
+            }
+          ],
+          "frameTransform": "none",
+          "index": 7,
+          "noOverflow": true,
+          "type": "engineering-pipeline",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 283.8159999875387
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 283.8159999875387
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 283.8159999875387
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 283.8159999875387
+            }
+          ],
+          "frameTransform": "none",
+          "index": 8,
+          "noOverflow": true,
+          "type": "prompt-board",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 350.0399999750812
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 350.0399999750812
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 350.0399999750812
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 350.0399999750812
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 350.0399999750812
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 350.0399999750812
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 350.0399999750812
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 350.0399999750812
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 350.0399999750812
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 350.0399999750812
+            }
+          ],
+          "frameTransform": "none",
+          "index": 9,
+          "noOverflow": true,
+          "type": "constellation",
+          "visibleRatio": 1
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 350.0399999750812
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 350.0399999750812
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 350.0399999750812
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 350.0399999750812
+            }
+          ],
+          "frameTransform": "none",
+          "index": 10,
+          "noOverflow": true,
+          "type": "distill-layers",
+          "visibleRatio": 0.997055501774766
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 11,
+          "noOverflow": true,
+          "type": "knowledge",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 12,
+          "noOverflow": true,
+          "type": "community",
+          "visibleRatio": 0
+        }
+      ],
+      "pageOverflow": false,
+      "scrollY": 6245.5,
+      "touch": 1,
+      "width": 390
+    },
+    {
+      "height": 844,
+      "items": [
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            }
+          ],
+          "frameTransform": "none",
+          "index": 0,
+          "noOverflow": true,
+          "type": "features",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 7.599999999996499
+            }
+          ],
+          "frameTransform": "none",
+          "index": 1,
+          "noOverflow": true,
+          "type": "blockhoops",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            }
+          ],
+          "frameTransform": "none",
+          "index": 2,
+          "noOverflow": true,
+          "type": "spider-turret",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            }
+          ],
+          "frameTransform": "none",
+          "index": 3,
+          "noOverflow": true,
+          "type": "git-graph",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            }
+          ],
+          "frameTransform": "none",
+          "index": 4,
+          "noOverflow": true,
+          "type": "notch-hover",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            }
+          ],
+          "frameTransform": "none",
+          "index": 5,
+          "noOverflow": true,
+          "type": "tape",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            }
+          ],
+          "frameTransform": "none",
+          "index": 6,
+          "noOverflow": true,
+          "type": "plan-apply",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 292.6379999909585
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 292.6379999909585
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 292.6379999909585
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 292.6379999909585
+            }
+          ],
+          "frameTransform": "none",
+          "index": 7,
+          "noOverflow": true,
+          "type": "engineering-pipeline",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 283.8159999875387
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 283.8159999875387
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 283.8159999875387
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 283.8159999875387
+            }
+          ],
+          "frameTransform": "none",
+          "index": 8,
+          "noOverflow": true,
+          "type": "prompt-board",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            }
+          ],
+          "frameTransform": "none",
+          "index": 9,
+          "noOverflow": true,
+          "type": "constellation",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 282.89999999999793
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 282.89999999999793
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 282.89999999999793
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 282.89999999999793
+            }
+          ],
+          "frameTransform": "none",
+          "index": 10,
+          "noOverflow": true,
+          "type": "distill-layers",
+          "visibleRatio": 0.8729025492094223
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 274.29999999999666
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 274.29999999999666
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 274.29999999999666
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 274.29999999999666
+            }
+          ],
+          "frameTransform": "none",
+          "index": 11,
+          "noOverflow": true,
+          "type": "knowledge",
+          "visibleRatio": 1
+        },
+        {
+          "animations": [],
+          "frameTransform": "none",
+          "index": 12,
+          "noOverflow": true,
+          "type": "community",
+          "visibleRatio": 0
+        }
+      ],
+      "pageOverflow": false,
+      "scrollY": 6921,
+      "touch": 1,
+      "width": 390
+    },
+    {
+      "height": 844,
+      "items": [
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 499.299999999991
+            }
+          ],
+          "frameTransform": "none",
+          "index": 0,
+          "noOverflow": true,
+          "type": "features",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 7.599999999996499
+            }
+          ],
+          "frameTransform": "none",
+          "index": 1,
+          "noOverflow": true,
+          "type": "blockhoops",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 525.5309999874385
+            }
+          ],
+          "frameTransform": "none",
+          "index": 2,
+          "noOverflow": true,
+          "type": "spider-turret",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 366.74499998405
+            }
+          ],
+          "frameTransform": "none",
+          "index": 3,
+          "noOverflow": true,
+          "type": "git-graph",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3599999977249
+            }
+          ],
+          "frameTransform": "none",
+          "index": 4,
+          "noOverflow": true,
+          "type": "notch-hover",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 449.3409999826952
+            }
+          ],
+          "frameTransform": "none",
+          "index": 5,
+          "noOverflow": true,
+          "type": "tape",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 498.9610000021685
+            }
+          ],
+          "frameTransform": "none",
+          "index": 6,
+          "noOverflow": true,
+          "type": "plan-apply",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 292.6379999909585
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 292.6379999909585
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 292.6379999909585
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 292.6379999909585
+            }
+          ],
+          "frameTransform": "none",
+          "index": 7,
+          "noOverflow": true,
+          "type": "engineering-pipeline",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 283.8159999875387
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 283.8159999875387
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 283.8159999875387
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 283.8159999875387
+            }
+          ],
+          "frameTransform": "none",
+          "index": 8,
+          "noOverflow": true,
+          "type": "prompt-board",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 450.0399999750755
+            }
+          ],
+          "frameTransform": "none",
+          "index": 9,
+          "noOverflow": true,
+          "type": "constellation",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 341.90000000000964
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 341.90000000000964
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 341.90000000000964
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 341.90000000000964
+            }
+          ],
+          "frameTransform": "none",
+          "index": 10,
+          "noOverflow": true,
+          "type": "distill-layers",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 333.30000000000837
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 333.30000000000837
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 333.30000000000837
+            },
+            {
+              "infinite": true,
+              "state": "paused",
+              "time": 333.30000000000837
+            }
+          ],
+          "frameTransform": "none",
+          "index": 11,
+          "noOverflow": true,
+          "type": "knowledge",
+          "visibleRatio": 0
+        },
+        {
+          "animations": [
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 333.29999999999416
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 333.29999999999416
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 333.29999999999416
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 333.29999999999416
+            },
+            {
+              "infinite": true,
+              "state": "running",
+              "time": 333.29999999999416
+            }
+          ],
+          "frameTransform": "none",
+          "index": 12,
+          "noOverflow": true,
+          "type": "community",
+          "visibleRatio": 1
+        }
+      ],
+      "pageOverflow": false,
+      "scrollY": 7596,
+      "touch": 1,
+      "width": 390
+    }
+  ]
+}

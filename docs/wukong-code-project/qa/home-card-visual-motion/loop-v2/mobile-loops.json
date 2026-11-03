@@ -1,0 +1,93 @@
+[
+  {
+    "name": "Motion Prompt",
+    "parts": 4,
+    "loops": 4,
+    "allRunning": true,
+    "overflow": false
+  },
+  {
+    "name": "Block Hoops",
+    "parts": 1,
+    "loops": 1,
+    "allRunning": true,
+    "overflow": false
+  },
+  {
+    "name": "Spider Turret",
+    "parts": 4,
+    "loops": 4,
+    "allRunning": true,
+    "overflow": false
+  },
+  {
+    "name": "Wukong Git Graph",
+    "parts": 8,
+    "loops": 8,
+    "allRunning": true,
+    "overflow": false
+  },
+  {
+    "name": "Qnoto",
+    "parts": 4,
+    "loops": 4,
+    "allRunning": true,
+    "overflow": false
+  },
+  {
+    "name": "Chrono Bee",
+    "parts": 6,
+    "loops": 6,
+    "allRunning": true,
+    "overflow": false
+  },
+  {
+    "name": "Vole",
+    "parts": 5,
+    "loops": 5,
+    "allRunning": true,
+    "overflow": false
+  },
+  {
+    "name": "Wukong Code",
+    "parts": 4,
+    "loops": 4,
+    "allRunning": true,
+    "overflow": false
+  },
+  {
+    "name": "灵感绘",
+    "parts": 4,
+    "loops": 4,
+    "allRunning": true,
+    "overflow": false
+  },
+  {
+    "name": "NiukX",
+    "parts": 10,
+    "loops": 10,
+    "allRunning": true,
+    "overflow": false
+  },
+  {
+    "name": "盘古蒸馏",
+    "parts": 4,
+    "loops": 4,
+    "allRunning": true,
+    "overflow": false
+  },
+  {
+    "name": "AI之道知识库",
+    "parts": 4,
+    "loops": 4,
+    "allRunning": true,
+    "overflow": false
+  },
+  {
+    "name": "AI之道社群",
+    "parts": 5,
+    "loops": 5,
+    "allRunning": true,
+    "overflow": false
+  }
+]

@@ -1,0 +1,109 @@
+{
+  "before": {
+    "animations": [
+      {
+        "currentTime": 22565.699999999993,
+        "duration": 4200,
+        "infinite": true,
+        "iteration": 5,
+        "opacity": "1",
+        "startTime": 189331.2,
+        "state": "running",
+        "transform": "matrix(0.999795, 0.0202361, -0.0202361, 0.999795, 9.09336, -3.03112)"
+      },
+      {
+        "currentTime": 22565.699999999993,
+        "duration": 4200,
+        "infinite": true,
+        "iteration": 5,
+        "opacity": "1",
+        "startTime": 189331.2,
+        "state": "running",
+        "transform": "matrix(0.990681, 0.136205, -0.136205, 0.990681, 0, 0)"
+      },
+      {
+        "currentTime": 22565.699999999993,
+        "duration": 4200,
+        "infinite": true,
+        "iteration": 5,
+        "opacity": "1",
+        "startTime": 189331.2,
+        "state": "running",
+        "transform": "matrix(0.975508, -0.219963, 0.219963, 0.975508, -14.1206, 4.70685)"
+      },
+      {
+        "currentTime": 22565.699999999993,
+        "duration": 4200,
+        "infinite": true,
+        "iteration": 5,
+        "opacity": "1",
+        "startTime": 189331.2,
+        "state": "running",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      }
+    ],
+    "href": "/motion-prompt",
+    "inViewport": true,
+    "index": 0,
+    "noOverflow": true,
+    "outerTransform": "none",
+    "title": "Motion Prompt",
+    "type": "features",
+    "visibleArea": true
+  },
+  "after": {
+    "animations": [
+      {
+        "currentTime": 52266.50000000001,
+        "duration": 4200,
+        "infinite": true,
+        "iteration": 12,
+        "opacity": "1",
+        "startTime": 189331.2,
+        "state": "running",
+        "transform": "matrix(0.984872, -0.173283, 0.173283, 0.984872, -12.3876, 4.12921)"
+      },
+      {
+        "currentTime": 52266.50000000001,
+        "duration": 4200,
+        "infinite": true,
+        "iteration": 12,
+        "opacity": "1",
+        "startTime": 189331.2,
+        "state": "running",
+        "transform": "matrix(0.99912, 0.0419324, -0.0419324, 0.99912, 0, 0)"
+      },
+      {
+        "currentTime": 52266.50000000001,
+        "duration": 4200,
+        "infinite": true,
+        "iteration": 12,
+        "opacity": "1",
+        "startTime": 189331.2,
+        "state": "running",
+        "transform": "matrix(0.981911, -0.189341, 0.189341, 0.981911, -8.74304, 2.91435)"
+      },
+      {
+        "currentTime": 52266.50000000001,
+        "duration": 4200,
+        "infinite": true,
+        "iteration": 12,
+        "opacity": "0.883268",
+        "startTime": 189331.2,
+        "state": "running",
+        "transform": "matrix(0.872656, 0, 0, 1, 0, 0)"
+      }
+    ],
+    "href": "/motion-prompt",
+    "inViewport": true,
+    "index": 0,
+    "noOverflow": true,
+    "outerTransform": "none",
+    "title": "Motion Prompt",
+    "type": "features",
+    "visibleArea": true
+  },
+  "sameLoops": true,
+  "advancedTwoCycles": true,
+  "visuallyChanged": true
+}

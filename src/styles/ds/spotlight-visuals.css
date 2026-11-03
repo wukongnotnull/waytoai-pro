@@ -1,0 +1,291 @@
+/* Shared work-card illustrations for the homepage and design-system showcase. */
+.product-spotlight-git {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.psg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.psg-legend code {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+}
+
+.psg-legend i {
+  width: .4rem;
+  height: .4rem;
+  border-radius: var(--radius-round);
+  background: var(--text);
+}
+
+.psg-legend code:last-child i { background: var(--accent); }
+
+.product-spotlight-git svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.product-spotlight-git .psg-main { stroke: var(--text); }
+.product-spotlight-git .psg-branch { stroke: var(--accent); }
+.product-spotlight-git .psg-node { fill: var(--surface); }
+.psg-commits { stroke: var(--text-muted); stroke-width: 5; opacity: .45; }
+
+.psg-caption {
+  padding-top: var(--space-1);
+  border-top: var(--border-w) solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-detail-xs);
+  line-height: var(--lh-normal);
+}
+
+/* Work-card illustrations: small studies on paper, with motion inside the frame. */
+.product-spotlight-visual {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 11rem;
+  padding: var(--space-4);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--background);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.product-spotlight-visual > * {
+  width: 100%;
+  min-width: 0;
+  max-width: 22rem;
+}
+
+.product-spotlight-visual [data-motion] {
+  transform-origin: center;
+}
+
+.product-spotlight-visual svg [data-motion] {
+  transform-box: fill-box;
+}
+
+.product-spotlight-visual [data-motion="grow"] { transform-origin: left center; }
+.product-spotlight-visual [data-motion="unfold"] { transform-origin: center top; }
+
+.ps-line-art {
+  display: block;
+  height: auto;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ps-line-art .ps-art-accent { stroke: var(--accent-strong); }
+.ps-line-art .ps-art-fill { fill: var(--accent); stroke: var(--text); }
+.ps-motion-guide { stroke: var(--border-hover); stroke-dasharray: 3 6; }
+.ps-court { stroke: var(--text-muted); }
+.ps-ball { fill: var(--accent); }
+.ps-ball path { fill: none; }
+.ps-ground { stroke: var(--border-hover); }
+.ps-turret > path { fill: var(--background); }
+.ps-signal { fill: var(--accent-strong); stroke: var(--background); stroke-width: 1.5; }
+.ps-target, .ps-scan { stroke: var(--accent-strong); }
+.ps-scan { stroke-dasharray: 3 4; }
+.product-spotlight-visual [data-motion="scan"] { transform-origin: left center; }
+.ps-book-turn { fill: var(--background); stroke: var(--accent-strong); }
+.product-spotlight-visual .ps-book-turn { transform-origin: left center; }
+
+/* Metadata stays readable, alongside an ornamental drawing. */
+.product-spotlight-visual .product-spotlight-features,
+.product-spotlight-visual .product-spotlight-distill {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.product-spotlight-features > svg {
+  width: 100%;
+  max-width: 19rem;
+  max-height: 6rem;
+}
+
+.ps-feature-labels,
+.psd-layers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.ps-feature-labels span,
+.psd-layers span {
+  display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+}
+
+.product-spotlight-visual .psd-bound {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.ps-distill-art { max-height: 6rem; color: var(--text-muted); }
+.ps-reply-bubble { fill: var(--background); stroke: var(--accent-strong); }
+.ps-reply-bubble circle { fill: var(--accent-strong); stroke: none; }
+
+/* The ball, turret and nodes move as complete units; their linework stays intact. */
+.product-spotlight-visual .product-spotlight-constellation {
+  min-height: 0;
+  border: 0;
+  background: transparent;
+}
+
+.ps-network-edges { stroke: var(--border-hover); }
+.ps-network-node { fill: var(--background); }
+
+.product-spotlight-visual .product-spotlight-git {
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.product-spotlight-git .psg-legend { justify-content: center; }
+.product-spotlight-git .psg-legend code { border: 0; padding: 0; }
+.product-spotlight-git .psg-node { fill: var(--background); }
+.product-spotlight-git .psg-caption { text-align: center; }
+
+/* A short note opens underneath the notch. */
+.product-spotlight-visual .product-spotlight-notch { max-width: 16rem; }
+.product-spotlight-visual .psn-bar { height: 1.3rem; }
+.product-spotlight-visual .psn-panel { min-height: 5.4rem; gap: var(--space-3); }
+.psn-line-short { width: 44%; background: var(--border-hover); }
+.product-spotlight-visual .psn-line { position: relative; }
+.psn-cursor { position: absolute; right: -.3rem; top: -.2rem; width: var(--border-w); height: .8rem; background: var(--accent-strong); }
+
+/* A day's segments keep their relative lengths and grow from a common baseline. */
+.ps-time-chart { max-width: 19rem; }
+.product-spotlight-visual .chronobee-spotlight-tape {
+  height: 5.5rem;
+  min-height: 0;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-2);
+  align-items: end;
+}
+
+.product-spotlight-visual .chronobee-spotlight-tape span {
+  min-height: 0;
+  height: 72%;
+  transform-origin: center bottom;
+}
+
+.product-spotlight-visual .chronobee-spotlight-tape span:nth-child(2) { height: 100%; }
+.product-spotlight-visual .chronobee-spotlight-tape span:nth-child(3) { height: 56%; }
+.product-spotlight-visual .chronobee-spotlight-tape span:nth-child(4) { height: 86%; }
+.product-spotlight-visual .chronobee-spotlight-tape span:nth-child(5) { height: 42%; }
+.product-spotlight-visual .chronobee-spotlight-tape span:nth-child(6) { height: 64%; }
+
+.ps-time-ruler {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+  border-top: var(--border-w) solid var(--border-hover);
+}
+
+.ps-time-ruler i { height: var(--space-1); border-left: var(--border-w) solid var(--border-hover); }
+.product-spotlight-visual .product-spotlight-plan { position: relative; min-height: 6rem; }
+.psp-check { width: 1.6rem; height: 1.2rem; stroke: var(--accent-strong); stroke-width: 2; }
+.psp-transfer { position: absolute; left: 24%; bottom: -1.5rem; width: 1rem; height: 1.3rem; fill: var(--background); stroke: var(--accent-strong); stroke-width: 1.5; --transfer-distance: clamp(3rem, 8vw, 6rem); }
+
+/* Each engineering stage is one quiet checkpoint. */
+.product-spotlight-visual .product-spotlight-pipeline {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.product-spotlight-visual .psw-arrow { display: none; }
+.product-spotlight-visual .psw-stage {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-start;
+  padding: var(--space-3);
+  color: var(--text);
+  background: var(--card);
+}
+
+.psw-stage i {
+  flex: 0 0 auto;
+  width: .4rem;
+  height: .4rem;
+  border-radius: var(--radius-round);
+  border: var(--border-w) solid var(--text-muted);
+}
+
+.psw-stage-pass i { background: var(--accent); border-color: var(--accent); }
+
+/* Four tiny compositions suggest the variety of the image library. */
+.product-spotlight-visual .product-spotlight-board { gap: var(--space-2); }
+.product-spotlight-visual .psb-cell {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: var(--space-2) var(--space-3);
+  background: var(--card);
+}
+
+.psb-art {
+  position: relative;
+  display: block;
+  grid-column: 1 / -1;
+  height: 1.9rem;
+  margin-bottom: var(--space-1);
+  overflow: hidden;
+}
+
+.psb-art::before,
+.psb-art::after { content: ''; position: absolute; border: var(--border-w) solid var(--text-muted); }
+.psb-art-0::before { width: 1.3rem; height: 1.3rem; left: 20%; top: .2rem; border-radius: var(--radius-round); }
+.psb-art-0::after { width: 48%; height: .4rem; left: 40%; top: .9rem; background: var(--border); border: 0; }
+.psb-art-1::before { width: 2rem; height: 2rem; left: 20%; top: .8rem; transform: rotate(45deg); }
+.psb-art-1::after { width: .5rem; height: .5rem; right: 20%; top: .3rem; border-radius: var(--radius-round); background: var(--accent); border: 0; }
+.psb-art-2::before { width: 2.8rem; height: 1.2rem; left: 20%; top: .2rem; border-radius: 50%; transform: rotate(-20deg); }
+.psb-art-2::after { width: 2.8rem; height: 1.2rem; left: 30%; top: .4rem; border-radius: 50%; transform: rotate(20deg); }
+.psb-art-3::before { inset: .1rem 15% .2rem; border-radius: var(--radius-sm); }
+.psb-art-3::after { width: 24%; height: .35rem; left: 25%; top: .65rem; background: var(--accent); border: 0; }
+
+@media (max-width: 575.98px) {
+  .product-spotlight-visual { padding: var(--space-3); }
+  .product-spotlight-visual .psw-stage { padding: var(--space-3) var(--space-2); }
+}
+
+/* Old pointer-only nudges yield to the shared, preference-aware motion controller. */
+.chronobee-spotlight:has(.product-spotlight-visual):hover :is(.psp-arrow, .psv-arrow, .psw-arrow) {
+  transform: none;
+}
+
+@media (min-width: 992px) {
+  .product-spotlight-grid .chronobee-spotlight { align-content: start; }
+}

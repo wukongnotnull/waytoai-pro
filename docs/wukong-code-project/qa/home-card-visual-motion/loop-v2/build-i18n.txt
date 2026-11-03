@@ -1,0 +1,376 @@
+
+> waytoai-pro@1.0.0 test:i18n-dist
+> npm run build && node scripts/assert-i18n-dist.mjs
+
+
+> waytoai-pro@1.0.0 prebuild
+> node scripts/sync-qnoto-dmg.mjs && npm run build:motion-components
+
+(node:56723) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro/src/qnoto/gh-diagnostics.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+qnoto dmg already current: Qnoto-0.1.8.dmg (v0.1.8), 2.8 MB — skipped download
+
+> waytoai-pro@1.0.0 build:motion-components
+> node scripts/build-motion-components.mjs
+
+Built 14 source previews, 3 local bundles and licensed reference files
+
+> waytoai-pro@1.0.0 build
+> astro build
+
+(node:56855) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro/src/site/build-safety.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+12:08:28 [content] Syncing content
+12:08:28 [content] Synced content
+12:08:28 [types] Generated 34ms
+12:08:28 [build] output: "static"
+12:08:28 [build] mode: "static"
+12:08:28 [build] directory: /Users/wukong/Documents/waytoai-pro/dist/
+12:08:28 [build] Collecting build info...
+12:08:28 [build] ✓ Completed in 47ms.
+12:08:28 [build] Building static entrypoints...
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+10 │ @import 'bootstrap/scss/functions';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 10:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │ @import 'bootstrap/scss/variables';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 11:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+12 │ @import 'bootstrap/scss/variables-dark';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 12:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+13 │ @import 'bootstrap/scss/maps';
+   │         ^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 13:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+14 │ @import 'bootstrap/scss/mixins';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 14:9  root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$value"): $value; else: $arg)
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:55  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$key"): $key; else: if($arg == "$value", $value, $arg))
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:30  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($l1 > $l2): divide($l1 + 0.05, $l2 + 0.05); else: divide($l2 + 0.05, $l1 + 0.05))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+177 │   @return if($l1 > $l2, divide($l1 + .05, $l2 + .05), divide($l2 + .05, $l1 + .05));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 177:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass(divide($value, 255) < 0.04045): divide(divide($value, 255), 12.92); else: nth($_luminance-list, $value + 1))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+191 │     $value: if(divide($value, 255) < .04045, divide(divide($value, 255), 12.92), nth($_luminance-list, $value + 1));
+    │             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 191:13  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($weight > 0): shade-color($color, $weight); else: tint-color($color, -$weight))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+217 │   @return if($weight > 0, shade-color($color, $weight), tint-color($color, -$weight));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 217:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+207 │   @return mix(white, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 207:11  tint-color()
+    node_modules/bootstrap/scss/_variables.scss 79:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+212 │   @return mix(black, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 212:11  shade-color()
+    node_modules/bootstrap/scss/_variables.scss 84:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+342 │ $light-bg-subtle:         mix($gray-100, $white) !default;
+    │                           ^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_variables.scss 342:27  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                              ^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:30  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                                                   ^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:51  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+185 │     "r": red($color),
+    │          ^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 185:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+186 │     "g": green($color),
+    │          ^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 186:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: blue() is deprecated. Suggestion:
+
+color.channel($color, "blue", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+187 │     "b": blue($color)
+    │          ^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 187:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │           ^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:11   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │                        ^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:24   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+WARNING: 230 repetitive deprecation warnings omitted.
+Run in verbose mode to see all warnings.
+
+12:08:31 [vite] ✓ built in 2.57s
+12:08:31 [build] ✓ Completed in 2.60s.
+
+ building client (vite) 
+12:08:31 [vite] transforming...
+12:08:32 [vite] ✓ 152 modules transformed.
+12:08:32 [vite] rendering chunks...
+12:08:32 [vite] computing gzip size...
+12:08:32 [vite] dist/assets/Runtime.astro_astro_type_script_index_0_lang.DlAlggnI.js       0.25 kB │ gzip:   0.21 kB
+12:08:32 [vite] dist/assets/preload-helper.BlTxHScW.js                                     1.11 kB │ gzip:   0.65 kB
+12:08:32 [vite] dist/assets/Runtime.astro_astro_type_script_index_0_lang.BYSQ-YR0.js      11.62 kB │ gzip:   5.65 kB
+12:08:32 [vite] dist/assets/HomeLayout.astro_astro_type_script_index_0_lang._YSZYsIz.js  105.43 kB │ gzip:  37.00 kB
+12:08:32 [vite] dist/assets/runtime.DTouR8tl.js                                          556.05 kB │ gzip: 142.64 kB
+12:08:32 [vite] dist/assets/main.CWa8QNJq.js                                             581.51 kB │ gzip: 157.77 kB
+12:08:32 [WARN] [vite] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+12:08:32 [vite] ✓ built in 1.31s
+
+ generating static routes 
+12:08:32 ▶ src/pages/404.astro
+12:08:32   └─ /404.html (+5ms) 
+12:08:32 ▶ src/pages/[...slug].astro
+12:08:32   ├─ /motion-prompt/index.html (+4ms) 
+12:08:32   ├─ /zh-TW/motion-prompt/index.html (+4ms) 
+12:08:32   ├─ /en/motion-prompt/index.html (+2ms) 
+12:08:32   ├─ /block-hoops/index.html (+2ms) 
+12:08:32   ├─ /zh-TW/block-hoops/index.html (+1ms) 
+12:08:32   ├─ /en/block-hoops/index.html (+1ms) 
+12:08:32   ├─ /spider-turret/index.html (+1ms) 
+12:08:32   ├─ /zh-TW/spider-turret/index.html (+1ms) 
+12:08:32   ├─ /en/spider-turret/index.html (+2ms) 
+12:08:32   ├─ /wukong-git-graph/index.html (+2ms) 
+12:08:32   ├─ /zh-TW/wukong-git-graph/index.html (+1ms) 
+12:08:32   ├─ /en/wukong-git-graph/index.html (+1ms) 
+12:08:32   ├─ /zh-TW/index.html (+2ms) 
+12:08:32   ├─ /en/index.html (+1ms) 
+12:08:32   ├─ /chronobee/index.html (+1ms) 
+12:08:32   ├─ /zh-TW/chronobee/index.html (+1ms) 
+12:08:32   ├─ /en/chronobee/index.html (+1ms) 
+12:08:32   ├─ /chronobee/privacy/index.html (+1ms) 
+12:08:32   ├─ /zh-TW/chronobee/privacy/index.html (+1ms) 
+12:08:32   ├─ /en/chronobee/privacy/index.html (+1ms) 
+12:08:32   ├─ /chronobee/support/index.html (+2ms) 
+12:08:32   ├─ /zh-TW/chronobee/support/index.html (+1ms) 
+12:08:32   ├─ /en/chronobee/support/index.html (+1ms) 
+12:08:32   ├─ /vole/index.html (+1ms) 
+12:08:32   ├─ /zh-TW/vole/index.html (+1ms) 
+12:08:32   ├─ /en/vole/index.html (+1ms) 
+12:08:32   ├─ /wukong-code/index.html (+1ms) 
+12:08:32   ├─ /zh-TW/wukong-code/index.html (+1ms) 
+12:08:32   ├─ /en/wukong-code/index.html (+1ms) 
+12:08:32   ├─ /qnoto/index.html (+2ms) 
+12:08:32   ├─ /zh-TW/qnoto/index.html (+1ms) 
+12:08:32   ├─ /en/qnoto/index.html (+1ms) 
+12:08:32   ├─ /image-inspirer/index.html (+4ms) 
+12:08:32   ├─ /zh-TW/image-inspirer/index.html (+2ms) 
+12:08:32   ├─ /en/image-inspirer/index.html (+1ms) 
+12:08:32   ├─ /niukx/index.html (+1ms) 
+12:08:32   ├─ /zh-TW/niukx/index.html (+1ms) 
+12:08:32   ├─ /en/niukx/index.html (+1ms) 
+12:08:32   ├─ /pangu-distill/index.html (+1ms) 
+12:08:32   ├─ /zh-TW/pangu-distill/index.html (+2ms) 
+12:08:32   ├─ /en/pangu-distill/index.html (+1ms) 
+12:08:32   ├─ /vole-macos/index.html (+1ms) 
+12:08:32   ├─ /zh-TW/vole-macos/index.html (+1ms) 
+12:08:32   └─ /en/vole-macos/index.html (+1ms) 
+12:08:32 ▶ src/pages/index.astro
+12:08:32   └─ /index.html (+9ms) 
+12:08:32 λ src/pages/sitemap.xml.js
+12:08:32   └─ /sitemap.xml (+2ms) 
+12:08:32 ✓ Completed in 99ms.
+
+12:08:33 [publication-safety] artifact safety: 2002 files checked
+12:08:33 [build] 46 page(s) built in 4.70s
+12:08:33 [build] Complete!
+(node:56937) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/wukong/Documents/waytoai-pro/src/site/dist-assert.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/wukong/Documents/waytoai-pro/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+i18n dist assertions passed
