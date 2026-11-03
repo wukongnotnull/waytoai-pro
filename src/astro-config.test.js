@@ -32,7 +32,7 @@ describe('astro.config.mjs', () => {
   })
 
   it('checks production artifacts and explicitly disables source maps', () => {
-    expect(src).toContain('integrations: [buildSafety()]')
+    expect(src).toContain('integrations: [motionTextEncoding(), buildSafety()]')
     expect(src).toContain('sourcemap: false')
   })
 
