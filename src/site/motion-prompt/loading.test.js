@@ -41,6 +41,11 @@ describe('gallery loading feedback', () => {
     expect(record.fail).not.toHaveBeenCalled()
   })
   function runDirectory(w, skipped) {
+    // JSDOM has no viewport observer. Model the normal lazy-preview path so a
+    // catalog failure does not create then discard hundreds of hidden iframes.
+    let intersect
+    w.history.replaceState(null, '', '/motion-prompt/')
+    w.IntersectionObserver = class { constructor(fn) { intersect = fn } observe() {} disconnect() {} }
     w.matchMedia = () => ({ matches: false, addEventListener() {} })
     w.requestAnimationFrame = () => 0
     w.cancelAnimationFrame = () => {}
@@ -49,18 +54,37 @@ describe('gallery loading feedback', () => {
     for (const name of ['runtime', 'catalog', 'lucian-catalog', 'components-catalog', 'adapter', 'chronology', 'sorting', 'popularity', 'sort-menu', 'taxonomy-data', 'taxonomy', 'lucian', 'playback', 'site']) {
       if (name !== skipped) w.eval(read(`assets/${name}.js`))
     }
+    return intersect
   }
   it.each(['lucian-catalog', 'components-catalog'])('retains a recoverable %s failure when the remaining real scripts build a partial grid', skipped => {
     const { w, d, records } = page()
     w.eval(d.querySelector('script[data-mp-loading]').textContent)
     const host = d.querySelector('#mp-grid-loading'), record = records.get(host)
     scriptByPath(d, `/motion-prompt/assets/${skipped}.js`).dispatchEvent(new w.Event('error'))
-    runDirectory(w, skipped)
-    expect(d.querySelectorAll('.tile').length).toBeGreaterThan(0)
+    const createElement = vi.spyOn(d, 'createElement')
+    const intersect = runDirectory(w, skipped)
+    const tiles = [...d.querySelectorAll('.tile')]
+    expect(tiles.length).toBeGreaterThan(0)
+    expect(tiles).toHaveLength(w.MP_CATALOG.elements.length)
+    // This directory failure case must not eagerly create every offscreen preview.
+    const framesCreated = () => createElement.mock.calls.filter(([tag]) => tag === 'iframe').length
+    expect(framesCreated()).toBe(0)
     expect(record.fail).toHaveBeenCalled()
     expect(record.ready).not.toHaveBeenCalled()
     expect(host.hidden).toBe(false)
     expect(typeof record.options.retry).toBe('function')
+
+    // Keep the real preview adapter exercised: one visible card mounts once,
+    // leaves the viewport cleanly, and cannot clear the directory's sticky error.
+    const tile = tiles.find(node => node._tile.el.renderer === 'dom')
+    expect(tile).toBeDefined()
+    intersect([{ target: tile, isIntersecting: true }])
+    expect(framesCreated()).toBe(1)
+    expect(tile.querySelector('iframe').getAttribute('sandbox')).toBe('allow-scripts')
+    intersect([{ target: tile, isIntersecting: false }])
+    expect(tile.querySelector('iframe')).toBeNull()
+    expect(record.ready).not.toHaveBeenCalled()
+    expect(host.hidden).toBe(false)
   })
   it('does not build blank DOM previews when the sandbox adapter could not load', () => {
     const { w, d, records } = page()

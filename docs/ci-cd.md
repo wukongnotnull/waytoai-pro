@@ -57,4 +57,6 @@ git diff --check
 Node 原生测试使用 `.node.mjs` 命名，避免被 Vitest 再次收集。
 本次不改产品和浏览器 runner，只验证变更选择、Git diff 边界、失败闭锁和工作流契约；未运行全量产品测试、真实远程 CI 或部署。
 
+后续验收发现 `loading.test.js` 的目录失败夹具未提供 JSDOM 缺失的 IntersectionObserver，导致无关离屏预览全部初始化。现已补可控的视口模拟，保留完整真实目录和脚本，并断言初始不挂载离屏 iframe、单卡入屏挂载/离屏卸载、目录失败状态保持。未提高 5 秒阈值或删减用例；后续运行结果见 issue #93 / PR #94。
+
 设计参考：[GitHub 工作流依赖与条件](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)、[跳过必需检查的行为](https://github.com/github/docs/blob/main/content/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks.md)、[artifact 压缩选项](https://github.com/actions/upload-artifact#altering-compressions-level-speed-v-size)。
