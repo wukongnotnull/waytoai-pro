@@ -1803,6 +1803,18 @@
         "kokonut--ai-branches",
         "kokonut--location-picker"
       ]
+    },
+    {
+      "commit": "7b68116d9f0ea03994335da663eb49b1346930ad",
+      "at": "2026-11-03T06:32:13.000Z",
+      "summary": "Initialize the email editor caret synchronously on entering editing, preserving native replacement and later manual cursor selection; sending and undo retain the exact edited body. Only the Email Draft behavior changes, while other shared complete AffectUI exports inherit the repaired pack source.",
+      "files": [
+        "scripts/motion-components/reviewed-adaptations.json",
+        "scripts/vendor/motion-components/affectui/components/email-draft-clean.tsx"
+      ],
+      "refs": [
+        "affectui--email-draft"
+      ]
     }
   ],
   "excludedChanges": [

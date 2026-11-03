@@ -117,3 +117,9 @@ CI41586532131两job均143/144测试文件通过、1385/1386测试通过；唯一
 41588057736两Node job全量144文件1387Vitest+97Node/46页2147产物通过，Node22 i18n、基线30及旧reduce36通过；完整daily366048ms/2worker19context，719绿1红。Map/Rail两项36/36绿；唯一Email en1280normal最终Undo实际正文保留旧prefix，失败PNG证实同一body字符串而非动画双DOM，slow-copy与Deploy跳过。原788CI文件和failure PNG完整保留。
 
 继续停发并按新spec确定性复现startEditing延迟RAF对原生选区的竞争；不修改测试输入操作来掩盖正文，不重跑旧制品碰运气。原生输入与用户光标/初始焦点契约均须保留，修复后再完成必要验证。
+
+## 邮件选区原症状修复（2026-11-03 14:35 +08）
+
+新真实EmailDraft/opaque iframe测试在正常原生autoFocus之后执行原生selectAll：选区0..32，旧source RAF迟到后32..32，随后trusted insertText使value精确等于旧32字+新23字，与CI同症；没有mock RAF/selection/value/input。独立layout effect仅依赖editing进入，原生全选保持0..32，输入后精确23字。正常Home后插入cursor7不会随body变化跳尾，Escape重进末尾；真实冻结clock+native reduce编辑、发送callback及两次Undo正文全部精确通过。3/3先红后绿EXIT0，截图实际查看，旧原文和中间状态保留。
+
+source修复7b68116的实际committer06:32:13Z单独追加A002更新记录；Map/Rail仍05:53:22，所有20项首次收录03:18:13不变，其他17项不刷新，时间契约先1红15绿再16/16绿。共享检查增加fill后实际inputValue完整一致断言，未增加等待或改变输入操作。所有输入仍raw Git重导，生成文件由build产出；第五CI与最终全量/生产验证仍待。
