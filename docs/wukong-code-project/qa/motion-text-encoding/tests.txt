@@ -1,0 +1,1259 @@
+
+> waytoai-pro@1.0.0 test
+> vitest run && npm run test:blockhoops
+
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+ ❯ .worktrees/motion-all-ungrouped/scripts/motion-components/multi-repository.test.js (4 tests | 4 failed) 11ms
+   × adds twenty distinct reviewed effects from two additional pinned repositories 6ms
+   × preserves raw Git import records, adapted file digests, selected dependency closure and licenses 2ms
+   × generates parameter-matched multilingual prompts, isolated local previews and complete rebuilds 2ms
+   × includes the embedded Inter font permission in every new reference project 0ms
+ ❯ .worktrees/motion-all-ungrouped/src/site/motion-prompt/file-drop.test.js (1 test | 1 failed) 9ms
+   × ships a distinct local-only file selection component and complete source project 8ms
+ ❯ .worktrees/motion-all-ungrouped/scripts/motion-components/daily-20261103.test.js (4 tests | 2 failed) 25ms
+   × locks new original Git inputs with complete licenses and per-file import identities 12ms
+   × exports real localized components with the actual license type and complete projects 2ms
+ ❯ .worktrees/motion-all-ungrouped/scripts/motion-sorting/popularity.test.js (18 tests | 1 failed) 571ms
+   × the CLI exits nonzero for missing server configuration without printing credentials 216ms
+ ❯ .worktrees/motion-all-ungrouped/scripts/motion-components/frame.test.js (4 tests | 4 failed) 189ms
+   × resumes only animations it paused when reduced motion ends, including DOM-driven animation creation 152ms
+   × holds newly created native animations while paused even without another DOM mutation 23ms
+   × keeps later native play starts paused, including Motion transform animations 6ms
+   × keeps later native startTime starts paused, including Motion transform animations 7ms
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+10 │ @import 'bootstrap/scss/functions';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 10:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │ @import 'bootstrap/scss/variables';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 11:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+12 │ @import 'bootstrap/scss/variables-dark';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 12:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+13 │ @import 'bootstrap/scss/maps';
+   │         ^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 13:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+14 │ @import 'bootstrap/scss/mixins';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 14:9  root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$value"): $value; else: $arg)
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:55  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$key"): $key; else: if($arg == "$value", $value, $arg))
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:30  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($l1 > $l2): divide($l1 + 0.05, $l2 + 0.05); else: divide($l2 + 0.05, $l1 + 0.05))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+177 │   @return if($l1 > $l2, divide($l1 + .05, $l2 + .05), divide($l2 + .05, $l1 + .05));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 177:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass(divide($value, 255) < 0.04045): divide(divide($value, 255), 12.92); else: nth($_luminance-list, $value + 1))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+191 │     $value: if(divide($value, 255) < .04045, divide(divide($value, 255), 12.92), nth($_luminance-list, $value + 1));
+    │             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 191:13  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($weight > 0): shade-color($color, $weight); else: tint-color($color, -$weight))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+217 │   @return if($weight > 0, shade-color($color, $weight), tint-color($color, -$weight));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 217:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+207 │   @return mix(white, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 207:11  tint-color()
+    node_modules/bootstrap/scss/_variables.scss 79:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+212 │   @return mix(black, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 212:11  shade-color()
+    node_modules/bootstrap/scss/_variables.scss 84:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+342 │ $light-bg-subtle:         mix($gray-100, $white) !default;
+    │                           ^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_variables.scss 342:27  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                              ^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:30  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                                                   ^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:51  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+185 │     "r": red($color),
+    │          ^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 185:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+186 │     "g": green($color),
+    │          ^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 186:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: blue() is deprecated. Suggestion:
+
+color.channel($color, "blue", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+187 │     "b": blue($color)
+    │          ^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 187:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │           ^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:11   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │                        ^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:24   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+WARNING: 230 repetitive deprecation warnings omitted.
+Run in verbose mode to see all warnings.
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+10 │ @import 'bootstrap/scss/functions';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 10:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │ @import 'bootstrap/scss/variables';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 11:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+12 │ @import 'bootstrap/scss/variables-dark';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 12:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+13 │ @import 'bootstrap/scss/maps';
+   │         ^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 13:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+14 │ @import 'bootstrap/scss/mixins';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/vendor/bootstrap-used.scss 14:9  root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$value"): $value; else: $arg)
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:55  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$key"): $key; else: if($arg == "$value", $value, $arg))
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 58:30  @import
+    src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($l1 > $l2): divide($l1 + 0.05, $l2 + 0.05); else: divide($l2 + 0.05, $l1 + 0.05))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+177 │   @return if($l1 > $l2, divide($l1 + .05, $l2 + .05), divide($l2 + .05, $l1 + .05));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 177:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass(divide($value, 255) < 0.04045): divide(divide($value, 255), 12.92); else: nth($_luminance-list, $value + 1))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+191 │     $value: if(divide($value, 255) < .04045, divide(divide($value, 255), 12.92), nth($_luminance-list, $value + 1));
+    │             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 191:13  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($weight > 0): shade-color($color, $weight); else: tint-color($color, -$weight))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+217 │   @return if($weight > 0, shade-color($color, $weight), tint-color($color, -$weight));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 217:11  @import
+    src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+207 │   @return mix(white, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 207:11  tint-color()
+    node_modules/bootstrap/scss/_variables.scss 79:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+212 │   @return mix(black, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 212:11  shade-color()
+    node_modules/bootstrap/scss/_variables.scss 84:12   @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+342 │ $light-bg-subtle:         mix($gray-100, $white) !default;
+    │                           ^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_variables.scss 342:27  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                              ^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:30  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                                                   ^^^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 11:51  -assert-ascending()
+    node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+185 │     "r": red($color),
+    │          ^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 185:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+186 │     "g": green($color),
+    │          ^^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 186:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: blue() is deprecated. Suggestion:
+
+color.channel($color, "blue", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+187 │     "b": blue($color)
+    │          ^^^^^^^^^^^^
+    ╵
+    node_modules/bootstrap/scss/_functions.scss 187:10  luminance()
+    node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │           ^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:11   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │                        ^^^^^^^^^^^^^
+   ╵
+    node_modules/bootstrap/scss/_functions.scss 37:24   to-rgb()
+    node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+10 │ @import 'bootstrap/scss/functions';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 10:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │ @import 'bootstrap/scss/variables';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+12 │ @import 'bootstrap/scss/variables-dark';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 12:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+13 │ @import 'bootstrap/scss/maps';
+   │         ^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 13:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+14 │ @import 'bootstrap/scss/mixins';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 14:9  root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$value"): $value; else: $arg)
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 58:55  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$key"): $key; else: if($arg == "$value", $value, $arg))
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 58:30  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($l1 > $l2): divide($l1 + 0.05, $l2 + 0.05); else: divide($l2 + 0.05, $l1 + 0.05))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+177 │   @return if($l1 > $l2, divide($l1 + .05, $l2 + .05), divide($l2 + .05, $l1 + .05));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 177:11  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass(divide($value, 255) < 0.04045): divide(divide($value, 255), 12.92); else: nth($_luminance-list, $value + 1))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+191 │     $value: if(divide($value, 255) < .04045, divide(divide($value, 255), 12.92), nth($_luminance-list, $value + 1));
+    │             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 191:13  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($weight > 0): shade-color($color, $weight); else: tint-color($color, -$weight))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+217 │   @return if($weight > 0, shade-color($color, $weight), tint-color($color, -$weight));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 217:11  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+207 │   @return mix(white, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 207:11  tint-color()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 79:12   @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+212 │   @return mix(black, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 212:11  shade-color()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 84:12   @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+342 │ $light-bg-subtle:         mix($gray-100, $white) !default;
+    │                           ^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 342:27  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                              ^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 11:30  -assert-ascending()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                                                   ^^^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 11:51  -assert-ascending()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+185 │     "r": red($color),
+    │          ^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 185:10  luminance()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+186 │     "g": green($color),
+    │          ^^^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 186:10  luminance()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: blue() is deprecated. Suggestion:
+
+color.channel($color, "blue", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+187 │     "b": blue($color)
+    │          ^^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 187:10  luminance()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │           ^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 37:11   to-rgb()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │                        ^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 37:24   to-rgb()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+WARNING: 230 repetitive deprecation warnings omitted.
+Run in verbose mode to see all warnings.
+
+WARNING: 230 repetitive deprecation warnings omitted.
+Run in verbose mode to see all warnings.
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+10 │ @import 'bootstrap/scss/functions';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 10:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │ @import 'bootstrap/scss/variables';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+12 │ @import 'bootstrap/scss/variables-dark';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 12:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+13 │ @import 'bootstrap/scss/maps';
+   │         ^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 13:9  root stylesheet
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+14 │ @import 'bootstrap/scss/mixins';
+   │         ^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 14:9  root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$value"): $value; else: $arg)
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 58:55  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($arg == "$key"): $key; else: if($arg == "$value", $value, $arg))
+
+More info: https://sass-lang.com/d/if-function
+
+   ╷
+58 │       $_args: append($_args, if($arg == "$key", $key, if($arg == "$value", $value, $arg)));
+   │                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 58:30  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 10:9                root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($l1 > $l2): divide($l1 + 0.05, $l2 + 0.05); else: divide($l2 + 0.05, $l1 + 0.05))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+177 │   @return if($l1 > $l2, divide($l1 + .05, $l2 + .05), divide($l2 + .05, $l1 + .05));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 177:11  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass(divide($value, 255) < 0.04045): divide(divide($value, 255), 12.92); else: nth($_luminance-list, $value + 1))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+191 │     $value: if(divide($value, 255) < .04045, divide(divide($value, 255), 12.92), nth($_luminance-list, $value + 1));
+    │             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 191:13  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+
+Suggestion: if(sass($weight > 0): shade-color($color, $weight); else: tint-color($color, -$weight))
+
+More info: https://sass-lang.com/d/if-function
+
+    ╷
+217 │   @return if($weight > 0, shade-color($color, $weight), tint-color($color, -$weight));
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 217:11  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 10:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+207 │   @return mix(white, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 207:11  tint-color()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 79:12   @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+212 │   @return mix(black, $color, $weight);
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 212:11  shade-color()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 84:12   @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.mix instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+    ╷
+342 │ $light-bg-subtle:         mix($gray-100, $white) !default;
+    │                           ^^^^^^^^^^^^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 342:27  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                              ^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 11:30  -assert-ascending()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.unit instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+11 │     @if $prev-num == null or unit($num) == "%" or unit($prev-num) == "%" {
+   │                                                   ^^^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 11:51  -assert-ascending()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 494:1  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+185 │     "r": red($color),
+    │          ^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 185:10  luminance()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+186 │     "g": green($color),
+    │          ^^^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 186:10  luminance()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: blue() is deprecated. Suggestion:
+
+color.channel($color, "blue", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+    ╷
+187 │     "b": blue($color)
+    │          ^^^^^^^^^^^^
+    ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 187:10  luminance()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 846:42  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: red() is deprecated. Suggestion:
+
+color.channel($color, "red", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │           ^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 37:11   to-rgb()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+DEPRECATION WARNING [color-functions]: green() is deprecated. Suggestion:
+
+color.channel($color, "green", $space: rgb)
+
+More info: https://sass-lang.com/d/color-functions
+
+   ╷
+37 │   @return red($value), green($value), blue($value);
+   │                        ^^^^^^^^^^^^^
+   ╵
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_functions.scss 37:24   to-rgb()
+    .worktrees/motion-all-ungrouped/node_modules/bootstrap/scss/_variables.scss 846:31  @import
+    .worktrees/motion-all-ungrouped/src/vendor/bootstrap-used.scss 11:9                 root stylesheet
+
+WARNING: 230 repetitive deprecation warnings omitted.
+Run in verbose mode to see all warnings.
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  .worktrees/motion-all-ungrouped/scripts/motion-sorting/popularity.test.js > the CLI exits nonzero for missing server configuration without printing credentials
+AssertionError: expected 'node:internal/modules/cjs/loader:1478…' to match /configuration/i
+
+- Expected:
+/configuration/i
+
++ Received:
+"node:internal/modules/cjs/loader:1478
+  throw err;
+  ^
+
+Error: Cannot find module '/Users/wukong/Documents/waytoai-pro/scripts/motion-sorting/popularity.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1475:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v25.8.1
+"
+
+ ❯ .worktrees/motion-all-ungrouped/scripts/motion-sorting/popularity.test.js:142:24
+    140|   const child = spawnSync(process.execPath, ['scripts/motion-sorting/p…
+    141|   expect(child.status).toBe(1)
+    142|   expect(child.stderr).toMatch(/configuration/i)
+       |                        ^
+    143|   expect(child.stderr).not.toContain('never-log-this-secret')
+    144| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  .worktrees/motion-all-ungrouped/scripts/motion-components/daily-20261103.test.js > locks new original Git inputs with complete licenses and per-file import identities
+AssertionError: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ .worktrees/motion-all-ungrouped/scripts/motion-components/daily-20261103.test.js:14:30
+     12|  const lock=JSON.parse(readFileSync('scripts/motion-components/input-l…
+     13|  for(const pack of Object.keys(expected)){
+     14|   expect(lock.sources[pack]).toBeTruthy();if(!lock.sources[pack])conti…
+       |                              ^
+     15|   const root='scripts/vendor/motion-components/'+pack
+     16|   expect(existsSync(root+'/imported-files.json')).toBe(true);if(!exist…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  .worktrees/motion-all-ungrouped/scripts/motion-components/daily-20261103.test.js > exports real localized components with the actual license type and complete projects
+AssertionError: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ .worktrees/motion-all-ungrouped/scripts/motion-components/daily-20261103.test.js:26:61
+     24|  const entries=JSON.parse(readFileSync('public/motion-prompt/component…
+     25|  for(const [pack,slugs]of Object.entries(expected))for(const slug of s…
+     26|   const e=entries.find(e=>e.ref===pack+'--'+slug);expect(e).toBeTruthy…
+       |                                                             ^
+     27|   expect(e.license).toBe(pack==='movin'?'MIT-0':'MIT')
+     28|   for(const lang of ['zh-CN','zh-TW','en'])for(const key of ['name','m…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  .worktrees/motion-all-ungrouped/scripts/motion-components/frame.test.js > resumes only animations it paused when reduced motion ends, including DOM-driven animation creation
+AssertionError: expected 'paused' to be 'running' // Object.is equality
+
+Expected: "running"
+Received: "paused"
+
+ ❯ .worktrees/motion-all-ungrouped/scripts/motion-components/frame.test.js:18:26
+     16|  media.matches=false;listeners.forEach(fn=>fn())
+     17|  await new Promise(r=>setTimeout(r,0))
+     18|  expect(owned.playState).toBe('running')
+       |                          ^
+     19|  expect(intrinsic.playState).toBe('paused')
+     20|  dom.window.close()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  .worktrees/motion-all-ungrouped/scripts/motion-components/frame.test.js > holds newly created native animations while paused even without another DOM mutation
+AssertionError: expected 'running' to be 'paused' // Object.is equality
+
+Expected: "paused"
+Received: "running"
+
+ ❯ .worktrees/motion-all-ungrouped/scripts/motion-components/frame.test.js:30:30
+     28|  w.eval(readFileSync('scripts/motion-components/frame.js','utf8'))
+     29|  const animation=w.document.querySelector('span').animate([],1000)
+     30|  expect(animation.playState).toBe('paused')
+       |                              ^
+     31|  w.document.documentElement.classList.remove('paused');await new Promi…
+     32|  expect(animation.playState).toBe('running')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  .worktrees/motion-all-ungrouped/scripts/motion-components/frame.test.js > keeps later native play starts paused, including Motion transform animations
+ FAIL  .worktrees/motion-all-ungrouped/scripts/motion-components/frame.test.js > keeps later native startTime starts paused, including Motion transform animations
+AssertionError: expected 'running' to be 'paused' // Object.is equality
+
+Expected: "paused"
+Received: "running"
+
+ ❯ .worktrees/motion-all-ungrouped/scripts/motion-components/frame.test.js:44:30
+     42|  const animation=new w.Animation()
+     43|  if(mode==='play')animation.play();else animation.startTime=123
+     44|  expect(animation.playState).toBe('paused')
+       |                              ^
+     45|  w.document.documentElement.classList.remove('paused');await new Promi…
+     46|  expect(animation.playState).toBe('running')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  .worktrees/motion-all-ungrouped/scripts/motion-components/multi-repository.test.js > adds twenty distinct reviewed effects from two additional pinned repositories
+TypeError: .toMatch() expects to receive a string, but got undefined
+ ❯ .worktrees/motion-all-ungrouped/scripts/motion-components/multi-repository.test.js:12:37
+     10|   expect(entries).toHaveLength(20)
+     11|   for(const [pack,slugs] of Object.entries(expected)){
+     12|     expect(lock.sources[pack]?.ref).toMatch(/^[a-f0-9]{40}$/)
+       |                                     ^
+     13|     expect(entries.filter(e=>e.pack===pack).map(e=>e.slug).sort()).toE…
+     14|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  .worktrees/motion-all-ungrouped/scripts/motion-components/multi-repository.test.js > preserves raw Git import records, adapted file digests, selected dependency closure and licenses
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ .worktrees/motion-all-ungrouped/scripts/motion-components/multi-repository.test.js:21:53
+     19|   for(const pack of Object.keys(expected)){
+     20|     const base='scripts/vendor/motion-components/'+pack
+     21|     expect(existsSync(base+'/imported-files.json')).toBe(true)
+       |                                                     ^
+     22|     if(!existsSync(base+'/imported-files.json'))continue
+     23|     const audit=JSON.parse(read(base+'/imported-files.json'))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  .worktrees/motion-all-ungrouped/scripts/motion-components/multi-repository.test.js > generates parameter-matched multilingual prompts, isolated local previews and complete rebuilds
+AssertionError: magicui--glyph-matrix: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ .worktrees/motion-all-ungrouped/scripts/motion-components/multi-repository.test.js:39:34
+     37|   for(const [pack,slugs] of Object.entries(expected))for(const slug of…
+     38|     const entry=generated.find(e=>e.ref===pack+'--'+slug)
+     39|     expect(entry,pack+'--'+slug).toBeTruthy();if(!entry)continue
+       |                                  ^
+     40|     expect(entry.parameters).toBeTruthy()
+     41|     for(const lang of ['zh-CN','zh-TW','en'])for(const field of ['name…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  .worktrees/motion-all-ungrouped/scripts/motion-components/multi-repository.test.js > includes the embedded Inter font permission in every new reference project
+Error: ENOENT: no such file or directory, open 'public/motion-prompt/code/magicui--glyph-matrix.txt'
+ ❯ read .worktrees/motion-all-ungrouped/scripts/motion-components/multi-repository.test.js:5:27
+
+ ❯ .worktrees/motion-all-ungrouped/scripts/motion-components/multi-repository.test.js:54:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  .worktrees/motion-all-ungrouped/src/site/motion-prompt/file-drop.test.js > ships a distinct local-only file selection component and complete source project
+TypeError: Cannot read properties of undefined (reading 'source')
+ ❯ .worktrees/motion-all-ungrouped/src/site/motion-prompt/file-drop.test.js:12:15
+     10|  const catalog=JSON.parse(readFileSync('public/motion-prompt/component…
+     11|  const entry=catalog.find(e=>e.id==='V005')
+     12|  expect(entry.source.upstreamRef).toBe('a07bcc129b45eeed3fc070357a6a74…
+       |               ^
+     13|  const code=readFileSync('public'+entry.codeUrl,'utf8')
+     14|  expect(code).toContain('===== scripts/vendor/motion-components/velora…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+
+ Test Files  5 failed | 233 passed (238)
+      Tests  12 failed | 2394 passed (2406)
+   Start at  12:03:23
+   Duration  41.74s (transform 7.72s, setup 0ms, import 48.37s, tests 193.71s, environment 25.56s)
+

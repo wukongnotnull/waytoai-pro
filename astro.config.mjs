@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'astro/config'
 import { buildSafety } from './src/site/build-safety.js'
+import { motionTextEncoding } from './src/site/motion-prompt/text-encoding.js'
 
 export default defineConfig({
   site: 'https://waytoai.cn',
@@ -26,5 +27,5 @@ export default defineConfig({
       },
     }],
   },
-  integrations: [buildSafety()],
+  integrations: [motionTextEncoding(), buildSafety()],
 })
