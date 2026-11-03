@@ -213,3 +213,7 @@ PR #77已合并，main `766358469130604aa0b8f8501848752f3865bdf1` 经CI/CD部署
 PR79/main5c79ef5的CI/CD、smoke与127组件资产+9字体资产字节核对通过，物理20项已部署；追加真实SVG终态检查发现D004域名补全减少动态下确认勾号不绘制：正常6组通过、reduce12组失败。旧360组合仅检查SVG尺寸，未覆盖描边墨迹，不能据其通过认定20正式达标。**本轮正式合格19项，D004暂缓，缺1项；批次未完成。**
 
 已按失败停发规则停止后续发布。仅在本地分支准备两条CSS静态终态规则及持续stroke断言，本地18组/全量测试/构建/独立参考工程通过，尚未推送或部署。真实线上仍是未修复版本，不把本地结果当生产恢复。后续优先续作该修复，不重复导入本批20项；修复不增加卡片数。详见[修复spec](../../../docs/wukong-code-project/specs/2026-11-03-motion-domain-reduced-design.md)、[验证与发布边界](../../../docs/wukong-code-project/plans/2026-11-03-motion-domain-reduced.md)及[issue #68](https://github.com/wukongnotnull/waytoai-pro/issues/68)。
+
+### D004续发授权与验收入口
+
+用户已明确授权“续发修复并复验 D004”，因此继续已准备的两条隔离CSS与真实描边终态门禁；上节19项/停发为历史失败状态，最终修复CI、部署与生产验收结果以[修复验证记录](../../../docs/wukong-code-project/plans/2026-11-03-motion-domain-reduced.md)和[issue #68](https://github.com/wukongnotnull/waytoai-pro/issues/68)后续记录为准。物理目录仍447项，不把修复计为新增。
