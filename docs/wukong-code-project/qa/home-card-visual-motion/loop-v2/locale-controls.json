@@ -1,0 +1,30 @@
+[
+  {
+    "locale": "zh-TW",
+    "label": "播放動畫",
+    "pressed": "true",
+    "running": 0,
+    "cards": 13,
+    "overflow": false
+  },
+  {
+    "locale": "zh-TW",
+    "label": "暫停動畫",
+    "pressed": "false",
+    "running": 4
+  },
+  {
+    "locale": "en",
+    "label": "Play animations",
+    "pressed": "true",
+    "running": 0,
+    "cards": 13,
+    "overflow": false
+  },
+  {
+    "locale": "en",
+    "label": "Pause animations",
+    "pressed": "false",
+    "running": 4
+  }
+]

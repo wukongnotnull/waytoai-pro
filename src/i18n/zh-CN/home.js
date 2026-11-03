@@ -102,6 +102,7 @@ export const home = {
   products: {
     title: '我的作品',
     subtitle: '用 AI 把想法做出来',
+    motion: { pause: '暂停动画', play: '播放动画' },
     spotlights: [
       {"kicker": "动态灵感库", "title": "Motion Prompt", "description": "392个动态示例，探索镜头语言、网页特效与UI动效，复制提示词交给AI", "cta": "探索Motion Prompt →", "path": "/motion-prompt/", "visual": "features", "features": ["392", "Canvas + DOM", "MIT"]},
       {"kicker": "交互式3D创意作品", "title": "Block Hoops", "description": "在悬浮街区观看4v4篮球赛，调整球队AI、比赛规则与昼夜天气", "cta": "体验Block Hoops →", "path": "/block-hoops/", "visual": "blockhoops"},

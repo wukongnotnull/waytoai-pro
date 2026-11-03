@@ -1,0 +1,31 @@
+[
+  {
+    "phase": "paused",
+    "label": "播放动画",
+    "pressed": "true",
+    "allPaused": true,
+    "sameTime": true,
+    "count": 63
+  },
+  {
+    "phase": "paused-after-scroll-and-focus",
+    "running": 0
+  },
+  {
+    "phase": "reduce",
+    "hidden": true,
+    "animations": 0
+  },
+  {
+    "phase": "normal-keeps-manual-pause",
+    "hidden": false,
+    "pressed": "true",
+    "running": 0
+  },
+  {
+    "phase": "keyboard-play",
+    "label": "暂停动画",
+    "pressed": "false",
+    "running": 13
+  }
+]

@@ -1,0 +1,208 @@
+[
+  {
+    "name": "Motion Prompt",
+    "parts": 4,
+    "count": 4,
+    "allLoop": true,
+    "running": true,
+    "frameTransforms": [
+      "matrix(0.999875, -0.0157919, 0.0157919, 0.999875, 5.11208, -1.70403)",
+      "matrix(0.993029, 0.11787, -0.11787, 0.993029, 0, 0)",
+      "matrix(0.976838, -0.213981, 0.213981, 0.976838, -13.0672, 4.35573)",
+      "matrix(1, 0, 0, 1, 0, 0)"
+    ],
+    "noCardMovement": true,
+    "overflow": false
+  },
+  {
+    "name": "Block Hoops",
+    "parts": 1,
+    "count": 1,
+    "allLoop": true,
+    "running": true,
+    "frameTransforms": [
+      "matrix(0.997842, 0.0656673, -0.0656673, 0.997842, 1.61364, -1.29091)"
+    ],
+    "noCardMovement": true,
+    "overflow": false
+  },
+  {
+    "name": "Spider Turret",
+    "parts": 4,
+    "count": 4,
+    "allLoop": true,
+    "running": true,
+    "frameTransforms": [
+      "matrix(0.999964, -0.00853579, 0.00853579, 0.999964, 0, 0.978142)",
+      "matrix(0.711993, 0, 0, 0.711993, 0, 0)",
+      "matrix(0.983087, -0.183137, 0.183137, 0.983087, 0, 0)",
+      "matrix(0.983087, -0.183137, 0.183137, 0.983087, 0, 0)"
+    ],
+    "noCardMovement": true,
+    "overflow": false
+  },
+  {
+    "name": "Wukong Git Graph",
+    "parts": 8,
+    "count": 8,
+    "allLoop": true,
+    "running": true,
+    "frameTransforms": [
+      "matrix(0.487064, 0, 0, 1, 0, 0)",
+      "none",
+      "matrix(0.952269, 0, 0, 0.952269, 0, 0)",
+      "matrix(1.02937, 0, 0, 1.02937, 0, 0)",
+      "matrix(1.13487, 0, 0, 1.13487, 0, 0)",
+      "matrix(1.24529, 0, 0, 1.24529, 0, 0)",
+      "matrix(1.1528, 0, 0, 1.1528, 0, 0)",
+      "matrix(1, 0, 0, 1, 40.2964, -16.1186)"
+    ],
+    "noCardMovement": true,
+    "overflow": false
+  },
+  {
+    "name": "Qnoto",
+    "parts": 4,
+    "count": 4,
+    "allLoop": true,
+    "running": true,
+    "frameTransforms": [
+      "matrix(1, 0, 0, 0.760004, 0, -5.9999)",
+      "matrix(0.434037, 0, 0, 1, 0, 0)",
+      "none",
+      "matrix(0.484593, 0, 0, 1, 0, 0)"
+    ],
+    "noCardMovement": true,
+    "overflow": false
+  },
+  {
+    "name": "Chrono Bee",
+    "parts": 6,
+    "count": 6,
+    "allLoop": true,
+    "running": true,
+    "frameTransforms": [
+      "matrix(1, 0, 0, 0.761674, 0, -5.95816)",
+      "matrix(1, 0, 0, 0.771218, 0, -5.71956)",
+      "matrix(1, 0, 0, 0.791743, 0, -5.20643)",
+      "matrix(1, 0, 0, 0.827269, 0, -4.31827)",
+      "matrix(1, 0, 0, 0.883056, 0, -2.92359)",
+      "matrix(1, 0, 0, 0.963168, 0, -0.920809)"
+    ],
+    "noCardMovement": true,
+    "overflow": false
+  },
+  {
+    "name": "Vole",
+    "parts": 5,
+    "count": 5,
+    "allLoop": true,
+    "running": true,
+    "frameTransforms": [
+      "matrix(0.4335, 0, 0, 1, 0, 0)",
+      "matrix(0.483642, 0, 0, 1, 0, 0)",
+      "matrix(0.567133, 0, 0, 1, 0, 0)",
+      "matrix(1, 0, 0, 1, 5.2392, 0)",
+      "matrix(1, 0, 0, 1, 0, 0)"
+    ],
+    "noCardMovement": true,
+    "overflow": false
+  },
+  {
+    "name": "Wukong Code",
+    "parts": 4,
+    "count": 4,
+    "allLoop": true,
+    "running": true,
+    "frameTransforms": [
+      "matrix(0.868792, 0, 0, 0.868792, 0, 0)",
+      "matrix(0.946026, 0, 0, 0.946026, 0, 0)",
+      "matrix(1.1231, 0, 0, 1.1231, 0, 0)",
+      "matrix(1.16149, 0, 0, 1.16149, 0, 0)"
+    ],
+    "noCardMovement": true,
+    "overflow": false
+  },
+  {
+    "name": "灵感绘",
+    "parts": 4,
+    "count": 4,
+    "allLoop": true,
+    "running": true,
+    "frameTransforms": [
+      "matrix(0.990213, -0.139137, 0.139129, 0.990273, 0, 0)",
+      "matrix(0.977134, -0.130675, 0.128791, 0.991425, 0, 0)",
+      "matrix(0.935398, -0.104036, 0.0978464, 0.994573, 0, 0)",
+      "matrix(0.852705, -0.0526669, 0.0449717, 0.998612, 0, 0)"
+    ],
+    "noCardMovement": true,
+    "overflow": false
+  },
+  {
+    "name": "NiukX",
+    "parts": 10,
+    "count": 10,
+    "allLoop": true,
+    "running": true,
+    "frameTransforms": [
+      "none",
+      "none",
+      "matrix(0.853009, 0, 0, 0.853009, 0, 0)",
+      "matrix(0.866056, 0, 0, 0.866056, 0, 0)",
+      "matrix(0.892737, 0, 0, 0.892737, 0, 0)",
+      "matrix(0.938069, 0, 0, 0.938069, 0, 0)",
+      "matrix(1.00839, 0, 0, 1.00839, 0, 0)",
+      "matrix(1.10761, 0, 0, 1.10761, 0, 0)",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "matrix(1, 0, 0, 1, 50.6022, 3.22014)"
+    ],
+    "noCardMovement": true,
+    "overflow": false
+  },
+  {
+    "name": "盘古蒸馏",
+    "parts": 4,
+    "count": 4,
+    "allLoop": true,
+    "running": true,
+    "frameTransforms": [
+      "matrix(1, 0, 0, 1, 0.722966, 0)",
+      "matrix(1, 0, 0, 1, 22.5484, 0)",
+      "matrix(1, 0, 0, 1, 44.3738, 0)",
+      "matrix(1.15141, 0, 0, 1.15141, 0, 0)"
+    ],
+    "noCardMovement": true,
+    "overflow": false
+  },
+  {
+    "name": "AI之道知识库",
+    "parts": 4,
+    "count": 4,
+    "allLoop": true,
+    "running": true,
+    "frameTransforms": [
+      "matrix(0.852245, -0.107903, 0.125607, 0.99208, 0, 0)",
+      "matrix(0.887058, -0.0705257, 0.0792551, 0.996854, 0, 0)",
+      "matrix(0.741207, 0, 0, 1, 0, 0)",
+      "matrix(0.419483, 0.199326, -0.0853258, 0.979933, 0, 0)"
+    ],
+    "noCardMovement": true,
+    "overflow": false
+  },
+  {
+    "name": "AI之道社群",
+    "parts": 5,
+    "count": 5,
+    "allLoop": true,
+    "running": true,
+    "frameTransforms": [
+      "matrix(0.960015, 0, 0, 0.960015, 0, 3.9978)",
+      "matrix(0.977621, 0, 0, 0.977621, 0, 1.48269)",
+      "matrix(0.850094, 0, 0, 0.850094, 0, 0)",
+      "matrix(0.872854, 0, 0, 0.872854, 0, 0)",
+      "matrix(0.957405, 0, 0, 0.957405, 0, 0)"
+    ],
+    "noCardMovement": true,
+    "overflow": false
+  }
+]

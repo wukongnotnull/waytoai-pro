@@ -1,0 +1,92 @@
+{
+  "before": [
+    {
+      "state": "running",
+      "time": 16.58499998222851
+    },
+    {
+      "state": "running",
+      "time": 16.58499998222851
+    },
+    {
+      "state": "running",
+      "time": 16.58499998222851
+    },
+    {
+      "state": "running",
+      "time": 16.58499998222851
+    },
+    {
+      "state": "running",
+      "time": 16.58499998222851
+    },
+    {
+      "state": "running",
+      "time": 16.58499998222851
+    },
+    {
+      "state": "running",
+      "time": 16.58499998222851
+    }
+  ],
+  "offscreen": [
+    {
+      "state": "paused",
+      "time": 41.68499998220909
+    },
+    {
+      "state": "paused",
+      "time": 41.68499998220909
+    },
+    {
+      "state": "paused",
+      "time": 41.68499998220909
+    },
+    {
+      "state": "paused",
+      "time": 41.68499998220909
+    },
+    {
+      "state": "paused",
+      "time": 41.68499998220909
+    },
+    {
+      "state": "paused",
+      "time": 41.68499998220909
+    },
+    {
+      "state": "paused",
+      "time": 41.68499998220909
+    }
+  ],
+  "resumed": [
+    {
+      "state": "running",
+      "time": 41.68499998220909
+    },
+    {
+      "state": "running",
+      "time": 41.68499998220909
+    },
+    {
+      "state": "running",
+      "time": 41.68499998220909
+    },
+    {
+      "state": "running",
+      "time": 41.68499998220909
+    },
+    {
+      "state": "running",
+      "time": 41.68499998220909
+    },
+    {
+      "state": "running",
+      "time": 41.68499998220909
+    },
+    {
+      "state": "running",
+      "time": 41.68499998220909
+    }
+  ]
+}

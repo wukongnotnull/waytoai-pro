@@ -145,3 +145,68 @@ describe('renderProductSpotlight', () => {
     expect(html).toContain('data-umami-event="cta-product-qnoto"')
   })
 })
+
+// These contracts cover every real homepage entry, including the two resource cards.
+import { JSDOM } from 'jsdom'
+import { buildHomeHtml } from '../site/build-home.js'
+import { getHomeMessages } from '../i18n/get-home-messages.js'
+
+for (const locale of ['zh-CN', 'zh-TW', 'en']) {
+  it(`gives all 13 ${locale} work cards an animatable visual without changing navigation`, () => {
+    const document = new JSDOM(buildHomeHtml(locale)).window.document
+    const cards = [...document.querySelectorAll('#work .chronobee-spotlight')]
+    expect(cards).toHaveLength(13)
+    const { home } = getHomeMessages(locale)
+    const entries = [...home.products.spotlights, ...home.products.items]
+    cards.forEach((card, index) => {
+      const visual = card.querySelector(':scope > [data-spotlight-visual]')
+      expect(visual, entries[index].title).not.toBeNull()
+      expect(visual.querySelector('[data-motion]'), entries[index].title).not.toBeNull()
+      expect(visual.querySelector('a, button, [tabindex]')).toBeNull()
+      expect(card.querySelector('h3').textContent).toBe(entries[index].title)
+      expect(card.querySelector('.chronobee-spotlight-copy p:last-of-type').textContent).toBe(entries[index].description)
+      expect(card.hasAttribute('data-umami-event')).toBe(true)
+      if (entries[index].href) {
+        expect(card.getAttribute('href')).toBe(entries[index].href)
+        expect(card.getAttribute('target')).toBe('_blank')
+        expect(card.getAttribute('rel')).toBe('noopener noreferrer')
+      }
+      for (const feature of entries[index].features || []) {
+        const label = [...visual.querySelectorAll('span')].find(node => node.textContent === feature)
+        expect(label, feature).toBeTruthy()
+        expect(label.closest('[aria-hidden="true"]')).toBeNull()
+      }
+    })
+    expect(cards[11].querySelector('[data-spotlight-visual]').dataset.spotlightVisual).toBe('knowledge')
+    expect(cards[12].querySelector('[data-spotlight-visual]').dataset.spotlightVisual).toBe('community')
+  })
+}
+
+it('keeps feature text escaped while adding an ornamental motion graphic', () => {
+  const document = new JSDOM(renderProductSpotlight({
+    title: 'Motion', description: 'Demo', visual: 'features', features: ['<img src=x onerror=alert(1)>'],
+  })).window.document
+  expect(document.querySelector('.product-spotlight-features').textContent).toContain('<img src=x onerror=alert(1)>')
+  expect(document.querySelector('img')).toBeNull()
+  expect(document.querySelector('.product-spotlight-features svg')).not.toBeNull()
+  expect(document.querySelector('.product-spotlight-features svg')?.getAttribute('aria-hidden')).toBe('true')
+})
+
+it.each([
+  ['zh-CN', '暂停动画', '播放动画'],
+  ['zh-TW', '暫停動畫', '播放動畫'],
+  ['en', 'Pause animations', 'Play animations'],
+])('renders one localized animation control outside the card links in %s', (locale, pause, play) => {
+  const document = new JSDOM(buildHomeHtml(locale)).window.document
+  const toggles = document.querySelectorAll('#work [data-spotlight-toggle]')
+  expect(toggles).toHaveLength(1)
+  const toggle = toggles[0]
+  expect(toggle.tagName).toBe('BUTTON')
+  expect(toggle.type).toBe('button')
+  expect(toggle.hidden).toBe(true)
+  expect(toggle.dataset.pauseLabel).toBe(pause)
+  expect(toggle.dataset.playLabel).toBe(play)
+  expect(toggle.querySelector('[data-spotlight-toggle-label]').textContent).toBe(pause)
+  expect(toggle.closest('a')).toBeNull()
+  expect(document.querySelectorAll('#work .chronobee-spotlight')).toHaveLength(13)
+})

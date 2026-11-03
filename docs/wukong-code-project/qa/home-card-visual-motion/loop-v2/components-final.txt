@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+
+ Test Files  2 passed (2)
+      Tests  33 passed (33)
+   Start at  12:10:07
+   Duration  1.23s (transform 107ms, setup 0ms, import 848ms, tests 303ms, environment 808ms)
+

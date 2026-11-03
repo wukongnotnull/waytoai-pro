@@ -1,0 +1,385 @@
+[
+  {
+    "lang": "zh-CN",
+    "paused": {
+      "all": [
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 32.50000000000003
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 32.50000000000003
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 32.50000000000003
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 32.50000000000003
+        }
+      ],
+      "count": 13,
+      "label": "播放动画",
+      "lang": "zh-CN",
+      "pageOverflow": false,
+      "parts": 63,
+      "pressed": "true",
+      "reduced": false,
+      "running": 0,
+      "toggleHidden": false
+    },
+    "resumed": {
+      "all": [
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 7.470000000000004
+        },
+        {
+          "start": 825.0999999999999,
+          "state": "running",
+          "time": 116.0000000000001
+        },
+        {
+          "start": 825.0999999999999,
+          "state": "running",
+          "time": 116.0000000000001
+        },
+        {
+          "start": 825.0999999999999,
+          "state": "running",
+          "time": 116.0000000000001
+        },
+        {
+          "start": 825.0999999999999,
+          "state": "running",
+          "time": 116.0000000000001
+        }
+      ],
+      "count": 13,
+      "label": "暂停动画",
+      "lang": "zh-CN",
+      "pageOverflow": false,
+      "parts": 63,
+      "pressed": "false",
+      "reduced": false,
+      "running": 4,
+      "toggleHidden": false
+    },
+    "reduced": {
+      "all": [],
+      "count": 13,
+      "label": "暂停动画",
+      "lang": "zh-CN",
+      "pageOverflow": false,
+      "parts": 63,
+      "pressed": "false",
+      "reduced": true,
+      "running": 0,
+      "toggleHidden": true
+    }
+  },
+  {
+    "lang": "zh-TW",
+    "paused": {
+      "all": [
+        {
+          "start": null,
+          "state": "paused",
+          "time": 57.400000000000006
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 57.400000000000006
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 57.400000000000006
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 57.400000000000006
+        }
+      ],
+      "count": 13,
+      "label": "播放動畫",
+      "lang": "zh-TW",
+      "pageOverflow": false,
+      "parts": 63,
+      "pressed": "true",
+      "reduced": false,
+      "running": 0,
+      "toggleHidden": false
+    },
+    "resumed": {
+      "all": [
+        {
+          "start": 987.1,
+          "state": "running",
+          "time": 207.8000000000001
+        },
+        {
+          "start": 987.1,
+          "state": "running",
+          "time": 207.8000000000001
+        },
+        {
+          "start": 987.1,
+          "state": "running",
+          "time": 207.8000000000001
+        },
+        {
+          "start": 987.1,
+          "state": "running",
+          "time": 207.8000000000001
+        }
+      ],
+      "count": 13,
+      "label": "暫停動畫",
+      "lang": "zh-TW",
+      "pageOverflow": false,
+      "parts": 63,
+      "pressed": "false",
+      "reduced": false,
+      "running": 4,
+      "toggleHidden": false
+    },
+    "reduced": {
+      "all": [],
+      "count": 13,
+      "label": "暫停動畫",
+      "lang": "zh-TW",
+      "pageOverflow": false,
+      "parts": 63,
+      "pressed": "false",
+      "reduced": true,
+      "running": 0,
+      "toggleHidden": true
+    }
+  },
+  {
+    "lang": "en",
+    "paused": {
+      "all": [
+        {
+          "start": null,
+          "state": "paused",
+          "time": 50.131999999999984
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 50.131999999999984
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 50.131999999999984
+        },
+        {
+          "start": null,
+          "state": "paused",
+          "time": 50.131999999999984
+        }
+      ],
+      "count": 13,
+      "label": "Play animations",
+      "lang": "en",
+      "pageOverflow": false,
+      "parts": 63,
+      "pressed": "true",
+      "reduced": false,
+      "running": 0,
+      "toggleHidden": false
+    },
+    "resumed": {
+      "all": [
+        {
+          "start": 565.768,
+          "state": "running",
+          "time": 175.43199999999993
+        },
+        {
+          "start": 565.768,
+          "state": "running",
+          "time": 175.43199999999993
+        },
+        {
+          "start": 565.768,
+          "state": "running",
+          "time": 175.43199999999993
+        },
+        {
+          "start": 565.768,
+          "state": "running",
+          "time": 175.43199999999993
+        }
+      ],
+      "count": 13,
+      "label": "Pause animations",
+      "lang": "en",
+      "pageOverflow": false,
+      "parts": 63,
+      "pressed": "false",
+      "reduced": false,
+      "running": 4,
+      "toggleHidden": false
+    },
+    "reduced": {
+      "all": [],
+      "count": 13,
+      "label": "Pause animations",
+      "lang": "en",
+      "pageOverflow": false,
+      "parts": 63,
+      "pressed": "false",
+      "reduced": true,
+      "running": 0,
+      "toggleHidden": true
+    }
+  }
+]

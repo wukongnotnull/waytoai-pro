@@ -1,0 +1,929 @@
+{
+  "pausedBefore": {
+    "all": [
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53257.8
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53457.79600001001
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53457.79600001001
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53457.79600001001
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53457.79600001001
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53266.3760000172
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53266.3760000172
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53266.3760000172
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53266.3760000172
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53266.3760000172
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53266.3760000172
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53266.3760000172
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53266.3760000172
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 974.6550000252512
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 974.6550000252512
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 974.6550000252512
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 974.6550000252512
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 957.7490000499722
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 957.7490000499722
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 957.7490000499722
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 957.7490000499722
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 957.7490000499722
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 957.7490000499722
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 991.404000031963
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 991.404000031963
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 991.404000031963
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 991.404000031963
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 991.404000031963
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 899.8000000163131
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 899.8000000163131
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 899.8000000163131
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 899.8000000163131
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 60133.42700000979
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 60133.42700000979
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 60133.42700000979
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 60133.42700000979
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 92075.1
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 92075.1
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 92075.1
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 92075.1
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59417.49999999999
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59417.49999999999
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59417.49999999999
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59417.49999999999
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 52599.4
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 52599.4
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 52599.4
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 52599.4
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 0
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 0
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 0
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 0
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 0
+      }
+    ],
+    "count": 13,
+    "label": "播放动画",
+    "lang": "zh-CN",
+    "pageOverflow": false,
+    "parts": 63,
+    "pressed": "true",
+    "reduced": false,
+    "running": 0,
+    "toggleHidden": false
+  },
+  "pausedAfterFocus": {
+    "all": [
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53257.8
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53457.79600001001
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53457.79600001001
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53457.79600001001
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53457.79600001001
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53266.3760000172
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53266.3760000172
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53266.3760000172
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53266.3760000172
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53266.3760000172
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53266.3760000172
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53266.3760000172
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 53266.3760000172
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 974.6550000252512
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 974.6550000252512
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 974.6550000252512
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 974.6550000252512
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 957.7490000499722
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 957.7490000499722
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 957.7490000499722
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 957.7490000499722
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 957.7490000499722
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 957.7490000499722
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 991.404000031963
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 991.404000031963
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 991.404000031963
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 991.404000031963
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 991.404000031963
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 899.8000000163131
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 899.8000000163131
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 899.8000000163131
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 899.8000000163131
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 60133.42700000979
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 60133.42700000979
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 60133.42700000979
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 60133.42700000979
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59883.420000014696
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 92075.1
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 92075.1
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 92075.1
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 92075.1
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59417.49999999999
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59417.49999999999
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59417.49999999999
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 59417.49999999999
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 52599.4
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 52599.4
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 52599.4
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 52599.4
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 0
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 0
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 0
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 0
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 0
+      }
+    ],
+    "count": 13,
+    "label": "播放动画",
+    "lang": "zh-CN",
+    "pageOverflow": false,
+    "parts": 63,
+    "pressed": "true",
+    "reduced": false,
+    "running": 0,
+    "toggleHidden": false
+  },
+  "reducedPaused": {
+    "all": [],
+    "count": 13,
+    "label": "播放动画",
+    "lang": "zh-CN",
+    "pageOverflow": false,
+    "parts": 63,
+    "pressed": "true",
+    "reduced": true,
+    "running": 0,
+    "toggleHidden": true
+  },
+  "restoredPaused": {
+    "all": [],
+    "count": 13,
+    "label": "播放动画",
+    "lang": "zh-CN",
+    "pageOverflow": false,
+    "parts": 63,
+    "pressed": "true",
+    "reduced": false,
+    "running": 0,
+    "toggleHidden": false
+  },
+  "resumedByKeyboard": {
+    "all": [
+      {
+        "start": 242964.2,
+        "state": "running",
+        "time": 258.6000000000013
+      },
+      {
+        "start": 242964.2,
+        "state": "running",
+        "time": 258.6000000000013
+      },
+      {
+        "start": 242964.2,
+        "state": "running",
+        "time": 258.6000000000013
+      },
+      {
+        "start": 242964.2,
+        "state": "running",
+        "time": 258.6000000000013
+      },
+      {
+        "start": 242964.2,
+        "state": "running",
+        "time": 258.6000000000013
+      },
+      {
+        "start": 242964.2,
+        "state": "running",
+        "time": 258.6000000000013
+      },
+      {
+        "start": 242964.2,
+        "state": "running",
+        "time": 258.6000000000013
+      },
+      {
+        "start": 242964.2,
+        "state": "running",
+        "time": 258.6000000000013
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 191.80000000000064
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 191.80000000000064
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 191.80000000000064
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 191.80000000000064
+      },
+      {
+        "start": null,
+        "state": "paused",
+        "time": 191.80000000000064
+      },
+      {
+        "start": 243097.81400000793,
+        "state": "running",
+        "time": 124.98599999207728
+      },
+      {
+        "start": 243097.81400000793,
+        "state": "running",
+        "time": 124.98599999207728
+      },
+      {
+        "start": 243097.81400000793,
+        "state": "running",
+        "time": 124.98599999207728
+      },
+      {
+        "start": 243097.81400000793,
+        "state": "running",
+        "time": 124.98599999207728
+      },
+      {
+        "start": 243164.4399999932,
+        "state": "running",
+        "time": 58.36000000681451
+      },
+      {
+        "start": 243164.4399999932,
+        "state": "running",
+        "time": 58.36000000681451
+      },
+      {
+        "start": 243164.4399999932,
+        "state": "running",
+        "time": 58.36000000681451
+      },
+      {
+        "start": 243164.4399999932,
+        "state": "running",
+        "time": 58.36000000681451
+      },
+      {
+        "start": 243164.4399999932,
+        "state": "running",
+        "time": 58.36000000681451
+      },
+      {
+        "start": 243164.4399999932,
+        "state": "running",
+        "time": 58.36000000681451
+      },
+      {
+        "start": 243164.4399999932,
+        "state": "running",
+        "time": 58.36000000681451
+      },
+      {
+        "start": 243164.4399999932,
+        "state": "running",
+        "time": 58.36000000681451
+      },
+      {
+        "start": 243164.4399999932,
+        "state": "running",
+        "time": 58.36000000681451
+      },
+      {
+        "start": 243164.4399999932,
+        "state": "running",
+        "time": 58.36000000681451
+      },
+      {
+        "start": null,
+        "state": "running",
+        "time": 0
+      },
+      {
+        "start": null,
+        "state": "running",
+        "time": 0
+      },
+      {
+        "start": null,
+        "state": "running",
+        "time": 0
+      },
+      {
+        "start": null,
+        "state": "running",
+        "time": 0
+      },
+      {
+        "start": 243222.8,
+        "state": "running",
+        "time": 0
+      },
+      {
+        "start": null,
+        "state": "running",
+        "time": 0
+      },
+      {
+        "start": null,
+        "state": "running",
+        "time": 0
+      },
+      {
+        "start": null,
+        "state": "running",
+        "time": 0
+      },
+      {
+        "start": null,
+        "state": "running",
+        "time": 0
+      }
+    ],
+    "count": 13,
+    "label": "暂停动画",
+    "lang": "zh-CN",
+    "pageOverflow": false,
+    "parts": 63,
+    "pressed": "false",
+    "reduced": false,
+    "running": 31,
+    "toggleHidden": false
+  },
+  "offscreenBefore": {
+    "animations": [
+      {
+        "currentTime": 52558.2,
+        "duration": 4200,
+        "infinite": true,
+        "iteration": 12,
+        "opacity": "1",
+        "startTime": null,
+        "state": "paused",
+        "transform": "matrix(0.96532, -0.261071, 0.261071, 0.96532, -21.4008, 7.13361)"
+      },
+      {
+        "currentTime": 52558.2,
+        "duration": 4200,
+        "infinite": true,
+        "iteration": 12,
+        "opacity": "1",
+        "startTime": null,
+        "state": "paused",
+        "transform": "matrix(0.999739, -0.0228263, 0.0228263, 0.999739, 0, 0)"
+      },
+      {
+        "currentTime": 52558.2,
+        "duration": 4200,
+        "infinite": true,
+        "iteration": 12,
+        "opacity": "1",
+        "startTime": null,
+        "state": "paused",
+        "transform": "matrix(0.98569, -0.168568, 0.168568, 0.98569, -5.11365, 1.70455)"
+      },
+      {
+        "currentTime": 52558.2,
+        "duration": 4200,
+        "infinite": true,
+        "iteration": 12,
+        "opacity": "0.736277",
+        "startTime": null,
+        "state": "paused",
+        "transform": "matrix(0.712303, 0, 0, 1, 0, 0)"
+      }
+    ],
+    "href": "/motion-prompt",
+    "inViewport": false,
+    "index": 0,
+    "noOverflow": true,
+    "outerTransform": "none",
+    "title": "Motion Prompt",
+    "type": "features",
+    "visibleArea": true
+  },
+  "allPausedWithStableProgress": true,
+  "resumeKeptPausePriority": true
+}
