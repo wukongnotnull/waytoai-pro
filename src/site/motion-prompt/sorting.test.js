@@ -25,6 +25,84 @@ function load(locale = 'en', query = '', snapshot = { version: 1, generatedAt: n
 }
 const flush = () => new Promise(resolve => setImmediate(resolve))
 
+it.each(['zh-CN', 'zh-TW', 'en'])('shows All as one ungrouped list in %s', locale => {
+  const s = load(locale)
+  try {
+    expect(s.d.querySelector('#tiles-all'), 'one shared result grid').not.toBeNull()
+    expect(s.d.querySelectorAll('#grid > [role="list"]:not([hidden])')).toHaveLength(1)
+    expect(s.d.querySelector('#tiles-all').children).toHaveLength(s.w.MP_CATALOG.elements.length)
+    expect(s.d.querySelectorAll('#grid .pack:not([hidden])')).toHaveLength(0)
+    expect(s.d.querySelector('#tiles-all').getAttribute('aria-labelledby')).toBe('gallery-h')
+    expect(s.d.querySelector('#filter-packs-all').getAttribute('aria-pressed')).toBe('true')
+  } finally { s.dom.window.close() }
+})
+
+it('sorts All across categories for names, dates and popularity', async () => {
+  const scores = { 'movin--domain': 20, 'velora--magnetic-button': 10 }
+  const s = load('en', '', { version: 1, generatedAt: new Date().toISOString(), windowDays: 30, scores })
+  try {
+    for (const mode of ['name-asc', 'name-desc', 'added-desc', 'added-asc', 'updated-desc', 'popular']) {
+      s.select(mode); await flush()
+      const expected = [...s.w.MP_CATALOG.elements].sort((a, b) => {
+        const name = a.name.en.localeCompare(b.name.en, 'en', { sensitivity: 'base' })
+        let order = name
+        if (mode === 'name-desc') order = -name
+        if (mode.startsWith('added') || mode.startsWith('updated')) {
+          const field = mode.startsWith('updated') ? 'updatedAt' : 'addedAt'
+          order = (mode === 'added-asc' ? 1 : -1) * (Date.parse(s.w.MP_CHRONOLOGY[a.ref][field]) - Date.parse(s.w.MP_CHRONOLOGY[b.ref][field])) || name
+        }
+        if (mode === 'popular') order = (scores[b.ref] || 0) - (scores[a.ref] || 0) || name
+        return order || a.ref.localeCompare(b.ref)
+      }).map(e => e.ref)
+      expect(s.refs(), mode).toEqual(expected)
+      expect([...s.d.querySelectorAll('#tiles-all .tile')].map(a => a._tile.el.ref)).toEqual(expected)
+    }
+  } finally { s.dom.window.close() }
+})
+
+it('moves the same cards between All and category views while preserving search and random seed', () => {
+  const s = load('en', '?sort=random&seed=example'), { d, w } = s
+  try {
+    const all = s.refs(), nodes = [...d.querySelectorAll('.tile-box, .tile-stage')]
+    const groups = new Set(all.slice(0, 16).map(ref => w.MP_CATALOG.elements.find(e => e.ref === ref).group))
+    expect(groups.size).toBeGreaterThan(2)
+    d.querySelector('#filter-packs-actions').click()
+    expect(d.querySelector('#tiles-all').hidden).toBe(true)
+    expect(d.querySelectorAll('.pack:not([hidden])')).toHaveLength(1)
+    expect(d.querySelector('#group-actions').hidden).toBe(false)
+    expect(s.refs()).toEqual(all.filter(ref => w.MP_CATALOG.elements.find(e => e.ref === ref).group === 'actions'))
+    const q = d.querySelector('#q'); q.value = 'button'; q.dispatchEvent(new w.Event('input'))
+    d.querySelector('#filter-packs-all').click()
+    expect(q.value).toBe('button')
+    expect(new URLSearchParams(w.location.search).get('seed')).toBe('example')
+    expect(d.querySelectorAll('.pack:not([hidden])')).toHaveLength(0)
+    expect(s.refs()).toEqual(all.filter(ref => w.MP_FILTER.matches(w.MP_CATALOG.elements.find(e => e.ref === ref), { q: 'button' })))
+    q.value = ''; q.dispatchEvent(new w.Event('input'))
+    expect(s.refs()).toEqual(all)
+    for (const node of nodes) expect(d.getElementById(node.id)).toBe(node)
+    expect(d.querySelectorAll('.tile-box')).toHaveLength(w.MP_CATALOG.elements.length)
+    expect(d.querySelector('#play').getAttribute('aria-pressed')).toBe('false')
+  } finally { s.dom.window.close() }
+})
+
+it('restores All/category layout and order through browser history', async () => {
+  const s = load('en', '?sort=random&seed=example'), { d, w } = s
+  try {
+    const all = s.refs()
+    d.querySelector('#filter-packs-graphics').click()
+    const category = s.refs()
+    d.querySelector('#filter-packs-all').click()
+    expect(s.refs()).toEqual(all)
+    await new Promise(resolve => { w.addEventListener('popstate', resolve, { once: true }); w.history.back() })
+    expect(s.refs()).toEqual(category)
+    expect(d.querySelector('#group-graphics').hidden).toBe(false)
+    expect(d.querySelector('#tiles-all').hidden).toBe(true)
+    await new Promise(resolve => { w.addEventListener('popstate', resolve, { once: true }); w.history.forward() })
+    expect(s.refs()).toEqual(all)
+    expect(d.querySelectorAll('.pack:not([hidden])')).toHaveLength(0)
+  } finally { s.dom.window.close() }
+})
+
 it.each(['zh-CN', 'zh-TW', 'en'])('provides seven localized native sorting options and an accessible label in %s', locale => {
   const d = new JSDOM(renderMotionPromptBody(locale).html).window.document
   const select = d.querySelector('#sort')
@@ -36,16 +114,18 @@ it.each(['zh-CN', 'zh-TW', 'en'])('provides seven localized native sorting optio
   expect(d.querySelector('#reshuffle').hidden).toBe(true)
 })
 
-it('sorts every group without replacing cards, previews or pause state, and follows the new order in details', () => {
+it('sorts selected categories without replacing cards, previews or pause state, and follows the new order in details', () => {
   const s = load(), { d, w } = s
   try {
     const before = s.refs(), nodes = [...d.querySelectorAll('.tile-box')], stages = [...d.querySelectorAll('.tile-stage')]
     expect(before).toHaveLength(w.MP_CATALOG.elements.length)
     s.select('name-desc')
     for (const group of w.MP_CATALOG.groups) {
+      d.querySelector('#filter-packs-' + group.pack).click()
       const items = w.MP_CATALOG.elements.filter(e => e.group === group.pack).sort((a, b) => b.name.en.localeCompare(a.name.en, 'en', { sensitivity: 'base' }) || a.ref.localeCompare(b.ref))
       expect(s.refs(group.pack)).toEqual(items.map(e => e.ref))
     }
+    d.querySelector('#filter-packs-all').click()
     for (const node of [...nodes, ...stages]) expect(d.getElementById(node.id)).toBe(node)
     expect(d.querySelector('#play').getAttribute('aria-pressed')).toBe('false')
     const sorted = s.refs()
@@ -109,6 +189,7 @@ it('orders real catalog chronology and keeps stable name ties for all three time
     for (const [mode, field, direction] of [['added-desc', 'addedAt', -1], ['added-asc', 'addedAt', 1], ['updated-desc', 'updatedAt', -1]]) {
       s.select(mode)
       for (const group of w.MP_CATALOG.groups) {
+        s.d.querySelector('#filter-packs-' + group.pack).click()
         const refs = s.refs(group.pack)
         const expected = w.MP_CATALOG.elements.filter(e => e.group === group.pack).sort((a, b) => direction * (Date.parse(w.MP_CHRONOLOGY[a.ref][field]) - Date.parse(w.MP_CHRONOLOGY[b.ref][field])) || a.name.en.localeCompare(b.name.en, 'en', { sensitivity: 'base' }) || a.ref.localeCompare(b.ref)).map(e => e.ref)
         expect(refs).toEqual(expected)
@@ -158,11 +239,11 @@ it('expires a cached popularity snapshot by its generation time when returning t
   const s = load('en', '?sort=popular', { version: 1, generatedAt: new Date(start - 119 * 60000).toISOString(), windowDays: 30, scores: { 'velora--magnetic-button': 20 } })
   try {
     await flush()
-    expect(s.refs('actions')[0]).toBe('velora--magnetic-button')
+    expect(s.refs()[0]).toBe('velora--magnetic-button')
     s.w.Date.now = () => start + 3 * 60000
     // A stale ranking must not keep winning while the fresh request is pending.
     s.w.MP_POPULARITY.load = () => new Promise(() => {})
     s.d.dispatchEvent(new s.w.Event('visibilitychange'))
-    expect(s.refs('actions')[0]).not.toBe('velora--magnetic-button')
+    expect(s.refs()[0]).not.toBe('velora--magnetic-button')
   } finally { s.dom.window.close() }
 })
