@@ -10,7 +10,7 @@ withPinnedInputs(lock, Object.fromEntries(Object.keys(lock.sources).map((id,i)=>
 const inputs = Object.fromEntries(Object.entries(lock.sources).map(([id,source])=>[id,{...source,dir:directories[id]}]))
 function copy(from,to) { mkdirSync(dirname(to),{recursive:true});cpSync(from,to,{recursive:true}) }
 for(const [id,s] of Object.entries(inputs)) {
-  copy(join(s.dir,id==='magicui'?'LICENSE.md':id==='primitives'?'LICENCE.md':'LICENSE'),join(dest,id,'LICENSE'))
+  copy(join(s.dir,['magicui','animata'].includes(id)?'LICENSE.md':id==='primitives'?'LICENCE.md':'LICENSE'),join(dest,id,'LICENSE'))
 }
 const v=inputs.velora.dir
 for(const name of ['magnetic-button','text-reveal','aurora-background','animated-beam','file-drop']) copy(join(v,'src/components/velora/'+name+'.tsx'),join(dest,'velora/components/'+name+'.tsx'))
@@ -42,7 +42,7 @@ for(const name of ['border-beam','liquid-gooey','metal-fx','thinking-orbs','voic
 }
 // Additional reviewed MIT sources use the same preflight and raw Git snapshot.
 // Preserve a per-file audit of original bytes and the explicit site adaptations.
-for(const id of ['magicui','primitives','movin','fancy','kokonut','affectui']) {
+for(const id of ['magicui','primitives','movin','fancy','kokonut','affectui','smoothui','animata']) {
   const source=inputs[id],records=[]
   for(const path of source.paths) {
     const raw=readFileSync(join(source.dir,path)),originalSha256=createHash('sha256').update(raw).digest('hex')

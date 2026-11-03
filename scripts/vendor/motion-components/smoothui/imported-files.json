@@ -1,0 +1,104 @@
+{
+  "repo": "educlopez/smoothui",
+  "ref": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+  "files": [
+    {
+      "source": "LICENSE",
+      "target": "LICENSE",
+      "originalSha256": "9877f4310c0549e5ce26affe52ba97c4e60325472bdcdd308a92fccd90f119cc",
+      "sha256": "9877f4310c0549e5ce26affe52ba97c4e60325472bdcdd308a92fccd90f119cc",
+      "adaptation": "unchanged"
+    },
+    {
+      "source": "packages/smoothui-utils/cn.ts",
+      "target": "packages/smoothui-utils/cn.ts",
+      "originalSha256": "4acbc7165a8d54738ff62b51414e772c08fe78434e524e6d8770180d3ba2925f",
+      "sha256": "8fab72b623cd82ca221623af25ee3ce0798dff5ec39836f2d81a3ad2a6f5bb69",
+      "adaptation": "module alias only; Subscribe to native reduced-motion changes and preserve stable Presence keys/state when the parent preview clock freezes, preserving every normal upstream animation."
+    },
+    {
+      "source": "packages/smoothui/components/pinned-list/index.tsx",
+      "target": "packages/smoothui/components/pinned-list/index.tsx",
+      "originalSha256": "718c698fbbaeb1d37014579ba260524b605b54a203185810b250b76153970846",
+      "sha256": "239eed1e1d5688b48a9d4d7f2fd3e98c570046ffeb477f515e9f88c51271c5b4",
+      "adaptation": "module alias only; Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change.; Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+    },
+    {
+      "source": "packages/smoothui/components/duration-picker/index.tsx",
+      "target": "packages/smoothui/components/duration-picker/index.tsx",
+      "originalSha256": "f1c36ea545f803ca147f118b82eb48373678900c5b02b8e32e4fcd60cd562dd0",
+      "sha256": "2f90bbeccce6bd78ee1cd1a899f42b97b98d41ba9d3ea6b161a617d937077b9b",
+      "adaptation": "module alias only; Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change.; Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values.; Use trusted native keyboard event timestamps to expire the existing 600ms two-digit window, including when preview timers are paused/reduced. Do not alter frame clocks, typed values or normal in-window composition.; Use trusted native keyboard event timestamps to expire the existing 600ms two-digit window, including when preview timers are paused/reduced. Do not alter frame clocks, typed values or normal in-window composition.; Use trusted native keyboard event timestamps to expire the existing 600ms two-digit window, including when preview timers are paused/reduced. Do not alter frame clocks, typed values or normal in-window composition.; Use trusted native keyboard event timestamps to expire the existing 600ms two-digit window, including when preview timers are paused/reduced. Do not alter frame clocks, typed values or normal in-window composition.; Use trusted native keyboard event timestamps to expire the existing 600ms two-digit window, including when preview timers are paused/reduced. Do not alter frame clocks, typed values or normal in-window composition."
+    },
+    {
+      "source": "packages/smoothui/components/emoji-reaction/index.tsx",
+      "target": "packages/smoothui/components/emoji-reaction/index.tsx",
+      "originalSha256": "798a2c9dddc4f3788313301f7d926316f63ff0c786540bd33415b4325846ddae",
+      "sha256": "5f6f2fdf317a7fab2f9cedfa679a7a3db2be08562f49e40c05a46f0b814a1abc",
+      "adaptation": "module alias only; Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change.; Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values.; The picker motion div is nested inside a plain positioning span; a reduced frozen clock cannot advance the closed opacity0 variant. Render its real open variant immediately while preserving normal entrance and keyboard selection."
+    },
+    {
+      "source": "packages/smoothui/components/vector-editor-toolbar/index.tsx",
+      "target": "packages/smoothui/components/vector-editor-toolbar/index.tsx",
+      "originalSha256": "cabfd0c3d04863631ff5b1253574cf4fa866db2c08e59b0a8fd550f73cee2477",
+      "sha256": "d890fe3cb4f419fdaa5e168c957116a788180938a3551cf868281ca418a0d54e",
+      "adaptation": "module alias only; Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change.; Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+    },
+    {
+      "source": "packages/smoothui/components/wallet-card/index.tsx",
+      "target": "packages/smoothui/components/wallet-card/index.tsx",
+      "originalSha256": "3a4049bceb6f9ef6a6299bf24db6435cf548b436dfec0afd2ef7511a6f47ef4d",
+      "sha256": "7f4c4de5f22b477e385d0a5e95c65469c06a377eeee021cb44de981f47970462",
+      "adaptation": "module alias only; Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change.; Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change.; Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+    },
+    {
+      "source": "packages/smoothui/components/dither-chart/index.tsx",
+      "target": "packages/smoothui/components/dither-chart/index.tsx",
+      "originalSha256": "17b8ac47e8a4067b13a1c375af6d4556ee4d825c2588d56e5f2fe06a06c508fd",
+      "sha256": "cbd576a0b0e384014952f742b0fafdb5311b1a0fb612f56065e799aec7678f62",
+      "adaptation": "module alias only; Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change.; Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+    },
+    {
+      "source": "packages/smoothui/components/contribution-graph/index.tsx",
+      "target": "packages/smoothui/components/contribution-graph/index.tsx",
+      "originalSha256": "47179b1c17e80ee125b5a64accdd09fb6deb213cd75bd7c6d8365fb5b7d2a02a",
+      "sha256": "8c04c3b84421ec13ef1a792333f86ad718d491d7ab47b99049ef75947e01e84d",
+      "adaptation": "module alias only; Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values.; Anchor the same daily-data tooltip to the focused/tapped cell, including coarse-pointer devices; clamp its viewport position without changing date/intensity algorithms.; Give existing daily tooltip data real focus/tap access in addition to mouse hover. Escape dismisses; preserve original heatmap and full date/count text.; A calendar day is local civil time, not a UTC instant: local midnight in Asia/Shanghai must not become the previous date and lose the supplied daily data.; Format the same civil date in negative UTC offsets without interpreting the bare ISO calendar day as UTC midnight."
+    },
+    {
+      "source": "packages/smoothui/components/book/index.tsx",
+      "target": "packages/smoothui/components/book/index.tsx",
+      "originalSha256": "6ce7aca6b92f4dd6e628cf1ecbac70a59a99705f4022e487becb415c510f998f",
+      "sha256": "d50672d7c4eedf430dd8f0d213660cf54804259b431358ba200ec7293acea586",
+      "adaptation": "module alias only; Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change.; Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+    },
+    {
+      "source": "packages/smoothui/components/music-toggle/index.tsx",
+      "target": "packages/smoothui/components/music-toggle/index.tsx",
+      "originalSha256": "fff2131d21e08162fc815c29dc4d5f814793d7a3ecdbbabb819d8b7b1431c982",
+      "sha256": "161f91937d5232ccb3cef628165e47dba6471ecbfe4a5a83dfad4f9232ff7d31",
+      "adaptation": "module alias only; Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change.; Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values.; A frozen reduced preview cannot process even a zero-duration Motion RAF. Use an ordinary declarative SVG circle for the current reduced-mode progress only, preserving ring geometry, controlled seek and every normal animation."
+    },
+    {
+      "source": "packages/smoothui/components/swap-panel/index.tsx",
+      "target": "packages/smoothui/components/swap-panel/index.tsx",
+      "originalSha256": "6b78d7a5ac5e314c90f30bb8e7286e2b8bc457e4d1fb3728ef8ccdd8a19181c7",
+      "sha256": "1c2c8f2a94b66d05a3bc21f783318e03dc7dd3ae587dad2e808c0a35aa13802e",
+      "adaptation": "module alias only; Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change.; Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change.; Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+    },
+    {
+      "source": "packages/smoothui/components/smooth-button/index.tsx",
+      "target": "packages/smoothui/components/smooth-button/index.tsx",
+      "originalSha256": "31766b760f94706337da77a36291894ba19d4ddc8b6e4323e7f50053598bb266",
+      "sha256": "31766b760f94706337da77a36291894ba19d4ddc8b6e4323e7f50053598bb266",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "packages/smoothui/components/smooth-button/smooth-button.base.tsx",
+      "target": "packages/smoothui/components/smooth-button/smooth-button.base.tsx",
+      "originalSha256": "6de7869606c2bf38d7cbc12118c08e3fa8fcab0a0163c1445d18fbf7459f62e5",
+      "sha256": "7e143bc4efac7cf5202afd68fde69307d4a215606e81ff4aae121170de5360d3",
+      "adaptation": "module alias only; Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change.; Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+    }
+  ]
+}

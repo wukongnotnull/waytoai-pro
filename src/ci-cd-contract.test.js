@@ -108,9 +108,9 @@ function hasDelete(command) {
 }
 
 describe('official Deploy cannot leave the live site half-updated', () => {
-  it('gives CI jobs 15 minutes and Deploy 45 for a cold 33MB CJK-font rsync', () => {
+  it('budgets Node20 15 minutes, the expanded Node22 matrix 20, and Deploy 45', () => {
     expect(jobTimeoutMinutes(namedJob(workflow, 'ci-node20'))).toBe(15)
-    expect(jobTimeoutMinutes(namedJob(workflow, 'ci'))).toBe(15)
+    expect(jobTimeoutMinutes(namedJob(workflow, 'ci'))).toBe(20)
     expect(jobTimeoutMinutes(namedJob(workflow, 'deploy'))).toBe(45)
   })
 

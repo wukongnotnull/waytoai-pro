@@ -1,0 +1,104 @@
+{
+  "repo": "codse/animata",
+  "ref": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+  "files": [
+    {
+      "source": "LICENSE.md",
+      "target": "LICENSE",
+      "originalSha256": "ff78804659cbc28380d087cae79c494f243f8ef22b1e2ac5ec119b5de9314f05",
+      "sha256": "ff78804659cbc28380d087cae79c494f243f8ef22b1e2ac5ec119b5de9314f05",
+      "adaptation": "unchanged"
+    },
+    {
+      "source": "lib/utils.ts",
+      "target": "lib/utils.ts",
+      "originalSha256": "5110cb256546ec57496878e69c7e8f338a0ba9caf3ac75eed9babb51dad06ecd",
+      "sha256": "0f3424f0e683a582556f1c0657f32bcb0bb4ad93dbb2a43369169e652e498ec3",
+      "adaptation": "retain only upstream cn function; omit website/server helpers; Use the same live reduced-motion adapter with stable Children.map keys in both modes; preserve existing state and DOM identity"
+    },
+    {
+      "source": "animata/widget/water-tracker.tsx",
+      "target": "animata/widget/water-tracker.tsx",
+      "originalSha256": "85748f356553c730bb655c619e3f24a0a674686a950d63c527553589ed006160",
+      "sha256": "b79d9667fd56d36c71ea31a70d3c56538bf3dcae5e1ba0426efb3cf759fff303",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/card/survey-card.tsx",
+      "target": "animata/card/survey-card.tsx",
+      "originalSha256": "6e67a2e4f02db1b59b856cf8e63fa79bcfaa1ba66d4170b922961440cc6bb27c",
+      "sha256": "19108cf903780d64f5b6cbf02110413ffdf2e1ec4c665a75db0bb7feb2b48a39",
+      "adaptation": "module alias only; Expose existing focus reveal to keyboard and touch"
+    },
+    {
+      "source": "animata/card/reminder-scheduler.tsx",
+      "target": "animata/card/reminder-scheduler.tsx",
+      "originalSha256": "53e9a5ca4bf42c0f227fe2206f501687c543f87f94451c1826c4aab4dea77ec1",
+      "sha256": "75d1ea6bf5f172b6108f0e6c8cefbe08bd098405f589459227afe06e7006ac58",
+      "adaptation": "module alias only; Read current reduced/static preference for weekday tiles; Initial reduced/static weekday reflects checked state without frozen timer; Finish a pending real day flip once on native reduce; completed/manual day selections remain untouched; Name actual weekday toggle and expose selection"
+    },
+    {
+      "source": "animata/widget/calendar-widget.tsx",
+      "target": "animata/widget/calendar-widget.tsx",
+      "originalSha256": "dcd234643f7f67b57fa2b4bc09dc4e7965377718292f281399ee469c5e76181f",
+      "sha256": "51e975793d9c7b6fabaa3349f6e49e8948b3669c086613ef309a07c4297da03e",
+      "adaptation": "module alias only; Preserve normal Motion while providing live reduced/static completion and stable Presence structure; Reduced/static entries paint their actual animate target; normal initial values unchanged; Reduced/static entries paint their actual animate target; normal initial values unchanged; Reduced/static entries paint their actual animate target; normal initial values unchanged; Reduced/static entries paint their actual animate target; normal initial values unchanged; Reduced/static transitions have no frozen delay; normal source timing unchanged; Reduced/static transitions have no frozen delay; normal source timing unchanged; Reduced/static transitions have no frozen delay; normal source timing unchanged; Reduced/static transitions have no frozen delay; normal source timing unchanged; Subscribe to current system preference without remounting calendar state; Accessible real date selection; Reduced scrolling retains centered date behavior without smooth motion; Use the supplied fixed month/year to label each actual weekday accurately; November 2026 starts Sunday rather than the upstream hardcoded Thursday"
+    },
+    {
+      "source": "animata/card/score-card.tsx",
+      "target": "animata/card/score-card.tsx",
+      "originalSha256": "414de1eefdc7365aa589346bfd2a29b68d1f6303a2d8a70c83c5089086b5b53a",
+      "sha256": "71924407862d827791e498178bd72150d3b78b377c8660945c1defd46f941c93",
+      "adaptation": "module alias only; Preserve normal Motion while providing live reduced/static completion and stable Presence structure; Reduced/static entries paint their actual animate target; normal initial values unchanged; Reduced/static transitions have no frozen delay; normal source timing unchanged; Reduced/static transitions have no frozen delay; normal source timing unchanged; Make the actual scorer notice finish fading before its unchanged 3-second removal; the upstream 4-second entry never reached readable opacity; Subscribe to native reduced preference during a goal transition; Normal goal delays retained; native reduction flushes pending transitions; Mid-flight native reduce completes pending local score state without changing normal timers; Compact the same expanding goal geometry so the real score action fits a short gallery frame; Expose real goal phase to scoped reduced terminal geometry; Prevent repeated pending goals and name the local action"
+    },
+    {
+      "source": "animata/widget/team-clock.tsx",
+      "target": "animata/widget/team-clock.tsx",
+      "originalSha256": "25e84ea80fae36129bdbe412105015bab815bf340bad89fa4f870fc6a3cefda9",
+      "sha256": "6b04aecad9c74480eddd0d979242580d42bdce721f3227d69e1f267c604ce2af",
+      "adaptation": "module alias only; Preserve normal Motion while providing live reduced/static completion and stable Presence structure; Reduced/static entries paint their actual animate target; normal initial values unchanged; Reduced/static entries paint their actual animate target; normal initial values unchanged; Reduced/static entries paint their actual animate target; normal initial values unchanged; Reduced/static transitions have no frozen delay; normal source timing unchanged; Reduced/static transitions have no frozen delay; normal source timing unchanged; Reduced/static transitions have no frozen delay; normal source timing unchanged; Subscribe to current system preference while preserving user/clock state; Use iframe breakpoint so desktop sample can demonstrate expansion; Real member selection supports keyboard while retaining hover and click; Scale compact hour hand and identify actual angle for reduced final geometry; Keep actual source hour/offset calculation in reduced terminal transform; Scale compact minute hand and retain actual angle; Expose actual minute angle and prevent compact clipping; Identify actual second hand for reduced final geometry; Keep source second angle in reduced terminal transform; Place the actual twelve hour marks near the supplied clockSize rim; percent of the tiny mark itself had clustered them over the hands; Scale clock mark length with the existing clockSize while leaving all hour/minute/offset calculations unchanged"
+    },
+    {
+      "source": "animata/tabs/gooey-tabs.tsx",
+      "target": "animata/tabs/gooey-tabs.tsx",
+      "originalSha256": "def8c69fcb0c23640049b10b877136d9d1b62be69e062e87d876d2aa6fc4f80a",
+      "sha256": "59df440f917d543115fbb16a5c367f7a17e269b7b22c1f38041085ec818311a9",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/tabs/shared.ts",
+      "target": "animata/tabs/shared.ts",
+      "originalSha256": "559c00eceda65e0c79bc3b3f0ded1f04cd21352eaa60f932ca3a81186e3f9ef7",
+      "sha256": "40b44b5b135de34ec1a34827ef5974a218f012809fb08302def9ec2a7d852d2c",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/container/sibling-focus-nav.tsx",
+      "target": "animata/container/sibling-focus-nav.tsx",
+      "originalSha256": "66edbec2d98ae323de2365b0359ca7b1c6d440f11dcc0cf9bcec823890af84e3",
+      "sha256": "71629a32dfc19e188a7f1e338d299f4099c583fa626c1370281c64d0a9184ac9",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/graphs/ring-chart.tsx",
+      "target": "animata/graphs/ring-chart.tsx",
+      "originalSha256": "449bae376346e35f27b7708ff7510722eacd4cf3e95f2bd60058f0ad8eb6e97e",
+      "sha256": "308faeef6141c8c3c86e3eaf896a42cbedc9776bdff3cef61e10a252207e3a96",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/graphs/donut-chart.tsx",
+      "target": "animata/graphs/donut-chart.tsx",
+      "originalSha256": "4fde9396ec5802a504102def3de8ee5878424854d7a7e633ac922d2a9558327b",
+      "sha256": "10901933016e10a9b83d874d64d8483a30d3593380f90292717070e11852dfef",
+      "adaptation": "module alias only; Read current reduced/static circle state; Paint actual progress even before frozen entry timer"
+    },
+    {
+      "source": "animata/background/boids-ecosystem.tsx",
+      "target": "animata/background/boids-ecosystem.tsx",
+      "originalSha256": "db2db7690c46e438021caed37dbdbb610d8a45e94284cd1861cd6e4e71b4325b",
+      "sha256": "9b096c4d7c23048e02c7f4c5a3893b4dd2433f3a64b48deeca58af634b28e834",
+      "adaptation": "module alias only"
+    }
+  ]
+}

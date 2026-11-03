@@ -83,7 +83,10 @@ jobs:
   ci:
     name: Test & Build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # The full required daily matrix grew from 720 to 1080 cases. Previous
+    # successful job 41590963657 took 12m49s (daily 6m35s); keep every gate
+    # and individual assertion timeout, with room for the larger matrix.
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:

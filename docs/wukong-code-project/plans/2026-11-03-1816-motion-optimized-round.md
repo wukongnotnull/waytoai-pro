@@ -16,3 +16,19 @@ Spec：[本轮设计](../specs/2026-11-03-1816-motion-optimized-round-design.md)
 持久时序入口：`/Users/wukong/.codex/automations/motion-prompt/run-20261103-optimized/timing.json`。本轮工作树`.audit/`保存原始检查与失败，不用前轮已删除工作树路径的日志冒充可复用证据。代码与测试变化使既有计划失效，冻结后重新生成。
 
 当前：setup/source discovery进行中；npm依赖独立安装；未触发CI/发布。
+
+## 冻结与首次最终门禁
+
+新20分别为Smooth10/Animata10，原9锁完整对象与npm锁未变，全部经raw Git导入，28新文件Gitshow原始/适配摘要PASS。95外部/487总为生成目录，正式新增仍待最后生产验收。README和来源专属spec/检索表已更新；PR90同期主线0222e4b以普通merge3e50b2c接入，不能把该主线工作计本批新增。
+
+定向TDD保留日期UTC/星期、非法分类、减少动态透明/描边、输入缓冲、Presence重挂载、原生选区、主题和裁切/Score时序/钟面刻度等原始失败。Smooth首60为50/60，修后60/60，再Swap回调6/6；Animata首60为55/60，Calendar/Score12、Team6、nativeMQL身份及早期weekday专项后GREEN。最终完整矩阵另跑，不能将这些定向结果相加冒充全量。
+
+11:04:23Z首次冻结inputDigest0c721899…并开始全量。首轮161文件1547测试中1543PASS/4FAIL：3locale旧Gooey唯一条目假设失效（现在B002和N007为2合法独立效果），CI预算契约仍写Node22=15。修正真实预期、不改产品、不增单项超时；定向25/25，重新规划后全量161文件1547/1547PASS，Node97/97PASS，0fail/skip。最终build46页2194文件安全检查PASS，i18n断言PASS；字体真实glyph契约已通过（449CN/492TW补充字形）。Bootstrap/Sass旧deprecation为警告，实际exit0。
+
+11来源参考工程以Node22.23.2分别独立npm install/Vite build11/11PASS，总83.482秒；95导出精确2447命名段、227唯一仓库文件原字节相同，所有实际manifest摘要匹配还原bytes，11新完整安装锁/实际依赖及许可全文证据保留。不是共享node_modules或仅文本检查。正常Canvas与实际缺失能力分别验；新2×3mode能力缺失6/6PASS，native21首次20PASS/1fixtureFAIL（Swap按钮头像P和symbol PTS的完整文字应P\nPTS），精确修case后原手势单项1/1PASS，最终21仍另跑。
+
+冻结测试修正后有效计划inputDigest d384e284cd4206137c15b4e160dbdd163eec4f08bd3b767078e85eedb2445cbd，95browser/60daily/20new，fullRegression=true。最终1080daily及570+旧12复制、60生命周期与历史专项、180 mobile emulation/21native touch、三语footer/sort/HTTP等在该计划版本验收。正常copy唯一单流；本地/CI/生产分开，原始失败保留。
+
+本地完整浏览器验收与独立环境PR CI可以在同一冻结提交上并行；合并前两者全部成功，任何新失败立即停止合并/部署并重验失效范围。CI或生产结果未明确前不标完成。本文件记录入PR时已核实的事实；实时及最终本地/CI/生产完整矩阵、重试、提交/部署和完整墙钟由[issue68](https://github.com/wukongnotnull/waytoai-pro/issues/68)本轮后续验收评论与持久本轮证据同步，不因更新文档单独重复发布。
+
+持久交付记录根：`/Users/wukong/.codex/automations/motion-prompt/run-20261103-optimized/`；工作树`.audit`原始证据在清理前须完整迁移并逐文件校验，旧失败不能删除或覆写。

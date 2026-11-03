@@ -4,13 +4,13 @@
 
 ## 当前来源与目录
 
-当前构建目录为原 Motion Prompt 192项、Lucian 200项和外部组件75项，共467项。此前447项/55外部组件（含PR79/D004批次20项）已正式生产验收；本轮新增20项的正式收录与部署验收状态以文末本轮记录及#68最终验收为准，不能仅按生成数量宣称完成。这些数量不是未来收录上限。
+当前生成目录为原 Motion Prompt 192项、Lucian 200项和外部组件95项，共487项。此前467项/75外部组件（含PR87、PR79/D004批次）已正式生产验收；本轮新增20项的正式收录与部署验收状态以文末本轮记录及#68最终验收为准，不能仅按生成数量宣称完成。这些数量不是未来收录上限。
 
 | 来源 | 锁定版本 | 本地完整许可 |
 | --- | --- | --- |
 | [showheyohtaki/motion-prompt](https://github.com/showheyohtaki/motion-prompt) | `7819d3879eb7d5a1475c11c001bedffb5cab64af` | `public/motion-prompt/LICENSE.txt`（MIT，©2026 Shohei Ohtaki） |
 | [Seokwoooo/lucian-uxui-prompt](https://github.com/Seokwoooo/lucian-uxui-prompt) | `7e339faa1cc5e87496cb7ce556a5b22aadbe76f8` | `public/motion-prompt/lucian/LICENSE.txt`（MIT，©2026 Seokwoooo） |
-| Velora、Fluid、Libraries.dev、Magic UI、Motion Primitives、Movin、Fancy、Kokonut、AffectUI | `scripts/motion-components/input-lock.json`（权威输入锁）；vendor下 `sources.json` 为兼容构建的生成清单 | `public/motion-prompt/components/licenses/` |
+| Velora、Fluid、Libraries.dev、Magic UI、Motion Primitives、Movin、Fancy、Kokonut、AffectUI、SmoothUI、Animata | `scripts/motion-components/input-lock.json`（权威输入锁）；vendor下 `sources.json` 为兼容构建的生成清单 | `public/motion-prompt/components/licenses/` |
 
 Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interface 001–200。首批9项为Velora Magnetic Button / Text Reveal / Aurora Background、Fluid Tabs / Dropdown / Slider、Libraries.dev Border Beam / Liquid Gooey / Metal FX。第二批新增5项见下表。之后PR #75单独新增V005拖入发光文件选择区（`velora--file-drop`，表单/字段），仅列出本地文件名和大小，不读取内容或上传；此项属于本轮20项之前的15外部组件基线。Libraries仅使用公共源码及自建演示，未引入Pro预设、Studio导出或ML模型。
 
@@ -44,14 +44,14 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 
 | 入口 | 当前职责 |
 | --- | --- |
-| `scripts/import-motion-components.mjs <velora> <fluid> <libraries> <magicui> <primitives> <movin> <fancy> <kokonut> <affectui>` | 按 `input-lock.json` 校验九个checkout的HEAD及干净状态，从原始Git对象创建临时快照，再导入公共源码、Fluid registry依赖闭包及Inter字体；将 `@/` 别名改为来源命名空间 |
+| `scripts/import-motion-components.mjs <velora> <fluid> <libraries> <magicui> <primitives> <movin> <fancy> <kokonut> <affectui> <smoothui> <animata>` | 按 `input-lock.json` 校验十一个checkout的HEAD及干净状态，从原始Git对象创建临时快照，再导入公共源码、Fluid registry依赖闭包及Inter字体；将 `@/` 别名改为来源命名空间 |
 | `scripts/vendor/motion-components/` | 已导入源码、字体、许可和兼容输出 `sources.json`（repo/ref）；权威输入锁位于 `scripts/motion-components/input-lock.json`，记录版本、快照范围和Inter许可来源/摘要 |
 | `scripts/motion-components/catalog.mjs`、`settings.mjs`、各来源TSX | 三语目录、分类、真实参数和本站演示；共享宿主 `mount.tsx`、`frame.js` 以及隔离样式 |
 | `scripts/build-motion-components.mjs` / `npm run build:motion-components` | 从本地输入生成IIFE bundle、预览HTML、CSS/字体、目录、许可及多文件参考代码；`theme.css`也是生成文件 |
 | `scripts/import-lucian-motion.mjs <checkout>` | 按锁定版本生成Lucian目录、200个预览、MIT参考代码及播放器 |
 | `scripts/build-motion-named-code.mjs` | 原集合命名参考代码；重新导入Lucian后执行，更新 `public/motion-prompt/code/` |
 
-当前外部组件导入器和生成器支持输入锁中的九个来源，新增来源保留逐文件原始/适配摘要，见vendor的`imported-files.json`。增加来源或条目需要审查导入、依赖、许可、主题、计数和生成代码，不是只添加目录数据。具体缺口见文末待办。
+当前外部组件导入器和生成器支持输入锁中的十一个来源，新增来源保留逐文件原始/适配摘要，见vendor的`imported-files.json`。增加来源或条目需要审查导入、依赖、许可、主题、计数和生成代码，不是只添加目录数据。具体缺口见文末待办。
 
 更新流程：先按规则评估候选和重复效果，记录spec及失败测试；核实并更新输入锁和必要导入逻辑，使用干净的专用checkout导入，再重新生成产物并执行分层验证。升级原Motion Prompt时还需对照上游 `index.html` 和 `assets/site.js`，保留本站路径、语言及禁用callback的适配。
 
@@ -79,7 +79,7 @@ npx vitest run src/site/motion-prompt/loading.test.js src/site/motion-prompt/pla
 
 设计与验证过程见 [输入锁定spec](../../../docs/wukong-code-project/specs/2026-11-02-1650-motion-input-lock-design.md) 和 [实施计划](../../../docs/wukong-code-project/plans/2026-11-02-1650-motion-input-lock.md)。
 
-- `input-lock.json`记录九库repo/ref及快照路径；`input-lock.mjs`在任何vendor写入前校验全部来源和独立本地输入。拒绝错误HEAD、修改/暂存/删除及未跟踪文件；不会自动清理checkout，无关未跟踪文件也须自行处理。
+- `input-lock.json`记录十一库repo/ref及快照路径；`input-lock.mjs`在任何vendor写入前校验全部来源和独立本地输入。拒绝错误HEAD、修改/暂存/删除及未跟踪文件；不会自动清理checkout，无关未跟踪文件也须自行处理。
 - 实际导入从锁定提交的原始Git tree/blob对象建立临时快照，不读取工作区源码，不应用archive属性、工作区过滤或本地Git replacement。即使assume-unchanged隐藏了本地修改，也不会导入那份修改。快照中缺少锁定路径或含不支持的链接/子模块时失败；结束或抛错后清理临时快照。
 - Inter许可锁定官方提交 `3ac1bd32a473ea60d40d8f444820247e96dd7e70`，本地 `fluid/Inter-LICENSE.txt` 的SHA-256必须匹配锁文件。导入不再联网请求master；许可缺失或被修改时，在写入vendor前失败。恢复时按锁定URL取回并核对摘要，不应只修改摘要以接受未经核实的文本。
 - 输入锁升级后同步审查路径及许可来源。源字体字节由Fluid的锁定提交约束；npm构建依赖沿用 `package-lock.json`。导出参考工程的依赖锁定不属于本次校验范围。
@@ -312,3 +312,17 @@ PR79/main5c79ef5的CI/CD、smoke与127组件资产+9字体资产字节核对通�
 ### 邮件编辑的原生选区适配
 
 后续CI只余Email编辑正文前缀问题，已真实复现迟到的RAF将原生全选改为末尾并导致追加。审查适配将初始焦点/尾部光标移至独立`useLayoutEffect([editing])`，不在body变化时重置；真实原生输入、任意光标、Escape重进、冻结/减少动态下发送及双撤销回归先红后绿。仅A002刷新实际修复更新时间，首次收录和其他条目日期保留。必要CI和生产结果仍以issue68最终记录为准。
+
+
+## 优化流程完整轮（2026-11-03 18:16）
+
+用户明确要求立即跑一轮优化后的任务，正式新增至少20项并实测整轮耗时。起始2026-11-03T10:16:42Z，起始不可变main3f8e925；冻结前以普通merge接入同期main0222e4b（PR90加载/缓存），该主线合入不计新增。基线467/75外部已验收；新20仍须最终门禁与真实生产验收，生成487/95不等于批次成功。
+
+- SmoothUI10：`educlopez/smoothui@bc49c8cf58607b94a4bb07c0cc54d613c3edacbd`，MIT ©2024 Eduardo Calvo，S001–010：pinned-list、duration-picker、emoji-reaction、vector-editor-toolbar、wallet-card、dither-chart、contribution-graph、book、music-toggle、swap-panel。
+- Animata10：`codse/animata@25c27e5a874c60a56dcc1609df3b2c4f5f8456f8`，MIT ©Animata（不猜年份），N001–010：water-tracker、survey-card、reminder-scheduler、calendar-widget、score-card、team-clock、gooey-tabs、sibling-focus-nav、ring-chart、boids-ecosystem。
+- 旧9源完整锁及npm依赖锁保持；新源各14原始文件，仍由Git对象快照导入并记录原始/适配摘要及精确替换次数。新两源全部闭包使用现有依赖、本地Inter/OFL及内联样本，没有新图片/字体CDN。音乐仅本地视觉/seek控件，不播放音频；交换面板仅本地固定报价，无钱包/交易；日历为固定2026年11月30天样例，团队时钟是相对小时差，不承诺IANA时区。
+- 新源先做定向TDD与cn×双宽×三模式预检，修复可见终态、真实输入间隔、日期/分类、状态保留和短预览裁切；原失败保留。稳定后冻结输入，再按起始base生成验证计划执行完整最终门禁。共享模板/执行器/加载变化要求95外部全回归：计划570正常交互/原生复制+旧12，60个daily来源×18组合=1080，保留历史集合专项；单剪贴板流、非复制默认2worker不变。
+- 新增通用验收入口 `scripts/motion-automation/supplemental.mjs`（mobile/footer/sort/HTTP/native touch，真实hold需明确case），以及 `new-capabilities.mjs`（新两Canvas组件真实能力缺失/减少动态，不能替代正常绘制检查）。正常站点响应、权限和沙箱不改；输出需标明本地/生产并保留原失败。
+- Node22 CI总预算由15至20分钟，仅容纳720→1080扩大后的必验矩阵；单case等待、真实断言、步骤和Node20/部署预算不变。比较必须包含搜索、全部返工、等待、CI/CD、生产与清理的完整墙钟；上轮4h58m11s仅观察参考，不能拿局部矩阵宣称整轮收益。
+
+详细清单/最近旧ref差异与排除原因见[本轮spec](../../../docs/wukong-code-project/specs/2026-11-03-1816-motion-optimized-round-design.md)、[Smooth检索](../../../docs/wukong-code-project/plans/2026-11-03-1816-motion-source-discovery-smoothui.md)、[Animata检索](../../../docs/wukong-code-project/plans/2026-11-03-1816-motion-source-discovery-animata.md)及[实施/验证记录](../../../docs/wukong-code-project/plans/2026-11-03-1816-motion-optimized-round.md)。提交/CI/正式新增数/真实部署和完整墙钟以这些记录与[issue68](https://github.com/wukongnotnull/waytoai-pro/issues/68)最终验收为准，未验收不计成功。

@@ -1,0 +1,105 @@
+[data-smoothui]{--background:#faf9f6;--foreground:#292622;--primary:#f0eeea;--primary-foreground:#5d554e;--muted-foreground:#70685f;--ring:#83634b;--brand:#9b6b4c;--color-brand:#9b6b4c;--color-brand-secondary:#80573d;--color-on-brand:#fff;--color-background:#faf9f6;--color-foreground:#292622;--color-primary:#f0eeea;--color-primary-foreground:#5d554e;--color-secondary:#eee9e2;--color-secondary-foreground:#292622;--color-muted:#ece8e2;--color-muted-foreground:#70685f;--color-border:#d8d1c7;--color-ring:#83634b;--color-destructive:#a33135;box-sizing:border-box;height:100dvh;width:100%;display:flex;flex-direction:column;padding:10px;gap:5px;font-size:12px;color:var(--color-foreground)}
+[data-smoothui] .smooth-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;padding:4px 8px}
+[data-smoothui] .smooth-note{flex-shrink:0;font-size:10px;line-height:1.35;text-align:center;min-height:14px}
+[data-smoothui] .smooth-controls{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+[data-smoothui] .smooth-fallback{font-size:10px;line-height:1.3;margin:3px 0;text-align:center}
+[data-smoothui] .smooth-chart{max-width:100%}
+[data-smoothui] .smooth-chart figure{max-width:100%}
+[data-smoothui] .smooth-chart canvas{max-width:100%;height:auto!important}
+[data-smoothui] .smooth-contributions{width:100%;max-width:470px}
+[data-smoothui] .smooth-contributions>button{display:block;margin:6px auto 0}
+[data-smoothui] .smooth-contributions table{min-width:620px}
+[data-smoothui] .smooth-contributions [role=button]:focus-visible{outline:2px solid #80634c;outline-offset:2px}
+[data-smoothui] .smooth-canvas{height:100%;min-height:100px;max-height:240px;width:100%;max-width:430px;position:relative;border:1px dashed #bcb2a6;background:radial-gradient(#c8c0b6 .7px,transparent .7px);background-size:13px 13px;overflow:visible}
+[data-smoothui] .smooth-art{position:absolute;bottom:13px;left:40%;height:38px;width:44px;border:2px solid #8a725a;border-radius:3px;background:#d5c4b4}
+[data-smoothui] .smooth-art[data-tool=ellipse]{border-radius:50%}
+[data-smoothui] .smooth-art[data-tool=pen]{clip-path:polygon(50% 0,100% 100%,0 100%)}
+[data-smoothui] .smooth-wallet{width:210px;max-width:100%}
+[data-smoothui=wallet-card] .smooth-wallet>div{gap:4px}
+[data-smoothui=wallet-card] [role=option]>span.relative{padding:8px}
+[data-smoothui=wallet-card] [role=option] .text-\[26px\]{font-size:17px}
+[data-smoothui=wallet-card] [role=option] .text-\[15px\]{font-size:10px}
+[data-smoothui=wallet-card] [role=option] .text-\[12px\]{font-size:9px}
+[data-smoothui=wallet-card] [role=option] .gap-5{gap:6px}
+[data-smoothui=wallet-card] .smooth-wallet>div>div.flex{display:none}
+[data-smoothui] .smooth-book{border:0;background:none;padding:2px 20px;cursor:pointer}
+[data-smoothui] .smooth-book:focus-visible{outline:2px solid #80634c;outline-offset:2px}
+[data-smoothui] .smooth-book[data-turned=true]>div>div{transform:rotateY(-20deg) scale(1.066) translateX(-8px)}
+[data-smoothui] .smooth-music{display:flex;flex-direction:column;gap:14px}
+[data-smoothui] .smooth-music label{display:flex;flex-direction:column;font-size:10px;gap:4px}
+[data-smoothui] .smooth-music input{width:100%;accent-color:#9b6b4c}
+[data-smoothui] .smooth-swap{width:295px;max-width:100%}
+[data-smoothui=swap-panel] .smooth-swap>div{padding:8px}
+[data-smoothui=swap-panel] .smooth-swap .text-2xl{font-size:18px}
+[data-smoothui=swap-panel] .smooth-swap .mt-3{margin-top:5px}
+[data-smoothui=swap-panel] .smooth-swap .py-2{padding-top:4px;padding-bottom:4px}
+[data-smoothui=swap-panel] .smooth-swap .h-9{height:25px}
+[data-smoothui=swap-panel] .smooth-swap .h-10{height:28px}
+@media(max-height:220px){[data-smoothui]{padding:5px;gap:2px}[data-smoothui] .smooth-stage{padding:1px 4px}[data-smoothui=wallet-card] .smooth-wallet{width:174px}[data-smoothui=wallet-card] .smooth-note{font-size:9px}[data-smoothui=book] .smooth-book>div{zoom:.85}[data-smoothui=pinned-list] .smooth-stage{align-items:flex-start}[data-smoothui=pinned-list] .smooth-stage>div{width:100%}[data-smoothui=pinned-list] .smooth-stage .p-3{padding:5px}[data-smoothui=pinned-list] .smooth-stage .gap-2{gap:3px}[data-smoothui=swap-panel] .smooth-stage{align-items:flex-start}[data-smoothui=swap-panel] .smooth-swap .text-2xl{font-size:15px}[data-smoothui=swap-panel] .smooth-note{font-size:9px}}
+
+/* Resolve only this source's monorepo semantic colors, including tokens absent from the shared registry theme. */
+[data-smoothui] .bg-background{background-color:var(--color-background)}
+[data-smoothui] .bg-background\/80{background-color:color-mix(in srgb, var(--color-background) 80%, transparent)}
+[data-smoothui] .bg-brand{background-color:var(--color-brand)}
+[data-smoothui] .bg-brand\/25{background-color:color-mix(in srgb, var(--color-brand) 25%, transparent)}
+[data-smoothui] .bg-brand\/50{background-color:color-mix(in srgb, var(--color-brand) 50%, transparent)}
+[data-smoothui] .bg-brand\/75{background-color:color-mix(in srgb, var(--color-brand) 75%, transparent)}
+[data-smoothui] .bg-foreground\/10{background-color:color-mix(in srgb, var(--color-foreground) 10%, transparent)}
+[data-smoothui] .bg-foreground\/5{background-color:color-mix(in srgb, var(--color-foreground) 5%, transparent)}
+[data-smoothui] .bg-foreground\/70{background-color:color-mix(in srgb, var(--color-foreground) 70%, transparent)}
+[data-smoothui] .bg-foreground\/\[0\.06\]{background-color:color-mix(in srgb, var(--color-foreground) 6%, transparent)}
+[data-smoothui] .bg-muted{background-color:var(--color-muted)}
+[data-smoothui] .bg-muted-foreground\/10{background-color:color-mix(in srgb, var(--color-muted-foreground) 10%, transparent)}
+[data-smoothui] .bg-muted\/40{background-color:color-mix(in srgb, var(--color-muted) 40%, transparent)}
+[data-smoothui] .bg-primary{background-color:var(--color-primary)}
+[data-smoothui] .bg-secondary{background-color:var(--color-secondary)}
+[data-smoothui] .bg-secondary\/40{background-color:color-mix(in srgb, var(--color-secondary) 40%, transparent)}
+[data-smoothui] .border-border{border-color:var(--color-border)}
+[data-smoothui] .border-brand\/50{border-color:color-mix(in srgb, var(--color-brand) 50%, transparent)}
+[data-smoothui] .border-foreground\/10{border-color:color-mix(in srgb, var(--color-foreground) 10%, transparent)}
+[data-smoothui] .border-foreground\/12{border-color:color-mix(in srgb, var(--color-foreground) 12%, transparent)}
+[data-smoothui] .border-foreground\/15{border-color:color-mix(in srgb, var(--color-foreground) 15%, transparent)}
+[data-smoothui] .border-foreground\/20{border-color:color-mix(in srgb, var(--color-foreground) 20%, transparent)}
+[data-smoothui] .border-foreground\/\[0\.08\]{border-color:color-mix(in srgb, var(--color-foreground) 8%, transparent)}
+[data-smoothui] .border-on-brand\/25{border-color:color-mix(in srgb, var(--color-on-brand) 25%, transparent)}
+[data-smoothui] .disabled\:bg-muted:disabled{background-color:var(--color-muted)}
+[data-smoothui] .disabled\:ring-foreground\/20:disabled{--tw-ring-color:color-mix(in srgb, var(--color-foreground) 20%, transparent)}
+[data-smoothui] .disabled\:text-muted-foreground:disabled{color:var(--color-muted-foreground)}
+[data-smoothui] .focus-visible\:ring-ring:focus-visible{--tw-ring-color:var(--color-ring)}
+[data-smoothui] .hover\:bg-foreground\/10:hover{background-color:color-mix(in srgb, var(--color-foreground) 10%, transparent)}
+[data-smoothui] .hover\:bg-foreground\/5:hover{background-color:color-mix(in srgb, var(--color-foreground) 5%, transparent)}
+[data-smoothui] .hover\:bg-foreground\/\[0\.03\]:hover{background-color:color-mix(in srgb, var(--color-foreground) 3%, transparent)}
+[data-smoothui] .hover\:bg-primary:hover{background-color:var(--color-primary)}
+[data-smoothui] .hover\:bg-primary\/90:hover{background-color:color-mix(in srgb, var(--color-primary) 90%, transparent)}
+[data-smoothui] .hover\:bg-secondary\/80:hover{background-color:color-mix(in srgb, var(--color-secondary) 80%, transparent)}
+[data-smoothui] .hover\:border-foreground\/20:hover{border-color:color-mix(in srgb, var(--color-foreground) 20%, transparent)}
+[data-smoothui] .hover\:border-foreground\/25:hover{border-color:color-mix(in srgb, var(--color-foreground) 25%, transparent)}
+[data-smoothui] .hover\:ring-background:hover{--tw-ring-color:var(--color-background)}
+[data-smoothui] .hover\:text-foreground:hover{color:var(--color-foreground)}
+[data-smoothui] .hover\:text-foreground\/70:hover{color:color-mix(in srgb, var(--color-foreground) 70%, transparent)}
+[data-smoothui] .ring-background{--tw-ring-color:var(--color-background)}
+[data-smoothui] .ring-foreground\/10{--tw-ring-color:color-mix(in srgb, var(--color-foreground) 10%, transparent)}
+[data-smoothui] .text-brand{color:var(--color-brand)}
+[data-smoothui] .text-destructive{color:var(--color-destructive)}
+[data-smoothui] .text-destructive-fg{color:var(--color-destructive-fg)}
+[data-smoothui] .text-foreground{color:var(--color-foreground)}
+[data-smoothui] .text-foreground\/10{color:color-mix(in srgb, var(--color-foreground) 10%, transparent)}
+[data-smoothui] .text-foreground\/25{color:color-mix(in srgb, var(--color-foreground) 25%, transparent)}
+[data-smoothui] .text-foreground\/40{color:color-mix(in srgb, var(--color-foreground) 40%, transparent)}
+[data-smoothui] .text-foreground\/45{color:color-mix(in srgb, var(--color-foreground) 45%, transparent)}
+[data-smoothui] .text-foreground\/60{color:color-mix(in srgb, var(--color-foreground) 60%, transparent)}
+[data-smoothui] .text-foreground\/70{color:color-mix(in srgb, var(--color-foreground) 70%, transparent)}
+[data-smoothui] .text-muted-foreground{color:var(--color-muted-foreground)}
+[data-smoothui] .text-muted-foreground\/20{color:color-mix(in srgb, var(--color-muted-foreground) 20%, transparent)}
+[data-smoothui] .text-muted-foreground\/40{color:color-mix(in srgb, var(--color-muted-foreground) 40%, transparent)}
+[data-smoothui] .text-primary-foreground{color:var(--color-primary-foreground)}
+[data-smoothui] .text-secondary-foreground{color:var(--color-secondary-foreground)}
+
+/* Keep the complete data view and its real controls visible together in short frames. */
+[data-smoothui] .smooth-controls .demo-button,[data-smoothui] .smooth-contributions>button{padding:4px 8px;font-size:11px;line-height:14px}
+[data-smoothui] .smooth-contributions table{border-spacing:3px}
+[data-smoothui] .smooth-contributions tbody td,[data-smoothui] .smooth-contributions tbody td>div{height:8px}
+[data-smoothui] .smooth-contributions tbody td>div{width:8px}
+[data-smoothui] .smooth-contributions .mt-4{margin-top:4px}
+[data-smoothui] .smooth-wallet>div>button{height:26px;padding-top:3px;padding-bottom:3px}
+@media(max-height:220px){[data-smoothui=wallet-card] .smooth-wallet{width:168px}}

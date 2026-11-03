@@ -1,0 +1,22 @@
+# SmoothUI 十项功能动效接入
+
+用户要求立即执行优化后定时任务，正式新增不少于20项且完整验收；本 spec 为其中十项候选接入，按长期授权直接通过。锁定 educlopez/smoothui @ bc49c8cf58607b94a4bb07c0cc54d613c3edacbd，MIT ©2024 Eduardo Calvo。原始 LICENSE 全文、实际依赖许可和本地字体均保留；此阶段未验收条目不计正式新增。
+
+| 条目 | 最近旧项 | 核心差异与验收 |
+| --- | --- | --- |
+| S001 pinned-list | L317排序、Affect通知堆 | 单列表分组置顶/取消、最大数量和P键；被操作行保持焦点并弹簧跨组移动 |
+| S002 duration-picker | D011数值scrub、L362时间滚筒 | 总秒数分解为时分秒，进位/借位、分段键入与横向scrub；不是选择一天内时刻 |
+| S003 emoji-reaction | 166单一爱心burst | 多表情独立计数、互斥规则、弹出键盘emoji picker、新增类型；不是换皮like |
+| S004 vector-editor-toolbar | primitives toolbar-expandable | 工具组的长按变体/快捷键/当前图标替换、可拖动浮动面板；不是展示消息内容 |
+| S005 wallet-card | L369照片堆、notification-stack | 可选账户实体卡的3D前后关系及余额逐字遮蔽，保留键盘listbox和显示/隐藏 |
+| S006 dither-chart | L246/L400数据图 | 单一Bayer阈值像素渲染管线支持真实数据和图类切换；八种图类只计一项，不按换色拆卡 |
+| S007 contribution-graph | L238 uptime、L326 waffle | 固定年53×7按真实日期定位的热图、月/日维度与逐日数值tooltip；补键盘/触屏访问 |
+| S008 book | 021翻面、140纸页卷曲、153平面tilt | 产品对象包含封面/背封/页边的实际3D厚度与书脊光影，侧转展示纸页侧面；不是翻页或给平面换图。触屏/键盘增加侧转控制 |
+| S009 music-toggle | L218滚动停靠播放器 | 唱片盘旋转、环形进度、真实按键seek和触屏range；本站明确模拟控件，不宣称播放音频 |
+| S010 swap-panel | D002单位换算 | 两个token实体身份重排、Max余额/对调、滚动报价和fee/impact；本站明确本地报价演示，资产chip在两个固定本地资产间直接对调，不接钱包或交易 |
+
+使用原始Git对象可复现导入，保持不可变源函数与props；仅允许别名、响应式减少动态、无钟表依赖的终态、可访问性及容器适配，不放宽沙箱。保留有状态控件，不能通过减少动态重新mount丢失用户状态。共享cn闭包补订阅式reduced hook与stable Presence，保留正常动画参数。所有来源适配明确写入 reviewed-adaptations 的精确替换。
+
+分类仅用现有合法二级路径，三语name/meaning/use与实际parameters、完整参考工程一一对应。宿主CSS限[data-smoothui]作用域。独立导出工程包含所有实际源码、cn及SmoothButton闭包和完整许可，不导入仅出现在上游package.json、实际未引用的BaseUI/Radix。
+
+先写缺失目录契约失败测试，再实现catalog和host。实际功能/可见终态由共享checkSmoothUI用于定向预检与最终本地/生产验收：正常/减少动态/暂停、桌面/手机，键盘/触屏适用场景，三语复制和全量来源契约。Canvas失败保留文本数据替代；不将DOM存在当作绘制成功。先稳定定向预检再冻结输入运行全量，原始失败与复跑均保留。

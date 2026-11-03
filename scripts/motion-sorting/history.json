@@ -555,6 +555,39 @@
         "affectui--tips-panel",
         "affectui--layer-stack"
       ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "commit": null,
+      "record": "docs/wukong-code-project/specs/2026-11-03-1816-motion-optimized-round-design.md",
+      "at": "2026-11-03T10:28:07.000Z",
+      "summary": "First reviewed local inclusion of ten distinct SmoothUI and ten Animata candidates; formal acceptance requires complete batch gates.",
+      "files": [
+        "scripts/motion-components/smoothui-catalog.mjs",
+        "scripts/motion-components/animata-catalog.mjs"
+      ],
+      "refs": [
+        "smoothui--pinned-list",
+        "smoothui--duration-picker",
+        "smoothui--emoji-reaction",
+        "smoothui--vector-editor-toolbar",
+        "smoothui--wallet-card",
+        "smoothui--dither-chart",
+        "smoothui--contribution-graph",
+        "smoothui--book",
+        "smoothui--music-toggle",
+        "smoothui--swap-panel",
+        "animata--water-tracker",
+        "animata--survey-card",
+        "animata--reminder-scheduler",
+        "animata--calendar-widget",
+        "animata--score-card",
+        "animata--team-clock",
+        "animata--gooey-tabs",
+        "animata--sibling-focus-nav",
+        "animata--ring-chart",
+        "animata--boids-ecosystem"
+      ]
     }
   ],
   "updates": [

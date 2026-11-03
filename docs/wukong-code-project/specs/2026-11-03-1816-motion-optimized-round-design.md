@@ -27,3 +27,20 @@
 ## 收尾
 
 核实分支合并、独立提交、未提交工作与工作树占用；仅清理已合并闲置任务分支/worktree，必要QA先持久保存并校验路径可读。同步README、实施记录、issue68与automation memory。
+
+## 已审查的实施清单
+
+候选清单已明确，不以候选状态计正式新增。两份来源spec逐项列出最近旧ref、核心差异及真实验收行为：
+
+- [SmoothUI10项](2026-11-03-1835-motion-smoothui-design.md)：`educlopez/smoothui@bc49c8cf58607b94a4bb07c0cc54d613c3edacbd`，MIT ©2024 Eduardo Calvo；pinned-list、duration-picker、emoji-reaction、vector-editor-toolbar、wallet-card、dither-chart、contribution-graph、book、music-toggle、swap-panel。锁定14文件，实际依赖闭包均已存在，无新字体；Music明确仅模拟视觉/seek控件，没有音频资源。
+- [Animata10项](2026-11-03-1824-motion-animata-design.md)：`codse/animata@25c27e5a874c60a56dcc1609df3b2c4f5f8456f8`，MIT ©Animata（原文无年份）；water-tracker、survey-card、reminder-scheduler、calendar-widget、score-card、team-clock、gooey-tabs、sibling-focus-nav、ring-chart、boids-ecosystem。锁定14文件，实际依赖闭包均已存在，无外部图片/字体；Boids保留三邻居规则/吸引点，区别原独立粒子或向量场，fallback仍为同一三角群。
+
+React Bits因Commons Clause明确禁止组件再分发而排除；另审查Aurora、UI Layouts、react-spring及同库候选，静态/重复/依赖不合适者不计数。详细来源检索记录随两份spec及实施记录保留。新两源仍通过与旧源相同的raw Git对象preflight及精确匹配适配；不因接入而放宽校验。
+
+## 完整CI矩阵的总执行预算
+
+上轮最终成功PR CI41590963657的Node22 job实际12分49秒，其中720组daily为6分35秒，其他步骤合计6分14秒。本轮增加20项后daily为1080组；仅作容量估算，按同项成本推算总计约16分07秒，超过现有15分钟job上限。为容纳扩大的完整必验矩阵，仅Node22 `ci` job总预算改为20分钟；Node20仍15分钟，部署仍45分钟，步骤/必要保护、单case等待、真实断言和2worker不变。此为纯配置容量调整，不通过延长单项等待掩盖失败，不声称估算为实测。配置逐字段核对，实际CI耗时另记。
+
+## 冻结前接入同期main
+
+检索/适配期间main并入PR90至0222e4b083ebf53cf310f9a8563580d6fadad752（已有loading/缓存版本更新）。本分支以普通merge3e50b2c接入，起始比较base仍保持3f8e925不变。仅临时保存/恢复本任务builder差异，确认恢复新source aliases和上游contentVersion/clock/frame版本链接；未接触用户其他工作区。上游共享预览时钟/父页加载变化意味着最终门禁须在合入后的真实版本全量执行，不以合入前定向预检代替。
