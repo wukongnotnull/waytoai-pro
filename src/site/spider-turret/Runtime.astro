@@ -1,11 +1,10 @@
 <script>
-  import { showFailure } from './failure.js'
+  import { initializeSceneLoading } from '../scene-loading.js'
   import { initializeManual } from './manual.js'
   const root = document.querySelector<HTMLElement>('.spider-experience')
-  if (root) {
-    initializeManual(root)
-    import('./runtime.js').then(({ initializeSpiderTurret }) => initializeSpiderTurret(root)).catch(() => {
-      showFailure(root, 'The interactive scene could not load. Reload the page to try again.')
-    })
-  }
+  if (root) initializeSceneLoading(root, {
+    prepare: initializeManual,
+    load: () => import('./runtime.js'),
+    initialize: (module, element, lifecycle) => module.initializeSpiderTurret(element, lifecycle),
+  })
 </script>

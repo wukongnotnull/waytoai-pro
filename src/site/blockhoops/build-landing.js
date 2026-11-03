@@ -1,3 +1,4 @@
+import { renderLoadingPlaceholder } from '../loading-state.js'
 import experience from './experience.js'
 import { translate } from './i18n/strings.js'
 import { artworkLang } from './locale.js'
@@ -25,7 +26,7 @@ export function renderBlockhoopsBody(locale = 'zh-CN') {
   const lang = artworkLang(locale)
   const t = key => translate(lang, key)
   const common = { 'zh-CN': cn, 'zh-TW': tw, en }[locale]
-  const body = experience
+  const body = experience.replace(/(<canvas[^>]*id="stage"[^>]*><\/canvas>)/, `<div class="scene-stage" data-scene-loading-host data-loading-state="pending" style="position:absolute;inset:0">$1${renderLoadingPlaceholder(locale)}</div>`)
     .replace(/(<([a-z][a-z0-9]*)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)[^<]*(<\/\2>)/g, (_, open, tag, key, close) => `${open}${escapeHtml(t(key))}${close}`)
     .replace(/<[^>]+data-i18n-(aria|title)="[^"]+"[^>]*>/g, tag => {
       for (const kind of ['aria', 'title']) {
@@ -34,8 +35,7 @@ export function renderBlockhoopsBody(locale = 'zh-CN') {
       }
       return tag
     })
-  const loading = locale === 'en' ? 'Loading the 3D scene…' : locale === 'zh-TW' ? '正在載入 3D 場景…' : '正在加载 3D 场景…'
-  return { bodyClass: 'ds-product blockhoops-landing theme-light', html: `${renderProductTopbar({ locale, productPath: PATH, shellClass: 'blockhoops-shell', brandHomeLabel: locale === 'en' ? 'WayToAI' : 'AI之道', productLabel: 'Block Hoops', langSwitcher: common.langSwitcher })}<main class="blockhoops-experience" data-locale="${locale}"><h1 class="visually-hidden">Block Hoops</h1><p class="scene-loading" role="status">${loading}</p>${body}</main>` }
+  return { bodyClass: 'ds-product blockhoops-landing theme-light', html: `${renderProductTopbar({ locale, productPath: PATH, shellClass: 'blockhoops-shell', brandHomeLabel: locale === 'en' ? 'WayToAI' : 'AI之道', productLabel: 'Block Hoops', langSwitcher: common.langSwitcher })}<main class="blockhoops-experience" data-locale="${locale}"><h1 class="visually-hidden">Block Hoops</h1>${body}</main>` }
 }
 export function buildBlockhoopsLanding(locale = 'zh-CN') {
   const { bodyClass, html } = renderBlockhoopsBody(locale)

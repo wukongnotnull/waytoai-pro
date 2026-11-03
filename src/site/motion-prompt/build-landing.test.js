@@ -35,7 +35,10 @@ for (const locale of ['zh-CN', 'zh-TW', 'en']) {
       expect(doc.querySelector('#how')).toBeNull()
       expect(doc.querySelector('.mp-nav')).toBeNull()
       expect(doc.querySelector('main > section').id).toBe('gallery')
-      expect(doc.querySelector('script[src$="site.js"]').src).toBe('/motion-prompt/assets/site.js')
+      const siteScript = [...doc.querySelectorAll('script[src]')].map(script => new URL(script.src, 'https://waytoai.cn'))
+        .find(url => url.pathname === '/motion-prompt/assets/site.js')
+      expect(siteScript).toBeDefined()
+      expect(siteScript.searchParams.get('v')).toMatch(/^[a-f0-9]{12}$/)
       expect(Array.from(doc.querySelectorAll('.foot a')).map(a => a.href)).toEqual([
         'https://github.com/showheyohtaki/motion-prompt',
         'https://github.com/Seokwoooo/lucian-uxui-prompt',

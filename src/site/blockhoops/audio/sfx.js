@@ -103,7 +103,7 @@ export function createSfx() {
   let ctx = null;
   let master = null;
   let noiseBuffer = null;
-  let enabled = false;
+  let enabled = false, disposed = false;
   let volume = 0.6;
   let ambienceLevel = 0;
   let ambience = null;
@@ -131,6 +131,7 @@ export function createSfx() {
 
   /** Create or resume the audio context; call from a click so the browser allows sound. */
   function unlock() {
+    if (disposed) return false;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return false;
     if (!ctx) {
@@ -147,6 +148,7 @@ export function createSfx() {
   }
 
   return {
+    dispose() { disposed = true; enabled = false; if (ctx) ctx.close().catch(() => {}); },
     unlock,
     /** 'none' before the first unlock, then the AudioContext state. */
     state: () => ctx?.state ?? 'none',

@@ -1,0 +1,220 @@
+{
+  "base": "http://127.0.0.1:4349",
+  "startedAt": "2026-11-03T08:02:22.946Z",
+  "checkedAt": "2026-11-03T08:03:36.219Z",
+  "status": "passed",
+  "actualCount": 42,
+  "failures": 0,
+  "results": [
+    {
+      "name": "normal-cn-1280",
+      "status": "passed",
+      "durationMs": 2294
+    },
+    {
+      "name": "normal-cn-390",
+      "status": "passed",
+      "durationMs": 1589
+    },
+    {
+      "name": "normal-/zh-TW-1280",
+      "status": "passed",
+      "durationMs": 1879
+    },
+    {
+      "name": "normal-/zh-TW-390",
+      "status": "passed",
+      "durationMs": 1674
+    },
+    {
+      "name": "normal-/en-1280",
+      "status": "passed",
+      "durationMs": 1649
+    },
+    {
+      "name": "normal-/en-390",
+      "status": "passed",
+      "durationMs": 1396
+    },
+    {
+      "name": "gallery-delay-cn-1280",
+      "status": "passed",
+      "durationMs": 10269
+    },
+    {
+      "name": "gallery-delay-cn-390",
+      "status": "passed",
+      "durationMs": 421
+    },
+    {
+      "name": "gallery-delay-/zh-TW-1280",
+      "status": "passed",
+      "durationMs": 451
+    },
+    {
+      "name": "gallery-delay-/zh-TW-390",
+      "status": "passed",
+      "durationMs": 417
+    },
+    {
+      "name": "gallery-delay-/en-1280",
+      "status": "passed",
+      "durationMs": 438
+    },
+    {
+      "name": "gallery-delay-/en-390",
+      "status": "passed",
+      "durationMs": 394
+    },
+    {
+      "name": "gallery-script-failure-keyboard-retry-deep-link",
+      "status": "passed",
+      "durationMs": 384
+    },
+    {
+      "name": "gallery-critical-dependency-failure-lucian.js",
+      "status": "passed",
+      "durationMs": 553
+    },
+    {
+      "name": "gallery-critical-dependency-failure-components-catalog.js",
+      "status": "passed",
+      "durationMs": 687
+    },
+    {
+      "name": "canvas-pack-delayed-first-paint",
+      "status": "passed",
+      "durationMs": 518
+    },
+    {
+      "name": "iframe-failure-retry-cn-1280",
+      "status": "passed",
+      "durationMs": 609
+    },
+    {
+      "name": "iframe-failure-retry-cn-390",
+      "status": "passed",
+      "durationMs": 613
+    },
+    {
+      "name": "iframe-failure-retry-/zh-TW-1280",
+      "status": "passed",
+      "durationMs": 613
+    },
+    {
+      "name": "iframe-failure-retry-/zh-TW-390",
+      "status": "passed",
+      "durationMs": 611
+    },
+    {
+      "name": "iframe-failure-retry-/en-1280",
+      "status": "passed",
+      "durationMs": 588
+    },
+    {
+      "name": "iframe-failure-retry-/en-390",
+      "status": "passed",
+      "durationMs": 548
+    },
+    {
+      "name": "iframe-early-stylesheet-failure-fluid--dropdown",
+      "status": "passed",
+      "durationMs": 624
+    },
+    {
+      "name": "iframe-early-stylesheet-failure-web-motion--blur-up-gallery",
+      "status": "passed",
+      "durationMs": 578
+    },
+    {
+      "name": "product-image-failure-retry-cn-1280",
+      "status": "passed",
+      "durationMs": 239
+    },
+    {
+      "name": "product-image-failure-retry-cn-390",
+      "status": "passed",
+      "durationMs": 259
+    },
+    {
+      "name": "product-image-failure-retry-/zh-TW-1280",
+      "status": "passed",
+      "durationMs": 205
+    },
+    {
+      "name": "product-image-failure-retry-/zh-TW-390",
+      "status": "passed",
+      "durationMs": 194
+    },
+    {
+      "name": "product-image-failure-retry-/en-1280",
+      "status": "passed",
+      "durationMs": 161
+    },
+    {
+      "name": "product-image-failure-retry-/en-390",
+      "status": "passed",
+      "durationMs": 163
+    },
+    {
+      "name": "scene-entry-delayed-before-domcontentloaded-/block-hoops",
+      "status": "passed",
+      "durationMs": 13296
+    },
+    {
+      "name": "scene-entry-download-failure-/block-hoops",
+      "status": "passed",
+      "durationMs": 3153
+    },
+    {
+      "name": "scene-module-failure-url-preserving-retry-/block-hoops",
+      "status": "passed",
+      "durationMs": 3051
+    },
+    {
+      "name": "scene-context-loss-local-retry-/block-hoops",
+      "status": "passed",
+      "durationMs": 7506
+    },
+    {
+      "name": "scene-entry-delayed-before-domcontentloaded-/spider-turret",
+      "status": "passed",
+      "durationMs": 2633
+    },
+    {
+      "name": "scene-entry-download-failure-/spider-turret",
+      "status": "passed",
+      "durationMs": 2496
+    },
+    {
+      "name": "scene-module-failure-url-preserving-retry-/spider-turret",
+      "status": "passed",
+      "durationMs": 2510
+    },
+    {
+      "name": "scene-context-loss-local-retry-/spider-turret",
+      "status": "passed",
+      "durationMs": 5528
+    },
+    {
+      "name": "product-image-delay-1280",
+      "status": "passed",
+      "durationMs": 386
+    },
+    {
+      "name": "product-image-delay-390",
+      "status": "passed",
+      "durationMs": 378
+    },
+    {
+      "name": "qnoto-image-failure-keeps-existing-demo-usable",
+      "status": "passed",
+      "durationMs": 235
+    },
+    {
+      "name": "no-javascript-readable-content",
+      "status": "passed",
+      "durationMs": 115
+    }
+  ]
+}

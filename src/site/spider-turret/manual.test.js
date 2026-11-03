@@ -51,3 +51,14 @@ it('keeps the manual usable when the 3D scene fails', () => {
   button.click()
   expect(layer.hidden).toBe(false)
 })
+
+it('restores the background when the scene is disposed with its manual open', () => {
+  const fresh = root.cloneNode(true)
+  root.replaceWith(fresh)
+  const dispose = initializeManual(fresh)
+  fresh.querySelector('#manualBtn').click()
+  expect(fresh.querySelector('.app').inert).toBe(true)
+  dispose()
+  expect(fresh.querySelector('.app').inert).not.toBe(true)
+  expect(fresh.querySelector('#spiderManualLayer').hidden).toBe(true)
+})

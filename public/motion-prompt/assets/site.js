@@ -7,7 +7,10 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var root = document.documentElement;
-  if (!CAT || !PROMPT || !MP) return;
+  if (!CAT || !PROMPT || !MP || !F || !TAX || !SORT || !window.MP_PLAYBACK || !window.MP_DOM) {
+    if (window.MP_GALLERY_LOADING) window.MP_GALLERY_LOADING.fail();
+    return;
+  }
 
   // ------------------------------------------------------------------ text
   var I18N = JSON.parse(document.getElementById("mp-messages").textContent);
@@ -57,15 +60,19 @@
 
   // ------------------------------------------------------------------ packs (the drawing code)
   var ready = {}; // pack -> 'ok' | 'failed'
+  var packScripts = {};
   var realPack = MP.pack;
   MP.pack = function (id, factory) { // a pack that throws while setting up must not take the page down
     try { return realPack.call(MP, id, factory); } catch (e) { ready[id] = 'failed'; return null; }
   };
   function loadPack(p) {
     if (p.renderer === 'dom') return;
+    if (packScripts[p.pack]) packScripts[p.pack].remove();
     var s = document.createElement('script');
+    packScripts[p.pack] = s;
     s.src = '/motion-prompt/packs/' + p.pack + '/pack.js';
     s.onload = function () {
+      if (packScripts[p.pack] !== s) return;
       var reg = MP.packs[p.pack];
       if (!reg || ready[p.pack] === 'failed') return fail();
       var base = new URL('/motion-prompt/packs/' + p.pack + '/', document.baseURI);
@@ -75,13 +82,43 @@
       fonts.catch(function () {}).then(function () { markDirty(p.pack); });
     };
     s.onerror = fail;
-    function fail() { ready[p.pack] = 'failed'; tiles.forEach(function (tl) { if (tl.el.pack === p.pack) breakTile(tl); }); }
+    function fail() {
+      if (packScripts[p.pack] !== s) return;
+      ready[p.pack] = 'failed';
+      tiles.forEach(function (tl) { if (tl.el.pack === p.pack) breakTile(tl); });
+      if (detail.el && detail.el.pack === p.pack) { detail.broken = true; if (detail.loading) detail.loading.fail(); }
+    }
     document.head.appendChild(s);
+  }
+
+  function retryPack(p) {
+    ready[p.pack] = 'loading';
+    delete MP.packs[p.pack];
+    tiles.forEach(function (tl) {
+      if (tl.el.pack !== p.pack) return;
+      tl.broken = false; tl.painted = false; tl.dirty = true;
+      tl.a.classList.remove('is-broken');
+      if (tl.loading) tl.loading.reset();
+    });
+    if (detail.el && detail.el.pack === p.pack) {
+      detail.broken = false; detail.painted = false; detail.dirty = true;
+      if (detail.loading) detail.loading.reset();
+    }
+    loadPack(p); syncPreviews();
+  }
+  function syncCanvasLoading(view, host, active, interactive) {
+    if (!active) {
+      if (view.loading) view.loading.destroy();
+      view.loading = null; return;
+    }
+    if (!window.WayToAILoading || view.loading || (view.painted && !view.broken)) return;
+    view.loading = window.WayToAILoading.mount(host, { kind: 'media', retry: interactive ? function () { retryPack(packBy[view.el.pack]); } : undefined });
+    if (view.broken) view.loading.fail();
   }
 
   // ------------------------------------------------------------------ drawing
   var tiles = [];        // { el, a, canvas, ctx, visible, dirty, offset, broken }
-  var detail = { canvas: $('#d-canvas'), ctx: null, scale: 1, dirty: false, el: null, broken: false, u: 0 };
+  var detail = { canvas: $('#d-canvas'), ctx: null, scale: 1, dirty: false, el: null, broken: false, painted: false, loading: null, u: 0 };
   var STILL = 0.4; // paused views show this fraction of the loop, where most moves have something on screen
   var clock = 0;
   var playback = window.MP_PLAYBACK.create({
@@ -127,6 +164,7 @@
     if (tl.broken) return;
     tl.broken = true;
     tl.a.classList.add('is-broken');
+    if (tl.loading) tl.loading.fail();
   }
   function markDirty(pack) {
     tiles.forEach(function (tl) { if (!pack || tl.el.pack === pack) tl.dirty = true; });
@@ -140,7 +178,8 @@
       if (drawableDetail() && (state.playing || detail.dirty)) {
         detail.dirty = false;
         if (state.playing) detail.u = (detail.u + dt) % el.cycle;
-        if (!paint(detail.ctx, el, detail.u, detail.scale)) detail.broken = true;
+        if (!paint(detail.ctx, el, detail.u, detail.scale)) { detail.broken = true; if (detail.loading) detail.loading.fail(); }
+        else if (!detail.painted) { detail.painted = true; if (detail.loading) detail.loading.ready(); }
       }
       return;
     }
@@ -150,6 +189,7 @@
       if (!state.playing && !tl.dirty) continue;
       tl.dirty = false;
       if (!paint(tl.ctx, tl.el, timeFor(tl.el, tl.offset), 1)) breakTile(tl);
+      else if (!tl.painted) { tl.painted = true; if (tl.loading) tl.loading.ready(); }
     }
   }
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
@@ -164,15 +204,20 @@
 
   function syncPreviews() {
     playback.sync();
-    if (!window.MP_DOM) return;
     tiles.forEach(function (tl) {
-      if (tl.el.renderer !== 'dom') return;
-      window.MP_DOM.update(tl.stage, tl.el, tl.visible && !tl.box.hidden && !state.open && !document.hidden, state.playing, false);
+      var active = tl.visible && !tl.box.hidden && !state.open && !document.hidden;
+      if (tl.el.renderer === 'dom') {
+        if (window.MP_DOM) window.MP_DOM.update(tl.stage, tl.el, active, state.playing, false);
+      } else syncCanvasLoading(tl, tl.stage, active, false);
     });
     var stage = detail.canvas.parentNode;
     if (detail.el && detail.el.renderer === 'dom' && state.open) {
-      window.MP_DOM.update(stage, detail.el, true, state.playing && !document.hidden, true);
-    } else window.MP_DOM.clear(stage);
+      syncCanvasLoading(detail, stage, false);
+      if (window.MP_DOM) window.MP_DOM.update(stage, detail.el, !document.hidden, state.playing && !document.hidden, true);
+    } else {
+      if (window.MP_DOM) window.MP_DOM.clear(stage);
+      syncCanvasLoading(detail, stage, !!(detail.el && state.open && !document.hidden), true);
+    }
   }
   document.addEventListener('visibilitychange', syncPreviews);
 
@@ -246,6 +291,7 @@
   }
   function buildGrid() {
     if (io) io.disconnect();
+    tiles.forEach(function (tl) { if (tl.loading) tl.loading.destroy(); });
     if (window.MP_DOM) tiles.forEach(function (tl) { if (tl.el.renderer === 'dom') window.MP_DOM.clear(tl.stage); });
     tiles = [];
     grid.textContent = '';
@@ -266,7 +312,7 @@
           ]),
         ]);
         var box = h('div', { class: 'tile-box', id: 'card-' + el.ref, role: 'listitem' }, [a]);
-        var tl = { el: el, a: a, box: box, canvas: canvas, stage: stage, ctx: el.renderer === 'dom' ? null : canvas.getContext('2d'), visible: !io, dirty: true, broken: false,
+        var tl = { el: el, a: a, box: box, canvas: canvas, stage: stage, ctx: el.renderer === 'dom' ? null : canvas.getContext('2d'), visible: !io, dirty: true, broken: false, painted: false, loading: null,
           offset: reduceMotion.matches ? STILL : (el._i * 0.6180339887) % 1 };
         a._tile = tl;
         a.addEventListener('click', function (ev) {
@@ -475,7 +521,9 @@
   function fillDetail(el) {
     var nm = names(el), lang = state.lang;
     var path = F.pathNodes(el.taxonomy.path);
-    detail.el = el; detail.broken = false;
+    if (detail.loading) detail.loading.destroy();
+    detail.loading = null; detail.painted = false;
+    detail.el = el; detail.broken = ready[el.pack] === 'failed';
     var guide = el.guide || defaultGuide(el);
     fillGuide(guide, el.ref);
     var preview = $('#d-preview');
@@ -671,6 +719,7 @@
   applyText();
   buildChips();
   buildGrid();
+  if (window.MP_GALLERY_LOADING) window.MP_GALLERY_LOADING.ready();
   refreshPopularity();
   CAT.packs.forEach(loadPack);
   playback.invalidate();

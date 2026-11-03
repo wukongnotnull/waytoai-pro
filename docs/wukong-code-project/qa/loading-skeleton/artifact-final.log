@@ -1,0 +1,5 @@
+
+> waytoai-pro@1.0.0 check:artifact
+> node scripts/check-artifact-safety.mjs
+
+artifact safety: 2148 files checked

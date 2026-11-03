@@ -1,0 +1,97 @@
+{
+  "implementation": "281ea2b69fdfa3f22d167b894345055501fbd9b5",
+  "baseline": "3f8e9259ef653771cafcc23a11daec550b30716c",
+  "checks": {
+    "vitest": {
+      "files": 151,
+      "passed": 1478,
+      "failed": 0
+    },
+    "node": {
+      "passed": 97,
+      "failed": 0
+    },
+    "build": {
+      "pages": 46,
+      "filesChecked": 2148
+    },
+    "loadingBrowser": {
+      "passed": 42,
+      "failed": 0
+    },
+    "lucianRender": {
+      "passed": 400,
+      "failed": 0
+    },
+    "componentInteractions": {
+      "passed": 450,
+      "failed": 0
+    },
+    "legacyCopy": {
+      "passed": 12,
+      "failed": 0
+    },
+    "dailyMotionModes": {
+      "passed": 720,
+      "failed": 0
+    }
+  },
+  "logs": [
+    {
+      "file": "daily-final.log",
+      "source": ".audit/loading-skeleton/daily-final.log",
+      "sourceSha256": "267b3c07b28d648da0b4b88e41fb1fe3b96c69804c4cfe42deea389c82a2929c",
+      "readableSha256": "267b3c07b28d648da0b4b88e41fb1fe3b96c69804c4cfe42deea389c82a2929c",
+      "normalization": "terminal trailing whitespace only"
+    },
+    {
+      "file": "build-final.log",
+      "source": ".audit/loading-skeleton/build-final.log",
+      "sourceSha256": "58dc2cfae3133acd86ec1361c38085b9ab7be11b64b0b57f96e1916284e05463",
+      "readableSha256": "2dc8a1f3b9dceb8c74b6c4727e3de3f69f1889dff65bd2bbb174430fa6053636",
+      "normalization": "terminal trailing whitespace only"
+    },
+    {
+      "file": "browser-final.log",
+      "source": ".audit/loading-skeleton/browser-final.log",
+      "sourceSha256": "a1d91e65c0cb02e1578376b6c5b65072a74b1518e9ebf2e933afca0fe5b037ab",
+      "readableSha256": "a1d91e65c0cb02e1578376b6c5b65072a74b1518e9ebf2e933afca0fe5b037ab",
+      "normalization": "terminal trailing whitespace only"
+    },
+    {
+      "file": "legacy-run.log",
+      "source": ".audit/loading-skeleton/legacy-run.log",
+      "sourceSha256": "db2f576bb79c6c0c741fff823943e89487ce80c66f2a314c95af954aebf4b7e9",
+      "readableSha256": "db2f576bb79c6c0c741fff823943e89487ce80c66f2a314c95af954aebf4b7e9",
+      "normalization": "terminal trailing whitespace only"
+    },
+    {
+      "file": "npm-test-final.log",
+      "source": ".audit/loading-skeleton/npm-test-final.log",
+      "sourceSha256": "331dcafc86ff7243a947ea380a3acf306bae3521b244745409f9014d27d66f2f",
+      "readableSha256": "331dcafc86ff7243a947ea380a3acf306bae3521b244745409f9014d27d66f2f",
+      "normalization": "terminal trailing whitespace only"
+    },
+    {
+      "file": "live-final.log",
+      "source": ".audit/loading-skeleton/live-final.log",
+      "sourceSha256": "071659389766f6ef191ccacee5d6d81c0b23e19c2c91774266640db5fb212eb6",
+      "readableSha256": "071659389766f6ef191ccacee5d6d81c0b23e19c2c91774266640db5fb212eb6",
+      "normalization": "terminal trailing whitespace only"
+    },
+    {
+      "file": "i18n-final.log",
+      "source": ".audit/loading-skeleton/i18n-final.log",
+      "sourceSha256": "9a0be0168fa754382ad56ec321a45973573043e31ba24eb534f9cabb1481189b",
+      "readableSha256": "9a0be0168fa754382ad56ec321a45973573043e31ba24eb534f9cabb1481189b",
+      "normalization": "terminal trailing whitespace only"
+    },
+    {
+      "file": "artifact-final.log",
+      "source": ".audit/loading-skeleton/artifact-final.log",
+      "sourceSha256": "5eb5cb4d7c6f2cd498e7f3db845464b2480d4ac4ad2425fa492b9a99800a4a07",
+      "readableSha256": "5eb5cb4d7c6f2cd498e7f3db845464b2480d4ac4ad2425fa492b9a99800a4a07",
+      "normalization": "terminal trailing whitespace only"
+    }
+  ]
+}

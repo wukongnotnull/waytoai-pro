@@ -24,6 +24,7 @@ function renderSocialLink(link) {
 }
 
 export function renderFooter({
+  locale = 'zh-CN',
   icpHtml = '',
   socialLinks = [],
   modal = {
@@ -53,6 +54,7 @@ export function renderFooter({
 
     ${renderQrModal({
       id: 'wechatModal',
+      locale,
       title: modal.title,
       body: modal.body,
       imageSrc: '/image/gzh.webp',
