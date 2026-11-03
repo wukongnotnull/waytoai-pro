@@ -110,19 +110,64 @@ function hasDelete(command) {
 describe('official Deploy cannot leave the live site half-updated', () => {
   it('gives CI jobs 15 minutes and Deploy 45 for a cold 33MB CJK-font rsync', () => {
     expect(jobTimeoutMinutes(namedJob(workflow, 'ci-node20'))).toBe(15)
-    expect(jobTimeoutMinutes(namedJob(workflow, 'ci'))).toBe(15)
+    expect(jobTimeoutMinutes(namedJob(workflow, 'build'))).toBe(15)
     expect(jobTimeoutMinutes(namedJob(workflow, 'deploy'))).toBe(45)
   })
 
-  it('runs npm ci, test, and build on Node 20.19.0 without changing deploy', () => {
+  it('runs Node 20 compatibility only when the scope requires it', () => {
     const node20 = namedJob(workflow, 'ci-node20')
     expect(node20).toMatch(/node-version:\s*'20\.19\.0'/)
     expect(node20).toMatch(/run:\s*npm ci/)
     expect(node20).toMatch(/run:\s*npm test/)
     expect(node20).toMatch(/run:\s*npm run build/)
+    expect(node20).toContain("needs.changes.outputs.compatibility == 'true'")
     expect(namedJob(workflow, 'deploy')).not.toMatch(/node-version:\s*'20\.19\.0'/)
-    expect(workflow).toMatch(/^ {4}needs:\s*ci\s*$/m)
-    expect(workflow).not.toMatch(/^ {4}needs:\s*ci-node20\s*$/m)
+    expect(namedJob(workflow, 'deploy')).toContain('needs: [changes, ci]')
+    expect(namedJob(workflow, 'deploy')).toContain("needs.changes.outputs.build == 'true'")
+    expect(namedJob(workflow, 'deploy')).toContain("!cancelled() && needs.ci.result == 'success'")
+  })
+
+  it('always reports the stable gate and fails closed on required job results', () => {
+    const gate = namedJob(workflow, 'ci')
+    expect(gate).toContain('name: Test & Build')
+    expect(gate).toContain('if: always()')
+    expect(gate).toContain('needs: [changes, build, browser, ci-node20]')
+    expect(gate).toContain('NEEDS_JSON: ${{ toJSON(needs) }}')
+    expect(gate).toContain('node scripts/ci/changes.mjs --gate')
+    expect(workflow).not.toContain('paths-ignore:')
+  })
+
+  it('classifies the complete diff and runs site tests without Motion browser fixtures', () => {
+    const changes = namedJob(workflow, 'changes'), build = namedJob(workflow, 'build')
+    expect(changes).toContain('fetch-depth: 0')
+    expect(changes).toContain('node scripts/ci/changes.mjs')
+    expect(changes).toContain('inputs.full_validation')
+    expect(build).toContain("needs.changes.outputs.build == 'true'")
+    expect(build).toContain("needs.changes.outputs.scope == 'site'")
+    expect(build).toContain('npx vitest run src')
+    expect(build).toContain('npm run test:blockhoops')
+    expect(build).toContain("needs.changes.outputs.blockhoops == 'true'")
+    expect(build).toContain("needs.changes.outputs.scope == 'full'")
+    expect(build).toContain('run: npm test')
+    expect(build.match(/run: npm run test:i18n-dist/g)).toHaveLength(1)
+  })
+
+  it('parallelizes complete browser coverage against one shared artifact', () => {
+    const browser = namedJob(workflow, 'browser')
+    expect(browser).toContain("needs.changes.outputs.motion == 'true'")
+    expect(browser).toContain('needs: [changes, build]')
+    expect(browser).toContain('fail-fast: false')
+    expect(browser).toContain('actions/download-artifact@v7')
+    expect(browser).toContain('name: dist')
+    expect(browser).toContain('cp dist/motion-prompt/components/catalog.json public/motion-prompt/components/catalog.json')
+    expect(browser).toContain('cp dist/motion-prompt/code/primitives--toolbar-dynamic.txt public/motion-prompt/code/primitives--toolbar-dynamic.txt')
+    expect(browser).not.toContain('npm run build')
+    for (const suite of ['baseline', 'reduced', 'copy', 'daily-cn', 'daily-en', 'daily-tw']) expect(browser).toContain(`suite: ${suite}`)
+    for (const locale of ['cn', 'en', 'zh-TW']) expect(browser).toContain(`locale: ${locale}`)
+    expect(browser).toContain('MOTION_DAILY_LOCALES: ${{ matrix.locale }}')
+    expect(browser).not.toContain('MOTION_DAILY_WIDTHS:')
+    expect(browser).not.toContain('MOTION_DAILY_MODES:')
+    expect(browser).toContain('name: browser-evidence-${{ matrix.suite }}')
   })
 
   it('keeps official Deploy host, user, path, and SSH secrets unchanged', () => {
