@@ -90,3 +90,11 @@ it('preserves real early native weekday input and DOM identity through native re
  expect(await days(f)).toEqual(expected);expect(await handle.evaluate(el=>el.isConnected)).toBe(true)
  await resumePastInitialization(f);expect(await days(f)).toEqual(expected)
 })
+it('measures actual relative clock rotation with atomic settled samples and natural minute advancement',async()=>{
+ const {assertRelativeClockShift}=await import('./animata-checks.mjs')
+ expect(()=>assertRelativeClockShift({actual:329.98,target:330,minuteTarget:180},{actual:240.49,target:240.5,minuteTarget:186})).not.toThrow()
+ expect(()=>assertRelativeClockShift({actual:179.5,target:539.5,minuteTarget:534},{actual:90,target:90,minuteTarget:180})).not.toThrow()
+ expect(()=>assertRelativeClockShift({actual:329.14,target:330,minuteTarget:180},{actual:240.5,target:240.5,minuteTarget:186})).toThrow(/baseline/i)
+ expect(()=>assertRelativeClockShift({actual:330,target:330,minuteTarget:180},{actual:242.5,target:242.5,minuteTarget:186})).toThrow(/90/)
+ expect(()=>assertRelativeClockShift({actual:330,target:330,minuteTarget:180},{actual:242.5,target:240.5,minuteTarget:186})).toThrow(/settle/i)
+})
