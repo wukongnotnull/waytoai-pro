@@ -1176,4 +1176,724 @@ smoothuiSamples.push(...[
     "export": "PixelFlowFieldDailyDemo"
   }
 ])
+smoothuiSamples.push({pack:'smoothui',slug:'ai-citation',id:'S030',export:'CitationNextDemo',component:'AICitation',path:'packages/smoothui/components/ai-citation/index.tsx',taxonomy:['overlays','panels'],triggers:['pointer'],name:{'zh-CN':'引用上标原点展开来源卡','zh-TW':'引用上標原點展開來源卡',en:'Citation-origin Source Peek'},meaning:{'zh-CN':'聚焦或悬停引用上标，从标记原点向上展开来源标题与摘录，Escape关闭。','zh-TW':'聚焦或懸停引用上標，從標記原點向上展開來源標題與摘錄，Escape關閉。',en:'Focus or hover a citation marker to grow its source excerpt upward from the marker; Escape closes it.'},use:{'zh-CN':'用于正文引用溯源；区别于通用菜单，保留指针跨越间隙的关闭宽限。','zh-TW':'用於正文引用溯源；區別於通用選單，保留指標跨越間隙的關閉寬限。',en:'Use for inline provenance peeks with a pointer-gap close grace period, rather than a command menu.'},parameters:{label:1,title:'Local source license',description:'Licensed source · MIT',url:'/motion-prompt/components/licenses/smoothui.txt'}})
+smoothuiSamples.push(...[
+  {
+    "pack": "smoothui",
+    "slug": "ai-sources",
+    "id": "S031",
+    "export": "NextAiSourcesDemo",
+    "component": "AISources",
+    "path": "packages/smoothui/components/ai-sources/index.tsx",
+    "taxonomy": [
+      "overlays",
+      "panels"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "来源图标堆栈展开证据列表",
+      "zh-TW": "來源圖示堆疊展開證據列表",
+      "en": "Source-stack Evidence Disclosure"
+    },
+    "meaning": {
+      "zh-CN": "重叠来源图标在聚焦时扇开，点击后共享图标移到各来源行。",
+      "zh-TW": "重疊來源圖示在聚焦時扇開，點擊後共享圖示移到各來源列。",
+      "en": "Focus fans overlapping source marks; opening moves each mark into its evidence row."
+    },
+    "use": {
+      "zh-CN": "区别于单引用卡，集中呈现多来源且共享图标保持身份。",
+      "zh-TW": "區別於單引用卡，集中呈現多來源且共享圖示保持身分。",
+      "en": "Unlike a single citation peek, this exposes several evidence rows with shared icon identity."
+    },
+    "parameters": {
+      "defaultOpen": false,
+      "label": "Evidence"
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "ai-conversation",
+    "id": "S032",
+    "export": "NextAiConversationDemo",
+    "component": "AIConversation",
+    "path": "packages/smoothui/components/ai-conversation/index.tsx",
+    "taxonomy": [
+      "layout",
+      "arrangement"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "尊重阅读位置的会话追随滚动",
+      "zh-TW": "尊重閱讀位置的會話追隨捲動",
+      "en": "Reader-aware Conversation Following"
+    },
+    "meaning": {
+      "zh-CN": "接近底部时跟随新增消息；向上阅读后停止跟随，按钮返回最新。",
+      "zh-TW": "接近底部時跟隨新增訊息；向上閱讀後停止跟隨，按鈕返回最新。",
+      "en": "Follow growing content only near the bottom; scrolling up exposes a jump-to-latest control."
+    },
+    "use": {
+      "zh-CN": "区别于普通滚动揭示，依据真实滚动距离决定是否追随内容。",
+      "zh-TW": "區別於普通捲動揭示，依據真實捲動距離決定是否追隨內容。",
+      "en": "Unlike scroll reveals, this preserves the reader position while messages grow."
+    },
+    "parameters": {}
+  },
+  {
+    "pack": "smoothui",
+    "slug": "ai-response",
+    "id": "S033",
+    "export": "NextAiResponseDemo",
+    "component": "AIResponse",
+    "path": "packages/smoothui/components/ai-response/index.tsx",
+    "taxonomy": [
+      "text",
+      "reading"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "到达词元增量揭示与引用解析",
+      "zh-TW": "到達詞元增量揭示與引用解析",
+      "en": "Arrival-driven Tokens and Citations"
+    },
+    "meaning": {
+      "zh-CN": "只对新增词元做淡入去模糊，保留已显示词，并将方括号来源变为引用标记。",
+      "zh-TW": "只對新增詞元做淡入去模糊，保留已顯示詞，並將方括號來源變為引用標記。",
+      "en": "Animate only newly supplied tokens, preserve painted words and parse bracketed citation markers."
+    },
+    "use": {
+      "zh-CN": "区别于固定打字机，显式追加文本驱动，无模型或网络流。",
+      "zh-TW": "區別於固定打字機，明確追加文字驅動，無模型或網路串流。",
+      "en": "Unlike a timer typewriter, explicit local text appends drive the reveal; no model or service."
+    },
+    "parameters": {
+      "isStreaming": false
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "ai-suggestions",
+    "id": "S034",
+    "export": "NextAiSuggestionsDemo",
+    "component": "AISuggestions",
+    "path": "packages/smoothui/components/ai-suggestions/index.tsx",
+    "taxonomy": [
+      "forms",
+      "selection"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "中心向外错峰的平权建议片",
+      "zh-TW": "中心向外錯峰的平權建議片",
+      "en": "Center-out Equal-weight Suggestions"
+    },
+    "meaning": {
+      "zh-CN": "建议按钮从中央向两侧错峰入场，选中后回调当前建议对象。",
+      "zh-TW": "建議按鈕從中央向兩側錯峰進場，選中後回呼目前建議物件。",
+      "en": "Suggestion buttons enter from the center outward and return the chosen suggestion object."
+    },
+    "use": {
+      "zh-CN": "区别于推荐卡片和可编辑chips，本项为中心对称入场的短提示按钮组。",
+      "zh-TW": "區別於推薦卡片和可編輯chips，本項為中心對稱進場的短提示按鈕組。",
+      "en": "Unlike recommendation cards or editable chips, these short prompts have center-symmetric entry."
+    },
+    "parameters": {
+      "label": "Continue with",
+      "suggestions": [
+        {
+          "id": "summarize",
+          "label": "Summarize"
+        },
+        {
+          "id": "compare",
+          "label": "Compare"
+        },
+        {
+          "id": "explain",
+          "label": "Explain"
+        }
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "file-tree",
+    "id": "S035",
+    "export": "NextFileTreeDemo",
+    "component": "FileTree",
+    "path": "packages/smoothui/components/file-tree/index.tsx",
+    "taxonomy": [
+      "navigation",
+      "menus"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "字母跳转与独立选择的文件树",
+      "zh-TW": "字母跳轉與獨立選取的檔案樹",
+      "en": "Typeahead and Selection File Tree"
+    },
+    "meaning": {
+      "zh-CN": "箭头键展开、收拢或移动焦点，字母跳转匹配文件；选择与焦点独立。",
+      "zh-TW": "方向鍵展開、收合或移動焦點，字母跳轉符合檔案；選取與焦點獨立。",
+      "en": "Arrow keys navigate and expand folders; typeahead and selection remain independent of focus."
+    },
+    "use": {
+      "zh-CN": "区别于M009折叠树，本项含可见节点索引、父节点回退和字母循环定位。",
+      "zh-TW": "區別於M009摺疊樹，本項含可見節點索引、父節點返回和字母循環定位。",
+      "en": "Unlike M009 disclosure folders, this adds visible-node navigation, parent fallback and cycling typeahead."
+    },
+    "parameters": {
+      "showLines": true,
+      "items": [
+        {
+          "id": "src",
+          "name": "Source",
+          "type": "folder",
+          "children": [
+            {
+              "id": "app",
+              "name": "App.tsx",
+              "type": "file"
+            },
+            {
+              "id": "style",
+              "name": "Styles.css",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "id": "license",
+          "name": "License.txt",
+          "type": "file"
+        }
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "exposure-slider",
+    "id": "S036",
+    "export": "NextExposureSliderDemo",
+    "component": "ExposureSlider",
+    "path": "packages/smoothui/components/exposure-slider/index.tsx",
+    "taxonomy": [
+      "forms",
+      "selection"
+    ],
+    "triggers": [
+      "pointer",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "双向曝光刻度尺与正负圆弧",
+      "zh-TW": "雙向曝光刻度尺與正負圓弧",
+      "en": "Exposure Ruler with Signed Arcs"
+    },
+    "meaning": {
+      "zh-CN": "拖动刻度尺吸附整数，中心刻度高亮，正负值分别绘制两侧圆弧。",
+      "zh-TW": "拖動刻度尺吸附整數，中央刻度高亮，正負值分別繪製兩側圓弧。",
+      "en": "Drag a snapping notch ruler; signed values paint separate positive and negative arcs."
+    },
+    "use": {
+      "zh-CN": "区别于D011文字拖改与普通slider，本项移动刻度并以相反方向圆弧编码正负。",
+      "zh-TW": "區別於D011文字拖改與普通slider，本項移動刻度並以相反方向圓弧編碼正負。",
+      "en": "Unlike D011 scrubbing, moving notches and opposing arcs encode signed exposure."
+    },
+    "parameters": {
+      "min": -10,
+      "max": 10,
+      "step": 1,
+      "defaultValue": 0,
+      "showIndicator": true
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "card-swipe-deck",
+    "id": "S037",
+    "export": "NextCardSwipeDeckDemo",
+    "component": "CardSwipeDeck",
+    "path": "packages/smoothui/components/card-swipe-deck/index.tsx",
+    "taxonomy": [
+      "forms",
+      "selection"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "方向印章与移除决策卡堆",
+      "zh-TW": "方向印章與移除決策卡堆",
+      "en": "Stamped Decision-removal Deck"
+    },
+    "meaning": {
+      "zh-CN": "拖动顶部卡片出现方向印章，越过阈值后抛出并移除；左右键也能决策。",
+      "zh-TW": "拖動頂部卡片出現方向印章，越過門檻後拋出並移除；左右鍵也能決策。",
+      "en": "Dragging reveals directional stamps; crossing the threshold throws and removes the card; arrows also decide."
+    },
+    "use": {
+      "zh-CN": "区别于循环照片栈，本项有方向决策、速度阈值及空栈终态。",
+      "zh-TW": "區別於循環照片堆疊，本項有方向決策、速度門檻及空堆疊終態。",
+      "en": "Unlike cycling photos, decisions remove items and end in an empty deck."
+    },
+    "parameters": {
+      "threshold": 70,
+      "stackOffset": 8,
+      "stackSize": 3,
+      "labels": {
+        "left": "Skip",
+        "right": "Keep"
+      }
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "app-download-stack",
+    "id": "S038",
+    "export": "NextAppDownloadStackDemo",
+    "component": "AppDownloadStack",
+    "path": "packages/smoothui/components/app-download-stack/index.tsx",
+    "taxonomy": [
+      "forms",
+      "submission"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "应用图标堆叠到批量选择收据",
+      "zh-TW": "應用圖示堆疊到批次選取收據",
+      "en": "App-stack Batch Selection Receipt"
+    },
+    "meaning": {
+      "zh-CN": "悬浮图标堆展开为勾选网格，再聚拢演示处理状态与完成收据。",
+      "zh-TW": "懸浮圖示堆疊展開為勾選網格，再聚攏示範處理狀態與完成收據。",
+      "en": "Floating app marks expand into a selection grid, then gather into a simulated processing receipt."
+    },
+    "use": {
+      "zh-CN": "本地演示，不下载或安装软件；区别于单保存按钮的多对象选择与共享布局。",
+      "zh-TW": "本機示範，不下載或安裝軟體；區別於單一儲存按鈕的多物件選取與共享版面。",
+      "en": "Local simulation installs nothing; multiple selections and shared icon layout differ from a save button."
+    },
+    "parameters": {
+      "title": "Local starter tools"
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "interactive-image-selector",
+    "id": "S039",
+    "export": "NextInteractiveImageSelectorDemo",
+    "component": "InteractiveImageSelector",
+    "path": "packages/smoothui/components/interactive-image-selector/index.tsx",
+    "taxonomy": [
+      "media",
+      "images"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "图片批选共享删除与复原",
+      "zh-TW": "圖片批選分享刪除與還原",
+      "en": "Gallery Batch Selection and Restore"
+    },
+    "meaning": {
+      "zh-CN": "切换批选后选择图片，分享回调或本地删除；复原恢复原始图库。",
+      "zh-TW": "切換批選後選取圖片，分享回呼或本機刪除；還原恢復原始圖庫。",
+      "en": "Enter selection mode, share the chosen IDs or remove them locally, then restore the original gallery."
+    },
+    "use": {
+      "zh-CN": "区别于单照片导航，具有可撤回批量删除及选择计数；分享仅回调，无外部服务。",
+      "zh-TW": "區別於單一照片導覽，具有可還原批次刪除及選取計數；分享僅回呼。",
+      "en": "Unlike single-photo navigation, this exposes reversible batch deletion; sharing is a local callback."
+    },
+    "parameters": {
+      "selectable": false
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "code-block",
+    "id": "S040",
+    "export": "NextCodeBlockDemo",
+    "component": "CodeBlock",
+    "path": "packages/smoothui/components/code-block/index.tsx",
+    "taxonomy": [
+      "text",
+      "reading"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "本地词法着色与逐字源码窗",
+      "zh-TW": "本機詞法著色與逐字原始碼窗",
+      "en": "Local-tokenized Typing Code Window"
+    },
+    "meaning": {
+      "zh-CN": "本地解析源码词法与行号，支持高亮指定行和逐字揭示，保留可选择文本。",
+      "zh-TW": "本機解析原始碼詞法與行號，支援標示指定列和逐字揭示，保留可選取文字。",
+      "en": "Local lexical tokens, line numbers, marked lines and typing reveal retain selectable source text."
+    },
+    "use": {
+      "zh-CN": "区别于artifact双页工作区，本项负责源码排版与词法；沙箱内使用手选文本回退。",
+      "zh-TW": "區別於artifact雙頁工作區，本項負責原始碼排版與詞法；沙箱使用手選文字回退。",
+      "en": "Unlike the artifact workspace, this focuses on lexical code presentation; sandbox text remains manually selectable."
+    },
+    "parameters": {
+      "code": "const total = 2 + 3;\nconsole.log(total);",
+      "filename": "sample.ts",
+      "language": "ts",
+      "showLineNumbers": true,
+      "highlightLines": [
+        1
+      ],
+      "maxHeight": 110,
+      "typingSpeed": 120,
+      "copyable": false
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "holographic-foil",
+    "id": "S041",
+    "export": "NextHolographicFoilDemo",
+    "component": "HolographicFoil",
+    "path": "packages/smoothui/components/holographic-foil/index.tsx",
+    "taxonomy": [
+      "media",
+      "images"
+    ],
+    "triggers": [
+      "pointer",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "随指针折射的多层全息箔",
+      "zh-TW": "隨指標折射的多層全息箔",
+      "en": "Pointer-refracted Holographic Foil"
+    },
+    "meaning": {
+      "zh-CN": "指针移动联动箔纹色相、光斑与轻微透视，静态模式保留材质叠层。",
+      "zh-TW": "指標移動連動箔紋色相、光斑與輕微透視，靜態模式保留材質疊層。",
+      "en": "Pointer motion couples foil hue, glare and subtle perspective; static mode preserves the printed layers."
+    },
+    "use": {
+      "zh-CN": "区别于金属按钮和浮雕，本项以多层混合材质与指针色偏呈现印刷箔，不请求传感器。",
+      "zh-TW": "區別於金屬按鈕和浮雕，本項以多層混合材質與指標色偏呈現印刷箔，不要求感測器。",
+      "en": "Unlike metal buttons or relief lighting, layered foil shifts hue; device orientation stays disabled."
+    },
+    "parameters": {
+      "pattern": "prism",
+      "intensity": 0.75,
+      "glare": 0.6,
+      "tilt": true,
+      "useDeviceOrientation": false
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "dither-image",
+    "id": "S042",
+    "export": "NextDitherImageDemo",
+    "component": "DitherImage",
+    "path": "packages/smoothui/components/dither-image/index.tsx",
+    "taxonomy": [
+      "media",
+      "images"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "真实图像误差扩散与有序抖动",
+      "zh-TW": "真實影像誤差擴散與有序抖動",
+      "en": "Image Error-diffusion Dithering"
+    },
+    "meaning": {
+      "zh-CN": "将真实本地图片量化为多色阶网点，可切换有序与误差扩散核。",
+      "zh-TW": "將真實本機圖片量化為多色階網點，可切換有序與誤差擴散核心。",
+      "en": "Quantize a local image into tone ramps with ordered or error-diffusion kernels."
+    },
+    "use": {
+      "zh-CN": "区别于S006图表和S024字符画，本项量化图像像素，Canvas不可用时显示原图。",
+      "zh-TW": "區別於S006圖表和S024字元畫，本項量化影像像素，Canvas不可用時顯示原圖。",
+      "en": "Unlike S006 charts or S024 text art, this quantizes image pixels and falls back to the source image."
+    },
+    "parameters": {
+      "alt": "Local gradient artwork",
+      "width": 240,
+      "height": 100,
+      "levels": 3,
+      "pixelSize": 3,
+      "progressive": false,
+      "palette": [
+        "#171717",
+        "#9b6b4c",
+        "#faf9f6"
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "magnetic-field",
+    "id": "S043",
+    "export": "NextMagneticFieldDemo",
+    "component": "MagneticField",
+    "path": "packages/smoothui/components/magnetic-field/index.tsx",
+    "taxonomy": [
+      "graphics",
+      "cursors"
+    ],
+    "triggers": [
+      "pointer",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "多对象吸引排斥与轨道力场",
+      "zh-TW": "多物件吸引排斥與軌道力場",
+      "en": "Multi-object Magnetic Force Field"
+    },
+    "meaning": {
+      "zh-CN": "同一指针力场驱动多个对象，各对象按距离计算衰减、吸引、排斥或切向轨道。",
+      "zh-TW": "同一指標力場驅動多個物件，各物件依距離計算衰減、吸引、排斥或切向軌道。",
+      "en": "A shared pointer field drives independent distance falloff with attraction, repulsion or tangential orbit."
+    },
+    "use": {
+      "zh-CN": "区别于V001单按钮磁吸与N010鸟群，相互独立对象受同一指针力场，无邻居对齐。",
+      "zh-TW": "區別於V001單按鈕磁吸與N010鳥群，各物件受同一指標力場，無鄰居對齊。",
+      "en": "Unlike a magnetic button or boids, independent objects share pointer forces without neighbor alignment."
+    },
+    "parameters": {
+      "radius": 180,
+      "strength": 0.8,
+      "rotate": true
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "cursor-image-trail",
+    "id": "S044",
+    "export": "NextCursorImageTrailDemo",
+    "component": "CursorImageTrail",
+    "path": "packages/smoothui/components/cursor-image-trail/index.tsx",
+    "taxonomy": [
+      "graphics",
+      "cursors"
+    ],
+    "triggers": [
+      "pointer",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "速度伸缩与定长对象池图片尾迹",
+      "zh-TW": "速度伸縮與定長物件池圖片尾跡",
+      "en": "Velocity-scaled Image Pool Trail"
+    },
+    "meaning": {
+      "zh-CN": "指针移动超过距离阈值才产生下一张图片，速度决定缩放与寿命，使用固定对象池。",
+      "zh-TW": "指標移動超過距離門檻才產生下一張圖片，速度決定縮放與壽命，使用固定物件池。",
+      "en": "A fixed pool spawns images after distance thresholds, with velocity affecting scale and lifetime."
+    },
+    "use": {
+      "zh-CN": "区别于持续发射粒子，尾迹由本地图像序列构成；触屏与减少动态显示静态缩略图。",
+      "zh-TW": "區別於持續發射粒子，尾跡由本機影像序列構成；觸控與減少動態顯示靜態縮圖。",
+      "en": "Unlike particle emitters, this cycles local image marks; touch and reduced motion retain still thumbnails."
+    },
+    "parameters": {
+      "distance": 18,
+      "imageSize": 44,
+      "lifetime": 900,
+      "poolSize": 6,
+      "rotate": 8
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "drawing-cursor",
+    "id": "S045",
+    "export": "NextDrawingCursorDemo",
+    "component": "DrawingCursor",
+    "path": "packages/smoothui/components/drawing-cursor/index.tsx",
+    "taxonomy": [
+      "graphics",
+      "cursors"
+    ],
+    "triggers": [
+      "pointer",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "速度变宽与渐隐的曲线笔迹",
+      "zh-TW": "速度變寬與漸隱的曲線筆跡",
+      "en": "Velocity-tapered Fading Cursor Ink"
+    },
+    "meaning": {
+      "zh-CN": "合并指针采样为二次曲线，移动速度调节笔宽，笔迹按寿命消散并可清空。",
+      "zh-TW": "合併指標採樣為二次曲線，移動速度調節筆寬，筆跡依壽命消散並可清空。",
+      "en": "Coalesced pointer samples form quadratic ink strokes with speed-based taper, decay and clear control."
+    },
+    "use": {
+      "zh-CN": "区别于S019像素画笔，本项为临时曲线指针装饰；触屏和无Canvas保留静态笔迹示意。",
+      "zh-TW": "區別於S019像素畫筆，本項為暫時曲線指標裝飾；觸控和無Canvas保留靜態筆跡示意。",
+      "en": "Unlike S019 pixel editing, this is ephemeral vector-like cursor ink with a static fallback."
+    },
+    "parameters": {
+      "color": "#9b6b4c",
+      "lineWidth": 5,
+      "decay": 1500,
+      "clearOnLeave": false,
+      "smoothing": 0.65,
+      "taper": true
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "orbital-image-wheel",
+    "id": "S046",
+    "export": "NextOrbitalImageWheelDemo",
+    "component": "OrbitalImageWheel",
+    "path": "packages/smoothui/components/orbital-image-wheel/index.tsx",
+    "taxonomy": [
+      "media",
+      "images"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "可吸附与惯性拖动的图片圆轨",
+      "zh-TW": "可吸附與慣性拖動的圖片圓軌",
+      "en": "Snapping Inertial Image Orbit"
+    },
+    "meaning": {
+      "zh-CN": "拖动圆轨带动所有图片旋转，松开后惯性衰减并吸附；箭头和点按同样选图。",
+      "zh-TW": "拖動圓軌帶動所有圖片旋轉，放開後慣性衰減並吸附；方向鍵與點按同樣選圖。",
+      "en": "Drag a circular photo orbit with momentum and snap; arrow keys and direct selection also rotate it."
+    },
+    "use": {
+      "zh-CN": "区别于平面carousel和phototab，图片沿圆周定位并以最靠近顶部的对象为当前项。",
+      "zh-TW": "區別於平面carousel和phototab，圖片沿圓周定位並以最靠近頂部的物件為目前項。",
+      "en": "Unlike planar carousels or phototab, circular geometry selects the mark nearest the top."
+    },
+    "parameters": {
+      "radius": 32,
+      "snap": true,
+      "autoRotate": false,
+      "faceOutward": false
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "photo-stack",
+    "id": "S047",
+    "export": "NextPhotoStackDemo",
+    "component": "PhotoStack",
+    "path": "packages/smoothui/components/photo-stack/index.tsx",
+    "taxonomy": [
+      "media",
+      "images"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "拖动后循环到底部的照片堆",
+      "zh-TW": "拖動後循環到底部的照片堆",
+      "en": "Drag-to-back Cycling Photo Stack"
+    },
+    "meaning": {
+      "zh-CN": "点按或拖动前景照片，将它送至堆底；后方照片按独立位移和缩放补位。",
+      "zh-TW": "點按或拖動前景照片，將它送至堆底；後方照片依獨立位移和縮放補位。",
+      "en": "Tap or drag the front photo to the back while offset and scaled rear photos move forward."
+    },
+    "use": {
+      "zh-CN": "区别于决策移除卡与景深归档，本项循环保留全部照片并有键盘下一张。",
+      "zh-TW": "區別於決策移除卡與景深歸檔，本項循環保留全部照片並有鍵盤下一張。",
+      "en": "Unlike removal decisions or archive depth, this cycles all photos without discarding them."
+    },
+    "parameters": {}
+  },
+  {
+    "pack": "smoothui",
+    "slug": "svg-clip-mask",
+    "id": "S048",
+    "export": "NextSvgClipMaskDemo",
+    "component": "SvgClipMask",
+    "path": "packages/smoothui/components/svg-clip-mask/index.tsx",
+    "taxonomy": [
+      "media",
+      "transitions"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "匹配路径插值的图像裁切遮罩",
+      "zh-TW": "符合路徑插值的影像裁切遮罩",
+      "en": "Matching-path Image Clip Morph"
+    },
+    "meaning": {
+      "zh-CN": "使用objectBoundingBox SVG路径裁切图像，匹配命令结构时在形状间平滑插值。",
+      "zh-TW": "使用objectBoundingBox SVG路徑裁切影像，符合命令結構時在形狀間平滑插值。",
+      "en": "Clip imagery with objectBoundingBox SVG paths whose matching commands interpolate between shapes."
+    },
+    "use": {
+      "zh-CN": "区别于整页揭示，遮罩绑定单个图像；本地按钮切换路径，减少动态直接呈现所选形状。",
+      "zh-TW": "區別於整頁揭示，遮罩綁定單一影像；本機按鈕切換路徑，減少動態直接呈現所選形狀。",
+      "en": "Unlike page reveals, a single image has a state-selected clip path; reduced motion settles immediately."
+    },
+    "parameters": {
+      "shape": "custom",
+      "animate": "none"
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "ai-prompt-input",
+    "id": "S049",
+    "export": "NextAiPromptInputDemo",
+    "component": "AIPromptInput",
+    "path": "packages/smoothui/components/ai-prompt-input/index.tsx",
+    "taxonomy": [
+      "forms",
+      "submission"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "附件与发送停止态的伸缩输入器",
+      "zh-TW": "附件與傳送停止態的伸縮輸入器",
+      "en": "Attachment-aware Send-stop Composer"
+    },
+    "meaning": {
+      "zh-CN": "文本域随内容伸缩，附件以对象身份进出，发送按钮变为停止并保留当前草稿状态。",
+      "zh-TW": "文字區隨內容伸縮，附件依物件身分進出，傳送按鈕變為停止並保留目前草稿狀態。",
+      "en": "The composer grows with text, keeps attachment identity and morphs send into stop during a local run."
+    },
+    "use": {
+      "zh-CN": "区别于query单行与email编辑器，提供附件移除、Shift Enter换行和本地发送停止回调，无模型上传。",
+      "zh-TW": "區別於query單列與email編輯器，提供附件移除、Shift Enter換列和本機傳送停止回呼，無模型上傳。",
+      "en": "Unlike a query field or email editor, this has attachment removal, multiline input and local send-stop callbacks."
+    },
+    "parameters": {
+      "aria-label": "Local prompt",
+      "maxLength": 160,
+      "placeholder": "Write a local prompt"
+    }
+  }
+])
 export const smoothuiSettings=Object.fromEntries(smoothuiSamples.map(e=>[e.slug,e.parameters]))

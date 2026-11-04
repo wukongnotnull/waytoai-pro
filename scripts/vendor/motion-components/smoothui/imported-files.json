@@ -232,6 +232,153 @@
       "originalSha256": "80cf6497be7e0ff87a2dba7a3635d69f2cfcb4b75e57e65898d7d5281e46f07c",
       "sha256": "da84982ada77743ddb0d37fbf21b088dbb03d7032f4aa931e5abe8d6aa8bcbfb",
       "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+    },
+    {
+      "source": "packages/smoothui/components/ai-citation/index.tsx",
+      "target": "packages/smoothui/components/ai-citation/index.tsx",
+      "originalSha256": "7348feee93c965af3eb94595c4dc25c7aae9c9d697a99f8f2abd1a36dc2b0a72",
+      "sha256": "d719f62d8e47ed9681faae229a965bc72f8d7e0de030263ad29252ef8856c94f",
+      "adaptation": "module alias only; Resolve original monorepo alias into pinned local dependency closure.; Actual frozen reduce preflight left the new citation card at zero opacity; reuse existing reactive native MQL and static Presence while preserving normal spring and component state."
+    },
+    {
+      "source": "packages/smoothui/components/ai-sources/index.tsx",
+      "target": "packages/smoothui/components/ai-sources/index.tsx",
+      "originalSha256": "dbb18e3e3aa059c5fdffadc165d79ce54f6949f13edefadb952dad7322cd5942",
+      "sha256": "3bb508e5e29c34102d509ef2dc8c6aede5f9001375bcc175cac6dc8f7d1e4dc3",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+    },
+    {
+      "source": "packages/smoothui/components/ai-conversation/index.tsx",
+      "target": "packages/smoothui/components/ai-conversation/index.tsx",
+      "originalSha256": "4894ce1753464dc1de3a7213d93060db50adc25271c346d03749afbda695701a",
+      "sha256": "6283bd6e746cb24489b5a71956a54eaa7ad56a8d3c423c1c04d534499409317c",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+    },
+    {
+      "source": "packages/smoothui/components/ai-response/index.tsx",
+      "target": "packages/smoothui/components/ai-response/index.tsx",
+      "originalSha256": "e12648c1e87c1c5ad3d4863ed39b4c84f2c829513c23c10bc607de9cb77a11f8",
+      "sha256": "be5a5ac783353840bdeafa9770c32e5a441b8c63c059a8c853fcbf292a7c667f",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+    },
+    {
+      "source": "packages/smoothui/components/ai-suggestions/index.tsx",
+      "target": "packages/smoothui/components/ai-suggestions/index.tsx",
+      "originalSha256": "bd7c715b0ddceed10554533cbb0c7d10f453fbeaa3ce8c4cf8ff8c491ad61a90",
+      "sha256": "319ad458d0e0328cd7f3dd144a934235d8cfcb9d3ea545817384137ead4c0b0b",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+    },
+    {
+      "source": "packages/smoothui/components/file-tree/index.tsx",
+      "target": "packages/smoothui/components/file-tree/index.tsx",
+      "originalSha256": "654a94ffe5a9f65396dc8e400297f9e6a72b38f454d8975e582a85856853e9c5",
+      "sha256": "5fea8d9521fdac50af2045416ef14f3039c65ef1759959f556074a7ec103d9d3",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state.; Native reduced layout must not wait for a frozen height driver.; Use current expansion state as native height under reduction, retaining ordinary motion height and keyboard state."
+    },
+    {
+      "source": "packages/smoothui/components/exposure-slider/index.tsx",
+      "target": "packages/smoothui/components/exposure-slider/index.tsx",
+      "originalSha256": "c0242edca130e100ccfd5944f093269a30298a3ccf510e4bf238ff9ac22efc12",
+      "sha256": "30628a9b440ff2c21ad9c0715cbcb45c10c5e2ddf8a8e238b38c867fec83e030",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state.; Retain unconditional React hook order while switching between raw reduced-motion values and normal spring; necessary for actual in-flight native preference changes."
+    },
+    {
+      "source": "packages/smoothui/components/card-swipe-deck/index.tsx",
+      "target": "packages/smoothui/components/card-swipe-deck/index.tsx",
+      "originalSha256": "c1b572878e45ce19297dce69b11570b1e7e4a83b4d0d4825da92210b69f002fd",
+      "sha256": "af5ae26004848a12d8261c4f1b6cbf4938658ac6a8b87b057ee21afad170a208",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state.; Finish an already committed removal when native reduction interrupts the exit, preserving the original onSwipe and onEmpty callback counts."
+    },
+    {
+      "source": "packages/smoothui/components/app-download-stack/index.tsx",
+      "target": "packages/smoothui/components/app-download-stack/index.tsx",
+      "originalSha256": "a007b0c630b82a1fa11541aeac452b9a23a88819f67d3008f82dd5ca11b19a73",
+      "sha256": "f6edcef971412689573722ae96386ff7e3cacd83d77f3a98a02dd5ce4060817b",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state.; Complete the same local simulated state callback under native reduction rather than waiting on frozen virtual timers.; Local callback timer uses native preference changes; no network or install action is added.; Actual initial/mid native reduction must not retain frozen Presence entry or exit layers; component-owned selection and request state remain mounted; normal transitions stay unchanged.; Actual initial/mid native reduction must not retain frozen Presence entry or exit layers; component-owned selection and request state remain mounted; normal transitions stay unchanged.; Actual initial/mid native reduction must not retain frozen Presence entry or exit layers; component-owned selection and request state remain mounted; normal transitions stay unchanged.; Actual initial/mid native reduction must not retain frozen Presence entry or exit layers; component-owned selection and request state remain mounted; normal transitions stay unchanged."
+    },
+    {
+      "source": "packages/smoothui/components/interactive-image-selector/index.tsx",
+      "target": "packages/smoothui/components/interactive-image-selector/index.tsx",
+      "originalSha256": "8f9d8422fcf0a66f81de90612e1e08f769f402545538aee0f961b0c5a5bc7d56",
+      "sha256": "63880a1f2768168e98835dd44142b9c94c3eca37b490fafca80c92e6d4b29721",
+      "adaptation": "module alias only; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state.; Keep actual image selection operable with keyboard and expose selected state; pointer and batch-delete algorithms unchanged.; Name the icon-only local batch action for keyboard and screen reader users.; Name the icon-only local batch action for keyboard and screen reader users.; Complete the same local simulated state callback under native reduction rather than waiting on frozen virtual timers.; Local callback timer uses native preference changes; no network or install action is added.; Actual initial/mid native reduction must not retain frozen Presence entry or exit layers; component-owned selection and request state remain mounted; normal transitions stay unchanged.; Actual initial/mid native reduction must not retain frozen Presence entry or exit layers; component-owned selection and request state remain mounted; normal transitions stay unchanged.; Actual initial/mid native reduction must not retain frozen Presence entry or exit layers; component-owned selection and request state remain mounted; normal transitions stay unchanged.; Actual initial/mid native reduction must not retain frozen Presence entry or exit layers; component-owned selection and request state remain mounted; normal transitions stay unchanged."
+    },
+    {
+      "source": "packages/smoothui/components/code-block/index.tsx",
+      "target": "packages/smoothui/components/code-block/index.tsx",
+      "originalSha256": "b338a2f4e6dae3ecbca42f6972ae2d258a8875f5ae434228847e122b3ffe1e89",
+      "sha256": "bc3057c6e1db827e5a5d8ae0043f021b0348a90326a70651e09fd04f0f8f8136",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+    },
+    {
+      "source": "packages/smoothui/components/holographic-foil/index.tsx",
+      "target": "packages/smoothui/components/holographic-foil/index.tsx",
+      "originalSha256": "1aa91bb62ca34d76725489a2f9d4c7dae7fe234307f2ba05731057b71e9c9eb8",
+      "sha256": "e7036c9f88697edfd5d51600f5a0ca62aba039029ec3fe0addfcf8e8ba5c9ed0",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+    },
+    {
+      "source": "packages/smoothui/components/dither-image/index.tsx",
+      "target": "packages/smoothui/components/dither-image/index.tsx",
+      "originalSha256": "26e97ac4aaf6eba472ff33255b5fba0d3f02711855377b55e20a8c0b4d1588ee",
+      "sha256": "0b2ac5fe681060da5c7204a877d73552299fb38c4c497cf3c7196d7de00b552b",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+    },
+    {
+      "source": "packages/smoothui/components/magnetic-field/index.tsx",
+      "target": "packages/smoothui/components/magnetic-field/index.tsx",
+      "originalSha256": "b08411469617fa17294f673fbaf97762b5dfd2556f525b17a54f69a23cd54054",
+      "sha256": "623b3edb11b710e13c3d7cf94b344b93658d172afef4b70073e21cb7e531891b",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+    },
+    {
+      "source": "packages/smoothui/components/cursor-image-trail/index.tsx",
+      "target": "packages/smoothui/components/cursor-image-trail/index.tsx",
+      "originalSha256": "cdfd95d3ee0988dfd8d844140ae6fdfddf6f6bcb634976ec812d5cc09f6d7006",
+      "sha256": "4e539b49939a16711c2bd8ab013a2227d8e235c9c8e068bee797166a04b382bf",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+    },
+    {
+      "source": "packages/smoothui/components/drawing-cursor/index.tsx",
+      "target": "packages/smoothui/components/drawing-cursor/index.tsx",
+      "originalSha256": "b44b20fd8df1b6e0b58cdca1d8c09c2508bad2ed3af05f8fad7ad87a37b2c256",
+      "sha256": "4c878a49939622a22d9fcfd0f22e2459358664869c03fe94b1c647c65429d412",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+    },
+    {
+      "source": "packages/smoothui/components/orbital-image-wheel/index.tsx",
+      "target": "packages/smoothui/components/orbital-image-wheel/index.tsx",
+      "originalSha256": "36660e72e1acc081671595ac6940cc0f0b003a67d9968c7ff8e5aa6829478be4",
+      "sha256": "8011b9c6219655396ecc4de833b041f65017e19f0930996e758c951d11f231a6",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state.; Remember imperative target for real in-flight native reduced-motion completion.; Keep the selected item target when frame scheduling is frozen mid-step.; Actual 60ms-then-freeze orbit regression must reach its selected geometry without another action."
+    },
+    {
+      "source": "packages/smoothui/components/photo-stack/index.tsx",
+      "target": "packages/smoothui/components/photo-stack/index.tsx",
+      "originalSha256": "be56b0e98b1dbc07be5a30c4f10c339b0d13a39473ee245f96a66d54126a0462",
+      "sha256": "dfa74cb1c534813067e580f21aa53c6f0a8c840c1ed3bd4b34ad41883a1c50ee",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+    },
+    {
+      "source": "packages/smoothui/components/svg-clip-mask/index.tsx",
+      "target": "packages/smoothui/components/svg-clip-mask/index.tsx",
+      "originalSha256": "3e273e87afefe6a3bc8cb3aa1fc2007da52a3e118ea365af8e48929ebe8d45a9",
+      "sha256": "ff54aa6e43fbb20d49c7fe79317551a2e19474bee83eaa9e20f95a356339f79d",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state.; Replace only the frozen SVG path driver with its native selected endpoint after real MQL change; preserve matching-command Motion interpolation in normal mode."
+    },
+    {
+      "source": "packages/smoothui/components/ai-prompt-input/index.tsx",
+      "target": "packages/smoothui/components/ai-prompt-input/index.tsx",
+      "originalSha256": "a6ff8e448a8dba870cb1c395746caa0070958b533a3e73cb19d8a3aa6ccf6b0b",
+      "sha256": "aab04af1c7b07192a28d315be4a4361e9a34095dde6b03fa7a69fbf4d035d993",
+      "adaptation": "module alias only; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Map reviewed monorepo module import into pinned local source closure; preserve algorithm.; Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state.; Real iframe keydown with active IME composition must confirm the current Chinese input rather than submitting the draft; ordinary Enter/Shift Enter behavior is preserved."
+    },
+    {
+      "source": "packages/smoothui/components/ai-core/index.tsx",
+      "target": "packages/smoothui/components/ai-core/index.tsx",
+      "originalSha256": "28b7020d185b0b013aff8e1e3075c282bc80550615ac1d757e054a978dcd7416",
+      "sha256": "28b7020d185b0b013aff8e1e3075c282bc80550615ac1d757e054a978dcd7416",
+      "adaptation": "module alias only"
     }
   ]
 }

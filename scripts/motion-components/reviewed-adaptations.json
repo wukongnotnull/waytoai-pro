@@ -2187,5 +2187,541 @@
     "new": "createPortal(dialogContent, document.querySelector('[data-smoothui=\"country-picker\"]') || document.body)",
     "expectedCount": 1,
     "why": "Keep the actual dialog in the stable themed demo host so selected text and surface retain the same palette; standalone consumers without that host retain the upstream body fallback. No state, focus, animation or global CSS change."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-citation/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve original monorepo alias into pinned local dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-citation/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Actual frozen reduce preflight left the new citation card at zero opacity; reuse existing reactive native MQL and static Presence while preserving normal spring and component state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-sources/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-conversation/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-conversation/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-response/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-suggestions/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-suggestions/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/file-tree/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/exposure-slider/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/card-swipe-deck/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/app-download-stack/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/code-block/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/code-block/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/holographic-foil/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/dither-image/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/magnetic-field/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/cursor-image-trail/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/drawing-cursor/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/orbital-image-wheel/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/photo-stack/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/svg-clip-mask/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-prompt-input/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-prompt-input/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button",
+    "expectedCount": 1,
+    "why": "Map reviewed monorepo module import into pinned local source closure; preserve algorithm."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-sources/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { AnimatePresence, motion } from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-conversation/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { AnimatePresence, motion } from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-response/index.tsx",
+    "old": "import { motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-suggestions/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { AnimatePresence, motion } from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/file-tree/index.tsx",
+    "old": "import { motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/exposure-slider/index.tsx",
+    "old": "import {\n  type MotionValue,\n  motion,\n  useMotionValue,\n  useReducedMotion,\n  useSpring,\n  useTransform,\n} from \"motion/react\";",
+    "new": "import {\n  type MotionValue,\n  motion,\n  useMotionValue,\n  \n  useSpring,\n  useTransform,\n} from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/card-swipe-deck/index.tsx",
+    "old": "import {\n  animate,\n  motion,\n  type PanInfo,\n  useMotionValue,\n  useReducedMotion,\n  useTransform,\n} from \"motion/react\";",
+    "new": "import {\n  animate,\n  motion,\n  type PanInfo,\n  useMotionValue,\n  \n  useTransform,\n} from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/app-download-stack/index.tsx",
+    "old": "import {\n  AnimatePresence,\n  motion,\n  useAnimation,\n  useReducedMotion,\n} from \"motion/react\";",
+    "new": "import {\n  AnimatePresence,\n  motion,\n  useAnimation,\n  \n} from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/interactive-image-selector/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { AnimatePresence, motion } from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/code-block/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { AnimatePresence, motion } from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/holographic-foil/index.tsx",
+    "old": "import {\n  motion,\n  useMotionTemplate,\n  useMotionValue,\n  useReducedMotion,\n  useSpring,\n  useTransform,\n} from \"motion/react\";",
+    "new": "import {\n  motion,\n  useMotionTemplate,\n  useMotionValue,\n  \n  useSpring,\n  useTransform,\n} from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/dither-image/index.tsx",
+    "old": "import { motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/magnetic-field/index.tsx",
+    "old": "import {\n  type MotionValue,\n  motion,\n  motionValue,\n  useReducedMotion,\n} from \"motion/react\";",
+    "new": "import {\n  type MotionValue,\n  motion,\n  motionValue,\n  \n} from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/cursor-image-trail/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/drawing-cursor/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/orbital-image-wheel/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/photo-stack/index.tsx",
+    "old": "import { motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/svg-clip-mask/index.tsx",
+    "old": "import {\n  motion,\n  useMotionValueEvent,\n  useReducedMotion,\n  useScroll,\n} from \"motion/react\";",
+    "new": "import {\n  motion,\n  useMotionValueEvent,\n  \n  useScroll,\n} from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-prompt-input/index.tsx",
+    "old": "import {\n  AnimatePresence,\n  type MotionStyle,\n  motion,\n  type Transition,\n  useReducedMotion,\n} from \"motion/react\";",
+    "new": "import {\n  AnimatePresence,\n  type MotionStyle,\n  motion,\n  type Transition,\n  \n} from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Reuse existing real native reduced-motion subscription so in-flight effects observe preference changes without losing interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/interactive-image-selector/index.tsx",
+    "old": "onClick={() => handleImageClick(img.id)}",
+    "new": "role={isSelecting ? \"checkbox\" : undefined}\n              aria-label={isSelecting ? `Select gallery item ${img.id}` : undefined}\n              aria-checked={isSelecting ? selected.includes(img.id) : undefined}\n              tabIndex={isSelecting ? 0 : undefined}\n              onKeyDown={event => { if(isSelecting && (event.key === \"Enter\" || event.key === \" \")){event.preventDefault();handleImageClick(img.id);} }}\n              onClick={() => handleImageClick(img.id)}",
+    "expectedCount": 1,
+    "why": "Keep actual image selection operable with keyboard and expose selected state; pointer and batch-delete algorithms unchanged."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/interactive-image-selector/index.tsx",
+    "old": "className=\"cursor-pointer text-brand\"\n              onClick={handleShare}",
+    "new": "aria-label=\"Share selected images\"\n                className=\"cursor-pointer text-brand\"\n              onClick={handleShare}",
+    "expectedCount": 1,
+    "why": "Name the icon-only local batch action for keyboard and screen reader users."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/interactive-image-selector/index.tsx",
+    "old": "disabled={selected.length === 0}\n              onClick={handleDelete}",
+    "new": "aria-label=\"Delete selected images\"\n                disabled={selected.length === 0}\n              onClick={handleDelete}",
+    "expectedCount": 1,
+    "why": "Name the icon-only local batch action for keyboard and screen reader users."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/orbital-image-wheel/index.tsx",
+    "old": "  const velocityRef = useRef(0);",
+    "new": "  const velocityRef = useRef(0);\n  const pendingTargetRef = useRef<number | null>(null);",
+    "expectedCount": 1,
+    "why": "Remember imperative target for real in-flight native reduced-motion completion."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/orbital-image-wheel/index.tsx",
+    "old": "      cancelActiveFrame();\n      if (shouldReduceMotion) {",
+    "new": "      cancelActiveFrame();\n      pendingTargetRef.current = target;\n      if (shouldReduceMotion) {",
+    "expectedCount": 1,
+    "why": "Keep the selected item target when frame scheduling is frozen mid-step."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/orbital-image-wheel/index.tsx",
+    "old": "  useEffect(() => cancelActiveFrame, [cancelActiveFrame]);",
+    "new": "  useEffect(() => cancelActiveFrame, [cancelActiveFrame]);\n  useEffect(() => {if(shouldReduceMotion){cancelActiveFrame();velocityRef.current=0;if(pendingTargetRef.current!==null){rotationRef.current=normalizeAngle(pendingTargetRef.current);commitRotation(rotationRef.current);}}},[shouldReduceMotion,cancelActiveFrame,commitRotation]);",
+    "expectedCount": 1,
+    "why": "Actual 60ms-then-freeze orbit regression must reach its selected geometry without another action."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/file-tree/index.tsx",
+    "old": "animate={{ height }}",
+    "new": "animate={shouldReduceMotion ? undefined : { height }}",
+    "expectedCount": 1,
+    "why": "Native reduced layout must not wait for a frozen height driver."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/file-tree/index.tsx",
+    "old": "style={{ overflow: \"hidden\" }}",
+    "new": "style={{ overflow: \"hidden\", height: shouldReduceMotion ? (isOpen ? \"auto\" : 0) : undefined }}",
+    "expectedCount": 1,
+    "why": "Use current expansion state as native height under reduction, retaining ordinary motion height and keyboard state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/card-swipe-deck/index.tsx",
+    "old": "  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {",
+    "new": "  useEffect(() => {if(shouldReduceMotion && exiting){handleExitComplete(exiting.id);}},[shouldReduceMotion,exiting,handleExitComplete]);\n  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {",
+    "expectedCount": 1,
+    "why": "Finish an already committed removal when native reduction interrupts the exit, preserving the original onSwipe and onEmpty callback counts."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/app-download-stack/index.tsx",
+    "old": "setTimeout(",
+    "new": "motionDelay(",
+    "expectedCount": 2,
+    "why": "Complete the same local simulated state callback under native reduction rather than waiting on frozen virtual timers."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/app-download-stack/index.tsx",
+    "old": "\"use client\";",
+    "new": "\"use client\";\n\n// Local preview adaptation: finish delays when native reduced motion is selected.\nfunction motionDelay(callback:()=>void,delay:number){const media=window.matchMedia(\"(prefers-reduced-motion: reduce)\");if(media.matches||document.documentElement.dataset.static===\"true\"){callback();return 0;}let done=false;let timer=0;const finish=()=>{if(done)return;done=true;media.removeEventListener(\"change\",changed);window.clearTimeout(timer);callback();};const changed=()=>{if(media.matches)finish();};timer=window.setTimeout(finish,delay);media.addEventListener(\"change\",changed);return timer;}\n",
+    "expectedCount": 1,
+    "why": "Local callback timer uses native preference changes; no network or install action is added."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/interactive-image-selector/index.tsx",
+    "old": "setTimeout(",
+    "new": "motionDelay(",
+    "expectedCount": 1,
+    "why": "Complete the same local simulated state callback under native reduction rather than waiting on frozen virtual timers."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/interactive-image-selector/index.tsx",
+    "old": "\"use client\";",
+    "new": "\"use client\";\n\n// Local preview adaptation: finish delays when native reduced motion is selected.\nfunction motionDelay(callback:()=>void,delay:number){const media=window.matchMedia(\"(prefers-reduced-motion: reduce)\");if(media.matches||document.documentElement.dataset.static===\"true\"){callback();return 0;}let done=false;let timer=0;const finish=()=>{if(done)return;done=true;media.removeEventListener(\"change\",changed);window.clearTimeout(timer);callback();};const changed=()=>{if(media.matches)finish();};timer=window.setTimeout(finish,delay);media.addEventListener(\"change\",changed);return timer;}\n",
+    "expectedCount": 1,
+    "why": "Local callback timer uses native preference changes; no network or install action is added."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/exposure-slider/index.tsx",
+    "old": "  const x = shouldReduceMotion ? rawX : useSpring(rawX, SPRING_CONFIG);",
+    "new": "  const springX = useSpring(rawX, SPRING_CONFIG);\n  const x = shouldReduceMotion ? rawX : springX;",
+    "expectedCount": 1,
+    "why": "Retain unconditional React hook order while switching between raw reduced-motion values and normal spring; necessary for actual in-flight native preference changes."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/app-download-stack/index.tsx",
+    "old": "\"use client\";",
+    "new": "\"use client\";\nimport {Fragment} from \"react\";",
+    "expectedCount": 1,
+    "why": "Actual initial/mid native reduction must not retain frozen Presence entry or exit layers; component-owned selection and request state remain mounted; normal transitions stay unchanged."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/app-download-stack/index.tsx",
+    "old": "  const shouldReduceMotion = useReducedMotion();",
+    "new": "  const shouldReduceMotion = useReducedMotion();\n  const StackPresence = shouldReduceMotion ? Fragment : AnimatePresence;",
+    "expectedCount": 1,
+    "why": "Actual initial/mid native reduction must not retain frozen Presence entry or exit layers; component-owned selection and request state remain mounted; normal transitions stay unchanged."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/app-download-stack/index.tsx",
+    "old": "<AnimatePresence mode=\"wait\">",
+    "new": "<StackPresence {...(shouldReduceMotion ? {} : {mode:\"wait\" as const})}>",
+    "expectedCount": 1,
+    "why": "Actual initial/mid native reduction must not retain frozen Presence entry or exit layers; component-owned selection and request state remain mounted; normal transitions stay unchanged."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/app-download-stack/index.tsx",
+    "old": "</AnimatePresence>",
+    "new": "</StackPresence>",
+    "expectedCount": 1,
+    "why": "Actual initial/mid native reduction must not retain frozen Presence entry or exit layers; component-owned selection and request state remain mounted; normal transitions stay unchanged."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/interactive-image-selector/index.tsx",
+    "old": "\"use client\";",
+    "new": "\"use client\";\nimport {Fragment} from \"react\";",
+    "expectedCount": 1,
+    "why": "Actual initial/mid native reduction must not retain frozen Presence entry or exit layers; component-owned selection and request state remain mounted; normal transitions stay unchanged."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/interactive-image-selector/index.tsx",
+    "old": "  const shouldReduceMotion = useReducedMotion();",
+    "new": "  const shouldReduceMotion = useReducedMotion();\n  const GalleryPresence = shouldReduceMotion ? Fragment : AnimatePresence;",
+    "expectedCount": 1,
+    "why": "Actual initial/mid native reduction must not retain frozen Presence entry or exit layers; component-owned selection and request state remain mounted; normal transitions stay unchanged."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/interactive-image-selector/index.tsx",
+    "old": "<AnimatePresence>",
+    "new": "<GalleryPresence>",
+    "expectedCount": 2,
+    "why": "Actual initial/mid native reduction must not retain frozen Presence entry or exit layers; component-owned selection and request state remain mounted; normal transitions stay unchanged."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/interactive-image-selector/index.tsx",
+    "old": "</AnimatePresence>",
+    "new": "</GalleryPresence>",
+    "expectedCount": 2,
+    "why": "Actual initial/mid native reduction must not retain frozen Presence entry or exit layers; component-owned selection and request state remain mounted; normal transitions stay unchanged."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/svg-clip-mask/index.tsx",
+    "old": "<motion.path\n              animate={isMorphing ? { d: paths } : { d: activeD }}\n              initial={false}\n              transition={\n                isMorphing\n                  ? {\n                      duration,\n                      ease: EASE_MOVE,\n                      repeat: Number.POSITIVE_INFINITY,\n                      repeatType: \"loop\",\n                    }\n                  : { duration: TRANSITION_DURATION, ease: EASE_MOVE }\n              }\n            />",
+    "new": "{shouldReduceMotion ? <path d={activeD}/> : <motion.path\n              animate={isMorphing ? { d: paths } : { d: activeD }}\n              initial={false}\n              transition={\n                isMorphing\n                  ? {\n                      duration,\n                      ease: EASE_MOVE,\n                      repeat: Number.POSITIVE_INFINITY,\n                      repeatType: \"loop\",\n                    }\n                  : { duration: TRANSITION_DURATION, ease: EASE_MOVE }\n              }\n            />}",
+    "expectedCount": 1,
+    "why": "Replace only the frozen SVG path driver with its native selected endpoint after real MQL change; preserve matching-command Motion interpolation in normal mode."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-prompt-input/index.tsx",
+    "old": "  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {",
+    "new": "  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {\n    if(event.nativeEvent.isComposing){return;}",
+    "expectedCount": 1,
+    "why": "Real iframe keydown with active IME composition must confirm the current Chinese input rather than submitting the draft; ordinary Enter/Shift Enter behavior is preserved."
   }
 ]
