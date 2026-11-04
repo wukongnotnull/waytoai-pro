@@ -16,7 +16,7 @@ it('locks both reviewed public MIT source scopes and byte-audited import adaptat
  }
 })
 it('adds precisely the twenty reviewed distinct entries with real three-language contracts',()=>{
- const actual=samples.filter(e=>Object.hasOwn(expected,e.pack))
+ const actual=samples.filter(e=>refs.includes(e.pack+'--'+e.slug))
  expect(actual.map(e=>e.pack+'--'+e.slug).sort()).toEqual(refs.toSorted())
  expect(new Set(samples.map(e=>e.id)).size).toBe(samples.length)
  for(const e of actual){expect(e.triggers.length).toBeGreaterThan(0);expect(e.taxonomy.length).toBeGreaterThanOrEqual(2);expect(e.parameters).toBeTypeOf('object');for(const field of ['name','meaning','use'])for(const lang of ['zh-CN','zh-TW','en'])expect(e[field][lang].length).toBeGreaterThan(8)}

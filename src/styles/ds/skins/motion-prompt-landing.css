@@ -245,3 +245,12 @@ html.modal-open:has(body.motion-prompt-landing) { overflow: hidden; }
 
 /* Source attribution follows the complete detail content. */
 .motion-prompt-landing .d-source{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+
+/* These incoming editors need room for the whole interactive surface in detail.
+   Tiles keep the existing ratio; no unrelated detail preview changes. */
+.motion-prompt-landing .d-stage-dom:has(iframe[src*="/kokonut--focal-point-picker."]),
+.motion-prompt-landing .d-stage-dom:has(iframe[src*="/kokonut--marking-menu."]),
+.motion-prompt-landing .d-stage-dom:has(iframe[src*="/kokonut--photo-straighten."]),
+.motion-prompt-landing .d-stage-dom:has(iframe[src*="/kokonut--receipt-printer."]),
+.motion-prompt-landing .d-stage-dom:has(iframe[src*="/kokonut--synced-transcript."]),
+.motion-prompt-landing .d-stage-dom:has(iframe[src*="/kokonut--ai-memory."]){aspect-ratio:auto;height:clamp(320px,50vw,400px)}

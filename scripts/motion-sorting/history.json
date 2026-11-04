@@ -794,6 +794,40 @@
         "animata--alarm-clock",
         "animata--shift-tabs"
       ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "commit": null,
+      "record": "docs/wukong-code-project/specs/2026-11-05-0458-motion-daily-design.md",
+      "at": "2026-11-04T21:14:54.000Z",
+      "summary": "First reviewed local inclusion of K011–K030: twenty distinct local interactive Kokonut effects from the existing pinned MIT source. This is inclusion time, not production release.",
+      "files": [
+        "scripts/motion-components/kokonut-catalog.mjs",
+        "scripts/motion-components/kokonut.tsx",
+        "scripts/motion-components/input-lock.json"
+      ],
+      "refs": [
+        "kokonut--avatar-picker",
+        "kokonut--boarding-pass",
+        "kokonut--card-field",
+        "kokonut--clip-trimmer",
+        "kokonut--currency-transfer",
+        "kokonut--detent-dial",
+        "kokonut--focal-point-picker",
+        "kokonut--marking-menu",
+        "kokonut--photo-straighten",
+        "kokonut--pull-cord",
+        "kokonut--receipt-printer",
+        "kokonut--signature-pad",
+        "kokonut--stay-picker",
+        "kokonut--synced-transcript",
+        "kokonut--team-selector",
+        "kokonut--timezone-planner",
+        "kokonut--ai-agent-lanes",
+        "kokonut--ai-memory",
+        "kokonut--ai-message-queue",
+        "kokonut--ai-redact"
+      ]
     }
   ],
   "updates": [

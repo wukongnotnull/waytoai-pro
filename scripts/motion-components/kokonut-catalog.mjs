@@ -544,6 +544,729 @@ export const kokonutSamples = [
     },
     "parameters": {},
     "export": "LocationPickerDemo"
-  }
+  },
+{
+  "pack": "kokonut",
+  "slug": "avatar-picker",
+  "id": "K011",
+  "component": "AvatarPicker",
+  "path": "components/kokonutui/avatar-picker.tsx",
+  "taxonomy": [
+    "forms",
+    "selection"
+  ],
+  "triggers": [
+    "drag",
+    "click"
+  ],
+  "name": {
+    "zh-CN": "姓名种子头像转盘与选择",
+    "zh-TW": "姓名種子頭像轉盤與選擇",
+    "en": "Name-seeded Avatar Spinner and Choice"
+  },
+  "meaning": {
+    "zh-CN": "由姓名种子生成多张矢量面孔，通过旋转、随机切换和键盘选择确认头像；不是被动像素头像脉冲。",
+    "zh-TW": "由姓名種子產生多張向量面孔，透過旋轉、隨機切換和鍵盤選擇確認頭像；不是被動像素頭像脈衝。",
+    "en": "Generate vector faces from a name, spin or shuffle variants and confirm a keyboard-operable choice, rather than showing a passive pixel pulse."
+  },
+  "use": {
+    "zh-CN": "用于姓名种子头像转盘与选择的本地交互工程。S054是像素头像脉冲；此项姓名种子多选、旋转、实际确认。",
+    "zh-TW": "用於姓名種子頭像轉盤與選擇的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for name-seeded avatar spinner and choice. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "defaultValue": {
+      "displayName": "Local Guest",
+      "variant": 0
+    }
+  },
+  "export": "Daily05AvatarDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "boarding-pass",
+  "id": "K012",
+  "component": "BoardingPass",
+  "path": "components/kokonutui/boarding-pass.tsx",
+  "taxonomy": [
+    "pages",
+    "commerce"
+  ],
+  "triggers": [
+    "click"
+  ],
+  "name": {
+    "zh-CN": "登机牌逐字符航班变更翻片",
+    "zh-TW": "登機證逐字元航班變更翻片",
+    "en": "Character-flap Flight Change Boarding Pass"
+  },
+  "meaning": {
+    "zh-CN": "控制航班登机口和时间改变，按字符翻片并保留初始值的变更标记；这是本地航班示例。",
+    "zh-TW": "控制航班登機口和時間變更，按字元翻片並保留初始值的變更標記；這是本機航班示例。",
+    "en": "Change controlled flight gate and boarding time, flip characters and retain issued-value change markers; all flight data is local."
+  },
+  "use": {
+    "zh-CN": "用于登机牌逐字符航班变更翻片的本地交互工程。无航班变更翻片；N013是交易行变回单。",
+    "zh-TW": "用於登機證逐字元航班變更翻片的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for character-flap flight change boarding pass. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "gate": "A10",
+    "changedGate": "B12",
+    "date": "05 Nov 2026"
+  },
+  "export": "Daily05BoardingDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "card-field",
+  "id": "K013",
+  "component": "CardField",
+  "path": "components/kokonutui/card-field.tsx",
+  "taxonomy": [
+    "forms",
+    "fields"
+  ],
+  "triggers": [
+    "click"
+  ],
+  "name": {
+    "zh-CN": "分组银行卡校验与支付回执",
+    "zh-TW": "分組銀行卡驗證與付款回執",
+    "en": "Brand-grouped Card Validation and Payment State"
+  },
+  "meaning": {
+    "zh-CN": "按卡品牌分组并校验测试卡号，收拢编号后填写到期日和安全码，显示本地支付状态。",
+    "zh-TW": "按卡片品牌分組並驗證測試卡號，收攏編號後填寫到期日和安全碼，顯示本機付款狀態。",
+    "en": "Group and validate a test card by brand, fold its number and enter expiry/security fields, then show local payment state."
+  },
+  "use": {
+    "zh-CN": "用于分组银行卡校验与支付回执的本地交互工程。K001金额键盘，不含卡号品牌分组、校验和到期字段。",
+    "zh-TW": "用於分組銀行卡驗證與付款回執的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for brand-grouped card validation and payment state. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "amount": 48,
+    "testMode": false
+  },
+  "export": "Daily05CardDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "clip-trimmer",
+  "id": "K014",
+  "component": "ClipTrimmer",
+  "path": "components/kokonutui/clip-trimmer.tsx",
+  "taxonomy": [
+    "media",
+    "playback"
+  ],
+  "triggers": [
+    "drag",
+    "click"
+  ],
+  "name": {
+    "zh-CN": "双端最短长度约束的画面裁剪轨",
+    "zh-TW": "雙端最短長度約束的畫面裁剪軌",
+    "en": "Two-ended Minimum-length Clip Range"
+  },
+  "meaning": {
+    "zh-CN": "拖动片段两端、平移所保留区间或键盘微调，约束最短长度；使用本地宽图模拟帧条，不含视频。",
+    "zh-TW": "拖曳片段兩端、平移保留區間或鍵盤微調，約束最短長度；使用本機寬圖模擬影格列，不含影片。",
+    "en": "Drag either trim handle, move the kept range or use keyboard steps with a minimum clip length; a local wide image simulates frames, with no video content."
+  },
+  "use": {
+    "zh-CN": "用于双端最短长度约束的画面裁剪轨的本地交互工程。S009单进度唱片；此项双端区间移动/缩放和最短片段。",
+    "zh-TW": "用於雙端最短長度約束的畫面裁剪軌的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for two-ended minimum-length clip range. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "duration": 12,
+    "defaultRange": {
+      "start": 2,
+      "end": 9
+    },
+    "minLength": 1
+  },
+  "export": "Daily05ClipDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "currency-transfer",
+  "id": "K015",
+  "component": "CurrencyTransfer",
+  "path": "components/kokonutui/currency-transfer.tsx",
+  "taxonomy": [
+    "pages",
+    "commerce"
+  ],
+  "triggers": [
+    "click"
+  ],
+  "name": {
+    "zh-CN": "汇兑处理步骤与到账回单",
+    "zh-TW": "匯兌處理步驟與到帳回單",
+    "en": "Currency Transfer Stages and Arrival Receipt"
+  },
+  "meaning": {
+    "zh-CN": "模拟处理、汇兑、到账与失败重试，金额和步骤轨道同步变化；不会连接银行或发送款项。",
+    "zh-TW": "模擬處理、匯兌、到帳與失敗重試，金額和步驟軌同步變化；不會連接銀行或傳送款項。",
+    "en": "Simulate processing, conversion, arrival and failure/retry with synchronized money and stage rails. No bank is contacted and no money moves."
+  },
+  "use": {
+    "zh-CN": "用于汇兑处理步骤与到账回单的本地交互工程。D002单位换算；此项外汇转账多阶段到账与失败重试。",
+    "zh-TW": "用於匯兌處理步驟與到帳回單的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for currency transfer stages and arrival receipt. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "rate": 0.92,
+    "txnId": "LOCAL-205"
+  },
+  "export": "Daily05TransferDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "detent-dial",
+  "id": "K016",
+  "component": "DetentDial",
+  "path": "components/kokonutui/detent-dial.tsx",
+  "taxonomy": [
+    "forms",
+    "fields"
+  ],
+  "triggers": [
+    "drag",
+    "click"
+  ],
+  "name": {
+    "zh-CN": "惯性棘轮旋钮与越界回弹",
+    "zh-TW": "慣性棘輪旋鈕與越界回彈",
+    "en": "Inertial Detent Dial with Boundary Spring"
+  },
+  "meaning": {
+    "zh-CN": "连续拖转后按离散档位减速落位，越界弹回，刻度邻域产生方向波；键盘可直接步进。",
+    "zh-TW": "連續拖轉後按離散檔位減速落位，越界回彈，刻度鄰域產生方向波；鍵盤可直接步進。",
+    "en": "Drag an inertial knob into discrete detents, spring back from bounds and see directional tick swells, with direct keyboard steps."
+  },
+  "use": {
+    "zh-CN": "用于惯性棘轮旋钮与越界回弹的本地交互工程。D012连续角度渐变；此项离散档位、惯性、刻度波与越界弹回。",
+    "zh-TW": "用於慣性棘輪旋鈕與越界回彈的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for inertial detent dial with boundary spring. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "min": 16,
+    "max": 30,
+    "step": 0.5,
+    "size": 210
+  },
+  "export": "Daily05DetentDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "focal-point-picker",
+  "id": "K017",
+  "component": "FocalPointPicker",
+  "path": "components/kokonutui/focal-point-picker.tsx",
+  "taxonomy": [
+    "media",
+    "images"
+  ],
+  "triggers": [
+    "drag",
+    "click"
+  ],
+  "name": {
+    "zh-CN": "图像焦点与多比例裁剪联动",
+    "zh-TW": "圖像焦點與多比例裁剪連動",
+    "en": "Focal Point and Multi-ratio Crop Previews"
+  },
+  "meaning": {
+    "zh-CN": "点击或拖动照片中的焦点，实时改变正方形和横幅裁剪的物体位置，并用窗口显示裁剪区域。",
+    "zh-TW": "點擊或拖曳照片中的焦點，即時改變正方形和橫幅裁剪的物體位置，並用視窗顯示裁剪區域。",
+    "en": "Move the source-image focal point and observe live square/banner object-position crops plus an overlaid crop window."
+  },
+  "use": {
+    "zh-CN": "用于图像焦点与多比例裁剪联动的本地交互工程。D009通用XY，L356放大镜；此项多宽高比真实object-position裁剪。",
+    "zh-TW": "用於圖像焦點與多比例裁剪連動的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for focal point and multi-ratio crop previews. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "imageRatio": 1.5,
+    "defaultValue": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "crops": [
+      {
+        "label": "Square",
+        "ratio": 1
+      },
+      {
+        "label": "Banner",
+        "ratio": 2.5
+      }
+    ]
+  },
+  "export": "Daily05FocalDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "marking-menu",
+  "id": "K018",
+  "component": "MarkingMenu",
+  "path": "components/kokonutui/marking-menu.tsx",
+  "taxonomy": [
+    "navigation",
+    "menus"
+  ],
+  "triggers": [
+    "drag",
+    "click"
+  ],
+  "name": {
+    "zh-CN": "方向标记手势菜单",
+    "zh-TW": "方向標記手勢選單",
+    "en": "Directional Gesture Marking Menu"
+  },
+  "meaning": {
+    "zh-CN": "通过按压指向后释放、点击或键盘选择径向目的地，显示方向轨迹和选择结果。",
+    "zh-TW": "透過按壓指向後放開、點擊或鍵盤選擇徑向目的地，顯示方向軌跡和選擇結果。",
+    "en": "Press, point and release or use clicks/keyboard to select a radial destination, with an actual directional trail and result."
+  },
+  "use": {
+    "zh-CN": "用于方向标记手势菜单的本地交互工程。L312页面幕布；此项指向/释放选项和方向手势。",
+    "zh-TW": "用於方向標記手勢選單的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for directional gesture marking menu. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {},
+  "export": "Daily05MarkingDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "photo-straighten",
+  "id": "K019",
+  "component": "PhotoStraighten",
+  "path": "components/kokonutui/photo-straighten.tsx",
+  "taxonomy": [
+    "media",
+    "images"
+  ],
+  "triggers": [
+    "drag",
+    "click"
+  ],
+  "name": {
+    "zh-CN": "照片校正角度与无空角放大",
+    "zh-TW": "照片校正角度與無空角放大",
+    "en": "Photo Straightening with Gap-free Crop Scale"
+  },
+  "meaning": {
+    "zh-CN": "照片旋转校正同时自动增加覆盖缩放，保持裁剪角落不露空；有刻度、自动校正和复位。",
+    "zh-TW": "照片旋轉校正同時自動增加覆蓋縮放，保持裁剪角落不露空；有刻度、自動校正和復位。",
+    "en": "Rotate a crooked photo while automatically scaling enough to cover its crop corners; ruler, Auto and Reset are available."
+  },
+  "use": {
+    "zh-CN": "用于照片校正角度与无空角放大的本地交互工程。S036曝光值刻度；此项真实图像旋转加覆盖裁剪的scale。",
+    "zh-TW": "用於照片校正角度與無空角放大的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for photo straightening with gap-free crop scale. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "tilt": 4.2,
+    "aspectRatio": 1.5
+  },
+  "export": "Daily05StraightenDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "pull-cord",
+  "id": "K020",
+  "component": "PullCord",
+  "path": "components/kokonutui/pull-cord.tsx",
+  "taxonomy": [
+    "actions",
+    "buttons"
+  ],
+  "triggers": [
+    "drag",
+    "click"
+  ],
+  "name": {
+    "zh-CN": "绳索物理拉动灯具开关",
+    "zh-TW": "繩索物理拉動燈具開關",
+    "en": "Physical Pull-cord Lamp Switch"
+  },
+  "meaning": {
+    "zh-CN": "拖动真实约束绳索超过阈值切换灯具状态，松开回弹；也可键盘切换，不控制设备。",
+    "zh-TW": "拖曳真實約束繩索超過閾值切換燈具狀態，放開回彈；也可鍵盤切換，不控制裝置。",
+    "en": "Pull the constrained physical cord beyond a threshold to switch a lamp state, then release its spring; keyboard switching is also supported without device control."
+  },
+  "use": {
+    "zh-CN": "用于绳索物理拉动灯具开关的本地交互工程。Y001弹性分隔线；此项绳索约束、拉过阈值切换与回弹。",
+    "zh-TW": "用於繩索物理拉動燈具開關的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for physical pull-cord lamp switch. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "defaultChecked": true
+  },
+  "export": "Daily05CordDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "receipt-printer",
+  "id": "K021",
+  "component": "ReceiptPrinter",
+  "path": "components/kokonutui/receipt-printer.tsx",
+  "taxonomy": [
+    "pages",
+    "commerce"
+  ],
+  "triggers": [
+    "drag",
+    "click"
+  ],
+  "name": {
+    "zh-CN": "热敏纸逐行输出与撕取",
+    "zh-TW": "熱感紙逐行輸出與撕取",
+    "en": "Line-fed Thermal Receipt and Tear"
+  },
+  "meaning": {
+    "zh-CN": "本地订单逐行送出热敏纸，可拖动撕下或键盘撕取后重新打印；不同于交易行展开回单。",
+    "zh-TW": "本機訂單逐行送出熱感紙，可拖曳撕下或鍵盤撕取後重新列印；不同於交易列展開回單。",
+    "en": "Feed a local order line by line as thermal paper, tear by drag or keyboard and print again; this differs from a transaction-row receipt morph."
+  },
+  "use": {
+    "zh-CN": "用于热敏纸逐行输出与撕取的本地交互工程。N013行变回单；此项纸张逐行打印、可拉扯撕纸和重打。",
+    "zh-TW": "用於熱感紙逐行輸出與撕取的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for line-fed thermal receipt and tear. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "merchant": "Local ceramics",
+    "autoPrint": false,
+    "tax": 0
+  },
+  "export": "Daily05ReceiptDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "signature-pad",
+  "id": "K022",
+  "component": "SignaturePad",
+  "path": "components/kokonutui/signature-pad.tsx",
+  "taxonomy": [
+    "forms",
+    "submission"
+  ],
+  "triggers": [
+    "drag",
+    "click"
+  ],
+  "name": {
+    "zh-CN": "速度压力墨迹签名与SVG结果",
+    "zh-TW": "速度壓力墨跡簽名與SVG結果",
+    "en": "Pressure/velocity Signature with SVG Output"
+  },
+  "meaning": {
+    "zh-CN": "绘制速度与指针压力影响实际墨迹笔宽，可撤销和清除并获得真实SVG；无Canvas时提供具名签名降级。",
+    "zh-TW": "繪製速度與指標壓力影響實際墨跡筆寬，可復原和清除並獲得真實SVG；無Canvas時提供具名簽名降級。",
+    "en": "Draw ink whose width follows actual pointer pressure/velocity, undo/clear and obtain a real SVG; a named typed-signature fallback covers unavailable Canvas."
+  },
+  "use": {
+    "zh-CN": "用于速度压力墨迹签名与SVG结果的本地交互工程。S045曲线光标墨迹；此项压力/速度笔宽、撤销/清除并输出签名SVG。",
+    "zh-TW": "用於速度壓力墨跡簽名與SVG結果的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for pressure/velocity signature with svg output. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "label": "Local signature"
+  },
+  "export": "Daily05SignatureDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "stay-picker",
+  "id": "K023",
+  "component": "StayPicker",
+  "path": "components/kokonutui/stay-picker.tsx",
+  "taxonomy": [
+    "forms",
+    "selection"
+  ],
+  "triggers": [
+    "drag",
+    "click"
+  ],
+  "name": {
+    "zh-CN": "含房价与售罄限制的连住选择",
+    "zh-TW": "含房價與售罄限制的連住選擇",
+    "en": "Priced Stay Range with Sold-out Nights"
+  },
+  "meaning": {
+    "zh-CN": "选择入住离店日期，逐夜核对可订状态、房价和最少晚数，再输出本地预约回执。",
+    "zh-TW": "選擇入住退房日期，逐夜核對可訂狀態、房價和最少晚數，再輸出本機預約回執。",
+    "en": "Choose check-in/out while enforcing per-night availability, prices and minimum nights, then produce a local reservation receipt."
+  },
+  "use": {
+    "zh-CN": "用于含房价与售罄限制的连住选择的本地交互工程。D007日期输入区间；此项按晚房价、不可订夜、最少晚数和下单回执。",
+    "zh-TW": "用於含房價與售罄限制的連住選擇的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for priced stay range with sold-out nights. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "month": "2026-11",
+    "minNights": 2,
+    "nightPrice": 50,
+    "blockedDate": "2026-11-07"
+  },
+  "export": "Daily05StayDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "synced-transcript",
+  "id": "K024",
+  "component": "SyncedTranscript",
+  "path": "components/kokonutui/synced-transcript.tsx",
+  "taxonomy": [
+    "media",
+    "playback"
+  ],
+  "triggers": [
+    "drag",
+    "click"
+  ],
+  "name": {
+    "zh-CN": "逐词时间对齐的文字稿定位",
+    "zh-TW": "逐詞時間對齊的文字稿定位",
+    "en": "Time-aligned Word Transcript Seeking"
+  },
+  "meaning": {
+    "zh-CN": "本地模拟播放进度与文字稿词元时间同步，点词或定位滑块跳转，可改速率和回到正在播放行。",
+    "zh-TW": "本機模擬播放進度與文字稿詞元時間同步，點詞或定位滑桿跳轉，可改速率和回到正在播放列。",
+    "en": "Follow locally simulated playback by timed words, seek through words or a slider, change speed and return to the currently spoken row."
+  },
+  "use": {
+    "zh-CN": "用于逐词时间对齐的文字稿定位的本地交互工程。L368阅读焦点不随播放定位；此项时间词元、播放速率与seek。",
+    "zh-TW": "用於逐詞時間對齊的文字稿定位的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for time-aligned word transcript seeking. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "duration": 8,
+    "title": "Local transcript · simulated playback"
+  },
+  "export": "Daily05TranscriptDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "team-selector",
+  "id": "K025",
+  "component": "TeamSelector",
+  "path": "components/kokonutui/team-selector.tsx",
+  "taxonomy": [
+    "forms",
+    "selection"
+  ],
+  "triggers": [
+    "click"
+  ],
+  "name": {
+    "zh-CN": "团队席位堆排与月费联动",
+    "zh-TW": "團隊席位堆排與月費連動",
+    "en": "Team Seat Stack and Monthly Price"
+  },
+  "meaning": {
+    "zh-CN": "增减团队席位，让已知成员与开放席位重新排列，单价乘数量得到可核实月费；不发送邀请。",
+    "zh-TW": "增減團隊席位，讓已知成員與開放席位重新排列，單價乘數量得到可核實月費；不傳送邀請。",
+    "en": "Change seat count to reflow known members and open seats and verify price times count; no invitations are sent."
+  },
+  "use": {
+    "zh-CN": "用于团队席位堆排与月费联动的本地交互工程。L285邮箱邀请；此项席位增减、成员布局和真实单价总额。",
+    "zh-TW": "用於團隊席位堆排與月費連動的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for team seat stack and monthly price. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "defaultValue": 3,
+    "min": 1,
+    "max": 6,
+    "pricePerSeat": 8
+  },
+  "export": "Daily05TeamDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "timezone-planner",
+  "id": "K026",
+  "component": "TimezonePlanner",
+  "path": "components/kokonutui/timezone-planner.tsx",
+  "taxonomy": [
+    "pages",
+    "apps"
+  ],
+  "triggers": [
+    "drag",
+    "click"
+  ],
+  "name": {
+    "zh-CN": "跨时区可用时段排期",
+    "zh-TW": "跨時區可用時段排期",
+    "en": "Cross-timezone Working-window Planner"
+  },
+  "meaning": {
+    "zh-CN": "按真实IANA时区展示共同工作窗口，拖动或键盘移动会议区间，输出每人当地时间与可用性。",
+    "zh-TW": "按真實IANA時區顯示共同工作視窗，拖曳或鍵盤移動會議區間，輸出每人當地時間與可用性。",
+    "en": "Use real IANA zones to find overlapping working windows, drag or keyboard-adjust a meeting and read each participant’s local availability."
+  },
+  "use": {
+    "zh-CN": "用于跨时区可用时段排期的本地交互工程。N006只是时差表盘；此项共同工作窗口和可拖会议时段。",
+    "zh-TW": "用於跨時區可用時段排期的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for cross-timezone working-window planner. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "date": "2026-11-05",
+    "defaultStart": 540,
+    "defaultDuration": 60
+  },
+  "export": "Daily05TimezoneDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "ai-agent-lanes",
+  "id": "K027",
+  "component": "AIAgentLanes",
+  "path": "components/kokonutui/ai-agent-lanes.tsx",
+  "taxonomy": [
+    "pages",
+    "apps"
+  ],
+  "triggers": [
+    "click"
+  ],
+  "name": {
+    "zh-CN": "多代理并行泳道与步骤时间轴",
+    "zh-TW": "多代理並行泳道與步驟時間軸",
+    "en": "Parallel Agent Lanes and Step Timeline"
+  },
+  "meaning": {
+    "zh-CN": "本地固定工具步骤按并行泳道展开，能暂停、选择步骤和定位时间，不调用模型或实际工具。",
+    "zh-TW": "本機固定工具步驟按並行泳道展開，能暫停、選擇步驟和定位時間，不呼叫模型或實際工具。",
+    "en": "Inspect fixed local tool steps across parallel lanes, pause, select a step and seek time, without models or actual tool calls."
+  },
+  "use": {
+    "zh-CN": "用于多代理并行泳道与步骤时间轴的本地交互工程。S014单任务清单；此项并行泳道、按工具步骤与全局时间定位。",
+    "zh-TW": "用於多代理並行泳道與步驟時間軸的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for parallel agent lanes and step timeline. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "task": "Review two local fixtures",
+    "durationSeconds": 3
+  },
+  "export": "Daily05LanesDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "ai-memory",
+  "id": "K028",
+  "component": "AIMemory",
+  "path": "components/kokonutui/ai-memory.tsx",
+  "taxonomy": [
+    "pages",
+    "apps"
+  ],
+  "triggers": [
+    "click"
+  ],
+  "name": {
+    "zh-CN": "显式记忆增改忘记与使用开关",
+    "zh-TW": "明確記憶增改忘記與停用開關",
+    "en": "Explicit Local Memory Edits and Forgetting"
+  },
+  "meaning": {
+    "zh-CN": "明确演示本地记忆的新增、修改、忘记和关闭使用，展示记忆变化如何出现在回复中，不调用模型。",
+    "zh-TW": "明確示範本機記憶的新增、修改、忘記和關閉使用，展示記憶變化如何出現在回覆中，不呼叫模型。",
+    "en": "Explicitly add, edit, forget or disable local memories and show their effect on local replies, without any model service."
+  },
+  "use": {
+    "zh-CN": "用于显式记忆增改忘记与使用开关的本地交互工程。S012上下文用量；此项可编辑忘记、禁用使用的真实本地记忆数据。",
+    "zh-TW": "用於明確記憶增改忘記與停用開關的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for explicit local memory edits and forgetting. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "initialMemories": [],
+    "suggestions": [
+      "I prefer morning meetings"
+    ]
+  },
+  "export": "Daily05MemoryDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "ai-message-queue",
+  "id": "K029",
+  "component": "AIMessageQueue",
+  "path": "components/kokonutui/ai-message-queue.tsx",
+  "taxonomy": [
+    "pages",
+    "apps"
+  ],
+  "triggers": [
+    "drag",
+    "click"
+  ],
+  "name": {
+    "zh-CN": "可重排编辑和抢先发送的消息队列",
+    "zh-TW": "可重排編輯和搶先傳送的訊息佇列",
+    "en": "Reorderable Editable Interrupting Message Queue"
+  },
+  "meaning": {
+    "zh-CN": "运行中对后续消息排队、键盘重排、编辑、删除或抢先发送打断；回复为固定本地回调。",
+    "zh-TW": "執行中對後續訊息排隊、鍵盤重排、編輯、刪除或搶先傳送中斷；回覆為固定本機回呼。",
+    "en": "Queue, keyboard-reorder, edit, remove or interrupt an in-flight local response with send-now; replies come from a fixed local callback."
+  },
+  "use": {
+    "zh-CN": "用于可重排编辑和抢先发送的消息队列的本地交互工程。A001决策收拢；此项运行中排队、重排、编辑和send-now打断。",
+    "zh-TW": "用於可重排編輯和搶先傳送的訊息佇列的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for reorderable editable interrupting message queue. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "stepMs": 700,
+    "initialQueue": [
+      "Add local tests",
+      "Keep local labels"
+    ]
+  },
+  "export": "Daily05QueueDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "ai-redact",
+  "id": "K030",
+  "component": "AIRedact",
+  "path": "components/kokonutui/ai-redact.tsx",
+  "taxonomy": [
+    "forms",
+    "fields"
+  ],
+  "triggers": [
+    "click"
+  ],
+  "name": {
+    "zh-CN": "本地敏感信息占位传递与还原",
+    "zh-TW": "本機敏感資訊占位傳遞與還原",
+    "en": "Local Token Redaction and Reply Restoration"
+  },
+  "meaning": {
+    "zh-CN": "发送前将本地识别的敏感段替换为占位token，展示仅占位内容传入本地回复函数，再按开关还原。",
+    "zh-TW": "傳送前將本機辨識的敏感段替換為占位token，展示僅占位內容傳入本機回覆函式，再按開關還原。",
+    "en": "Replace locally detected sensitive spans with placeholder tokens before passing only masked text to a local callback, then optionally restore the reply."
+  },
+  "use": {
+    "zh-CN": "用于本地敏感信息占位传递与还原的本地交互工程。D013单字段遮蔽；此项真实token化、逐类敏感信息及本地回复还原。",
+    "zh-TW": "用於本機敏感資訊占位傳遞與還原的本機互動工程；保留真實操作與可核實輸出。",
+    "en": "Use for local token redaction and reply restoration. The complete local project includes the real controls and data flow described above."
+  },
+  "parameters": {
+    "defaultValue": "Contact Local Guest at local@example.test.",
+    "names": [
+      "Local Guest"
+    ]
+  },
+  "export": "Daily05RedactDemo"
+}
 ]
 export const kokonutSettings = Object.fromEntries(kokonutSamples.map(sample=>[sample.slug,sample.parameters]))

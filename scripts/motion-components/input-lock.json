@@ -129,7 +129,27 @@
         "components/kokonutui/ai-diff-review.tsx",
         "components/kokonutui/ai-branches.tsx",
         "components/kokonutui/slot-picker.tsx",
-        "components/kokonutui/location-picker.tsx"
+        "components/kokonutui/location-picker.tsx",
+        "components/kokonutui/avatar-picker.tsx",
+        "components/kokonutui/boarding-pass.tsx",
+        "components/kokonutui/card-field.tsx",
+        "components/kokonutui/clip-trimmer.tsx",
+        "components/kokonutui/currency-transfer.tsx",
+        "components/kokonutui/detent-dial.tsx",
+        "components/kokonutui/focal-point-picker.tsx",
+        "components/kokonutui/marking-menu.tsx",
+        "components/kokonutui/photo-straighten.tsx",
+        "components/kokonutui/pull-cord.tsx",
+        "components/kokonutui/receipt-printer.tsx",
+        "components/kokonutui/signature-pad.tsx",
+        "components/kokonutui/stay-picker.tsx",
+        "components/kokonutui/synced-transcript.tsx",
+        "components/kokonutui/team-selector.tsx",
+        "components/kokonutui/timezone-planner.tsx",
+        "components/kokonutui/ai-agent-lanes.tsx",
+        "components/kokonutui/ai-memory.tsx",
+        "components/kokonutui/ai-message-queue.tsx",
+        "components/kokonutui/ai-redact.tsx"
       ]
     },
     "affectui": {

@@ -3739,5 +3739,693 @@
     "new": "            zIndex: 0,\n            marginLeft: shouldReduceMotion ? (expanded ? 4 : -overlapPx) : undefined,",
     "expectedCount": 1,
     "why": "Commit the overflow counter overlap alongside reduced avatar spacing without a scheduled animation frame."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/clip-trimmer.tsx",
+    "old": "import Image from \"next/image\";",
+    "new": "// WayToAI: local native image preserves Next fill geometry without Next runtime or remote optimization.\nfunction Image({fill,priority:_priority,sizes:_sizes,unoptimized:_unoptimized,style,...props}: React.ImgHTMLAttributes<HTMLImageElement>&{fill?:boolean;priority?:boolean;sizes?:string;unoptimized?:boolean}) { return <img {...props} style={{...(fill?{position:'absolute',inset:0,width:'100%',height:'100%'} as const:{}),...style}}/>; }",
+    "expectedCount": 1,
+    "why": "Replace only Next image primitive with a native local image retaining fill geometry; no external image service or new dependency."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/focal-point-picker.tsx",
+    "old": "import Image from \"next/image\";",
+    "new": "// WayToAI: local native image preserves Next fill geometry without Next runtime or remote optimization.\nfunction Image({fill,priority:_priority,sizes:_sizes,unoptimized:_unoptimized,style,...props}: React.ImgHTMLAttributes<HTMLImageElement>&{fill?:boolean;priority?:boolean;sizes?:string;unoptimized?:boolean}) { return <img {...props} style={{...(fill?{position:'absolute',inset:0,width:'100%',height:'100%'} as const:{}),...style}}/>; }",
+    "expectedCount": 1,
+    "why": "Replace only Next image primitive with a native local image retaining fill geometry; no external image service or new dependency."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "import Image from \"next/image\";",
+    "new": "// WayToAI: local native image preserves Next fill geometry without Next runtime or remote optimization.\nfunction Image({fill,priority:_priority,sizes:_sizes,unoptimized:_unoptimized,style,...props}: React.ImgHTMLAttributes<HTMLImageElement>&{fill?:boolean;priority?:boolean;sizes?:string;unoptimized?:boolean}) { return <img {...props} style={{...(fill?{position:'absolute',inset:0,width:'100%',height:'100%'} as const:{}),...style}}/>; }",
+    "expectedCount": 1,
+    "why": "Replace only Next image primitive with a native local image retaining fill geometry; no external image service or new dependency."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-field.tsx",
+    "old": "await (onPay?.(details) ??\n        new Promise((resolve) => setTimeout(resolve, 1100)));",
+    "new": "await (onPay ? onPay(details) : reduceMotion ? undefined :\n        new Promise((resolve) => setTimeout(resolve, 1100)));",
+    "expectedCount": 1,
+    "why": "A valid void payment callback must not fall through to the simulated timer; reduced demo payment also completes without a frozen-clock wait."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/marking-menu.tsx",
+    "old": "id={`${menuId}-${item.id}`}",
+    "new": "style={{\"--marking-static-x\": `${round(cos * (RING + (isSelected ? LEAN : 0)))}px`, \"--marking-static-y\": `${round(sin * (RING + (isSelected ? LEAN : 0)))}px`} as React.CSSProperties}\n                  id={`${menuId}-${item.id}`}",
+    "expectedCount": 1,
+    "why": "Expose actual target ring coordinates for the reduced-motion static endpoint only; normal springs and gestures are unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/marking-menu.tsx",
+    "old": "style={{ rotate: wedge }}",
+    "new": "data-marking-wedge={selected >= 0}\n              style={{ rotate: wedge, \"--marking-static-rotation\": `${selected * step}deg` } as React.CSSProperties}",
+    "expectedCount": 1,
+    "why": "Expose the real selected sector for static reduced-motion painting rather than a frozen spring intermediate."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/signature-pad.tsx",
+    "old": "const canvasRef = useRef<HTMLCanvasElement>(null);",
+    "new": "const canvasRef = useRef<HTMLCanvasElement>(null);\n  const lastPointerTime = useRef(0);",
+    "expectedCount": 1,
+    "why": "Track native pointer event time for direct reduced-motion ink velocity; never advance the preview clock."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/signature-pad.tsx",
+    "old": "  const handlePointerDown = (event: PointerEvent<HTMLCanvasElement>) => {",
+    "new": "  // Direct input remains functional when the shared preview RAF is paused.\n  function directInkPoint(x: number, y: number, stamp: number) {\n    const s = sim.current, stroke = s.strokes.at(-1), prev = stroke?.at(-1);\n    const dt = Math.max(1, stamp - lastPointerTime.current) / 1000;\n    lastPointerTime.current = stamp;\n    if (!stroke || !prev || Math.hypot(x - prev.x, y - prev.y) < MIN_GAP) return;\n    const speed = Math.hypot(x - prev.x, y - prev.y) / dt;\n    const pressure = s.usesPressure ? 0.45 + s.pressure * 0.9 : 1;\n    s.width = (MAX_WIDTH - (MAX_WIDTH - MIN_WIDTH) * clamp(speed / SPEED_FOR_MIN, 0, 1)) * pressure;\n    stroke.push({ x, y, w: s.width });\n    s.painted = stroke.length;\n    redraw();\n  }\n\n  const handlePointerDown = (event: PointerEvent<HTMLCanvasElement>) => {",
+    "expectedCount": 1,
+    "why": "Reduced-motion ink must append real pointer points and paint synchronously; normal inertial pen simulation stays intact."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/signature-pad.tsx",
+    "old": "    s.strokes.push([{ x: p.x, y: p.y, w: MAX_WIDTH }]);",
+    "new": "    lastPointerTime.current = event.timeStamp;\n    s.strokes.push([{ x: p.x, y: p.y, w: MAX_WIDTH }]);",
+    "expectedCount": 1,
+    "why": "Start velocity timing at the actual native pointer down."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/signature-pad.tsx",
+    "old": "    setDrawing(true);\n    s.raf = requestAnimationFrame(tick);",
+    "new": "    setDrawing(true);\n    if (!s.reduceMotion) s.raf = requestAnimationFrame(tick);",
+    "expectedCount": 1,
+    "why": "Do not require a RAF for direct reduced-motion drawing."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/signature-pad.tsx",
+    "old": "      s.vx = 0;\n      s.vy = 0;\n    }\n  };\n\n  const handlePointerUp",
+    "new": "      s.vx = 0;\n      s.vy = 0;\n      directInkPoint(p.x, p.y, event.timeStamp);\n    } else if (!s.raf) {\n      s.raf = requestAnimationFrame(tick);\n    }\n  };\n\n  const handlePointerUp",
+    "expectedCount": 1,
+    "why": "Real reduced pointer moves produce real pressure/velocity ink; returning to normal can resume an active stroke."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/signature-pad.tsx",
+    "old": "    s.held = false;\n    setDrawing(false);\n    if (!s.raf) {",
+    "new": "    s.held = false;\n    setDrawing(false);\n    if (s.reduceMotion) { stopSettling(); redraw(); emit(); return; }\n    if (!s.raf) {",
+    "expectedCount": 1,
+    "why": "Release must commit the actual SVG synchronously in reduced mode, instead of waiting forever on a frozen pen RAF."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/signature-pad.tsx",
+    "old": "    const onMotion = () => {\n      s.reduceMotion = query.matches;\n    };",
+    "new": "    const onMotion = (event: MediaQueryListEvent) => {\n      s.reduceMotion = query.matches;\n      if (s.reduceMotion) {\n        cancelAnimationFrame(s.raf); s.raf = 0;\n        s.x = s.targetX; s.y = s.targetY; s.vx = 0; s.vy = 0;\n        if (s.clearing) { s.strokes = []; s.clearing = false; setClearing(false); }\n        else directInkPoint(s.targetX, s.targetY, event.timeStamp);\n        redraw();\n        if (!s.held) emit();\n      }\n    };",
+    "expectedCount": 1,
+    "why": "Native mid-stroke reduction preserves existing ink and settles actual pointer input; an in-flight clear completes to its real empty endpoint."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/marking-menu.tsx",
+    "old": "ref={surfaceRef}",
+    "new": "data-marking-open={Boolean(open)}\n      ref={surfaceRef}",
+    "expectedCount": 1,
+    "why": "Expose actual logical open state so reduced-motion CSS can immediately hide a logically closed exiting menu while its shared clock is paused."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/team-selector.tsx",
+    "old": "const LEADING_SYMBOLS =",
+    "new": "// WayToAI: current native preference must update React during an active edit.\nfunction useNativeReducedMode() {\n  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n  useEffect(() => { const media = window.matchMedia('(prefers-reduced-motion: reduce)'); const change = () => setReduced(media.matches); media.addEventListener('change', change); change(); return () => media.removeEventListener('change', change); }, []);\n  return reduced;\n}\n\nconst LEADING_SYMBOLS =",
+    "expectedCount": 1,
+    "why": "Subscribe to native mid-edit reduced preference; no change to normal animations, data or shared preview clocks."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/team-selector.tsx",
+    "old": "useReducedMotion()",
+    "new": "useNativeReducedMode()",
+    "expectedCount": 1,
+    "why": "Read the current native preference, including mid-interaction changes."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/team-selector.tsx",
+    "old": "  useReducedMotion,\n",
+    "new": "",
+    "expectedCount": 1,
+    "why": "Remove unused initial-only preference hook import."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/detent-dial.tsx",
+    "old": "export interface DetentDialProps {",
+    "new": "// WayToAI: current native preference must update React during an active edit.\nfunction useNativeReducedMode() {\n  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n  useEffect(() => { const media = window.matchMedia('(prefers-reduced-motion: reduce)'); const change = () => setReduced(media.matches); media.addEventListener('change', change); change(); return () => media.removeEventListener('change', change); }, []);\n  return reduced;\n}\n\nexport interface DetentDialProps {",
+    "expectedCount": 1,
+    "why": "Subscribe to native mid-edit reduced preference; no change to normal animations, data or shared preview clocks."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/detent-dial.tsx",
+    "old": "useReducedMotion()",
+    "new": "useNativeReducedMode()",
+    "expectedCount": 1,
+    "why": "Read the current native preference, including mid-interaction changes."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/detent-dial.tsx",
+    "old": "  useReducedMotion,\n",
+    "new": "",
+    "expectedCount": 1,
+    "why": "Remove unused initial-only preference hook import."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/boarding-pass.tsx",
+    "old": "export interface BoardingPassProps {",
+    "new": "// WayToAI: current native preference must update React during an active edit.\nfunction useNativeReducedMode() {\n  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n  useEffect(() => { const media = window.matchMedia('(prefers-reduced-motion: reduce)'); const change = () => setReduced(media.matches); media.addEventListener('change', change); change(); return () => media.removeEventListener('change', change); }, []);\n  return reduced;\n}\n\nexport interface BoardingPassProps {",
+    "expectedCount": 1,
+    "why": "Subscribe to native mid-edit reduced preference; no change to normal animations, data or shared preview clocks."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/boarding-pass.tsx",
+    "old": "useReducedMotion()",
+    "new": "useNativeReducedMode()",
+    "expectedCount": 1,
+    "why": "Read the current native preference, including mid-interaction changes."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/boarding-pass.tsx",
+    "old": "AnimatePresence, motion, useReducedMotion",
+    "new": "AnimatePresence, motion",
+    "expectedCount": 1,
+    "why": "Remove unused initial-only preference hook import."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/team-selector.tsx",
+    "old": "  // A currency sign stays put;",
+    "new": "  const reduced = useNativeReducedMode();\n  if (reduced) return <span className={cn(\"inline-flex tabular-nums\", className)}>{text}</span>;\n  // A currency sign stays put;",
+    "expectedCount": 1,
+    "why": "Reduced numeric readouts render only the actual current count/price, with no frozen outgoing glyphs."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/team-selector.tsx",
+    "old": "title={seat.name}",
+    "new": "data-team-seat={seat.id}\n                  title={seat.name}",
+    "expectedCount": 1,
+    "why": "Mark actual rendered seat items for a static reduced layout, using real current seat data."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/team-selector.tsx",
+    "old": "key=\"overflow\"",
+    "new": "data-team-seat=\"overflow\"\n                  key=\"overflow\"",
+    "expectedCount": 1,
+    "why": "Keep the real overflow seat count visible in static reduced layout."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/team-selector.tsx",
+    "old": "initial=\"hidden\"",
+    "new": "initial={prefersReducedMotion ? false : \"hidden\"}",
+    "expectedCount": 2,
+    "why": "New avatars must appear immediately under reduced motion; normal animated entries remain unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/detent-dial.tsx",
+    "old": "  const offset = reduceMotion ? 0 : direction * 10;",
+    "new": "  if (reduceMotion) return <span aria-hidden=\"true\" className=\"relative flex font-medium text-3xl text-zinc-900 tabular-nums tracking-tight dark:text-zinc-100\">{text}</span>;\n  const offset = reduceMotion ? 0 : direction * 10;",
+    "expectedCount": 1,
+    "why": "Reduced detent readout shows one current value instead of overlapping old/new digit slots."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/boarding-pass.tsx",
+    "old": "  const was = usePrevious(value);\n  let changed = 0;",
+    "new": "  const was = usePrevious(value);\n  if (reduceMotion) return <span className={cn(\"inline-flex\", className)}>{value}</span>;\n  let changed = 0;",
+    "expectedCount": 1,
+    "why": "Reduced boarding fields paint the actual updated gate/time immediately; normal character flap and issued baseline are retained."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-memory.tsx",
+    "old": "export default function AIMemory({",
+    "new": "// WayToAI: native preference changes must finish local reply state, not wait for a frozen visual clock.\nfunction useNativeReducedMode() {\n  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n  useEffect(() => { const media = window.matchMedia('(prefers-reduced-motion: reduce)'); const change = () => setReduced(media.matches); media.addEventListener('change', change); change(); return () => media.removeEventListener('change', change); }, []);\n  return reduced;\n}\n\nexport default function AIMemory({",
+    "expectedCount": 1,
+    "why": "Subscribe to native mid-reply reduced motion so the local logical reply and memory commit finish without a paused typing timer."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-memory.tsx",
+    "old": "useReducedMotion()",
+    "new": "useNativeReducedMode()",
+    "expectedCount": 1,
+    "why": "Reactively read the actual current native preference."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-memory.tsx",
+    "old": "  useReducedMotion,\n",
+    "new": "  useIsPresent,\n",
+    "expectedCount": 1,
+    "why": "Observe actual departing memory rows without relying on the animation finishing; remove unused initial preference hook."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-memory.tsx",
+    "old": "  const [editing, setEditing] = useState(false);",
+    "new": "  const reduced = useNativeReducedMode();\n  const present = useIsPresent();\n  const [editing, setEditing] = useState(false);",
+    "expectedCount": 1,
+    "why": "Rows expose logical presence and render static current content in reduced mode; normal editing state stays unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-memory.tsx",
+    "old": "      data-memory={row.id}",
+    "new": "      data-memory={row.id}\n      data-memory-present={present}",
+    "expectedCount": 1,
+    "why": "Expose the actual PresenceContext for a reduced-mode immediate exit, not a fabricated row state."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-memory.tsx",
+    "old": "      initial={{ opacity: 0, height: 0 }}",
+    "new": "      initial={reduced ? false : { opacity: 0, height: 0 }}",
+    "expectedCount": 1,
+    "why": "Actual restored/new memories must not remain at a frozen zero-height entry state."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-memory.tsx",
+    "old": "className=\"h-10 px-2 pb-2\"",
+    "new": "data-memory-undo={Boolean(undo)} className=\"h-10 px-2 pb-2\"",
+    "expectedCount": 1,
+    "why": "Expose actual undo state so reduced-mode toast visibility follows logical state immediately."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-memory.tsx",
+    "old": "                  type=\"submit\"",
+    "new": "                  onClick={() => send(draft)}\n                  type=\"button\"",
+    "expectedCount": 1,
+    "why": "Handle the local action before the native form boundary; opaque previews keep allow-scripts and never need allow-forms."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-memory.tsx",
+    "old": "                  placeholder=\"Tell it something about you…\"",
+    "new": "                  onKeyDown={(event) => { if (!event.nativeEvent.isComposing && event.key === \"Enter\") { event.preventDefault(); send(draft); } }}\n                  placeholder=\"Tell it something about you…\"",
+    "expectedCount": 1,
+    "why": "Native Enter sends locally while IME composition is retained; no sandbox or form permission changes."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-memory.tsx",
+    "old": "behavior: \"smooth\"",
+    "new": "behavior: window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches ? \"auto\" : \"smooth\"",
+    "expectedCount": 2,
+    "why": "Do not start a smooth scroll during reduced-mode pointer/keyboard edits; normal scrolling is unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/currency-transfer.tsx",
+    "old": "  const [copied, setCopied] = useState(false);",
+    "new": "  const [copied, setCopied] = useState(false);\n  const [manual, setManual] = useState(false);",
+    "expectedCount": 1,
+    "why": "A blocked iframe Clipboard API needs a real selectable manual fallback, never a false copied tick."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/currency-transfer.tsx",
+    "old": "  return (\n    <button\n      aria-label={copied ? \"Reference copied\" : `Copy reference ${id}`}",
+    "new": "  return (\n    <span className=\"inline-flex max-w-full flex-col items-start gap-1\">\n    <button\n      aria-label={copied ? \"Reference copied\" : `Copy reference ${id}`}",
+    "expectedCount": 1,
+    "why": "Keep the normal reference button and add bounded manual-copy feedback only after a real capability failure."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/currency-transfer.tsx",
+    "old": "        navigator.clipboard\n          ?.writeText(id)\n          .then(() => setCopied(true))\n          .catch(() => {\n            // Clipboard blocked (permissions, insecure origin): no tick.\n          });",
+    "new": "        try {\n          const write = navigator.clipboard?.writeText(id);\n          if (!write) { setManual(true); return; }\n          write.then(() => { setCopied(true); setManual(false); }).catch(() => setManual(true));\n        } catch { setManual(true); }",
+    "expectedCount": 1,
+    "why": "Detect absent, synchronously denied and rejected Clipboard API writes without changing permissions or claiming success."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/currency-transfer.tsx",
+    "old": "    </button>\n  );\n}\n\nconst STATUSES",
+    "new": "    </button>\n    {manual && <label className=\"max-w-full text-[10px]\">Copy unavailable · select and copy\n      <input aria-label=\"Transfer reference, copy manually\" className=\"block w-36 max-w-full rounded border px-1 py-1 text-xs\" readOnly value={id} autoFocus onFocus={(event) => event.currentTarget.select()}/>\n    </label>}\n    </span>\n  );\n}\n\nconst STATUSES",
+    "expectedCount": 1,
+    "why": "Provide an actually focused/selected reference field for native keyboard copy in opaque sandbox fallback; no copied status is fabricated."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/avatar-picker.tsx",
+    "old": "export interface AvatarPickerProps {",
+    "new": "// WayToAI: finish a live choice at its actual target when native motion preference changes.\nfunction useNativeReducedMode() {\n  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n  useEffect(() => { const media = window.matchMedia('(prefers-reduced-motion: reduce)'); const change = () => setReduced(media.matches); media.addEventListener('change', change); change(); return () => media.removeEventListener('change', change); }, []);\n  return reduced;\n}\n\nexport interface AvatarPickerProps {",
+    "expectedCount": 1,
+    "why": "Reactively subscribe the actual face morph, gaze and picker to native mid-interaction reduced motion."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/avatar-picker.tsx",
+    "old": "useReducedMotion()",
+    "new": "useNativeReducedMode()",
+    "expectedCount": 3,
+    "why": "Use the actual current preference for morph, eyes and picker gestures."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/avatar-picker.tsx",
+    "old": "  useReducedMotion,\n",
+    "new": "",
+    "expectedCount": 1,
+    "why": "Remove unused initial-only preference hook import."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/avatar-picker.tsx",
+    "old": "  // Fold the running angle into -90..90 so the front always faces us.",
+    "new": "  const nativeReduce = useNativeReducedMode();\n  // Fold the running angle into -90..90 so the front always faces us.",
+    "expectedCount": 1,
+    "why": "Disable shared-layout flight when the coin must show its static final target."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/avatar-picker.tsx",
+    "old": "      layoutId={layoutId}",
+    "new": "      data-avatar-coin=\"\"\n      layoutId={nativeReduce ? undefined : layoutId}",
+    "expectedCount": 1,
+    "why": "Identify the actual selected coin and keep its natural 128px layout in reduced mode."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/avatar-picker.tsx",
+    "old": "                        layoutId={`face-${i}`}",
+    "new": "                        data-avatar-slot-face=\"\"\n                        layoutId={reduceMotion ? undefined : `face-${i}`}",
+    "expectedCount": 1,
+    "why": "Unselected socket faces keep their actual static 40px layout in reduced mode."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/avatar-picker.tsx",
+    "old": "className=\"absolute inset-0 bg-black\"",
+    "new": "data-avatar-shade=\"\" className=\"absolute inset-0 bg-black\"",
+    "expectedCount": 1,
+    "why": "Expose only the actual physical shade layer for a front-facing reduced coin."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/avatar-picker.tsx",
+    "old": "<motion.g style={look ? { x: look.x, y: look.y } : undefined}>",
+    "new": "<motion.g data-avatar-eyes=\"\" style={look ? { x: look.x, y: look.y } : undefined}>",
+    "expectedCount": 1,
+    "why": "Keep gaze centered under reduced motion, without changing face geometry or normal gaze."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/avatar-picker.tsx",
+    "old": "    if (!active || reduceMotion) {\n      return;",
+    "new": "    if (!active || reduceMotion) {\n      if (reduceMotion) { x.jump(0); y.jump(0); }\n      return;",
+    "expectedCount": 1,
+    "why": "Set actual gaze springs to their neutral target on native reduction; normal visible gaze remains unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/avatar-picker.tsx",
+    "old": "  const stepRef = useRef(0);",
+    "new": "  const stepRef = useRef(0);\n  const goalRef = useRef(0);",
+    "expectedCount": 1,
+    "why": "Record the actual release target so a mid-inertia reduction can commit that chosen avatar."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/avatar-picker.tsx",
+    "old": "      setSpinning(true);\n      controls.current = animate(angle, steps * 180, {",
+    "new": "      setSpinning(true);\n      goalRef.current = steps;\n      controls.current = animate(angle, steps * 180, {",
+    "expectedCount": 1,
+    "why": "Remember the actual inertial goal without altering normal release physics."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/avatar-picker.tsx",
+    "old": "  return { angle, step, spinning, setSpinning, spinTo, jumpBy, stop, land };",
+    "new": "  useEffect(() => {\n    const media = window.matchMedia('(prefers-reduced-motion: reduce)');\n    const change = () => { if (media.matches && controls.current) jumpBy(goalRef.current); };\n    media.addEventListener('change', change);\n    return () => media.removeEventListener('change', change);\n  }, [jumpBy]);\n  return { angle, step, spinning, setSpinning, spinTo, jumpBy, stop, land };",
+    "expectedCount": 1,
+    "why": "On native reduction settle an actual in-flight spin to its recorded release goal and emit the real selected seed; an active held drag still uses its normal release handler."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-field.tsx",
+    "old": "const EASE_OUT =",
+    "new": "function useNativeReducedMode() {\n  const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n  useEffect(()=>{const m=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>setReduced(m.matches);m.addEventListener('change',change);change();return()=>m.removeEventListener('change',change)},[]);\n  return reduced;\n}\n\nconst EASE_OUT =",
+    "expectedCount": 1,
+    "why": "Subscribe validation text and controls to real initial and changing media preference."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-field.tsx",
+    "old": "useReducedMotion()",
+    "new": "useNativeReducedMode()",
+    "expectedCount": 1,
+    "why": "Use reactive native reduction for card feedback."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-field.tsx",
+    "old": "  useReducedMotion,\n",
+    "new": "",
+    "expectedCount": 1,
+    "why": "Remove unused hook import."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-field.tsx",
+    "old": "  return (\n    <div className=\"relative mt-2 h-4 text-xs\" id={id}>",
+    "new": "  const reduced = useNativeReducedMode();\n  if (reduced) return <div className=\"relative mt-2 h-4 text-xs\" id={id}><p className={error ? \"text-red-600\" : \"text-zinc-500\"}>{body}</p></div>;\n  return (\n    <div className=\"relative mt-2 h-4 text-xs\" id={id}>",
+    "expectedCount": 1,
+    "why": "Show current real validation hint directly when animation clocks are frozen; retain normal fades."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-message-queue.tsx",
+    "old": "  useDragControls,",
+    "new": "  useDragControls,\n  useIsPresent,",
+    "expectedCount": 1,
+    "why": "Expose actual exit presence of removed queue rows."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-message-queue.tsx",
+    "old": "export interface AgentResponse {",
+    "new": "function useNativeReducedMode() {\n  const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n  useEffect(()=>{const m=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>setReduced(m.matches);m.addEventListener('change',change);change();return()=>m.removeEventListener('change',change)},[]);\n  return reduced;\n}\n\nexport interface AgentResponse {",
+    "expectedCount": 1,
+    "why": "Read actual native preference for current step feedback."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-message-queue.tsx",
+    "old": "                  key={entry.id}",
+    "new": "                  data-queue-entry=\"\"\n                  key={entry.id}",
+    "expectedCount": 1,
+    "why": "Paint newly sent real chat entries at their final visibility in reduced mode."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-message-queue.tsx",
+    "old": "  const working = entry.status === \"running\";",
+    "new": "  const reduced = useNativeReducedMode();\n  const working = entry.status === \"running\";",
+    "expectedCount": 1,
+    "why": "Read current native preference for active step label."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-message-queue.tsx",
+    "old": "              <AnimatePresence initial={false} mode=\"popLayout\">\n                <motion.span",
+    "new": "              {reduced ? <span className=\"absolute inset-0 truncate leading-5\">{current}</span> : <AnimatePresence initial={false} mode=\"popLayout\">\n                <motion.span",
+    "expectedCount": 1,
+    "why": "Display the actual current step without retaining a frozen old step."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-message-queue.tsx",
+    "old": "              </AnimatePresence>\n            </span>",
+    "new": "              </AnimatePresence>}\n            </span>",
+    "expectedCount": 1,
+    "why": "Close native reduction step branch."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-message-queue.tsx",
+    "old": "            initial={{ opacity: 0, filter: \"blur(3px)\" }}",
+    "new": "            data-queue-reply=\"\"\n            initial={{ opacity: 0, filter: \"blur(3px)\" }}",
+    "expectedCount": 1,
+    "why": "Give completed real reply a static reduced endpoint."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-message-queue.tsx",
+    "old": "    <AnimatePresence initial={false} mode=\"popLayout\">\n      <motion.span className=\"flex shrink-0\" key={mode} {...swap}>",
+    "new": "    <span className=\"flex shrink-0\" data-queue-action={mode}><AnimatePresence initial={false} mode=\"popLayout\">\n      <motion.span className=\"flex shrink-0\" data-queue-action-item={mode} key={mode} {...swap}>",
+    "expectedCount": 1,
+    "why": "Track actual composer mode so removed controls cannot remain painted during reduction."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-message-queue.tsx",
+    "old": "      </motion.span>\n    </AnimatePresence>",
+    "new": "      </motion.span>\n    </AnimatePresence></span>",
+    "expectedCount": 1,
+    "why": "Keep actual action mode outside keyed transition."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-message-queue.tsx",
+    "old": "  const [editing, setEditing] = useState(false);",
+    "new": "  const present = useIsPresent();\n  const [editing, setEditing] = useState(false);",
+    "expectedCount": 1,
+    "why": "Observe real queue row removal without changing its message or reorder logic."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-message-queue.tsx",
+    "old": "    <Reorder.Item\n      animate",
+    "new": "    <Reorder.Item\n      data-queue-present={present}\n      animate",
+    "expectedCount": 1,
+    "why": "Expose only actual current row presence for reduced static painting."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "type PointerEvent, useRef, useState",
+    "new": "type PointerEvent, useEffect, useRef, useState",
+    "expectedCount": 1,
+    "why": "Subscribe the actual live correction to native preference changes."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "export interface PhotoStraightenProps {",
+    "new": "function useNativeReducedMode() {\n  const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n  useEffect(()=>{const m=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>setReduced(m.matches);m.addEventListener('change',change);change();return()=>m.removeEventListener('change',change)},[]);\n  return reduced;\n}\n\nexport interface PhotoStraightenProps {",
+    "expectedCount": 1,
+    "why": "Native reactive preference, not the initial-only library hook."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "useReducedMotion()",
+    "new": "useNativeReducedMode()",
+    "expectedCount": 1,
+    "why": "Use current preference for correction and reset."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "  useReducedMotion,\n",
+    "new": "",
+    "expectedCount": 1,
+    "why": "Remove unused initial-only hook."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "  const settle = useRef<AnimationPlaybackControls | null>(null);",
+    "new": "  const settle = useRef<AnimationPlaybackControls | null>(null);\n  const goal = useRef(defaultAngle);\n  useEffect(() => { const media=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>{if(media.matches){settle.current?.stop();angle.set(goal.current);setAdjusting(false)}};media.addEventListener('change',change);return()=>media.removeEventListener('change',change)},[angle]);",
+    "expectedCount": 1,
+    "why": "On real reduction commit the recorded actual Auto/reset/release correction, not a frozen spring intermediate."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "  const settleTo = (to: number) => {\n    settle.current?.stop();",
+    "new": "  const settleTo = (to: number) => {\n    goal.current = to;\n    settle.current?.stop();",
+    "expectedCount": 1,
+    "why": "Keep the actual requested final angle for an in-flight native reduction."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-redact.tsx",
+    "old": "export interface AIRedactProps {",
+    "new": "function useNativeReducedMode() {\n  const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n  useEffect(()=>{const m=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>setReduced(m.matches);m.addEventListener('change',change);change();return()=>m.removeEventListener('change',change)},[]);\n  return reduced;\n}\n\nexport interface AIRedactProps {",
+    "expectedCount": 1,
+    "why": "Subscribe local reply streaming to the real native preference after the user action."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-redact.tsx",
+    "old": "useReducedMotion()",
+    "new": "useNativeReducedMode()",
+    "expectedCount": 1,
+    "why": "Flush actual full reply pieces when native motion reduction changes mid-reply."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-redact.tsx",
+    "old": "  useReducedMotion,\n",
+    "new": "",
+    "expectedCount": 1,
+    "why": "Remove unused initial-only hook."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-redact.tsx",
+    "old": "behavior: \"smooth\"",
+    "new": "behavior: window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches ? \"auto\" : \"smooth\"",
+    "expectedCount": 1,
+    "why": "Use immediate readable reply scrolling under current native reduction."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/receipt-printer.tsx",
+    "old": "    measure();\n    placeAtSlot(-s.height);",
+    "new": "    const media=window.matchMedia('(prefers-reduced-motion: reduce)');\n    const reduceChanged=()=>{\n      s.reduceMotion=media.matches;\n      if(!media.matches)return;\n      cancelAnimationFrame(s.raf);s.raf=0;s.last=0;\n      if(s.phase==='printing'){s.hidden=0;s.feedTarget=0;s.pause=0;placeAtSlot(0);draw();setPhaseBoth('hanging')}\n      else if(s.phase==='falling'){setPhaseBoth('idle')}\n      else if(s.phase==='hanging'){placeAtSlot(0);draw()}\n      if(printerRef.current)printerRef.current.style.transform='';\n    };\n    media.addEventListener('change',reduceChanged);\n    measure();\n    placeAtSlot(-s.height);",
+    "expectedCount": 1,
+    "why": "Complete actual in-flight line feed at the real hanging sheet on native reduction; settle falling to idle, retain normal physics/visibility scheduling."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/receipt-printer.tsx",
+    "old": "      intersection.disconnect();\n      document.removeEventListener(\"visibilitychange\", update);",
+    "new": "      intersection.disconnect();\n      media.removeEventListener('change',reduceChanged);\n      document.removeEventListener(\"visibilitychange\", update);",
+    "expectedCount": 1,
+    "why": "Remove native preference subscription when the actual receipt instance unmounts."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/receipt-printer.tsx",
+    "old": "  }, [autoPrint, draw, measure, placeAtSlot, print, wake]);",
+    "new": "  }, [autoPrint, draw, measure, placeAtSlot, print, wake, setPhaseBoth]);",
+    "expectedCount": 1,
+    "why": "Declare the actual stable phase setter used by reduced line-feed completion."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "if(media.matches){settle.current?.stop();angle.set(goal.current);setAdjusting(false)}",
+    "new": "if(media.matches && settle.current){settle.current.stop();settle.current=null;angle.set(goal.current);setAdjusting(false)}",
+    "expectedCount": 1,
+    "why": "Only commit an actual active settle on reduction; completed keyboard/pointer corrections must not revert to a previous Auto target."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "settle.current?.stop();",
+    "new": "settle.current?.stop();\n    settle.current = null;",
+    "expectedCount": 3,
+    "why": "Manual keyboard/pointer input and replacement settling invalidate the old animation target."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "      onComplete: () => {\n        if (!drag.current) {",
+    "new": "      onComplete: () => {\n        settle.current = null;\n        if (!drag.current) {",
+    "expectedCount": 1,
+    "why": "A finished spring cannot later overwrite an actual completed manual correction."
   }
 ]

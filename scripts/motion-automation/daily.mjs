@@ -1,3 +1,4 @@
+import {daily05Slugs,checkDaily05} from './daily-20261105-checks.mjs'
 import {fiftyRefs,checkFifty} from './fifty-checks.mjs'
 import {nextSlugs,checkNext} from './daily-next-checks.mjs'
 import {spawn} from 'node:child_process'
@@ -62,7 +63,9 @@ async function runGroup({locale,width,mode}){
    await frame.locator('html[data-static="'+(mode==='initial'?'true':'false')+'"]').waitFor()
    await page.locator('#detail iframe').scrollIntoViewIfNeeded()
    let midAction
-   if(mode==='toggle'&&fiftyRefs.has(entry.ref)){
+   if(mode==='toggle'&&entry.pack==='kokonut'&&daily05Slugs.includes(entry.slug)){
+    await checkDaily05(page,frame,entry,{mid:true});midAction={actionDelayMs:60,nativeReduced:true};
+   }else if(mode==='toggle'&&fiftyRefs.has(entry.ref)){
     await checkFifty(page,frame,entry,{mid:true});midAction={nativeReduced:true};
    }else if(mode==='toggle'&&entry.pack==='smoothui'&&nextSlugs.has(entry.slug)){
     await checkNext(page,frame,entry,{mid:true});midAction={actionDelayMs:60,nativeReduced:true};
