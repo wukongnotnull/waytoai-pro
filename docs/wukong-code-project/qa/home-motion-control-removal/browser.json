@@ -1,0 +1,85 @@
+{
+  "layout": {
+    "buttons": 0,
+    "controlRows": 0,
+    "overflow": false,
+    "padding": "24px",
+    "ratio": "2.18 / 1",
+    "sequence": [
+      "section-header",
+      "product-spotlight-grid"
+    ],
+    "stories": 13,
+    "width": 827
+  },
+  "playback": {
+    "visible": true,
+    "animations": [
+      {
+        "state": "running",
+        "duration": 12000,
+        "infinite": true
+      },
+      {
+        "state": "running",
+        "duration": 12000,
+        "infinite": true
+      },
+      {
+        "state": "running",
+        "duration": 12000,
+        "infinite": true
+      },
+      {
+        "state": "running",
+        "duration": 12000,
+        "infinite": true
+      },
+      {
+        "state": "running",
+        "duration": 12000,
+        "infinite": true
+      },
+      {
+        "state": "running",
+        "duration": 12000,
+        "infinite": true
+      },
+      {
+        "state": "running",
+        "duration": 12000,
+        "infinite": true
+      },
+      {
+        "state": "running",
+        "duration": 12000,
+        "infinite": true
+      },
+      {
+        "state": "running",
+        "duration": 12000,
+        "infinite": true
+      },
+      {
+        "state": "running",
+        "duration": 12000,
+        "infinite": true
+      },
+      {
+        "state": "running",
+        "duration": 12000,
+        "infinite": true
+      },
+      {
+        "state": "running",
+        "duration": 12000,
+        "infinite": true
+      },
+      {
+        "state": "running",
+        "duration": 12000,
+        "infinite": true
+      }
+    ]
+  }
+}

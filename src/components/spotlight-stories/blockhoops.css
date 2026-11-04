@@ -92,3 +92,8 @@
 .story-blockhoops .bh-captions { display: grid; grid-column: 1 / -1; min-height: 0; margin: 0; padding-top: 6px; text-align: left; align-items: start; }
 .story-blockhoops .bh-caption { grid-area: 1 / 1; opacity: 0; font-size: clamp(13px, 2.5cqi, 14px); line-height: 1.25; overflow-wrap: anywhere; }
 .story-blockhoops .bh-caption-result { opacity: 1; }
+
+/* The homepage's wider frame has no caption row; the game sidebar stays intact. */
+#home-root #work .story-blockhoops {
+  grid-template-rows: minmax(0, 1fr);
+}

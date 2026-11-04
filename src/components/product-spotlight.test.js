@@ -194,21 +194,9 @@ it('keeps feature text escaped while adding an ornamental motion graphic', () =>
   expect(document.querySelector('.product-spotlight-features svg')?.getAttribute('aria-hidden')).toBe('true')
 })
 
-it.each([
-  ['zh-CN', '暂停动画', '播放动画'],
-  ['zh-TW', '暫停動畫', '播放動畫'],
-  ['en', 'Pause animations', 'Play animations'],
-])('renders one localized animation control outside the card links in %s', (locale, pause, play) => {
+it.each(['zh-CN', 'zh-TW', 'en'])('renders all cards without animation controls or an empty control row in %s', locale => {
   const document = new JSDOM(buildHomeHtml(locale)).window.document
-  const toggles = document.querySelectorAll('#work [data-spotlight-toggle]')
-  expect(toggles).toHaveLength(1)
-  const toggle = toggles[0]
-  expect(toggle.tagName).toBe('BUTTON')
-  expect(toggle.type).toBe('button')
-  expect(toggle.hidden).toBe(true)
-  expect(toggle.dataset.pauseLabel).toBe(pause)
-  expect(toggle.dataset.playLabel).toBe(play)
-  expect(toggle.querySelector('[data-spotlight-toggle-label]').textContent).toBe(pause)
-  expect(toggle.closest('a')).toBeNull()
+  expect(document.querySelectorAll('#work [data-spotlight-toggle]').length).toBe(0)
+  expect(document.querySelectorAll('#work .product-motion-controls').length).toBe(0)
   expect(document.querySelectorAll('#work .chronobee-spotlight')).toHaveLength(13)
 })

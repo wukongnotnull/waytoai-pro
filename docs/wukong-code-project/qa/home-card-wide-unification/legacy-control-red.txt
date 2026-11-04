@@ -1,0 +1,36 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro-home-wide-merge-20261104
+
+ ❯ src/components/product-spotlight.test.js (16 tests | 3 failed) 365ms
+   × renders one localized animation control outside the card links in zh-CN 40ms
+   × renders one localized animation control outside the card links in zh-TW 24ms
+   × renders one localized animation control outside the card links in en 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/product-spotlight.test.js > renders one localized animation control outside the card links in zh-CN
+ FAIL  src/components/product-spotlight.test.js > renders one localized animation control outside the card links in zh-TW
+ FAIL  src/components/product-spotlight.test.js > renders one localized animation control outside the card links in en
+AssertionError: expected  to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/components/product-spotlight.test.js:204:19
+    202|   const document = new JSDOM(buildHomeHtml(locale)).window.document
+    203|   const toggles = document.querySelectorAll('#work [data-spotlight-tog…
+    204|   expect(toggles).toHaveLength(1)
+       |                   ^
+    205|   const toggle = toggles[0]
+    206|   expect(toggle.tagName).toBe('BUTTON')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 13 passed (16)
+   Start at  11:03:33
+   Duration  1.35s (transform 114ms, setup 0ms, import 823ms, tests 365ms, environment 0ms)

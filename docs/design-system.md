@@ -589,11 +589,11 @@ html[lang="zh-TW"] {
 
 **已删除**：`float` / `floatReverse` / `pulse`（浮动装饰的关键帧）、按钮 hover 位移、卡片 hover 位移与缩放。
 
-首页13张作品卡片均使用原创DOM/SVG剧情，每片为12秒共同时间线与4幕三语字幕，围绕实际功能表现“问题→动作→结果”。保留整卡导航和原正文，首次进入视口从开场播放，之后循环；hover/focus保留进度。三张原样片表现刘海速记与本机保存、传球偏好与团队接应、提炼规则后从受阻点改道。其余十张分别表现样板复用、机械动作与拆解、Git关系与文件变更、计时归档、审阅后整理、失败测试到验证、提示词改稿、社区连接、知识迁移和交流答疑。不同产品各自绘景，不将自动示意当作真实操作。
+首页13张作品卡片均使用原创DOM/SVG剧情，每片为12秒共同时间线，围绕实际功能表现“问题→动作→结果”。4幕三语字幕数据仍在DOM中保留，首页不显示独立旁白栏；各片ARIA剧情摘要保留。保留整卡导航和原正文，首次进入视口从开场播放，之后循环；hover/focus保留进度。三张原样片表现刘海速记与本机保存、传球偏好与团队接应、提炼规则后从受阻点改道。其余十张分别表现样板复用、机械动作与拆解、Git关系与文件变更、计时归档、审阅后整理、失败测试到验证、提示词改稿、社区连接、知识迁移和交流答疑。不同产品各自绘景，不将自动示意当作真实操作。
 
-作品区三语暂停/播放按钮控制全部13片；手动暂停保持进度并优先于自动恢复，离屏和隐藏页面暂停。reduce立即取消动画并隐藏控制，展示完整静态成果；无JS或动画API时同样可读。SVG动作锚点由各场景明确坐标系，运动层收束后复位、环境层连续，不移动整张卡片。新增十片共用frame/sequence，仅共享外壳、12秒时钟及字幕窗口，场景与因果独立。无story copy的组件调用（含Showcase）保留旧共享静态图形。详见 [完整剧情spec](./wukong-code-project/specs/2026-11-03-1934-home-story-catalog-design.md) 与 [验收记录](./wukong-code-project/qa/home-story-catalog/README.md)；原 [三张样片精修](./wukong-code-project/specs/2026-11-03-1609-home-story-polish-design.md)仍作为历史依据。
+作品区不显示暂停/播放按钮或控制区占位，全部13片进入视口后自动循环；离屏和隐藏页面暂停。reduce立即取消动画，展示完整静态成果；无JS或动画API时同样可读。播放器保留可选控制接口。SVG动作锚点由各场景明确坐标系，运动层收束后复位、环境层连续，不移动整张卡片。新增十片共用frame/sequence，仅共享外壳、12秒时钟及字幕窗口，场景与因果独立。无story copy的组件调用（含Showcase）保留旧共享静态图形。当前控制区决定见 [移除按钮spec](./wukong-code-project/specs/2026-11-04-home-motion-control-removal-design.md)；[完整剧情spec](./wukong-code-project/specs/2026-11-03-1934-home-story-catalog-design.md) 与 [验收记录](./wukong-code-project/qa/home-story-catalog/README.md)、原 [三张样片精修](./wukong-code-project/specs/2026-11-03-1609-home-story-polish-design.md)作为历史依据。
 
-全部13张作品视觉外框统一为 `border-box` 3:2，移除内容驱动的最小高度，画面和字幕均在8px内框中。各端上图下文，尺寸与循环一致。新增十片采用14px元信息行、自适应主场景与36px字幕底栏，字幕13–14px；关键图形和文字由各片按手机预算绘制。Showcase混合网格中的窄作品示例采用上图下文。详见 [3:2 spec](./wukong-code-project/specs/2026-11-03-1920-home-visual-three-two-design.md)；[3:2尺寸验收](./wukong-code-project/qa/home-visual-three-two/README.md)及[16:9验收](./wukong-code-project/qa/home-visual-ratio/README.md)作为阶段历史保留。
+首页全部13张作品卡片沿用用户认可的Motion Prompt宽屏样板：`border-box` 2.18:1视觉外框、24px卡片内边距、8px画内留白、12px等宽分类小字与8px分类下距，语言行高沿用本站token。各端上图下文，原图文gap与卡间gap保留。首页皮肤隐藏产品角标、剧情示意及独立字幕/分隔线，并释放其占用的布局行；动画内部的比分、控件、材料、规则和功能文字保留。Qnoto、Block Hoops、盘古各自补首页限定的场景容纳规则。Showcase及共享基础仍使用3:2静态图形。当前决定见 [统一宽屏spec](./wukong-code-project/specs/2026-11-04-1021-home-card-wide-unification-design.md)；[3:2尺寸验收](./wukong-code-project/qa/home-visual-three-two/README.md)及[16:9验收](./wukong-code-project/qa/home-visual-ratio/README.md)作为阶段历史保留。
 
 **降级**：全部进场动画包在 `@media (prefers-reduced-motion: no-preference)` 内；`reduce` 下动画时长归零。
 

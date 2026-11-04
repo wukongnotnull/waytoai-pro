@@ -1,4 +1,4 @@
-import { escapeAttr, escapeHtml } from '../components/html.js'
+import { escapeHtml } from '../components/html.js'
 import { renderNavbar } from '../components/navbar.js'
 import { renderHero } from '../components/hero.js'
 import { renderSectionHeader } from '../components/section-header.js'
@@ -109,13 +109,6 @@ export function buildHomeHtml(locale = DEFAULT_LOCALE) {
               subtitle: home.products.subtitle,
               showDivider: true,
             })}
-            <div class="product-motion-controls">
-                <button type="button" class="btn btn-tertiary product-motion-toggle" data-spotlight-toggle hidden aria-pressed="false" data-pause-label="${escapeAttr(home.products.motion.pause)}" data-play-label="${escapeAttr(home.products.motion.play)}">
-                    <svg class="product-motion-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg>
-                    <svg class="product-motion-play" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg>
-                    <span data-spotlight-toggle-label>${escapeHtml(home.products.motion.pause)}</span>
-                </button>
-            </div>
             <div class="product-spotlight-grid">
             ${home.products.spotlights
               .map((spotlight) =>
