@@ -2,7 +2,7 @@
 
 来源版本不升级；两源均为既有MIT输入锁，依赖来自既有npm锁，字体为本地Inter/OFL。所有新增raw文件由Git对象快照导入，并逐文件核对original/adapted SHA256。
 
-| 候选 | 最近存量与差异 |
+| 本轮正式条目 | 最近存量与差异 |
 | --- | --- |
 | smoothui--emboss-surface | 154聚光灯/L369照片：成对材质明暗阴影随光向改变，而非光斑或卡片倾斜 |
 | smoothui--folder-reveal | L369照片扇出：增加文件夹前盖与受控开合 |
@@ -28,3 +28,7 @@
 检索：前期Cult d71b1428、Bund c0746861、UI Beats e1c367ac均有源码/明确MIT，但本轮优先贯通已锁两源。Cult poll/family需要额外Radix/Vaul闭包；Bund磁吸/文字变形/流星重复，UI Beats普通按钮/渐变背景与已有近似，未导入，不计页脚。新搜索animation+React+MIT返回motion、react-spring、react-animations、react-three-fiber、react-move、pixel-art-react、rive-react、rodal：前五为底层运行库，不是直接可验收的新组件；pixel-art-react完整绘图应用与本次像素编辑同用途，未引入；Rive需要另外审查资源许可，不接入；rodal通用模态与049重复。检索失败/空结果不计候选。
 
 排除：Animata notes/storage/study/sleep缺少本次所需真实状态动效或仅静态布局；shopping checkbox通用行为重复。Smooth AI citation与L224重复；exposure slider与D011近似；未为凑数纳入。正式新增仍以最终验收为准。
+
+## 最终生产验收完成
+
+本轮20项正式验收，缺口0，修复不额外计数。最终V10完整本地、必要PR/main CI-CD、官方smoke与真实生产检查全部通过；原失败/取消不覆盖。完整清单、环境、数量/矩阵、重试、证据和时间条件见[验证记录](../qa/motion-daily-20261104/verification.md)。按用户要求不操作Projects；清理在记录PR合并后实施，实际结果写持久验证记录、memory及issue68。
