@@ -1875,5 +1875,149 @@
     "new": "              <div className=\"flex flex-col items-start\">",
     "expectedCount": 1,
     "why": "Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/country-picker/index.tsx",
+    "old": "  const dialogContent = (\n    <AnimatePresence>",
+    "new": "  const dialogContent = (\n    <>\n    {shouldReduceMotion ? <style>{`[data-country-layer=\"${listboxId}\"]{opacity:${open ? 1 : 0}!important;transform:none!important;filter:none!important;${open ? \"\" : \"visibility:hidden!important;pointer-events:none!important;\"}}`}</style> : null}\n    <AnimatePresence>",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/country-picker/index.tsx",
+    "old": "    </AnimatePresence>\n  );",
+    "new": "    </AnimatePresence>\n    </>\n  );",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/country-picker/index.tsx",
+    "old": "<motion.div\n",
+    "new": "<motion.div\n            data-country-layer={listboxId}\n",
+    "expectedCount": 3,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/unlock-face-id/index.tsx",
+    "old": "  const canAnimate = !shouldReduceMotion;",
+    "new": "  const canAnimate = !shouldReduceMotion;\n  const IconContainer = canAnimate ? motion.svg : \"svg\";",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/unlock-face-id/index.tsx",
+    "old": "<motion.svg\n          animate={{\n            x: status === \"error\" && canAnimate ? SHAKE_KEYFRAMES : 0,\n          }}",
+    "new": "<IconContainer\n          animate={canAnimate ? { x: status === \"error\" ? SHAKE_KEYFRAMES : 0 } : undefined}",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/unlock-face-id/index.tsx",
+    "old": "              : INSTANT\n          }\n          viewBox",
+    "new": "              : undefined\n          }\n          viewBox",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/unlock-face-id/index.tsx",
+    "old": "</motion.svg>",
+    "new": "</IconContainer>",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "import { useEffect, useState } from \"react\";",
+    "new": "import { Fragment, useEffect, useState } from \"react\";",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "  const shouldReduceMotion = useReducedMotion();",
+    "new": "  const shouldReduceMotion = useReducedMotion();\n  const MetadataPresence = shouldReduceMotion ? Fragment : AnimatePresence;",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "<AnimatePresence>",
+    "new": "<MetadataPresence>",
+    "expectedCount": 2,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "</AnimatePresence>",
+    "new": "</MetadataPresence>",
+    "expectedCount": 2,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ransom-note/index.tsx",
+    "old": "        {scraps.map((scrap, index) => {",
+    "new": "        {scraps.map((scrap, index) => {\n          if (shouldReduceMotion) return <span\n            className={cn(\"inline-block select-none whitespace-pre\", !scrap.isWhitespace && \"rounded-sm px-1 py-0.5 shadow-sm ring-1 ring-black/10\")}\n            key={index}\n            style={{backgroundColor:scrap.backgroundColor,color:scrap.isWhitespace ? undefined : SCRAP_TEXT_COLOR,fontFamily:scrap.fontFamily,fontSize:`${scrap.fontScale}em`,transform:`rotate(${scrap.rotation}deg) skewX(${scrap.skew}deg)`,transformOrigin:\"50% 50%\",opacity:1}}\n          >{scrap.char}</span>;",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/social-selector/index.tsx",
+    "old": "  const shouldReduceMotion = useReducedMotion();",
+    "new": "  const shouldReduceMotion = useReducedMotion();\n  const DomainLink = shouldReduceMotion ? \"a\" : motion.a;",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/social-selector/index.tsx",
+    "old": "<motion.a",
+    "new": "<DomainLink",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/social-selector/index.tsx",
+    "old": "</motion.a>",
+    "new": "</DomainLink>",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/social-selector/index.tsx",
+    "old": "? { opacity: 1 }",
+    "new": "? undefined",
+    "expectedCount": 2,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/social-selector/index.tsx",
+    "old": "? { opacity: 0, transition: { duration: 0 } }",
+    "new": "? undefined",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/social-selector/index.tsx",
+    "old": "shouldReduceMotion ? { duration: 0 } : { duration: 0.25 }",
+    "new": "shouldReduceMotion ? undefined : { duration: 0.25 }",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
   }
 ]

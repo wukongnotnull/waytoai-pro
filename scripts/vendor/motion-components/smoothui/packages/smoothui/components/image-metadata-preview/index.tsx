@@ -4,7 +4,7 @@ import SmoothButton from "@smoothui/packages/smoothui/components/smooth-button";
 import { ChevronUp, CircleX, Share } from "lucide-react";
 import { motion } from "motion/react";
 import { PreviewPresence as AnimatePresence, useReducedMotion } from "@smoothui/packages/smoothui-utils/cn";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import useMeasure from "react-use-measure";
 
 export interface ImageMetadata {
@@ -36,6 +36,7 @@ export default function ImageMetadataPreview({
   const [elementRef, bounds] = useMeasure();
   const [controlsRef, controlsBounds] = useMeasure();
   const shouldReduceMotion = useReducedMotion();
+  const MetadataPresence = shouldReduceMotion ? Fragment : AnimatePresence;
   const ImageContainer = shouldReduceMotion ? "div" : motion.div;
   const imageLift = openInfo ? -Math.max(0, bounds.height - controlsBounds.height) : 0;
 
@@ -98,7 +99,7 @@ export default function ImageMetadataPreview({
           >
             Connect
           </SmoothButton>
-          <AnimatePresence>
+          <MetadataPresence>
             {openInfo ? null : (
               <motion.button
                 animate={
@@ -124,9 +125,9 @@ export default function ImageMetadataPreview({
                 <ChevronUp aria-hidden="true" size={16} />
               </motion.button>
             )}
-          </AnimatePresence>
+          </MetadataPresence>
         </div>
-        <AnimatePresence>
+        <MetadataPresence>
           {openInfo ? (
             <motion.div
               animate={
@@ -197,7 +198,7 @@ export default function ImageMetadataPreview({
               </div>
             </motion.div>
           ) : null}
-        </AnimatePresence>
+        </MetadataPresence>
       </div>
     </div>
   );

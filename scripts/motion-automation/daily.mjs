@@ -2,6 +2,8 @@ import {spawn} from 'node:child_process'
 import {chromium} from 'playwright'
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
 import {checkDaily} from './daily-checks.mjs'
+import {newDailySlugs} from './daily-20261104-checks.mjs'
+import {checkNewMidAction} from './daily-20261104-mid.mjs'
 import {selectValidationEntries} from './validation-plan.mjs'
 import assert from 'node:assert/strict'
 
@@ -57,16 +59,21 @@ async function runGroup({locale,width,mode}){
    }
    await frame.locator('html[data-static="'+(mode==='initial'?'true':'false')+'"]').waitFor()
    await page.locator('#detail iframe').scrollIntoViewIfNeeded()
-   if(mode==='toggle'){
-    await page.emulateMedia({reducedMotion:'reduce'})
-    await frame.locator('html[data-static=true]').waitFor()
+   let midAction
+   if(mode==='toggle'&&newDailySlugs.has(entry.slug)){
+    midAction=await checkNewMidAction(page,frame,entry)
+   }else{
+    if(mode==='toggle'){
+     await page.emulateMedia({reducedMotion:'reduce'})
+     await frame.locator('html[data-static=true]').waitFor()
+    }
+    await checkDaily(page,frame,entry)
    }
-   await checkDaily(page,frame,entry)
    await page.locator('#detail iframe').scrollIntoViewIfNeeded()
    if(entry.slug==='domain')await page.waitForTimeout(100)
    await page.screenshot({path:out+'/'+name+'.png'})
    assert.deepEqual(errors.slice(errorStart),[])
-   results.push({ref:entry.ref,locale:locale||'zh-CN',width,mode,status:'passed',durationMs:Math.round(performance.now()-caseStarted)})
+   results.push({ref:entry.ref,locale:locale||'zh-CN',width,mode,status:'passed',...(midAction?{midAction}:{}),durationMs:Math.round(performance.now()-caseStarted)})
    console.log('Daily passed '+name)
   }catch(error){
    results.push({ref:entry.ref,locale:locale||'zh-CN',width,mode,status:'failed',error:String(error),errors:errors?.slice(errorStart)??[],durationMs:Math.round(performance.now()-caseStarted)})

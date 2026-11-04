@@ -375,10 +375,13 @@ const CountryPicker = ({
     : 0;
 
   const dialogContent = (
+    <>
+    {shouldReduceMotion ? <style>{`[data-country-layer="${listboxId}"]{opacity:${open ? 1 : 0}!important;transform:none!important;filter:none!important;${open ? "" : "visibility:hidden!important;pointer-events:none!important;"}}`}</style> : null}
     <AnimatePresence>
       {open ? (
         <>
           <motion.div
+            data-country-layer={listboxId}
             animate={{ opacity: 1 }}
             className="fixed inset-0 z-[80] bg-background/70 backdrop-blur-sm"
             exit={{ opacity: 0 }}
@@ -387,6 +390,7 @@ const CountryPicker = ({
             transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
           />
           <motion.div
+            data-country-layer={listboxId}
             animate={{ opacity: 1 }}
             className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto px-4 py-16 sm:p-16"
             exit={{ opacity: 0 }}
@@ -394,6 +398,7 @@ const CountryPicker = ({
             transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
           >
             <motion.div
+            data-country-layer={listboxId}
               animate={
                 shouldReduceMotion
                   ? { opacity: 1 }
@@ -530,6 +535,7 @@ const CountryPicker = ({
         </>
       ) : null}
     </AnimatePresence>
+    </>
   );
 
   return (

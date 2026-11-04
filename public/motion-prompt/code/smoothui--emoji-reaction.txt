@@ -3746,10 +3746,13 @@ const CountryPicker = ({
     : 0;
 
   const dialogContent = (
+    <>
+    {shouldReduceMotion ? <style>{`[data-country-layer="${listboxId}"]{opacity:${open ? 1 : 0}!important;transform:none!important;filter:none!important;${open ? "" : "visibility:hidden!important;pointer-events:none!important;"}}`}</style> : null}
     <AnimatePresence>
       {open ? (
         <>
           <motion.div
+            data-country-layer={listboxId}
             animate={{ opacity: 1 }}
             className="fixed inset-0 z-[80] bg-background/70 backdrop-blur-sm"
             exit={{ opacity: 0 }}
@@ -3758,6 +3761,7 @@ const CountryPicker = ({
             transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
           />
           <motion.div
+            data-country-layer={listboxId}
             animate={{ opacity: 1 }}
             className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto px-4 py-16 sm:p-16"
             exit={{ opacity: 0 }}
@@ -3765,6 +3769,7 @@ const CountryPicker = ({
             transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
           >
             <motion.div
+            data-country-layer={listboxId}
               animate={
                 shouldReduceMotion
                   ? { opacity: 1 }
@@ -3901,6 +3906,7 @@ const CountryPicker = ({
         </>
       ) : null}
     </AnimatePresence>
+    </>
   );
 
   return (
@@ -6490,7 +6496,7 @@ import SmoothButton from "@smoothui/packages/smoothui/components/smooth-button";
 import { ChevronUp, CircleX, Share } from "lucide-react";
 import { motion } from "motion/react";
 import { PreviewPresence as AnimatePresence, useReducedMotion } from "@smoothui/packages/smoothui-utils/cn";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import useMeasure from "react-use-measure";
 
 export interface ImageMetadata {
@@ -6522,6 +6528,7 @@ export default function ImageMetadataPreview({
   const [elementRef, bounds] = useMeasure();
   const [controlsRef, controlsBounds] = useMeasure();
   const shouldReduceMotion = useReducedMotion();
+  const MetadataPresence = shouldReduceMotion ? Fragment : AnimatePresence;
   const ImageContainer = shouldReduceMotion ? "div" : motion.div;
   const imageLift = openInfo ? -Math.max(0, bounds.height - controlsBounds.height) : 0;
 
@@ -6584,7 +6591,7 @@ export default function ImageMetadataPreview({
           >
             Connect
           </SmoothButton>
-          <AnimatePresence>
+          <MetadataPresence>
             {openInfo ? null : (
               <motion.button
                 animate={
@@ -6610,9 +6617,9 @@ export default function ImageMetadataPreview({
                 <ChevronUp aria-hidden="true" size={16} />
               </motion.button>
             )}
-          </AnimatePresence>
+          </MetadataPresence>
         </div>
-        <AnimatePresence>
+        <MetadataPresence>
           {openInfo ? (
             <motion.div
               animate={
@@ -6683,7 +6690,7 @@ export default function ImageMetadataPreview({
               </div>
             </motion.div>
           ) : null}
-        </AnimatePresence>
+        </MetadataPresence>
       </div>
     </div>
   );
@@ -10179,6 +10186,11 @@ const RansomNote = ({
         className="flex flex-wrap items-baseline leading-none"
       >
         {scraps.map((scrap, index) => {
+          if (shouldReduceMotion) return <span
+            className={cn("inline-block select-none whitespace-pre", !scrap.isWhitespace && "rounded-sm px-1 py-0.5 shadow-sm ring-1 ring-black/10")}
+            key={index}
+            style={{backgroundColor:scrap.backgroundColor,color:scrap.isWhitespace ? undefined : SCRAP_TEXT_COLOR,fontFamily:scrap.fontFamily,fontSize:`${scrap.fontScale}em`,transform:`rotate(${scrap.rotation}deg) skewX(${scrap.skew}deg)`,transformOrigin:"50% 50%",opacity:1}}
+          >{scrap.char}</span>;
           const restState: RansomNoteRestState = {
             opacity: 1,
             rotate: scrap.rotation,
@@ -10633,6 +10645,7 @@ export default function SocialSelector({
     platforms[0]
   );
   const shouldReduceMotion = useReducedMotion();
+  const DomainLink = shouldReduceMotion ? "a" : motion.a;
   const selectedPlatform = controlledSelected ?? internalSelected;
 
   return (
@@ -10695,32 +10708,32 @@ export default function SocialSelector({
         <p className="text-md text-primary-foreground">
           Updates on{" "}
           <span className="font-medium text-foreground">
-            <motion.a
+            <DomainLink
               animate={
                 shouldReduceMotion
-                  ? { opacity: 1 }
+                  ? undefined
                   : { filter: "blur(0px)", opacity: 1, y: 0 }
               }
               exit={
                 shouldReduceMotion
-                  ? { opacity: 0, transition: { duration: 0 } }
+                  ? undefined
                   : { filter: "blur(5px)", opacity: 0, y: -10 }
               }
               href={selectedPlatform.url}
               initial={
                 shouldReduceMotion
-                  ? { opacity: 1 }
+                  ? undefined
                   : { filter: "blur(5px)", opacity: 0, y: 10 }
               }
               key={selectedPlatform.domain}
               rel="noopener noreferrer"
               target="_blank"
               transition={
-                shouldReduceMotion ? { duration: 0 } : { duration: 0.25 }
+                shouldReduceMotion ? undefined : { duration: 0.25 }
               }
             >
               {selectedPlatform.domain}
-            </motion.a>
+            </DomainLink>
           </span>
           <br />
           <a
@@ -12066,6 +12079,7 @@ const UnlockFaceId = ({
 }: UnlockFaceIdProps) => {
   const shouldReduceMotion = Boolean(useReducedMotion());
   const canAnimate = !shouldReduceMotion;
+  const IconContainer = canAnimate ? motion.svg : "svg";
   const isControlled = controlledStatus !== undefined;
   const [internalStatus, setInternalStatus] = useState<UnlockStatus>("idle");
   const status = isControlled ? controlledStatus : internalStatus;
@@ -12130,16 +12144,14 @@ const UnlockFaceId = ({
         style={{ height: size, width: size }}
         type="button"
       >
-        <motion.svg
-          animate={{
-            x: status === "error" && canAnimate ? SHAKE_KEYFRAMES : 0,
-          }}
+        <IconContainer
+          animate={canAnimate ? { x: status === "error" ? SHAKE_KEYFRAMES : 0 } : undefined}
           aria-hidden="true"
           className="h-full w-full overflow-visible"
           transition={
             canAnimate
               ? { duration: SHAKE_DURATION, ease: EASE_IN_OUT }
-              : INSTANT
+              : undefined
           }
           viewBox={`0 0 ${VIEWBOX} ${VIEWBOX}`}
         >
@@ -12181,7 +12193,7 @@ const UnlockFaceId = ({
               />
             )}
           </AnimatePresence>
-        </motion.svg>
+        </IconContainer>
       </button>
 
       <p
@@ -13606,8 +13618,8 @@ export function PreviewPresence({children,...props}:any){const reduced=useReduce
       "source": "packages/smoothui/components/country-picker/index.tsx",
       "target": "packages/smoothui/components/country-picker/index.tsx",
       "originalSha256": "88849f48506d61e5567ccf393fe9b83f5985bf5fed0d9b294853a94fa558a69d",
-      "sha256": "1ffb20ca6a6efe0c9b5abd0e7a992fe0dc3d810500fc5d496cd26f21d1a22ad7",
-      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; A static clock cannot run the delayed autofocus. Focus the actual search input synchronously in reduced mode, cancel a pending normal delay on preference change, preserve an existing dialog focus and restore the original trigger on close."
+      "sha256": "360a72c76a350d964e4d7de6b1b136b7caa673891d41b3ac0b640541a7cac061",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; A static clock cannot run the delayed autofocus. Focus the actual search input synchronously in reduced mode, cancel a pending normal delay on preference change, preserve an existing dialog focus and restore the original trigger on close.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
     },
     {
       "source": "packages/smoothui/components/pixel-brush-canvas/index.tsx",
@@ -13627,15 +13639,15 @@ export function PreviewPresence({children,...props}:any){const reduced=useReduce
       "source": "packages/smoothui/components/unlock-face-id/index.tsx",
       "target": "packages/smoothui/components/unlock-face-id/index.tsx",
       "originalSha256": "fe1037c2f9cfcddba0ad84f22c4c7067d795d6a93faefddbe559287c16a82476",
-      "sha256": "32f9575635bb7b4dc75b6312d4a87b9e9fb0c1bdb67d86de9372013c9a58cb66",
-      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Native static content must update synchronously at success with a frozen gallery clock; keep normal blur/opacity reveal unchanged."
+      "sha256": "86fe7c988c77bcd10dffe2500f806cba6750323be114f29eeba6cad02a2c90c7",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Native static content must update synchronously at success with a frozen gallery clock; keep normal blur/opacity reveal unchanged.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
     },
     {
       "source": "packages/smoothui/components/image-metadata-preview/index.tsx",
       "target": "packages/smoothui/components/image-metadata-preview/index.tsx",
       "originalSha256": "0756310164b5906fee04cdd11876d891628f31b47c7e425f8b8cca34f568741c",
-      "sha256": "e94760f2036bcdb8e4f8364f042233d337b3cf9d3a3b0c8f27a4955da9bbd18f",
-      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock."
+      "sha256": "ee8b237c33244d1bda068aa4512f45f458944ab35cc03e896f27a55beb1bb63d",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
     },
     {
       "source": "packages/smoothui/components/phototab/index.tsx",
@@ -13655,8 +13667,8 @@ export function PreviewPresence({children,...props}:any){const reduced=useReduce
       "source": "packages/smoothui/components/ransom-note/index.tsx",
       "target": "packages/smoothui/components/ransom-note/index.tsx",
       "originalSha256": "1521205ac6f34d246d1c108eec21f397ec21c427ef13c476cee37efc6d76f560",
-      "sha256": "44c89ac72399484b92c61fc0840b579f71999f73811be56e19900e6205ff8221",
-      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+      "sha256": "1a0f2cd63a39645a864fee0b40d5b085ee2c09f9871760328c3eadb2c4846338",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
     },
     {
       "source": "packages/smoothui/components/ai-reasoning/index.tsx",
@@ -13676,8 +13688,8 @@ export function PreviewPresence({children,...props}:any){const reduced=useReduce
       "source": "packages/smoothui/components/social-selector/index.tsx",
       "target": "packages/smoothui/components/social-selector/index.tsx",
       "originalSha256": "0b14789f2e94dea079b17e35878d59d29c967133bb372ddea350a5f91f3195b3",
-      "sha256": "fcefb7df33bdaab1d5de4e1fb59a2acc5a10d847aea24b0886136bdafbeb93b9",
-      "adaptation": "module alias only; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Reduced motion must retain the actual selected-platform indicator position on a frozen clock; render its native final transform and keep the normal spring and shared layout plate unchanged."
+      "sha256": "509f7abc137b05d8a8681a5f7ac82f8240e051ab85c0a20ecc9989346a6b2630",
+      "adaptation": "module alias only; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Reduced motion must retain the actual selected-platform indicator position on a frozen clock; render its native final transform and keep the normal spring and shared layout plate unchanged.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
     },
     {
       "source": "packages/smoothui/components/pixel-flow-field/index.tsx",

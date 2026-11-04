@@ -1946,6 +1946,22 @@
       "refs": [
         "smoothui--image-metadata-preview"
       ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-04-0018-motion-daily-design.md",
+      "at": "2026-11-04T05:21:56.000Z",
+      "summary": "Five real in-flight reduced-motion endpoints settle immediately without freezing intermediate opacity; normal motion and native control state retained.",
+      "files": [
+        "scripts/motion-components/reviewed-adaptations.json"
+      ],
+      "refs": [
+        "smoothui--country-picker",
+        "smoothui--unlock-face-id",
+        "smoothui--image-metadata-preview",
+        "smoothui--ransom-note",
+        "smoothui--social-selector"
+      ]
     }
   ],
   "excludedChanges": [
