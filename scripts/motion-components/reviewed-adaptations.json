@@ -1715,5 +1715,21 @@
     "new": "<AnimatePresence initial={false} mode=\"popLayout\" key={shouldReduceMotion ? `static-${chosenId}` : \"animated\"}>",
     "expectedCount": 1,
     "why": "Reduced preference may arrive during the option exit; replace only its Presence subtree so the selected receipt is unique and old choices cannot remain interactive."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-context-meter/index.tsx",
+    "old": "onFocus={() => hasBreakdown && setIsOpen(true)}",
+    "new": "onFocus={(event) => hasBreakdown && event.currentTarget.matches(\":focus-visible\") && setIsOpen(true)}",
+    "expectedCount": 1,
+    "why": "Trusted touch synthesizes hover/focus before click. Open on keyboard-visible focus or an actual hover-capable pointer so the subsequent click toggles only once; keep native keyboard, blur and mouse-leave behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-context-meter/index.tsx",
+    "old": "onMouseEnter={() => hasBreakdown && setIsOpen(true)}",
+    "new": "onMouseEnter={() => hasBreakdown && matchMedia(\"(hover: hover)\").matches && setIsOpen(true)}",
+    "expectedCount": 1,
+    "why": "Trusted touch synthesizes hover/focus before click. Open on keyboard-visible focus or an actual hover-capable pointer so the subsequent click toggles only once; keep native keyboard, blur and mouse-leave behavior."
   }
 ]

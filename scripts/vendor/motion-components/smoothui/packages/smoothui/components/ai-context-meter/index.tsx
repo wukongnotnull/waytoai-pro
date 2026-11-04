@@ -102,8 +102,8 @@ const AIContextMeter = ({
         disabled={!hasBreakdown}
         onBlur={() => setIsOpen(false)}
         onClick={() => setIsOpen((current) => !current)}
-        onFocus={() => hasBreakdown && setIsOpen(true)}
-        onMouseEnter={() => hasBreakdown && setIsOpen(true)}
+        onFocus={(event) => hasBreakdown && event.currentTarget.matches(":focus-visible") && setIsOpen(true)}
+        onMouseEnter={() => hasBreakdown && matchMedia("(hover: hover)").matches && setIsOpen(true)}
         onMouseLeave={() => setIsOpen(false)}
         type="button"
       >

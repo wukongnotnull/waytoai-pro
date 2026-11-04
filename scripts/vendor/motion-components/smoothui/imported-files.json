@@ -125,8 +125,8 @@
       "source": "packages/smoothui/components/ai-context-meter/index.tsx",
       "target": "packages/smoothui/components/ai-context-meter/index.tsx",
       "originalSha256": "385df2a6db6d37fb1c21a8a00e5ef2f880a5255bd7a64b89488078866dc32f77",
-      "sha256": "5b57829077ba2de5f70e7dac714100aff0ba11aabcf6c0ede924890731a16653",
-      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+      "sha256": "e575b2101705e66dbbe64fa6702d0b6d417eb5ddfe2ce21bd7f05b7b63276198",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Trusted touch synthesizes hover/focus before click. Open on keyboard-visible focus or an actual hover-capable pointer so the subsequent click toggles only once; keep native keyboard, blur and mouse-leave behavior.; Trusted touch synthesizes hover/focus before click. Open on keyboard-visible focus or an actual hover-capable pointer so the subsequent click toggles only once; keep native keyboard, blur and mouse-leave behavior."
     },
     {
       "source": "packages/smoothui/components/ai-approval/index.tsx",

@@ -27,3 +27,18 @@ it('lets native keyboard adjust actual embossed relief and retains a visible sho
  await angle.press('ArrowRight');expect(await angle.inputValue()).toBe('165')
  }catch(error){const out='.audit/daily-20261104-failures';mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/emboss-'+Date.now()+'.png'});throw error}finally{await page.close()}
 })
+it.each(['normal','initial','toggle'])('reveals the actual context breakdown on trusted native touch in %s mode',async mode=>{
+ const page=await browser.newPage({viewport:{width:390,height:640},isMobile:true,hasTouch:true,reducedMotion:mode==='initial'?'reduce':'no-preference'})
+ try{
+ await page.setContent('<iframe sandbox="allow-scripts" style="width:327px;height:184px;border:0"></iframe>')
+ const style=readFileSync('public/motion-prompt/components/preview.css','utf8')
+ await page.locator('iframe').evaluate((el,{style,bundle})=>{el.srcdoc='<!doctype html><style>'+style+'</style><body data-sample="ai-context-meter"><div id="root"></div><script src="data:text/javascript;base64,'+bundle+'"></script>'},{style,bundle})
+ const f=page.frameLocator('iframe'),button=f.getByRole('button',{name:/Context window/});await button.waitFor()
+ if(mode==='toggle')await page.emulateMedia({reducedMotion:'reduce'})
+ const r=await button.boundingBox(),cdp=await page.context().newCDPSession(page)
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:r.x+r.width/2,y:r.y+r.height/2,radiusX:1,radiusY:1,force:1,id:1}]})
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+ await f.getByText('Instructions',{exact:true}).waitFor({state:'visible',timeout:1500})
+ expect(await button.getAttribute('aria-expanded')).toBe('true')
+ }finally{await page.close()}
+})
