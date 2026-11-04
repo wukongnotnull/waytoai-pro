@@ -549,7 +549,7 @@ const CountryPicker = ({
       >
         {trigger ?? "Select country"}
       </SmoothButton>
-      {mounted ? createPortal(dialogContent, document.body) : null}
+      {mounted ? createPortal(dialogContent, document.querySelector('[data-smoothui="country-picker"]') || document.body) : null}
     </>
   );
 };

@@ -3921,7 +3921,7 @@ const CountryPicker = ({
       >
         {trigger ?? "Select country"}
       </SmoothButton>
-      {mounted ? createPortal(dialogContent, document.body) : null}
+      {mounted ? createPortal(dialogContent, document.querySelector('[data-smoothui="country-picker"]') || document.body) : null}
     </>
   );
 };
@@ -13619,8 +13619,8 @@ export function PreviewPresence({children,...props}:any){const reduced=useReduce
       "source": "packages/smoothui/components/country-picker/index.tsx",
       "target": "packages/smoothui/components/country-picker/index.tsx",
       "originalSha256": "88849f48506d61e5567ccf393fe9b83f5985bf5fed0d9b294853a94fa558a69d",
-      "sha256": "360a72c76a350d964e4d7de6b1b136b7caa673891d41b3ac0b640541a7cac061",
-      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; A static clock cannot run the delayed autofocus. Focus the actual search input synchronously in reduced mode, cancel a pending normal delay on preference change, preserve an existing dialog focus and restore the original trigger on close.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+      "sha256": "7b804642f7c12bd85d8715b311f93b2ff8f9c0e305394c5471122fc86f531f64",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; A static clock cannot run the delayed autofocus. Focus the actual search input synchronously in reduced mode, cancel a pending normal delay on preference change, preserve an existing dialog focus and restore the original trigger on close.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state.; Keep the actual dialog in the stable themed demo host so selected text and surface retain the same palette; standalone consumers without that host retain the upstream body fallback. No state, focus, animation or global CSS change."
     },
     {
       "source": "packages/smoothui/components/pixel-brush-canvas/index.tsx",
