@@ -223,8 +223,8 @@
       "source": "components/kokonutui/ai-redact.tsx",
       "target": "components/kokonutui/ai-redact.tsx",
       "originalSha256": "7e3126b56f927293bf7c6967ef27be7382f703bfd68771b26f4f63b4f5d88517",
-      "sha256": "4ee73924582683267618d645d2becf9aa3f608a85183af652e983bb9fcc6d271",
-      "adaptation": "module alias only; Subscribe local reply streaming to the real native preference after the user action.; Flush actual full reply pieces when native motion reduction changes mid-reply.; Remove unused initial-only hook.; Use immediate readable reply scrolling under current native reduction."
+      "sha256": "32570e29dd567e6e2535a1ea7999d45ecc394d89d2ac3d7eaf3338c49164e418",
+      "adaptation": "module alias only; Subscribe local reply streaming to the real native preference after the user action.; Flush actual full reply pieces when native motion reduction changes mid-reply.; Remove unused initial-only hook.; Use immediate readable reply scrolling under current native reduction.; Use the locked Motion presence API to complete real reduced exits without retaining old controls.; Preserve normal token fade exactly; reduced current chips use native buttons and real removed chips acknowledge presence immediately, so the emptied composer cannot overlay replies or retain keyboard stops.; Render the actually selected native static view background under reduction, retaining normal shared-layout movement.; The selected view must occupy its own button, not an old frozen projection from the other view.; Switch actual restored/masked segments directly under native reduced motion rather than waiting on a frozen exit.; Keep real placeholder/value restoration and the always-hidden secret invariant operable under reduced clocks; preserve normal per-token ripple unchanged."
     }
   ]
 }
