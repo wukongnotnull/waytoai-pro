@@ -153,8 +153,8 @@
       "source": "components/kokonutui/pull-cord.tsx",
       "target": "components/kokonutui/pull-cord.tsx",
       "originalSha256": "e41497166fbd3f634b36906d624e44f6117319b6f655f4281c3b0f4c701102de",
-      "sha256": "9dba256d1ce6424d04f3bc2e7ee5894d1b8e2785d9649842f89d23a2a2f476f7",
-      "adaptation": "module alias only"
+      "sha256": "68483b76e541770c0441281afb2fa2f6a9a896a047052b5cc1f59f87b9712aa3",
+      "adaptation": "module alias only; Native mid-drag/release uses the actual current preference. Cancel inertial work, retain an active real hold, and settle unheld rope to its original static rest; normal physics unchanged.; A static reduced hold is controlled by native pointer moves, without scheduling a paused animation loop.; Keep actual threshold switching and direct held geometry under reduction; the existing true pointer-up handler then draws the actual static rest endpoint."
     },
     {
       "source": "components/kokonutui/receipt-printer.tsx",

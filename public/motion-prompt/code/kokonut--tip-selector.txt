@@ -13912,11 +13912,17 @@ export default function PullCord({
 
   useEffect(() => {
     const s = sim.current;
-    s.reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    return () => cancelAnimationFrame(s.raf);
-  }, []);
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const change = () => {
+      s.reduceMotion = media.matches;
+      if (!media.matches) return;
+      cancelAnimationFrame(s.raf);s.raf=0;s.last=0;s.carry=0;
+      if(s.held<0){s.xs.set(REST.xs);s.ys.set(REST.ys);s.pxs.set(REST.xs);s.pys.set(REST.ys);draw()}
+      else {s.pxs.set(s.xs);s.pys.set(s.ys)}
+    };
+    media.addEventListener('change',change);change();
+    return () => {media.removeEventListener('change',change);cancelAnimationFrame(s.raf)};
+  }, [draw]);
 
   const localPoint = (event: PointerEvent) => {
     const rect = svgRef.current?.getBoundingClientRect();
@@ -13974,7 +13980,7 @@ export default function PullCord({
     s.targetY = s.ys[nearest];
     s.armed = true;
     setGrabbing(true);
-    wake();
+    if (!s.reduceMotion) wake();
   };
 
   const handlePointerMove = (event: PointerEvent<SVGSVGElement>) => {
@@ -13994,6 +14000,10 @@ export default function PullCord({
       latest.current.toggle(!latest.current.checked);
     } else if (!s.armed && target.pull < CLICK_PULL * 0.4) {
       s.armed = true;
+    }
+    if (s.reduceMotion) {
+      s.xs[s.held]=target.x;s.ys[s.held]=target.y;
+      constrain();s.pxs.set(s.xs);s.pys.set(s.ys);draw();return;
     }
     wake();
   };
@@ -21500,8 +21510,8 @@ export function PreviewPresence({children,...props}:any){
       "source": "components/kokonutui/pull-cord.tsx",
       "target": "components/kokonutui/pull-cord.tsx",
       "originalSha256": "e41497166fbd3f634b36906d624e44f6117319b6f655f4281c3b0f4c701102de",
-      "sha256": "9dba256d1ce6424d04f3bc2e7ee5894d1b8e2785d9649842f89d23a2a2f476f7",
-      "adaptation": "module alias only"
+      "sha256": "68483b76e541770c0441281afb2fa2f6a9a896a047052b5cc1f59f87b9712aa3",
+      "adaptation": "module alias only; Native mid-drag/release uses the actual current preference. Cancel inertial work, retain an active real hold, and settle unheld rope to its original static rest; normal physics unchanged.; A static reduced hold is controlled by native pointer moves, without scheduling a paused animation loop.; Keep actual threshold switching and direct held geometry under reduction; the existing true pointer-up handler then draws the actual static rest endpoint."
     },
     {
       "source": "components/kokonutui/receipt-printer.tsx",

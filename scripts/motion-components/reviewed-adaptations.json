@@ -4475,5 +4475,29 @@
     "new": "    if (reduced) {\n      const hidden = masked || (hideSecrets && segment.kind === \"secret\");\n      return <span key={key} className={hidden ? \"inline-flex translate-y-[-1px] items-center rounded-[5px] bg-zinc-900/[0.07] px-1 align-middle font-mono text-[11px] text-zinc-600 leading-5 dark:bg-white/10 dark:text-zinc-300\" : \"underline decoration-zinc-400/70 decoration-dotted underline-offset-4 dark:decoration-zinc-500\"} title={hidden ? undefined : `Sent as ${segment.token}`}>{hidden ? segment.token : segment.value}</span>;\n    }\n    // Swaps ripple through the message one placeholder at a time.",
     "expectedCount": 1,
     "why": "Keep real placeholder/value restoration and the always-hidden secret invariant operable under reduced clocks; preserve normal per-token ripple unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/pull-cord.tsx",
+    "old": "  useEffect(() => {\n    const s = sim.current;\n    s.reduceMotion = window.matchMedia(\n      \"(prefers-reduced-motion: reduce)\"\n    ).matches;\n    return () => cancelAnimationFrame(s.raf);\n  }, []);",
+    "new": "  useEffect(() => {\n    const s = sim.current;\n    const media = window.matchMedia('(prefers-reduced-motion: reduce)');\n    const change = () => {\n      s.reduceMotion = media.matches;\n      if (!media.matches) return;\n      cancelAnimationFrame(s.raf);s.raf=0;s.last=0;s.carry=0;\n      if(s.held<0){s.xs.set(REST.xs);s.ys.set(REST.ys);s.pxs.set(REST.xs);s.pys.set(REST.ys);draw()}\n      else {s.pxs.set(s.xs);s.pys.set(s.ys)}\n    };\n    media.addEventListener('change',change);change();\n    return () => {media.removeEventListener('change',change);cancelAnimationFrame(s.raf)};\n  }, [draw]);",
+    "expectedCount": 1,
+    "why": "Native mid-drag/release uses the actual current preference. Cancel inertial work, retain an active real hold, and settle unheld rope to its original static rest; normal physics unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/pull-cord.tsx",
+    "old": "    s.armed = true;\n    setGrabbing(true);\n    wake();",
+    "new": "    s.armed = true;\n    setGrabbing(true);\n    if (!s.reduceMotion) wake();",
+    "expectedCount": 1,
+    "why": "A static reduced hold is controlled by native pointer moves, without scheduling a paused animation loop."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/pull-cord.tsx",
+    "old": "    } else if (!s.armed && target.pull < CLICK_PULL * 0.4) {\n      s.armed = true;\n    }\n    wake();",
+    "new": "    } else if (!s.armed && target.pull < CLICK_PULL * 0.4) {\n      s.armed = true;\n    }\n    if (s.reduceMotion) {\n      s.xs[s.held]=target.x;s.ys[s.held]=target.y;\n      constrain();s.pxs.set(s.xs);s.pys.set(s.ys);draw();return;\n    }\n    wake();",
+    "expectedCount": 1,
+    "why": "Keep actual threshold switching and direct held geometry under reduction; the existing true pointer-up handler then draws the actual static rest endpoint."
   }
 ]
