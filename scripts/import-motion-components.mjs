@@ -75,6 +75,7 @@ for(const id of ['magicui','primitives','movin','fancy','kokonut','affectui','sm
       if(reviewed.notes.length)adaptation+='; '+reviewed.notes.join('; ')
       bytes=Buffer.from(text)
     }
+    if(id==='animata'&&path.endsWith('.css')) {const reviewed=adaptReviewedSource(id,path,raw.toString());bytes=Buffer.from(reviewed.text);adaptation=reviewed.notes.join('; ')||'unchanged CSS'}
     if(path==='apps/www/styles/globals.css') {
       const text=raw.toString(),names=['accordion-down','accordion-up','meteor','line-shadow']
       let css='/* Selected upstream animation definitions; no website reset or tokens. */\n@theme {\n'

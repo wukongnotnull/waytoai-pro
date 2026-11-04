@@ -1,3 +1,4 @@
+import {fiftyAnimataSamples} from './fifty-catalog.mjs'
 // Reviewed upstream behavior and nearest-effect comparisons are in the Animata spec.
 export const animataSamples = [
   {
@@ -506,4 +507,5 @@ animataSamples.push({
   },
   "export": "VpnDailyDemo"
 })
+animataSamples.push(...fiftyAnimataSamples)
 export const animataSettings = Object.fromEntries(animataSamples.map(entry => [entry.slug, entry.parameters]))

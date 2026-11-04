@@ -106,6 +106,223 @@
       "originalSha256": "bc8e98f99137ac3c80cf0e473f278ee2656b2fb02c0c1b09f7b8239dcc7fb0e2",
       "sha256": "f4029ad1ac82cc5d89a6408cdd37d350ebad303fc5e72d87fa1098d497c392d7",
       "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/widget/shopping-list.tsx",
+      "target": "animata/widget/shopping-list.tsx",
+      "originalSha256": "831c070e2b72c586e2480c7295d64adc441e93e8ea7003bb3179cc17c17d27f6",
+      "sha256": "a9c6d41d123e3925c3379a5e5dfc68070f188ea86e71d34a22b6923c7679fa9c",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/list/transaction-list.tsx",
+      "target": "animata/list/transaction-list.tsx",
+      "originalSha256": "fbea3a0d04df437689ff608bf3732248286bac97ce899ca5b408d74b211e8c5c",
+      "sha256": "06e356efa19429187cdf0df35134922424683c5636c0a0eabd79048886257ba4",
+      "adaptation": "module alias only; Actual receipt-close acceptance found an unnamed icon button; give the real existing close action an accessible name.; Use the reviewed local static Presence adapter for actual receipt/fund reduced-motion completion.; All supplied transaction records are already shown; the source all-records button has no handler. Mark that non-action disabled instead of offering an inert navigation control.; Describe the disabled all-records summary accurately in the local sample."
+    },
+    {
+      "source": "animata/widget/fund-widget.tsx",
+      "target": "animata/widget/fund-widget.tsx",
+      "originalSha256": "facdaaf1cf26bacefa47e6b4d1f05051f334fc6a584a46684c8b171acadfe5ab",
+      "sha256": "805b0e78c98f1076f5593a0911c885128cfc7d63c1f4e282e2d8453b24a868f0",
+      "adaptation": "module alias only; Actual Enter acceptance found pointer-only fund markers; preserve their existing selection and add button semantics and keyboard activation.; Identify the actual active panel for scoped reduced-motion completion without exposing inactive fund content.; Use the reviewed local static Presence adapter for actual receipt/fund reduced-motion completion."
+    },
+    {
+      "source": "animata/widget/music-stack-interaction.tsx",
+      "target": "animata/widget/music-stack-interaction.tsx",
+      "originalSha256": "ca9d579d655ee44e40f70c5f919572d1ca57c4d277b575e7376baa9a8398056c",
+      "sha256": "19223fe28037ea4f06515fa1fc48bbd8bc609a72150df3c317d6e22ea4cf5658",
+      "adaptation": "module alias only; The parent mid-toggle froze in-progress layout compensation. Track actual native preference so reduced layouts can cancel Motion layout projection.; Retain selected grid/stack state while turning off only animated layout projection.; Cancel in-flight layout projection under reduced preference while keeping the same CSS target grid/stack geometry."
+    },
+    {
+      "source": "animata/skeleton/category-skeleton.tsx",
+      "target": "animata/skeleton/category-skeleton.tsx",
+      "originalSha256": "aaad7f487d558fff0a3c431911b5ee7dfbfb58ffe5f588f635cfee693732a22c",
+      "sha256": "c79c48926e6fe6288f529c219756c9ee142f2d9c4f1030b7490004761d6cc624",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/skeleton/category-glyphs.tsx",
+      "target": "animata/skeleton/category-glyphs.tsx",
+      "originalSha256": "ad956c1b077990a9aa2475168be0c5cf5db1b9016245cb276f899d17af832d84",
+      "sha256": "fe1655feefff76311eebf99473ba004ca835751a6e8c47a605c81990dd3f8bc2",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/skeleton/category-glyphs.css",
+      "target": "animata/skeleton/category-glyphs.css",
+      "originalSha256": "996af8ec74a7aaabbde7ac8958b0ea41871b4eeddcb9ecf83395073abf5d03bc",
+      "sha256": "4e4927a7ae6f0788fc98cd28baa942ec7082b592b1adea8790d1d50c984314e5",
+      "adaptation": "Do not import the upstream website global styles; preview selects intrinsic transition glyphs and keeps all glyph source attribution."
+    },
+    {
+      "source": "animata/text/text-explode-imessage.tsx",
+      "target": "animata/text/text-explode-imessage.tsx",
+      "originalSha256": "ea28f6dc0b74cb93108a72ccc2a845f3a95aa92b37b37bdf8becba33e4fe048a",
+      "sha256": "9677bbffc24cc1569f3625a3e391a227167239bf89bd59b08f959f18e470f921",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/scroll/aperture-reveal.tsx",
+      "target": "animata/scroll/aperture-reveal.tsx",
+      "originalSha256": "09495965e9f8aab960c7b85bec2d14da1762e503b4f3db1400405a61abb97536",
+      "sha256": "05e0268dee36eb58e810b244ad17630ec9fe2d126176215f354e1b5e95a66f6f",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "hooks/use-prefers-reduced-motion.ts",
+      "target": "hooks/use-prefers-reduced-motion.ts",
+      "originalSha256": "ac0b2e1b3cc655cc4c1a8bb0f02eb05f1abaca8846c95f6ec569722ca44fd7cb",
+      "sha256": "9a6382e13012a84d3dcbda5dd2ea648cda0e70f8b8752d59b088ef3441ef9a70",
+      "adaptation": "module alias only; Respect the current real native preference and existing parent static protocol.; Initial and mid-reduce receipt preflight left actual content at fractional opacity under the paused frame; use static Presence targets and preserve source component state."
+    },
+    {
+      "source": "animata/scroll/aperture-reveal.css",
+      "target": "animata/scroll/aperture-reveal.css",
+      "originalSha256": "0d387b8b0b587d7034a86914977bdbde1b947f0b7e93fbeff81152bd7272db17",
+      "sha256": "0d387b8b0b587d7034a86914977bdbde1b947f0b7e93fbeff81152bd7272db17",
+      "adaptation": "unchanged CSS"
+    },
+    {
+      "source": "animata/preloader/split-reveal/index.tsx",
+      "target": "animata/preloader/split-reveal/index.tsx",
+      "originalSha256": "a37b03d7a3eb96d27b00aa2a719ab603a7215e2f40189fc8017219cd9397e841",
+      "sha256": "153b9d7311ba4d74f462ec9353724205b65e6946aa4fc3e57deed1872850c619",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/preloader/split-reveal.css",
+      "target": "animata/preloader/split-reveal.css",
+      "originalSha256": "b5b3316238657c286d86a147f1d77598d3035864e9224530f69bb8c37edeca4d",
+      "sha256": "b5b3316238657c286d86a147f1d77598d3035864e9224530f69bb8c37edeca4d",
+      "adaptation": "unchanged CSS"
+    },
+    {
+      "source": "animata/preloader/split-reveal/images.tsx",
+      "target": "animata/preloader/split-reveal/images.tsx",
+      "originalSha256": "10552ec3f32e9bfcc2da7164622a012052a17aefbbbdcd43ea9f532d7bf75626",
+      "sha256": "10552ec3f32e9bfcc2da7164622a012052a17aefbbbdcd43ea9f532d7bf75626",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/preloader/split-reveal/preload-images.ts",
+      "target": "animata/preloader/split-reveal/preload-images.ts",
+      "originalSha256": "d018f8050c03289018e2a9254941c9b4866fa1067d59b55d89454e18312d9394",
+      "sha256": "d018f8050c03289018e2a9254941c9b4866fa1067d59b55d89454e18312d9394",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/preloader/split-reveal/types.ts",
+      "target": "animata/preloader/split-reveal/types.ts",
+      "originalSha256": "b49b16ff9a9ad1427351554bbd921884c2b4a4fa87c935e68d935438900891ec",
+      "sha256": "b49b16ff9a9ad1427351554bbd921884c2b4a4fa87c935e68d935438900891ec",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/preloader/split-reveal/task.tsx",
+      "target": "animata/preloader/split-reveal/task.tsx",
+      "originalSha256": "530c2a981b527522554562a14c0b4e688cfc4a2b47530838aa2019870df09a12",
+      "sha256": "530c2a981b527522554562a14c0b4e688cfc4a2b47530838aa2019870df09a12",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/preloader/split-reveal/context.tsx",
+      "target": "animata/preloader/split-reveal/context.tsx",
+      "originalSha256": "f119fb95c7508a9b6b9b395ff95cb5d0dfb2fbeb4fafe54f7b011e0446c6bc7d",
+      "sha256": "f119fb95c7508a9b6b9b395ff95cb5d0dfb2fbeb4fafe54f7b011e0446c6bc7d",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/preloader/split-reveal/overlay.tsx",
+      "target": "animata/preloader/split-reveal/overlay.tsx",
+      "originalSha256": "3f3b825c9c297245a09ee6c4e4885af6b0c5bb0566a933b4c3490e5a12b86f46",
+      "sha256": "0216979ca99df6f2c38b0041793eff9246054503cd80586f9fc4fdc1eb8bc3b1",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/preloader/split-reveal/progress.tsx",
+      "target": "animata/preloader/split-reveal/progress.tsx",
+      "originalSha256": "1dce3ecc3bfe641b808456088195dcd2cb81aea3101ea64958cad99f03144c45",
+      "sha256": "1dce3ecc3bfe641b808456088195dcd2cb81aea3101ea64958cad99f03144c45",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/preloader/split-reveal/progress-count.tsx",
+      "target": "animata/preloader/split-reveal/progress-count.tsx",
+      "originalSha256": "fe07b5ab07f80203e1ac91494e7da44de0e954158648839685e8f63595bf7890",
+      "sha256": "6c268cf671c3343c5c2c4d8cdf7bcade22baaa8d724d307b4cc96d73fc1ed35d",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/preloader/split-reveal/progress-slot.tsx",
+      "target": "animata/preloader/split-reveal/progress-slot.tsx",
+      "originalSha256": "a4d5971f15789f9b2f2c667337e7d7f2152cd9ba722f7ddc93292057f98261c7",
+      "sha256": "404fc975485b9e7777b5ac05b6c9829bb6053b37e15da056649d6c9039df32a0",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/preloader/split-reveal/progress-track.tsx",
+      "target": "animata/preloader/split-reveal/progress-track.tsx",
+      "originalSha256": "be7efd4194f20fdce0144103921259e095a32bb440ebac13b48669b10284ac50",
+      "sha256": "4299a22b46ac74921933a0026fc3785c25fc30f10d436681acee4059135b4e5b",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/preloader/split-reveal/root.tsx",
+      "target": "animata/preloader/split-reveal/root.tsx",
+      "originalSha256": "dca07508babab73a307af7dcce5856cad5fe70a18791b6058e38eda912fc6596",
+      "sha256": "bc3cf6b698c8298256b58ed0b05482c9f101ade732136e880e5fce1198c0261f",
+      "adaptation": "module alias only; Actual parent mid-toggle froze the hold/reveal timers after readiness. Complete an already-ready reduced loader synchronously instead of scheduling its next phase on the frozen clock."
+    },
+    {
+      "source": "hooks/use-lock-body.ts",
+      "target": "hooks/use-lock-body.ts",
+      "originalSha256": "a51e88e2f0e8aaa4acfafc629d535e5444af76427d67e581128b990ed5b274da",
+      "sha256": "a51e88e2f0e8aaa4acfafc629d535e5444af76427d67e581128b990ed5b274da",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/preloader/split-reveal/execute-task.ts",
+      "target": "animata/preloader/split-reveal/execute-task.ts",
+      "originalSha256": "de8ede05124be19b8ec891028a7f9f1aaab5565242d2d1f3734ba1e9e2de83e3",
+      "sha256": "de8ede05124be19b8ec891028a7f9f1aaab5565242d2d1f3734ba1e9e2de83e3",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/preloader/split-reveal/shutter.tsx",
+      "target": "animata/preloader/split-reveal/shutter.tsx",
+      "originalSha256": "115d04b431db2881062922ec3f8672c2d42e2554221dda5c63fa062871c5fccc",
+      "sha256": "c461c556ff3784943398ed8b11f6d892a3ce565be0ec1b27089e72c6fd9c9b10",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/widget/delivery-card.tsx",
+      "target": "animata/widget/delivery-card.tsx",
+      "originalSha256": "1fe9311a800de5f0bb64e334973d8b87ef5e94bbaf0b3ea8ff3b0d21bacb30b2",
+      "sha256": "7b497886a5c2d8719dedc3ff890d2127773d67b34e13fd83ab8de5adceedaafa",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/widget/alarm-clock.tsx",
+      "target": "animata/widget/alarm-clock.tsx",
+      "originalSha256": "e632a90a110102ab2089955379f8b6157789a56eb29b3d02a60ae432ca4e00bc",
+      "sha256": "00e3b962dd07c6b6ec5fa865f35d517c1e8429687298ea12dfc0831828ae2f51",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/button/toggle-switch.tsx",
+      "target": "animata/button/toggle-switch.tsx",
+      "originalSha256": "08bb774f81827f643033c75cc98a988bddf27f13cd31ab3b9468256d576d8477",
+      "sha256": "08bb774f81827f643033c75cc98a988bddf27f13cd31ab3b9468256d576d8477",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/tabs/shift-tabs.tsx",
+      "target": "animata/tabs/shift-tabs.tsx",
+      "originalSha256": "96f4d2474b9b3cbfff4dc8f68e147ce0270414b17084d640da2017072fef7823",
+      "sha256": "499999d355b4c49cc3127a0090214c350804f43305acd21b4a0203b9c0cf1f0e",
+      "adaptation": "module alias only"
     }
   ]
 }

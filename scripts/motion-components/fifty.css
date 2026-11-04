@@ -1,0 +1,45 @@
+main[data-fifty]{box-sizing:border-box;min-height:100vh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;gap:5px;overflow:auto}
+.fifty-stage{width:min(100%,560px);min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.fifty-result{font-size:11px;text-align:center;color:var(--muted-foreground);max-width:100%;overflow-wrap:anywhere}.fifty-controls{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}.fifty-controls button,main[data-fifty]>.demo-button{font-size:11px;padding:5px 8px;border:1px solid var(--border);border-radius:6px}.fifty-perspective{font-size:28px;font-weight:700;line-height:1.15}.fifty-coverflow{height:160px;width:100%}.fifty-coverflow img{object-fit:cover}.fifty-morph{width:100%;display:flex;justify-content:center}.fifty-image-list{width:min(100%,320px)}.fifty-image-list li button{padding:8px 0}.fifty-image-list li button>span>span:first-child{font-size:14px}
+
+.fifty-island{height:120px;width:100%}.fifty-coverflow>div:first-child{height:120px}.fifty-coverflow>div:first-child>div{height:110px;width:160px}.fifty-coverflow>div:nth-child(2){margin-top:3px}
+.fifty-scroll{height:155px;overflow:auto;width:100%;overscroll-behavior:contain}.fifty-spacer{height:120px}.fifty-parallax{height:140px;width:100%}.fifty-parallax [data-layer]{display:block;padding:20px;border:1px solid var(--border);background:var(--background)}.fifty-inline{width:100%;min-height:150px;display:flex;align-items:center;padding:10px}.fifty-generation{width:min(100%,360px)}.fifty-generation img{max-height:100px;object-fit:cover}.fifty-generation>div{gap:4px}.fifty-terminal{width:100%}.fifty-navbar{max-width:100%;min-height:140px}.fifty-gravity-letters{height:130px;width:100%;font-size:42px;font-weight:700}.fifty-stars{height:145px;width:100%;background:#161715;color:#faf8f0;overflow:hidden}.fifty-stars span{position:relative;font-size:12px}.fifty-svg{height:130px;width:100%}.fifty-reveal{height:140px;width:100%}.fifty-reveal img{width:100%;height:100%;object-fit:cover}
+.fifty-atmosphere,.fifty-metal{height:145px;width:100%;overflow:hidden;background:#181918;color:#fff}.fifty-metal span{position:relative;z-index:1;font-size:48px;font-weight:800}.fifty-kinetic{min-height:150px;font-size:32px;line-height:1.1}.fifty-tags{max-width:100%;padding:5px;gap:5px}.fifty-sidebar{height:155px;width:min(100%,320px);display:flex}.fifty-squircle{width:220px;height:120px;background:linear-gradient(135deg,#9b6b4c,#486e78);color:white;display:grid;place-items:center;font-weight:600}.fifty-scene{width:100%;height:140px}.fifty-scene-content{height:140px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#faf8f0;background:linear-gradient(135deg,#334b52,#9b6b4c)}.fifty-scene-content.scene-1{background:linear-gradient(135deg,#818a55,#4b7891)}.fifty-scene-content h3{font-size:24px;font-weight:700}.fifty-scene-content span{font-size:12px}.fifty-upload{width:min(100%,340px)}.fifty-product{width:250px!important}.fifty-product>div:first-child{height:110px!important;aspect-ratio:auto!important}.fifty-product h3{font-size:15px}.fifty-profile{width:100%;min-height:180px;display:flex;justify-content:center;align-items:flex-start}.fifty-favicon{width:min(100%,340px)}.fifty-auth{width:min(100%,340px)}.fifty-auth input{min-height:32px}.fifty-rolling{font-size:32px;font-weight:700}
+
+.fifty-stage{max-height:calc(100vh - 34px);overflow:auto;padding:2px}.fifty-stage>*{flex-shrink:0}
+.fifty-shopping{height:170px;width:260px}.fifty-transactions{width:300px;max-width:100%}.fifty-transactions>div>div{max-width:100%}.fifty-fund{height:170px;width:250px;display:flex;align-items:center;justify-content:center}.fifty-fund>div{zoom:.8}.fifty-music-stack>div{height:185px;width:285px}.fifty-music-stack>div>div:first-child{height:135px;margin-top:0}.fifty-music-stack img{height:105px;object-fit:cover}.fifty-music-stack h3{font-size:12px}.fifty-music-stack p{font-size:10px}.fifty-category{width:240px;height:135px}.fifty-message-explode{width:100%;height:140px;display:grid;place-items:center;overflow:hidden;cursor:pointer}.fifty-aperture{width:100%;max-height:155px}.fifty-aperture img{width:100%;height:100%;object-fit:cover}.fifty-load-progress{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:60px;color:#faf8f0;z-index:2}.fifty-complete-tasks{position:relative;z-index:200}.fifty-loader-content{padding:40px}.fifty-delivery,.fifty-alarm{height:170px;width:235px}
+
+.fifty-kinetic{align-items:center;min-height:100px;flex-wrap:nowrap;font-size:30px}.fifty-product{overflow:visible!important}.fifty-product>div:first-child{position:relative}
+
+[data-fifty][data-reduced=true] *,[data-fifty][data-reduced=true] *::before,[data-fifty][data-reduced=true] *::after{animation:none!important;transition-duration:0s!important;transition-delay:0s!important}
+[data-fifty][data-reduced=true] .fifty-inline [id^="inline-testimonial-"]{opacity:1!important;transform:none!important}
+[data-fifty][data-reduced=true] .fifty-navbar [role=region]{opacity:1!important;transform:none!important}
+[data-fifty][data-reduced=true] .fifty-navbar>div.overflow-hidden{height:auto!important}
+[data-fifty][data-reduced=true] .fifty-tags [role=button]{opacity:1!important;transform:none!important;filter:none!important}
+.fifty-music-stack [style*="transition"]{transition-duration:.45s!important}
+[data-fifty][data-reduced=true] [data-fund-panel]{opacity:1!important;transform:none!important;filter:none!important}
+
+[data-fifty][data-reduced=true] .fifty-transactions [style*="opacity"]{opacity:1!important;transform:none!important}
+
+.fifty-stage{justify-content:flex-start}
+.fifty-morph [data-footer]{bottom:0!important}
+[data-fifty][data-reduced=true] .fifty-morph form>div{opacity:1!important;transform:none!important}
+[data-fifty][data-reduced=true] .fifty-morph [data-footer]:has(textarea){height:170px!important}
+[data-fifty][data-reduced=true] .fifty-image-list [aria-hidden=true]>div:has(img),[data-fifty][data-reduced=true] .fifty-image-list img{opacity:1!important;transform:none!important}
+[data-fifty][data-reduced=true] .fifty-inline .absolute:has(>[id^="inline-testimonial-"]){opacity:1!important;transform:none!important}
+[data-fifty][data-reduced=true] .fifty-profile [id]{opacity:1!important;transform:none!important}
+.fifty-profile [id]{max-height:calc(100vh - 48px);overflow:auto}
+
+.fifty-pixel-fallback{display:flex;flex-direction:column;align-items:center;gap:8px}.fifty-pixel-fallback strong{font:700 32px monospace;letter-spacing:4px}.fifty-pixel-fallback small{font-size:11px}
+
+.fifty-stage>.demo-button{font-size:11px;padding:5px 8px;line-height:1.2;min-height:28px}
+.fifty-music-stack img{height:90px}
+[data-fifty][data-reduced=true] .fifty-auth [aria-hidden=false]{opacity:1!important}
+@media(max-height:220px){.fifty-scene,.fifty-scene-content{height:105px}.fifty-atmosphere,.fifty-stars,.fifty-metal{height:100px}.fifty-gravity-letters{height:105px}.fifty-island{height:105px}}
+@media(hover:none){.fifty-stage>.demo-button{min-height:36px}.fifty-generation [class*="group-focus-within"]{opacity:1!important;translate:none!important}}
+
+.fifty-stage{max-height:calc(100vh - 40px)}.fifty-scroll{height:min(155px,calc(100vh - 44px))}
+[data-fifty][data-reduced=true] .fifty-morph [data-footer]:has(textarea){width:min(360px,calc(100vw - 24px))!important}
+[data-fifty][data-reduced=true] .fifty-morph [data-footer]:not(:has(textarea)){height:44px!important;width:auto!important}
+[data-fifty][data-reduced=true] [data-slot=sidebar]:not([data-collapsed]){width:240px!important}
+[data-fifty][data-reduced=true] [data-slot=sidebar][data-collapsed]{width:56px!important}
+[data-fifty][data-reduced=true] .fifty-music-stack>div>div:first-child,[data-fifty][data-reduced=true] .fifty-music-stack>div>div:first-child>div,[data-fifty][data-reduced=true] .fifty-music-stack img,[data-fifty][data-reduced=true] .fifty-music-stack img+div,[data-fifty][data-reduced=true] .fifty-music-stack h3,[data-fifty][data-reduced=true] .fifty-music-stack p{transform:none!important}

@@ -1,6 +1,8 @@
+import {fiftyRefs,checkFifty} from './fifty-checks.mjs'
 import assert from 'node:assert/strict'
 import {readable} from './reduced-checks.mjs'
 export async function checkDaily(page,f,e){
+ if(fiftyRefs.has(e.ref||e.pack+'--'+e.slug))return checkFifty(page,f,e)
  if(e.pack==='smoothui'){const {checkSmoothui}=await import('./smoothui-checks.mjs');return checkSmoothui(page,f,e)}
  if(e.pack==='animata'){const {checkAnimata}=await import('./animata-checks.mjs');return checkAnimata(page,f,e)}
  if(e.pack==='kokonut'){const {checkKokonut}=await import('./kokonut-checks.mjs');return checkKokonut(page,f,e)}

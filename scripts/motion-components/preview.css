@@ -2,8 +2,12 @@
 @import "./theme.css";
 @import "./kokonut.css";
 @import "./smoothui.css";
+@import "./fifty.css";
 @import "./smoothui-emoji.css";
 @import "./animata.css";
+@import "../vendor/motion-components/animata/animata/skeleton/category-glyphs.css";
+@import "../vendor/motion-components/animata/animata/scroll/aperture-reveal.css";
+@import "../vendor/motion-components/animata/animata/preloader/split-reveal.css";
 @import "../vendor/motion-components/magicui/theme.css";
 @source "./*.tsx";
 @source "../vendor/motion-components/movin";

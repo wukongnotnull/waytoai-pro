@@ -379,6 +379,335 @@
       "originalSha256": "28b7020d185b0b013aff8e1e3075c282bc80550615ac1d757e054a978dcd7416",
       "sha256": "28b7020d185b0b013aff8e1e3075c282bc80550615ac1d757e054a978dcd7416",
       "adaptation": "module alias only"
+    },
+    {
+      "source": "packages/smoothui/components/dynamic-island/index.tsx",
+      "target": "packages/smoothui/components/dynamic-island/index.tsx",
+      "originalSha256": "cc67c3b2d3c7663d90f08878efb158d50456df9e7ad41ea146c03a4ff727c62b",
+      "sha256": "8391ebff3b2704a37cfd218a403d074de595485bcef90fc900364260c81974a1",
+      "adaptation": "module alias only; Real reduced/static preflight requires native MQL updates and visible final Presence children while retaining interactive state.; The reduced capsule must not start hidden in a frozen opacity/blur animation.; Finish the real in-flight reduced opacity/scale/blur state rather than freezing the initial blur.; Actual mid-toggle freezes native animation; complete inner capsule transition synchronously under reduced motion."
+    },
+    {
+      "source": "packages/smoothui/components/power-off-slide/index.tsx",
+      "target": "packages/smoothui/components/power-off-slide/index.tsx",
+      "originalSha256": "5baa7f67699a4b7c0f9224d0dfcd7bea73e232dbcf6d69b2fa46d9e3182d4038",
+      "sha256": "94c228196dfe05f929d9d4b92608bc3ceaf8784e1bd4e16f23ae6f008a0b6b4e",
+      "adaptation": "module alias only; Real reduced/static preflight requires native MQL updates and visible final Presence children while retaining interactive state.; Actual Enter acceptance found the focusable drag handle had neither a button role nor a keyboard confirmation; retain pointer threshold and add persistent keyboard confirmation until explicit local reset."
+    },
+    {
+      "source": "packages/smoothui/components/clip-corners-button/index.tsx",
+      "target": "packages/smoothui/components/clip-corners-button/index.tsx",
+      "originalSha256": "dbcf75959551e008d2e847bead3066c5407420f3f5aede47e4b04c315a990874",
+      "sha256": "ad4f768932eeb62c8ebf1bad2f373cf6b4005e42b1dfef31bebafef657e55646",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Real reduced/static preflight requires native MQL updates and visible final Presence children while retaining interactive state.; Decorative triangle titles polluted the actual button accessible name; keep labels as debug metadata and exclude the four cutouts from its accessible name."
+    },
+    {
+      "source": "packages/smoothui/components/perspective-text-3d/index.tsx",
+      "target": "packages/smoothui/components/perspective-text-3d/index.tsx",
+      "originalSha256": "8287a98a44a142c95d3931c17d972808999ad7eefd0d0e675e3160d82101b043",
+      "sha256": "2b154b7a79907e9718a8133445a684f1e0eb29b072ba5ddf28194644d744f0b0",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Real reduced/static preflight requires native MQL updates and visible final Presence children while retaining interactive state."
+    },
+    {
+      "source": "packages/smoothui/components/agent-avatar/index.tsx",
+      "target": "packages/smoothui/components/agent-avatar/index.tsx",
+      "originalSha256": "041e3f5de52ec2d034264ec599a024ca8a1b4aedb606973bceadc6ae041d6d52",
+      "sha256": "b45b0e359eef11339b660fc189398df11917d7f3a122c1dbade5717e4c176c57",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure."
+    },
+    {
+      "source": "packages/smoothui/components/coverflow-carousel/index.tsx",
+      "target": "packages/smoothui/components/coverflow-carousel/index.tsx",
+      "originalSha256": "53431cc751165bef136636d5bb1ef875e8b963dc1e44295590e55fb6b8427241",
+      "sha256": "19c9943b38a1cd16536084d180b704cfd371e8a7927d6e6b1c1b813076bb31a0",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Real reduced/static preflight requires native MQL updates and visible final Presence children while retaining interactive state."
+    },
+    {
+      "source": "packages/smoothui/components/morph-surface/index.tsx",
+      "target": "packages/smoothui/components/morph-surface/index.tsx",
+      "originalSha256": "498067dbf0ca85be0accfd0b4f6f9ad58dd97b3f024ed856171aa2661f1dcb05",
+      "sha256": "d75043994167c0515b8bc42cef72af826ee47589e495d2d2d27dcb69b93c4b0f",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Real reduced/static preflight requires native MQL updates and visible final Presence children while retaining interactive state.; Reduced preference must set the actual expanded height and width; an empty animate target clipped the textarea inside the collapsed dock.; Keep real dock/input geometry within the isolated mobile frame, retaining fixed-pixel measured spring targets.; Actual gallery phone frame could not expose the full textarea and submit row; compact the same measured dock/input transition without changing its behavior.; Auth diagnosis and the same real assistant form identified opaque sandbox native form blocking. Keep the sandbox and the existing local success callback, activated after actual native validity checks.; Actual composition regression showed composing Meta+Enter disabled and closed the editor before composition commit. Keep the live editor enabled during composition and preserve ordinary Meta+Enter."
+    },
+    {
+      "source": "packages/smoothui/components/siri-orb/index.tsx",
+      "target": "packages/smoothui/components/siri-orb/index.tsx",
+      "originalSha256": "e6296c33e3efb56bafc9f4376f73184b04463ad88418e0bd5aa9a6cc8ea6f80a",
+      "sha256": "e489c29784497ceeaaca6823dd73cfac29c53101cf0836f3ecb4747df361293e",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Real reduced/static preflight requires native MQL updates and visible final Presence children while retaining interactive state."
+    },
+    {
+      "source": "packages/smoothui/components/morph-surface/use-click-outside.tsx",
+      "target": "packages/smoothui/components/morph-surface/use-click-outside.tsx",
+      "originalSha256": "bc3f0b98f6c00969dc334bf5e20bbf380a7f99c468c48e39df6b673f8e8f4f07",
+      "sha256": "bc3f0b98f6c00969dc334bf5e20bbf380a7f99c468c48e39df6b673f8e8f4f07",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "packages/smoothui/components/hover-image-list/index.tsx",
+      "target": "packages/smoothui/components/hover-image-list/index.tsx",
+      "originalSha256": "d9b6f7138e7b2aa43056ef0693ae2a7827fe1c80d359fd94c25a3fb557f42ad2",
+      "sha256": "bb2e6a286aacc8c8d24262f82c7320fc0b4b7602c3bbbdb1d35e15b66ec63d41",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Real reduced/static preflight requires native MQL updates and visible final Presence children while retaining interactive state."
+    },
+    {
+      "source": "packages/smoothui/components/image-generation-panel/index.tsx",
+      "target": "packages/smoothui/components/image-generation-panel/index.tsx",
+      "originalSha256": "5e387bb8e5881fb00fbd1af6de11f012f9e60e81e154c2a2d0972907c28165a2",
+      "sha256": "a12b5ed7e94369cb83179abbedefbbacefe645d496fd5a42b2104f569d901d02",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/ai-loader/index.tsx",
+      "target": "packages/smoothui/components/ai-loader/index.tsx",
+      "originalSha256": "1e04ff9e826263d03e08b2b4166095337c88078d03631050825ae07188076c0b",
+      "sha256": "c886ec6ebdc291ad587401a3dfe1fdc74fcf406049768dc6e41efa57048d5b9f",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/parallax-layers/index.tsx",
+      "target": "packages/smoothui/components/parallax-layers/index.tsx",
+      "originalSha256": "f926df39cdf6c1e55052052021ca2c1d059f45d686510ff482ca4532400747b3",
+      "sha256": "4bf216a046d1979994ce6d72d900462b1989114774808b76b125b7976b74a65c",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/inline-testimonials/index.tsx",
+      "target": "packages/smoothui/components/inline-testimonials/index.tsx",
+      "originalSha256": "baebb91daebda030e2a549ab67c84d57b597bffd27021f0f629a148bdef8c9c9",
+      "sha256": "3b7524fbd235c24e5847f1f61ee69a7d787bea54b56f046e4fc29b6558335139",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/mac-terminal/index.tsx",
+      "target": "packages/smoothui/components/mac-terminal/index.tsx",
+      "originalSha256": "1d58944350e8e2ae841c7567908ea324d99f7cc84048424571693d8dc9c3bbe1",
+      "sha256": "b300ace013120b5a458ee2dec707d2c6ddc19c02fc9633b6b70a505505957cf7",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/expandable-navbar/index.tsx",
+      "target": "packages/smoothui/components/expandable-navbar/index.tsx",
+      "originalSha256": "cd180a1aa64fc60c108847b481582f1002742b0ed9d244b963066ab174545292",
+      "sha256": "85ee0e6faad0d75e3e96dfc5d345774cc836d00f7f3d580be6d2c4d8b8402333",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/gravity-letters/index.tsx",
+      "target": "packages/smoothui/components/gravity-letters/index.tsx",
+      "originalSha256": "8aabf6390f9997c2b7eec5854ac76c1cd3718dfb8dd491847553b8726bd64457",
+      "sha256": "5e90463dc277083b3c19401794c7cbef4155041d9460f04a6600a9dfb6a37839",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/gravity-stars/index.tsx",
+      "target": "packages/smoothui/components/gravity-stars/index.tsx",
+      "originalSha256": "9b5ee40ec4308594fb9613b8a118584e3870de21173f2f35430a2456179fcf47",
+      "sha256": "a05fad569a2e1816797d2d6112d6459eb2f99ed91e5a9df6efeab5fed99f7f30",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/svg-draw-on-scroll/index.tsx",
+      "target": "packages/smoothui/components/svg-draw-on-scroll/index.tsx",
+      "originalSha256": "ce134b9bee4685e62bf786f63fea5520da690c45a0d136f0e2e85f0331567943",
+      "sha256": "c48b5cdaa8f6eca831d6114f08072e2cbd905a4209d14b8183173f8ce37f70f3",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior.; Retain the actual marker element so a static resize/preference update does not wait for a frozen RAF.; The initial reduced gallery test found the marker still at the origin although the stroke was complete. Commit the same measured geometry synchronously while retaining Motion values for normal playback.; Bind the measured source marker to its actual DOM node for reduced static completion."
+    },
+    {
+      "source": "packages/smoothui/components/scroll-image-reveal/index.tsx",
+      "target": "packages/smoothui/components/scroll-image-reveal/index.tsx",
+      "originalSha256": "f8108f529f92c72d64753718aebdfa6d430c40b833c17a0578ecbcb98d6a7adb",
+      "sha256": "855f511302fe448cbf52587237bb9f95127e93039dd1cb7e4a65ad0a1e52b487",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/dot-morph-button/index.tsx",
+      "target": "packages/smoothui/components/dot-morph-button/index.tsx",
+      "originalSha256": "baf875e2043aff91e5b03f73a4ff50fedc64cb8aa507bf91fcf925e9be6aeb91",
+      "sha256": "2da2651d9b63b4db1d457db89ef48b45ec1e3126ac94f12192cb269478596418",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/ai-orb-face/index.tsx",
+      "target": "packages/smoothui/components/ai-orb-face/index.tsx",
+      "originalSha256": "4c8ffa642a152935840b0c627228e70ef39dc884b73f8f584fa3be1d546ea0b0",
+      "sha256": "fd68f9644fed3b699b99843609b4b55e439631f250f421032d317cc595f5b15c",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/orb/index.tsx",
+      "target": "packages/smoothui/components/orb/index.tsx",
+      "originalSha256": "e1d8a252f7dff7fd2ede4be1447e990cf127da22ac79549ea538c2c42cf5b1f4",
+      "sha256": "d237337be769c8d4b6a3fd84c113496c1aabde35ea9b0a972bc0177d6e37f373",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure."
+    },
+    {
+      "source": "packages/smoothui/components/kinetic-type-scroll/index.tsx",
+      "target": "packages/smoothui/components/kinetic-type-scroll/index.tsx",
+      "originalSha256": "7266459cf5f1dd0fba151ff7710d10271fda396b0671aa650aa3fc379dba7187",
+      "sha256": "688d989c869da7dd19666ef9c443b03625d05288988e03b019414d0be5c0ed2c",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/aurora-curtain/index.tsx",
+      "target": "packages/smoothui/components/aurora-curtain/index.tsx",
+      "originalSha256": "8f63d214cdea43890f0a113868a4a01de2d537bb93a99a0bb38a5dc0d717e046",
+      "sha256": "233c3f6e55fd190873e2a28d6d3d98644c634bf35bc88ddebec32ff0ff81ceea",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/liquid-metal/index.tsx",
+      "target": "packages/smoothui/components/liquid-metal/index.tsx",
+      "originalSha256": "83f3977f08d2e653fc723a37e4b695cdcacfac415fb13280796ba3b7621eb185",
+      "sha256": "d86aaee6c4cc4f8e95177ca9f3067bc750cd58c228335cec1d92a198cde14e3c",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/animated-tags/index.tsx",
+      "target": "packages/smoothui/components/animated-tags/index.tsx",
+      "originalSha256": "10513cd4de0faca73b59e42f1717d702d9e693b5e3f2af02b9ca8ea3b682f9f7",
+      "sha256": "20c04662aa46aaa28cfd38aa8d1d78730a87869ea13059e902e200da978d8c1d",
+      "adaptation": "module alias only; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior.; Actual keyboard preflight found mouse-only tag divs. Preserve pool migration and add named keyboard-operable controls.; Actual keyboard preflight found mouse-only tag divs. Preserve pool migration and add named keyboard-operable controls."
+    },
+    {
+      "source": "packages/smoothui/components/animated-avatar-group/index.tsx",
+      "target": "packages/smoothui/components/animated-avatar-group/index.tsx",
+      "originalSha256": "bd538c22c14b33c2aa53c6b2082ae3b20841b4fd9763f0174abd9abca5f567e4",
+      "sha256": "c8d1447d82b0d7c93dcea6db7012963c4aa755b4300b1268ff7d8c15dc794a85",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/sidebar/index.tsx",
+      "target": "packages/smoothui/components/sidebar/index.tsx",
+      "originalSha256": "ec97b98e38b1a5b0f12c07b8b0a122c80dc4499f26a3be49ea515feb02215436",
+      "sha256": "177418967f1e196c3919595204d6ca6a35c89549f70904969f96a630476d9795",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior.; Actual parent mid-reduce froze the rail at collapsed width after expansion. Commit the real controlled target width as static style instead of waiting for a frozen animation driver."
+    },
+    {
+      "source": "packages/smoothui/hooks/use-fluid-hover.ts",
+      "target": "packages/smoothui/hooks/use-fluid-hover.ts",
+      "originalSha256": "817aaa55fdc4cb05ed1177ed38a10c991d67f2a73d0152b0832fe7a95790f09b",
+      "sha256": "817aaa55fdc4cb05ed1177ed38a10c991d67f2a73d0152b0832fe7a95790f09b",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "packages/smoothui/lib/springs.ts",
+      "target": "packages/smoothui/lib/springs.ts",
+      "originalSha256": "1f1cf62d0fdf38a2b5869586c2be20a3383cab97241e80eb8af096d213896ae0",
+      "sha256": "1f1cf62d0fdf38a2b5869586c2be20a3383cab97241e80eb8af096d213896ae0",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "packages/smoothui/components/fluid-hover-highlight/index.tsx",
+      "target": "packages/smoothui/components/fluid-hover-highlight/index.tsx",
+      "originalSha256": "587313dcb655913c971bc3cb487dde027646ce1956ef13e46465346863af3732",
+      "sha256": "3d050afb89c439c5b707f868172957a02d1436572655233d142839eb23942b3c",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/squircle/index.tsx",
+      "target": "packages/smoothui/components/squircle/index.tsx",
+      "originalSha256": "781f562bea9044ef3f97355fd8e36b8664e0d78b8634cd8f6abcc29f93f8ad27",
+      "sha256": "2c5a81b1e84d6aebd7777a5fab1d5f656d0523dc5754df56c9a0baabbab43cc5",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure."
+    },
+    {
+      "source": "packages/smoothui/components/arcade-pixel/index.tsx",
+      "target": "packages/smoothui/components/arcade-pixel/index.tsx",
+      "originalSha256": "9b1ccdfa27de1c869aaf2c628ce6ee02fe455add80a0f553b74fdf513dc85c0a",
+      "sha256": "daa649cafd7f425c539418d67187f8c7ef3a0ba9dc736fd187faf81b4ece45bd",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/shader-reveal-transition/index.tsx",
+      "target": "packages/smoothui/components/shader-reveal-transition/index.tsx",
+      "originalSha256": "5fde547e268672b426a6a10e2c3e28c99755d01b24584c5f5f3bc63ebdd48e95",
+      "sha256": "50a0712473dca4358850e597dd4cb2f32bee068abeff93d9305e8f1a9ebebb8b",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior.; Actual gallery parent+iframe mid-reduce failed five transitions: unchanged-key shortcut left the old scene or busy overlay after the parent froze RAF. Cancel the in-flight playback and synchronously commit its real target before that shortcut."
+    },
+    {
+      "source": "packages/smoothui/components/prism-sweep-transition/index.tsx",
+      "target": "packages/smoothui/components/prism-sweep-transition/index.tsx",
+      "originalSha256": "9bfc0c5619f368cd67890f180e398825911ce773c46bb88b7c9a705cdd0f6b7a",
+      "sha256": "cbcdba4fc077c9f53d7082452118cdefbf3c22a1ad47b0637a777c9c3263f033",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior.; Actual gallery parent+iframe mid-reduce failed five transitions: unchanged-key shortcut left the old scene or busy overlay after the parent froze RAF. Cancel the in-flight playback and synchronously commit its real target before that shortcut."
+    },
+    {
+      "source": "packages/smoothui/components/sdf-blob-transition/index.tsx",
+      "target": "packages/smoothui/components/sdf-blob-transition/index.tsx",
+      "originalSha256": "d2962f98f0df39b0d06b7c7fbcf5bad323b7fa062259101cf4c3a6bc298ea2b9",
+      "sha256": "bb98a6e27797d0da2a6115d984c7bab94a04d21b4b65580a1319b6a8302318dd",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior.; Actual gallery parent+iframe mid-reduce failed five transitions: unchanged-key shortcut left the old scene or busy overlay after the parent froze RAF. Cancel the in-flight playback and synchronously commit its real target before that shortcut."
+    },
+    {
+      "source": "packages/smoothui/components/aperture-blur-transition/index.tsx",
+      "target": "packages/smoothui/components/aperture-blur-transition/index.tsx",
+      "originalSha256": "736f27a13bc672df95d483d9cefab6a8f878b6243456758190d6852455b33c62",
+      "sha256": "8da5081383bbd8a44f0d70a2fb97798eb472efdf0d3159b0e7fed74075f6d8b6",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior.; Actual gallery parent+iframe mid-reduce failed five transitions: unchanged-key shortcut left the old scene or busy overlay after the parent froze RAF. Cancel the in-flight playback and synchronously commit its real target before that shortcut."
+    },
+    {
+      "source": "packages/smoothui/components/chroma-blur-transition/index.tsx",
+      "target": "packages/smoothui/components/chroma-blur-transition/index.tsx",
+      "originalSha256": "132f56382f5ac4fb818986b31e99893065b562967f0ab1f65494a64ffa6e38ae",
+      "sha256": "5088add75b02ae0a299345f774034fc66d53dfbe7b4920a9f283f745663ef361",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior.; Actual gallery parent+iframe mid-reduce failed five transitions: unchanged-key shortcut left the old scene or busy overlay after the parent froze RAF. Cancel the in-flight playback and synchronously commit its real target before that shortcut."
+    },
+    {
+      "source": "packages/smoothui/components/animated-file-upload/index.tsx",
+      "target": "packages/smoothui/components/animated-file-upload/index.tsx",
+      "originalSha256": "e0530add9654f58883a2029e861988cc2738190b4f99716f8383a80c17a07c68",
+      "sha256": "7667811caf7ccec5fa44b593ca976a5a44b1a7557fb85768363d2a935ccfd141",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/product-card/index.tsx",
+      "target": "packages/smoothui/components/product-card/index.tsx",
+      "originalSha256": "8d919a78e2f3f6f7b6ffd7b26bc5e6d71d7faa1a57eb95ed9b080009db90f0f9",
+      "sha256": "de2a15f055c80dd003c7aa310e2e90bdcac5cebf52bcec795d0d94ee143745f9",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/social-hover-card/index.tsx",
+      "target": "packages/smoothui/components/social-hover-card/index.tsx",
+      "originalSha256": "9679d1449657d180eaeb416461f0e875a5dae1e13d28833c7fe2759e216eb64c",
+      "sha256": "0e1d76211082c772f438ce48b7810c7a82417eb49077e068084064612ddca5c4",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/favicon-search/index.tsx",
+      "target": "packages/smoothui/components/favicon-search/index.tsx",
+      "originalSha256": "8aca1e784b7414b8537871e9dc26cb9f9c82ca024a0925056c1ca3c3b33a77df",
+      "sha256": "d235c664a780fc45f0d493e60d05e9e0bee4942b2c82d121f22b8ad449467064",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/lib/animation.ts",
+      "target": "packages/smoothui/lib/animation.ts",
+      "originalSha256": "f3f79efc17ae941a53754d99534649f04c0c18c9b6dbf7b811159a797b4e1528",
+      "sha256": "f3f79efc17ae941a53754d99534649f04c0c18c9b6dbf7b811159a797b4e1528",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "packages/smoothui/components/auth-form/index.tsx",
+      "target": "packages/smoothui/components/auth-form/index.tsx",
+      "originalSha256": "862c07531e90fb4b0baf10b28af971e4608678fc56c862d3a71a51ebd41b2255",
+      "sha256": "cc0a8bedf83f50047f9e495649e675536c606faf5a8dbf33cf37be2c411d583a",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior.; Actual sandbox diagnosis proved valid fields but zero submit events: allow-scripts intentionally excludes native form submission. Keep the sandbox and route validated user button activation to the existing callback.; Pass the validated local activation callback into the original submit control.; Preserve native field validity, cancel privileged native submission, and call the same local onSubmit through actual user activation.; Use the actual email/password values for the existing local callback, retaining native field validation and no network submission."
+    },
+    {
+      "source": "packages/smoothui/components/rolling-text/index.tsx",
+      "target": "packages/smoothui/components/rolling-text/index.tsx",
+      "originalSha256": "fd0cbb2e784948bf271412a0c27e51b7083561ca45a86e714e698aeb597f3012",
+      "sha256": "dbfc1e2eb96b5f34353af18e96f12cac53d56f4c44d1d5d8cefbebe6821a2cfb",
+      "adaptation": "module alias only; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+    },
+    {
+      "source": "packages/smoothui/components/grid-loader/index.tsx",
+      "target": "packages/smoothui/components/grid-loader/index.tsx",
+      "originalSha256": "43f4f140b2d25b12f0a0917d5385e3509d95afd60e44bda75dd50928ee9c4a25",
+      "sha256": "a8a054187f22a1bbeec6af67700c37ad3c422a1f8b8df7b608ac7729a4478da5",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
     }
   ]
 }
