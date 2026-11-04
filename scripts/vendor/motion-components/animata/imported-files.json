@@ -99,6 +99,13 @@
       "originalSha256": "db2db7690c46e438021caed37dbdbb610d8a45e94284cd1861cd6e4e71b4325b",
       "sha256": "9b096c4d7c23048e02c7f4c5a3893b4dd2433f3a64b48deeca58af634b28e834",
       "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/widget/vpn-widget.tsx",
+      "target": "animata/widget/vpn-widget.tsx",
+      "originalSha256": "bc8e98f99137ac3c80cf0e473f278ee2656b2fb02c0c1b09f7b8239dcc7fb0e2",
+      "sha256": "f4029ad1ac82cc5d89a6408cdd37d350ebad303fc5e72d87fa1098d497c392d7",
+      "adaptation": "module alias only"
     }
   ]
 }

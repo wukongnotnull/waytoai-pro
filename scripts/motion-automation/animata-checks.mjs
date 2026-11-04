@@ -1,3 +1,4 @@
+import {newDailySlugs,checkNewDaily} from './daily-20261104-checks.mjs'
 import assert from 'node:assert/strict'
 import {readable} from './reduced-checks.mjs'
 
@@ -28,7 +29,26 @@ export function assertClockFaceGeometry({face,ticks,hands}){
  assert.equal(hands.length,3)
  for(const hand of hands)assert(hand.width>0&&hand.height>0&&hand.left>=face.left-1&&hand.top>=face.top-1&&hand.right<=face.right+1&&hand.bottom<=face.bottom+1,'Each actual hour/minute/second hand stays inside the clock face')
 }
+const signedAngle=value=>((value%360)+540)%360-180
+function assertClockSample(value,label){
+ for(const key of ['actual','target','minuteTarget'])assert(Number.isFinite(value[key]),`The ${label} clock sample must contain a real ${key}`)
+ assert(Math.abs(signedAngle(value.actual-value.target))<.1,`The ${label} hour hand must settle at its actual target`)
+}
+export function assertRelativeClockShift(before,after){
+ assertClockSample(before,'baseline');assertClockSample(after,'selected')
+ const natural=signedAngle(after.minuteTarget-before.minuteTarget)/12
+ const target=signedAngle(after.target-before.target-natural)
+ assert(Math.abs(target+90)<.01,'The selected target must preserve the -90 degree member offset: '+target)
+ const actual=signedAngle(after.actual-before.actual-natural)
+ assert(Math.abs(actual+90)<1,'Selecting the -3 hour member really rotates the hour hand by -90 degrees: '+actual)
+}
+async function clockSample(hand){return hand.evaluate(el=>{
+ const m=new DOMMatrixReadOnly(getComputedStyle(el).transform)
+ return {actual:Math.atan2(m.b,m.a)*180/Math.PI,target:parseFloat(el.style.getPropertyValue('--animata-angle')),minuteTarget:parseFloat(el.parentElement.querySelector('[data-clock-hand=minute]').style.getPropertyValue('--animata-angle'))}
+})}
 export async function checkAnimata(page,f,e){
+ if(newDailySlugs.has(e.slug))return checkNewDaily(page,f,e)
+
  const reduced=await f.locator('html').evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.static==='true')
  switch(e.slug){
  case 'water-tracker':{
@@ -102,15 +122,10 @@ export async function checkAnimata(page,f,e){
   })))
   await see(page,sam)
   await page.mouse.move(0,0)
-  await terminal(page,async()=>{const value=await hand.evaluate(el=>{const m=new DOMMatrixReadOnly(getComputedStyle(el).transform);return {angle:Math.atan2(m.b,m.a)*180/Math.PI,target:parseFloat(el.style.getPropertyValue('--animata-angle'))}});assert(Math.abs(((value.angle-value.target+540)%360)-180)<1,'The unhovered hour hand settles before selection')})
-  const before=await hand.evaluate(el=>{const m=new DOMMatrixReadOnly(getComputedStyle(el).transform);return Math.atan2(m.b,m.a)*180/Math.PI})
+  const before=await terminal(page,async()=>{const value=await clockSample(hand);assertClockSample(value,'baseline');return value})
   await sam.press('Enter');assert.equal(await sam.getAttribute('aria-pressed'),'true')
   await see(page,f.getByText('-3 Hours',{exact:true}))
-  await terminal(page,async()=>{
-   const after=await hand.evaluate(el=>{const m=new DOMMatrixReadOnly(getComputedStyle(el).transform);return Math.atan2(m.b,m.a)*180/Math.PI})
-   const delta=((after-before+540)%360)-180
-   assert(Math.abs(delta+90)<1,'Selecting the -3 hour member really rotates the hour hand by -90 degrees: '+delta)
-  })
+  await terminal(page,async()=>assertRelativeClockShift(before,await clockSample(hand)))
   await sam.press('Space');assert.equal(await sam.getAttribute('aria-pressed'),'false');break
  }
  case 'gooey-tabs':{

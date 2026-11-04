@@ -338,3 +338,12 @@ PR79/main5c79ef5的CI/CD、smoke与127组件资产+9字体资产字节核对通�
 同轮回归还揭示既有`kokonut--ai-token-alternatives`深层退出层在减少动态/暂停时残留，手机会遮挡返回按钮。只对该已关闭菜单切换空Presence边界，开放菜单保持节点和焦点，正常100ms退出保留；通过原raw Git锁和精确reviewed rule生成，不升级上游，也不计入新增20。该pack参考导出10份因此变化，实际重建其1个独立工程；另85导出/10源工程只有完整内容及环境指纹相同才复用。
 
 本节记录实施时已核实的规则与局部证据；本轮最终提交、完整门禁、生产验收和实测墙钟统一追加于[本轮验收记录](https://github.com/wukongnotnull/waytoai-pro/issues/68#issuecomment-6604259214)，该记录未明确完成前不将生成数量视为发布成功。
+
+
+## 2026-11-04每日接续批次（待最终验收）
+
+基线720be8f的487/95已发布，不重复计数。新20候选由SmoothUI19与Animata本地连接状态1组成，目录生成507/115，不表示正式验收完成。沿用11源原提交和npm锁，只扩充所需原始源码范围，经raw Git快照与逐文件SHA校验。
+
+实际新范围、最近存量差异与排除理由见[来源审查](../../../docs/wukong-code-project/plans/2026-11-04-0018-motion-source-review.md)，实现与验收见[spec](../../../docs/wukong-code-project/specs/2026-11-04-0018-motion-daily-design.md)和[记录](../../../docs/wukong-code-project/plans/2026-11-04-0018-motion-daily.md)。AI/扫描/连接均为本地模拟，无模型、摄像头、鉴权或VPN；媒体为本站自绘SVG，ASCII不导入视频。完整工程增加既有锁中的react-use-measure与Radix tabs依赖，仍独立还原构建。
+
+`daily-20261104-preflight.mjs`先在327×184实际allow-scripts iframe检查20×三模式60组交互与可见终态，能力缺失另用明确标记模式验证3项Canvas回退；它不是最终三语矩阵的替代。`daily-20261104-checks.mjs`被daily/live共享，新增项没有未知handler兜底。首轮归档布局与静态退出共4失败已保留，修复后6定向和60沙箱组通过；截图发现照片胶囊裁切并修复。最终完整验收与真实发布状态以本轮记录和issue68后续为准。

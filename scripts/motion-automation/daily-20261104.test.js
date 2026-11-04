@@ -1,0 +1,54 @@
+import {afterAll,beforeAll,expect,it} from 'vitest'
+import {chromium} from 'playwright'
+import {build} from 'esbuild'
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
+import {resolve} from 'node:path'
+import {samples} from '../motion-components/catalog.mjs'
+let browser,bundle
+beforeAll(async()=>{
+ const result=await build({entryPoints:['scripts/motion-components/smoothui.tsx'],bundle:true,write:false,format:'iife',jsx:'automatic',minify:true,define:{'process.env.NODE_ENV':'"production"'},alias:{'@smoothui':resolve('scripts/vendor/motion-components/smoothui')}})
+ bundle=Buffer.from(result.outputFiles[0].contents).toString('base64');browser=await chromium.launch()
+})
+afterAll(async()=>{await browser?.close()})
+it('lets native keyboard adjust actual embossed relief and retains a visible short-frame surface during real reduced-motion changes',async()=>{
+ expect(samples.some(e=>e.ref==='smoothui--emboss-surface'||e.pack==='smoothui'&&e.slug==='emboss-surface')).toBe(true)
+ const page=await browser.newPage({viewport:{width:390,height:640}})
+ try{
+ await page.setContent('<iframe sandbox="allow-scripts" style="width:327px;height:184px;border:0"></iframe>')
+ const style=readFileSync('public/motion-prompt/components/preview.css','utf8')+'\n'+readFileSync('scripts/motion-components/smoothui.css','utf8')
+ await page.locator('iframe').evaluate((el,{style,bundle})=>{el.srcdoc='<!doctype html><style>'+style+'</style><body data-sample="emboss-surface"><div id="root"></div><script src="data:text/javascript;base64,'+bundle+'"></script>'},{style,bundle})
+ const f=page.frameLocator('iframe'),surface=f.locator('.relief-surface'),angle=f.getByRole('slider',{name:'Light angle'})
+ await surface.waitFor();const before=await surface.evaluate(el=>getComputedStyle(el).textShadow)
+ await angle.press('ArrowRight');await page.emulateMedia({reducedMotion:'reduce'})
+ await expect.poll(()=>angle.inputValue()).toBe('150')
+ expect(await surface.evaluate(el=>getComputedStyle(el).textShadow)).not.toBe(before)
+ const state=await surface.evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {width:r.width,height:r.height,opacity:+s.opacity,shadow:s.textShadow,text:el.textContent,viewport:innerHeight,bottom:r.bottom}})
+ expect(state.width).toBeGreaterThan(100);expect(state.height).toBeGreaterThan(40);expect(state.opacity).toBe(1);expect(state.shadow).not.toBe('none');expect(state.bottom).toBeLessThanOrEqual(state.viewport)
+ await angle.press('ArrowRight');expect(await angle.inputValue()).toBe('165')
+ }catch(error){const out='.audit/daily-20261104-failures';mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/emboss-'+Date.now()+'.png'});throw error}finally{await page.close()}
+})
+it.each(['normal','initial','toggle'])('reveals the actual context breakdown on trusted native touch in %s mode',async mode=>{
+ const page=await browser.newPage({viewport:{width:390,height:640},isMobile:true,hasTouch:true,reducedMotion:mode==='initial'?'reduce':'no-preference'})
+ try{
+ await page.setContent('<iframe sandbox="allow-scripts" style="width:327px;height:184px;border:0"></iframe>')
+ const style=readFileSync('public/motion-prompt/components/preview.css','utf8')
+ await page.locator('iframe').evaluate((el,{style,bundle})=>{el.srcdoc='<!doctype html><style>'+style+'</style><body data-sample="ai-context-meter"><div id="root"></div><script src="data:text/javascript;base64,'+bundle+'"></script>'},{style,bundle})
+ const f=page.frameLocator('iframe'),button=f.getByRole('button',{name:/Context window/});await button.waitFor()
+ if(mode==='toggle')await page.emulateMedia({reducedMotion:'reduce'})
+ const r=await button.boundingBox(),cdp=await page.context().newCDPSession(page)
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:r.x+r.width/2,y:r.y+r.height/2,radiusX:1,radiusY:1,force:1,id:1}]})
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+ await f.getByText('Instructions',{exact:true}).waitFor({state:'visible',timeout:1500})
+ expect(await button.getAttribute('aria-expanded')).toBe('true')
+ }finally{await page.close()}
+})
+it('keeps the visible brush label synchronized with a real keyboard tool selection',async()=>{
+ const page=await browser.newPage({viewport:{width:390,height:640}})
+ try{
+ await page.setContent('<iframe sandbox="allow-scripts" style="width:327px;height:184px;border:0"></iframe>')
+ const style=readFileSync('public/motion-prompt/components/preview.css','utf8')
+ await page.locator('iframe').evaluate((el,{style,bundle})=>{el.srcdoc='<!doctype html><style>'+style+'</style><body data-sample="pixel-brush-canvas"><div id="root"></div><script src="data:text/javascript;base64,'+bundle+'"></script>'},{style,bundle})
+ const f=page.frameLocator('iframe');await f.getByRole('application').press('g')
+ await f.getByRole('button',{name:'Brush: fill',exact:true}).waitFor({state:'visible',timeout:1500})
+ }finally{await page.close()}
+})

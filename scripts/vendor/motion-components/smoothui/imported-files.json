@@ -99,6 +99,139 @@
       "originalSha256": "6de7869606c2bf38d7cbc12118c08e3fa8fcab0a0163c1445d18fbf7459f62e5",
       "sha256": "7e143bc4efac7cf5202afd68fde69307d4a215606e81ff4aae121170de5360d3",
       "adaptation": "module alias only; Resolve upstream monorepo imports to the exact local pinned source closure; no component algorithm change.; Use local reactive reduced-motion/stable Presence only; retain normal upstream Motion APIs and values."
+    },
+    {
+      "source": "packages/smoothui/components/emboss-surface/index.tsx",
+      "target": "packages/smoothui/components/emboss-surface/index.tsx",
+      "originalSha256": "05aac6f89282fba1ab3983514a945ccd55b1872801fb309295e256501e2cb147",
+      "sha256": "240414f9dc50c11ca84da9c6cca561733c5cf29d4ffc01960b0983399e2a011b",
+      "adaptation": "module alias only; Resolve the pinned monorepo cn module locally.; Use the established reactive preference helper for real mid-motion changes."
+    },
+    {
+      "source": "packages/smoothui/components/folder-reveal/index.tsx",
+      "target": "packages/smoothui/components/folder-reveal/index.tsx",
+      "originalSha256": "03ce08a14d3aae7eb57c1ea9d9d2e63bc824aa33a9218c7bbf9eea2ca74d881a",
+      "sha256": "478ebe257ce2340ee28a96b6ed2d9dde5ec863cc4a48150219821736f0a6cfda",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+    },
+    {
+      "source": "packages/smoothui/components/time-machine-stack/index.tsx",
+      "target": "packages/smoothui/components/time-machine-stack/index.tsx",
+      "originalSha256": "d7ef269e2fd63c66bbac668d255105ce3a7128fe6a19fc1b99f4594f39672a64",
+      "sha256": "09dde512d7c399069321add46c5f09200bdbf72308d7354fcf5e5e5fab4b1fd5",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Reduced preference can arrive during an old exiting panel; reset only its Presence boundary to remove stale selected panels while retaining listbox focus and current controlled index."
+    },
+    {
+      "source": "packages/smoothui/components/ai-context-meter/index.tsx",
+      "target": "packages/smoothui/components/ai-context-meter/index.tsx",
+      "originalSha256": "385df2a6db6d37fb1c21a8a00e5ef2f880a5255bd7a64b89488078866dc32f77",
+      "sha256": "c986864b3bb6818e8ffd0981adc17e961345573640e5a8e841e301e4c1aac8ab",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Trusted touch synthesizes hover/focus before click. Open on keyboard-visible focus or an actual hover-capable pointer so the subsequent click toggles only once; keep native keyboard, blur and mouse-leave behavior.; Trusted touch synthesizes hover/focus before click. Open on keyboard-visible focus or an actual hover-capable pointer so the subsequent click toggles only once; keep native keyboard, blur and mouse-leave behavior.; A zero-duration SVG animation still needs a clock frame. Render the actual current fraction as native SVG in reduced mode, preserving the normal spring and threshold colors."
+    },
+    {
+      "source": "packages/smoothui/components/ai-approval/index.tsx",
+      "target": "packages/smoothui/components/ai-approval/index.tsx",
+      "originalSha256": "6efdeed8db6af9d3dcc6a89c7f35fe4c9438ddfc63e8b001c39e97c505f78ffe",
+      "sha256": "48763a2f7f0fa8629757feb507b8784b8bf22a1a0b126228afa8e6cfe48749c4",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Reduced preference may arrive during the option exit; replace only its Presence subtree so the selected receipt is unique and old choices cannot remain interactive."
+    },
+    {
+      "source": "packages/smoothui/components/ai-task-list/index.tsx",
+      "target": "packages/smoothui/components/ai-task-list/index.tsx",
+      "originalSha256": "ef9a68c7283d28836303b0d3257dde156d25a18ea9571c74ff04ca01ddd56a81",
+      "sha256": "cabecc7e0eb741b0e853db39bcbca5c8fcfc8c26ecd148c7b270b0e402d93947",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+    },
+    {
+      "source": "packages/smoothui/components/switchboard-card/index.tsx",
+      "target": "packages/smoothui/components/switchboard-card/index.tsx",
+      "originalSha256": "09a89e40cf2cd89a2beb540d788077f4f6656a3b5a42b507bcc09e01e4bd687d",
+      "sha256": "45d8fa2e7d205283d28cb2ba017ea5cdda5b93f4bebcca7d0c49c625e172fd34",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior."
+    },
+    {
+      "source": "packages/smoothui/components/country-picker/index.tsx",
+      "target": "packages/smoothui/components/country-picker/index.tsx",
+      "originalSha256": "88849f48506d61e5567ccf393fe9b83f5985bf5fed0d9b294853a94fa558a69d",
+      "sha256": "1ffb20ca6a6efe0c9b5abd0e7a992fe0dc3d810500fc5d496cd26f21d1a22ad7",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; A static clock cannot run the delayed autofocus. Focus the actual search input synchronously in reduced mode, cancel a pending normal delay on preference change, preserve an existing dialog focus and restore the original trigger on close."
+    },
+    {
+      "source": "packages/smoothui/components/pixel-brush-canvas/index.tsx",
+      "target": "packages/smoothui/components/pixel-brush-canvas/index.tsx",
+      "originalSha256": "83f01fce49d6f39383feb4ba6d2d9d5face406b6346965b61e99913104dae482",
+      "sha256": "750fc18e8e26643f1d7fcc637282d99f40bb37d66ea7b5dfd1984f6cf8cbe931",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+    },
+    {
+      "source": "packages/smoothui/components/morph-icon/index.tsx",
+      "target": "packages/smoothui/components/morph-icon/index.tsx",
+      "originalSha256": "9da5f63c61e10ed11d78d69514e3c19926ca56af9292d344f55eb497dfc25939",
+      "sha256": "3738f8ea0fb082a44169c676ccdc94ef290dec22426767852733f91a2cb77fe2",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Expose all eight existing glyphs as native final SVG geometry in static mode. No normal animation targets, easing, sizes or variants change.; Zero-duration SVG attributes do not settle on a held clock; select the native static geometry while keeping normal Motion glyphs.; Close only the static/native versus normal animated glyph branch."
+    },
+    {
+      "source": "packages/smoothui/components/unlock-face-id/index.tsx",
+      "target": "packages/smoothui/components/unlock-face-id/index.tsx",
+      "originalSha256": "fe1037c2f9cfcddba0ad84f22c4c7067d795d6a93faefddbe559287c16a82476",
+      "sha256": "32f9575635bb7b4dc75b6312d4a87b9e9fb0c1bdb67d86de9372013c9a58cb66",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Native static content must update synchronously at success with a frozen gallery clock; keep normal blur/opacity reveal unchanged."
+    },
+    {
+      "source": "packages/smoothui/components/image-metadata-preview/index.tsx",
+      "target": "packages/smoothui/components/image-metadata-preview/index.tsx",
+      "originalSha256": "0756310164b5906fee04cdd11876d891628f31b47c7e425f8b8cca34f568741c",
+      "sha256": "47d0e57476fb138773d56d6e4948c0de7299ce9b85f474db1fceac3ba63bedb3",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+    },
+    {
+      "source": "packages/smoothui/components/phototab/index.tsx",
+      "target": "packages/smoothui/components/phototab/index.tsx",
+      "originalSha256": "d37e191689c15b4679e40945557f51dbbfa7963b114eafadcde3d7aab3811dd1",
+      "sha256": "6aae66355063738bc21360846192a5d6c9ea07f7f18cd730c0a58e38c136b8fc",
+      "adaptation": "module alias only; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Radix defers arrow focus to a timer, which is frozen in static previews. Perform the same real focus/click synchronously only for reduced keyboard navigation; preserve normal Radix behavior."
+    },
+    {
+      "source": "packages/smoothui/components/ascii-render/index.tsx",
+      "target": "packages/smoothui/components/ascii-render/index.tsx",
+      "originalSha256": "0e134cc0278fc1616676437ab4e535968a39a700057b871be5b088d4e392c816",
+      "sha256": "3e203526bb4429223b1758ef6ebaf2a4241a4c2a1e57951d06b6ff71e49ea13e",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+    },
+    {
+      "source": "packages/smoothui/components/ransom-note/index.tsx",
+      "target": "packages/smoothui/components/ransom-note/index.tsx",
+      "originalSha256": "1521205ac6f34d246d1c108eec21f397ec21c427ef13c476cee37efc6d76f560",
+      "sha256": "44c89ac72399484b92c61fc0840b579f71999f73811be56e19900e6205ff8221",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+    },
+    {
+      "source": "packages/smoothui/components/ai-reasoning/index.tsx",
+      "target": "packages/smoothui/components/ai-reasoning/index.tsx",
+      "originalSha256": "89b57cbc91df952610b2a44c79c159eccfad5d22a69ff5cd1be71474f8bca8a0",
+      "sha256": "a7c0881fa786bab32cbdf4c871badd355eb5c2d4373f72ea17dc1ca9facbfcc2",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Static completion cannot wait for a frozen virtual timer; preserve the normal 600ms reading beat and user-controlled expansion.; React to actual preference changes while preserving the streaming and manual-control state."
+    },
+    {
+      "source": "packages/smoothui/components/ai-artifact/index.tsx",
+      "target": "packages/smoothui/components/ai-artifact/index.tsx",
+      "originalSha256": "83c70ea5fc6974070d660d047bbf7b8489ca9a4dafd117c96eee5ca732afea32",
+      "sha256": "3401870a6deec36341e50545c67ae41193996f87f9d4677fcb22735629ccb93c",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+    },
+    {
+      "source": "packages/smoothui/components/social-selector/index.tsx",
+      "target": "packages/smoothui/components/social-selector/index.tsx",
+      "originalSha256": "0b14789f2e94dea079b17e35878d59d29c967133bb372ddea350a5f91f3195b3",
+      "sha256": "fcefb7df33bdaab1d5de4e1fb59a2acc5a10d847aea24b0886136bdafbeb93b9",
+      "adaptation": "module alias only; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Reduced motion must retain the actual selected-platform indicator position on a frozen clock; render its native final transform and keep the normal spring and shared layout plate unchanged."
+    },
+    {
+      "source": "packages/smoothui/components/pixel-flow-field/index.tsx",
+      "target": "packages/smoothui/components/pixel-flow-field/index.tsx",
+      "originalSha256": "80cf6497be7e0ff87a2dba7a3635d69f2cfcb4b75e57e65898d7d5281e46f07c",
+      "sha256": "da84982ada77743ddb0d37fbf21b088dbb03d7032f4aa931e5abe8d6aa8bcbfb",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
     }
   ]
 }

@@ -588,6 +588,50 @@
         "animata--ring-chart",
         "animata--boids-ecosystem"
       ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-04-0018-motion-daily-design.md",
+      "at": "2026-11-03T16:08:10.000Z",
+      "summary": "Daily source review: real pointer-lit embossed surface; candidate until final acceptance.",
+      "files": [
+        "scripts/motion-components/smoothui.tsx",
+        "scripts/motion-components/smoothui-catalog.mjs"
+      ],
+      "refs": [
+        "smoothui--emboss-surface"
+      ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-04-0018-motion-daily-design.md",
+      "at": "2026-11-04T01:12:15.000Z",
+      "summary": "Nineteen additional reviewed local candidates; formal inclusion requires final gates. Earlier emboss timestamp preserved.",
+      "files": [
+        "scripts/motion-components/smoothui-catalog.mjs",
+        "scripts/motion-components/animata-catalog.mjs"
+      ],
+      "refs": [
+        "smoothui--folder-reveal",
+        "smoothui--time-machine-stack",
+        "smoothui--ai-context-meter",
+        "smoothui--ai-approval",
+        "smoothui--ai-task-list",
+        "smoothui--switchboard-card",
+        "smoothui--country-picker",
+        "smoothui--pixel-brush-canvas",
+        "smoothui--morph-icon",
+        "smoothui--unlock-face-id",
+        "smoothui--image-metadata-preview",
+        "smoothui--phototab",
+        "smoothui--ascii-render",
+        "smoothui--ransom-note",
+        "smoothui--ai-reasoning",
+        "smoothui--ai-artifact",
+        "smoothui--social-selector",
+        "smoothui--pixel-flow-field",
+        "animata--vpn-widget"
+      ]
     }
   ],
   "updates": [
