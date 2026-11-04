@@ -13339,7 +13339,7 @@ export default function PhotoStraighten({
   const angle = useMotionValue(defaultAngle);
   const settle = useRef<AnimationPlaybackControls | null>(null);
   const goal = useRef(defaultAngle);
-  useEffect(() => { const media=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>{if(media.matches){settle.current?.stop();angle.set(goal.current);setAdjusting(false)}};media.addEventListener('change',change);return()=>media.removeEventListener('change',change)},[angle]);
+  useEffect(() => { const media=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>{if(media.matches && settle.current){settle.current.stop();settle.current=null;angle.set(goal.current);setAdjusting(false)}};media.addEventListener('change',change);return()=>media.removeEventListener('change',change)},[angle]);
   const drag = useRef<{
     x: number;
     from: number;
@@ -13368,6 +13368,7 @@ export default function PhotoStraighten({
   const settleTo = (to: number) => {
     goal.current = to;
     settle.current?.stop();
+    settle.current = null;
     if (reduce) {
       angle.set(to);
       setAdjusting(false);
@@ -13377,6 +13378,7 @@ export default function PhotoStraighten({
     settle.current = animate(angle, to, {
       ...SETTLE,
       onComplete: () => {
+        settle.current = null;
         if (!drag.current) {
           setAdjusting(false);
         }
@@ -13390,6 +13392,7 @@ export default function PhotoStraighten({
     }
     event.currentTarget.setPointerCapture(event.pointerId);
     settle.current?.stop();
+    settle.current = null;
     drag.current = {
       x: event.clientX,
       from: angle.get(),
@@ -13450,6 +13453,7 @@ export default function PhotoStraighten({
     }
     event.preventDefault();
     settle.current?.stop();
+    settle.current = null;
     angle.set(clamp(Math.round((angle.get() + move) * 10) / 10, -MAX, MAX));
   };
 
@@ -21484,8 +21488,8 @@ export function PreviewPresence({children,...props}:any){
       "source": "components/kokonutui/photo-straighten.tsx",
       "target": "components/kokonutui/photo-straighten.tsx",
       "originalSha256": "d7670c46edcad17192034f2bab90d836fb06b28f0507ec449a0cb4ac5691ed7b",
-      "sha256": "5e8e97ac86b05aef0201568599fcad84f6ba09353582c71b838b8018746212e1",
-      "adaptation": "module alias only; Replace only Next image primitive with a native local image retaining fill geometry; no external image service or new dependency.; Subscribe the actual live correction to native preference changes.; Native reactive preference, not the initial-only library hook.; Use current preference for correction and reset.; Remove unused initial-only hook.; On real reduction commit the recorded actual Auto/reset/release correction, not a frozen spring intermediate.; Keep the actual requested final angle for an in-flight native reduction."
+      "sha256": "fea8418a404a0b6e2b207b54237d5ebf419e4b9d38238920b308e7f4b03af6f0",
+      "adaptation": "module alias only; Replace only Next image primitive with a native local image retaining fill geometry; no external image service or new dependency.; Subscribe the actual live correction to native preference changes.; Native reactive preference, not the initial-only library hook.; Use current preference for correction and reset.; Remove unused initial-only hook.; On real reduction commit the recorded actual Auto/reset/release correction, not a frozen spring intermediate.; Keep the actual requested final angle for an in-flight native reduction.; Only commit an actual active settle on reduction; completed keyboard/pointer corrections must not revert to a previous Auto target.; Manual keyboard/pointer input and replacement settling invalidate the old animation target.; A finished spring cannot later overwrite an actual completed manual correction."
     },
     {
       "source": "components/kokonutui/pull-cord.tsx",

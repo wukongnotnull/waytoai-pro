@@ -4403,5 +4403,29 @@
     "new": "  }, [autoPrint, draw, measure, placeAtSlot, print, wake, setPhaseBoth]);",
     "expectedCount": 1,
     "why": "Declare the actual stable phase setter used by reduced line-feed completion."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "if(media.matches){settle.current?.stop();angle.set(goal.current);setAdjusting(false)}",
+    "new": "if(media.matches && settle.current){settle.current.stop();settle.current=null;angle.set(goal.current);setAdjusting(false)}",
+    "expectedCount": 1,
+    "why": "Only commit an actual active settle on reduction; completed keyboard/pointer corrections must not revert to a previous Auto target."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "settle.current?.stop();",
+    "new": "settle.current?.stop();\n    settle.current = null;",
+    "expectedCount": 3,
+    "why": "Manual keyboard/pointer input and replacement settling invalidate the old animation target."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "      onComplete: () => {\n        if (!drag.current) {",
+    "new": "      onComplete: () => {\n        settle.current = null;\n        if (!drag.current) {",
+    "expectedCount": 1,
+    "why": "A finished spring cannot later overwrite an actual completed manual correction."
   }
 ]

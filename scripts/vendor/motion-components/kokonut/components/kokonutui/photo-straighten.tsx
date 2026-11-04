@@ -91,7 +91,7 @@ export default function PhotoStraighten({
   const angle = useMotionValue(defaultAngle);
   const settle = useRef<AnimationPlaybackControls | null>(null);
   const goal = useRef(defaultAngle);
-  useEffect(() => { const media=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>{if(media.matches){settle.current?.stop();angle.set(goal.current);setAdjusting(false)}};media.addEventListener('change',change);return()=>media.removeEventListener('change',change)},[angle]);
+  useEffect(() => { const media=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>{if(media.matches && settle.current){settle.current.stop();settle.current=null;angle.set(goal.current);setAdjusting(false)}};media.addEventListener('change',change);return()=>media.removeEventListener('change',change)},[angle]);
   const drag = useRef<{
     x: number;
     from: number;
@@ -120,6 +120,7 @@ export default function PhotoStraighten({
   const settleTo = (to: number) => {
     goal.current = to;
     settle.current?.stop();
+    settle.current = null;
     if (reduce) {
       angle.set(to);
       setAdjusting(false);
@@ -129,6 +130,7 @@ export default function PhotoStraighten({
     settle.current = animate(angle, to, {
       ...SETTLE,
       onComplete: () => {
+        settle.current = null;
         if (!drag.current) {
           setAdjusting(false);
         }
@@ -142,6 +144,7 @@ export default function PhotoStraighten({
     }
     event.currentTarget.setPointerCapture(event.pointerId);
     settle.current?.stop();
+    settle.current = null;
     drag.current = {
       x: event.clientX,
       from: angle.get(),
@@ -202,6 +205,7 @@ export default function PhotoStraighten({
     }
     event.preventDefault();
     settle.current?.stop();
+    settle.current = null;
     angle.set(clamp(Math.round((angle.get() + move) * 10) / 10, -MAX, MAX));
   };
 
