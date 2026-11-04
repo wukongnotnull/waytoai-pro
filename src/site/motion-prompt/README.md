@@ -381,3 +381,5 @@ V9生产1440/80等通过未覆盖颜色：Country Portal在body脱离data-smooth
 正常上游动画保留；精确reviewed规则复用已有响应原生MQL的hook，针对冻结Presence/SVG路径/文件树高度/已提交卡片退出/惯性目标收敛；曝光尺本地seed与输出值分开，防止拖动时defaultValue重定中心。图片批选补键盘语义和图标按钮名；输入器组合输入确认不发送。全部演示本地数据和自绘SVG，下载栈不安装或下载，附件不上传，设备传感器关闭；源码窗沙箱演示保留手选文本，不放宽Clipboard权限。
 
 单一[验证记录](../../../docs/wukong-code-project/qa/motion-daily-20261104-next/verification.md)记录最终输入、必要范围、失败与修复、完整导出实际重建、PR/CI/部署/生产、墙钟和清理。本批无页脚仓库内容变更，不额外触发页脚专项，不操作GitHub Projects。
+
+本批实际操作后的暂停门禁另覆盖力场位移保留、绘制墨迹保留/冻结、尾迹恢复后按寿命清除。宿主复用已有全局冻结时钟，不将playing=false再传为会重置上游effect的paused prop；尾迹图片数据使用稳定身份，避免暂停消息引起对象池重建。该门禁在正常模式被daily/live共享执行，区别于初始空画面的生命周期检查。

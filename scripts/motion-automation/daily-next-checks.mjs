@@ -3,6 +3,17 @@ import {readable} from './reduced-checks.mjs'
 export const nextSlugs=new Set(["ai-citation", "ai-sources", "ai-conversation", "ai-response", "ai-suggestions", "file-tree", "exposure-slider", "card-swipe-deck", "app-download-stack", "interactive-image-selector", "code-block", "holographic-foil", "dither-image", "magnetic-field", "cursor-image-trail", "drawing-cursor", "orbital-image-wheel", "photo-stack", "svg-clip-mask", "ai-prompt-input"])
 async function terminal(page,check,budget=2500){let last;const end=Date.now()+budget;do{try{return await check()}catch(error){last=error;await page.waitForTimeout(30)}}while(Date.now()<end);throw last}
 async function see(page,target){await target.scrollIntoViewIfNeeded();return readable(target)}
+async function pauseActiveEffect(page,f,slug){
+ const surface=f.locator(slug==='magnetic-field'?'.next-field':'.next-pointer-surface');
+ const control=page.locator('#d-play'),hasControl=await control.count();
+ async function toggle(playing){if(hasControl){await control.focus();await control.press('Enter')}else await page.locator('body>iframe').evaluate((el,playing)=>el.contentWindow.postMessage({type:'mp-lucian-play',playing,reducedMotion:false},'*'),playing);await f.locator(playing?'html:not(.paused)':'html.paused').waitFor()}
+ const moved=slug==='magnetic-field'?await surface.locator('[data-magnetic]').evaluateAll(els=>Math.max(...els.map(el=>{const m=new DOMMatrixReadOnly(getComputedStyle(el).transform);return Math.hypot(m.m41,m.m42)}))):0;
+ await toggle(false);await page.waitForTimeout(80);
+ if(slug==='drawing-cursor')assert(await surface.locator('canvas').evaluate(el=>el.getContext('2d').getImageData(0,0,el.width,el.height).data.some((v,i)=>i%4===3&&v>0)),'Active ink pixels must survive pause');
+ if(slug==='magnetic-field'&&moved>.5)assert(await surface.locator('[data-magnetic]').evaluateAll(els=>Math.max(...els.map(el=>{const m=new DOMMatrixReadOnly(getComputedStyle(el).transform);return Math.hypot(m.m41,m.m42)})))>.5,'Pause must preserve the displaced field rather than reset participants');
+ const pixels=await surface.screenshot();await page.waitForTimeout(160);assert(pixels.equals(await surface.screenshot()),'Active effect must freeze its actual pixels');await toggle(true);
+ if(slug==='cursor-image-trail'){await page.mouse.move(0,0);await terminal(page,async()=>assert(await surface.locator('[aria-hidden=true] img').evaluateAll(els=>els.every(el=>+getComputedStyle(el).opacity<.01)),'Old trails must actually expire after resume'));}
+}
 const reduced=f=>f.locator('html').evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.static==='true')
 export async function checkNext(page,f,e,options={}){
  const mid=async()=>{if(options.mid){await page.waitForTimeout(60);await page.emulateMedia({reducedMotion:'reduce'});await page.locator('#detail[open] iframe,body>iframe').first().evaluate(el=>el.contentWindow.postMessage({type:'mp-lucian-play',playing:false,reducedMotion:true},'*'));await f.locator('html[data-static=true]').waitFor()}}
@@ -81,19 +92,19 @@ export async function checkNext(page,f,e,options={}){
  }
  case 'magnetic-field':{
   const mark=f.locator('[data-magnetic]').first();const before=await mark.evaluate(el=>getComputedStyle(el).transform),box=await mark.boundingBox();await page.mouse.move(box.x+box.width+24,box.y+box.height/2);await page.waitForTimeout(100);await mid()
-  if(!await reduced(f))assert.notEqual(await mark.evaluate(el=>getComputedStyle(el).transform),before,'Real pointer field moves a participant')
+  if(!await reduced(f)){assert.notEqual(await mark.evaluate(el=>getComputedStyle(el).transform),before,'Real pointer field moves a participant');await pauseActiveEffect(page,f,e.slug)}
   else await terminal(page,async()=>assert(await mark.evaluate(el=>{const m=new DOMMatrixReadOnly(getComputedStyle(el).transform);return Math.abs(m.m41)<.01&&Math.abs(m.m42)<.01}),'Reduced field returns to rest'))
   await f.getByRole('button',{name:'Change field',exact:true}).press('Enter');assert.match(await f.locator('.next-result').innerText(),/Field: repel/);await f.getByRole('button',{name:'B',exact:true}).press('Enter');assert.match(await f.locator('.next-result').innerText(),/clicks 1/);break
  }
  case 'cursor-image-trail':{
   const surface=f.locator('.next-pointer-surface'),box=await surface.boundingBox();await page.mouse.move(box.x+20,box.y+60);await page.waitForTimeout(40);await page.mouse.move(box.x+box.width-20,box.y+70,{steps:10});await page.waitForTimeout(80);await mid()
   if(await reduced(f))await see(page,f.getByRole('img',{name:'Still trail image 1',exact:true}))
-  else assert(await surface.locator('[aria-hidden=true] img').evaluateAll(els=>els.some(el=>+getComputedStyle(el).opacity>.1)),'Pointer distance really paints a trail image');break
+  else {assert(await surface.locator('[aria-hidden=true] img').evaluateAll(els=>els.some(el=>+getComputedStyle(el).opacity>.1)),'Pointer distance really paints a trail image');await pauseActiveEffect(page,f,e.slug)};break
  }
  case 'drawing-cursor':{
   const surface=f.locator('.next-pointer-surface'),box=await surface.boundingBox();await page.mouse.move(box.x+20,box.y+60);await page.mouse.move(box.x+box.width-20,box.y+75,{steps:15});await page.waitForTimeout(50);await mid()
   if(await reduced(f))await see(page,f.getByRole('img',{name:'Static cursor ink',exact:true}))
-  else assert(await surface.locator('canvas').evaluate(el=>el.getContext('2d').getImageData(0,0,el.width,el.height).data.some((v,i)=>i%4===3&&v>0)),'Real pointer draws nontransparent ink')
+  else {assert(await surface.locator('canvas').evaluate(el=>el.getContext('2d').getImageData(0,0,el.width,el.height).data.some((v,i)=>i%4===3&&v>0)),'Real pointer draws nontransparent ink');await pauseActiveEffect(page,f,e.slug)}
   await f.getByRole('button',{name:'Clear cursor ink',exact:true}).press('Enter');assert.equal(await f.locator('.next-result').innerText(),'Cleared: 1');break
  }
  case 'orbital-image-wheel':{

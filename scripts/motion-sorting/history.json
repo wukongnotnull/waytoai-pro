@@ -2055,6 +2055,20 @@
       "refs": [
         "smoothui--country-picker"
       ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-04-1636-motion-daily-next-design.md",
+      "at": "2026-11-04T09:42:20.000Z",
+      "summary": "Preserve actual active cursor pixels and trail expiry across pause/resume; normal animation parameters retained.",
+      "files": [
+        "scripts/motion-components/smoothui.tsx"
+      ],
+      "refs": [
+        "smoothui--cursor-image-trail",
+        "smoothui--drawing-cursor",
+        "smoothui--magnetic-field"
+      ]
     }
   ],
   "excludedChanges": [

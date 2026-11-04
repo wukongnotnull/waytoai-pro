@@ -43,3 +43,8 @@ Node22.23.2、当前package-lock独立npm ci。最终定向43/43与失败契约�
 冻结V2由原始不可变base生成（frozen-plan-v2.json），因共享CSS/执行入口按现有实际能力执行135 browser refs、100 daily refs，1800 daily组合与810原生复制+12旧代表；默认daily2worker与唯一原生剪贴板流，不篡改计划。创建草稿PR时这两路尚在进行，不把局部通过计为完整验收或正式上线。PR CI可以与本地执行重叠，合并仍须所有必要结果成功；若失败只在同一PR修复并重验。
 
 本文件为发布前事实快照；最终CI/部署/生产验收、正式新增数、完整墙钟与清理统一见[issue68最终集中记录](https://github.com/wukongnotnull/waytoai-pro/issues/68)及同一证据根acceptance-final.json。后续纯验收状态不另开收尾PR或重复部署。
+
+## 已操作状态暂停缺口（V3）
+local-daily-v2完整1800/1800通过、new20-lifecycle初始状态20/20及内建XY回退通过，但不能覆盖绘制后的暂停。active-pause实际产生尾迹/曲线墨迹后先失败，持续active-pause-red再现尾迹恢复残留/暂停清空墨迹和力场复位。修复稳定图片props身份及冗余paused绑定，保持全局冻结clock不变。原V2原生复制流停止，日志/截图/interrupted.json保留，不作完整通过。代码变化必须重新构建/冻结V3并验收；此修复不增加条目数。
+
+V3定向真实暂停/减少动态9/9通过；相关静态、排序与计划测试52/52通过，生产重建46页/2274文件及三语检查通过，最新完整工程drawing-cursor已实际还原安装构建（reference-final-v3.log）。V3计划重新冻结，仍按真实工具要求运行1800 daily与810原生复制+旧12；V2 CI41807576727成功仅为旧输入证据，不能替代V3必要CI。最终执行结果写入外部唯一acceptance-final.json及issue68集中记录，避免纯记账PR/重复部署。
