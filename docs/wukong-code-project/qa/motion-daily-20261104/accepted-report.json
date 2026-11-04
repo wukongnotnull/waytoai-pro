@@ -1,0 +1,761 @@
+{
+  "status": "accepted-after-production",
+  "target": 20,
+  "acceptedNew": 20,
+  "gap": 0,
+  "base": "720be8f68ef732a0b5f5aeffc48d08982a5bd140",
+  "implementation": "47825b0d1d29779203baeb922ac0fb8895eac806",
+  "mergedMain": "f7258b96d5e54eb8897fb6e2195a869c36bdd621",
+  "productionMain": "f7258b96d5e54eb8897fb6e2195a869c36bdd621",
+  "pr": "https://github.com/wukongnotnull/waytoai-pro/pull/103",
+  "featurePR": "https://github.com/wukongnotnull/waytoai-pro/pull/99",
+  "prCI": 41787178315,
+  "cancelledMainCI": 41765038169,
+  "successfulMainCI": 41789325206,
+  "totalCatalog": 507,
+  "externalCatalog": 115,
+  "sourcePacks": 11,
+  "footerRepos": 13,
+  "newItems": [
+    {
+      "ref": "smoothui--emboss-surface",
+      "id": "S011",
+      "slug": "emboss-surface",
+      "name": {
+        "zh-CN": "指针光照浮雕材质表面",
+        "zh-TW": "指標光照浮雕材質表面",
+        "en": "Pointer-lit Embossed Surface"
+      },
+      "pack": "smoothui",
+      "category": "shapes",
+      "taxonomy": {
+        "path": [
+          "graphics",
+          "shapes"
+        ],
+        "techniques": [],
+        "triggers": [
+          "pointer",
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--folder-reveal",
+      "id": "S012",
+      "slug": "folder-reveal",
+      "name": {
+        "zh-CN": "文件夹前盖与文档扇出",
+        "zh-TW": "檔案夾前蓋與文件扇出",
+        "en": "Folder flap and document fan"
+      },
+      "pack": "smoothui",
+      "category": "cards",
+      "taxonomy": {
+        "path": [
+          "layout",
+          "cards"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--time-machine-stack",
+      "id": "S013",
+      "slug": "time-machine-stack",
+      "name": {
+        "zh-CN": "键盘穿行景深归档栈",
+        "zh-TW": "鍵盤穿行景深歸檔堆疊",
+        "en": "Keyboard depth archive stack"
+      },
+      "pack": "smoothui",
+      "category": "arrangement",
+      "taxonomy": {
+        "path": [
+          "layout",
+          "arrangement"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--ai-context-meter",
+      "id": "S014",
+      "slug": "ai-context-meter",
+      "name": {
+        "zh-CN": "上下文容量阈值与用量分解",
+        "zh-TW": "上下文容量閾值與用量分解",
+        "en": "Context capacity thresholds and breakdown"
+      },
+      "pack": "smoothui",
+      "category": "metrics",
+      "taxonomy": {
+        "path": [
+          "data",
+          "metrics"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--ai-approval",
+      "id": "S015",
+      "slug": "ai-approval",
+      "name": {
+        "zh-CN": "一次决策收拢为确认收据",
+        "zh-TW": "一次決策收攏為確認收據",
+        "en": "One-shot choice collapse receipt"
+      },
+      "pack": "smoothui",
+      "category": "submission",
+      "taxonomy": {
+        "path": [
+          "forms",
+          "submission"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--ai-task-list",
+      "id": "S016",
+      "slug": "ai-task-list",
+      "name": {
+        "zh-CN": "嵌套任务计数与勾号描绘",
+        "zh-TW": "巢狀任務計數與勾號描繪",
+        "en": "Nested task counts and drawn checks"
+      },
+      "pack": "smoothui",
+      "category": "feedback",
+      "taxonomy": {
+        "path": [
+          "overlays",
+          "feedback"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--switchboard-card",
+      "id": "S017",
+      "slug": "switchboard-card",
+      "name": {
+        "zh-CN": "三态微灯网格与图案编排",
+        "zh-TW": "三態微燈網格與圖案編排",
+        "en": "Three-state light board patterns"
+      },
+      "pack": "smoothui",
+      "category": "atmosphere",
+      "taxonomy": {
+        "path": [
+          "graphics",
+          "atmosphere"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click",
+          "pointer"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--country-picker",
+      "id": "S018",
+      "slug": "country-picker",
+      "name": {
+        "zh-CN": "国家搜索弹层与键盘选择",
+        "zh-TW": "國家搜尋彈層與鍵盤選擇",
+        "en": "Country search and keyboard selection"
+      },
+      "pack": "smoothui",
+      "category": "selection",
+      "taxonomy": {
+        "path": [
+          "forms",
+          "selection"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--pixel-brush-canvas",
+      "id": "S019",
+      "slug": "pixel-brush-canvas",
+      "name": {
+        "zh-CN": "可撤销像素画笔与键盘填色",
+        "zh-TW": "可復原像素畫筆與鍵盤填色",
+        "en": "Undoable pixel brush and keyboard painting"
+      },
+      "pack": "smoothui",
+      "category": "images",
+      "taxonomy": {
+        "path": [
+          "media",
+          "images"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--morph-icon",
+      "id": "S020",
+      "slug": "morph-icon",
+      "name": {
+        "zh-CN": "同一图标骨架的几何变形",
+        "zh-TW": "同一圖示骨架的幾何變形",
+        "en": "Shared glyph geometry morphs"
+      },
+      "pack": "smoothui",
+      "category": "icons",
+      "taxonomy": {
+        "path": [
+          "graphics",
+          "icons"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--unlock-face-id",
+      "id": "S021",
+      "slug": "unlock-face-id",
+      "name": {
+        "zh-CN": "模拟扫描括角与解锁内容",
+        "zh-TW": "模擬掃描括角與解鎖內容",
+        "en": "Simulated scan brackets and content unlock"
+      },
+      "pack": "smoothui",
+      "category": "feedback",
+      "taxonomy": {
+        "path": [
+          "overlays",
+          "feedback"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--image-metadata-preview",
+      "id": "S022",
+      "slug": "image-metadata-preview",
+      "name": {
+        "zh-CN": "图像抬升与元数据折展面板",
+        "zh-TW": "影像抬升與中繼資料折展面板",
+        "en": "Lifted image metadata panel"
+      },
+      "pack": "smoothui",
+      "category": "images",
+      "taxonomy": {
+        "path": [
+          "media",
+          "images"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--phototab",
+      "id": "S023",
+      "slug": "phototab",
+      "name": {
+        "zh-CN": "照片覆盖胶囊导航与游标光片",
+        "zh-TW": "照片覆蓋膠囊導覽與游標光片",
+        "en": "Photo capsule navigation and hover plate"
+      },
+      "pack": "smoothui",
+      "category": "images",
+      "taxonomy": {
+        "path": [
+          "media",
+          "images"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--ascii-render",
+      "id": "S024",
+      "slug": "ascii-render",
+      "name": {
+        "zh-CN": "本地图像亮度字符画转换",
+        "zh-TW": "本機影像亮度字元畫轉換",
+        "en": "Local image luminance ASCII renderer"
+      },
+      "pack": "smoothui",
+      "category": "images",
+      "taxonomy": {
+        "path": [
+          "media",
+          "images"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--ransom-note",
+      "id": "S025",
+      "slug": "ransom-note",
+      "name": {
+        "zh-CN": "种子化剪纸字块重组排版",
+        "zh-TW": "種子化剪紙字塊重組排版",
+        "en": "Seeded paper scrap letter assembly"
+      },
+      "pack": "smoothui",
+      "category": "headlines",
+      "taxonomy": {
+        "path": [
+          "text",
+          "headlines"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--ai-reasoning",
+      "id": "S026",
+      "slug": "ai-reasoning",
+      "name": {
+        "zh-CN": "完成后自动收起的过程摘要",
+        "zh-TW": "完成後自動收起的過程摘要",
+        "en": "Auto-collapsing process trace"
+      },
+      "pack": "smoothui",
+      "category": "panels",
+      "taxonomy": {
+        "path": [
+          "overlays",
+          "panels"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--ai-artifact",
+      "id": "S027",
+      "slug": "ai-artifact",
+      "name": {
+        "zh-CN": "预览与源码有向滑动工作区",
+        "zh-TW": "預覽與原始碼定向滑動工作區",
+        "en": "Directional preview and source workspace"
+      },
+      "pack": "smoothui",
+      "category": "apps",
+      "taxonomy": {
+        "path": [
+          "pages",
+          "apps"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--social-selector",
+      "id": "S028",
+      "slug": "social-selector",
+      "name": {
+        "zh-CN": "平台选择环与地址逐段切换",
+        "zh-TW": "平台選擇環與位址逐段切換",
+        "en": "Platform selection ring and address swap"
+      },
+      "pack": "smoothui",
+      "category": "switching",
+      "taxonomy": {
+        "path": [
+          "navigation",
+          "switching"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    },
+    {
+      "ref": "smoothui--pixel-flow-field",
+      "id": "S029",
+      "slug": "pixel-flow-field",
+      "name": {
+        "zh-CN": "文字采样受力像素流场重组",
+        "zh-TW": "文字取樣受力像素流場重組",
+        "en": "Text-sampled force pixel field"
+      },
+      "pack": "smoothui",
+      "category": "shapes",
+      "taxonomy": {
+        "path": [
+          "graphics",
+          "shapes"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click",
+          "pointer"
+        ]
+      }
+    },
+    {
+      "ref": "animata--vpn-widget",
+      "id": "N011",
+      "slug": "vpn-widget",
+      "name": {
+        "zh-CN": "本地连接滑块与安全状态反馈",
+        "zh-TW": "本機連線滑塊與安全狀態回饋",
+        "en": "Local connection slider feedback"
+      },
+      "pack": "animata",
+      "category": "feedback",
+      "taxonomy": {
+        "path": [
+          "overlays",
+          "feedback"
+        ],
+        "techniques": [],
+        "triggers": [
+          "click"
+        ]
+      }
+    }
+  ],
+  "batchSources": {
+    "smoothui": {
+      "repo": "educlopez/smoothui",
+      "ref": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "paths": [
+        "LICENSE",
+        "packages/smoothui-utils/cn.ts",
+        "packages/smoothui/components/pinned-list/index.tsx",
+        "packages/smoothui/components/duration-picker/index.tsx",
+        "packages/smoothui/components/emoji-reaction/index.tsx",
+        "packages/smoothui/components/vector-editor-toolbar/index.tsx",
+        "packages/smoothui/components/wallet-card/index.tsx",
+        "packages/smoothui/components/dither-chart/index.tsx",
+        "packages/smoothui/components/contribution-graph/index.tsx",
+        "packages/smoothui/components/book/index.tsx",
+        "packages/smoothui/components/music-toggle/index.tsx",
+        "packages/smoothui/components/swap-panel/index.tsx",
+        "packages/smoothui/components/smooth-button/index.tsx",
+        "packages/smoothui/components/smooth-button/smooth-button.base.tsx",
+        "packages/smoothui/components/emboss-surface/index.tsx",
+        "packages/smoothui/components/folder-reveal/index.tsx",
+        "packages/smoothui/components/time-machine-stack/index.tsx",
+        "packages/smoothui/components/ai-context-meter/index.tsx",
+        "packages/smoothui/components/ai-approval/index.tsx",
+        "packages/smoothui/components/ai-task-list/index.tsx",
+        "packages/smoothui/components/switchboard-card/index.tsx",
+        "packages/smoothui/components/country-picker/index.tsx",
+        "packages/smoothui/components/pixel-brush-canvas/index.tsx",
+        "packages/smoothui/components/morph-icon/index.tsx",
+        "packages/smoothui/components/unlock-face-id/index.tsx",
+        "packages/smoothui/components/image-metadata-preview/index.tsx",
+        "packages/smoothui/components/phototab/index.tsx",
+        "packages/smoothui/components/ascii-render/index.tsx",
+        "packages/smoothui/components/ransom-note/index.tsx",
+        "packages/smoothui/components/ai-reasoning/index.tsx",
+        "packages/smoothui/components/ai-artifact/index.tsx",
+        "packages/smoothui/components/social-selector/index.tsx",
+        "packages/smoothui/components/pixel-flow-field/index.tsx"
+      ]
+    },
+    "animata": {
+      "repo": "codse/animata",
+      "ref": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+      "paths": [
+        "LICENSE.md",
+        "lib/utils.ts",
+        "animata/widget/water-tracker.tsx",
+        "animata/card/survey-card.tsx",
+        "animata/card/reminder-scheduler.tsx",
+        "animata/widget/calendar-widget.tsx",
+        "animata/card/score-card.tsx",
+        "animata/widget/team-clock.tsx",
+        "animata/tabs/gooey-tabs.tsx",
+        "animata/tabs/shared.ts",
+        "animata/container/sibling-focus-nav.tsx",
+        "animata/graphs/ring-chart.tsx",
+        "animata/graphs/donut-chart.tsx",
+        "animata/background/boids-ecosystem.tsx",
+        "animata/widget/vpn-widget.tsx"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "Production daily 80refs ×3locales ×2widths ×3modes",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-daily/results.json",
+      "sha256": "3e4cacef80f549127e3023faef36d834a9be7fa56059c1d3b5969383c0c89836",
+      "expected": 1440,
+      "actual": 1440,
+      "failed": 0,
+      "base": "https://waytoai.cn",
+      "startedAt": "2026-11-04T07:08:03.266Z",
+      "checkedAt": "2026-11-04T07:21:22.794Z",
+      "durationMs": 799517
+    },
+    {
+      "name": "Production native clipboard115refs ×3locales ×2widths",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-live/results.json",
+      "sha256": "c172f5ec83de72d2cb80b75729988d491752c0cdb17243a78124a865e24fa02e",
+      "expected": 690,
+      "actual": 690,
+      "failed": 0,
+      "base": "https://waytoai.cn",
+      "startedAt": "2026-11-04T07:10:03.086Z",
+      "checkedAt": "2026-11-04T07:58:16.597Z",
+      "durationMs": 2893485
+    },
+    {
+      "name": "Production lifecycle",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-lifecycle/results.json",
+      "sha256": "fac9e20f6f26058bc3cd6b9dd7f87bca63c21be035148b2b76aeef0b33c79828",
+      "expected": 80,
+      "actual": 80,
+      "failed": 0,
+      "base": "https://waytoai.cn",
+      "startedAt": "2026-11-04T07:08:02.380Z",
+      "checkedAt": "2026-11-04T07:15:11.295Z",
+      "durationMs": 428906
+    },
+    {
+      "name": "Production historical strict reduce",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-reduced/results.json",
+      "sha256": "72d4c32f5d2d8345d218adca0288958ba9e43b5d148198df60ad8243920e7d9b",
+      "expected": 36,
+      "actual": 36,
+      "failed": 0,
+      "base": "https://waytoai.cn",
+      "startedAt": null,
+      "checkedAt": "2026-11-04T07:22:04.162Z",
+      "durationMs": null
+    },
+    {
+      "name": "Production old Magic/Primitives lifecycle plus separately logged3fallbacks/touch",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-old-lifecycle/results.json",
+      "sha256": "b73437828e89dd064957d06b4fe169eb3d5cd51732364b89acc6d368a63d9e42",
+      "expected": 20,
+      "actual": 20,
+      "failed": 0,
+      "base": "https://waytoai.cn",
+      "startedAt": null,
+      "checkedAt": "2026-11-04T07:24:12.001Z",
+      "durationMs": null
+    },
+    {
+      "name": "Production mobile",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-mobile/results.json",
+      "expected": 180,
+      "actual": 180,
+      "failed": 0,
+      "sha256": "b26e0f297e44d513471fae0f0bc3b24aa035433926e670814dcba2de1db64a2e",
+      "base": "https://waytoai.cn",
+      "startedAt": "2026-11-04T07:24:12.751Z",
+      "checkedAt": "2026-11-04T07:27:07.982Z",
+      "durationMs": 175229
+    },
+    {
+      "name": "Production footer",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-footer/results.json",
+      "expected": 6,
+      "actual": 6,
+      "failed": 0,
+      "sha256": "b6bc69cc26e3e2c9ed4a78239562734618e9a45eccbd2c27b9342c49e6f02291",
+      "base": "https://waytoai.cn",
+      "startedAt": "2026-11-04T07:27:08.071Z",
+      "checkedAt": "2026-11-04T07:27:46.874Z",
+      "durationMs": 38801
+    },
+    {
+      "name": "Production sort",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-sort/results.json",
+      "expected": 12,
+      "actual": 12,
+      "failed": 0,
+      "sha256": "a730dec41e94a118cf28768f06f034602ab7ba609f64c540872402d1c8031fea",
+      "base": "https://waytoai.cn",
+      "startedAt": "2026-11-04T07:27:46.958Z",
+      "checkedAt": "2026-11-04T07:28:33.447Z",
+      "durationMs": 46487
+    },
+    {
+      "name": "Production http",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-http/results.json",
+      "expected": 266,
+      "actual": 266,
+      "failed": 0,
+      "sha256": "97eddc47874afae9133db180c820f48922c7649045ca186c92269cab5ae9e84f",
+      "base": "https://waytoai.cn",
+      "startedAt": "2026-11-04T07:28:33.534Z",
+      "checkedAt": "2026-11-04T07:34:12.532Z",
+      "durationMs": 338995
+    },
+    {
+      "name": "Production touch",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-touch/results.json",
+      "expected": 60,
+      "actual": 60,
+      "failed": 0,
+      "sha256": "969d55e7b3450cb98ee349595d8c505c03a71d0fb34942210c466974f91bf503",
+      "base": "https://waytoai.cn",
+      "startedAt": "2026-11-04T07:34:12.641Z",
+      "checkedAt": "2026-11-04T07:43:33.895Z",
+      "durationMs": 561240
+    },
+    {
+      "name": "Production old Canvas capabilities",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-old-capabilities/results.json",
+      "sha256": "03182a318680d1d67ac70f5d4ccecd9dd47304606a30e6af0f1649eb0de8a957",
+      "expected": 6,
+      "actual": 6,
+      "failed": 0,
+      "base": "https://waytoai.cn",
+      "startedAt": "2026-11-04T07:43:33.981Z",
+      "checkedAt": "2026-11-04T07:44:26.509Z",
+      "durationMs": 52525
+    },
+    {
+      "name": "Production new Canvas unavailable9 and actual trusted drag3",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-new-capabilities/results.json",
+      "sha256": "c925216d69578623c262ee0dab766f3c5f9b1ff3c1e98843873e9311b9bca643",
+      "expected": 12,
+      "actual": 12,
+      "failed": 0,
+      "base": "https://waytoai.cn",
+      "startedAt": "2026-11-04T07:44:26.842Z",
+      "checkedAt": "2026-11-04T07:46:17.445Z",
+      "durationMs": 110602.648833
+    },
+    {
+      "name": "Production real parent CJK loading and fontbytes",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-parent-fonts/results.json",
+      "sha256": "bb4460dcbf4f621f7b1c5d46379dcff4c35276bc0b0fc1af007c783662cc360b",
+      "expected": 3,
+      "actual": 3,
+      "failed": 0,
+      "base": "https://waytoai.cn",
+      "startedAt": null,
+      "checkedAt": null,
+      "durationMs": null
+    },
+    {
+      "name": "Production slow-copy6 (explicit fault injection)",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-slow-copy/results.json",
+      "expected": 6,
+      "actual": 6,
+      "failed": 0,
+      "base": "https://waytoai.cn"
+    },
+    {
+      "name": "Production actual native footer navigation",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-footer-clicks/results.json",
+      "sha256": "bfff8f9eb8f9c76ba0e01d4dbb11aa1de0b2d09169a5b47a4d2075ea40e54a90",
+      "expected": 2,
+      "actual": 2,
+      "failed": 0,
+      "base": "https://waytoai.cn",
+      "startedAt": "2026-11-04T07:46:54.706Z",
+      "checkedAt": "2026-11-04T07:47:05.012Z",
+      "durationMs": null
+    },
+    {
+      "name": "Production preflight genuine mid-action",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-mid-preflight/results.json",
+      "sha256": "1253fb4abd9e5d364f0c9b232f177b85f0c08ee50194ce2314515ec23ca69069",
+      "expected": 40,
+      "actual": 40,
+      "failed": 0,
+      "base": "https://waytoai.cn",
+      "startedAt": "2026-11-04T07:04:54.371Z",
+      "checkedAt": "2026-11-04T07:05:23.873Z",
+      "durationMs": 29501
+    },
+    {
+      "name": "Production preflight folder/metadata opened states",
+      "report": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit/production-v10-open-preflight/results.json",
+      "sha256": "d7d6c297408c3c0b6653c3d0ec767781b69c92fa45b86b059ad742129f7bc6b7",
+      "expected": 8,
+      "actual": 8,
+      "failed": 0,
+      "base": "https://waytoai.cn",
+      "startedAt": "2026-11-04T07:05:24.218Z",
+      "checkedAt": "2026-11-04T07:05:55.432Z",
+      "durationMs": 31214
+    }
+  ],
+  "evidenceRoot": "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/evidence/worktree-audit",
+  "reuseProofs": [
+    "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/final-v10-content-proof.json",
+    "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/final-v7-reference-builds.log",
+    "/Users/wukong/.codex/automations/motion-prompt/run-20261104-daily/pr-ci-v10-artifact-comparison-resolved.json"
+  ],
+  "freshReferenceProjects": 1,
+  "reusedSourceReferenceProjects": 10,
+  "standaloneBrowserCases": 3,
+  "failureHistory": "All original failures and targeted retries retained: original3, V2 frozen-clock60, V4 D004normal1 with unconfirmed trigger / CI TeamClock1, and actual production folder/metadata occlusion missed by previous readable checks. Those two repairs have RED/GREEN and independent app geometry proof; old V6 native-copy/HTTP were canceled/incomplete. V7 true mid-action production40 had30PASS/10FAIL across five effects; original Histogram first-load failure cause remains unconfirmed, its independent full80 same-input retry passed. V7 incomplete clipboard/supplemental were stopped. V8 Context two-size failures and added task/Artifact indicator/entry-phase RED were repaired;31 permanent real-clock cases pass, V9 production1440/80 passed but missed detached country Portal palette and1.01377 selected text contrast; original screenshot/computed data and semantic3RED preserved, native/HTTP canceled incomplete. V10 stable host Portal fix and physical theme assertions have34GREEN; final V10 full matrices all passed, including120 genuine action-then-MQL cases. Prior insufficient/failed/canceled runs never counted complete.",
+  "projectsSync": "Disabled per explicit user preference; issue/PR only",
+  "promotedArtifact": 13300904885,
+  "deploymentSteps": [
+    {
+      "name": "Sync dist to server",
+      "start": "2026-11-04T07:02:34Z",
+      "end": "2026-11-04T07:03:01Z",
+      "conclusion": "success"
+    },
+    {
+      "name": "Smoke test the live site",
+      "start": "2026-11-04T07:03:01Z",
+      "end": "2026-11-04T07:03:35Z",
+      "conclusion": "success"
+    }
+  ],
+  "tree": "e038e004bb371db90c901db630a6e3b296fcd9bc",
+  "inputDigest": "de5d1502232afc3d971a3fc9331568ebc58fb74ac3bf8c876137823e4f41938d",
+  "projectTests": 1746,
+  "nodeTests": 97,
+  "permanentRealClockTests": 34,
+  "acceptedAt": "2026-11-04T08:00:19.489975+00:00",
+  "cleanup": "Pending ordinary merge of this records-only PR; final actual result will be persisted in cleanup-final.json, final-delivery.md, memory and issue68. No future cleanup claimed as already done."
+}
