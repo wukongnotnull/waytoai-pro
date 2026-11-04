@@ -6,6 +6,8 @@ import {chromium} from 'playwright'
 import {assertKokonutBranchRail,checkKokonut} from './kokonut-checks.mjs'
 
 let browser,page,bundle
+let fixture
+function stage(name){fixture.stage=name;fixture.timings.push({stage:name,elapsedMs:Date.now()-fixture.started})}
 const evidence=process.env.MOTION_BRANCH_REDUCED_OUTPUT
 beforeAll(async()=>{
  const result=await build({entryPoints:['scripts/motion-components/kokonut.tsx'],bundle:true,write:false,format:'iife',jsx:'automatic',minify:true,define:{'process.env.NODE_ENV':'"production"'},alias:{'@kokonut':resolve('scripts/vendor/motion-components/kokonut')}})
@@ -13,7 +15,7 @@ beforeAll(async()=>{
  if(evidence)mkdirSync(evidence,{recursive:true})
  browser=await chromium.launch()
 })
-afterEach(async()=>{await page?.close()})
+afterEach(async context=>{if(context.task.result?.state==='fail'&&fixture&&!fixture.captured)await recordBranchFailure(fixture.phase,new Error('Test runner failure before page teardown'));await page?.close();fixture=undefined})
 afterAll(async()=>{await browser?.close()})
 
 async function railState(frame){return frame.getByRole('navigation',{name:'Branches',exact:true}).locator('svg>path').evaluateAll(paths=>paths.map(path=>{const s=getComputedStyle(path);return {dash:s.strokeDasharray,offset:s.strokeDashoffset,opacity:+s.opacity,stroke:s.stroke,width:parseFloat(s.strokeWidth),attributeDash:path.getAttribute('stroke-dasharray'),inlineDash:path.style.strokeDasharray}}))}
@@ -74,31 +76,33 @@ async function armParentPause(phase){
 }
 
 async function recordBranchFailure(phase,error){
+ if(fixture?.captured||fixture?.phase!==phase)return
  const out='.audit/screenshots/unit-branches-'+phase+'-failure'
  mkdirSync('.audit/screenshots',{recursive:true})
- const diagnostic={error:String(error?.stack||error),packets:await page?.evaluate(()=>window.__branchFixturePackets).catch(()=>null),current:await page?.frameLocator('iframe').locator('html').evaluate(()=>window.__branchFixtureRead?.()).catch(()=>null)}
+ const diagnostic={fixture:{...fixture,elapsedMs:Date.now()-fixture.started},error:String(error?.stack||error),packets:await page?.evaluate(()=>window.__branchFixturePackets).catch(()=>null),current:await page?.frameLocator('iframe').locator('html').evaluate(()=>window.__branchFixtureRead?.()).catch(()=>null)}
  await page?.screenshot({path:out+'.png',timeout:2000}).catch(error=>{diagnostic.screenshotError=String(error)})
- writeFileSync(out+'.json',JSON.stringify(diagnostic,null,2)+'\n')
+ writeFileSync(out+'.json',JSON.stringify(diagnostic,null,2)+'\n');fixture.captured=true;console.error('Branch fixture failure diagnostic: '+JSON.stringify(diagnostic))
 }
 
 it.each(['early','mid'])('finishes branch edges and nodes when native reduced motion freezes the preview clock (%s)',async phase=>{
+ fixture={phase,started:Date.now(),stage:'setup',timings:[],captured:false}
  try{
  const clock=Buffer.from(readFileSync('public/motion-prompt/lucian/clock.js','utf8')).toString('base64')
  const frameScript=Buffer.from(readFileSync('scripts/motion-components/frame.js','utf8')).toString('base64')
  const style=readFileSync('public/motion-prompt/components/preview.css','utf8')+'\n'+readFileSync('scripts/motion-components/kokonut.css','utf8')
- page=await browser.newPage({viewport:{width:700,height:600},reducedMotion:'no-preference'})
+ stage('new-page');page=await browser.newPage({viewport:{width:700,height:600},reducedMotion:'no-preference'})
  page.setDefaultTimeout(500)
- await page.setContent('<iframe sandbox="allow-scripts" style="width:600px;height:450px;border:0"></iframe>')
- await armParentPause(phase)
+ stage('parent-frame');await page.setContent('<iframe sandbox="allow-scripts" style="width:600px;height:450px;border:0"></iframe>')
+ stage('parent-observer');await armParentPause(phase)
  const probe='('+observeBranchEntry.toString()+')('+JSON.stringify(phase)+')'
- await page.locator('iframe').evaluate((iframe,{clock,frameScript,bundle,style,probe})=>{iframe.srcdoc='<style>'+style+'</style><body data-sample="ai-branches"><div id="root"></div><script src="data:text/javascript;base64,'+clock+'"></script><script src="data:text/javascript;base64,'+frameScript+'"></script><script>'+probe+'</script><script src="data:text/javascript;base64,'+bundle+'"></script></body>'},{clock,frameScript,bundle,style,probe})
+ stage('load-real-preview');await page.locator('iframe').evaluate((iframe,{clock,frameScript,bundle,style,probe})=>{iframe.srcdoc='<style>'+style+'</style><body data-sample="ai-branches"><div id="root"></div><script src="data:text/javascript;base64,'+clock+'"></script><script src="data:text/javascript;base64,'+frameScript+'"></script><script>'+probe+'</script><script src="data:text/javascript;base64,'+bundle+'"></script></body>'},{clock,frameScript,bundle,style,probe})
  const frame=page.frameLocator('iframe')
- await frame.locator('html[data-preview-status=ready]').waitFor({timeout:5000})
- await playback(true)
+ stage('await-ready');await frame.locator('html[data-preview-status=ready]').waitFor({timeout:5000})
+ stage('start-playback');await playback(true)
  // Node waits for persistent evidence after the browser has already captured
  // and paused. It no longer has to win a race against a200ms entry window.
- await expect.poll(()=>page.evaluate(()=>!!window.__branchFixturePackets.stable),{timeout:1500,intervals:[5,10,20]}).toBe(true)
- const packets=await page.evaluate(()=>window.__branchFixturePackets)
+ stage('await-observed-freeze');await expect.poll(()=>page.evaluate(()=>!!window.__branchFixturePackets.stable),{timeout:1500,intervals:[5,10,20]}).toBe(true)
+ stage('assert-frozen-geometry');const packets=await page.evaluate(()=>window.__branchFixturePackets)
  if(evidence)writeFileSync(evidence+'/'+phase+'-frozen-precondition.json',JSON.stringify(packets,null,2)+'\n')
  for(const state of[packets.observed,packets.frozen,packets.stable]){
   expect(state.reduced).toBe(false);expect(state.static).toBe('false')
@@ -111,7 +115,7 @@ it.each(['early','mid'])('finishes branch edges and nodes when native reduced mo
  expect(packets.stable.paths).toEqual(packets.frozen.paths);expect(packets.stable.nodes).toEqual(packets.frozen.nodes)
  expect(packets.stable.clock).toBe(packets.frozen.clock);expect(packets.stable.wall-packets.frozen.wall).toBeGreaterThanOrEqual(40)
  await capture(frame,phase+'-normal-drawing')
- await page.emulateMedia({reducedMotion:'reduce'})
+ stage('native-reduced-toggle');await page.emulateMedia({reducedMotion:'reduce'})
  await playback(false,true)
  await frame.locator('.kokonut-shell[data-reduced=true]').waitFor()
  const settled=await frame.locator('html').evaluate(()=>window.__branchFixtureRead())
@@ -122,10 +126,10 @@ it.each(['early','mid'])('finishes branch edges and nodes when native reduced mo
  await assertKokonutBranchRail(frame,6,7)
  expect((await nodeState(frame)).every(node=>node.opacity>.99&&Math.abs(node.scale-1)<.0001&&node.radius>0)).toBe(true)
  // New local edits retain the old tree and add their own complete edges.
- await checkKokonut(page,frame,{slug:'ai-branches'})
+ stage('edit-reduced-tree');await checkKokonut(page,frame,{slug:'ai-branches'})
  await assertKokonutBranchRail(frame)
  await capture(frame,phase+'-reduced-edited-tree')
- expect(await page.locator('iframe').getAttribute('sandbox')).toBe('allow-scripts')
+ stage('complete');expect(await page.locator('iframe').getAttribute('sandbox')).toBe('allow-scripts')
  }catch(error){try{await recordBranchFailure(phase,error)}catch(diagnosticError){console.error('Branch fixture diagnostics failed:',diagnosticError)}throw error}
 })
 

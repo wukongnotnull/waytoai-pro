@@ -138,6 +138,16 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Preserve failed unit browser evidence
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: unit-browser-failure-node20
+          path: .audit/screenshots/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Build
         env:
           GH_TOKEN: ${{ github.token }}
@@ -193,6 +203,16 @@ jobs:
       - name: Run full tests
         if: needs.changes.outputs.scope == 'full'
         run: npm test
+
+      - name: Preserve failed unit browser evidence
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: unit-browser-failure-build
+          path: .audit/screenshots/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Build and assert i18n dist
         env:
