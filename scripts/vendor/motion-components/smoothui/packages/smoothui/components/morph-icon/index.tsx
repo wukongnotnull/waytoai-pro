@@ -248,6 +248,17 @@ const CheckGlyph = ({
   </>
 );
 
+function StaticGlyph({variant,active,color}:{variant:MorphIconVariant;active:boolean;color:string}) {
+ if(variant==="sidebar")return <><rect height="18" rx="2" width="18" x="3" y="3"/><line x1={active?15:9} x2={active?15:9} y1="3" y2="21"/></>;
+ if(variant==="list")return <><rect height={active?14:2} rx="1" width="2" x="2" y={active?5:11}/>{[7,12,17].map(y=><line key={y} x1={active?8:4} x2="20" y1={y} y2={y}/>)}</>;
+ if(variant==="grid")return <>{GRID_CELLS.map(cell=><rect key={cell.x+":"+cell.y} height={active?6:7} width={active?6:7} rx={active?3:1} x={cell.x+(active?.5:0)} y={cell.y+(active?.5:0)}/>)}</>;
+ if(variant==="compact")return <>{COMPACT_SPREAD.map((y,i)=><line key={y} x1="4" x2="20" y1={active?COMPACT_TIGHT[i]:y} y2={active?COMPACT_TIGHT[i]:y}/>)}</>;
+ if(variant==="menu")return active?<><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></>:<>{[6,12,18].map(y=><line key={y} x1="4" x2="20" y1={y} y2={y}/>)}</>;
+ if(variant==="search")return <><circle cx="10" cy="10" r={active?7:6}/><line x1={active?15:14.5} x2={active?20.5:19} y1={active?15:14.5} y2={active?20.5:19}/></>;
+ if(variant==="play")return <path d={active?STOP_PATH:PLAY_PATH} fill={color} stroke="none"/>;
+ return <><rect height="16" rx="4" width="16" x="4" y="4"/>{active&&<><rect height="16" rx="4" width="16" x="4" y="4" fill={color} stroke="none"/><path d="M7 12.5 L10.5 16 L17 8" stroke="var(--color-background)"/></>}</>;
+}
+
 export default function MorphIcon({
   variant,
   active = false,
@@ -278,6 +289,7 @@ export default function MorphIcon({
       width={size}
     >
       {label ? <title>{label}</title> : null}
+      {shouldReduceMotion ? <StaticGlyph variant={variant} active={active} color={color}/> : <>
       {variant === "sidebar" && (
         <SidebarGlyph active={active} transition={transition} />
       )}
@@ -302,6 +314,7 @@ export default function MorphIcon({
       {variant === "check" && (
         <CheckGlyph active={active} color={color} transition={transition} />
       )}
+      </>}
     </svg>
   );
 }

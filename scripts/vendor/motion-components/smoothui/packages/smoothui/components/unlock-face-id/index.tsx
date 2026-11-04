@@ -385,6 +385,7 @@ const UnlockFaceId = ({
       </p>
 
       {children ? (
+        !canAnimate ? <div className={cn("w-full", isUnlocked ? "" : "pointer-events-none")} style={{filter:isUnlocked ? "blur(0px)" : "blur(9px)",opacity:isUnlocked ? 1 : 0.5}}>{children}</div> : (
         <motion.div
           animate={{
             filter: isUnlocked ? "blur(0px)" : "blur(9px)",
@@ -398,6 +399,7 @@ const UnlockFaceId = ({
         >
           {children}
         </motion.div>
+        )
       ) : null}
     </div>
   );

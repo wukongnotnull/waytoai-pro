@@ -123,6 +123,7 @@ const AIContextMeter = ({
           />
           {/* pathLength normalises the dash maths, so the fill is just the
               fraction — no circumference arithmetic to get wrong. */}
+          {shouldReduceMotion ? <circle cx={CENTER} cy={CENTER} fill="none" pathLength={1} r={RADIUS} stroke={color} strokeDasharray={`${fraction} ${1-fraction}`} strokeLinecap="round" strokeWidth={STROKE_WIDTH}/> : (
           <motion.circle
             animate={{
               stroke: color,
@@ -137,6 +138,7 @@ const AIContextMeter = ({
             strokeWidth={STROKE_WIDTH}
             transition={shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT}
           />
+          )}
         </svg>
 
         <span className="tabular-nums">

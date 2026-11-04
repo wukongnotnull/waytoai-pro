@@ -41,3 +41,8 @@
 明确局限：所有AI/身份/连接效果仅本机数据，无模型、摄像头、鉴权、VPN和网络服务；ASCII只用本站自绘图形，无视频。社交选择使用自定义文本图标及本地链接，照片使用本站内联自绘SVG，所有外链媒体默认值不使用。
 
 新增清单：emboss-surface、folder-reveal、time-machine-stack、ai-context-meter、ai-approval、ai-task-list、switchboard-card、country-picker、pixel-brush-canvas、morph-icon、unlock-face-id、image-metadata-preview、phototab、ascii-render、ransom-note、ai-reasoning、ai-artifact、social-selector、pixel-flow-field、vpn-widget。分类使用当前taxonomy真实路径；react-use-measure及Radix tabs已在npm锁中，完整导出补齐这两依赖。Canvas保留实际绘制/输入，能力缺失须可理解降级。逐项差异/真实终态和具体参数随候选审查记录。
+
+
+## 09:38完整图库减少动态修订（直接通过）
+
+完整daily发现5条目在真实冻结clock下未到终态：Context SVG dash、Morph SVG几何、Unlock内容opacity/filter、Phototab Radix延后键盘focus、Reasoning延后自动收起。先修预检父消息：减少动态playing必须false，切换后同样发送真实静态协议；每例记录performance.now前后证明clock实际冻结，不能仅MQL变化。新模型10/10 RED复现。只适配上述5文件：静态SVG/原生DOM直接呈现目标；reduce键盘同步真实focus/click；reduce完成同步收起但用户控制优先。正常spring/easing/600ms延迟保持。增加成功勾号实际描边断言。源码、检查版本和产物变化后生成新计划并重新完整验收，原报告不覆盖。

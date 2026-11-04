@@ -137,7 +137,7 @@ export function AIApprovalDailyDemo(){const [epoch,setEpoch]=useState(0),[choice
 export function AITaskListDailyDemo(){const [phase,setPhase]=useState(0);return <DailyShell slug="ai-task-list" result={'Phase: '+phase}><AITaskList {...settings['ai-task-list']} tasks={[{id:'review',label:'Review input',status:'done',children:[{id:'license',label:'Check license',status:phase?'done':'running'}]},{id:'build',label:'Build sample',status:phase?'failed':'pending'}]}/><button className="demo-button" onClick={()=>setPhase(v=>1-v)}>Advance tasks</button></DailyShell>}
 export function SwitchboardCardDailyDemo(){const [pattern,setPattern]=useState(0);const {reduced}=usePreviewMotion();return <DailyShell slug="switchboard-card" result={'Pattern: '+pattern}><SwitchboardCard key={pattern+'-'+reduced} {...settings['switchboard-card']} className="compact-switchboard" title="Local light board" subtitle="Off · medium · high" randomLights={pattern===0&&!reduced} gridPattern={pattern===0&&!reduced?undefined:Array.from({length:48},(_,i)=>(i+pattern)%3===0?1:0)} transitionDuration={reduced?0:200}/><button className="demo-button" onClick={()=>setPattern(v=>(v+1)%3)}>Change pattern</button></DailyShell>}
 export function CountryPickerDailyDemo(){const [open,setOpen]=useState(false),[value,setValue]=useState('CN');return <DailyShell slug="country-picker" result={'Country: '+value}><CountryPicker {...settings['country-picker']} open={open} onOpenChange={setOpen} value={value} onValueChange={setValue} trigger={'Country: '+value}/></DailyShell>}
-export function PixelBrushCanvasDailyDemo(){const api=useRef<any>(null),[count,setCount]=useState(0),[brush,setBrush]=useState<any>('pencil');const available=useCanvasSupport();const [cells,setCells]=useState<number[]>([]);return <DailyShell slug="pixel-brush-canvas" result={'Painted: '+count}><div className="pixel-editor">{available?<PixelBrushCanvas {...settings['pixel-brush-canvas']} brush={brush} ref={api} onChange={pixels=>setCount([...pixels].filter(Boolean).length)}/>:<div className="pixel-fallback" role="group" aria-label="Fallback pixel grid">{Array.from({length:48},(_,i)=><button key={i} aria-label={'Cell '+(i+1)} aria-pressed={cells.includes(i)} style={{background:cells.includes(i)?'#9b6b4c':'transparent'}} onClick={()=>{const next=cells.includes(i)?cells.filter(x=>x!==i):[...cells,i];setCells(next);setCount(next.length)}}/>)}</div>}<div className="smooth-controls"><button className="demo-button" onClick={()=>setBrush(b=>b==='pencil'?'eraser':'pencil')}>Brush: {brush}</button><button className="demo-button" disabled={!available} onClick={()=>api.current?.undo()}>Undo stroke</button><button className="demo-button" onClick={()=>{api.current?.clear();setCells([]);setCount(0)}}>Clear pixels</button></div>{!available&&<p>Canvas unavailable · editable cell grid</p>}</div></DailyShell>}
+export function PixelBrushCanvasDailyDemo(){const api=useRef<any>(null),[count,setCount]=useState(0),[brush,setBrush]=useState<any>('pencil');const available=useCanvasSupport();const [cells,setCells]=useState<number[]>([]);return <DailyShell slug="pixel-brush-canvas" result={'Painted: '+count}><div className="pixel-editor">{available?<PixelBrushCanvas {...settings['pixel-brush-canvas']} brush={brush} onBrushChange={setBrush} ref={api} onChange={pixels=>setCount([...pixels].filter(Boolean).length)}/>:<div className="pixel-fallback" role="group" aria-label="Fallback pixel grid">{Array.from({length:48},(_,i)=><button key={i} aria-label={'Cell '+(i+1)} aria-pressed={cells.includes(i)} style={{background:cells.includes(i)?'#9b6b4c':'transparent'}} onClick={()=>{const next=cells.includes(i)?cells.filter(x=>x!==i):[...cells,i];setCells(next);setCount(next.length)}}/>)}</div>}<div className="smooth-controls"><button className="demo-button" onClick={()=>setBrush(b=>b==='pencil'?'eraser':'pencil')}>Brush: {brush}</button><button className="demo-button" disabled={!available} onClick={()=>api.current?.undo()}>Undo stroke</button><button className="demo-button" onClick={()=>{api.current?.clear();setCells([]);setCount(0)}}>Clear pixels</button></div>{!available&&<p>Canvas unavailable · editable cell grid</p>}</div></DailyShell>}
 export function MorphIconDailyDemo(){const [active,setActive]=useState(false);return <DailyShell slug="morph-icon" result={'Active: '+active}><button className="glyph-toggle" aria-label="Toggle glyph geometry" aria-pressed={active} onClick={()=>setActive(v=>!v)}>{(['grid','menu','play'] as const).map(variant=><MorphIcon key={variant} {...settings['morph-icon']} variant={variant} active={active}/>)}</button></DailyShell>}
 export function UnlockFaceIdDailyDemo(){const [status,setStatus]=useState<any>('idle');return <DailyShell slug="unlock-face-id" result={'Simulated status: '+status}><UnlockFaceId {...settings['unlock-face-id']} status={status} onScan={()=>setStatus('scanning')}><span>Local preview content</span></UnlockFaceId><div className="smooth-controls"><button className="demo-button" onClick={()=>setStatus('success')}>Resolve success</button><button className="demo-button" onClick={()=>setStatus('error')}>Resolve failure</button><button className="demo-button" onClick={()=>setStatus('idle')}>Reset scan</button></div></DailyShell>}
 export function ImageMetadataPreviewDailyDemo(){const [shared,setShared]=useState(false);return <DailyShell slug="image-metadata-preview" result={shared?'Local share callback':'Inline SVG · no external image'}><div className="metadata-stage"><ImageMetadataPreview {...settings['image-metadata-preview']} imageSrc={localArt()} onShare={()=>setShared(true)}/></div></DailyShell>}
@@ -1862,6 +1862,7 @@ const AIContextMeter = ({
           />
           {/* pathLength normalises the dash maths, so the fill is just the
               fraction — no circumference arithmetic to get wrong. */}
+          {shouldReduceMotion ? <circle cx={CENTER} cy={CENTER} fill="none" pathLength={1} r={RADIUS} stroke={color} strokeDasharray={`${fraction} ${1-fraction}`} strokeLinecap="round" strokeWidth={STROKE_WIDTH}/> : (
           <motion.circle
             animate={{
               stroke: color,
@@ -1876,6 +1877,7 @@ const AIContextMeter = ({
             strokeWidth={STROKE_WIDTH}
             transition={shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT}
           />
+          )}
         </svg>
 
         <span className="tabular-nums">
@@ -2010,9 +2012,10 @@ const AIReasoning = ({
     if (isStreaming || !collapseWhenDone || isUserControlled) {
       return;
     }
+    if (shouldReduceMotion) { setIsOpen(false); return; }
     const timeout = setTimeout(() => setIsOpen(false), AUTO_COLLAPSE_DELAY_MS);
     return () => clearTimeout(timeout);
-  }, [collapseWhenDone, isStreaming, isUserControlled]);
+  }, [collapseWhenDone, isStreaming, isUserControlled, shouldReduceMotion]);
 
   const seconds = duration ?? measuredSeconds;
   const summary = (() => {
@@ -3593,14 +3596,15 @@ const CountryPicker = ({
   // Focus the search field on open, restore focus to whatever opened the dialog on close.
   useEffect(() => {
     if (open) {
+      if (dialogRef.current?.contains(document.activeElement)) return;
       previousActiveElementRef.current = document.activeElement as HTMLElement;
-      const timeoutId = setTimeout(() => {
-        searchInputRef.current?.focus();
-      }, FOCUS_DELAY_MS);
+      if (shouldReduceMotion) { searchInputRef.current?.focus(); return; }
+      const timeoutId = setTimeout(() => searchInputRef.current?.focus(), FOCUS_DELAY_MS);
       return () => clearTimeout(timeoutId);
     }
     previousActiveElementRef.current?.focus();
-  }, [open]);
+    previousActiveElementRef.current = null;
+  }, [open, shouldReduceMotion]);
 
   // Escape closes the dialog; Tab is trapped within it while open.
   useEffect(() => {
@@ -6908,6 +6912,17 @@ const CheckGlyph = ({
   </>
 );
 
+function StaticGlyph({variant,active,color}:{variant:MorphIconVariant;active:boolean;color:string}) {
+ if(variant==="sidebar")return <><rect height="18" rx="2" width="18" x="3" y="3"/><line x1={active?15:9} x2={active?15:9} y1="3" y2="21"/></>;
+ if(variant==="list")return <><rect height={active?14:2} rx="1" width="2" x="2" y={active?5:11}/>{[7,12,17].map(y=><line key={y} x1={active?8:4} x2="20" y1={y} y2={y}/>)}</>;
+ if(variant==="grid")return <>{GRID_CELLS.map(cell=><rect key={cell.x+":"+cell.y} height={active?6:7} width={active?6:7} rx={active?3:1} x={cell.x+(active?.5:0)} y={cell.y+(active?.5:0)}/>)}</>;
+ if(variant==="compact")return <>{COMPACT_SPREAD.map((y,i)=><line key={y} x1="4" x2="20" y1={active?COMPACT_TIGHT[i]:y} y2={active?COMPACT_TIGHT[i]:y}/>)}</>;
+ if(variant==="menu")return active?<><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></>:<>{[6,12,18].map(y=><line key={y} x1="4" x2="20" y1={y} y2={y}/>)}</>;
+ if(variant==="search")return <><circle cx="10" cy="10" r={active?7:6}/><line x1={active?15:14.5} x2={active?20.5:19} y1={active?15:14.5} y2={active?20.5:19}/></>;
+ if(variant==="play")return <path d={active?STOP_PATH:PLAY_PATH} fill={color} stroke="none"/>;
+ return <><rect height="16" rx="4" width="16" x="4" y="4"/>{active&&<><rect height="16" rx="4" width="16" x="4" y="4" fill={color} stroke="none"/><path d="M7 12.5 L10.5 16 L17 8" stroke="var(--color-background)"/></>}</>;
+}
+
 export default function MorphIcon({
   variant,
   active = false,
@@ -6938,6 +6953,7 @@ export default function MorphIcon({
       width={size}
     >
       {label ? <title>{label}</title> : null}
+      {shouldReduceMotion ? <StaticGlyph variant={variant} active={active} color={color}/> : <>
       {variant === "sidebar" && (
         <SidebarGlyph active={active} transition={transition} />
       )}
@@ -6962,6 +6978,7 @@ export default function MorphIcon({
       {variant === "check" && (
         <CheckGlyph active={active} color={color} transition={transition} />
       )}
+      </>}
     </svg>
   );
 }
@@ -7420,6 +7437,13 @@ export default function Phototab({
       style={{ height: `${height}px` }}
     >
       <TabsList
+        onKeyDown={(event) => {
+          if (!shouldReduceMotion || !["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) return;
+          const tabs=Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([disabled])'));
+          const current=tabs.indexOf(document.activeElement as HTMLButtonElement);
+          const index=event.key==="Home"?0:event.key==="End"?tabs.length-1:(current+(event.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;
+          if(tabs[index]) { event.preventDefault(); event.stopPropagation(); tabs[index].focus(); tabs[index].click(); }
+        }}
         aria-label="Phototab Tabs"
         className={`absolute right-0 bottom-2 left-0 mx-auto flex w-40 -translate-y-10 flex-row items-center justify-between rounded-full bg-primary/40 px-3 py-2 font-medium text-sm ring ring-border/70 backdrop-blur-sm transition hover:text-foreground md:translate-y-20 md:group-hover:translate-y-0 ${tabListClassName}`}
         ref={listRef}
@@ -12145,6 +12169,7 @@ const UnlockFaceId = ({
       </p>
 
       {children ? (
+        !canAnimate ? <div className={cn("w-full", isUnlocked ? "" : "pointer-events-none")} style={{filter:isUnlocked ? "blur(0px)" : "blur(9px)",opacity:isUnlocked ? 1 : 0.5}}>{children}</div> : (
         <motion.div
           animate={{
             filter: isUnlocked ? "blur(0px)" : "blur(9px)",
@@ -12158,6 +12183,7 @@ const UnlockFaceId = ({
         >
           {children}
         </motion.div>
+        )
       ) : null}
     </div>
   );
@@ -13521,8 +13547,8 @@ export function PreviewPresence({children,...props}:any){const reduced=useReduce
       "source": "packages/smoothui/components/ai-context-meter/index.tsx",
       "target": "packages/smoothui/components/ai-context-meter/index.tsx",
       "originalSha256": "385df2a6db6d37fb1c21a8a00e5ef2f880a5255bd7a64b89488078866dc32f77",
-      "sha256": "e575b2101705e66dbbe64fa6702d0b6d417eb5ddfe2ce21bd7f05b7b63276198",
-      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Trusted touch synthesizes hover/focus before click. Open on keyboard-visible focus or an actual hover-capable pointer so the subsequent click toggles only once; keep native keyboard, blur and mouse-leave behavior.; Trusted touch synthesizes hover/focus before click. Open on keyboard-visible focus or an actual hover-capable pointer so the subsequent click toggles only once; keep native keyboard, blur and mouse-leave behavior."
+      "sha256": "c986864b3bb6818e8ffd0981adc17e961345573640e5a8e841e301e4c1aac8ab",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Trusted touch synthesizes hover/focus before click. Open on keyboard-visible focus or an actual hover-capable pointer so the subsequent click toggles only once; keep native keyboard, blur and mouse-leave behavior.; Trusted touch synthesizes hover/focus before click. Open on keyboard-visible focus or an actual hover-capable pointer so the subsequent click toggles only once; keep native keyboard, blur and mouse-leave behavior.; A zero-duration SVG animation still needs a clock frame. Render the actual current fraction as native SVG in reduced mode, preserving the normal spring and threshold colors."
     },
     {
       "source": "packages/smoothui/components/ai-approval/index.tsx",
@@ -13549,8 +13575,8 @@ export function PreviewPresence({children,...props}:any){const reduced=useReduce
       "source": "packages/smoothui/components/country-picker/index.tsx",
       "target": "packages/smoothui/components/country-picker/index.tsx",
       "originalSha256": "88849f48506d61e5567ccf393fe9b83f5985bf5fed0d9b294853a94fa558a69d",
-      "sha256": "f1b17efb24b567dd8f2ff1d0589ef7b95676150d491833d32cec8d820f6eae39",
-      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+      "sha256": "1ffb20ca6a6efe0c9b5abd0e7a992fe0dc3d810500fc5d496cd26f21d1a22ad7",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; A static clock cannot run the delayed autofocus. Focus the actual search input synchronously in reduced mode, cancel a pending normal delay on preference change, preserve an existing dialog focus and restore the original trigger on close."
     },
     {
       "source": "packages/smoothui/components/pixel-brush-canvas/index.tsx",
@@ -13563,15 +13589,15 @@ export function PreviewPresence({children,...props}:any){const reduced=useReduce
       "source": "packages/smoothui/components/morph-icon/index.tsx",
       "target": "packages/smoothui/components/morph-icon/index.tsx",
       "originalSha256": "9da5f63c61e10ed11d78d69514e3c19926ca56af9292d344f55eb497dfc25939",
-      "sha256": "78abf8b8b8e32d45387da4cc31237530cb0bbe231acdb5b121d1fcc339886619",
-      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+      "sha256": "3738f8ea0fb082a44169c676ccdc94ef290dec22426767852733f91a2cb77fe2",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Expose all eight existing glyphs as native final SVG geometry in static mode. No normal animation targets, easing, sizes or variants change.; Zero-duration SVG attributes do not settle on a held clock; select the native static geometry while keeping normal Motion glyphs.; Close only the static/native versus normal animated glyph branch."
     },
     {
       "source": "packages/smoothui/components/unlock-face-id/index.tsx",
       "target": "packages/smoothui/components/unlock-face-id/index.tsx",
       "originalSha256": "fe1037c2f9cfcddba0ad84f22c4c7067d795d6a93faefddbe559287c16a82476",
-      "sha256": "0a06172c88603cd5fc1d2281f8b0b113abce076a0937f805ddbe3b736989219a",
-      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+      "sha256": "32f9575635bb7b4dc75b6312d4a87b9e9fb0c1bdb67d86de9372013c9a58cb66",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Native static content must update synchronously at success with a frozen gallery clock; keep normal blur/opacity reveal unchanged."
     },
     {
       "source": "packages/smoothui/components/image-metadata-preview/index.tsx",
@@ -13584,8 +13610,8 @@ export function PreviewPresence({children,...props}:any){const reduced=useReduce
       "source": "packages/smoothui/components/phototab/index.tsx",
       "target": "packages/smoothui/components/phototab/index.tsx",
       "originalSha256": "d37e191689c15b4679e40945557f51dbbfa7963b114eafadcde3d7aab3811dd1",
-      "sha256": "8511a5defc44d50287fde33947ddbad4cb0757452d530e8eeeede306063d6149",
-      "adaptation": "module alias only; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+      "sha256": "6aae66355063738bc21360846192a5d6c9ea07f7f18cd730c0a58e38c136b8fc",
+      "adaptation": "module alias only; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Radix defers arrow focus to a timer, which is frozen in static previews. Perform the same real focus/click synchronously only for reduced keyboard navigation; preserve normal Radix behavior."
     },
     {
       "source": "packages/smoothui/components/ascii-render/index.tsx",
@@ -13605,8 +13631,8 @@ export function PreviewPresence({children,...props}:any){const reduced=useReduce
       "source": "packages/smoothui/components/ai-reasoning/index.tsx",
       "target": "packages/smoothui/components/ai-reasoning/index.tsx",
       "originalSha256": "89b57cbc91df952610b2a44c79c159eccfad5d22a69ff5cd1be71474f8bca8a0",
-      "sha256": "014f50097d1cfb9bc311743e8f9ac59647da563a15453d2b47129a8ddfa2462b",
-      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+      "sha256": "a7c0881fa786bab32cbdf4c871badd355eb5c2d4373f72ea17dc1ca9facbfcc2",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Static completion cannot wait for a frozen virtual timer; preserve the normal 600ms reading beat and user-controlled expansion.; React to actual preference changes while preserving the streaming and manual-control state."
     },
     {
       "source": "packages/smoothui/components/ai-artifact/index.tsx",

@@ -42,3 +42,13 @@ it.each(['normal','initial','toggle'])('reveals the actual context breakdown on 
  expect(await button.getAttribute('aria-expanded')).toBe('true')
  }finally{await page.close()}
 })
+it('keeps the visible brush label synchronized with a real keyboard tool selection',async()=>{
+ const page=await browser.newPage({viewport:{width:390,height:640}})
+ try{
+ await page.setContent('<iframe sandbox="allow-scripts" style="width:327px;height:184px;border:0"></iframe>')
+ const style=readFileSync('public/motion-prompt/components/preview.css','utf8')
+ await page.locator('iframe').evaluate((el,{style,bundle})=>{el.srcdoc='<!doctype html><style>'+style+'</style><body data-sample="pixel-brush-canvas"><div id="root"></div><script src="data:text/javascript;base64,'+bundle+'"></script>'},{style,bundle})
+ const f=page.frameLocator('iframe');await f.getByRole('application').press('g')
+ await f.getByRole('button',{name:'Brush: fill',exact:true}).waitFor({state:'visible',timeout:1500})
+ }finally{await page.close()}
+})

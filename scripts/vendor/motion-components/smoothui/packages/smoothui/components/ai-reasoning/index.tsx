@@ -77,9 +77,10 @@ const AIReasoning = ({
     if (isStreaming || !collapseWhenDone || isUserControlled) {
       return;
     }
+    if (shouldReduceMotion) { setIsOpen(false); return; }
     const timeout = setTimeout(() => setIsOpen(false), AUTO_COLLAPSE_DELAY_MS);
     return () => clearTimeout(timeout);
-  }, [collapseWhenDone, isStreaming, isUserControlled]);
+  }, [collapseWhenDone, isStreaming, isUserControlled, shouldReduceMotion]);
 
   const seconds = duration ?? measuredSeconds;
   const summary = (() => {

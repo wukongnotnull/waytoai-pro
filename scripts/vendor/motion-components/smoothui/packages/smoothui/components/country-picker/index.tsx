@@ -225,14 +225,15 @@ const CountryPicker = ({
   // Focus the search field on open, restore focus to whatever opened the dialog on close.
   useEffect(() => {
     if (open) {
+      if (dialogRef.current?.contains(document.activeElement)) return;
       previousActiveElementRef.current = document.activeElement as HTMLElement;
-      const timeoutId = setTimeout(() => {
-        searchInputRef.current?.focus();
-      }, FOCUS_DELAY_MS);
+      if (shouldReduceMotion) { searchInputRef.current?.focus(); return; }
+      const timeoutId = setTimeout(() => searchInputRef.current?.focus(), FOCUS_DELAY_MS);
       return () => clearTimeout(timeoutId);
     }
     previousActiveElementRef.current?.focus();
-  }, [open]);
+    previousActiveElementRef.current = null;
+  }, [open, shouldReduceMotion]);
 
   // Escape closes the dialog; Tab is trapped within it while open.
   useEffect(() => {

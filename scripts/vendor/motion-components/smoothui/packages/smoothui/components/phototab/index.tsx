@@ -100,6 +100,13 @@ export default function Phototab({
       style={{ height: `${height}px` }}
     >
       <TabsList
+        onKeyDown={(event) => {
+          if (!shouldReduceMotion || !["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) return;
+          const tabs=Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([disabled])'));
+          const current=tabs.indexOf(document.activeElement as HTMLButtonElement);
+          const index=event.key==="Home"?0:event.key==="End"?tabs.length-1:(current+(event.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;
+          if(tabs[index]) { event.preventDefault(); event.stopPropagation(); tabs[index].focus(); tabs[index].click(); }
+        }}
         aria-label="Phototab Tabs"
         className={`absolute right-0 bottom-2 left-0 mx-auto flex w-40 -translate-y-10 flex-row items-center justify-between rounded-full bg-primary/40 px-3 py-2 font-medium text-sm ring ring-border/70 backdrop-blur-sm transition hover:text-foreground md:translate-y-20 md:group-hover:translate-y-0 ${tabListClassName}`}
         ref={listRef}
