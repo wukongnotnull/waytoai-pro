@@ -29,3 +29,5 @@
 
 ## 验收器重复定位修订
 PR107云端trace已证明Kokonut冻结测试的各原生操作与可见性检查均成功，但同一文本每次scroll/readable/ink分别重新定位，单次约80ms的重复往返累计耗尽5秒测试预算；另一次元数据检查顺序逐格读取八格也达到全局预算。保留所有原始断言、交互与超时：文本一次解析真实ElementHandle，在同一可见性+墨迹检查内复用并finally释放；元数据八格以一次evaluateAll原子读取，沿用原opacity>.99/可见比例>.98等谓词，仍须实际八格及图像完整、加载与上下位置断言。增加真实浏览器批量可见性反例测试，防空批、透明、裁剪、零尺寸、隐藏及屏外假通过。只改验收往返，不改变产品渲染或许可内容；CI覆盖所有消费者。
+
+- Cloud CI 41856269463 preserved traces show successful repeated `iframe >> enter-frame` selector resolution costing 100–160ms per operation; the complete real edit passes but exceeds the unchanged 5s fixture budget. Cache the exact ready opaque Frame in this fixture once, retain every native action, visibility/geometry assertion, original timeout and sandbox assertion. Verify the same regression locally and both required CI environments. Earlier handle batching alone was insufficient; no product effect change.

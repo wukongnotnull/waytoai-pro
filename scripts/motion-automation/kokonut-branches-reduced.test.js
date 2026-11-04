@@ -96,8 +96,13 @@ it.each(['early','mid'])('finishes branch edges and nodes when native reduced mo
  stage('parent-observer');await armParentPause(phase)
  const probe='('+observeBranchEntry.toString()+')('+JSON.stringify(phase)+')'
  stage('load-real-preview');await page.locator('iframe').evaluate((iframe,{clock,frameScript,bundle,style,probe})=>{iframe.srcdoc='<style>'+style+'</style><body data-sample="ai-branches"><div id="root"></div><script src="data:text/javascript;base64,'+clock+'"></script><script src="data:text/javascript;base64,'+frameScript+'"></script><script>'+probe+'</script><script src="data:text/javascript;base64,'+bundle+'"></script></body>'},{clock,frameScript,bundle,style,probe})
- const frame=page.frameLocator('iframe')
- stage('await-ready');await frame.locator('html[data-preview-status=ready]').waitFor({timeout:5000})
+ stage('await-ready');await page.frameLocator('iframe').locator('html[data-preview-status=ready]').waitFor({timeout:5000})
+ // Keep this exact ready, opaque frame for the rest of the fixture. Re-entering
+ // it through FrameLocator for every assertion adds a cross-process selector
+ // resolution; cloud traces showed those successful resolutions consumed the
+ // test budget. No actions, waits, assertions or sandbox settings change.
+ const iframe=await page.locator('iframe').elementHandle()
+ const frame=await iframe.contentFrame();await iframe.dispose();expect(frame).toBeTruthy()
  stage('start-playback');await playback(true)
  // Node waits for persistent evidence after the browser has already captured
  // and paused. It no longer has to win a race against a200ms entry window.
