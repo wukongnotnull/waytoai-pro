@@ -289,6 +289,29 @@ const FolderReveal = ({
           const offset = index - center;
           const isTopCard = item.id === topCardId;
 
+          // WayToAI: frozen preview clocks cannot finish Motion transforms.
+          // Paint the same open fan synchronously without 3D rotation.
+          if (shouldReduceMotion) {
+            return (
+              <div
+                className="absolute bottom-0 origin-bottom overflow-hidden rounded-[10px] bg-background shadow-[0_1px_2px_rgba(0,0,0,0.08),0_8px_18px_-8px_rgba(0,0,0,0.28)] ring-1 ring-foreground/10"
+                key={item.id}
+                style={{
+                  backgroundColor: item.color,
+                  height: cardHeight,
+                  width: cardWidth,
+                  zIndex: index,
+                  opacity: 1,
+                  transform: open
+                    ? `translateX(${offset * spread}px) translateY(${-height * FAN_LIFT_RATIO}px)`
+                    : `scale(${CLOSED_SCALE})`,
+                }}
+              >
+                {item.content}
+              </div>
+            );
+          }
+
           return (
             <motion.div
               animate={

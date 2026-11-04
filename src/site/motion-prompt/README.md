@@ -347,3 +347,9 @@ PR79/main5c79ef5的CI/CD、smoke与127组件资产+9字体资产字节核对通�
 实际新范围、最近存量差异与排除理由见[来源审查](../../../docs/wukong-code-project/plans/2026-11-04-0018-motion-source-review.md)，实现与验收见[spec](../../../docs/wukong-code-project/specs/2026-11-04-0018-motion-daily-design.md)和[记录](../../../docs/wukong-code-project/plans/2026-11-04-0018-motion-daily.md)。AI/扫描/连接均为本地模拟，无模型、摄像头、鉴权或VPN；媒体为本站自绘SVG，ASCII不导入视频。完整工程增加既有锁中的react-use-measure与Radix tabs依赖，仍独立还原构建。
 
 `daily-20261104-preflight.mjs`先在327×184实际allow-scripts iframe检查20×三模式60组交互与可见终态，能力缺失另用明确标记模式验证3项Canvas回退；它不是最终三语矩阵的替代。`daily-20261104-checks.mjs`被daily/live共享，新增项没有未知handler兜底。首轮归档布局与静态退出共4失败已保留，修复后6定向和60沙箱组通过；截图发现照片胶囊裁切并修复。最终完整验收与真实发布状态以本轮记录和issue68后续为准。
+
+### 2026-11-04生产打开态遮挡修复（待最终复验）
+
+实际打开态复核发现folder-reveal在初始/中途reduce文档被前盖遮住，image-metadata-preview正常图片移出短框、reduce图片被面板覆盖。旧readable只检查透明度/裁切，不能证明兄弟层叠关系；旧1440通过报告保留，但两项不得计正式完成，本批未达20。真实原图/测量、取消未完成复制流及修复过程见本轮spec/实施记录和#68。
+
+持续daily/live现在断言文档字形高于不透明前盖、纸片有明确扇出；元数据图片完整可见且高于面板，全部字段可读。reduce原生同步终态、正常Motion参数保留；元数据按面板外层减真实控制行高度抬升，短框紧凑布局。11项真实冻结clock回归、60沙箱和9降级已通过，尚须新冻结完整门禁、普通修复PR/main部署和真实生产复验；修复不增加卡片数。共享CSS改变后11源参考工程重新独立还原安装构建。慢复制本地/生产必须显式分设`MOTION_COPY_OUTPUT`，禁止默认目录覆盖证据。

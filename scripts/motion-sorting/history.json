@@ -1919,6 +1919,33 @@
       "refs": [
         "kokonut--ai-token-alternatives"
       ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-04-0018-motion-daily-design.md",
+      "at": "2026-11-04T03:47:43.000Z",
+      "summary": "Repair actual reduced-motion folder document occlusion with a synchronous native open fan; other item dates and addedAt preserved.",
+      "files": [
+        "scripts/motion-components/reviewed-adaptations.json",
+        "scripts/motion-automation/daily-20261104-checks.mjs"
+      ],
+      "refs": [
+        "smoothui--folder-reveal"
+      ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-04-0018-motion-daily-design.md",
+      "at": "2026-11-04T03:54:47.000Z",
+      "summary": "Repair metadata image clipping and opaque-panel occlusion with measured control baseline, responsive layout and synchronous reduced endpoint; other item dates preserved.",
+      "files": [
+        "scripts/motion-components/reviewed-adaptations.json",
+        "scripts/motion-components/smoothui.css",
+        "scripts/motion-automation/daily-20261104-checks.mjs"
+      ],
+      "refs": [
+        "smoothui--image-metadata-preview"
+      ]
     }
   ],
   "excludedChanges": [

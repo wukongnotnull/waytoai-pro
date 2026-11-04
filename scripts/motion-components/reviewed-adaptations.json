@@ -1811,5 +1811,69 @@
     "new": "            {shouldReduceMotion ? <div className=\"absolute inset-0 z-0 h-9 w-9 rounded-full border bg-background\" style={{transform:`translateX(${platforms.findIndex(p=>p.name===selectedPlatform.name)*(ICON_SIZE+ICON_GAP)}px)`}}/> : (\n            <motion.div\n              animate={\n                shouldReduceMotion\n                  ? {}\n                  : {\n                      x:\n                        platforms.findIndex(\n                          (p) => p.name === selectedPlatform.name\n                        ) *\n                        (ICON_SIZE + ICON_GAP),\n                    }\n              }\n              className=\"absolute inset-0 z-0 h-9 w-9 rounded-full border bg-background\"\n              initial={false}\n              layoutId={shouldReduceMotion ? undefined : \"background\"}\n              transition={\n                shouldReduceMotion\n                  ? { duration: 0 }\n                  : {\n                      damping: 30,\n                      duration: 0.25,\n                      stiffness: 500,\n                      type: \"spring\" as const,\n                    }\n              }\n            />\n            )}",
     "expectedCount": 1,
     "why": "Reduced motion must retain the actual selected-platform indicator position on a frozen clock; render its native final transform and keep the normal spring and shared layout plate unchanged."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/folder-reveal/index.tsx",
+    "old": "          const isTopCard = item.id === topCardId;\n\n          return (",
+    "new": "          const isTopCard = item.id === topCardId;\n\n          // WayToAI: frozen preview clocks cannot finish Motion transforms.\n          // Paint the same open fan synchronously without 3D rotation.\n          if (shouldReduceMotion) {\n            return (\n              <div\n                className=\"absolute bottom-0 origin-bottom overflow-hidden rounded-[10px] bg-background shadow-[0_1px_2px_rgba(0,0,0,0.08),0_8px_18px_-8px_rgba(0,0,0,0.28)] ring-1 ring-foreground/10\"\n                key={item.id}\n                style={{\n                  backgroundColor: item.color,\n                  height: cardHeight,\n                  width: cardWidth,\n                  zIndex: index,\n                  opacity: 1,\n                  transform: open\n                    ? `translateX(${offset * spread}px) translateY(${-height * FAN_LIFT_RATIO}px)`\n                    : `scale(${CLOSED_SCALE})`,\n                }}\n              >\n                {item.content}\n              </div>\n            );\n          }\n\n          return (",
+    "expectedCount": 1,
+    "why": "Use synchronous native paper transforms only under reactive reduced/static mode so an open fan clears the opaque flap on a frozen clock; preserve all normal Motion parameters and original source pin."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "  const [elementRef, bounds] = useMeasure();",
+    "new": "  const [elementRef, bounds] = useMeasure();\n  const [controlsRef, controlsBounds] = useMeasure();",
+    "expectedCount": 1,
+    "why": "Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "  const shouldReduceMotion = useReducedMotion();",
+    "new": "  const shouldReduceMotion = useReducedMotion();\n  const ImageContainer = shouldReduceMotion ? \"div\" : motion.div;\n  const imageLift = openInfo ? -Math.max(0, bounds.height - controlsBounds.height) : 0;",
+    "expectedCount": 1,
+    "why": "Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "      <motion.div\n        animate={shouldReduceMotion ? {} : { y: -bounds.height }}\n        className=\"pointer-events-none overflow-hidden rounded-xl\"\n        transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.25 }}\n      >",
+    "new": "      <ImageContainer\n        {...(shouldReduceMotion\n          ? { style: { transform: `translateY(${imageLift}px)` } }\n          : { animate: { y: imageLift }, transition: { duration: 0.25 } })}\n        className=\"pointer-events-none overflow-hidden rounded-xl\"\n      >",
+    "expectedCount": 1,
+    "why": "Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "      </motion.div>\n\n      <div className=\"relative flex w-full flex-col items-center gap-4\">",
+    "new": "      </ImageContainer>\n\n      <div className=\"relative flex w-full flex-col items-center gap-4\">",
+    "expectedCount": 1,
+    "why": "Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "        <div className=\"relative flex w-full flex-row items-center justify-center gap-4\">",
+    "new": "        <div className=\"relative flex w-full flex-row items-center justify-center gap-4\" ref={controlsRef}>",
+    "expectedCount": 1,
+    "why": "Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "              className=\"absolute bottom-0 w-full cursor-pointer gap-4 border bg-background p-5 shadow-xs\"",
+    "new": "              className=\"absolute bottom-0 w-full cursor-pointer gap-4 border bg-background p-5 shadow-xs\"\n              data-metadata-panel=\"\"\n              ref={elementRef}",
+    "expectedCount": 1,
+    "why": "Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "              <div className=\"flex flex-col items-start\" ref={elementRef}>",
+    "new": "              <div className=\"flex flex-col items-start\">",
+    "expectedCount": 1,
+    "why": "Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock."
   }
 ]
