@@ -16,7 +16,7 @@ it('delivers ten independent reviewed Animata behaviors with reproducible parame
   expect(JSON.stringify(e.parameters)).not.toMatch(/https?:\/\//)
  }
  const source=readFileSync(new URL('./animata.tsx',import.meta.url),'utf8')
- for(const e of animataSamples)expect(source).toContain('export function '+e.export+'(')
+ for(const e of animataSamples){const module=e.export.startsWith('Fifty')?readFileSync(new URL('./fifty-animata.tsx',import.meta.url),'utf8'):source;expect(module).toContain('export function '+e.export+'(')}
 })
 
 it('uses actual paths in the current taxonomy tree rather than guessed category names',async()=>{

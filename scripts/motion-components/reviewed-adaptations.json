@@ -2723,5 +2723,1021 @@
     "new": "  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {\n    if(event.nativeEvent.isComposing){return;}",
     "expectedCount": 1,
     "why": "Real iframe keydown with active IME composition must confirm the current Chinese input rather than submitting the draft; ordinary Enter/Shift Enter behavior is preserved."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/clip-corners-button/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button/index",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/perspective-text-3d/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/agent-avatar/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/coverflow-carousel/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button/index",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/coverflow-carousel/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/morph-surface/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button/index",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/siri-orb/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/hover-image-list/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-generation-panel/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-loader/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/parallax-layers/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/inline-testimonials/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/mac-terminal/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/expandable-navbar/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button/index",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/expandable-navbar/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/gravity-letters/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/gravity-stars/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/svg-draw-on-scroll/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/scroll-image-reveal/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/dot-morph-button/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button/index",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-orb-face/index.tsx",
+    "old": "@repo/smoothui/components/orb",
+    "new": "@smoothui/packages/smoothui/components/orb/index",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/orb/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-orb-face/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/kinetic-type-scroll/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/aurora-curtain/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/liquid-metal/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/animated-avatar-group/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/sidebar/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/fluid-hover-highlight/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/squircle/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/arcade-pixel/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/shader-reveal-transition/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/prism-sweep-transition/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/sdf-blob-transition/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/aperture-blur-transition/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/chroma-blur-transition/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/animated-file-upload/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button/index",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/animated-file-upload/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/product-card/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button/index",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/product-card/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/social-hover-card/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button/index",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/social-hover-card/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/favicon-search/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/auth-form/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button/index",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/auth-form/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/grid-loader/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve pinned monorepo alias to its exact locally imported dependency closure."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/dynamic-island/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion} from \"motion/react\";\nimport {useReducedMotion, PreviewPresence as AnimatePresence} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Real reduced/static preflight requires native MQL updates and visible final Presence children while retaining interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/power-off-slide/index.tsx",
+    "old": "import {\n  motion,\n  useAnimation,\n  useAnimationFrame,\n  useMotionValue,\n  useReducedMotion,\n} from \"motion/react\";",
+    "new": "import {motion,\n  useAnimation,\n  useAnimationFrame,\n  useMotionValue} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Real reduced/static preflight requires native MQL updates and visible final Presence children while retaining interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/clip-corners-button/index.tsx",
+    "old": "import { motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Real reduced/static preflight requires native MQL updates and visible final Presence children while retaining interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/perspective-text-3d/index.tsx",
+    "old": "import {\n  motion,\n  useReducedMotion,\n  useScroll,\n  useSpring,\n  useTransform,\n} from \"motion/react\";",
+    "new": "import {motion,\n  \n  useScroll,\n  useSpring,\n  useTransform} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Real reduced/static preflight requires native MQL updates and visible final Presence children while retaining interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/coverflow-carousel/index.tsx",
+    "old": "import { motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Real reduced/static preflight requires native MQL updates and visible final Presence children while retaining interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/morph-surface/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion} from \"motion/react\";\nimport {useReducedMotion, PreviewPresence as AnimatePresence} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Real reduced/static preflight requires native MQL updates and visible final Presence children while retaining interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/hover-image-list/index.tsx",
+    "old": "import {\n  AnimatePresence,\n  motion,\n  useMotionValue,\n  useReducedMotion,\n  useSpring,\n} from \"motion/react\";",
+    "new": "import {motion,\n  useMotionValue,\n  \n  useSpring} from \"motion/react\";\nimport {useReducedMotion, PreviewPresence as AnimatePresence} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Real reduced/static preflight requires native MQL updates and visible final Presence children while retaining interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/siri-orb/index.tsx",
+    "old": "import {\n  type MotionStyle,\n  motion,\n  type TargetAndTransition,\n  type Transition,\n  useReducedMotion,\n  useTransform,\n} from \"motion/react\";",
+    "new": "import {type MotionStyle,\n  motion,\n  type TargetAndTransition,\n  type Transition,\n  \n  useTransform} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Real reduced/static preflight requires native MQL updates and visible final Presence children while retaining interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/power-off-slide/index.tsx",
+    "old": "              tabIndex={disabled ? -1 : 0}",
+    "new": "              role=\"button\"\n              aria-label={label}\n              onKeyDown={event=>{if(!disabled&&!isPoweringOff&&(event.key===\"Enter\"||event.key===\" \")){event.preventDefault();setIsPoweringOff(true);onPowerOff?.();}}}\n              tabIndex={disabled ? -1 : 0}",
+    "expectedCount": 1,
+    "why": "Actual Enter acceptance found the focusable drag handle had neither a button role nor a keyboard confirmation; retain pointer threshold and add persistent keyboard confirmation until explicit local reset."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/clip-corners-button/index.tsx",
+    "old": "aria-label=\"",
+    "new": "aria-hidden=\"true\" data-corner-label=\"",
+    "expectedCount": 4,
+    "why": "Decorative triangle titles polluted the actual button accessible name; keep labels as debug metadata and exclude the four cutouts from its accessible name."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/morph-surface/index.tsx",
+    "old": "shouldReduceMotion\n            ? {}\n            : {",
+    "new": "{",
+    "expectedCount": 1,
+    "why": "Reduced preference must set the actual expanded height and width; an empty animate target clipped the textarea inside the collapsed dock."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/morph-surface/index.tsx",
+    "old": "const FEEDBACK_WIDTH = 360;",
+    "new": "const FEEDBACK_WIDTH = Math.min(360, Math.max(200, window.innerWidth - 24));",
+    "expectedCount": 1,
+    "why": "Keep real dock/input geometry within the isolated mobile frame, retaining fixed-pixel measured spring targets."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/dynamic-island/index.tsx",
+    "old": "initial={{\n              filter: \"blur(5px)\",",
+    "new": "initial={shouldReduceMotion ? false : {\n              filter: \"blur(5px)\",",
+    "expectedCount": 1,
+    "why": "The reduced capsule must not start hidden in a frozen opacity/blur animation."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/dynamic-island/index.tsx",
+    "old": "? { opacity: 1, scale: 1 }",
+    "new": "? { opacity: 1, scale: 1, filter: \"blur(0px)\" }",
+    "expectedCount": 1,
+    "why": "Finish the real in-flight reduced opacity/scale/blur state rather than freezing the initial blur."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/dynamic-island/index.tsx",
+    "old": "transition={{\n              bounce:",
+    "new": "transition={shouldReduceMotion ? {duration:0,delay:0} : {\n              bounce:",
+    "expectedCount": 1,
+    "why": "Actual mid-toggle freezes native animation; complete inner capsule transition synchronously under reduced motion."
+  },
+  {
+    "pack": "animata",
+    "path": "animata/skeleton/category-glyphs.css",
+    "old": "@reference \"../../styles/globals.css\";",
+    "new": "/* Local isolated preview: global website reference omitted; selected glyphs use intrinsic CSS transitions. */",
+    "expectedCount": 1,
+    "why": "Do not import the upstream website global styles; preview selects intrinsic transition glyphs and keeps all glyph source attribution."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-generation-panel/index.tsx",
+    "old": "import {\n  AnimatePresence,\n  motion,\n  type Transition,\n  useReducedMotion,\n} from \"motion/react\";",
+    "new": "import {motion,\n  type Transition} from \"motion/react\";\nimport {useReducedMotion, PreviewPresence as AnimatePresence} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-loader/index.tsx",
+    "old": "import { motion, useAnimationFrame, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion, useAnimationFrame} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/parallax-layers/index.tsx",
+    "old": "import {\n  type MotionValue,\n  motion,\n  useMotionValue,\n  useReducedMotion,\n  useScroll,\n  useSpring,\n  useTransform,\n} from \"motion/react\";",
+    "new": "import {type MotionValue,\n  motion,\n  useMotionValue,\n  \n  useScroll,\n  useSpring,\n  useTransform} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/inline-testimonials/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion} from \"motion/react\";\nimport {useReducedMotion, PreviewPresence as AnimatePresence} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/mac-terminal/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "import {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/expandable-navbar/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion} from \"motion/react\";\nimport {useReducedMotion, PreviewPresence as AnimatePresence} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/gravity-letters/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "import {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/gravity-stars/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "import {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/svg-draw-on-scroll/index.tsx",
+    "old": "import {\n  type MotionValue,\n  motion,\n  useMotionValue,\n  useMotionValueEvent,\n  useReducedMotion,\n  useScroll,\n  useSpring,\n  useTransform,\n} from \"motion/react\";",
+    "new": "import {type MotionValue,\n  motion,\n  useMotionValue,\n  useMotionValueEvent,\n  \n  useScroll,\n  useSpring,\n  useTransform} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/scroll-image-reveal/index.tsx",
+    "old": "import {\n  motion,\n  useReducedMotion,\n  useScroll,\n  useSpring,\n  useTransform,\n} from \"motion/react\";",
+    "new": "import {motion,\n  \n  useScroll,\n  useSpring,\n  useTransform} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/dot-morph-button/index.tsx",
+    "old": "import { motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-orb-face/index.tsx",
+    "old": "import {\n  type MotionValue,\n  motion,\n  useAnimationControls,\n  useReducedMotion,\n  useSpring,\n} from \"motion/react\";",
+    "new": "import {type MotionValue,\n  motion,\n  useAnimationControls,\n  \n  useSpring} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/kinetic-type-scroll/index.tsx",
+    "old": "import {\n  type MotionValue,\n  motion,\n  useReducedMotion,\n  useScroll,\n  useSpring,\n  useTransform,\n} from \"motion/react\";",
+    "new": "import {type MotionValue,\n  motion,\n  \n  useScroll,\n  useSpring,\n  useTransform} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/aurora-curtain/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "import {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/liquid-metal/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "import {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/animated-tags/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion} from \"motion/react\";\nimport {useReducedMotion, PreviewPresence as AnimatePresence} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/animated-avatar-group/index.tsx",
+    "old": "import { motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/sidebar/index.tsx",
+    "old": "import { type HTMLMotionProps, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {type HTMLMotionProps, motion} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/fluid-hover-highlight/index.tsx",
+    "old": "import {\n  AnimatePresence,\n  motion,\n  type Transition,\n  useReducedMotion,\n} from \"motion/react\";",
+    "new": "import {motion,\n  type Transition} from \"motion/react\";\nimport {useReducedMotion, PreviewPresence as AnimatePresence} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/arcade-pixel/index.tsx",
+    "old": "import { motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/shader-reveal-transition/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "import {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/prism-sweep-transition/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "import {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/sdf-blob-transition/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "import {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/aperture-blur-transition/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "import {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/chroma-blur-transition/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "import {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/animated-file-upload/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion} from \"motion/react\";\nimport {useReducedMotion, PreviewPresence as AnimatePresence} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/product-card/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion} from \"motion/react\";\nimport {useReducedMotion, PreviewPresence as AnimatePresence} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/social-hover-card/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion} from \"motion/react\";\nimport {useReducedMotion, PreviewPresence as AnimatePresence} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/favicon-search/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion} from \"motion/react\";\nimport {useReducedMotion, PreviewPresence as AnimatePresence} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/auth-form/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion} from \"motion/react\";\nimport {useReducedMotion, PreviewPresence as AnimatePresence} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/rolling-text/index.tsx",
+    "old": "import { motion, useInView, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion, useInView} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/grid-loader/index.tsx",
+    "old": "import { motion, useReducedMotion } from \"motion/react\";",
+    "new": "import {motion} from \"motion/react\";\nimport {useReducedMotion} from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/animated-tags/index.tsx",
+    "old": "onClick={() => handleDeleteTag(tag)}",
+    "new": "onClick={() => handleDeleteTag(tag)}\n              role=\"button\" tabIndex={0} aria-label={`Remove ${tag} tag`}\n              onKeyDown={event=>{if(event.key===\"Enter\"||event.key===\" \"){event.preventDefault();handleDeleteTag(tag)}}}",
+    "expectedCount": 1,
+    "why": "Actual keyboard preflight found mouse-only tag divs. Preserve pool migration and add named keyboard-operable controls."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/animated-tags/index.tsx",
+    "old": "onClick={() => handleTagClick(tag)}",
+    "new": "onClick={() => handleTagClick(tag)}\n              role=\"button\" tabIndex={0} aria-label={`Add ${tag} tag`}\n              onKeyDown={event=>{if(event.key===\"Enter\"||event.key===\" \"){event.preventDefault();handleTagClick(tag)}}}",
+    "expectedCount": 1,
+    "why": "Actual keyboard preflight found mouse-only tag divs. Preserve pool migration and add named keyboard-operable controls."
+  },
+  {
+    "pack": "animata",
+    "path": "animata/list/transaction-list.tsx",
+    "old": "onClick={() => setSelectedId(null)}",
+    "new": "aria-label=\"Close transaction details\"\n                  onClick={() => setSelectedId(null)}",
+    "expectedCount": 1,
+    "why": "Actual receipt-close acceptance found an unnamed icon button; give the real existing close action an accessible name."
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/fund-widget.tsx",
+    "old": "onClick={() => skipToDiv(index)}",
+    "new": "role=\"button\" tabIndex={0} aria-label={`Show fund ${index+1}`}\n                    onKeyDown={event=>{if(event.key===\"Enter\"||event.key===\" \"){event.preventDefault();skipToDiv(index)}}}\n                    onClick={() => skipToDiv(index)}",
+    "expectedCount": 1,
+    "why": "Actual Enter acceptance found pointer-only fund markers; preserve their existing selection and add button semantics and keyboard activation."
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/fund-widget.tsx",
+    "old": "key={activeDiv}",
+    "new": "data-fund-panel=\"true\" key={activeDiv}",
+    "expectedCount": 1,
+    "why": "Identify the actual active panel for scoped reduced-motion completion without exposing inactive fund content."
+  },
+  {
+    "pack": "animata",
+    "path": "hooks/use-prefers-reduced-motion.ts",
+    "old": "  return window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;",
+    "new": "  return window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches || document.documentElement.dataset.static === \"true\";",
+    "expectedCount": 1,
+    "why": "Respect the current real native preference and existing parent static protocol."
+  },
+  {
+    "pack": "animata",
+    "path": "hooks/use-prefers-reduced-motion.ts",
+    "old": "export function usePrefersReducedMotion() {\n  return useSyncExternalStore(subscribeReducedMotion, getReducedMotionSnapshot, () => false);\n}",
+    "new": "export function usePrefersReducedMotion() {\n  return useSyncExternalStore(subscribeReducedMotion, getReducedMotionSnapshot, () => false);\n}\n// WayToAI isolated preview: finish static Presence children without dropping component state.\nimport {Children,cloneElement,createElement,isValidElement} from 'react';\nimport {AnimatePresence as MotionPresence} from 'motion/react';\nexport function PreviewPresence({children,...props}:any){const reduced=usePrefersReducedMotion();const content=Children.map(children,child=>reduced&&isValidElement(child)&&typeof child.type!==\"string\"?cloneElement(child as any,{initial:false,exit:undefined,transition:{duration:0,delay:0,type:false},layout:false}):child);return createElement(MotionPresence,{...props,initial:reduced?false:props.initial,mode:reduced?'sync':props.mode},content)}\n",
+    "expectedCount": 1,
+    "why": "Initial and mid-reduce receipt preflight left actual content at fractional opacity under the paused frame; use static Presence targets and preserve source component state."
+  },
+  {
+    "pack": "animata",
+    "path": "animata/list/transaction-list.tsx",
+    "old": "import { AnimatePresence, motion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport {PreviewPresence as AnimatePresence} from \"@animata/hooks/use-prefers-reduced-motion\";",
+    "expectedCount": 1,
+    "why": "Use the reviewed local static Presence adapter for actual receipt/fund reduced-motion completion."
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/fund-widget.tsx",
+    "old": "import { AnimatePresence, motion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport {PreviewPresence as AnimatePresence} from \"@animata/hooks/use-prefers-reduced-motion\";",
+    "expectedCount": 1,
+    "why": "Use the reviewed local static Presence adapter for actual receipt/fund reduced-motion completion."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/shader-reveal-transition/index.tsx",
+    "old": "    if (previousKey.current === transitionKey) {",
+    "new": "    // A parent can freeze the animation clock while the scene is in flight.\n    // Complete native reduced motion before the unchanged-key shortcut.\n    if (shouldReduceMotion) {\n      const interrupted = playbackRef.current !== null || previousKey.current !== transitionKey;\n      playbackRef.current?.cancel();\n      playbackRef.current = null;\n      previousKey.current = transitionKey;\n      setRenderedChildren(children);\n      setIsActive(false);\n      if (interrupted) onRest?.();\n      return;\n    }\n    if (previousKey.current === transitionKey) {",
+    "expectedCount": 1,
+    "why": "Actual gallery parent+iframe mid-reduce failed five transitions: unchanged-key shortcut left the old scene or busy overlay after the parent froze RAF. Cancel the in-flight playback and synchronously commit its real target before that shortcut."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/prism-sweep-transition/index.tsx",
+    "old": "    if (previousKey.current === transitionKey) {",
+    "new": "    // A parent can freeze the animation clock while the scene is in flight.\n    // Complete native reduced motion before the unchanged-key shortcut.\n    if (shouldReduceMotion) {\n      const interrupted = playbackRef.current !== null || previousKey.current !== transitionKey;\n      playbackRef.current?.cancel();\n      playbackRef.current = null;\n      previousKey.current = transitionKey;\n      setRenderedChildren(children);\n      setIsSweeping(false);\n      if (interrupted) onRest?.();\n      return;\n    }\n    if (previousKey.current === transitionKey) {",
+    "expectedCount": 1,
+    "why": "Actual gallery parent+iframe mid-reduce failed five transitions: unchanged-key shortcut left the old scene or busy overlay after the parent froze RAF. Cancel the in-flight playback and synchronously commit its real target before that shortcut."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/sdf-blob-transition/index.tsx",
+    "old": "    if (previousKey.current === transitionKey) {",
+    "new": "    // A parent can freeze the animation clock while the scene is in flight.\n    // Complete native reduced motion before the unchanged-key shortcut.\n    if (shouldReduceMotion) {\n      const interrupted = playbackRef.current !== null || previousKey.current !== transitionKey;\n      playbackRef.current?.cancel();\n      playbackRef.current = null;\n      previousKey.current = transitionKey;\n      setRenderedChildren(children);\n      setIsActive(false);\n      if (interrupted) onRest?.();\n      return;\n    }\n    if (previousKey.current === transitionKey) {",
+    "expectedCount": 1,
+    "why": "Actual gallery parent+iframe mid-reduce failed five transitions: unchanged-key shortcut left the old scene or busy overlay after the parent froze RAF. Cancel the in-flight playback and synchronously commit its real target before that shortcut."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/aperture-blur-transition/index.tsx",
+    "old": "    if (previousKey.current === transitionKey) {",
+    "new": "    // A parent can freeze the animation clock while the scene is in flight.\n    // Complete native reduced motion before the unchanged-key shortcut.\n    if (shouldReduceMotion) {\n      const interrupted = playbackRef.current !== null || previousKey.current !== transitionKey;\n      playbackRef.current?.cancel();\n      playbackRef.current = null;\n      previousKey.current = transitionKey;\n      setRenderedChildren(children);\n      setIsActive(false);\n      if (interrupted) onRest?.();\n      return;\n    }\n    if (previousKey.current === transitionKey) {",
+    "expectedCount": 1,
+    "why": "Actual gallery parent+iframe mid-reduce failed five transitions: unchanged-key shortcut left the old scene or busy overlay after the parent froze RAF. Cancel the in-flight playback and synchronously commit its real target before that shortcut."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/chroma-blur-transition/index.tsx",
+    "old": "    if (previousKey.current === transitionKey) {",
+    "new": "    // A parent can freeze the animation clock while the scene is in flight.\n    // Complete native reduced motion before the unchanged-key shortcut.\n    if (shouldReduceMotion) {\n      const interrupted = playbackRef.current !== null || previousKey.current !== transitionKey;\n      playbackRef.current?.cancel();\n      playbackRef.current = null;\n      previousKey.current = transitionKey;\n      setRenderedChildren(children);\n      setIsActive(false);\n      if (interrupted) onRest?.();\n      return;\n    }\n    if (previousKey.current === transitionKey) {",
+    "expectedCount": 1,
+    "why": "Actual gallery parent+iframe mid-reduce failed five transitions: unchanged-key shortcut left the old scene or busy overlay after the parent froze RAF. Cancel the in-flight playback and synchronously commit its real target before that shortcut."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/morph-surface/index.tsx",
+    "old": "const FEEDBACK_HEIGHT = 200;",
+    "new": "const FEEDBACK_HEIGHT = 170;",
+    "expectedCount": 1,
+    "why": "Actual gallery phone frame could not expose the full textarea and submit row; compact the same measured dock/input transition without changing its behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/auth-form/index.tsx",
+    "old": "interface AuthSubmitButtonProps {",
+    "new": "interface AuthSubmitButtonProps {\n  onActivate?: () => void;",
+    "expectedCount": 1,
+    "why": "Actual sandbox diagnosis proved valid fields but zero submit events: allow-scripts intentionally excludes native form submission. Keep the sandbox and route validated user button activation to the existing callback."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/auth-form/index.tsx",
+    "old": "  disabled,\n}: AuthSubmitButtonProps)",
+    "new": "  disabled,\n  onActivate,\n}: AuthSubmitButtonProps)",
+    "expectedCount": 1,
+    "why": "Pass the validated local activation callback into the original submit control."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/auth-form/index.tsx",
+    "old": "    type=\"submit\"",
+    "new": "    type=\"submit\"\n    onClick={event=>{if(onActivate){event.preventDefault();if(event.currentTarget.form?.reportValidity())onActivate();}}}",
+    "expectedCount": 1,
+    "why": "Preserve native field validity, cancel privileged native submission, and call the same local onSubmit through actual user activation."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/auth-form/index.tsx",
+    "old": "          disabled={isSubmitting || isSuccess}\n          isSignUp={isSignUp}",
+    "new": "          disabled={isSubmitting || isSuccess}\n          onActivate={()=>onSubmit?.({email,password})}\n          isSignUp={isSignUp}",
+    "expectedCount": 1,
+    "why": "Use the actual email/password values for the existing local callback, retaining native field validation and no network submission."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/sidebar/index.tsx",
+    "old": "      initial={false}\n      transition={shouldReduceMotion ? { duration: 0 } : spring.moderate}",
+    "new": "      initial={false}\n      style={shouldReduceMotion ? {width:collapsed ? COLLAPSED_WIDTH : EXPANDED_WIDTH} : undefined}\n      transition={shouldReduceMotion ? { duration: 0 } : spring.moderate}",
+    "expectedCount": 1,
+    "why": "Actual parent mid-reduce froze the rail at collapsed width after expansion. Commit the real controlled target width as static style instead of waiting for a frozen animation driver."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/morph-surface/index.tsx",
+    "old": "                type=\"submit\"",
+    "new": "                type=\"button\"\n                onClick={event=>{if(event.currentTarget.form?.reportValidity())onSuccess();}}",
+    "expectedCount": 1,
+    "why": "Auth diagnosis and the same real assistant form identified opaque sandbox native form blocking. Keep the sandbox and the existing local success callback, activated after actual native validity checks."
+  },
+  {
+    "pack": "animata",
+    "path": "animata/preloader/split-reveal/root.tsx",
+    "old": "    const scheduleReveal = (currentRun: number) => {",
+    "new": "    const scheduleReveal = (currentRun: number) => {\n      if (reduceMotion) { finish(currentRun); return; }",
+    "expectedCount": 1,
+    "why": "Actual parent mid-toggle froze the hold/reveal timers after readiness. Complete an already-ready reduced loader synchronously instead of scheduling its next phase on the frozen clock."
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/music-stack-interaction.tsx",
+    "old": "import { cn } from \"@animata/lib/utils\";",
+    "new": "import { cn } from \"@animata/lib/utils\";\nimport {usePrefersReducedMotion} from \"@animata/hooks/use-prefers-reduced-motion\";",
+    "expectedCount": 1,
+    "why": "The parent mid-toggle froze in-progress layout compensation. Track actual native preference so reduced layouts can cancel Motion layout projection."
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/music-stack-interaction.tsx",
+    "old": "  const [isGridView, setIsGridView] = useState(true);",
+    "new": "  const [isGridView, setIsGridView] = useState(true);\n  const reduced=usePrefersReducedMotion();",
+    "expectedCount": 1,
+    "why": "Retain selected grid/stack state while turning off only animated layout projection."
+  },
+  {
+    "pack": "animata",
+    "path": "animata/widget/music-stack-interaction.tsx",
+    "old": "layout\n",
+    "new": "layout={!reduced}\n",
+    "expectedCount": 4,
+    "why": "Cancel in-flight layout projection under reduced preference while keeping the same CSS target grid/stack geometry."
+  },
+  {
+    "pack": "animata",
+    "path": "animata/list/transaction-list.tsx",
+    "old": "                <motion.button\n                  whileHover={{ scale: 1.02 }}",
+    "new": "                <motion.button\n                  disabled aria-label=\"All records shown\"\n                  whileHover={{ scale: 1.02 }}",
+    "expectedCount": 1,
+    "why": "All supplied transaction records are already shown; the source all-records button has no handler. Mark that non-action disabled instead of offering an inert navigation control."
+  },
+  {
+    "pack": "animata",
+    "path": "animata/list/transaction-list.tsx",
+    "old": "All Transactions",
+    "new": "All records shown",
+    "expectedCount": 1,
+    "why": "Describe the disabled all-records summary accurately in the local sample."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/morph-surface/index.tsx",
+    "old": "  function onKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {",
+    "new": "  function onKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {\n    if(e.nativeEvent.isComposing || e.keyCode===229) return;",
+    "expectedCount": 1,
+    "why": "Actual composition regression showed composing Meta+Enter disabled and closed the editor before composition commit. Keep the live editor enabled during composition and preserve ordinary Meta+Enter."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/svg-draw-on-scroll/index.tsx",
+    "old": "  const markerY = useMotionValue(0);",
+    "new": "  const markerY = useMotionValue(0);\n  const markerNodeRef = useRef<HTMLDivElement>(null);",
+    "expectedCount": 1,
+    "why": "Retain the actual marker element so a static resize/preference update does not wait for a frozen RAF."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/svg-draw-on-scroll/index.tsx",
+    "old": "      markerY.set(screenPoint.y - rect.top);",
+    "new": "      markerY.set(screenPoint.y - rect.top);\n      if(shouldReduceMotion && markerNodeRef.current) markerNodeRef.current.style.transform=`translate(${screenPoint.x-rect.left}px, ${screenPoint.y-rect.top}px)`;",
+    "expectedCount": 1,
+    "why": "The initial reduced gallery test found the marker still at the origin although the stroke was complete. Commit the same measured geometry synchronously while retaining Motion values for normal playback."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/svg-draw-on-scroll/index.tsx",
+    "old": "        <motion.div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute top-0 left-0\"",
+    "new": "        <motion.div\n          ref={markerNodeRef}\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute top-0 left-0\"",
+    "expectedCount": 1,
+    "why": "Bind the measured source marker to its actual DOM node for reduced static completion."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/animated-avatar-group/index.tsx",
+    "old": "              zIndex: visibleAvatars.length - index,",
+    "new": "              zIndex: visibleAvatars.length - index,\n              marginLeft: shouldReduceMotion ? marginLeft : undefined,",
+    "expectedCount": 1,
+    "why": "Initial native reduced mode freezes RAF before Motion can commit overlap; directly commit the actual reduced layout margin."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/animated-avatar-group/index.tsx",
+    "old": "            zIndex: 0,",
+    "new": "            zIndex: 0,\n            marginLeft: shouldReduceMotion ? (expanded ? 4 : -overlapPx) : undefined,",
+    "expectedCount": 1,
+    "why": "Commit the overflow counter overlap alongside reduced avatar spacing without a scheduled animation frame."
   }
 ]

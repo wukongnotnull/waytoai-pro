@@ -1,3 +1,4 @@
+import {fiftyRefs,checkFifty} from './fifty-checks.mjs'
 import {nextSlugs,checkNext} from './daily-next-checks.mjs'
 import {spawn} from 'node:child_process'
 import {chromium} from 'playwright'
@@ -61,7 +62,9 @@ async function runGroup({locale,width,mode}){
    await frame.locator('html[data-static="'+(mode==='initial'?'true':'false')+'"]').waitFor()
    await page.locator('#detail iframe').scrollIntoViewIfNeeded()
    let midAction
-   if(mode==='toggle'&&entry.pack==='smoothui'&&nextSlugs.has(entry.slug)){
+   if(mode==='toggle'&&fiftyRefs.has(entry.ref)){
+    await checkFifty(page,frame,entry,{mid:true});midAction={nativeReduced:true};
+   }else if(mode==='toggle'&&entry.pack==='smoothui'&&nextSlugs.has(entry.slug)){
     await checkNext(page,frame,entry,{mid:true});midAction={actionDelayMs:60,nativeReduced:true};
    }else if(mode==='toggle'&&newDailySlugs.has(entry.slug)){
     midAction=await checkNewMidAction(page,frame,entry)

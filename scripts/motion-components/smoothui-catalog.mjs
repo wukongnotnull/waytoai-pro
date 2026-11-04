@@ -1,3 +1,4 @@
+import {fiftySmoothSamples} from './fifty-catalog.mjs'
 // Reviewed pinned SmoothUI interfaces; graphical variants remain one entry.
 export const smoothuiSamples = [
   {
@@ -1896,4 +1897,5 @@ smoothuiSamples.push(...[
     }
   }
 ])
+smoothuiSamples.push(...fiftySmoothSamples)
 export const smoothuiSettings=Object.fromEntries(smoothuiSamples.map(e=>[e.slug,e.parameters]))

@@ -688,6 +688,112 @@
         "smoothui--svg-clip-mask",
         "smoothui--ai-prompt-input"
       ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-04-1907-motion-fifty-design.md",
+      "at": "2026-11-04T11:19:38.000Z",
+      "summary": "First local preview inclusion of this fifty-entry batch; candidate implementation time, not acceptance or deployment.",
+      "files": [
+        "scripts/motion-components/fifty-catalog.mjs",
+        "scripts/motion-components/fifty-smoothui.tsx",
+        "scripts/motion-components/fifty-animata.tsx",
+        "public/motion-prompt/components/catalog.json"
+      ],
+      "refs": [
+        "smoothui--dynamic-island",
+        "smoothui--power-off-slide",
+        "smoothui--clip-corners-button",
+        "smoothui--perspective-text-3d",
+        "smoothui--agent-avatar",
+        "smoothui--coverflow-carousel",
+        "smoothui--morph-surface",
+        "smoothui--hover-image-list"
+      ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-04-1907-motion-fifty-design.md",
+      "at": "2026-11-04T11:30:51.000Z",
+      "summary": "First local preview inclusion of this fifty-entry batch; candidate implementation time, not acceptance or deployment.",
+      "files": [
+        "scripts/motion-components/fifty-catalog.mjs",
+        "scripts/motion-components/fifty-smoothui.tsx",
+        "scripts/motion-components/fifty-animata.tsx",
+        "public/motion-prompt/components/catalog.json"
+      ],
+      "refs": [
+        "smoothui--image-generation-panel",
+        "smoothui--parallax-layers",
+        "smoothui--inline-testimonials",
+        "smoothui--mac-terminal",
+        "smoothui--expandable-navbar",
+        "smoothui--gravity-letters",
+        "smoothui--gravity-stars",
+        "smoothui--svg-draw-on-scroll",
+        "smoothui--scroll-image-reveal",
+        "smoothui--dot-morph-button"
+      ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-04-1907-motion-fifty-design.md",
+      "at": "2026-11-04T11:38:51.000Z",
+      "summary": "First local preview inclusion of this fifty-entry batch; candidate implementation time, not acceptance or deployment.",
+      "files": [
+        "scripts/motion-components/fifty-catalog.mjs",
+        "scripts/motion-components/fifty-smoothui.tsx",
+        "scripts/motion-components/fifty-animata.tsx",
+        "public/motion-prompt/components/catalog.json"
+      ],
+      "refs": [
+        "smoothui--ai-orb-face",
+        "smoothui--kinetic-type-scroll",
+        "smoothui--aurora-curtain",
+        "smoothui--liquid-metal",
+        "smoothui--animated-tags",
+        "smoothui--animated-avatar-group",
+        "smoothui--sidebar",
+        "smoothui--squircle",
+        "smoothui--arcade-pixel",
+        "smoothui--shader-reveal-transition",
+        "smoothui--prism-sweep-transition",
+        "smoothui--sdf-blob-transition",
+        "smoothui--aperture-blur-transition",
+        "smoothui--chroma-blur-transition",
+        "smoothui--animated-file-upload",
+        "smoothui--product-card",
+        "smoothui--social-hover-card",
+        "smoothui--favicon-search",
+        "smoothui--auth-form",
+        "smoothui--rolling-text",
+        "smoothui--grid-loader"
+      ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-04-1907-motion-fifty-design.md",
+      "at": "2026-11-04T11:49:26.000Z",
+      "summary": "First local preview inclusion of this fifty-entry batch; candidate implementation time, not acceptance or deployment.",
+      "files": [
+        "scripts/motion-components/fifty-catalog.mjs",
+        "scripts/motion-components/fifty-smoothui.tsx",
+        "scripts/motion-components/fifty-animata.tsx",
+        "public/motion-prompt/components/catalog.json"
+      ],
+      "refs": [
+        "animata--shopping-list",
+        "animata--transaction-list",
+        "animata--fund-widget",
+        "animata--music-stack-interaction",
+        "animata--category-skeleton",
+        "animata--text-explode-imessage",
+        "animata--aperture-reveal",
+        "animata--split-reveal",
+        "animata--delivery-card",
+        "animata--alarm-clock",
+        "animata--shift-tabs"
+      ]
     }
   ],
   "updates": [
