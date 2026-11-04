@@ -1,3 +1,4 @@
+import VpnConnection from '@animata/animata/widget/vpn-widget'
 import React, { useEffect, useState } from 'react'
 import { Home, Activity, Settings } from 'lucide-react'
 import { mount, usePreviewMotion } from './mount'
@@ -110,4 +111,5 @@ function FlockBody() {
 }
 export function BoidsEcosystemDemo() { return <Preview body={FlockBody} name="Neighbor-aligned flock" /> }
 
-mount({ 'water-tracker': WaterTrackerDemo, 'survey-card': SurveyCardDemo, 'reminder-scheduler': ReminderSchedulerDemo, 'calendar-widget': CalendarWidgetDemo, 'score-card': ScoreCardDemo, 'team-clock': TeamClockDemo, 'gooey-tabs': GooeyTabsDemo, 'sibling-focus-nav': SiblingFocusNavDemo, 'ring-chart': RingChartDemo, 'boids-ecosystem': BoidsEcosystemDemo })
+export function VpnDailyDemo(){const [connected,setConnected]=useState(false);const {reduced}=usePreviewMotion();return <main className="animata-shell" data-daily-new="true" data-reduced={reduced}><div className="daily-stage animata-stage"><VpnConnection {...settings['vpn-widget']} className="local-vpn" connected={connected} onConnectedChange={setConnected}/></div><Result>Local simulated connection: {connected?'connected':'disconnected'}</Result></main>}
+mount({ 'vpn-widget':VpnDailyDemo, 'water-tracker': WaterTrackerDemo, 'survey-card': SurveyCardDemo, 'reminder-scheduler': ReminderSchedulerDemo, 'calendar-widget': CalendarWidgetDemo, 'score-card': ScoreCardDemo, 'team-clock': TeamClockDemo, 'gooey-tabs': GooeyTabsDemo, 'sibling-focus-nav': SiblingFocusNavDemo, 'ring-chart': RingChartDemo, 'boids-ecosystem': BoidsEcosystemDemo })

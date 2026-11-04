@@ -166,7 +166,26 @@
         "packages/smoothui/components/music-toggle/index.tsx",
         "packages/smoothui/components/swap-panel/index.tsx",
         "packages/smoothui/components/smooth-button/index.tsx",
-        "packages/smoothui/components/smooth-button/smooth-button.base.tsx"
+        "packages/smoothui/components/smooth-button/smooth-button.base.tsx",
+        "packages/smoothui/components/emboss-surface/index.tsx",
+        "packages/smoothui/components/folder-reveal/index.tsx",
+        "packages/smoothui/components/time-machine-stack/index.tsx",
+        "packages/smoothui/components/ai-context-meter/index.tsx",
+        "packages/smoothui/components/ai-approval/index.tsx",
+        "packages/smoothui/components/ai-task-list/index.tsx",
+        "packages/smoothui/components/switchboard-card/index.tsx",
+        "packages/smoothui/components/country-picker/index.tsx",
+        "packages/smoothui/components/pixel-brush-canvas/index.tsx",
+        "packages/smoothui/components/morph-icon/index.tsx",
+        "packages/smoothui/components/unlock-face-id/index.tsx",
+        "packages/smoothui/components/image-metadata-preview/index.tsx",
+        "packages/smoothui/components/phototab/index.tsx",
+        "packages/smoothui/components/ascii-render/index.tsx",
+        "packages/smoothui/components/ransom-note/index.tsx",
+        "packages/smoothui/components/ai-reasoning/index.tsx",
+        "packages/smoothui/components/ai-artifact/index.tsx",
+        "packages/smoothui/components/social-selector/index.tsx",
+        "packages/smoothui/components/pixel-flow-field/index.tsx"
       ]
     },
     "animata": {
@@ -186,7 +205,8 @@
         "animata/container/sibling-focus-nav.tsx",
         "animata/graphs/ring-chart.tsx",
         "animata/graphs/donut-chart.tsx",
-        "animata/background/boids-ecosystem.tsx"
+        "animata/background/boids-ecosystem.tsx",
+        "animata/widget/vpn-widget.tsx"
       ]
     }
   },

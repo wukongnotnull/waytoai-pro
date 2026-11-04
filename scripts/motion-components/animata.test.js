@@ -5,8 +5,9 @@ import vm from 'node:vm'
 it('delivers ten independent reviewed Animata behaviors with reproducible parameters and three languages',async()=>{
  expect(existsSync(new URL('./animata-catalog.mjs',import.meta.url)),'The Animata delivery catalog must exist').toBe(true)
  const {animataSamples,animataSettings}=await import('./animata-catalog.mjs')
- expect(animataSamples.map(x=>x.slug)).toEqual(['water-tracker','survey-card','reminder-scheduler','calendar-widget','score-card','team-clock','gooey-tabs','sibling-focus-nav','ring-chart','boids-ecosystem'])
- expect(new Set(animataSamples.map(x=>x.id)).size).toBe(10)
+ const original=animataSamples.filter(x=>/^N00[1-9]$|^N010$/.test(x.id))
+ expect(original.map(x=>x.slug)).toEqual(['water-tracker','survey-card','reminder-scheduler','calendar-widget','score-card','team-clock','gooey-tabs','sibling-focus-nav','ring-chart','boids-ecosystem'])
+ expect(new Set(original.map(x=>x.id)).size).toBe(10)
  for(const [i,e] of animataSamples.entries()){
   expect(e.id).toBe('N'+String(i+1).padStart(3,'0'));expect(e.pack).toBe('animata')
   expect(e.path).toMatch(/^animata\/.+\.tsx$/);expect(e.taxonomy).toHaveLength(2)

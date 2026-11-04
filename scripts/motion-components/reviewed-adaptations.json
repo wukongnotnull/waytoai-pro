@@ -1403,5 +1403,317 @@
     "new": "<AnimatePresence key={!open && (reduceMotion || (typeof document !== \"undefined\" && document.documentElement.classList.contains(\"paused\"))) ? \"alternatives-closed-static\" : \"alternatives\"}>\n            {open && openSlot && (",
     "expectedCount": 1,
     "why": "When this Alternatives menu has closed during reduced/frozen playback, replace only its empty Presence boundary so the deep paused native exit cannot leave a pointer-blocking listbox. Open key, menu/focus identity, parent token choice and the normal 100ms exit remain unchanged."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/emboss-surface/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo cn module locally."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/emboss-surface/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "import { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use the established reactive preference helper for real mid-motion changes."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/folder-reveal/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/folder-reveal/index.tsx",
+    "old": "import { motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/time-machine-stack/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/time-machine-stack/index.tsx",
+    "old": "import {\n  AnimatePresence,\n  motion,\n  type TargetAndTransition,\n  useReducedMotion,\n} from \"motion/react\";",
+    "new": "import { motion, type TargetAndTransition } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-context-meter/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-context-meter/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-approval/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-approval/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-task-list/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-task-list/index.tsx",
+    "old": "import { motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/switchboard-card/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/country-picker/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/country-picker/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/country-picker/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/pixel-brush-canvas/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/pixel-brush-canvas/index.tsx",
+    "old": "import { motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/morph-icon/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/morph-icon/index.tsx",
+    "old": "import { motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/unlock-face-id/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/unlock-face-id/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/phototab/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ascii-render/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ascii-render/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "import { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ransom-note/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ransom-note/index.tsx",
+    "old": "import {\n  motion,\n  type TargetAndTransition,\n  useReducedMotion,\n} from \"motion/react\";",
+    "new": "import { motion, type TargetAndTransition } from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-reasoning/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-reasoning/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-artifact/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-artifact/index.tsx",
+    "old": "@repo/smoothui/components/smooth-button",
+    "new": "@smoothui/packages/smoothui/components/smooth-button",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-artifact/index.tsx",
+    "old": "import { AnimatePresence, motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { PreviewPresence as AnimatePresence, useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/social-selector/index.tsx",
+    "old": "import { motion, useReducedMotion } from \"motion/react\";",
+    "new": "import { motion } from \"motion/react\";\nimport { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/pixel-flow-field/index.tsx",
+    "old": "@repo/smoothui-utils",
+    "new": "@smoothui/packages/smoothui-utils/cn",
+    "expectedCount": 1,
+    "why": "Resolve the pinned monorepo dependency locally; retain source behavior."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/pixel-flow-field/index.tsx",
+    "old": "import { useReducedMotion } from \"motion/react\";",
+    "new": "import { useReducedMotion } from \"@smoothui/packages/smoothui-utils/cn\";",
+    "expectedCount": 1,
+    "why": "Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/time-machine-stack/index.tsx",
+    "old": "<AnimatePresence initial={false}>",
+    "new": "<AnimatePresence initial={false} key={shouldReduceMotion ? `static-${currentIndex}` : \"animated\"}>",
+    "expectedCount": 1,
+    "why": "Reduced preference can arrive during an old exiting panel; reset only its Presence boundary to remove stale selected panels while retaining listbox focus and current controlled index."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-approval/index.tsx",
+    "old": "<AnimatePresence initial={false} mode=\"popLayout\">",
+    "new": "<AnimatePresence initial={false} mode=\"popLayout\" key={shouldReduceMotion ? `static-${chosenId}` : \"animated\"}>",
+    "expectedCount": 1,
+    "why": "Reduced preference may arrive during the option exit; replace only its Presence subtree so the selected receipt is unique and old choices cannot remain interactive."
   }
 ]

@@ -470,4 +470,40 @@ export const animataSamples = [
     }
   }
 ]
+animataSamples.push({
+  "pack": "animata",
+  "slug": "vpn-widget",
+  "id": "N011",
+  "component": "VpnConnection",
+  "path": "animata/widget/vpn-widget.tsx",
+  "taxonomy": [
+    "overlays",
+    "feedback"
+  ],
+  "triggers": [
+    "click"
+  ],
+  "name": {
+    "zh-CN": "本地连接滑块与安全状态反馈",
+    "zh-TW": "本機連線滑塊與安全狀態回饋",
+    "en": "Local connection slider feedback"
+  },
+  "meaning": {
+    "zh-CN": "滑动标签与红绿状态灯同步切换连接状态；键盘可反复开关，无真实VPN连接。",
+    "zh-TW": "滑動標籤與紅綠狀態燈同步切換連線狀態；鍵盤可反覆開關，無真實VPN連線。",
+    "en": "Slide the connection label while swapping red and green status lights, using a keyboard switch with no real VPN connection."
+  },
+  "use": {
+    "zh-CN": "用于连接状态和安全反馈演示；速度、延迟为固定样本，不代表真实网络。",
+    "zh-TW": "用於連線狀態與安全回饋示範；速度、延遲為固定樣本，不代表真實網路。",
+    "en": "Use for connection feedback with fixed sample speed and latency values; no network configuration occurs."
+  },
+  "parameters": {
+    "serverName": "Local demo",
+    "latency": "53 ms",
+    "downloadMbps": "57.4",
+    "defaultConnected": false
+  },
+  "export": "VpnDailyDemo"
+})
 export const animataSettings = Object.fromEntries(animataSamples.map(entry => [entry.slug, entry.parameters]))

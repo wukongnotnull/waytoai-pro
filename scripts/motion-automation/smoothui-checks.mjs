@@ -1,3 +1,4 @@
+import {newDailySlugs,checkNewDaily} from './daily-20261104-checks.mjs'
 import assert from 'node:assert/strict'
 import {readable} from './reduced-checks.mjs'
 // These assertions read actual paint/layout and state, shared by local and production.
@@ -41,6 +42,8 @@ export async function assertSmoothSwapLayout(frame){
 }
 const resultText=frame=>frame.locator('[data-smooth-result]')
 export async function checkSmoothui(page,frame,entry){
+ if(newDailySlugs.has(entry.slug))return checkNewDaily(page,frame,entry)
+
  const slug=entry.slug
  await frame.locator('[data-smoothui="'+slug+'"]').waitFor()
  switch(slug){

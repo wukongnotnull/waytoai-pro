@@ -1,3 +1,4 @@
+import {newDailySlugs,checkNewDaily} from './daily-20261104-checks.mjs'
 import assert from 'node:assert/strict'
 import {readable} from './reduced-checks.mjs'
 
@@ -29,6 +30,8 @@ export function assertClockFaceGeometry({face,ticks,hands}){
  for(const hand of hands)assert(hand.width>0&&hand.height>0&&hand.left>=face.left-1&&hand.top>=face.top-1&&hand.right<=face.right+1&&hand.bottom<=face.bottom+1,'Each actual hour/minute/second hand stays inside the clock face')
 }
 export async function checkAnimata(page,f,e){
+ if(newDailySlugs.has(e.slug))return checkNewDaily(page,f,e)
+
  const reduced=await f.locator('html').evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.static==='true')
  switch(e.slug){
  case 'water-tracker':{
