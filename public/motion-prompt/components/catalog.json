@@ -10474,6 +10474,1964 @@
     }
   },
   {
+    "pack": "smoothui",
+    "slug": "ai-citation",
+    "id": "S030",
+    "export": "CitationNextDemo",
+    "component": "AICitation",
+    "path": "packages/smoothui/components/ai-citation/index.tsx",
+    "taxonomy": {
+      "path": [
+        "overlays",
+        "panels"
+      ],
+      "techniques": [],
+      "triggers": [
+        "pointer"
+      ]
+    },
+    "triggers": [
+      "pointer"
+    ],
+    "name": {
+      "zh-CN": "引用上标原点展开来源卡",
+      "zh-TW": "引用上標原點展開來源卡",
+      "en": "Citation-origin Source Peek"
+    },
+    "meaning": {
+      "zh-CN": "聚焦或悬停引用上标，从标记原点向上展开来源标题与摘录，Escape关闭。",
+      "zh-TW": "聚焦或懸停引用上標，從標記原點向上展開來源標題與摘錄，Escape關閉。",
+      "en": "Focus or hover a citation marker to grow its source excerpt upward from the marker; Escape closes it."
+    },
+    "use": {
+      "zh-CN": "用于正文引用溯源；区别于通用菜单，保留指针跨越间隙的关闭宽限。",
+      "zh-TW": "用於正文引用溯源；區別於通用選單，保留指標跨越間隙的關閉寬限。",
+      "en": "Use for inline provenance peeks with a pointer-gap close grace period, rather than a command menu."
+    },
+    "parameters": {
+      "label": 1,
+      "title": "Local source license",
+      "description": "Licensed source · MIT",
+      "url": "/motion-prompt/components/licenses/smoothui.txt"
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/ai-citation/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/ai-citation/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 105,
+    "cycle": 8,
+    "ref": "smoothui--ai-citation",
+    "codeUrl": "/motion-prompt/code/smoothui--ai-citation.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--ai-citation.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function CitationNextDemo(){return <DailyShell slug=\"ai-citation\" result=\"Focus citation · Escape closes\"><div className=\"next-citation\">Licensed source <AICitation {...{\"label\":1,\"title\":\"Local source license\",\"description\":\"Licensed source · MIT\",\"url\":\"/motion-prompt/components/licenses/smoothui.txt\"}}/></div></DailyShell>}\n// These samples use local art and local callback data only.\nconst nextArts=['#9b6b4c','#486e78','#77804f'].map(localArt)\nfunction NextShell({slug,children,result}:{slug:string,children:React.ReactNode,result?:React.ReactNode}){const {reduced}=usePreviewMotion();return <main data-smoothui={slug} data-next=\"true\" data-reduced={reduced}><section className=\"next-stage\">{children}</section><output className=\"next-result\">{result||'Local sample · no network service'}</output></main>}\nfunction useFinePointer(){const [fine,setFine]=useState(()=>matchMedia('(hover:hover) and (pointer:fine)').matches);useEffect(()=>{const m=matchMedia('(hover:hover) and (pointer:fine)'),on=()=>setFine(m.matches);m.addEventListener('change',on);return()=>m.removeEventListener('change',on)},[]);return fine}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "ai-citation",
+      "AICitation",
+      "react"
+    ],
+    "category": "panels",
+    "summary": {
+      "zh-CN": "聚焦或悬停引用上标，从标记原点向上展开来源标题与摘录，Escape关闭。",
+      "zh-TW": "聚焦或懸停引用上標，從標記原點向上展開來源標題與摘錄，Escape關閉。",
+      "en": "Focus or hover a citation marker to grow its source excerpt upward from the marker; Escape closes it."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：引用上标原点展开来源卡",
+      "zh-TW": "請在我的專案加入這個互動：引用上標原點展開來源卡",
+      "en": "Add this interaction to my project: Citation-origin Source Peek"
+    },
+    "spec": {
+      "zh-CN": [
+        "聚焦或悬停引用上标，从标记原点向上展开来源标题与摘录，Escape关闭。",
+        "演示参数：{\"label\":1,\"title\":\"Local source license\",\"description\":\"Licensed source · MIT\",\"url\":\"/motion-prompt/components/licenses/smoothui.txt\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "聚焦或懸停引用上標，從標記原點向上展開來源標題與摘錄，Escape關閉。",
+        "示範參數：{\"label\":1,\"title\":\"Local source license\",\"description\":\"Licensed source · MIT\",\"url\":\"/motion-prompt/components/licenses/smoothui.txt\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Focus or hover a citation marker to grow its source excerpt upward from the marker; Escape closes it.",
+        "Demo parameters: {\"label\":1,\"title\":\"Local source license\",\"description\":\"Licensed source · MIT\",\"url\":\"/motion-prompt/components/licenses/smoothui.txt\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "ai-sources",
+    "id": "S031",
+    "export": "NextAiSourcesDemo",
+    "component": "AISources",
+    "path": "packages/smoothui/components/ai-sources/index.tsx",
+    "taxonomy": {
+      "path": [
+        "overlays",
+        "panels"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "来源图标堆栈展开证据列表",
+      "zh-TW": "來源圖示堆疊展開證據列表",
+      "en": "Source-stack Evidence Disclosure"
+    },
+    "meaning": {
+      "zh-CN": "重叠来源图标在聚焦时扇开，点击后共享图标移到各来源行。",
+      "zh-TW": "重疊來源圖示在聚焦時扇開，點擊後共享圖示移到各來源列。",
+      "en": "Focus fans overlapping source marks; opening moves each mark into its evidence row."
+    },
+    "use": {
+      "zh-CN": "区别于单引用卡，集中呈现多来源且共享图标保持身份。",
+      "zh-TW": "區別於單引用卡，集中呈現多來源且共享圖示保持身分。",
+      "en": "Unlike a single citation peek, this exposes several evidence rows with shared icon identity."
+    },
+    "parameters": {
+      "defaultOpen": false,
+      "label": "Evidence"
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/ai-sources/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/ai-sources/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 106,
+    "cycle": 8,
+    "ref": "smoothui--ai-sources",
+    "codeUrl": "/motion-prompt/code/smoothui--ai-sources.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--ai-sources.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextAiSourcesDemo(){return <NextShell slug=\"ai-sources\"><AISources {...{\"defaultOpen\":false,\"label\":\"Evidence\"}} sources={['Source implementation','Usage constraints','Local license','Dependency record'].map((title,i)=>({id:''+i,title,snippet:'Pinned local evidence '+(i+1),url:'/motion-prompt/components/licenses/smoothui.txt'}))}/></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "ai-sources",
+      "AISources",
+      "react"
+    ],
+    "category": "panels",
+    "summary": {
+      "zh-CN": "重叠来源图标在聚焦时扇开，点击后共享图标移到各来源行。",
+      "zh-TW": "重疊來源圖示在聚焦時扇開，點擊後共享圖示移到各來源列。",
+      "en": "Focus fans overlapping source marks; opening moves each mark into its evidence row."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：来源图标堆栈展开证据列表",
+      "zh-TW": "請在我的專案加入這個互動：來源圖示堆疊展開證據列表",
+      "en": "Add this interaction to my project: Source-stack Evidence Disclosure"
+    },
+    "spec": {
+      "zh-CN": [
+        "重叠来源图标在聚焦时扇开，点击后共享图标移到各来源行。",
+        "演示参数：{\"defaultOpen\":false,\"label\":\"Evidence\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "重疊來源圖示在聚焦時扇開，點擊後共享圖示移到各來源列。",
+        "示範參數：{\"defaultOpen\":false,\"label\":\"Evidence\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Focus fans overlapping source marks; opening moves each mark into its evidence row.",
+        "Demo parameters: {\"defaultOpen\":false,\"label\":\"Evidence\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "ai-conversation",
+    "id": "S032",
+    "export": "NextAiConversationDemo",
+    "component": "AIConversation",
+    "path": "packages/smoothui/components/ai-conversation/index.tsx",
+    "taxonomy": {
+      "path": [
+        "layout",
+        "arrangement"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "尊重阅读位置的会话追随滚动",
+      "zh-TW": "尊重閱讀位置的會話追隨捲動",
+      "en": "Reader-aware Conversation Following"
+    },
+    "meaning": {
+      "zh-CN": "接近底部时跟随新增消息；向上阅读后停止跟随，按钮返回最新。",
+      "zh-TW": "接近底部時跟隨新增訊息；向上閱讀後停止跟隨，按鈕返回最新。",
+      "en": "Follow growing content only near the bottom; scrolling up exposes a jump-to-latest control."
+    },
+    "use": {
+      "zh-CN": "区别于普通滚动揭示，依据真实滚动距离决定是否追随内容。",
+      "zh-TW": "區別於普通捲動揭示，依據真實捲動距離決定是否追隨內容。",
+      "en": "Unlike scroll reveals, this preserves the reader position while messages grow."
+    },
+    "parameters": {},
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/ai-conversation/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/ai-conversation/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 107,
+    "cycle": 8,
+    "ref": "smoothui--ai-conversation",
+    "codeUrl": "/motion-prompt/code/smoothui--ai-conversation.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--ai-conversation.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextAiConversationDemo(){const [count,setCount]=useState(12);return <NextShell slug=\"ai-conversation\" result={'Messages: '+count}><AIConversation className=\"next-conversation\" contentKey={count}>{Array.from({length:count},(_,i)=><p key={i}>Message {i+1} · local notes</p>)}</AIConversation><button className=\"demo-button\" onClick={()=>setCount(n=>n+1)}>Append message</button></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "ai-conversation",
+      "AIConversation",
+      "react"
+    ],
+    "category": "arrangement",
+    "summary": {
+      "zh-CN": "接近底部时跟随新增消息；向上阅读后停止跟随，按钮返回最新。",
+      "zh-TW": "接近底部時跟隨新增訊息；向上閱讀後停止跟隨，按鈕返回最新。",
+      "en": "Follow growing content only near the bottom; scrolling up exposes a jump-to-latest control."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：尊重阅读位置的会话追随滚动",
+      "zh-TW": "請在我的專案加入這個互動：尊重閱讀位置的會話追隨捲動",
+      "en": "Add this interaction to my project: Reader-aware Conversation Following"
+    },
+    "spec": {
+      "zh-CN": [
+        "接近底部时跟随新增消息；向上阅读后停止跟随，按钮返回最新。",
+        "演示参数：{}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "接近底部時跟隨新增訊息；向上閱讀後停止跟隨，按鈕返回最新。",
+        "示範參數：{}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Follow growing content only near the bottom; scrolling up exposes a jump-to-latest control.",
+        "Demo parameters: {}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "ai-response",
+    "id": "S033",
+    "export": "NextAiResponseDemo",
+    "component": "AIResponse",
+    "path": "packages/smoothui/components/ai-response/index.tsx",
+    "taxonomy": {
+      "path": [
+        "text",
+        "reading"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "到达词元增量揭示与引用解析",
+      "zh-TW": "到達詞元增量揭示與引用解析",
+      "en": "Arrival-driven Tokens and Citations"
+    },
+    "meaning": {
+      "zh-CN": "只对新增词元做淡入去模糊，保留已显示词，并将方括号来源变为引用标记。",
+      "zh-TW": "只對新增詞元做淡入去模糊，保留已顯示詞，並將方括號來源變為引用標記。",
+      "en": "Animate only newly supplied tokens, preserve painted words and parse bracketed citation markers."
+    },
+    "use": {
+      "zh-CN": "区别于固定打字机，显式追加文本驱动，无模型或网络流。",
+      "zh-TW": "區別於固定打字機，明確追加文字驅動，無模型或網路串流。",
+      "en": "Unlike a timer typewriter, explicit local text appends drive the reveal; no model or service."
+    },
+    "parameters": {
+      "isStreaming": false
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/ai-response/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/ai-response/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 108,
+    "cycle": 8,
+    "ref": "smoothui--ai-response",
+    "codeUrl": "/motion-prompt/code/smoothui--ai-response.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--ai-response.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextAiResponseDemo(){const [long,setLong]=useState(false);return <NextShell slug=\"ai-response\" result={'Tokens: '+(long?'extended':'initial')}><AIResponse {...{\"isStreaming\":false}} text={long?'Local evidence [1], then newly arrived words.':'Local evidence [1],'} citations={[{id:'license',index:1,title:'Source license'}]}/><button className=\"demo-button\" onClick={()=>setLong(v=>!v)}>Append tokens</button></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "ai-response",
+      "AIResponse",
+      "react"
+    ],
+    "category": "reading",
+    "summary": {
+      "zh-CN": "只对新增词元做淡入去模糊，保留已显示词，并将方括号来源变为引用标记。",
+      "zh-TW": "只對新增詞元做淡入去模糊，保留已顯示詞，並將方括號來源變為引用標記。",
+      "en": "Animate only newly supplied tokens, preserve painted words and parse bracketed citation markers."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：到达词元增量揭示与引用解析",
+      "zh-TW": "請在我的專案加入這個互動：到達詞元增量揭示與引用解析",
+      "en": "Add this interaction to my project: Arrival-driven Tokens and Citations"
+    },
+    "spec": {
+      "zh-CN": [
+        "只对新增词元做淡入去模糊，保留已显示词，并将方括号来源变为引用标记。",
+        "演示参数：{\"isStreaming\":false}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "只對新增詞元做淡入去模糊，保留已顯示詞，並將方括號來源變為引用標記。",
+        "示範參數：{\"isStreaming\":false}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Animate only newly supplied tokens, preserve painted words and parse bracketed citation markers.",
+        "Demo parameters: {\"isStreaming\":false}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "ai-suggestions",
+    "id": "S034",
+    "export": "NextAiSuggestionsDemo",
+    "component": "AISuggestions",
+    "path": "packages/smoothui/components/ai-suggestions/index.tsx",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "selection"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "中心向外错峰的平权建议片",
+      "zh-TW": "中心向外錯峰的平權建議片",
+      "en": "Center-out Equal-weight Suggestions"
+    },
+    "meaning": {
+      "zh-CN": "建议按钮从中央向两侧错峰入场，选中后回调当前建议对象。",
+      "zh-TW": "建議按鈕從中央向兩側錯峰進場，選中後回呼目前建議物件。",
+      "en": "Suggestion buttons enter from the center outward and return the chosen suggestion object."
+    },
+    "use": {
+      "zh-CN": "区别于推荐卡片和可编辑chips，本项为中心对称入场的短提示按钮组。",
+      "zh-TW": "區別於推薦卡片和可編輯chips，本項為中心對稱進場的短提示按鈕組。",
+      "en": "Unlike recommendation cards or editable chips, these short prompts have center-symmetric entry."
+    },
+    "parameters": {
+      "label": "Continue with",
+      "suggestions": [
+        {
+          "id": "summarize",
+          "label": "Summarize"
+        },
+        {
+          "id": "compare",
+          "label": "Compare"
+        },
+        {
+          "id": "explain",
+          "label": "Explain"
+        }
+      ]
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/ai-suggestions/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/ai-suggestions/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 109,
+    "cycle": 8,
+    "ref": "smoothui--ai-suggestions",
+    "codeUrl": "/motion-prompt/code/smoothui--ai-suggestions.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--ai-suggestions.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextAiSuggestionsDemo(){const [choice,setChoice]=useState('none'),[epoch,setEpoch]=useState(0);return <NextShell slug=\"ai-suggestions\" result={'Suggestion: '+choice}><AISuggestions key={epoch} {...{\"label\":\"Continue with\",\"suggestions\":[{\"id\":\"summarize\",\"label\":\"Summarize\"},{\"id\":\"compare\",\"label\":\"Compare\"},{\"id\":\"explain\",\"label\":\"Explain\"}]}} onSelect={item=>setChoice(item.id)}/><button className=\"demo-button\" onClick={()=>setEpoch(n=>n+1)}>Replay suggestions</button></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "ai-suggestions",
+      "AISuggestions",
+      "react"
+    ],
+    "category": "selection",
+    "summary": {
+      "zh-CN": "建议按钮从中央向两侧错峰入场，选中后回调当前建议对象。",
+      "zh-TW": "建議按鈕從中央向兩側錯峰進場，選中後回呼目前建議物件。",
+      "en": "Suggestion buttons enter from the center outward and return the chosen suggestion object."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：中心向外错峰的平权建议片",
+      "zh-TW": "請在我的專案加入這個互動：中心向外錯峰的平權建議片",
+      "en": "Add this interaction to my project: Center-out Equal-weight Suggestions"
+    },
+    "spec": {
+      "zh-CN": [
+        "建议按钮从中央向两侧错峰入场，选中后回调当前建议对象。",
+        "演示参数：{\"label\":\"Continue with\",\"suggestions\":[{\"id\":\"summarize\",\"label\":\"Summarize\"},{\"id\":\"compare\",\"label\":\"Compare\"},{\"id\":\"explain\",\"label\":\"Explain\"}]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "建議按鈕從中央向兩側錯峰進場，選中後回呼目前建議物件。",
+        "示範參數：{\"label\":\"Continue with\",\"suggestions\":[{\"id\":\"summarize\",\"label\":\"Summarize\"},{\"id\":\"compare\",\"label\":\"Compare\"},{\"id\":\"explain\",\"label\":\"Explain\"}]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Suggestion buttons enter from the center outward and return the chosen suggestion object.",
+        "Demo parameters: {\"label\":\"Continue with\",\"suggestions\":[{\"id\":\"summarize\",\"label\":\"Summarize\"},{\"id\":\"compare\",\"label\":\"Compare\"},{\"id\":\"explain\",\"label\":\"Explain\"}]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "file-tree",
+    "id": "S035",
+    "export": "NextFileTreeDemo",
+    "component": "FileTree",
+    "path": "packages/smoothui/components/file-tree/index.tsx",
+    "taxonomy": {
+      "path": [
+        "navigation",
+        "menus"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "字母跳转与独立选择的文件树",
+      "zh-TW": "字母跳轉與獨立選取的檔案樹",
+      "en": "Typeahead and Selection File Tree"
+    },
+    "meaning": {
+      "zh-CN": "箭头键展开、收拢或移动焦点，字母跳转匹配文件；选择与焦点独立。",
+      "zh-TW": "方向鍵展開、收合或移動焦點，字母跳轉符合檔案；選取與焦點獨立。",
+      "en": "Arrow keys navigate and expand folders; typeahead and selection remain independent of focus."
+    },
+    "use": {
+      "zh-CN": "区别于M009折叠树，本项含可见节点索引、父节点回退和字母循环定位。",
+      "zh-TW": "區別於M009摺疊樹，本項含可見節點索引、父節點返回和字母循環定位。",
+      "en": "Unlike M009 disclosure folders, this adds visible-node navigation, parent fallback and cycling typeahead."
+    },
+    "parameters": {
+      "showLines": true,
+      "items": [
+        {
+          "id": "src",
+          "name": "Source",
+          "type": "folder",
+          "children": [
+            {
+              "id": "app",
+              "name": "App.tsx",
+              "type": "file"
+            },
+            {
+              "id": "style",
+              "name": "Styles.css",
+              "type": "file"
+            }
+          ]
+        },
+        {
+          "id": "license",
+          "name": "License.txt",
+          "type": "file"
+        }
+      ]
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/file-tree/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/file-tree/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 110,
+    "cycle": 8,
+    "ref": "smoothui--file-tree",
+    "codeUrl": "/motion-prompt/code/smoothui--file-tree.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--file-tree.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextFileTreeDemo(){const [selected,setSelected]=useState('');return <NextShell slug=\"file-tree\" result={'File: '+(selected||'none')}><FileTree {...{\"initialExpandedItems\":[\"project\"],\"initialSelectedId\":\"readme\",\"indicator\":true}} selected={selected} onSelectedChange={setSelected}/></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "file-tree",
+      "FileTree",
+      "react"
+    ],
+    "category": "menus",
+    "summary": {
+      "zh-CN": "箭头键展开、收拢或移动焦点，字母跳转匹配文件；选择与焦点独立。",
+      "zh-TW": "方向鍵展開、收合或移動焦點，字母跳轉符合檔案；選取與焦點獨立。",
+      "en": "Arrow keys navigate and expand folders; typeahead and selection remain independent of focus."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：字母跳转与独立选择的文件树",
+      "zh-TW": "請在我的專案加入這個互動：字母跳轉與獨立選取的檔案樹",
+      "en": "Add this interaction to my project: Typeahead and Selection File Tree"
+    },
+    "spec": {
+      "zh-CN": [
+        "箭头键展开、收拢或移动焦点，字母跳转匹配文件；选择与焦点独立。",
+        "演示参数：{\"showLines\":true,\"items\":[{\"id\":\"src\",\"name\":\"Source\",\"type\":\"folder\",\"children\":[{\"id\":\"app\",\"name\":\"App.tsx\",\"type\":\"file\"},{\"id\":\"style\",\"name\":\"Styles.css\",\"type\":\"file\"}]},{\"id\":\"license\",\"name\":\"License.txt\",\"type\":\"file\"}]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "方向鍵展開、收合或移動焦點，字母跳轉符合檔案；選取與焦點獨立。",
+        "示範參數：{\"showLines\":true,\"items\":[{\"id\":\"src\",\"name\":\"Source\",\"type\":\"folder\",\"children\":[{\"id\":\"app\",\"name\":\"App.tsx\",\"type\":\"file\"},{\"id\":\"style\",\"name\":\"Styles.css\",\"type\":\"file\"}]},{\"id\":\"license\",\"name\":\"License.txt\",\"type\":\"file\"}]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Arrow keys navigate and expand folders; typeahead and selection remain independent of focus.",
+        "Demo parameters: {\"showLines\":true,\"items\":[{\"id\":\"src\",\"name\":\"Source\",\"type\":\"folder\",\"children\":[{\"id\":\"app\",\"name\":\"App.tsx\",\"type\":\"file\"},{\"id\":\"style\",\"name\":\"Styles.css\",\"type\":\"file\"}]},{\"id\":\"license\",\"name\":\"License.txt\",\"type\":\"file\"}]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "exposure-slider",
+    "id": "S036",
+    "export": "NextExposureSliderDemo",
+    "component": "ExposureSlider",
+    "path": "packages/smoothui/components/exposure-slider/index.tsx",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "selection"
+      ],
+      "techniques": [],
+      "triggers": [
+        "pointer",
+        "click"
+      ]
+    },
+    "triggers": [
+      "pointer",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "双向曝光刻度尺与正负圆弧",
+      "zh-TW": "雙向曝光刻度尺與正負圓弧",
+      "en": "Exposure Ruler with Signed Arcs"
+    },
+    "meaning": {
+      "zh-CN": "拖动刻度尺吸附整数，中心刻度高亮，正负值分别绘制两侧圆弧。",
+      "zh-TW": "拖動刻度尺吸附整數，中央刻度高亮，正負值分別繪製兩側圓弧。",
+      "en": "Drag a snapping notch ruler; signed values paint separate positive and negative arcs."
+    },
+    "use": {
+      "zh-CN": "区别于D011文字拖改与普通slider，本项移动刻度并以相反方向圆弧编码正负。",
+      "zh-TW": "區別於D011文字拖改與普通slider，本項移動刻度並以相反方向圓弧編碼正負。",
+      "en": "Unlike D011 scrubbing, moving notches and opposing arcs encode signed exposure."
+    },
+    "parameters": {
+      "min": -10,
+      "max": 10,
+      "step": 1,
+      "defaultValue": 0,
+      "showIndicator": true
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/exposure-slider/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/exposure-slider/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 111,
+    "cycle": 8,
+    "ref": "smoothui--exposure-slider",
+    "codeUrl": "/motion-prompt/code/smoothui--exposure-slider.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--exposure-slider.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextExposureSliderDemo(){const [value,setValue]=useState(0),[seed,setSeed]=useState(0),[epoch,setEpoch]=useState(0);return <NextShell slug=\"exposure-slider\" result={'Exposure: '+value}><ExposureSlider key={epoch} {...{\"min\":-10,\"max\":10,\"step\":1,\"defaultValue\":0,\"showIndicator\":true}} defaultValue={seed} onChange={setValue}/><div className=\"smooth-controls\"><button className=\"demo-button\" onClick={()=>{setSeed(Math.max(-10,value-1));setValue(Math.max(-10,value-1));setEpoch(n=>n+1)}}>Exposure minus</button><button className=\"demo-button\" onClick={()=>{setSeed(Math.min(10,value+1));setValue(Math.min(10,value+1));setEpoch(n=>n+1)}}>Exposure plus</button></div></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "exposure-slider",
+      "ExposureSlider",
+      "react"
+    ],
+    "category": "selection",
+    "summary": {
+      "zh-CN": "拖动刻度尺吸附整数，中心刻度高亮，正负值分别绘制两侧圆弧。",
+      "zh-TW": "拖動刻度尺吸附整數，中央刻度高亮，正負值分別繪製兩側圓弧。",
+      "en": "Drag a snapping notch ruler; signed values paint separate positive and negative arcs."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：双向曝光刻度尺与正负圆弧",
+      "zh-TW": "請在我的專案加入這個互動：雙向曝光刻度尺與正負圓弧",
+      "en": "Add this interaction to my project: Exposure Ruler with Signed Arcs"
+    },
+    "spec": {
+      "zh-CN": [
+        "拖动刻度尺吸附整数，中心刻度高亮，正负值分别绘制两侧圆弧。",
+        "演示参数：{\"min\":-10,\"max\":10,\"step\":1,\"defaultValue\":0,\"showIndicator\":true}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "拖動刻度尺吸附整數，中央刻度高亮，正負值分別繪製兩側圓弧。",
+        "示範參數：{\"min\":-10,\"max\":10,\"step\":1,\"defaultValue\":0,\"showIndicator\":true}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Drag a snapping notch ruler; signed values paint separate positive and negative arcs.",
+        "Demo parameters: {\"min\":-10,\"max\":10,\"step\":1,\"defaultValue\":0,\"showIndicator\":true}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "card-swipe-deck",
+    "id": "S037",
+    "export": "NextCardSwipeDeckDemo",
+    "component": "CardSwipeDeck",
+    "path": "packages/smoothui/components/card-swipe-deck/index.tsx",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "selection"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "方向印章与移除决策卡堆",
+      "zh-TW": "方向印章與移除決策卡堆",
+      "en": "Stamped Decision-removal Deck"
+    },
+    "meaning": {
+      "zh-CN": "拖动顶部卡片出现方向印章，越过阈值后抛出并移除；左右键也能决策。",
+      "zh-TW": "拖動頂部卡片出現方向印章，越過門檻後拋出並移除；左右鍵也能決策。",
+      "en": "Dragging reveals directional stamps; crossing the threshold throws and removes the card; arrows also decide."
+    },
+    "use": {
+      "zh-CN": "区别于循环照片栈，本项有方向决策、速度阈值及空栈终态。",
+      "zh-TW": "區別於循環照片堆疊，本項有方向決策、速度門檻及空堆疊終態。",
+      "en": "Unlike cycling photos, decisions remove items and end in an empty deck."
+    },
+    "parameters": {
+      "threshold": 70,
+      "stackOffset": 8,
+      "stackSize": 3,
+      "labels": {
+        "left": "Skip",
+        "right": "Keep"
+      }
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/card-swipe-deck/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/card-swipe-deck/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 112,
+    "cycle": 8,
+    "ref": "smoothui--card-swipe-deck",
+    "codeUrl": "/motion-prompt/code/smoothui--card-swipe-deck.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--card-swipe-deck.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextCardSwipeDeckDemo(){const [result,setResult]=useState('ready'),[epoch,setEpoch]=useState(0);return <NextShell slug=\"card-swipe-deck\" result={result}><CardSwipeDeck key={epoch} {...{\"threshold\":70,\"stackOffset\":8,\"stackSize\":3,\"labels\":{\"left\":\"Skip\",\"right\":\"Keep\"}}} className=\"next-swipe\" items={['Brief','Draft','Release'].map(id=>({id,content:<article><h3>{id}</h3><p>Keep or skip this local idea.</p></article>}))} onSwipe={(id,direction)=>setResult(id+': '+direction)}/><button className=\"demo-button\" onClick={()=>{setEpoch(n=>n+1);setResult('ready')}}>Reset deck</button></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "card-swipe-deck",
+      "CardSwipeDeck",
+      "react"
+    ],
+    "category": "selection",
+    "summary": {
+      "zh-CN": "拖动顶部卡片出现方向印章，越过阈值后抛出并移除；左右键也能决策。",
+      "zh-TW": "拖動頂部卡片出現方向印章，越過門檻後拋出並移除；左右鍵也能決策。",
+      "en": "Dragging reveals directional stamps; crossing the threshold throws and removes the card; arrows also decide."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：方向印章与移除决策卡堆",
+      "zh-TW": "請在我的專案加入這個互動：方向印章與移除決策卡堆",
+      "en": "Add this interaction to my project: Stamped Decision-removal Deck"
+    },
+    "spec": {
+      "zh-CN": [
+        "拖动顶部卡片出现方向印章，越过阈值后抛出并移除；左右键也能决策。",
+        "演示参数：{\"threshold\":70,\"stackOffset\":8,\"stackSize\":3,\"labels\":{\"left\":\"Skip\",\"right\":\"Keep\"}}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "拖動頂部卡片出現方向印章，越過門檻後拋出並移除；左右鍵也能決策。",
+        "示範參數：{\"threshold\":70,\"stackOffset\":8,\"stackSize\":3,\"labels\":{\"left\":\"Skip\",\"right\":\"Keep\"}}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Dragging reveals directional stamps; crossing the threshold throws and removes the card; arrows also decide.",
+        "Demo parameters: {\"threshold\":70,\"stackOffset\":8,\"stackSize\":3,\"labels\":{\"left\":\"Skip\",\"right\":\"Keep\"}}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "app-download-stack",
+    "id": "S038",
+    "export": "NextAppDownloadStackDemo",
+    "component": "AppDownloadStack",
+    "path": "packages/smoothui/components/app-download-stack/index.tsx",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "submission"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "应用图标堆叠到批量选择收据",
+      "zh-TW": "應用圖示堆疊到批次選取收據",
+      "en": "App-stack Batch Selection Receipt"
+    },
+    "meaning": {
+      "zh-CN": "悬浮图标堆展开为勾选网格，再聚拢演示处理状态与完成收据。",
+      "zh-TW": "懸浮圖示堆疊展開為勾選網格，再聚攏示範處理狀態與完成收據。",
+      "en": "Floating app marks expand into a selection grid, then gather into a simulated processing receipt."
+    },
+    "use": {
+      "zh-CN": "本地演示，不下载或安装软件；区别于单保存按钮的多对象选择与共享布局。",
+      "zh-TW": "本機示範，不下載或安裝軟體；區別於單一儲存按鈕的多物件選取與共享版面。",
+      "en": "Local simulation installs nothing; multiple selections and shared icon layout differ from a save button."
+    },
+    "parameters": {
+      "title": "Local starter tools"
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/app-download-stack/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/app-download-stack/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 113,
+    "cycle": 8,
+    "ref": "smoothui--app-download-stack",
+    "codeUrl": "/motion-prompt/code/smoothui--app-download-stack.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--app-download-stack.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextAppDownloadStackDemo(){const [result,setResult]=useState('none');return <NextShell slug=\"app-download-stack\" result={'Simulated selection: '+result+' · installs nothing'}><AppDownloadStack {...{\"title\":\"Local starter tools\"}} className=\"next-apps\" apps={nextArts.map((icon,i)=>({id:i+1,name:['Notes','Canvas','Timer'][i],icon}))} onDownload={ids=>setResult(ids.join(','))}/></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "app-download-stack",
+      "AppDownloadStack",
+      "react"
+    ],
+    "category": "submission",
+    "summary": {
+      "zh-CN": "悬浮图标堆展开为勾选网格，再聚拢演示处理状态与完成收据。",
+      "zh-TW": "懸浮圖示堆疊展開為勾選網格，再聚攏示範處理狀態與完成收據。",
+      "en": "Floating app marks expand into a selection grid, then gather into a simulated processing receipt."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：应用图标堆叠到批量选择收据",
+      "zh-TW": "請在我的專案加入這個互動：應用圖示堆疊到批次選取收據",
+      "en": "Add this interaction to my project: App-stack Batch Selection Receipt"
+    },
+    "spec": {
+      "zh-CN": [
+        "悬浮图标堆展开为勾选网格，再聚拢演示处理状态与完成收据。",
+        "演示参数：{\"title\":\"Local starter tools\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "懸浮圖示堆疊展開為勾選網格，再聚攏示範處理狀態與完成收據。",
+        "示範參數：{\"title\":\"Local starter tools\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Floating app marks expand into a selection grid, then gather into a simulated processing receipt.",
+        "Demo parameters: {\"title\":\"Local starter tools\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "interactive-image-selector",
+    "id": "S039",
+    "export": "NextInteractiveImageSelectorDemo",
+    "component": "InteractiveImageSelector",
+    "path": "packages/smoothui/components/interactive-image-selector/index.tsx",
+    "taxonomy": {
+      "path": [
+        "media",
+        "images"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "图片批选共享删除与复原",
+      "zh-TW": "圖片批選分享刪除與還原",
+      "en": "Gallery Batch Selection and Restore"
+    },
+    "meaning": {
+      "zh-CN": "切换批选后选择图片，分享回调或本地删除；复原恢复原始图库。",
+      "zh-TW": "切換批選後選取圖片，分享回呼或本機刪除；還原恢復原始圖庫。",
+      "en": "Enter selection mode, share the chosen IDs or remove them locally, then restore the original gallery."
+    },
+    "use": {
+      "zh-CN": "区别于单照片导航，具有可撤回批量删除及选择计数；分享仅回调，无外部服务。",
+      "zh-TW": "區別於單一照片導覽，具有可還原批次刪除及選取計數；分享僅回呼。",
+      "en": "Unlike single-photo navigation, this exposes reversible batch deletion; sharing is a local callback."
+    },
+    "parameters": {
+      "selectable": false
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/interactive-image-selector/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/interactive-image-selector/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 114,
+    "cycle": 8,
+    "ref": "smoothui--interactive-image-selector",
+    "codeUrl": "/motion-prompt/code/smoothui--interactive-image-selector.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--interactive-image-selector.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextInteractiveImageSelectorDemo(){const [result,setResult]=useState('none');return <NextShell slug=\"interactive-image-selector\" result={'Gallery action: '+result}><InteractiveImageSelector {...{\"selectable\":false}} className=\"next-gallery\" images={nextArts.map((src,i)=>({id:i+1,src}))} onDelete={ids=>setResult('deleted '+ids.join(','))} onShare={ids=>setResult('shared '+ids.join(','))}/></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "interactive-image-selector",
+      "InteractiveImageSelector",
+      "react"
+    ],
+    "category": "images",
+    "summary": {
+      "zh-CN": "切换批选后选择图片，分享回调或本地删除；复原恢复原始图库。",
+      "zh-TW": "切換批選後選取圖片，分享回呼或本機刪除；還原恢復原始圖庫。",
+      "en": "Enter selection mode, share the chosen IDs or remove them locally, then restore the original gallery."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：图片批选共享删除与复原",
+      "zh-TW": "請在我的專案加入這個互動：圖片批選分享刪除與還原",
+      "en": "Add this interaction to my project: Gallery Batch Selection and Restore"
+    },
+    "spec": {
+      "zh-CN": [
+        "切换批选后选择图片，分享回调或本地删除；复原恢复原始图库。",
+        "演示参数：{\"selectable\":false}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "切換批選後選取圖片，分享回呼或本機刪除；還原恢復原始圖庫。",
+        "示範參數：{\"selectable\":false}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Enter selection mode, share the chosen IDs or remove them locally, then restore the original gallery.",
+        "Demo parameters: {\"selectable\":false}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "code-block",
+    "id": "S040",
+    "export": "NextCodeBlockDemo",
+    "component": "CodeBlock",
+    "path": "packages/smoothui/components/code-block/index.tsx",
+    "taxonomy": {
+      "path": [
+        "text",
+        "reading"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "本地词法着色与逐字源码窗",
+      "zh-TW": "本機詞法著色與逐字原始碼窗",
+      "en": "Local-tokenized Typing Code Window"
+    },
+    "meaning": {
+      "zh-CN": "本地解析源码词法与行号，支持高亮指定行和逐字揭示，保留可选择文本。",
+      "zh-TW": "本機解析原始碼詞法與行號，支援標示指定列和逐字揭示，保留可選取文字。",
+      "en": "Local lexical tokens, line numbers, marked lines and typing reveal retain selectable source text."
+    },
+    "use": {
+      "zh-CN": "区别于artifact双页工作区，本项负责源码排版与词法；沙箱内使用手选文本回退。",
+      "zh-TW": "區別於artifact雙頁工作區，本項負責原始碼排版與詞法；沙箱使用手選文字回退。",
+      "en": "Unlike the artifact workspace, this focuses on lexical code presentation; sandbox text remains manually selectable."
+    },
+    "parameters": {
+      "code": "const total = 2 + 3;\nconsole.log(total);",
+      "filename": "sample.ts",
+      "language": "ts",
+      "showLineNumbers": true,
+      "highlightLines": [
+        1
+      ],
+      "maxHeight": 110,
+      "typingSpeed": 120,
+      "copyable": false
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/code-block/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/code-block/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 115,
+    "cycle": 8,
+    "ref": "smoothui--code-block",
+    "codeUrl": "/motion-prompt/code/smoothui--code-block.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--code-block.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextCodeBlockDemo(){const [epoch,setEpoch]=useState(0);return <NextShell slug=\"code-block\"><CodeBlock key={epoch} {...{\"code\":\"const total = 2 + 3;\\nconsole.log(total);\",\"filename\":\"sample.ts\",\"language\":\"ts\",\"showLineNumbers\":true,\"highlightLines\":[1],\"maxHeight\":110,\"typingSpeed\":120,\"copyable\":false}} typing/><button className=\"demo-button\" onClick={()=>setEpoch(n=>n+1)}>Replay code</button></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "code-block",
+      "CodeBlock",
+      "react"
+    ],
+    "category": "reading",
+    "summary": {
+      "zh-CN": "本地解析源码词法与行号，支持高亮指定行和逐字揭示，保留可选择文本。",
+      "zh-TW": "本機解析原始碼詞法與行號，支援標示指定列和逐字揭示，保留可選取文字。",
+      "en": "Local lexical tokens, line numbers, marked lines and typing reveal retain selectable source text."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：本地词法着色与逐字源码窗",
+      "zh-TW": "請在我的專案加入這個互動：本機詞法著色與逐字原始碼窗",
+      "en": "Add this interaction to my project: Local-tokenized Typing Code Window"
+    },
+    "spec": {
+      "zh-CN": [
+        "本地解析源码词法与行号，支持高亮指定行和逐字揭示，保留可选择文本。",
+        "演示参数：{\"code\":\"const total = 2 + 3;\\nconsole.log(total);\",\"filename\":\"sample.ts\",\"language\":\"ts\",\"showLineNumbers\":true,\"highlightLines\":[1],\"maxHeight\":110,\"typingSpeed\":120,\"copyable\":false}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "本機解析原始碼詞法與行號，支援標示指定列和逐字揭示，保留可選取文字。",
+        "示範參數：{\"code\":\"const total = 2 + 3;\\nconsole.log(total);\",\"filename\":\"sample.ts\",\"language\":\"ts\",\"showLineNumbers\":true,\"highlightLines\":[1],\"maxHeight\":110,\"typingSpeed\":120,\"copyable\":false}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Local lexical tokens, line numbers, marked lines and typing reveal retain selectable source text.",
+        "Demo parameters: {\"code\":\"const total = 2 + 3;\\nconsole.log(total);\",\"filename\":\"sample.ts\",\"language\":\"ts\",\"showLineNumbers\":true,\"highlightLines\":[1],\"maxHeight\":110,\"typingSpeed\":120,\"copyable\":false}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "holographic-foil",
+    "id": "S041",
+    "export": "NextHolographicFoilDemo",
+    "component": "HolographicFoil",
+    "path": "packages/smoothui/components/holographic-foil/index.tsx",
+    "taxonomy": {
+      "path": [
+        "media",
+        "images"
+      ],
+      "techniques": [],
+      "triggers": [
+        "pointer",
+        "click"
+      ]
+    },
+    "triggers": [
+      "pointer",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "随指针折射的多层全息箔",
+      "zh-TW": "隨指標折射的多層全息箔",
+      "en": "Pointer-refracted Holographic Foil"
+    },
+    "meaning": {
+      "zh-CN": "指针移动联动箔纹色相、光斑与轻微透视，静态模式保留材质叠层。",
+      "zh-TW": "指標移動連動箔紋色相、光斑與輕微透視，靜態模式保留材質疊層。",
+      "en": "Pointer motion couples foil hue, glare and subtle perspective; static mode preserves the printed layers."
+    },
+    "use": {
+      "zh-CN": "区别于金属按钮和浮雕，本项以多层混合材质与指针色偏呈现印刷箔，不请求传感器。",
+      "zh-TW": "區別於金屬按鈕和浮雕，本項以多層混合材質與指標色偏呈現印刷箔，不要求感測器。",
+      "en": "Unlike metal buttons or relief lighting, layered foil shifts hue; device orientation stays disabled."
+    },
+    "parameters": {
+      "pattern": "prism",
+      "intensity": 0.75,
+      "glare": 0.6,
+      "tilt": true,
+      "useDeviceOrientation": false
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/holographic-foil/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/holographic-foil/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 116,
+    "cycle": 8,
+    "ref": "smoothui--holographic-foil",
+    "codeUrl": "/motion-prompt/code/smoothui--holographic-foil.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--holographic-foil.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextHolographicFoilDemo(){const [pattern,setPattern]=useState<any>('prism');return <NextShell slug=\"holographic-foil\" result={'Material: '+pattern}><HolographicFoil {...{\"pattern\":\"prism\",\"intensity\":0.75,\"glare\":0.6,\"tilt\":true,\"useDeviceOrientation\":false}} pattern={pattern} className=\"next-foil\"><div className=\"next-foil-label\"><strong>STUDIO 001</strong><span>Printed foil study</span></div></HolographicFoil><button className=\"demo-button\" onClick={()=>setPattern(p=>p==='prism'?'gold':'prism')}>Change material</button></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "holographic-foil",
+      "HolographicFoil",
+      "react"
+    ],
+    "category": "images",
+    "summary": {
+      "zh-CN": "指针移动联动箔纹色相、光斑与轻微透视，静态模式保留材质叠层。",
+      "zh-TW": "指標移動連動箔紋色相、光斑與輕微透視，靜態模式保留材質疊層。",
+      "en": "Pointer motion couples foil hue, glare and subtle perspective; static mode preserves the printed layers."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：随指针折射的多层全息箔",
+      "zh-TW": "請在我的專案加入這個互動：隨指標折射的多層全息箔",
+      "en": "Add this interaction to my project: Pointer-refracted Holographic Foil"
+    },
+    "spec": {
+      "zh-CN": [
+        "指针移动联动箔纹色相、光斑与轻微透视，静态模式保留材质叠层。",
+        "演示参数：{\"pattern\":\"prism\",\"intensity\":0.75,\"glare\":0.6,\"tilt\":true,\"useDeviceOrientation\":false}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "指標移動連動箔紋色相、光斑與輕微透視，靜態模式保留材質疊層。",
+        "示範參數：{\"pattern\":\"prism\",\"intensity\":0.75,\"glare\":0.6,\"tilt\":true,\"useDeviceOrientation\":false}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Pointer motion couples foil hue, glare and subtle perspective; static mode preserves the printed layers.",
+        "Demo parameters: {\"pattern\":\"prism\",\"intensity\":0.75,\"glare\":0.6,\"tilt\":true,\"useDeviceOrientation\":false}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "dither-image",
+    "id": "S042",
+    "export": "NextDitherImageDemo",
+    "component": "DitherImage",
+    "path": "packages/smoothui/components/dither-image/index.tsx",
+    "taxonomy": {
+      "path": [
+        "media",
+        "images"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "真实图像误差扩散与有序抖动",
+      "zh-TW": "真實影像誤差擴散與有序抖動",
+      "en": "Image Error-diffusion Dithering"
+    },
+    "meaning": {
+      "zh-CN": "将真实本地图片量化为多色阶网点，可切换有序与误差扩散核。",
+      "zh-TW": "將真實本機圖片量化為多色階網點，可切換有序與誤差擴散核心。",
+      "en": "Quantize a local image into tone ramps with ordered or error-diffusion kernels."
+    },
+    "use": {
+      "zh-CN": "区别于S006图表和S024字符画，本项量化图像像素，Canvas不可用时显示原图。",
+      "zh-TW": "區別於S006圖表和S024字元畫，本項量化影像像素，Canvas不可用時顯示原圖。",
+      "en": "Unlike S006 charts or S024 text art, this quantizes image pixels and falls back to the source image."
+    },
+    "parameters": {
+      "alt": "Local gradient artwork",
+      "width": 240,
+      "height": 100,
+      "levels": 3,
+      "pixelSize": 3,
+      "progressive": false,
+      "palette": [
+        "#171717",
+        "#9b6b4c",
+        "#faf9f6"
+      ]
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/dither-image/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/dither-image/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 117,
+    "cycle": 8,
+    "ref": "smoothui--dither-image",
+    "codeUrl": "/motion-prompt/code/smoothui--dither-image.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--dither-image.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextDitherImageDemo(){const [algorithm,setAlgorithm]=useState<any>('bayer');return <NextShell slug=\"dither-image\" result={'Kernel: '+algorithm}><DitherImage {...{\"alt\":\"Local gradient artwork\",\"width\":240,\"height\":100,\"levels\":3,\"pixelSize\":3,\"progressive\":false,\"palette\":[\"#171717\",\"#9b6b4c\",\"#faf9f6\"]}} src={nextArts[0]} algorithm={algorithm}/><button className=\"demo-button\" onClick={()=>setAlgorithm(a=>a==='bayer'?'floyd-steinberg':'bayer')}>Change dither kernel</button></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "dither-image",
+      "DitherImage",
+      "react"
+    ],
+    "category": "images",
+    "summary": {
+      "zh-CN": "将真实本地图片量化为多色阶网点，可切换有序与误差扩散核。",
+      "zh-TW": "將真實本機圖片量化為多色階網點，可切換有序與誤差擴散核心。",
+      "en": "Quantize a local image into tone ramps with ordered or error-diffusion kernels."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：真实图像误差扩散与有序抖动",
+      "zh-TW": "請在我的專案加入這個互動：真實影像誤差擴散與有序抖動",
+      "en": "Add this interaction to my project: Image Error-diffusion Dithering"
+    },
+    "spec": {
+      "zh-CN": [
+        "将真实本地图片量化为多色阶网点，可切换有序与误差扩散核。",
+        "演示参数：{\"alt\":\"Local gradient artwork\",\"width\":240,\"height\":100,\"levels\":3,\"pixelSize\":3,\"progressive\":false,\"palette\":[\"#171717\",\"#9b6b4c\",\"#faf9f6\"]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "將真實本機圖片量化為多色階網點，可切換有序與誤差擴散核心。",
+        "示範參數：{\"alt\":\"Local gradient artwork\",\"width\":240,\"height\":100,\"levels\":3,\"pixelSize\":3,\"progressive\":false,\"palette\":[\"#171717\",\"#9b6b4c\",\"#faf9f6\"]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Quantize a local image into tone ramps with ordered or error-diffusion kernels.",
+        "Demo parameters: {\"alt\":\"Local gradient artwork\",\"width\":240,\"height\":100,\"levels\":3,\"pixelSize\":3,\"progressive\":false,\"palette\":[\"#171717\",\"#9b6b4c\",\"#faf9f6\"]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "magnetic-field",
+    "id": "S043",
+    "export": "NextMagneticFieldDemo",
+    "component": "MagneticField",
+    "path": "packages/smoothui/components/magnetic-field/index.tsx",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "cursors"
+      ],
+      "techniques": [],
+      "triggers": [
+        "pointer",
+        "click"
+      ]
+    },
+    "triggers": [
+      "pointer",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "多对象吸引排斥与轨道力场",
+      "zh-TW": "多物件吸引排斥與軌道力場",
+      "en": "Multi-object Magnetic Force Field"
+    },
+    "meaning": {
+      "zh-CN": "同一指针力场驱动多个对象，各对象按距离计算衰减、吸引、排斥或切向轨道。",
+      "zh-TW": "同一指標力場驅動多個物件，各物件依距離計算衰減、吸引、排斥或切向軌道。",
+      "en": "A shared pointer field drives independent distance falloff with attraction, repulsion or tangential orbit."
+    },
+    "use": {
+      "zh-CN": "区别于V001单按钮磁吸与N010鸟群，相互独立对象受同一指针力场，无邻居对齐。",
+      "zh-TW": "區別於V001單按鈕磁吸與N010鳥群，各物件受同一指標力場，無鄰居對齊。",
+      "en": "Unlike a magnetic button or boids, independent objects share pointer forces without neighbor alignment."
+    },
+    "parameters": {
+      "radius": 180,
+      "strength": 0.8,
+      "rotate": true
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/magnetic-field/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/magnetic-field/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 118,
+    "cycle": 8,
+    "ref": "smoothui--magnetic-field",
+    "codeUrl": "/motion-prompt/code/smoothui--magnetic-field.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--magnetic-field.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextMagneticFieldDemo(){const [mode,setMode]=useState<any>('attract'),[clicks,setClicks]=useState(0);const {playing}=usePreviewMotion();return <NextShell slug=\"magnetic-field\" result={'Field: '+mode+' · clicks '+clicks}><MagneticField {...{\"radius\":180,\"strength\":0.8,\"rotate\":true}} mode={mode} paused={!playing} className=\"next-field\">{['A','B','C'].map(label=><button data-magnetic key={label} onClick={()=>setClicks(n=>n+1)}>{label}</button>)}</MagneticField><button className=\"demo-button\" onClick={()=>setMode(m=>m==='attract'?'repel':m==='repel'?'orbit':'attract')}>Change field</button></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "magnetic-field",
+      "MagneticField",
+      "react"
+    ],
+    "category": "cursors",
+    "summary": {
+      "zh-CN": "同一指针力场驱动多个对象，各对象按距离计算衰减、吸引、排斥或切向轨道。",
+      "zh-TW": "同一指標力場驅動多個物件，各物件依距離計算衰減、吸引、排斥或切向軌道。",
+      "en": "A shared pointer field drives independent distance falloff with attraction, repulsion or tangential orbit."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：多对象吸引排斥与轨道力场",
+      "zh-TW": "請在我的專案加入這個互動：多物件吸引排斥與軌道力場",
+      "en": "Add this interaction to my project: Multi-object Magnetic Force Field"
+    },
+    "spec": {
+      "zh-CN": [
+        "同一指针力场驱动多个对象，各对象按距离计算衰减、吸引、排斥或切向轨道。",
+        "演示参数：{\"radius\":180,\"strength\":0.8,\"rotate\":true}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "同一指標力場驅動多個物件，各物件依距離計算衰減、吸引、排斥或切向軌道。",
+        "示範參數：{\"radius\":180,\"strength\":0.8,\"rotate\":true}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "A shared pointer field drives independent distance falloff with attraction, repulsion or tangential orbit.",
+        "Demo parameters: {\"radius\":180,\"strength\":0.8,\"rotate\":true}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "cursor-image-trail",
+    "id": "S044",
+    "export": "NextCursorImageTrailDemo",
+    "component": "CursorImageTrail",
+    "path": "packages/smoothui/components/cursor-image-trail/index.tsx",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "cursors"
+      ],
+      "techniques": [],
+      "triggers": [
+        "pointer",
+        "click"
+      ]
+    },
+    "triggers": [
+      "pointer",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "速度伸缩与定长对象池图片尾迹",
+      "zh-TW": "速度伸縮與定長物件池圖片尾跡",
+      "en": "Velocity-scaled Image Pool Trail"
+    },
+    "meaning": {
+      "zh-CN": "指针移动超过距离阈值才产生下一张图片，速度决定缩放与寿命，使用固定对象池。",
+      "zh-TW": "指標移動超過距離門檻才產生下一張圖片，速度決定縮放與壽命，使用固定物件池。",
+      "en": "A fixed pool spawns images after distance thresholds, with velocity affecting scale and lifetime."
+    },
+    "use": {
+      "zh-CN": "区别于持续发射粒子，尾迹由本地图像序列构成；触屏与减少动态显示静态缩略图。",
+      "zh-TW": "區別於持續發射粒子，尾跡由本機影像序列構成；觸控與減少動態顯示靜態縮圖。",
+      "en": "Unlike particle emitters, this cycles local image marks; touch and reduced motion retain still thumbnails."
+    },
+    "parameters": {
+      "distance": 18,
+      "imageSize": 44,
+      "lifetime": 900,
+      "poolSize": 6,
+      "rotate": 8
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/cursor-image-trail/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/cursor-image-trail/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 119,
+    "cycle": 8,
+    "ref": "smoothui--cursor-image-trail",
+    "codeUrl": "/motion-prompt/code/smoothui--cursor-image-trail.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--cursor-image-trail.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextCursorImageTrailDemo(){const {reduced}=usePreviewMotion(),fine=useFinePointer();return <NextShell slug=\"cursor-image-trail\"><CursorImageTrail {...{\"distance\":18,\"imageSize\":44,\"lifetime\":900,\"poolSize\":6,\"rotate\":8}} images={nextArts.map((src,i)=>({src,alt:'Trail image '+(i+1)}))} className=\"next-pointer-surface\"><p>Move pointer across this area</p>{(!fine||reduced)&&<div className=\"next-thumbnails\">{nextArts.map((src,i)=><img src={src} key={i} alt={'Still trail image '+(i+1)}/>)}</div>}</CursorImageTrail></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "cursor-image-trail",
+      "CursorImageTrail",
+      "react"
+    ],
+    "category": "cursors",
+    "summary": {
+      "zh-CN": "指针移动超过距离阈值才产生下一张图片，速度决定缩放与寿命，使用固定对象池。",
+      "zh-TW": "指標移動超過距離門檻才產生下一張圖片，速度決定縮放與壽命，使用固定物件池。",
+      "en": "A fixed pool spawns images after distance thresholds, with velocity affecting scale and lifetime."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：速度伸缩与定长对象池图片尾迹",
+      "zh-TW": "請在我的專案加入這個互動：速度伸縮與定長物件池圖片尾跡",
+      "en": "Add this interaction to my project: Velocity-scaled Image Pool Trail"
+    },
+    "spec": {
+      "zh-CN": [
+        "指针移动超过距离阈值才产生下一张图片，速度决定缩放与寿命，使用固定对象池。",
+        "演示参数：{\"distance\":18,\"imageSize\":44,\"lifetime\":900,\"poolSize\":6,\"rotate\":8}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "指標移動超過距離門檻才產生下一張圖片，速度決定縮放與壽命，使用固定物件池。",
+        "示範參數：{\"distance\":18,\"imageSize\":44,\"lifetime\":900,\"poolSize\":6,\"rotate\":8}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "A fixed pool spawns images after distance thresholds, with velocity affecting scale and lifetime.",
+        "Demo parameters: {\"distance\":18,\"imageSize\":44,\"lifetime\":900,\"poolSize\":6,\"rotate\":8}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "drawing-cursor",
+    "id": "S045",
+    "export": "NextDrawingCursorDemo",
+    "component": "DrawingCursor",
+    "path": "packages/smoothui/components/drawing-cursor/index.tsx",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "cursors"
+      ],
+      "techniques": [],
+      "triggers": [
+        "pointer",
+        "click"
+      ]
+    },
+    "triggers": [
+      "pointer",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "速度变宽与渐隐的曲线笔迹",
+      "zh-TW": "速度變寬與漸隱的曲線筆跡",
+      "en": "Velocity-tapered Fading Cursor Ink"
+    },
+    "meaning": {
+      "zh-CN": "合并指针采样为二次曲线，移动速度调节笔宽，笔迹按寿命消散并可清空。",
+      "zh-TW": "合併指標採樣為二次曲線，移動速度調節筆寬，筆跡依壽命消散並可清空。",
+      "en": "Coalesced pointer samples form quadratic ink strokes with speed-based taper, decay and clear control."
+    },
+    "use": {
+      "zh-CN": "区别于S019像素画笔，本项为临时曲线指针装饰；触屏和无Canvas保留静态笔迹示意。",
+      "zh-TW": "區別於S019像素畫筆，本項為暫時曲線指標裝飾；觸控和無Canvas保留靜態筆跡示意。",
+      "en": "Unlike S019 pixel editing, this is ephemeral vector-like cursor ink with a static fallback."
+    },
+    "parameters": {
+      "color": "#9b6b4c",
+      "lineWidth": 5,
+      "decay": 1500,
+      "clearOnLeave": false,
+      "smoothing": 0.65,
+      "taper": true
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/drawing-cursor/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/drawing-cursor/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 120,
+    "cycle": 8,
+    "ref": "smoothui--drawing-cursor",
+    "codeUrl": "/motion-prompt/code/smoothui--drawing-cursor.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--drawing-cursor.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextDrawingCursorDemo(){const api=useRef<any>(null),[cleared,setCleared]=useState(0);const {reduced,playing}=usePreviewMotion(),fine=useFinePointer(),canvas=useCanvasSupport();const fallback=reduced||!fine||!canvas;return <NextShell slug=\"drawing-cursor\" result={'Cleared: '+cleared}><DrawingCursor {...{\"color\":\"#9b6b4c\",\"lineWidth\":5,\"decay\":1500,\"clearOnLeave\":false,\"smoothing\":0.65,\"taper\":true}} ref={api} paused={!playing} className=\"next-pointer-surface\"><p>Move pointer to draw fading ink</p>{fallback&&<svg className=\"next-static-ink\" role=\"img\" aria-label=\"Static cursor ink\" viewBox=\"0 0 240 70\"><path d=\"M10 55 Q55 5 100 40 T230 20\" fill=\"none\" stroke=\"#9b6b4c\" strokeWidth=\"5\"/></svg>}</DrawingCursor><button className=\"demo-button\" onClick={()=>{api.current?.clear();setCleared(n=>n+1)}}>Clear cursor ink</button></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "drawing-cursor",
+      "DrawingCursor",
+      "react"
+    ],
+    "category": "cursors",
+    "summary": {
+      "zh-CN": "合并指针采样为二次曲线，移动速度调节笔宽，笔迹按寿命消散并可清空。",
+      "zh-TW": "合併指標採樣為二次曲線，移動速度調節筆寬，筆跡依壽命消散並可清空。",
+      "en": "Coalesced pointer samples form quadratic ink strokes with speed-based taper, decay and clear control."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：速度变宽与渐隐的曲线笔迹",
+      "zh-TW": "請在我的專案加入這個互動：速度變寬與漸隱的曲線筆跡",
+      "en": "Add this interaction to my project: Velocity-tapered Fading Cursor Ink"
+    },
+    "spec": {
+      "zh-CN": [
+        "合并指针采样为二次曲线，移动速度调节笔宽，笔迹按寿命消散并可清空。",
+        "演示参数：{\"color\":\"#9b6b4c\",\"lineWidth\":5,\"decay\":1500,\"clearOnLeave\":false,\"smoothing\":0.65,\"taper\":true}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "合併指標採樣為二次曲線，移動速度調節筆寬，筆跡依壽命消散並可清空。",
+        "示範參數：{\"color\":\"#9b6b4c\",\"lineWidth\":5,\"decay\":1500,\"clearOnLeave\":false,\"smoothing\":0.65,\"taper\":true}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Coalesced pointer samples form quadratic ink strokes with speed-based taper, decay and clear control.",
+        "Demo parameters: {\"color\":\"#9b6b4c\",\"lineWidth\":5,\"decay\":1500,\"clearOnLeave\":false,\"smoothing\":0.65,\"taper\":true}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "orbital-image-wheel",
+    "id": "S046",
+    "export": "NextOrbitalImageWheelDemo",
+    "component": "OrbitalImageWheel",
+    "path": "packages/smoothui/components/orbital-image-wheel/index.tsx",
+    "taxonomy": {
+      "path": [
+        "media",
+        "images"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "可吸附与惯性拖动的图片圆轨",
+      "zh-TW": "可吸附與慣性拖動的圖片圓軌",
+      "en": "Snapping Inertial Image Orbit"
+    },
+    "meaning": {
+      "zh-CN": "拖动圆轨带动所有图片旋转，松开后惯性衰减并吸附；箭头和点按同样选图。",
+      "zh-TW": "拖動圓軌帶動所有圖片旋轉，放開後慣性衰減並吸附；方向鍵與點按同樣選圖。",
+      "en": "Drag a circular photo orbit with momentum and snap; arrow keys and direct selection also rotate it."
+    },
+    "use": {
+      "zh-CN": "区别于平面carousel和phototab，图片沿圆周定位并以最靠近顶部的对象为当前项。",
+      "zh-TW": "區別於平面carousel和phototab，圖片沿圓周定位並以最靠近頂部的物件為目前項。",
+      "en": "Unlike planar carousels or phototab, circular geometry selects the mark nearest the top."
+    },
+    "parameters": {
+      "radius": 32,
+      "snap": true,
+      "autoRotate": false,
+      "faceOutward": false
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/orbital-image-wheel/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/orbital-image-wheel/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 121,
+    "cycle": 8,
+    "ref": "smoothui--orbital-image-wheel",
+    "codeUrl": "/motion-prompt/code/smoothui--orbital-image-wheel.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--orbital-image-wheel.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextOrbitalImageWheelDemo(){return <NextShell slug=\"orbital-image-wheel\"><OrbitalImageWheel {...{\"radius\":32,\"snap\":true,\"autoRotate\":false,\"faceOutward\":false}} items={nextArts.map((image,i)=>({id:''+i,image,label:'Orbit '+(i+1),alt:'Orbit art '+(i+1)}))}/></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "orbital-image-wheel",
+      "OrbitalImageWheel",
+      "react"
+    ],
+    "category": "images",
+    "summary": {
+      "zh-CN": "拖动圆轨带动所有图片旋转，松开后惯性衰减并吸附；箭头和点按同样选图。",
+      "zh-TW": "拖動圓軌帶動所有圖片旋轉，放開後慣性衰減並吸附；方向鍵與點按同樣選圖。",
+      "en": "Drag a circular photo orbit with momentum and snap; arrow keys and direct selection also rotate it."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：可吸附与惯性拖动的图片圆轨",
+      "zh-TW": "請在我的專案加入這個互動：可吸附與慣性拖動的圖片圓軌",
+      "en": "Add this interaction to my project: Snapping Inertial Image Orbit"
+    },
+    "spec": {
+      "zh-CN": [
+        "拖动圆轨带动所有图片旋转，松开后惯性衰减并吸附；箭头和点按同样选图。",
+        "演示参数：{\"radius\":32,\"snap\":true,\"autoRotate\":false,\"faceOutward\":false}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "拖動圓軌帶動所有圖片旋轉，放開後慣性衰減並吸附；方向鍵與點按同樣選圖。",
+        "示範參數：{\"radius\":32,\"snap\":true,\"autoRotate\":false,\"faceOutward\":false}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Drag a circular photo orbit with momentum and snap; arrow keys and direct selection also rotate it.",
+        "Demo parameters: {\"radius\":32,\"snap\":true,\"autoRotate\":false,\"faceOutward\":false}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "photo-stack",
+    "id": "S047",
+    "export": "NextPhotoStackDemo",
+    "component": "PhotoStack",
+    "path": "packages/smoothui/components/photo-stack/index.tsx",
+    "taxonomy": {
+      "path": [
+        "media",
+        "images"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "拖动后循环到底部的照片堆",
+      "zh-TW": "拖動後循環到底部的照片堆",
+      "en": "Drag-to-back Cycling Photo Stack"
+    },
+    "meaning": {
+      "zh-CN": "点按或拖动前景照片，将它送至堆底；后方照片按独立位移和缩放补位。",
+      "zh-TW": "點按或拖動前景照片，將它送至堆底；後方照片依獨立位移和縮放補位。",
+      "en": "Tap or drag the front photo to the back while offset and scaled rear photos move forward."
+    },
+    "use": {
+      "zh-CN": "区别于决策移除卡与景深归档，本项循环保留全部照片并有键盘下一张。",
+      "zh-TW": "區別於決策移除卡與景深歸檔，本項循環保留全部照片並有鍵盤下一張。",
+      "en": "Unlike removal decisions or archive depth, this cycles all photos without discarding them."
+    },
+    "parameters": {},
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/photo-stack/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/photo-stack/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 122,
+    "cycle": 8,
+    "ref": "smoothui--photo-stack",
+    "codeUrl": "/motion-prompt/code/smoothui--photo-stack.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--photo-stack.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextPhotoStackDemo(){const [order,setOrder]=useState('1,2,3');return <NextShell slug=\"photo-stack\" result={'Photo order: '+order}><PhotoStack className=\"next-photo-stack\" photos={nextArts.map((src,i)=>({id:''+(i+1),src,name:'Frame '+(i+1),alt:'Local frame '+(i+1)}))} onCycle={ids=>setOrder(ids.join(','))}/></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "photo-stack",
+      "PhotoStack",
+      "react"
+    ],
+    "category": "images",
+    "summary": {
+      "zh-CN": "点按或拖动前景照片，将它送至堆底；后方照片按独立位移和缩放补位。",
+      "zh-TW": "點按或拖動前景照片，將它送至堆底；後方照片依獨立位移和縮放補位。",
+      "en": "Tap or drag the front photo to the back while offset and scaled rear photos move forward."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：拖动后循环到底部的照片堆",
+      "zh-TW": "請在我的專案加入這個互動：拖動後循環到底部的照片堆",
+      "en": "Add this interaction to my project: Drag-to-back Cycling Photo Stack"
+    },
+    "spec": {
+      "zh-CN": [
+        "点按或拖动前景照片，将它送至堆底；后方照片按独立位移和缩放补位。",
+        "演示参数：{}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "點按或拖動前景照片，將它送至堆底；後方照片依獨立位移和縮放補位。",
+        "示範參數：{}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Tap or drag the front photo to the back while offset and scaled rear photos move forward.",
+        "Demo parameters: {}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "svg-clip-mask",
+    "id": "S048",
+    "export": "NextSvgClipMaskDemo",
+    "component": "SvgClipMask",
+    "path": "packages/smoothui/components/svg-clip-mask/index.tsx",
+    "taxonomy": {
+      "path": [
+        "media",
+        "transitions"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "匹配路径插值的图像裁切遮罩",
+      "zh-TW": "符合路徑插值的影像裁切遮罩",
+      "en": "Matching-path Image Clip Morph"
+    },
+    "meaning": {
+      "zh-CN": "使用objectBoundingBox SVG路径裁切图像，匹配命令结构时在形状间平滑插值。",
+      "zh-TW": "使用objectBoundingBox SVG路徑裁切影像，符合命令結構時在形狀間平滑插值。",
+      "en": "Clip imagery with objectBoundingBox SVG paths whose matching commands interpolate between shapes."
+    },
+    "use": {
+      "zh-CN": "区别于整页揭示，遮罩绑定单个图像；本地按钮切换路径，减少动态直接呈现所选形状。",
+      "zh-TW": "區別於整頁揭示，遮罩綁定單一影像；本機按鈕切換路徑，減少動態直接呈現所選形狀。",
+      "en": "Unlike page reveals, a single image has a state-selected clip path; reduced motion settles immediately."
+    },
+    "parameters": {
+      "shape": "custom",
+      "animate": "none"
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/svg-clip-mask/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/svg-clip-mask/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 123,
+    "cycle": 8,
+    "ref": "smoothui--svg-clip-mask",
+    "codeUrl": "/motion-prompt/code/smoothui--svg-clip-mask.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--svg-clip-mask.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextSvgClipMaskDemo(){const [wide,setWide]=useState(false);const path=wide?'M0,0 L1,0 L1,1 L0,1 Z':'M0.5,0 L1,0.5 L0.5,1 L0,0.5 Z';return <NextShell slug=\"svg-clip-mask\" result={'Mask: '+(wide?'square':'diamond')}><SvgClipMask {...{\"shape\":\"custom\",\"animate\":\"none\"}} path={path} className=\"next-clip\"><img src={nextArts[0]} alt=\"Locally clipped artwork\"/></SvgClipMask><button className=\"demo-button\" onClick={()=>setWide(v=>!v)}>Change clip shape</button></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "svg-clip-mask",
+      "SvgClipMask",
+      "react"
+    ],
+    "category": "transitions",
+    "summary": {
+      "zh-CN": "使用objectBoundingBox SVG路径裁切图像，匹配命令结构时在形状间平滑插值。",
+      "zh-TW": "使用objectBoundingBox SVG路徑裁切影像，符合命令結構時在形狀間平滑插值。",
+      "en": "Clip imagery with objectBoundingBox SVG paths whose matching commands interpolate between shapes."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：匹配路径插值的图像裁切遮罩",
+      "zh-TW": "請在我的專案加入這個互動：符合路徑插值的影像裁切遮罩",
+      "en": "Add this interaction to my project: Matching-path Image Clip Morph"
+    },
+    "spec": {
+      "zh-CN": [
+        "使用objectBoundingBox SVG路径裁切图像，匹配命令结构时在形状间平滑插值。",
+        "演示参数：{\"shape\":\"custom\",\"animate\":\"none\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "使用objectBoundingBox SVG路徑裁切影像，符合命令結構時在形狀間平滑插值。",
+        "示範參數：{\"shape\":\"custom\",\"animate\":\"none\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Clip imagery with objectBoundingBox SVG paths whose matching commands interpolate between shapes.",
+        "Demo parameters: {\"shape\":\"custom\",\"animate\":\"none\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "smoothui",
+    "slug": "ai-prompt-input",
+    "id": "S049",
+    "export": "NextAiPromptInputDemo",
+    "component": "AIPromptInput",
+    "path": "packages/smoothui/components/ai-prompt-input/index.tsx",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "submission"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "附件与发送停止态的伸缩输入器",
+      "zh-TW": "附件與傳送停止態的伸縮輸入器",
+      "en": "Attachment-aware Send-stop Composer"
+    },
+    "meaning": {
+      "zh-CN": "文本域随内容伸缩，附件以对象身份进出，发送按钮变为停止并保留当前草稿状态。",
+      "zh-TW": "文字區隨內容伸縮，附件依物件身分進出，傳送按鈕變為停止並保留目前草稿狀態。",
+      "en": "The composer grows with text, keeps attachment identity and morphs send into stop during a local run."
+    },
+    "use": {
+      "zh-CN": "区别于query单行与email编辑器，提供附件移除、Shift Enter换行和本地发送停止回调，无模型上传。",
+      "zh-TW": "區別於query單列與email編輯器，提供附件移除、Shift Enter換列和本機傳送停止回呼，無模型上傳。",
+      "en": "Unlike a query field or email editor, this has attachment removal, multiline input and local send-stop callbacks."
+    },
+    "parameters": {
+      "aria-label": "Local prompt",
+      "maxLength": 160,
+      "placeholder": "Write a local prompt"
+    },
+    "source": {
+      "repo": "educlopez/smoothui",
+      "upstreamRef": "bc49c8cf58607b94a4bb07c0cc54d613c3edacbd",
+      "path": "packages/smoothui/components/ai-prompt-input/index.tsx",
+      "url": "https://github.com/educlopez/smoothui/blob/bc49c8cf58607b94a4bb07c0cc54d613c3edacbd/packages/smoothui/components/ai-prompt-input/index.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 124,
+    "cycle": 8,
+    "ref": "smoothui--ai-prompt-input",
+    "codeUrl": "/motion-prompt/code/smoothui--ai-prompt-input.txt",
+    "previewUrl": "/motion-prompt/components/previews/smoothui--ai-prompt-input.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 react-use-measure@2.1.7 @radix-ui/react-tabs@1.2.1",
+    "usage": "export function NextAiPromptInputDemo(){const [draft,setDraft]=useState(''),[attachments,setAttachments]=useState<any[]>([]),[state,setState]=useState<any>('idle'),[result,setResult]=useState('none');return <NextShell slug=\"ai-prompt-input\" result={'Local request: '+result}><AIPromptInput {...{\"aria-label\":\"Local prompt\",\"maxLength\":160,\"placeholder\":\"Write a local prompt\"}} value={draft} onValueChange={setDraft} attachments={attachments} onAttach={()=>setAttachments([{id:'brief',name:'brief.txt',size:1024}])} onRemoveAttachment={id=>setAttachments(a=>a.filter(x=>x.id!==id))} state={state} onSubmit={text=>{setResult(text);setState('streaming')}} onStop={()=>setState('done')}/></NextShell>}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/smoothui.txt",
+    "attribution": "MIT © 2024 Eduardo Calvo",
+    "tags": [
+      "SmoothUI",
+      "ai-prompt-input",
+      "AIPromptInput",
+      "react"
+    ],
+    "category": "submission",
+    "summary": {
+      "zh-CN": "文本域随内容伸缩，附件以对象身份进出，发送按钮变为停止并保留当前草稿状态。",
+      "zh-TW": "文字區隨內容伸縮，附件依物件身分進出，傳送按鈕變為停止並保留目前草稿狀態。",
+      "en": "The composer grows with text, keeps attachment identity and morphs send into stop during a local run."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：附件与发送停止态的伸缩输入器",
+      "zh-TW": "請在我的專案加入這個互動：附件與傳送停止態的伸縮輸入器",
+      "en": "Add this interaction to my project: Attachment-aware Send-stop Composer"
+    },
+    "spec": {
+      "zh-CN": [
+        "文本域随内容伸缩，附件以对象身份进出，发送按钮变为停止并保留当前草稿状态。",
+        "演示参数：{\"aria-label\":\"Local prompt\",\"maxLength\":160,\"placeholder\":\"Write a local prompt\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "文字區隨內容伸縮，附件依物件身分進出，傳送按鈕變為停止並保留目前草稿狀態。",
+        "示範參數：{\"aria-label\":\"Local prompt\",\"maxLength\":160,\"placeholder\":\"Write a local prompt\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "The composer grows with text, keeps attachment identity and morphs send into stop during a local run.",
+        "Demo parameters: {\"aria-label\":\"Local prompt\",\"maxLength\":160,\"placeholder\":\"Write a local prompt\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
     "pack": "animata",
     "slug": "water-tracker",
     "id": "N001",
@@ -10523,7 +12481,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 105,
+    "no": 125,
     "cycle": 8,
     "ref": "animata--water-tracker",
     "codeUrl": "/motion-prompt/code/animata--water-tracker.txt",
@@ -10632,7 +12590,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 106,
+    "no": 126,
     "cycle": 8,
     "ref": "animata--survey-card",
     "codeUrl": "/motion-prompt/code/animata--survey-card.txt",
@@ -10735,7 +12693,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 107,
+    "no": 127,
     "cycle": 8,
     "ref": "animata--reminder-scheduler",
     "codeUrl": "/motion-prompt/code/animata--reminder-scheduler.txt",
@@ -10850,7 +12808,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 108,
+    "no": 128,
     "cycle": 8,
     "ref": "animata--calendar-widget",
     "codeUrl": "/motion-prompt/code/animata--calendar-widget.txt",
@@ -10954,7 +12912,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 109,
+    "no": 129,
     "cycle": 8,
     "ref": "animata--score-card",
     "codeUrl": "/motion-prompt/code/animata--score-card.txt",
@@ -11073,7 +13031,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 110,
+    "no": 130,
     "cycle": 8,
     "ref": "animata--team-clock",
     "codeUrl": "/motion-prompt/code/animata--team-clock.txt",
@@ -11174,7 +13132,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 111,
+    "no": 131,
     "cycle": 8,
     "ref": "animata--gooey-tabs",
     "codeUrl": "/motion-prompt/code/animata--gooey-tabs.txt",
@@ -11275,7 +13233,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 112,
+    "no": 132,
     "cycle": 8,
     "ref": "animata--sibling-focus-nav",
     "codeUrl": "/motion-prompt/code/animata--sibling-focus-nav.txt",
@@ -11392,7 +13350,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 113,
+    "no": 133,
     "cycle": 8,
     "ref": "animata--ring-chart",
     "codeUrl": "/motion-prompt/code/animata--ring-chart.txt",
@@ -11502,7 +13460,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 114,
+    "no": 134,
     "cycle": 8,
     "ref": "animata--boids-ecosystem",
     "codeUrl": "/motion-prompt/code/animata--boids-ecosystem.txt",
@@ -11598,7 +13556,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 115,
+    "no": 135,
     "cycle": 8,
     "ref": "animata--vpn-widget",
     "codeUrl": "/motion-prompt/code/animata--vpn-widget.txt",

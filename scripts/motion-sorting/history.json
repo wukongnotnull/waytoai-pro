@@ -632,6 +632,62 @@
         "smoothui--pixel-flow-field",
         "animata--vpn-widget"
       ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-04-1636-motion-daily-next-design.md",
+      "at": "2026-11-04T08:46:09.000Z",
+      "summary": "First generated local inclusion; preview creation time normalized to UTC seconds, not production acceptance.",
+      "files": [
+        "scripts/motion-components/smoothui-catalog.mjs",
+        "scripts/motion-components/smoothui.tsx"
+      ],
+      "refs": [
+        "smoothui--ai-citation"
+      ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-04-1636-motion-daily-next-design.md",
+      "at": "2026-11-04T08:52:10.000Z",
+      "summary": "First generated local inclusion; preview creation time normalized to UTC seconds, not production acceptance.",
+      "files": [
+        "scripts/motion-components/smoothui-catalog.mjs",
+        "scripts/motion-components/smoothui.tsx"
+      ],
+      "refs": [
+        "smoothui--ai-sources",
+        "smoothui--ai-conversation",
+        "smoothui--ai-response",
+        "smoothui--ai-suggestions",
+        "smoothui--file-tree",
+        "smoothui--exposure-slider",
+        "smoothui--card-swipe-deck",
+        "smoothui--app-download-stack",
+        "smoothui--interactive-image-selector",
+        "smoothui--code-block",
+        "smoothui--holographic-foil",
+        "smoothui--dither-image",
+        "smoothui--magnetic-field",
+        "smoothui--cursor-image-trail"
+      ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-04-1636-motion-daily-next-design.md",
+      "at": "2026-11-04T08:52:11.000Z",
+      "summary": "First generated local inclusion; preview creation time normalized to UTC seconds, not production acceptance.",
+      "files": [
+        "scripts/motion-components/smoothui-catalog.mjs",
+        "scripts/motion-components/smoothui.tsx"
+      ],
+      "refs": [
+        "smoothui--drawing-cursor",
+        "smoothui--orbital-image-wheel",
+        "smoothui--photo-stack",
+        "smoothui--svg-clip-mask",
+        "smoothui--ai-prompt-input"
+      ]
     }
   ],
   "updates": [

@@ -369,3 +369,15 @@ V9生产1440/80等通过未覆盖颜色：Country Portal在body脱离data-smooth
 ## 2026-11-04本轮正式完成
 
 20/20正式新增，缺口0；507总条目/115外部/11组件来源，页脚13仓库。V10完整本地与生产1440、690原生复制+12历史及所有适用专项均通过，PR103普通合并本轮已验证main、必要PR CI41787178315/main CI-CD41789325206与官方smoke通过；旧失败/取消和缺少真实中途覆盖的通过报告保留，不作本轮完整成功证据。具体清单、来源/许可/输入锁、失败重试、环境、截图、耗时及清理实况见[验证记录](../../../docs/wukong-code-project/qa/motion-daily-20261104/verification.md)和issue68。后续此records-only文档变更不重新发布同一产物。无GitHub Projects同步。
+
+## 2026-11-04接续下一批：SmoothUI S030–S049（待最终验收）
+
+以main `2e9e01dc712fc98af604d1ddd2cda448cdac004a` 开始，上一批20不重复计数。沿用SmoothUI `bc49c8cf58607b94a4bb07c0cc54d613c3edacbd`、MIT ©2024 Eduardo Calvo，扩充原始Git输入路径，不升级npm或上游、不引入新仓库。生成目录527/135不是正式验收数。
+
+20项为引用来源卡、来源图标证据列表、会话位置追随、新词元响应、中心建议片、typeahead文件树、双向曝光尺、方向决策移除卡堆、批选应用栈、图库批选复原、词法源码窗、全息箔、图像抖动、多对象力场、速度图片池尾迹、曲线指针墨迹、惯性图片圆轨、循环照片堆、匹配路径图像遮罩、附件发送停止输入器。逐项最近存量差异见[spec](../../../docs/wukong-code-project/specs/2026-11-04-1636-motion-daily-next-design.md)。
+
+真实短框预检入口 `scripts/motion-automation/daily-next-preflight.mjs`：默认20项×三模式；toggle先做真实动作60ms，再切原生MQL并冻结，检查目标终态。原生触摸 `MOTION_PREFLIGHT_TOUCH=1` 只覆盖显式6项；Canvas缺失 `MOTION_PREFLIGHT_CAPABILITIES=1` 覆盖抖动图/曲线墨迹，均独立标记。它们不能替代最终validation-plan和生产验收。`daily-next-checks.mjs`同一真实状态/几何/像素断言被daily/live调用，无未知条目兜底。
+
+正常上游动画保留；精确reviewed规则复用已有响应原生MQL的hook，针对冻结Presence/SVG路径/文件树高度/已提交卡片退出/惯性目标收敛；曝光尺本地seed与输出值分开，防止拖动时defaultValue重定中心。图片批选补键盘语义和图标按钮名；输入器组合输入确认不发送。全部演示本地数据和自绘SVG，下载栈不安装或下载，附件不上传，设备传感器关闭；源码窗沙箱演示保留手选文本，不放宽Clipboard权限。
+
+单一[验证记录](../../../docs/wukong-code-project/qa/motion-daily-20261104-next/verification.md)记录最终输入、必要范围、失败与修复、完整导出实际重建、PR/CI/部署/生产、墙钟和清理。本批无页脚仓库内容变更，不额外触发页脚专项，不操作GitHub Projects。
