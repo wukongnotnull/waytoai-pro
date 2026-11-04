@@ -101,3 +101,8 @@
 
 .story-qnoto .qnoto-caption > span { grid-area: 1 / 1; align-self: center; font-size: inherit; line-height: inherit; opacity: 0; }
 .story-qnoto .qnoto-caption > span:last-child { opacity: 1; }
+
+/* Homepage chrome is hidden, so the scene can use its former top/bottom slots. */
+#home-root #work .story-qnoto .qnoto-stage {
+  inset: 0;
+}

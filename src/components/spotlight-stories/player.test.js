@@ -26,6 +26,31 @@ beforeEach(() => {
 afterEach(() => { dispose?.(); delete window.matchMedia; delete window.IntersectionObserver; delete document.hidden; delete Element.prototype.animate })
 
 describe('a narrative has one shared playhead', () => {
+  it('loops without a playback control and still respects viewport and reduced motion changes', () => {
+    toggle.remove()
+    dispose = initSpotlightMotion(root)
+    visible()
+    expect(animations.length).toBeGreaterThan(6)
+    expect(animations.every(a => a.options.iterations === Infinity && a.playState === 'running')).toBe(true)
+    visible(false)
+    expect(animations.every(a => a.playState === 'paused')).toBe(true)
+    visible()
+    expect(animations.every(a => a.playState === 'running')).toBe(true)
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true })
+    document.dispatchEvent(new Event('visibilitychange'))
+    expect(animations.every(a => a.playState === 'paused')).toBe(true)
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false })
+    document.dispatchEvent(new Event('visibilitychange'))
+    expect(animations.every(a => a.playState === 'running')).toBe(true)
+    const initial = [...animations], staticScene = story.outerHTML
+    preference.matches = true; preference.dispatchEvent(new Event('change'))
+    expect(initial.every(a => a.playState === 'idle')).toBe(true)
+    expect(story.outerHTML).toBe(staticScene)
+    preference.matches = false; preference.dispatchEvent(new Event('change'))
+    expect(animations.slice(initial.length)).toHaveLength(initial.length)
+    expect(animations.slice(initial.length).every(a => a.currentTime === 0 && a.playState === 'running')).toBe(true)
+  })
+
   it('starts every plot track at zero with the same full-cycle duration and no stagger', () => {
     expect(story).not.toBeNull()
     dispose = initSpotlightMotion(root)

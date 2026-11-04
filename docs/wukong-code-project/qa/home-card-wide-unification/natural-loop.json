@@ -1,0 +1,257 @@
+{
+  "count": 50,
+  "allRunning": true,
+  "crossedLoop": true,
+  "samples": [
+    {
+      "time": 49.95699999611247,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 308.256999996118,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 557.9569999961222,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 808.3569999961213,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 1066.756999996116,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 1316.6569999961125,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 1566.6569999961125,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 1824.2569999961233,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 2075.0569999961217,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 2332.9569999961136,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 2583.356999996113,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 2833.256999996124,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 3091.6569999961184,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 3349.956999996124,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 3599.956999996124,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 3850.056999996113,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 4099.956999996124,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 4357.456999996117,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 4608.356999996118,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 4858.256999996115,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 5116.656999996124,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 5366.656999996124,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 5625.056999996119,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 5882.956999996125,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 6133.356999996124,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 6390.856999996117,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 6641.656999996116,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 6891.656999996116,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 7141.656999996116,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 7400.056999996124,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 7658.3569999961155,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 7916.656999996121,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 8166.656999996121,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 8416.656999996121,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 8674.956999996113,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 8924.656999996118,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 9174.956999996113,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 9425.056999996115,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 9683.256999996118,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 9933.356999996122,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 10191.656999996112,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 10450.05699999612,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 10700.05699999612,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 10949.956999996119,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 11208.356999996113,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 11458.256999996123,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 11716.656999996118,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 11966.656999996118,
+      "iteration": 0,
+      "state": "running"
+    },
+    {
+      "time": 12216.756999996122,
+      "iteration": 1,
+      "state": "running"
+    },
+    {
+      "time": 12474.956999996124,
+      "iteration": 1,
+      "state": "running"
+    }
+  ]
+}

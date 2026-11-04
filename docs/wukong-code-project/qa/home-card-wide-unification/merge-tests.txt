@@ -1,0 +1,8 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro-home-wide-merge-20261104
+
+
+ Test Files  10 passed (10)
+      Tests  107 passed (107)
+   Start at  10:57:19
+   Duration  4.52s (transform 393ms, setup 0ms, import 3.16s, tests 3.11s, environment 1.11s)

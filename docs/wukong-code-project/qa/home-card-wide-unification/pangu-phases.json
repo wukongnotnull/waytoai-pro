@@ -1,0 +1,120 @@
+[
+  {
+    "time": 1000,
+    "parts": [
+      {
+        "class": "story-pangu__material",
+        "outside": -15.6103515625
+      }
+    ]
+  },
+  {
+    "time": 2800,
+    "parts": [
+      {
+        "class": "story-pangu__material",
+        "outside": -17.176666259765625
+      },
+      {
+        "class": "story-pangu__model",
+        "outside": -9.209320068359375
+      }
+    ]
+  },
+  {
+    "time": 3700,
+    "parts": [
+      {
+        "class": "story-pangu__material",
+        "outside": -10.247802734375
+      },
+      {
+        "class": "story-pangu__model",
+        "outside": -9.209320068359375
+      },
+      {
+        "class": "story-pangu__rule",
+        "outside": -14.551200866699219
+      },
+      {
+        "class": "story-pangu__boundary",
+        "outside": -15.576919555664062
+      }
+    ]
+  },
+  {
+    "time": 6500,
+    "parts": [
+      {
+        "class": "story-pangu__material",
+        "outside": -10.247802734375
+      },
+      {
+        "class": "story-pangu__model",
+        "outside": -9.285881042480469
+      },
+      {
+        "class": "story-pangu__rule",
+        "outside": -14.359813690185547
+      },
+      {
+        "class": "story-pangu__boundary",
+        "outside": -15.163864135742188
+      },
+      {
+        "class": "story-pangu__question",
+        "outside": -9
+      }
+    ]
+  },
+  {
+    "time": 8000,
+    "parts": [
+      {
+        "class": "story-pangu__material",
+        "outside": -10.247802734375
+      },
+      {
+        "class": "story-pangu__model",
+        "outside": -9.209320068359375
+      },
+      {
+        "class": "story-pangu__rule",
+        "outside": -14.527935028076172
+      },
+      {
+        "class": "story-pangu__boundary",
+        "outside": -15.553653717041016
+      },
+      {
+        "class": "story-pangu__question",
+        "outside": -9
+      }
+    ]
+  },
+  {
+    "time": 10000,
+    "parts": [
+      {
+        "class": "story-pangu__material",
+        "outside": -10.247802734375
+      },
+      {
+        "class": "story-pangu__model",
+        "outside": -9.209320068359375
+      },
+      {
+        "class": "story-pangu__rule",
+        "outside": -14.527935028076172
+      },
+      {
+        "class": "story-pangu__boundary",
+        "outside": -15.553653717041016
+      },
+      {
+        "class": "story-pangu__question",
+        "outside": -9
+      }
+    ]
+  }
+]

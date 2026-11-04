@@ -21,6 +21,13 @@ it('keeps SVG coordinate pivots when component styles enter the shared homepage 
 
 for (const locale of ['zh-CN', 'zh-TW', 'en']) {
   describe(`homepage story pilots in ${locale}`, () => {
+    it('renders the work gallery without a playback control or an empty control row', () => {
+      const document = new JSDOM(buildHomeHtml(locale)).window.document
+      const work = document.querySelector('#work')
+      expect(work.querySelector('[data-spotlight-toggle]') !== null).toBe(false)
+      expect(work.querySelector('.product-motion-controls') !== null).toBe(false)
+    })
+
     it('keeps the original three pilots inside the complete thirteen-story catalog and preserves navigation', () => {
       const document = new JSDOM(buildHomeHtml(locale)).window.document
       expect(document.querySelectorAll('#work [data-spotlight-story]')).toHaveLength(13)

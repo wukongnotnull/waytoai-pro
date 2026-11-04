@@ -1,0 +1,3053 @@
+[
+  {
+    "lang": "zh-CN",
+    "width": 1440,
+    "overflow": false,
+    "cards": [
+      {
+        "id": "motion-prompt",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "blockhoops",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "bh-scoreboard",
+            "rect": {
+              "x": 389.609375,
+              "y": 81.234375,
+              "w": 187.3828125,
+              "h": 30.4921875
+            },
+            "outside": -9.0078125
+          },
+          {
+            "class": "bh-controls",
+            "rect": {
+              "x": 389.609375,
+              "y": 119.7265625,
+              "w": 187.3828125,
+              "h": 69.84375
+            },
+            "outside": -9.0078125
+          }
+        ]
+      },
+      {
+        "id": "spider-turret",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "git-graph",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "qnoto",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "chronobee",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "vole",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "wukong-code",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "image-inspirer",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "niukx",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "pangu",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "story-pangu__paper",
+            "rect": {
+              "x": 46.90797424316406,
+              "y": 36.02978515625,
+              "w": 206.89500427246094,
+              "h": 117.0263671875
+            },
+            "outside": -36.02978515625
+          },
+          {
+            "class": "story-pangu__model",
+            "rect": {
+              "x": 11.833412170410156,
+              "y": 14.721435546875,
+              "w": 253.41482543945312,
+              "h": 113.329833984375
+            },
+            "outside": -11.833412170410156
+          },
+          {
+            "class": "story-pangu__rule",
+            "rect": {
+              "x": 20.12523651123047,
+              "y": 56.770263671875,
+              "w": 236.86605834960938,
+              "h": 30.2314453125
+            },
+            "outside": -20.12523651123047
+          },
+          {
+            "class": "story-pangu__boundary",
+            "rect": {
+              "x": 21.329269409179688,
+              "y": 96.376953125,
+              "w": 89.80683898925781,
+              "h": 18.607666015625
+            },
+            "outside": -21.329269409179688
+          },
+          {
+            "class": "story-pangu__question",
+            "rect": {
+              "x": 304.3671875,
+              "y": 9,
+              "w": 272.6328125,
+              "h": 20
+            },
+            "outside": -9
+          }
+        ]
+      },
+      {
+        "id": "knowledge",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "community",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      }
+    ]
+  },
+  {
+    "lang": "zh-CN",
+    "width": 827,
+    "overflow": false,
+    "cards": [
+      {
+        "id": "motion-prompt",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "blockhoops",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "bh-scoreboard",
+            "rect": {
+              "x": 429.8125,
+              "y": 94.4140625,
+              "w": 207.1875,
+              "h": 31.296875
+            },
+            "outside": -9
+          },
+          {
+            "class": "bh-controls",
+            "rect": {
+              "x": 429.8125,
+              "y": 133.7109375,
+              "w": 207.1875,
+              "h": 70.1953125
+            },
+            "outside": -9
+          }
+        ]
+      },
+      {
+        "id": "spider-turret",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "git-graph",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "qnoto",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "chronobee",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "vole",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "wukong-code",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "image-inspirer",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "niukx",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "pangu",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "story-pangu__paper",
+            "rect": {
+              "x": 52.6083984375,
+              "y": 41.462158203125,
+              "w": 227.900390625,
+              "h": 124.00537109375
+            },
+            "outside": -41.462158203125
+          },
+          {
+            "class": "story-pangu__model",
+            "rect": {
+              "x": 12.426040649414062,
+              "y": 15.3624267578125,
+              "w": 279.80865478515625,
+              "h": 114.57916259765625
+            },
+            "outside": -12.426040649414062
+          },
+          {
+            "class": "story-pangu__rule",
+            "rect": {
+              "x": 20.887557983398438,
+              "y": 57.58111572265625,
+              "w": 262.92047119140625,
+              "h": 31.14117431640625
+            },
+            "outside": -20.887557983398438
+          },
+          {
+            "class": "story-pangu__boundary",
+            "rect": {
+              "x": 22.091590881347656,
+              "y": 98.097412109375,
+              "w": 89.80684661865234,
+              "h": 18.6077880859375
+            },
+            "outside": -22.091590881347656
+          },
+          {
+            "class": "story-pangu__question",
+            "rect": {
+              "x": 335.5625,
+              "y": 9,
+              "w": 301.4375,
+              "h": 20
+            },
+            "outside": -9
+          }
+        ]
+      },
+      {
+        "id": "knowledge",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "community",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      }
+    ]
+  },
+  {
+    "lang": "zh-CN",
+    "width": 390,
+    "overflow": false,
+    "cards": [
+      {
+        "id": "motion-prompt",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "blockhoops",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "bh-scoreboard",
+            "rect": {
+              "x": 202.328125,
+              "y": 19.5078125,
+              "w": 94.6640625,
+              "h": 27.9921875
+            },
+            "outside": -9.0078125
+          },
+          {
+            "class": "bh-controls",
+            "rect": {
+              "x": 202.328125,
+              "y": 52.0546875,
+              "w": 94.6640625,
+              "h": 70.796875
+            },
+            "outside": -9.0078125
+          }
+        ]
+      },
+      {
+        "id": "spider-turret",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "git-graph",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "qnoto",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "chronobee",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "vole",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "wukong-code",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "image-inspirer",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "niukx",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "pangu",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "story-pangu__paper",
+            "rect": {
+              "x": 20.610153198242188,
+              "y": 10.247802734375,
+              "w": 108.27969360351562,
+              "h": 80.66845703125
+            },
+            "outside": -10.247802734375
+          },
+          {
+            "class": "story-pangu__model",
+            "rect": {
+              "x": 9.45754623413086,
+              "y": 11.72216796875,
+              "w": 129.71160888671875,
+              "h": 92.337646484375
+            },
+            "outside": -9.45754623413086
+          },
+          {
+            "class": "story-pangu__rule",
+            "rect": {
+              "x": 14.77615737915039,
+              "y": 48.5751953125,
+              "w": 119.02886962890625,
+              "h": 17.327880859375
+            },
+            "outside": -14.77615737915039
+          },
+          {
+            "class": "story-pangu__boundary",
+            "rect": {
+              "x": 15.725261688232422,
+              "y": 77.344970703125,
+              "w": 73.47068786621094,
+              "h": 15.73681640625
+            },
+            "outside": -15.725261688232422
+          },
+          {
+            "class": "story-pangu__question",
+            "rect": {
+              "x": 158.765625,
+              "y": 9,
+              "w": 138.234375,
+              "h": 20
+            },
+            "outside": -9
+          }
+        ]
+      },
+      {
+        "id": "knowledge",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "community",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      }
+    ]
+  },
+  {
+    "lang": "en",
+    "width": 1440,
+    "overflow": false,
+    "cards": [
+      {
+        "id": "motion-prompt",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "blockhoops",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "bh-scoreboard",
+            "rect": {
+              "x": 389.609375,
+              "y": 81.234375,
+              "w": 187.3828125,
+              "h": 30.4921875
+            },
+            "outside": -9.0078125
+          },
+          {
+            "class": "bh-controls",
+            "rect": {
+              "x": 389.609375,
+              "y": 119.7265625,
+              "w": 187.3828125,
+              "h": 69.84375
+            },
+            "outside": -9.0078125
+          }
+        ]
+      },
+      {
+        "id": "spider-turret",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "git-graph",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "qnoto",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "chronobee",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "vole",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "wukong-code",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "image-inspirer",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "niukx",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "pangu",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "story-pangu__paper",
+            "rect": {
+              "x": 46.90797424316406,
+              "y": 36.02978515625,
+              "w": 206.89500427246094,
+              "h": 117.0263671875
+            },
+            "outside": -36.02978515625
+          },
+          {
+            "class": "story-pangu__model",
+            "rect": {
+              "x": 11.358779907226562,
+              "y": 14.7294921875,
+              "w": 254.0081024169922,
+              "h": 130.31982421875
+            },
+            "outside": -11.358779907226562
+          },
+          {
+            "class": "story-pangu__rule",
+            "rect": {
+              "x": 19.650604248046875,
+              "y": 56.778564453125,
+              "w": 237.63385009765625,
+              "h": 52.218017578125
+            },
+            "outside": -19.650604248046875
+          },
+          {
+            "class": "story-pangu__boundary",
+            "rect": {
+              "x": 21.535179138183594,
+              "y": 113.782470703125,
+              "w": 149.67660522460938,
+              "h": 20.698486328125
+            },
+            "outside": -21.535179138183594
+          },
+          {
+            "class": "story-pangu__question",
+            "rect": {
+              "x": 304.3671875,
+              "y": 9,
+              "w": 272.6328125,
+              "h": 20
+            },
+            "outside": -9
+          }
+        ]
+      },
+      {
+        "id": "knowledge",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "community",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      }
+    ]
+  },
+  {
+    "lang": "en",
+    "width": 827,
+    "overflow": false,
+    "cards": [
+      {
+        "id": "motion-prompt",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "blockhoops",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "bh-scoreboard",
+            "rect": {
+              "x": 429.8125,
+              "y": 94.4140625,
+              "w": 207.1875,
+              "h": 31.296875
+            },
+            "outside": -9
+          },
+          {
+            "class": "bh-controls",
+            "rect": {
+              "x": 429.8125,
+              "y": 133.7109375,
+              "w": 207.1875,
+              "h": 70.1953125
+            },
+            "outside": -9
+          }
+        ]
+      },
+      {
+        "id": "spider-turret",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "git-graph",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "qnoto",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "chronobee",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "vole",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "wukong-code",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "image-inspirer",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "niukx",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "pangu",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "story-pangu__paper",
+            "rect": {
+              "x": 52.6083984375,
+              "y": 41.46240234375,
+              "w": 227.900390625,
+              "h": 124.0048828125
+            },
+            "outside": -41.46240234375
+          },
+          {
+            "class": "story-pangu__model",
+            "rect": {
+              "x": 11.951408386230469,
+              "y": 15.37060546875,
+              "w": 280.40191650390625,
+              "h": 131.56884765625
+            },
+            "outside": -11.951408386230469
+          },
+          {
+            "class": "story-pangu__rule",
+            "rect": {
+              "x": 20.412918090820312,
+              "y": 57.58935546875,
+              "w": 263.68829345703125,
+              "h": 53.1279296875
+            },
+            "outside": -20.412918090820312
+          },
+          {
+            "class": "story-pangu__boundary",
+            "rect": {
+              "x": 22.29749298095703,
+              "y": 115.5029296875,
+              "w": 149.67660522460938,
+              "h": 20.69873046875
+            },
+            "outside": -22.29749298095703
+          },
+          {
+            "class": "story-pangu__question",
+            "rect": {
+              "x": 335.5625,
+              "y": 9,
+              "w": 301.4375,
+              "h": 20
+            },
+            "outside": -9
+          }
+        ]
+      },
+      {
+        "id": "knowledge",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "community",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      }
+    ]
+  },
+  {
+    "lang": "en",
+    "width": 390,
+    "overflow": false,
+    "cards": [
+      {
+        "id": "motion-prompt",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "blockhoops",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "bh-scoreboard",
+            "rect": {
+              "x": 202.328125,
+              "y": 19.5078125,
+              "w": 94.6640625,
+              "h": 27.9921875
+            },
+            "outside": -9.0078125
+          },
+          {
+            "class": "bh-controls",
+            "rect": {
+              "x": 202.328125,
+              "y": 52.0546875,
+              "w": 94.6640625,
+              "h": 70.796875
+            },
+            "outside": -9.0078125
+          }
+        ]
+      },
+      {
+        "id": "spider-turret",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "git-graph",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "qnoto",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "chronobee",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "vole",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "wukong-code",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "image-inspirer",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "niukx",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "pangu",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "story-pangu__paper",
+            "rect": {
+              "x": 20.610153198242188,
+              "y": 10.248046875,
+              "w": 108.27969360351562,
+              "h": 80.66796875
+            },
+            "outside": -10.248046875
+          },
+          {
+            "class": "story-pangu__model",
+            "rect": {
+              "x": 9.209320068359375,
+              "y": 11.7265625,
+              "w": 130.0218963623047,
+              "h": 101.22265625
+            },
+            "outside": -9.209320068359375
+          },
+          {
+            "class": "story-pangu__rule",
+            "rect": {
+              "x": 14.527935028076172,
+              "y": 48.57958984375,
+              "w": 119.48936462402344,
+              "h": 30.51513671875
+            },
+            "outside": -14.527935028076172
+          },
+          {
+            "class": "story-pangu__boundary",
+            "rect": {
+              "x": 15.553653717041016,
+              "y": 77.9521484375,
+              "w": 119.34977722167969,
+              "h": 26.517578125
+            },
+            "outside": -15.553653717041016
+          },
+          {
+            "class": "story-pangu__question",
+            "rect": {
+              "x": 158.765625,
+              "y": 9,
+              "w": 138.234375,
+              "h": 20
+            },
+            "outside": -9
+          }
+        ]
+      },
+      {
+        "id": "knowledge",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "community",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "16.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      }
+    ]
+  },
+  {
+    "lang": "zh-TW",
+    "width": 1440,
+    "overflow": false,
+    "cards": [
+      {
+        "id": "motion-prompt",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "blockhoops",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "bh-scoreboard",
+            "rect": {
+              "x": 389.609375,
+              "y": 81.234375,
+              "w": 187.3828125,
+              "h": 30.4921875
+            },
+            "outside": -9.0078125
+          },
+          {
+            "class": "bh-controls",
+            "rect": {
+              "x": 389.609375,
+              "y": 119.7265625,
+              "w": 187.3828125,
+              "h": 69.84375
+            },
+            "outside": -9.0078125
+          }
+        ]
+      },
+      {
+        "id": "spider-turret",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "git-graph",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "qnoto",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "chronobee",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "vole",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "wukong-code",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "image-inspirer",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "niukx",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "pangu",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "story-pangu__paper",
+            "rect": {
+              "x": 46.90797424316406,
+              "y": 36.02978515625,
+              "w": 206.89500427246094,
+              "h": 117.0263671875
+            },
+            "outside": -36.02978515625
+          },
+          {
+            "class": "story-pangu__model",
+            "rect": {
+              "x": 11.833412170410156,
+              "y": 14.721435546875,
+              "w": 253.41482543945312,
+              "h": 113.329833984375
+            },
+            "outside": -11.833412170410156
+          },
+          {
+            "class": "story-pangu__rule",
+            "rect": {
+              "x": 20.12523651123047,
+              "y": 56.770263671875,
+              "w": 236.86605834960938,
+              "h": 30.2314453125
+            },
+            "outside": -20.12523651123047
+          },
+          {
+            "class": "story-pangu__boundary",
+            "rect": {
+              "x": 21.329269409179688,
+              "y": 96.376953125,
+              "w": 89.80683898925781,
+              "h": 18.607666015625
+            },
+            "outside": -21.329269409179688
+          },
+          {
+            "class": "story-pangu__question",
+            "rect": {
+              "x": 304.3671875,
+              "y": 9,
+              "w": 272.6328125,
+              "h": 20
+            },
+            "outside": -9
+          }
+        ]
+      },
+      {
+        "id": "knowledge",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "community",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 586,
+          "h": 268.8046875,
+          "error": 0.0026519495412458127
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      }
+    ]
+  },
+  {
+    "lang": "zh-TW",
+    "width": 827,
+    "overflow": false,
+    "cards": [
+      {
+        "id": "motion-prompt",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "blockhoops",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "bh-scoreboard",
+            "rect": {
+              "x": 429.8125,
+              "y": 94.4140625,
+              "w": 207.1875,
+              "h": 31.296875
+            },
+            "outside": -9
+          },
+          {
+            "class": "bh-controls",
+            "rect": {
+              "x": 429.8125,
+              "y": 133.7109375,
+              "w": 207.1875,
+              "h": 70.1953125
+            },
+            "outside": -9
+          }
+        ]
+      },
+      {
+        "id": "spider-turret",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "git-graph",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "qnoto",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "chronobee",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "vole",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "wukong-code",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "image-inspirer",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "niukx",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "pangu",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "story-pangu__paper",
+            "rect": {
+              "x": 52.6083984375,
+              "y": 41.46240234375,
+              "w": 227.900390625,
+              "h": 124.0048828125
+            },
+            "outside": -41.46240234375
+          },
+          {
+            "class": "story-pangu__model",
+            "rect": {
+              "x": 12.426040649414062,
+              "y": 15.3623046875,
+              "w": 279.80865478515625,
+              "h": 114.5791015625
+            },
+            "outside": -12.426040649414062
+          },
+          {
+            "class": "story-pangu__rule",
+            "rect": {
+              "x": 20.887557983398438,
+              "y": 57.5810546875,
+              "w": 262.92047119140625,
+              "h": 31.14111328125
+            },
+            "outside": -20.887557983398438
+          },
+          {
+            "class": "story-pangu__boundary",
+            "rect": {
+              "x": 22.091590881347656,
+              "y": 98.09765625,
+              "w": 89.80684661865234,
+              "h": 18.607421875
+            },
+            "outside": -22.091590881347656
+          },
+          {
+            "class": "story-pangu__question",
+            "rect": {
+              "x": 335.5625,
+              "y": 9,
+              "w": 301.4375,
+              "h": 20
+            },
+            "outside": -9
+          }
+        ]
+      },
+      {
+        "id": "knowledge",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "community",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 646,
+          "h": 296.328125,
+          "error": 0.002150229357766875
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "24px",
+        "visualToCopy": 24,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      }
+    ]
+  },
+  {
+    "lang": "zh-TW",
+    "width": 390,
+    "overflow": false,
+    "cards": [
+      {
+        "id": "motion-prompt",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "blockhoops",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "bh-scoreboard",
+            "rect": {
+              "x": 202.328125,
+              "y": 19.5078125,
+              "w": 94.6640625,
+              "h": 27.9921875
+            },
+            "outside": -9.0078125
+          },
+          {
+            "class": "bh-controls",
+            "rect": {
+              "x": 202.328125,
+              "y": 52.0546875,
+              "w": 94.6640625,
+              "h": 70.796875
+            },
+            "outside": -9.0078125
+          }
+        ]
+      },
+      {
+        "id": "spider-turret",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "git-graph",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "qnoto",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "chronobee",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "vole",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "wukong-code",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "image-inspirer",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "niukx",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "pangu",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": [
+          {
+            "class": "story-pangu__paper",
+            "rect": {
+              "x": 20.610153198242188,
+              "y": 10.248046875,
+              "w": 108.27969360351562,
+              "h": 80.66796875
+            },
+            "outside": -10.248046875
+          },
+          {
+            "class": "story-pangu__model",
+            "rect": {
+              "x": 9.45754623413086,
+              "y": 11.72216796875,
+              "w": 129.71160888671875,
+              "h": 92.337890625
+            },
+            "outside": -9.45754623413086
+          },
+          {
+            "class": "story-pangu__rule",
+            "rect": {
+              "x": 14.77615737915039,
+              "y": 48.5751953125,
+              "w": 119.02886962890625,
+              "h": 17.32763671875
+            },
+            "outside": -14.77615737915039
+          },
+          {
+            "class": "story-pangu__boundary",
+            "rect": {
+              "x": 15.725261688232422,
+              "y": 77.3447265625,
+              "w": 73.47068786621094,
+              "h": 15.73681640625
+            },
+            "outside": -15.725261688232422
+          },
+          {
+            "class": "story-pangu__question",
+            "rect": {
+              "x": 158.765625,
+              "y": 9,
+              "w": 138.234375,
+              "h": 20
+            },
+            "outside": -9
+          }
+        ]
+      },
+      {
+        "id": "knowledge",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      },
+      {
+        "id": "community",
+        "padding": "24px",
+        "ratio": "2.18 / 1",
+        "frame": {
+          "w": 306,
+          "h": 140.359375,
+          "error": 0.0075974770642233125
+        },
+        "kicker": {
+          "size": "12px",
+          "lineHeight": "19.8px",
+          "marginBottom": "8px"
+        },
+        "gap": "16px",
+        "visualToCopy": 16,
+        "chromeHidden": true,
+        "label": true,
+        "critical": []
+      }
+    ]
+  }
+]

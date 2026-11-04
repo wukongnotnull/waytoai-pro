@@ -1,0 +1,36 @@
+
+ RUN  v4.1.11 /Users/wukong/Documents/waytoai-pro
+
+ ❯ src/components/spotlight-stories/integration.test.js (10 tests | 3 failed) 585ms
+     × renders the work gallery without a playback control or an empty control row 44ms
+     × renders the work gallery without a playback control or an empty control row 27ms
+     × renders the work gallery without a playback control or an empty control row 27ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/spotlight-stories/integration.test.js > homepage story pilots in zh-CN > renders the work gallery without a playback control or an empty control row
+ FAIL  src/components/spotlight-stories/integration.test.js > homepage story pilots in zh-TW > renders the work gallery without a playback control or an empty control row
+ FAIL  src/components/spotlight-stories/integration.test.js > homepage story pilots in en > renders the work gallery without a playback control or an empty control row
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/components/spotlight-stories/integration.test.js:27:70
+     25|       const document = new JSDOM(buildHomeHtml(locale)).window.document
+     26|       const work = document.querySelector('#work')
+     27|       expect(work.querySelector('[data-spotlight-toggle]') !== null).t…
+       |                                                                      ^
+     28|       expect(work.querySelector('.product-motion-controls') !== null).…
+     29|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 11 passed (14)
+   Start at  10:50:08
+   Duration  1.62s (transform 176ms, setup 0ms, import 933ms, tests 646ms, environment 770ms)

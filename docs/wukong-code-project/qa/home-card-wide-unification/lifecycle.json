@@ -1,0 +1,115 @@
+{
+  "live": [
+    {
+      "id": "story-motion-prompt",
+      "tracks": 13,
+      "allRunning": true,
+      "all12sLoop": true
+    },
+    {
+      "id": "story-blockhoops",
+      "tracks": 28,
+      "allRunning": true,
+      "all12sLoop": true
+    },
+    {
+      "id": "story-spider-turret",
+      "tracks": 16,
+      "allRunning": true,
+      "all12sLoop": true
+    },
+    {
+      "id": "story-git-graph",
+      "tracks": 13,
+      "allRunning": true,
+      "all12sLoop": true
+    },
+    {
+      "id": "story-qnoto",
+      "tracks": 33,
+      "allRunning": true,
+      "all12sLoop": true
+    },
+    {
+      "id": "story-chronobee",
+      "tracks": 13,
+      "allRunning": true,
+      "all12sLoop": true
+    },
+    {
+      "id": "story-vole",
+      "tracks": 10,
+      "allRunning": true,
+      "all12sLoop": true
+    },
+    {
+      "id": "story-wukong-code",
+      "tracks": 11,
+      "allRunning": true,
+      "all12sLoop": true
+    },
+    {
+      "id": "story-image-inspirer",
+      "tracks": 12,
+      "allRunning": true,
+      "all12sLoop": true
+    },
+    {
+      "id": "story-niukx",
+      "tracks": 14,
+      "allRunning": true,
+      "all12sLoop": true
+    },
+    {
+      "id": "story-pangu",
+      "tracks": 23,
+      "allRunning": true,
+      "all12sLoop": true
+    },
+    {
+      "id": "story-knowledge",
+      "tracks": 11,
+      "allRunning": true,
+      "all12sLoop": true
+    },
+    {
+      "id": "story-community",
+      "tracks": 11,
+      "allRunning": true,
+      "all12sLoop": true
+    }
+  ],
+  "pause": {
+    "tracks": 208,
+    "allPaused": true
+  },
+  "reduceImmediate": {
+    "tracks": 208,
+    "toggleHidden": false,
+    "stories": 13
+  },
+  "reduce": {
+    "matches": true,
+    "tracks": 0,
+    "toggleHidden": true,
+    "stories": 13
+  },
+  "phaseSnapshots": [
+    {
+      "id": "qnoto",
+      "time": 3400
+    },
+    {
+      "id": "qnoto",
+      "time": 9200
+    },
+    {
+      "id": "blockhoops",
+      "time": 3400
+    },
+    {
+      "id": "blockhoops",
+      "time": 9200
+    }
+  ]
+}

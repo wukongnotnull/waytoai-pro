@@ -167,3 +167,13 @@
 }
 .story-pangu__caption > span { flex-shrink: 0; color: var(--text); font: 8px var(--font-mono); }
 .story-pangu__caption--4 { opacity: 1; }
+
+/* The homepage's wide frame keeps the rule and reroute in the same scene. */
+#home-root #work .story-pangu__presentation { grid-template-rows: minmax(0, 1fr); }
+#home-root #work .story-pangu__material { top: 24%; }
+#home-root #work .story-pangu__paper strong { display: block; }
+#home-root #work .story-pangu__model { top: 4%; padding: clamp(3px, 1cqi, 6px); }
+#home-root #work .story-pangu__model-binding { padding-bottom: 2px; }
+#home-root #work .story-pangu__framework { margin: 3px 0 2px; font-size: clamp(8px, 1.8cqi, 10px); line-height: 1.15; }
+#home-root #work .story-pangu__rule { font-size: clamp(12px, 3.6cqi, 20px); line-height: 1.1; }
+#home-root #work .story-pangu__boundary { margin-top: 3px; padding: 1px 2px; font-size: clamp(8px, 1.8cqi, 10px); line-height: 1.15; }
