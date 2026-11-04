@@ -4,6 +4,7 @@ import {build} from 'esbuild'
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {samples} from '../motion-components/catalog.mjs'
+import {assertFolderOpen,assertMetadataOpen} from './daily-20261104-checks.mjs'
 let browser,bundle
 beforeAll(async()=>{
  const result=await build({entryPoints:['scripts/motion-components/smoothui.tsx'],bundle:true,write:false,format:'iife',jsx:'automatic',minify:true,define:{'process.env.NODE_ENV':'"production"'},alias:{'@smoothui':resolve('scripts/vendor/motion-components/smoothui')}})
@@ -51,4 +52,38 @@ it('keeps the visible brush label synchronized with a real keyboard tool selecti
  const f=page.frameLocator('iframe');await f.getByRole('application').press('g')
  await f.getByRole('button',{name:'Brush: fill',exact:true}).waitFor({state:'visible',timeout:1500})
  }finally{await page.close()}
+})
+
+it.each(['normal','initial','toggle'])('paints all open folder document ink above its opaque flap with a genuinely frozen clock in %s mode',async mode=>{
+ const page=await browser.newPage({viewport:{width:390,height:640},reducedMotion:mode==='initial'?'reduce':'no-preference'})
+ try{
+ await page.setContent('<iframe sandbox="allow-scripts" style="width:327px;height:184px;border:0"></iframe>')
+ const style=readFileSync('public/motion-prompt/components/preview.css','utf8'),clock=Buffer.from(readFileSync('scripts/data/preview-clock.js')).toString('base64')
+ await page.locator('iframe').evaluate((el,{style,bundle,clock})=>{el.srcdoc='<!doctype html><script src="data:text/javascript;base64,'+clock+'"></script><style>'+style+'</style><body data-sample="folder-reveal"><div id="root"></div><script src="data:text/javascript;base64,'+bundle+'"></script>'},{style,bundle,clock})
+ const f=page.frameLocator('iframe'),button=f.getByRole('button',{name:'Project folder',exact:true});await button.waitFor()
+ const transport=()=>page.locator('iframe').evaluate(el=>el.contentWindow.postMessage({type:'mp-lucian-play',playing:!matchMedia('(prefers-reduced-motion: reduce)').matches,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches},'*'))
+ await transport();await button.press('Enter')
+ if(mode==='toggle'){await page.waitForTimeout(60);await page.emulateMedia({reducedMotion:'reduce'});await transport()}
+ const before=await f.locator('html').evaluate(()=>performance.now());await page.waitForTimeout(80);const after=await f.locator('html').evaluate(()=>performance.now())
+ if(mode==='normal')expect(after).toBeGreaterThan(before);else expect(after).toBe(before)
+ let lastGeometryError;try{await expect.poll(async()=>{try{await assertFolderOpen(f);return true}catch(error){lastGeometryError=error;return false}},{timeout:2500}).toBe(true)}catch(error){throw lastGeometryError??error}
+ await button.press('Enter');expect(await button.getAttribute('aria-expanded')).toBe('false')
+ }catch(error){const out='.audit/folder-occlusion-red';mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/'+mode+'-'+Date.now()+'.png'});throw error}finally{await page.close()}
+})
+
+it.each(['normal','initial','toggle'])('keeps the actual opened metadata image and every field simultaneously visible with a genuinely frozen clock in %s mode',async mode=>{
+ const page=await browser.newPage({viewport:{width:390,height:640},reducedMotion:mode==='initial'?'reduce':'no-preference'})
+ try{
+ await page.setContent('<iframe sandbox="allow-scripts" style="width:327px;height:184px;border:0"></iframe>')
+ const style=readFileSync('public/motion-prompt/components/preview.css','utf8'),clock=Buffer.from(readFileSync('scripts/data/preview-clock.js')).toString('base64')
+ await page.locator('iframe').evaluate((el,{style,bundle,clock})=>{el.srcdoc='<!doctype html><script src="data:text/javascript;base64,'+clock+'"></script><style>'+style+'</style><body data-sample="image-metadata-preview"><div id="root"></div><script src="data:text/javascript;base64,'+bundle+'"></script>'},{style,bundle,clock})
+ const f=page.frameLocator('iframe'),button=f.getByRole('button',{name:'Open Metadata Preview',exact:true});await button.waitFor()
+ const transport=()=>page.locator('iframe').evaluate(el=>el.contentWindow.postMessage({type:'mp-lucian-play',playing:!matchMedia('(prefers-reduced-motion: reduce)').matches,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches},'*'))
+ await transport();await button.press('Enter')
+ if(mode==='toggle'){await page.waitForTimeout(60);await page.emulateMedia({reducedMotion:'reduce'});await transport()}
+ const before=await f.locator('html').evaluate(()=>performance.now());await page.waitForTimeout(80);const after=await f.locator('html').evaluate(()=>performance.now())
+ if(mode==='normal')expect(after).toBeGreaterThan(before);else expect(after).toBe(before)
+ let lastGeometryError;try{await expect.poll(async()=>{try{await assertMetadataOpen(f);return true}catch(error){lastGeometryError=error;return false}},{timeout:2500}).toBe(true)}catch(error){throw lastGeometryError??error}
+ await f.getByRole('button',{name:'Close metadata preview',exact:true}).press('Enter');await f.getByRole('button',{name:'Open Metadata Preview',exact:true}).waitFor()
+ }catch(error){const out='.audit/metadata-visible-red';mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/'+mode+'-'+Date.now()+'.png'});throw error}finally{await page.close()}
 })

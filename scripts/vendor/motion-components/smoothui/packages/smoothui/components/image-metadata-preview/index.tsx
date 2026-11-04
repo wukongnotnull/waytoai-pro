@@ -34,7 +34,10 @@ export default function ImageMetadataPreview({
   const [openInfo, setopenInfo] = useState(false);
   const [isHoverDevice, setIsHoverDevice] = useState(false);
   const [elementRef, bounds] = useMeasure();
+  const [controlsRef, controlsBounds] = useMeasure();
   const shouldReduceMotion = useReducedMotion();
+  const ImageContainer = shouldReduceMotion ? "div" : motion.div;
+  const imageLift = openInfo ? -Math.max(0, bounds.height - controlsBounds.height) : 0;
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -58,10 +61,11 @@ export default function ImageMetadataPreview({
 
   return (
     <div className="absolute bottom-10 flex flex-col items-center justify-center gap-4">
-      <motion.div
-        animate={shouldReduceMotion ? {} : { y: -bounds.height }}
+      <ImageContainer
+        {...(shouldReduceMotion
+          ? { style: { transform: `translateY(${imageLift}px)` } }
+          : { animate: { y: imageLift }, transition: { duration: 0.25 } })}
         className="pointer-events-none overflow-hidden rounded-xl"
-        transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.25 }}
       >
         <img
           alt={alt}
@@ -70,10 +74,10 @@ export default function ImageMetadataPreview({
           src={imageSrc}
           width={300}
         />
-      </motion.div>
+      </ImageContainer>
 
       <div className="relative flex w-full flex-col items-center gap-4">
-        <div className="relative flex w-full flex-row items-center justify-center gap-4">
+        <div className="relative flex w-full flex-row items-center justify-center gap-4" ref={controlsRef}>
           <SmoothButton
             aria-label="Share"
             disabled={!onShare}
@@ -131,6 +135,8 @@ export default function ImageMetadataPreview({
                   : { filter: "blur(0px)", opacity: 1 }
               }
               className="absolute bottom-0 w-full cursor-pointer gap-4 border bg-background p-5 shadow-xs"
+              data-metadata-panel=""
+              ref={elementRef}
               initial={
                 shouldReduceMotion
                   ? { opacity: 1 }
@@ -144,7 +150,7 @@ export default function ImageMetadataPreview({
                   : { bounce: 0, duration: 0.25, type: "spring" as const }
               }
             >
-              <div className="flex flex-col items-start" ref={elementRef}>
+              <div className="flex flex-col items-start">
                 <div className="flex w-full flex-row items-start justify-between gap-4">
                   <div>
                     <p className="text-foreground">{filename}</p>

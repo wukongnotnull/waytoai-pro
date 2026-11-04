@@ -111,8 +111,8 @@
       "source": "packages/smoothui/components/folder-reveal/index.tsx",
       "target": "packages/smoothui/components/folder-reveal/index.tsx",
       "originalSha256": "03ce08a14d3aae7eb57c1ea9d9d2e63bc824aa33a9218c7bbf9eea2ca74d881a",
-      "sha256": "478ebe257ce2340ee28a96b6ed2d9dde5ec863cc4a48150219821736f0a6cfda",
-      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+      "sha256": "0ca424b466bdbb868a64ba20f8c751807035cb55c9ea21457a8d8b66f9050936",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Use synchronous native paper transforms only under reactive reduced/static mode so an open fan clears the opaque flap on a frozen clock; preserve all normal Motion parameters and original source pin."
     },
     {
       "source": "packages/smoothui/components/time-machine-stack/index.tsx",
@@ -181,8 +181,8 @@
       "source": "packages/smoothui/components/image-metadata-preview/index.tsx",
       "target": "packages/smoothui/components/image-metadata-preview/index.tsx",
       "originalSha256": "0756310164b5906fee04cdd11876d891628f31b47c7e425f8b8cca34f568741c",
-      "sha256": "47d0e57476fb138773d56d6e4948c0de7299ce9b85f474db1fceac3ba63bedb3",
-      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+      "sha256": "e94760f2036bcdb8e4f8364f042233d337b3cf9d3a3b0c8f27a4955da9bbd18f",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock.; Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock."
     },
     {
       "source": "packages/smoothui/components/phototab/index.tsx",
