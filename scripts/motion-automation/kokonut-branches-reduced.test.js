@@ -15,7 +15,7 @@ beforeAll(async()=>{
  if(evidence)mkdirSync(evidence,{recursive:true})
  browser=await chromium.launch()
 })
-afterEach(async context=>{if(context.task.result?.state==='fail'&&fixture&&!fixture.captured)await recordBranchFailure(fixture.phase,new Error('Test runner failure before page teardown'));await page?.close();fixture=undefined})
+afterEach(async context=>{if(context.task.result?.state==='fail'&&fixture&&!fixture.captured)await recordBranchFailure(fixture.phase,new Error('Test runner failure before page teardown'));if(fixture&&page){await page.context().tracing.stop(context.task.result?.state==='fail'?{path:'.audit/screenshots/unit-branches-'+fixture.phase+'-trace.zip'}:{}).catch(()=>{})}await page?.close();fixture=undefined})
 afterAll(async()=>{await browser?.close()})
 
 async function railState(frame){return frame.getByRole('navigation',{name:'Branches',exact:true}).locator('svg>path').evaluateAll(paths=>paths.map(path=>{const s=getComputedStyle(path);return {dash:s.strokeDasharray,offset:s.strokeDashoffset,opacity:+s.opacity,stroke:s.stroke,width:parseFloat(s.strokeWidth),attributeDash:path.getAttribute('stroke-dasharray'),inlineDash:path.style.strokeDasharray}}))}
@@ -79,7 +79,7 @@ async function recordBranchFailure(phase,error){
  if(fixture?.captured||fixture?.phase!==phase)return
  const out='.audit/screenshots/unit-branches-'+phase+'-failure'
  mkdirSync('.audit/screenshots',{recursive:true})
- const diagnostic={fixture:{...fixture,elapsedMs:Date.now()-fixture.started},error:String(error?.stack||error),packets:await page?.evaluate(()=>window.__branchFixturePackets).catch(()=>null),current:await page?.frameLocator('iframe').locator('html').evaluate(()=>window.__branchFixtureRead?.()).catch(()=>null)}
+ const diagnostic={geometry:await page?.frameLocator('iframe').locator('[data-kokonut=ai-branches]').evaluate(root=>[...root.querySelectorAll('p,nav button')].map(el=>{const r=el.getBoundingClientRect();let left=Math.max(0,r.left),top=Math.max(0,r.top),right=Math.min(innerWidth,r.right),bottom=Math.min(innerHeight,r.bottom),opacity=1;for(let n=el;n;n=n.parentElement){const s=getComputedStyle(n),b=n.getBoundingClientRect();opacity*=+s.opacity;if(/hidden|clip|auto|scroll/.test(s.overflowX)){left=Math.max(left,b.left);right=Math.min(right,b.right)}if(/hidden|clip|auto|scroll/.test(s.overflowY)){top=Math.max(top,b.top);bottom=Math.min(bottom,b.bottom)}}return{text:el.textContent,label:el.getAttribute('aria-label'),rect:r.toJSON(),opacity,ratio:r.width*r.height?Math.max(0,right-left)*Math.max(0,bottom-top)/(r.width*r.height):0}})).catch(()=>null),fixture:{...fixture,elapsedMs:Date.now()-fixture.started},error:String(error?.stack||error),packets:await page?.evaluate(()=>window.__branchFixturePackets).catch(()=>null),current:await page?.frameLocator('iframe').locator('html').evaluate(()=>window.__branchFixtureRead?.()).catch(()=>null)}
  await page?.screenshot({path:out+'.png',timeout:2000}).catch(error=>{diagnostic.screenshotError=String(error)})
  writeFileSync(out+'.json',JSON.stringify(diagnostic,null,2)+'\n');fixture.captured=true;console.error('Branch fixture failure diagnostic: '+JSON.stringify(diagnostic))
 }
@@ -90,7 +90,7 @@ it.each(['early','mid'])('finishes branch edges and nodes when native reduced mo
  const clock=Buffer.from(readFileSync('public/motion-prompt/lucian/clock.js','utf8')).toString('base64')
  const frameScript=Buffer.from(readFileSync('scripts/motion-components/frame.js','utf8')).toString('base64')
  const style=readFileSync('public/motion-prompt/components/preview.css','utf8')+'\n'+readFileSync('scripts/motion-components/kokonut.css','utf8')
- stage('new-page');page=await browser.newPage({viewport:{width:700,height:600},reducedMotion:'no-preference'})
+ stage('new-page');page=await browser.newPage({viewport:{width:700,height:600},reducedMotion:'no-preference'});await page.context().tracing.start({screenshots:true,snapshots:true,sources:true})
  page.setDefaultTimeout(500)
  stage('parent-frame');await page.setContent('<iframe sandbox="allow-scripts" style="width:600px;height:450px;border:0"></iframe>')
  stage('parent-observer');await armParentPause(phase)
