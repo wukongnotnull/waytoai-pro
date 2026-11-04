@@ -223,8 +223,8 @@
       "source": "packages/smoothui/components/social-selector/index.tsx",
       "target": "packages/smoothui/components/social-selector/index.tsx",
       "originalSha256": "0b14789f2e94dea079b17e35878d59d29c967133bb372ddea350a5f91f3195b3",
-      "sha256": "0c719ad1cc33dc1531e5272f4d1788dffe134b9e2425d904844a8bd5bb543c3e",
-      "adaptation": "module alias only; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+      "sha256": "fcefb7df33bdaab1d5de4e1fb59a2acc5a10d847aea24b0886136bdafbeb93b9",
+      "adaptation": "module alias only; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Reduced motion must retain the actual selected-platform indicator position on a frozen clock; render its native final transform and keep the normal spring and shared layout plate unchanged."
     },
     {
       "source": "packages/smoothui/components/pixel-flow-field/index.tsx",

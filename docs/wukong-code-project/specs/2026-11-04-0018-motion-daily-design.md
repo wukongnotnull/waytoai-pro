@@ -46,3 +46,8 @@
 ## 09:38完整图库减少动态修订（直接通过）
 
 完整daily发现5条目在真实冻结clock下未到终态：Context SVG dash、Morph SVG几何、Unlock内容opacity/filter、Phototab Radix延后键盘focus、Reasoning延后自动收起。先修预检父消息：减少动态playing必须false，切换后同样发送真实静态协议；每例记录performance.now前后证明clock实际冻结，不能仅MQL变化。新模型10/10 RED复现。只适配上述5文件：静态SVG/原生DOM直接呈现目标；reduce键盘同步真实focus/click；reduce完成同步收起但用户控制优先。正常spring/easing/600ms延迟保持。增加成功勾号实际描边断言。源码、检查版本和产物变化后生成新计划并重新完整验收，原报告不覆盖。
+
+
+## 最终截图的几何修订（直接通过）
+
+最终20项实际正常模式截图复核发现Unlock内容与controls重叠8px、Social自绘图标尺寸未保留上游36px按钮节距，reduce指示环亦未跟随选择。真实几何断言6/9 RED（另Flow3组通过）后修：Unlock取消120px上限并用4px内部间距；自绘图标明确20px使按钮仍36px；Social减少动态直接呈现原生最终平移。正常动画参数不变。Flow正常截图先等实际虚拟clock完成上游1750ms重组，再要求更高字形掩模相关度；不增加case等待上限或更改产品时长。共享CSS变更使所有参考工程旧证据失效，重新独立构建11源；重新生成计划和完整矩阵，不把上一冻结通过当新版本通过。

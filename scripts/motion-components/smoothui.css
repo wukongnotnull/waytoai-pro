@@ -158,7 +158,7 @@ body[data-sample=country-picker] [role=listbox]{min-height:0;flex:1}
 body[data-sample=country-picker] .fixed{padding:8px}
 [data-smoothui=phototab] [role=tablist]{transform:none;bottom:4px;padding:2px 6px}
 [data-smoothui=phototab] [role=tab]{min-height:36px;min-width:36px}
-[data-smoothui=unlock-face-id] .new-demo>div{max-height:120px}
+[data-smoothui=unlock-face-id] .new-demo>div{max-height:none;gap:4px}
 [data-smoothui=ai-context-meter] .new-demo{gap:4px}
 [data-daily-new][data-reduced=true] *,[data-daily-new][data-reduced=true] *::before,[data-daily-new][data-reduced=true] *::after{transition-duration:0s!important;animation-duration:0s!important;animation-iteration-count:1!important}
 @media(max-height:230px){[data-daily-new]{padding:6px;gap:2px}[data-daily-new] .new-demo{gap:4px}[data-daily-new] .demo-button{min-height:30px;padding:3px 7px}[data-daily-new] .smooth-note{font-size:9px}[data-smoothui=folder-reveal] .new-demo{padding-top:25px}[data-smoothui=folder-reveal] .new-demo>div{transform:scale(.7);transform-origin:center bottom;margin-top:-25px;margin-bottom:-8px}}

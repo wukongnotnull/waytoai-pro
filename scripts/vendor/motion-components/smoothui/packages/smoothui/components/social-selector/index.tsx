@@ -134,6 +134,7 @@ export default function SocialSelector({
                 <span className="sr-only">{platform.name}</span>
               </button>
             ))}
+            {shouldReduceMotion ? <div className="absolute inset-0 z-0 h-9 w-9 rounded-full border bg-background" style={{transform:`translateX(${platforms.findIndex(p=>p.name===selectedPlatform.name)*(ICON_SIZE+ICON_GAP)}px)`}}/> : (
             <motion.div
               animate={
                 shouldReduceMotion
@@ -160,6 +161,7 @@ export default function SocialSelector({
                     }
               }
             />
+            )}
           </div>
         </div>
         <p className="text-md text-primary-foreground">
