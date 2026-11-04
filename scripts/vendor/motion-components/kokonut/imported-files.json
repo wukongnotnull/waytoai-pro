@@ -146,8 +146,8 @@
       "source": "components/kokonutui/photo-straighten.tsx",
       "target": "components/kokonutui/photo-straighten.tsx",
       "originalSha256": "d7670c46edcad17192034f2bab90d836fb06b28f0507ec449a0cb4ac5691ed7b",
-      "sha256": "8f6e3790eee56df2325e57e6ff6a8af9098b0a21d9b8163641d8f8ae64041cb6",
-      "adaptation": "module alias only; Replace only Next image primitive with a native local image retaining fill geometry; no external image service or new dependency."
+      "sha256": "5e8e97ac86b05aef0201568599fcad84f6ba09353582c71b838b8018746212e1",
+      "adaptation": "module alias only; Replace only Next image primitive with a native local image retaining fill geometry; no external image service or new dependency.; Subscribe the actual live correction to native preference changes.; Native reactive preference, not the initial-only library hook.; Use current preference for correction and reset.; Remove unused initial-only hook.; On real reduction commit the recorded actual Auto/reset/release correction, not a frozen spring intermediate.; Keep the actual requested final angle for an in-flight native reduction."
     },
     {
       "source": "components/kokonutui/pull-cord.tsx",
@@ -160,8 +160,8 @@
       "source": "components/kokonutui/receipt-printer.tsx",
       "target": "components/kokonutui/receipt-printer.tsx",
       "originalSha256": "e42fea7b144056f76567b51eca9f0c92cf660b5d9e72630329dfa4f8361340a3",
-      "sha256": "b41c369533095e35b9b98f26046263076a787d1adf29098276f1db2ad2b379f2",
-      "adaptation": "module alias only"
+      "sha256": "8c3dabb7261aec9b5c567785f2107fc444866e9b4b6f5d9373cf0a44ee38bb6d",
+      "adaptation": "module alias only; Complete actual in-flight line feed at the real hanging sheet on native reduction; settle falling to idle, retain normal physics/visibility scheduling.; Remove native preference subscription when the actual receipt instance unmounts.; Declare the actual stable phase setter used by reduced line-feed completion."
     },
     {
       "source": "components/kokonutui/signature-pad.tsx",
@@ -223,8 +223,8 @@
       "source": "components/kokonutui/ai-redact.tsx",
       "target": "components/kokonutui/ai-redact.tsx",
       "originalSha256": "7e3126b56f927293bf7c6967ef27be7382f703bfd68771b26f4f63b4f5d88517",
-      "sha256": "e4891414976824470c0c04a652bb6cbd6bde66bb0224864ebdc43c8e49d49c34",
-      "adaptation": "module alias only"
+      "sha256": "4ee73924582683267618d645d2becf9aa3f608a85183af652e983bb9fcc6d271",
+      "adaptation": "module alias only; Subscribe local reply streaming to the real native preference after the user action.; Flush actual full reply pieces when native motion reduction changes mid-reply.; Remove unused initial-only hook.; Use immediate readable reply scrolling under current native reduction."
     }
   ]
 }

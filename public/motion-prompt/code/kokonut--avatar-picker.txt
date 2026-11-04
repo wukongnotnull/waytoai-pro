@@ -5378,7 +5378,6 @@ import {
   AnimatePresence,
   MotionConfig,
   motion,
-  useReducedMotion,
 } from "motion/react";
 import {
   type KeyboardEvent,
@@ -5392,6 +5391,12 @@ import {
 import { cn } from "@kokonut/lib/utils";
 
 export type RedactKind = "email" | "phone" | "card" | "secret" | "name";
+
+function useNativeReducedMode() {
+  const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(()=>{const m=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>setReduced(m.matches);m.addEventListener('change',change);change();return()=>m.removeEventListener('change',change)},[]);
+  return reduced;
+}
 
 export interface AIRedactProps {
   title?: string;
@@ -5577,7 +5582,7 @@ export default function AIRedact({
   respond = demoRespond,
   className,
 }: AIRedactProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useNativeReducedMode();
   const [text, setText] = useState(defaultValue);
   const [kept, setKept] = useState<Set<string>>(new Set());
   const [messages, setMessages] = useState<Message[]>([]);
@@ -5636,7 +5641,7 @@ export default function AIRedact({
   useEffect(() => {
     const el = threadRef.current;
     if (messageCount > 0 && el) {
-      el.scrollTo({ top: el.scrollHeight + shown, behavior: "smooth" });
+      el.scrollTo({ top: el.scrollHeight + shown, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
   }, [messageCount, shown]);
 
@@ -13260,12 +13265,11 @@ import {
   motion,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
 // WayToAI: local native image preserves Next fill geometry without Next runtime or remote optimization.
 function Image({fill,priority:_priority,sizes:_sizes,unoptimized:_unoptimized,style,...props}: React.ImgHTMLAttributes<HTMLImageElement>&{fill?:boolean;priority?:boolean;sizes?:string;unoptimized?:boolean}) { return <img {...props} style={{...(fill?{position:'absolute',inset:0,width:'100%',height:'100%'} as const:{}),...style}}/>; }
-import { type KeyboardEvent, type PointerEvent, useRef, useState } from "react";
+import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from "react";
 import { cn } from "@kokonut/lib/utils";
 
 const MAX = 45;
@@ -13277,6 +13281,12 @@ const THROW = 0.18;
 const SNAP = 0.6;
 const SETTLE = { type: "spring", duration: 0.45, bounce: 0.1 } as const;
 const TICKS = Array.from({ length: MAX * 2 + 1 }, (_, i) => i - MAX);
+
+function useNativeReducedMode() {
+  const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(()=>{const m=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>setReduced(m.matches);m.addEventListener('change',change);change();return()=>m.removeEventListener('change',change)},[]);
+  return reduced;
+}
 
 export interface PhotoStraightenProps {
   src?: string;
@@ -13325,9 +13335,11 @@ export default function PhotoStraighten({
   onAngleChange,
   className,
 }: PhotoStraightenProps) {
-  const reduce = useReducedMotion();
+  const reduce = useNativeReducedMode();
   const angle = useMotionValue(defaultAngle);
   const settle = useRef<AnimationPlaybackControls | null>(null);
+  const goal = useRef(defaultAngle);
+  useEffect(() => { const media=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>{if(media.matches){settle.current?.stop();angle.set(goal.current);setAdjusting(false)}};media.addEventListener('change',change);return()=>media.removeEventListener('change',change)},[angle]);
   const drag = useRef<{
     x: number;
     from: number;
@@ -13354,6 +13366,7 @@ export default function PhotoStraighten({
   });
 
   const settleTo = (to: number) => {
+    goal.current = to;
     settle.current?.stop();
     if (reduce) {
       angle.set(to);
@@ -14627,6 +14640,17 @@ export default function ReceiptPrinter({
     s.reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const media=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const reduceChanged=()=>{
+      s.reduceMotion=media.matches;
+      if(!media.matches)return;
+      cancelAnimationFrame(s.raf);s.raf=0;s.last=0;
+      if(s.phase==='printing'){s.hidden=0;s.feedTarget=0;s.pause=0;placeAtSlot(0);draw();setPhaseBoth('hanging')}
+      else if(s.phase==='falling'){setPhaseBoth('idle')}
+      else if(s.phase==='hanging'){placeAtSlot(0);draw()}
+      if(printerRef.current)printerRef.current.style.transform='';
+    };
+    media.addEventListener('change',reduceChanged);
     measure();
     placeAtSlot(-s.height);
     draw();
@@ -14657,11 +14681,12 @@ export default function ReceiptPrinter({
     document.addEventListener("visibilitychange", update);
     return () => {
       intersection.disconnect();
+      media.removeEventListener('change',reduceChanged);
       document.removeEventListener("visibilitychange", update);
       cancelAnimationFrame(s.raf);
       s.raf = 0;
     };
-  }, [autoPrint, draw, measure, placeAtSlot, print, wake]);
+  }, [autoPrint, draw, measure, placeAtSlot, print, wake, setPhaseBoth]);
 
   const localPoint = (event: PointerEvent) => {
     const rect = cardRef.current?.getBoundingClientRect();
@@ -21459,8 +21484,8 @@ export function PreviewPresence({children,...props}:any){
       "source": "components/kokonutui/photo-straighten.tsx",
       "target": "components/kokonutui/photo-straighten.tsx",
       "originalSha256": "d7670c46edcad17192034f2bab90d836fb06b28f0507ec449a0cb4ac5691ed7b",
-      "sha256": "8f6e3790eee56df2325e57e6ff6a8af9098b0a21d9b8163641d8f8ae64041cb6",
-      "adaptation": "module alias only; Replace only Next image primitive with a native local image retaining fill geometry; no external image service or new dependency."
+      "sha256": "5e8e97ac86b05aef0201568599fcad84f6ba09353582c71b838b8018746212e1",
+      "adaptation": "module alias only; Replace only Next image primitive with a native local image retaining fill geometry; no external image service or new dependency.; Subscribe the actual live correction to native preference changes.; Native reactive preference, not the initial-only library hook.; Use current preference for correction and reset.; Remove unused initial-only hook.; On real reduction commit the recorded actual Auto/reset/release correction, not a frozen spring intermediate.; Keep the actual requested final angle for an in-flight native reduction."
     },
     {
       "source": "components/kokonutui/pull-cord.tsx",
@@ -21473,8 +21498,8 @@ export function PreviewPresence({children,...props}:any){
       "source": "components/kokonutui/receipt-printer.tsx",
       "target": "components/kokonutui/receipt-printer.tsx",
       "originalSha256": "e42fea7b144056f76567b51eca9f0c92cf660b5d9e72630329dfa4f8361340a3",
-      "sha256": "b41c369533095e35b9b98f26046263076a787d1adf29098276f1db2ad2b379f2",
-      "adaptation": "module alias only"
+      "sha256": "8c3dabb7261aec9b5c567785f2107fc444866e9b4b6f5d9373cf0a44ee38bb6d",
+      "adaptation": "module alias only; Complete actual in-flight line feed at the real hanging sheet on native reduction; settle falling to idle, retain normal physics/visibility scheduling.; Remove native preference subscription when the actual receipt instance unmounts.; Declare the actual stable phase setter used by reduced line-feed completion."
     },
     {
       "source": "components/kokonutui/signature-pad.tsx",
@@ -21536,8 +21561,8 @@ export function PreviewPresence({children,...props}:any){
       "source": "components/kokonutui/ai-redact.tsx",
       "target": "components/kokonutui/ai-redact.tsx",
       "originalSha256": "7e3126b56f927293bf7c6967ef27be7382f703bfd68771b26f4f63b4f5d88517",
-      "sha256": "e4891414976824470c0c04a652bb6cbd6bde66bb0224864ebdc43c8e49d49c34",
-      "adaptation": "module alias only"
+      "sha256": "4ee73924582683267618d645d2becf9aa3f608a85183af652e983bb9fcc6d271",
+      "adaptation": "module alias only; Subscribe local reply streaming to the real native preference after the user action.; Flush actual full reply pieces when native motion reduction changes mid-reply.; Remove unused initial-only hook.; Use immediate readable reply scrolling under current native reduction."
     }
   ]
 }

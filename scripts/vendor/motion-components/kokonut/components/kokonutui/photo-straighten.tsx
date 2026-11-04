@@ -17,12 +17,11 @@ import {
   motion,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useTransform,
 } from "motion/react";
 // WayToAI: local native image preserves Next fill geometry without Next runtime or remote optimization.
 function Image({fill,priority:_priority,sizes:_sizes,unoptimized:_unoptimized,style,...props}: React.ImgHTMLAttributes<HTMLImageElement>&{fill?:boolean;priority?:boolean;sizes?:string;unoptimized?:boolean}) { return <img {...props} style={{...(fill?{position:'absolute',inset:0,width:'100%',height:'100%'} as const:{}),...style}}/>; }
-import { type KeyboardEvent, type PointerEvent, useRef, useState } from "react";
+import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from "react";
 import { cn } from "@kokonut/lib/utils";
 
 const MAX = 45;
@@ -34,6 +33,12 @@ const THROW = 0.18;
 const SNAP = 0.6;
 const SETTLE = { type: "spring", duration: 0.45, bounce: 0.1 } as const;
 const TICKS = Array.from({ length: MAX * 2 + 1 }, (_, i) => i - MAX);
+
+function useNativeReducedMode() {
+  const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(()=>{const m=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>setReduced(m.matches);m.addEventListener('change',change);change();return()=>m.removeEventListener('change',change)},[]);
+  return reduced;
+}
 
 export interface PhotoStraightenProps {
   src?: string;
@@ -82,9 +87,11 @@ export default function PhotoStraighten({
   onAngleChange,
   className,
 }: PhotoStraightenProps) {
-  const reduce = useReducedMotion();
+  const reduce = useNativeReducedMode();
   const angle = useMotionValue(defaultAngle);
   const settle = useRef<AnimationPlaybackControls | null>(null);
+  const goal = useRef(defaultAngle);
+  useEffect(() => { const media=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>{if(media.matches){settle.current?.stop();angle.set(goal.current);setAdjusting(false)}};media.addEventListener('change',change);return()=>media.removeEventListener('change',change)},[angle]);
   const drag = useRef<{
     x: number;
     from: number;
@@ -111,6 +118,7 @@ export default function PhotoStraighten({
   });
 
   const settleTo = (to: number) => {
+    goal.current = to;
     settle.current?.stop();
     if (reduce) {
       angle.set(to);

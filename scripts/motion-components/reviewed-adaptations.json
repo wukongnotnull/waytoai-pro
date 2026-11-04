@@ -4299,5 +4299,109 @@
     "new": "    <Reorder.Item\n      data-queue-present={present}\n      animate",
     "expectedCount": 1,
     "why": "Expose only actual current row presence for reduced static painting."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "type PointerEvent, useRef, useState",
+    "new": "type PointerEvent, useEffect, useRef, useState",
+    "expectedCount": 1,
+    "why": "Subscribe the actual live correction to native preference changes."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "export interface PhotoStraightenProps {",
+    "new": "function useNativeReducedMode() {\n  const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n  useEffect(()=>{const m=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>setReduced(m.matches);m.addEventListener('change',change);change();return()=>m.removeEventListener('change',change)},[]);\n  return reduced;\n}\n\nexport interface PhotoStraightenProps {",
+    "expectedCount": 1,
+    "why": "Native reactive preference, not the initial-only library hook."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "useReducedMotion()",
+    "new": "useNativeReducedMode()",
+    "expectedCount": 1,
+    "why": "Use current preference for correction and reset."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "  useReducedMotion,\n",
+    "new": "",
+    "expectedCount": 1,
+    "why": "Remove unused initial-only hook."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "  const settle = useRef<AnimationPlaybackControls | null>(null);",
+    "new": "  const settle = useRef<AnimationPlaybackControls | null>(null);\n  const goal = useRef(defaultAngle);\n  useEffect(() => { const media=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>{if(media.matches){settle.current?.stop();angle.set(goal.current);setAdjusting(false)}};media.addEventListener('change',change);return()=>media.removeEventListener('change',change)},[angle]);",
+    "expectedCount": 1,
+    "why": "On real reduction commit the recorded actual Auto/reset/release correction, not a frozen spring intermediate."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "old": "  const settleTo = (to: number) => {\n    settle.current?.stop();",
+    "new": "  const settleTo = (to: number) => {\n    goal.current = to;\n    settle.current?.stop();",
+    "expectedCount": 1,
+    "why": "Keep the actual requested final angle for an in-flight native reduction."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-redact.tsx",
+    "old": "export interface AIRedactProps {",
+    "new": "function useNativeReducedMode() {\n  const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);\n  useEffect(()=>{const m=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>setReduced(m.matches);m.addEventListener('change',change);change();return()=>m.removeEventListener('change',change)},[]);\n  return reduced;\n}\n\nexport interface AIRedactProps {",
+    "expectedCount": 1,
+    "why": "Subscribe local reply streaming to the real native preference after the user action."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-redact.tsx",
+    "old": "useReducedMotion()",
+    "new": "useNativeReducedMode()",
+    "expectedCount": 1,
+    "why": "Flush actual full reply pieces when native motion reduction changes mid-reply."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-redact.tsx",
+    "old": "  useReducedMotion,\n",
+    "new": "",
+    "expectedCount": 1,
+    "why": "Remove unused initial-only hook."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-redact.tsx",
+    "old": "behavior: \"smooth\"",
+    "new": "behavior: window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches ? \"auto\" : \"smooth\"",
+    "expectedCount": 1,
+    "why": "Use immediate readable reply scrolling under current native reduction."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/receipt-printer.tsx",
+    "old": "    measure();\n    placeAtSlot(-s.height);",
+    "new": "    const media=window.matchMedia('(prefers-reduced-motion: reduce)');\n    const reduceChanged=()=>{\n      s.reduceMotion=media.matches;\n      if(!media.matches)return;\n      cancelAnimationFrame(s.raf);s.raf=0;s.last=0;\n      if(s.phase==='printing'){s.hidden=0;s.feedTarget=0;s.pause=0;placeAtSlot(0);draw();setPhaseBoth('hanging')}\n      else if(s.phase==='falling'){setPhaseBoth('idle')}\n      else if(s.phase==='hanging'){placeAtSlot(0);draw()}\n      if(printerRef.current)printerRef.current.style.transform='';\n    };\n    media.addEventListener('change',reduceChanged);\n    measure();\n    placeAtSlot(-s.height);",
+    "expectedCount": 1,
+    "why": "Complete actual in-flight line feed at the real hanging sheet on native reduction; settle falling to idle, retain normal physics/visibility scheduling."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/receipt-printer.tsx",
+    "old": "      intersection.disconnect();\n      document.removeEventListener(\"visibilitychange\", update);",
+    "new": "      intersection.disconnect();\n      media.removeEventListener('change',reduceChanged);\n      document.removeEventListener(\"visibilitychange\", update);",
+    "expectedCount": 1,
+    "why": "Remove native preference subscription when the actual receipt instance unmounts."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/receipt-printer.tsx",
+    "old": "  }, [autoPrint, draw, measure, placeAtSlot, print, wake]);",
+    "new": "  }, [autoPrint, draw, measure, placeAtSlot, print, wake, setPhaseBoth]);",
+    "expectedCount": 1,
+    "why": "Declare the actual stable phase setter used by reduced line-feed completion."
   }
 ]

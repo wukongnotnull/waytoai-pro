@@ -25,7 +25,6 @@ import {
   AnimatePresence,
   MotionConfig,
   motion,
-  useReducedMotion,
 } from "motion/react";
 import {
   type KeyboardEvent,
@@ -39,6 +38,12 @@ import {
 import { cn } from "@kokonut/lib/utils";
 
 export type RedactKind = "email" | "phone" | "card" | "secret" | "name";
+
+function useNativeReducedMode() {
+  const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(()=>{const m=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>setReduced(m.matches);m.addEventListener('change',change);change();return()=>m.removeEventListener('change',change)},[]);
+  return reduced;
+}
 
 export interface AIRedactProps {
   title?: string;
@@ -224,7 +229,7 @@ export default function AIRedact({
   respond = demoRespond,
   className,
 }: AIRedactProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useNativeReducedMode();
   const [text, setText] = useState(defaultValue);
   const [kept, setKept] = useState<Set<string>>(new Set());
   const [messages, setMessages] = useState<Message[]>([]);
@@ -283,7 +288,7 @@ export default function AIRedact({
   useEffect(() => {
     const el = threadRef.current;
     if (messageCount > 0 && el) {
-      el.scrollTo({ top: el.scrollHeight + shown, behavior: "smooth" });
+      el.scrollTo({ top: el.scrollHeight + shown, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
   }, [messageCount, shown]);
 

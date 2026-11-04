@@ -487,6 +487,17 @@ export default function ReceiptPrinter({
     s.reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const media=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const reduceChanged=()=>{
+      s.reduceMotion=media.matches;
+      if(!media.matches)return;
+      cancelAnimationFrame(s.raf);s.raf=0;s.last=0;
+      if(s.phase==='printing'){s.hidden=0;s.feedTarget=0;s.pause=0;placeAtSlot(0);draw();setPhaseBoth('hanging')}
+      else if(s.phase==='falling'){setPhaseBoth('idle')}
+      else if(s.phase==='hanging'){placeAtSlot(0);draw()}
+      if(printerRef.current)printerRef.current.style.transform='';
+    };
+    media.addEventListener('change',reduceChanged);
     measure();
     placeAtSlot(-s.height);
     draw();
@@ -517,11 +528,12 @@ export default function ReceiptPrinter({
     document.addEventListener("visibilitychange", update);
     return () => {
       intersection.disconnect();
+      media.removeEventListener('change',reduceChanged);
       document.removeEventListener("visibilitychange", update);
       cancelAnimationFrame(s.raf);
       s.raf = 0;
     };
-  }, [autoPrint, draw, measure, placeAtSlot, print, wake]);
+  }, [autoPrint, draw, measure, placeAtSlot, print, wake, setPhaseBoth]);
 
   const localPoint = (event: PointerEvent) => {
     const rect = cardRef.current?.getBoundingClientRect();
