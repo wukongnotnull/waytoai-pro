@@ -2179,5 +2179,13 @@
     "new": "</ArtifactPresence>",
     "expectedCount": 1,
     "why": "Use the selected pane and native indicator endpoint on mid-flight reduction in both exit and entry phases; retain tab DOM/focus and all normal transitions."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/country-picker/index.tsx",
+    "old": "createPortal(dialogContent, document.body)",
+    "new": "createPortal(dialogContent, document.querySelector('[data-smoothui=\"country-picker\"]') || document.body)",
+    "expectedCount": 1,
+    "why": "Keep the actual dialog in the stable themed demo host so selected text and surface retain the same palette; standalone consumers without that host retain the upstream body fallback. No state, focus, animation or global CSS change."
   }
 ]

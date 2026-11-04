@@ -4,7 +4,7 @@ import {build} from 'esbuild'
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {samples} from '../motion-components/catalog.mjs'
-import {assertFolderOpen,assertMetadataOpen,newDailySlugs} from './daily-20261104-checks.mjs'
+import {assertFolderOpen,assertMetadataOpen,assertCountryTheme,newDailySlugs} from './daily-20261104-checks.mjs'
 import {beginNewMidAction,assertNewMidEndpoint} from './daily-20261104-mid.mjs'
 let browser,bundle
 beforeAll(async()=>{
@@ -109,4 +109,18 @@ it.each([...newDailySlugs].filter(slug=>slug!=='vpn-widget').map(slug=>({slug,de
  let last;try{await expect.poll(async()=>{try{await assertNewMidEndpoint(f,{slug});return true}catch(error){last=error;return false}},{timeout:2500}).toBe(true)}catch(error){throw last??error}
  if(input){await input.press('Escape');await expect.poll(()=>f.getByRole('button',{name:'Country: CN',exact:true}).evaluate(el=>document.activeElement===el)).toBe(true)}
  }catch(error){const out='.audit/mid-parent-order-red';mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/'+slug+'-'+Date.now()+'.png'});throw error}finally{await page.close()}
+})
+
+it.each(['normal','initial','toggle'])('keeps the country portal in its actual host theme with readable selected text in %s mode',async mode=>{
+ const page=await browser.newPage({viewport:{width:390,height:640},reducedMotion:mode==='initial'?'reduce':'no-preference'})
+ try{
+  await page.setContent('<iframe sandbox="allow-scripts" style="width:327px;height:184px;border:0"></iframe>')
+  const style=readFileSync('public/motion-prompt/components/preview.css','utf8'),clock=Buffer.from(readFileSync('scripts/data/preview-clock.js')).toString('base64'),frame=Buffer.from(readFileSync('scripts/motion-components/frame.js')).toString('base64')
+  await page.locator('iframe').evaluate((el,{style,bundle,clock,frame})=>{el.srcdoc='<!doctype html><script src="data:text/javascript;base64,'+clock+'"></script><style>'+style+'</style><body data-sample="country-picker"><div id="root"></div><script src="data:text/javascript;base64,'+frame+'"></script><script src="data:text/javascript;base64,'+bundle+'"></script>'},{style,bundle,clock,frame})
+  const f=page.frameLocator('iframe'),button=f.getByRole('button',{name:'Country: CN',exact:true});await button.waitFor()
+  const transport=()=>page.locator('iframe').evaluate(el=>el.contentWindow.postMessage({type:'mp-lucian-play',playing:!matchMedia('(prefers-reduced-motion: reduce)').matches,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches},'*'))
+  await transport();await button.press('Enter')
+  if(mode==='toggle'){await page.waitForTimeout(60);await page.emulateMedia({reducedMotion:'reduce'});await transport()}
+  await assertCountryTheme(f)
+ }catch(error){const out='.audit/country-theme-red';mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/'+mode+'-'+Date.now()+'.png'});throw error}finally{await page.close()}
 })
