@@ -1875,5 +1875,309 @@
     "new": "              <div className=\"flex flex-col items-start\">",
     "expectedCount": 1,
     "why": "Measure the actual outer panel and baseline controls; retain the source 0.25s lift in normal mode and synchronously paint its same readable endpoint on a frozen reduced-motion clock."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/country-picker/index.tsx",
+    "old": "  const dialogContent = (\n    <AnimatePresence>",
+    "new": "  const dialogContent = (\n    <>\n    {shouldReduceMotion ? <style>{`[data-country-layer=\"${listboxId}\"]{opacity:${open ? 1 : 0}!important;transform:none!important;filter:none!important;${open ? \"\" : \"visibility:hidden!important;pointer-events:none!important;\"}}`}</style> : null}\n    <AnimatePresence>",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/country-picker/index.tsx",
+    "old": "    </AnimatePresence>\n  );",
+    "new": "    </AnimatePresence>\n    </>\n  );",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/country-picker/index.tsx",
+    "old": "<motion.div\n",
+    "new": "<motion.div\n            data-country-layer={listboxId}\n",
+    "expectedCount": 3,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/unlock-face-id/index.tsx",
+    "old": "  const canAnimate = !shouldReduceMotion;",
+    "new": "  const canAnimate = !shouldReduceMotion;\n  const IconContainer = canAnimate ? motion.svg : \"svg\";",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/unlock-face-id/index.tsx",
+    "old": "<motion.svg\n          animate={{\n            x: status === \"error\" && canAnimate ? SHAKE_KEYFRAMES : 0,\n          }}",
+    "new": "<IconContainer\n          animate={canAnimate ? { x: status === \"error\" ? SHAKE_KEYFRAMES : 0 } : undefined}",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/unlock-face-id/index.tsx",
+    "old": "              : INSTANT\n          }\n          viewBox",
+    "new": "              : undefined\n          }\n          viewBox",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/unlock-face-id/index.tsx",
+    "old": "</motion.svg>",
+    "new": "</IconContainer>",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "import { useEffect, useState } from \"react\";",
+    "new": "import { Fragment, useEffect, useState } from \"react\";",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "  const shouldReduceMotion = useReducedMotion();",
+    "new": "  const shouldReduceMotion = useReducedMotion();\n  const MetadataPresence = shouldReduceMotion ? Fragment : AnimatePresence;",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "<AnimatePresence>",
+    "new": "<MetadataPresence>",
+    "expectedCount": 2,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/image-metadata-preview/index.tsx",
+    "old": "</AnimatePresence>",
+    "new": "</MetadataPresence>",
+    "expectedCount": 2,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ransom-note/index.tsx",
+    "old": "        {scraps.map((scrap, index) => {",
+    "new": "        {scraps.map((scrap, index) => {\n          if (shouldReduceMotion) return <span\n            className={cn(\"inline-block select-none whitespace-pre\", !scrap.isWhitespace && \"rounded-sm px-1 py-0.5 shadow-sm ring-1 ring-black/10\")}\n            key={index}\n            style={{backgroundColor:scrap.backgroundColor,color:scrap.isWhitespace ? undefined : SCRAP_TEXT_COLOR,fontFamily:scrap.fontFamily,fontSize:`${scrap.fontScale}em`,transform:`rotate(${scrap.rotation}deg) skewX(${scrap.skew}deg)`,transformOrigin:\"50% 50%\",opacity:1}}\n          >{scrap.char}</span>;",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/social-selector/index.tsx",
+    "old": "  const shouldReduceMotion = useReducedMotion();",
+    "new": "  const shouldReduceMotion = useReducedMotion();\n  const DomainLink = shouldReduceMotion ? \"a\" : motion.a;",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/social-selector/index.tsx",
+    "old": "<motion.a",
+    "new": "<DomainLink",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/social-selector/index.tsx",
+    "old": "</motion.a>",
+    "new": "</DomainLink>",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/social-selector/index.tsx",
+    "old": "? { opacity: 1 }",
+    "new": "? undefined",
+    "expectedCount": 2,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/social-selector/index.tsx",
+    "old": "? { opacity: 0, transition: { duration: 0 } }",
+    "new": "? undefined",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/social-selector/index.tsx",
+    "old": "shouldReduceMotion ? { duration: 0 } : { duration: 0.25 }",
+    "new": "shouldReduceMotion ? undefined : { duration: 0.25 }",
+    "expectedCount": 1,
+    "why": "Finish the existing reduced-motion visual endpoint immediately when the real parent freezes an in-flight clock; preserve normal animation and interactive state."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-context-meter/index.tsx",
+    "old": "import { useState } from \"react\";",
+    "new": "import { Fragment, useState } from \"react\";",
+    "expectedCount": 1,
+    "why": "Clear the already-started informational popover presentation on a real mid-animation reduced preference, retaining the trigger DOM, focus, state and normal180ms easing."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-context-meter/index.tsx",
+    "old": "  const shouldReduceMotion = useReducedMotion();",
+    "new": "  const shouldReduceMotion = useReducedMotion();\n  const ContextPresence = shouldReduceMotion ? Fragment : AnimatePresence;",
+    "expectedCount": 1,
+    "why": "Clear the already-started informational popover presentation on a real mid-animation reduced preference, retaining the trigger DOM, focus, state and normal180ms easing."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-context-meter/index.tsx",
+    "old": "<AnimatePresence>",
+    "new": "<ContextPresence>",
+    "expectedCount": 1,
+    "why": "Clear the already-started informational popover presentation on a real mid-animation reduced preference, retaining the trigger DOM, focus, state and normal180ms easing."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-context-meter/index.tsx",
+    "old": "</AnimatePresence>",
+    "new": "</ContextPresence>",
+    "expectedCount": 1,
+    "why": "Clear the already-started informational popover presentation on a real mid-animation reduced preference, retaining the trigger DOM, focus, state and normal180ms easing."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-task-list/index.tsx",
+    "old": "  const isFailed = status === \"failed\";",
+    "new": "  const isFailed = status === \"failed\";\n  const Box = shouldReduceMotion ? \"rect\" : motion.rect;",
+    "expectedCount": 1,
+    "why": "Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-task-list/index.tsx",
+    "old": "<motion.rect\n          animate={{\n            fillOpacity: isDone ? 0.12 : 0,\n            stroke: boxStroke(status),\n          }}",
+    "new": "<Box\n          animate={shouldReduceMotion ? undefined : { fillOpacity:isDone ? 0.12 : 0,stroke:boxStroke(status) }}\n          fillOpacity={shouldReduceMotion ? (isDone ? 0.12 : 0) : undefined}\n          stroke={shouldReduceMotion ? boxStroke(status) : undefined}",
+    "expectedCount": 1,
+    "why": "Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-task-list/index.tsx",
+    "old": "transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.2 }}",
+    "new": "transition={shouldReduceMotion ? undefined : { duration: 0.2 }}",
+    "expectedCount": 1,
+    "why": "Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-task-list/index.tsx",
+    "old": "  const isRunning = task.status === \"running\";",
+    "new": "  const isRunning = task.status === \"running\";\n  const Row = shouldReduceMotion ? \"li\" : motion.li;",
+    "expectedCount": 1,
+    "why": "Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-task-list/index.tsx",
+    "old": "<motion.li",
+    "new": "<Row",
+    "expectedCount": 1,
+    "why": "Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-task-list/index.tsx",
+    "old": "</motion.li>",
+    "new": "</Row>",
+    "expectedCount": 1,
+    "why": "Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-task-list/index.tsx",
+    "old": "animate={{\n        opacity: isDone ? 0.65 : 1,\n        y: isDone && !shouldReduceMotion ? 1 : 0,\n      }}",
+    "new": "animate={shouldReduceMotion ? undefined : {opacity:isDone ? 0.65 : 1,y:isDone ? 1 : 0}}",
+    "expectedCount": 1,
+    "why": "Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-task-list/index.tsx",
+    "old": "style={{ paddingLeft: depth * 20 }}",
+    "new": "style={{ paddingLeft: depth * 20,opacity:shouldReduceMotion ? (isDone ? 0.65 : 1) : undefined }}",
+    "expectedCount": 1,
+    "why": "Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-task-list/index.tsx",
+    "old": "transition={shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT}",
+    "new": "transition={shouldReduceMotion ? undefined : SPRING_DEFAULT}",
+    "expectedCount": 1,
+    "why": "Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-artifact/index.tsx",
+    "old": "import { type ReactNode, useEffect, useId, useState } from \"react\";",
+    "new": "import { Fragment, type ReactNode, useEffect, useId, useState } from \"react\";",
+    "expectedCount": 1,
+    "why": "Use the selected pane and native indicator endpoint on mid-flight reduction in both exit and entry phases; retain tab DOM/focus and all normal transitions."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-artifact/index.tsx",
+    "old": "  const shouldReduceMotion = useReducedMotion();",
+    "new": "  const shouldReduceMotion = useReducedMotion();\n  const Indicator = shouldReduceMotion ? \"span\" : motion.span;\n  const ArtifactPresence = shouldReduceMotion ? Fragment : AnimatePresence;",
+    "expectedCount": 1,
+    "why": "Use the selected pane and native indicator endpoint on mid-flight reduction in both exit and entry phases; retain tab DOM/focus and all normal transitions."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-artifact/index.tsx",
+    "old": "<motion.span",
+    "new": "<Indicator",
+    "expectedCount": 1,
+    "why": "Use the selected pane and native indicator endpoint on mid-flight reduction in both exit and entry phases; retain tab DOM/focus and all normal transitions."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-artifact/index.tsx",
+    "old": "layoutId={`${indicatorId}-indicator`}",
+    "new": "layoutId={shouldReduceMotion ? undefined : `${indicatorId}-indicator`}",
+    "expectedCount": 1,
+    "why": "Use the selected pane and native indicator endpoint on mid-flight reduction in both exit and entry phases; retain tab DOM/focus and all normal transitions."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-artifact/index.tsx",
+    "old": "shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT",
+    "new": "shouldReduceMotion ? undefined : SPRING_DEFAULT",
+    "expectedCount": 1,
+    "why": "Use the selected pane and native indicator endpoint on mid-flight reduction in both exit and entry phases; retain tab DOM/focus and all normal transitions."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-artifact/index.tsx",
+    "old": "<AnimatePresence custom={direction} initial={false} mode=\"wait\">",
+    "new": "<ArtifactPresence {...(shouldReduceMotion ? {} : {custom:direction,initial:false,mode:\"wait\" as const})}>",
+    "expectedCount": 1,
+    "why": "Use the selected pane and native indicator endpoint on mid-flight reduction in both exit and entry phases; retain tab DOM/focus and all normal transitions."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/ai-artifact/index.tsx",
+    "old": "</AnimatePresence>",
+    "new": "</ArtifactPresence>",
+    "expectedCount": 1,
+    "why": "Use the selected pane and native indicator endpoint on mid-flight reduction in both exit and entry phases; retain tab DOM/focus and all normal transitions."
   }
 ]

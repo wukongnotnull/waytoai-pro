@@ -4,7 +4,8 @@ import {build} from 'esbuild'
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {samples} from '../motion-components/catalog.mjs'
-import {assertFolderOpen,assertMetadataOpen} from './daily-20261104-checks.mjs'
+import {assertFolderOpen,assertMetadataOpen,newDailySlugs} from './daily-20261104-checks.mjs'
+import {beginNewMidAction,assertNewMidEndpoint} from './daily-20261104-mid.mjs'
 let browser,bundle
 beforeAll(async()=>{
  const result=await build({entryPoints:['scripts/motion-components/smoothui.tsx'],bundle:true,write:false,format:'iife',jsx:'automatic',minify:true,define:{'process.env.NODE_ENV':'"production"'},alias:{'@smoothui':resolve('scripts/vendor/motion-components/smoothui')}})
@@ -86,4 +87,26 @@ it.each(['normal','initial','toggle'])('keeps the actual opened metadata image a
  let lastGeometryError;try{await expect.poll(async()=>{try{await assertMetadataOpen(f);return true}catch(error){lastGeometryError=error;return false}},{timeout:2500}).toBe(true)}catch(error){throw lastGeometryError??error}
  await f.getByRole('button',{name:'Close metadata preview',exact:true}).press('Enter');await f.getByRole('button',{name:'Open Metadata Preview',exact:true}).waitFor()
  }catch(error){const out='.audit/metadata-visible-red';mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/'+mode+'-'+Date.now()+'.png'});throw error}finally{await page.close()}
+})
+
+it.each([...newDailySlugs].filter(slug=>slug!=='vpn-widget').map(slug=>({slug,delay:60})).concat([{slug:'ai-artifact',delay:300}]))('settles real in-flight $slug visuals after $delay ms when the actual parent MQL listener freezes the child clock',async ({slug,delay})=>{
+ const page=await browser.newPage({viewport:{width:390,height:640},reducedMotion:'no-preference'})
+ try{
+ await page.setContent('<iframe sandbox="allow-scripts" style="width:327px;height:184px;border:0"></iframe>')
+ // Actual product order: the parent MQL handler sends pause while child React effects are updating.
+ await page.evaluate(()=>{window.__parentMotionMedia=matchMedia('(prefers-reduced-motion: reduce)');if(window.__parentMotionMedia.matches)throw Error('Fixture must start without reduction');window.__parentMotionMedia.addEventListener('change',e=>document.querySelector('iframe').contentWindow.postMessage({type:'mp-lucian-play',playing:!e.matches,reducedMotion:e.matches},'*'))})
+ const frame=Buffer.from(readFileSync('scripts/motion-components/frame.js')).toString('base64');const style=readFileSync('public/motion-prompt/components/preview.css','utf8'),clock=Buffer.from(readFileSync('scripts/data/preview-clock.js')).toString('base64')
+ await page.locator('iframe').evaluate((el,{style,bundle,clock,slug,frame})=>{el.srcdoc='<!doctype html><script src="data:text/javascript;base64,'+clock+'"></script><style>'+style+'</style><body data-sample="'+slug+'"><div id="root"></div><script src="data:text/javascript;base64,'+frame+'"></script><script src="data:text/javascript;base64,'+bundle+'"></script>'},{style,bundle,clock,slug,frame})
+ const f=page.frameLocator('iframe');await f.locator('#root main').waitFor()
+ await page.locator('iframe').evaluate(el=>el.contentWindow.postMessage({type:'mp-lucian-play',playing:true,reducedMotion:false},'*'));await f.locator('body').evaluate(async()=>{await document.fonts.ready})
+ await beginNewMidAction(f,{slug});
+ const input=slug==='country-picker'?f.getByRole('combobox',{name:'Search countries'}):null
+ const nativeInput=input?await input.elementHandle():null
+ if(input){await input.fill('Uni');await input.evaluate(el=>el.setSelectionRange(1,2))}
+ await page.waitForTimeout(delay);await page.emulateMedia({reducedMotion:'reduce'});await f.locator('html[data-static=true]').waitFor()
+ const before=await f.locator('html').evaluate(()=>performance.now());await page.waitForTimeout(80);expect(await f.locator('html').evaluate(()=>performance.now())).toBe(before)
+ if(input){expect(await nativeInput.evaluate(el=>el.isConnected&&document.activeElement===el)).toBe(true);expect(await input.inputValue()).toBe('Uni');expect(await input.evaluate(el=>[el.selectionStart,el.selectionEnd])).toEqual([1,2])}
+ let last;try{await expect.poll(async()=>{try{await assertNewMidEndpoint(f,{slug});return true}catch(error){last=error;return false}},{timeout:2500}).toBe(true)}catch(error){throw last??error}
+ if(input){await input.press('Escape');await expect.poll(()=>f.getByRole('button',{name:'Country: CN',exact:true}).evaluate(el=>document.activeElement===el)).toBe(true)}
+ }catch(error){const out='.audit/mid-parent-order-red';mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/'+slug+'-'+Date.now()+'.png'});throw error}finally{await page.close()}
 })

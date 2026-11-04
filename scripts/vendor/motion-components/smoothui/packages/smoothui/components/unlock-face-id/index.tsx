@@ -251,6 +251,7 @@ const UnlockFaceId = ({
 }: UnlockFaceIdProps) => {
   const shouldReduceMotion = Boolean(useReducedMotion());
   const canAnimate = !shouldReduceMotion;
+  const IconContainer = canAnimate ? motion.svg : "svg";
   const isControlled = controlledStatus !== undefined;
   const [internalStatus, setInternalStatus] = useState<UnlockStatus>("idle");
   const status = isControlled ? controlledStatus : internalStatus;
@@ -315,16 +316,14 @@ const UnlockFaceId = ({
         style={{ height: size, width: size }}
         type="button"
       >
-        <motion.svg
-          animate={{
-            x: status === "error" && canAnimate ? SHAKE_KEYFRAMES : 0,
-          }}
+        <IconContainer
+          animate={canAnimate ? { x: status === "error" ? SHAKE_KEYFRAMES : 0 } : undefined}
           aria-hidden="true"
           className="h-full w-full overflow-visible"
           transition={
             canAnimate
               ? { duration: SHAKE_DURATION, ease: EASE_IN_OUT }
-              : INSTANT
+              : undefined
           }
           viewBox={`0 0 ${VIEWBOX} ${VIEWBOX}`}
         >
@@ -366,7 +365,7 @@ const UnlockFaceId = ({
               />
             )}
           </AnimatePresence>
-        </motion.svg>
+        </IconContainer>
       </button>
 
       <p

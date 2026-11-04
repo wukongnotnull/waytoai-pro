@@ -105,6 +105,7 @@ export default function SocialSelector({
     platforms[0]
   );
   const shouldReduceMotion = useReducedMotion();
+  const DomainLink = shouldReduceMotion ? "a" : motion.a;
   const selectedPlatform = controlledSelected ?? internalSelected;
 
   return (
@@ -167,32 +168,32 @@ export default function SocialSelector({
         <p className="text-md text-primary-foreground">
           Updates on{" "}
           <span className="font-medium text-foreground">
-            <motion.a
+            <DomainLink
               animate={
                 shouldReduceMotion
-                  ? { opacity: 1 }
+                  ? undefined
                   : { filter: "blur(0px)", opacity: 1, y: 0 }
               }
               exit={
                 shouldReduceMotion
-                  ? { opacity: 0, transition: { duration: 0 } }
+                  ? undefined
                   : { filter: "blur(5px)", opacity: 0, y: -10 }
               }
               href={selectedPlatform.url}
               initial={
                 shouldReduceMotion
-                  ? { opacity: 1 }
+                  ? undefined
                   : { filter: "blur(5px)", opacity: 0, y: 10 }
               }
               key={selectedPlatform.domain}
               rel="noopener noreferrer"
               target="_blank"
               transition={
-                shouldReduceMotion ? { duration: 0 } : { duration: 0.25 }
+                shouldReduceMotion ? undefined : { duration: 0.25 }
               }
             >
               {selectedPlatform.domain}
-            </motion.a>
+            </DomainLink>
           </span>
           <br />
           <a

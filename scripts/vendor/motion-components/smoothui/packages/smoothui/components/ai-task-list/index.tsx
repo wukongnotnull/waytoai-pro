@@ -59,6 +59,7 @@ const TaskBox = ({
 }) => {
   const isDone = status === "done";
   const isFailed = status === "failed";
+  const Box = shouldReduceMotion ? "rect" : motion.rect;
 
   return (
     <span className="mt-0.5 flex size-3.5 shrink-0 items-center justify-center">
@@ -67,16 +68,15 @@ const TaskBox = ({
         className="size-3.5"
         viewBox={`0 0 ${BOX_SIZE} ${BOX_SIZE}`}
       >
-        <motion.rect
-          animate={{
-            fillOpacity: isDone ? 0.12 : 0,
-            stroke: boxStroke(status),
-          }}
+        <Box
+          animate={shouldReduceMotion ? undefined : { fillOpacity:isDone ? 0.12 : 0,stroke:boxStroke(status) }}
+          fillOpacity={shouldReduceMotion ? (isDone ? 0.12 : 0) : undefined}
+          stroke={shouldReduceMotion ? boxStroke(status) : undefined}
           fill={isFailed ? DANGER_COLOR : SUCCESS_COLOR}
           height={12}
           rx={3.5}
           strokeWidth={1.4}
-          transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.2 }}
+          transition={shouldReduceMotion ? undefined : { duration: 0.2 }}
           width={12}
           x={1}
           y={1}
@@ -130,19 +130,17 @@ const TaskRow = ({
   task: AITask;
 }) => {
   const isRunning = task.status === "running";
+  const Row = shouldReduceMotion ? "li" : motion.li;
   const isDone = task.status === "done";
 
   return (
-    <motion.li
+    <Row
       // Completed rows settle down a pixel and lose a little contrast: they go
       // quiet so whatever is running is the only thing asking for attention.
-      animate={{
-        opacity: isDone ? 0.65 : 1,
-        y: isDone && !shouldReduceMotion ? 1 : 0,
-      }}
+      animate={shouldReduceMotion ? undefined : {opacity:isDone ? 0.65 : 1,y:isDone ? 1 : 0}}
       className="list-none"
-      style={{ paddingLeft: depth * 20 }}
-      transition={shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT}
+      style={{ paddingLeft: depth * 20,opacity:shouldReduceMotion ? (isDone ? 0.65 : 1) : undefined }}
+      transition={shouldReduceMotion ? undefined : SPRING_DEFAULT}
     >
       <span className="relative flex items-start gap-2 py-1">
         <TaskBox shouldReduceMotion={shouldReduceMotion} status={task.status} />
@@ -177,7 +175,7 @@ const TaskRow = ({
           />
         )}
       </span>
-    </motion.li>
+    </Row>
   );
 };
 

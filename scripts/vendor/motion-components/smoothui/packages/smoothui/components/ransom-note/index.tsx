@@ -213,6 +213,11 @@ const RansomNote = ({
         className="flex flex-wrap items-baseline leading-none"
       >
         {scraps.map((scrap, index) => {
+          if (shouldReduceMotion) return <span
+            className={cn("inline-block select-none whitespace-pre", !scrap.isWhitespace && "rounded-sm px-1 py-0.5 shadow-sm ring-1 ring-black/10")}
+            key={index}
+            style={{backgroundColor:scrap.backgroundColor,color:scrap.isWhitespace ? undefined : SCRAP_TEXT_COLOR,fontFamily:scrap.fontFamily,fontSize:`${scrap.fontScale}em`,transform:`rotate(${scrap.rotation}deg) skewX(${scrap.skew}deg)`,transformOrigin:"50% 50%",opacity:1}}
+          >{scrap.char}</span>;
           const restState: RansomNoteRestState = {
             opacity: 1,
             rotate: scrap.rotation,
