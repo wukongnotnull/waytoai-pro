@@ -42,3 +42,58 @@
  [data-kokonut=spending-ring] [role=slider]>.pointer-events-none p:nth-child(2){font-size:18px;line-height:24px}
  [data-kokonut=spending-ring] [role=slider]>.pointer-events-none p:last-child{font-size:9px;line-height:12px;max-width:64px}
 }
+
+/* This daily batch scrolls its actual source controls in short isolated frames. */
+.daily05-shell{padding:8px;gap:5px;height:100%;min-height:0;grid-template-rows:minmax(0,1fr) auto auto}
+.daily05-stage{display:block;overflow:auto;min-height:0;padding:8px;overscroll-behavior:contain}
+.daily05-content{width:100%;max-width:430px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding-bottom:20px}
+.daily05-widget{width:100%;max-width:100%!important;flex-shrink:0}.daily05-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.daily05-result{font-size:11px;line-height:1.4;max-height:48px;overflow:auto;overflow-wrap:anywhere;text-align:center}.daily05-content details{width:100%;font-size:12px}.daily05-content textarea{max-width:100%;width:100%;min-height:50px}
+@media(max-height:230px){.daily05-shell{padding:4px;gap:3px}.daily05-shell>.daily-note{display:none}.daily05-result{max-height:30px;font-size:10px}.daily05-stage{padding:4px}}
+
+/* Keep the 28px total line fully readable inside its rolling-value window. */
+.daily05-content[data-kokonut=stay-picker] .relative.h-6.overflow-hidden{height:28px}
+
+/* Static endpoints use real current layout/selection values, never an animated intermediate. */
+.daily05-shell[data-reduced=true] [data-kokonut=marking-menu] [role=menu]{opacity:1!important;transform:none!important}
+.daily05-shell[data-reduced=true] [data-kokonut=marking-menu] [role=menuitem]{opacity:1!important;transform:translate(var(--marking-static-x),var(--marking-static-y))!important}
+.daily05-shell[data-reduced=true] [data-kokonut=marking-menu] [data-marking-wedge=true]{opacity:1!important;transform:rotate(var(--marking-static-rotation))!important}
+.daily05-shell[data-reduced=true] [data-kokonut=marking-menu] [data-marking-wedge=false]{opacity:0!important}
+.daily05-shell[data-reduced=true] [data-kokonut=stay-picker] .relative.h-6.overflow-hidden>p:not([data-motion-pop-id]),
+.daily05-shell[data-reduced=true] [data-kokonut=card-field] button>span.inline-flex.items-center.gap-2:not([data-motion-pop-id]){opacity:1!important;transform:none!important}
+.daily05-shell[data-reduced=true] [data-kokonut=stay-picker] .relative.h-6.overflow-hidden>[data-motion-pop-id],
+.daily05-shell[data-reduced=true] [data-kokonut=card-field] button>[data-motion-pop-id]{display:none!important}
+
+.daily05-shell[data-reduced=true] [data-marking-open=false] [role=menu]{display:none!important}
+
+.daily05-content[data-kokonut=synced-transcript] [aria-label=Transcript]{height:min(18rem,calc(100svh - 84px))}
+
+.daily05-content[data-kokonut=synced-transcript] .daily05-widget,.daily05-content[data-kokonut=synced-transcript] .daily05-widget>div,.daily05-content[data-kokonut=synced-transcript] [aria-label=Transcript]{min-width:0;max-width:100%}
+.daily05-content[data-kokonut=synced-transcript] [aria-label=Transcript]{width:100%}
+
+.daily05-shell{width:100%;grid-template-columns:minmax(0,1fr)}
+.daily05-stage,.daily05-content{min-width:0}
+.daily05-shell[data-reduced=true] [data-kokonut=team-selector] [data-team-seat]{opacity:1!important;transform:none!important}
+.daily05-shell[data-reduced=true] [data-kokonut=team-selector] [data-team-seat][data-motion-pop-id]{display:none!important}
+.daily05-shell[data-reduced=true] [data-kokonut=boarding-pass] span[style*="opacity"]:not([data-motion-pop-id]){opacity:1!important;transform:none!important}
+.daily05-shell[data-reduced=true] [data-kokonut=boarding-pass] [data-motion-pop-id]{display:none!important}
+
+.daily05-shell[data-reduced=true] [data-kokonut=ai-memory] [data-memory-present=true]{opacity:1!important;height:auto!important}
+.daily05-shell[data-reduced=true] [data-kokonut=ai-memory] [data-memory-present=false]{display:none!important}
+.daily05-shell[data-reduced=true] [data-kokonut=ai-memory] [data-memory-undo=true]>div{opacity:1!important;transform:none!important}
+.daily05-shell[data-reduced=true] [data-kokonut=ai-memory] [data-memory-undo=false]>div{display:none!important}
+
+.daily05-shell[data-reduced=true] [data-kokonut=avatar-picker] [data-avatar-coin],
+.daily05-shell[data-reduced=true] [data-kokonut=avatar-picker] [data-avatar-slot-face]{opacity:1!important;transform:none!important}
+.daily05-shell[data-reduced=true] [data-kokonut=avatar-picker] [data-avatar-coin]>[role=img],
+.daily05-shell[data-reduced=true] [data-kokonut=avatar-picker] [data-avatar-eyes]{transform:none!important}
+.daily05-shell[data-reduced=true] [data-kokonut=avatar-picker] [data-avatar-shade]{opacity:0!important}
+
+.daily05-shell[data-reduced=true] [data-kokonut=ai-message-queue] [data-queue-entry],
+.daily05-shell[data-reduced=true] [data-kokonut=ai-message-queue] [data-queue-reply],
+.daily05-shell[data-reduced=true] [data-kokonut=ai-message-queue] [data-queue-present=true],
+.daily05-shell[data-reduced=true] [data-kokonut=ai-message-queue] [data-queue-action-item]{opacity:1!important;filter:none!important;transform:none!important}
+.daily05-shell[data-reduced=true] [data-kokonut=ai-message-queue] [data-queue-present=false],
+.daily05-shell[data-reduced=true] [data-queue-action=stop] [data-queue-action-item]:not([data-queue-action-item=stop]),
+.daily05-shell[data-reduced=true] [data-queue-action=queue] [data-queue-action-item]:not([data-queue-action-item=queue]),
+.daily05-shell[data-reduced=true] [data-queue-action=send] [data-queue-action-item]:not([data-queue-action-item=send]){display:none!important}

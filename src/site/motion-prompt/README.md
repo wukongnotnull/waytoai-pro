@@ -4,7 +4,7 @@
 
 ## 当前来源与目录
 
-当前生成目录为原 Motion Prompt 192项、Lucian 200项和外部组件185项，共577项。本轮实施所用已发布基线为PR #105 / main `445c4f5`的527/135；本轮在该不可变基线上实施50项（SmoothUI39、Animata11），对应S050–S088与N012–N022。候选、重复、修复和未验收项不计正式新增；本轮验收及发布状态统一见[五十项批次验收入口](../../../docs/wukong-code-project/qa/motion-fifty-20261104/verification.md)及其引用的唯一记录。数量不是未来收录上限。
+当前生成目录为原 Motion Prompt 192项、Lucian 200项和外部组件205项，共597项。本轮基于已发布不可变main `121b7a0f97ec16b1eae8ffc087e782227040d836`（577/185），增加Kokonut K011–K030共20项，沿用既有锁定提交，不升级来源或依赖。候选、重复、修复和未验收项不计正式新增；本轮逐项差异、实际验证、发布和清理状态统一见[每日二十项验收入口](../../../docs/wukong-code-project/qa/motion-daily-20261105/verification.md)及其引用的唯一记录。此前五十项的历史见[五十项批次入口](../../../docs/wukong-code-project/qa/motion-fifty-20261104/verification.md)。数量不是未来收录上限。
 
 | 来源 | 锁定版本 | 本地完整许可 |
 | --- | --- | --- |
