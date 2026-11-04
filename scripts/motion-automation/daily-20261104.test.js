@@ -4,7 +4,7 @@ import {build} from 'esbuild'
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {samples} from '../motion-components/catalog.mjs'
-import {assertFolderOpen,assertMetadataOpen} from './daily-20261104-checks.mjs'
+import {assertFolderOpen,assertMetadataOpen,newDailySlugs} from './daily-20261104-checks.mjs'
 import {beginNewMidAction,assertNewMidEndpoint} from './daily-20261104-mid.mjs'
 let browser,bundle
 beforeAll(async()=>{
@@ -89,7 +89,7 @@ it.each(['normal','initial','toggle'])('keeps the actual opened metadata image a
  }catch(error){const out='.audit/metadata-visible-red';mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/'+mode+'-'+Date.now()+'.png'});throw error}finally{await page.close()}
 })
 
-it.each(['country-picker','unlock-face-id','image-metadata-preview','ransom-note','social-selector'])('settles real in-flight %s visuals when the actual parent MQL listener freezes the child clock',async slug=>{
+it.each([...newDailySlugs].filter(slug=>slug!=='vpn-widget').map(slug=>({slug,delay:60})).concat([{slug:'ai-artifact',delay:300}]))('settles real in-flight $slug visuals after $delay ms when the actual parent MQL listener freezes the child clock',async ({slug,delay})=>{
  const page=await browser.newPage({viewport:{width:390,height:640},reducedMotion:'no-preference'})
  try{
  await page.setContent('<iframe sandbox="allow-scripts" style="width:327px;height:184px;border:0"></iframe>')
@@ -103,7 +103,7 @@ it.each(['country-picker','unlock-face-id','image-metadata-preview','ransom-note
  const input=slug==='country-picker'?f.getByRole('combobox',{name:'Search countries'}):null
  const nativeInput=input?await input.elementHandle():null
  if(input){await input.fill('Uni');await input.evaluate(el=>el.setSelectionRange(1,2))}
- await page.waitForTimeout(60);await page.emulateMedia({reducedMotion:'reduce'});await f.locator('html[data-static=true]').waitFor()
+ await page.waitForTimeout(delay);await page.emulateMedia({reducedMotion:'reduce'});await f.locator('html[data-static=true]').waitFor()
  const before=await f.locator('html').evaluate(()=>performance.now());await page.waitForTimeout(80);expect(await f.locator('html').evaluate(()=>performance.now())).toBe(before)
  if(input){expect(await nativeInput.evaluate(el=>el.isConnected&&document.activeElement===el)).toBe(true);expect(await input.inputValue()).toBe('Uni');expect(await input.evaluate(el=>[el.selectionStart,el.selectionEnd])).toEqual([1,2])}
  let last;try{await expect.poll(async()=>{try{await assertNewMidEndpoint(f,{slug});return true}catch(error){last=error;return false}},{timeout:2500}).toBe(true)}catch(error){throw last??error}

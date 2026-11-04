@@ -5,7 +5,7 @@ import { cn } from "@smoothui/packages/smoothui-utils/cn";
 import { Check, Copy } from "lucide-react";
 import { motion } from "motion/react";
 import { PreviewPresence as AnimatePresence, useReducedMotion } from "@smoothui/packages/smoothui-utils/cn";
-import { type ReactNode, useEffect, useId, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useId, useState } from "react";
 
 const SPRING_DEFAULT = {
   bounce: 0.1,
@@ -51,6 +51,8 @@ const AIArtifact = ({
   title,
 }: AIArtifactProps) => {
   const shouldReduceMotion = useReducedMotion();
+  const Indicator = shouldReduceMotion ? "span" : motion.span;
+  const ArtifactPresence = shouldReduceMotion ? Fragment : AnimatePresence;
   const [pane, setPane] = useState<AIArtifactPane>(defaultPane);
   const [hasCopied, setHasCopied] = useState(false);
   const indicatorId = useId();
@@ -117,11 +119,11 @@ const AIArtifact = ({
                   // A single shared element slides between the tabs. Two
                   // separately styled tabs would just swap colour, which reads
                   // as two states rather than one selection moving.
-                  <motion.span
+                  <Indicator
                     className="absolute inset-0 rounded-md bg-background shadow-sm"
-                    layoutId={`${indicatorId}-indicator`}
+                    layoutId={shouldReduceMotion ? undefined : `${indicatorId}-indicator`}
                     transition={
-                      shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT
+                      shouldReduceMotion ? undefined : SPRING_DEFAULT
                     }
                   />
                 )}
@@ -153,7 +155,7 @@ const AIArtifact = ({
       </div>
 
       <div className="relative overflow-hidden">
-        <AnimatePresence custom={direction} initial={false} mode="wait">
+        <ArtifactPresence {...(shouldReduceMotion ? {} : {custom:direction,initial:false,mode:"wait" as const})}>
           <motion.div
             animate={{ opacity: 1, x: 0 }}
             custom={direction}
@@ -182,7 +184,7 @@ const AIArtifact = ({
               </pre>
             )}
           </motion.div>
-        </AnimatePresence>
+        </ArtifactPresence>
       </div>
     </div>
   );

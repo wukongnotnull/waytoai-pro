@@ -1550,7 +1550,7 @@ import { cn } from "@smoothui/packages/smoothui-utils/cn";
 import { Check, Copy } from "lucide-react";
 import { motion } from "motion/react";
 import { PreviewPresence as AnimatePresence, useReducedMotion } from "@smoothui/packages/smoothui-utils/cn";
-import { type ReactNode, useEffect, useId, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useId, useState } from "react";
 
 const SPRING_DEFAULT = {
   bounce: 0.1,
@@ -1596,6 +1596,8 @@ const AIArtifact = ({
   title,
 }: AIArtifactProps) => {
   const shouldReduceMotion = useReducedMotion();
+  const Indicator = shouldReduceMotion ? "span" : motion.span;
+  const ArtifactPresence = shouldReduceMotion ? Fragment : AnimatePresence;
   const [pane, setPane] = useState<AIArtifactPane>(defaultPane);
   const [hasCopied, setHasCopied] = useState(false);
   const indicatorId = useId();
@@ -1662,11 +1664,11 @@ const AIArtifact = ({
                   // A single shared element slides between the tabs. Two
                   // separately styled tabs would just swap colour, which reads
                   // as two states rather than one selection moving.
-                  <motion.span
+                  <Indicator
                     className="absolute inset-0 rounded-md bg-background shadow-sm"
-                    layoutId={`${indicatorId}-indicator`}
+                    layoutId={shouldReduceMotion ? undefined : `${indicatorId}-indicator`}
                     transition={
-                      shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT
+                      shouldReduceMotion ? undefined : SPRING_DEFAULT
                     }
                   />
                 )}
@@ -1698,7 +1700,7 @@ const AIArtifact = ({
       </div>
 
       <div className="relative overflow-hidden">
-        <AnimatePresence custom={direction} initial={false} mode="wait">
+        <ArtifactPresence {...(shouldReduceMotion ? {} : {custom:direction,initial:false,mode:"wait" as const})}>
           <motion.div
             animate={{ opacity: 1, x: 0 }}
             custom={direction}
@@ -1727,7 +1729,7 @@ const AIArtifact = ({
               </pre>
             )}
           </motion.div>
-        </AnimatePresence>
+        </ArtifactPresence>
       </div>
     </div>
   );
@@ -1742,7 +1744,7 @@ export default AIArtifact;
 import { cn } from "@smoothui/packages/smoothui-utils/cn";
 import { motion } from "motion/react";
 import { PreviewPresence as AnimatePresence, useReducedMotion } from "@smoothui/packages/smoothui-utils/cn";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 const SPRING_DEFAULT = {
   bounce: 0.1,
@@ -1815,6 +1817,7 @@ const AIContextMeter = ({
   warningAt = DEFAULT_WARNING_AT,
 }: AIContextMeterProps) => {
   const shouldReduceMotion = useReducedMotion();
+  const ContextPresence = shouldReduceMotion ? Fragment : AnimatePresence;
   const [isOpen, setIsOpen] = useState(false);
 
   const fraction = limit > 0 ? Math.min(1, Math.max(0, used / limit)) : 0;
@@ -1885,7 +1888,7 @@ const AIContextMeter = ({
         </span>
       </button>
 
-      <AnimatePresence>
+      <ContextPresence>
         {isOpen && hasBreakdown ? (
           <motion.div
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -1924,7 +1927,7 @@ const AIContextMeter = ({
             </ul>
           </motion.div>
         ) : null}
-      </AnimatePresence>
+      </ContextPresence>
     </div>
   );
 };
@@ -2173,6 +2176,7 @@ const TaskBox = ({
 }) => {
   const isDone = status === "done";
   const isFailed = status === "failed";
+  const Box = shouldReduceMotion ? "rect" : motion.rect;
 
   return (
     <span className="mt-0.5 flex size-3.5 shrink-0 items-center justify-center">
@@ -2181,16 +2185,15 @@ const TaskBox = ({
         className="size-3.5"
         viewBox={`0 0 ${BOX_SIZE} ${BOX_SIZE}`}
       >
-        <motion.rect
-          animate={{
-            fillOpacity: isDone ? 0.12 : 0,
-            stroke: boxStroke(status),
-          }}
+        <Box
+          animate={shouldReduceMotion ? undefined : { fillOpacity:isDone ? 0.12 : 0,stroke:boxStroke(status) }}
+          fillOpacity={shouldReduceMotion ? (isDone ? 0.12 : 0) : undefined}
+          stroke={shouldReduceMotion ? boxStroke(status) : undefined}
           fill={isFailed ? DANGER_COLOR : SUCCESS_COLOR}
           height={12}
           rx={3.5}
           strokeWidth={1.4}
-          transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.2 }}
+          transition={shouldReduceMotion ? undefined : { duration: 0.2 }}
           width={12}
           x={1}
           y={1}
@@ -2244,19 +2247,17 @@ const TaskRow = ({
   task: AITask;
 }) => {
   const isRunning = task.status === "running";
+  const Row = shouldReduceMotion ? "li" : motion.li;
   const isDone = task.status === "done";
 
   return (
-    <motion.li
+    <Row
       // Completed rows settle down a pixel and lose a little contrast: they go
       // quiet so whatever is running is the only thing asking for attention.
-      animate={{
-        opacity: isDone ? 0.65 : 1,
-        y: isDone && !shouldReduceMotion ? 1 : 0,
-      }}
+      animate={shouldReduceMotion ? undefined : {opacity:isDone ? 0.65 : 1,y:isDone ? 1 : 0}}
       className="list-none"
-      style={{ paddingLeft: depth * 20 }}
-      transition={shouldReduceMotion ? { duration: 0 } : SPRING_DEFAULT}
+      style={{ paddingLeft: depth * 20,opacity:shouldReduceMotion ? (isDone ? 0.65 : 1) : undefined }}
+      transition={shouldReduceMotion ? undefined : SPRING_DEFAULT}
     >
       <span className="relative flex items-start gap-2 py-1">
         <TaskBox shouldReduceMotion={shouldReduceMotion} status={task.status} />
@@ -2291,7 +2292,7 @@ const TaskRow = ({
           />
         )}
       </span>
-    </motion.li>
+    </Row>
   );
 };
 
@@ -13590,8 +13591,8 @@ export function PreviewPresence({children,...props}:any){const reduced=useReduce
       "source": "packages/smoothui/components/ai-context-meter/index.tsx",
       "target": "packages/smoothui/components/ai-context-meter/index.tsx",
       "originalSha256": "385df2a6db6d37fb1c21a8a00e5ef2f880a5255bd7a64b89488078866dc32f77",
-      "sha256": "c986864b3bb6818e8ffd0981adc17e961345573640e5a8e841e301e4c1aac8ab",
-      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Trusted touch synthesizes hover/focus before click. Open on keyboard-visible focus or an actual hover-capable pointer so the subsequent click toggles only once; keep native keyboard, blur and mouse-leave behavior.; Trusted touch synthesizes hover/focus before click. Open on keyboard-visible focus or an actual hover-capable pointer so the subsequent click toggles only once; keep native keyboard, blur and mouse-leave behavior.; A zero-duration SVG animation still needs a clock frame. Render the actual current fraction as native SVG in reduced mode, preserving the normal spring and threshold colors."
+      "sha256": "3812a914e4897b4355000de338e6868c749750823a8a8bd9b7968a941dbfdd28",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Trusted touch synthesizes hover/focus before click. Open on keyboard-visible focus or an actual hover-capable pointer so the subsequent click toggles only once; keep native keyboard, blur and mouse-leave behavior.; Trusted touch synthesizes hover/focus before click. Open on keyboard-visible focus or an actual hover-capable pointer so the subsequent click toggles only once; keep native keyboard, blur and mouse-leave behavior.; A zero-duration SVG animation still needs a clock frame. Render the actual current fraction as native SVG in reduced mode, preserving the normal spring and threshold colors.; Clear the already-started informational popover presentation on a real mid-animation reduced preference, retaining the trigger DOM, focus, state and normal180ms easing.; Clear the already-started informational popover presentation on a real mid-animation reduced preference, retaining the trigger DOM, focus, state and normal180ms easing.; Clear the already-started informational popover presentation on a real mid-animation reduced preference, retaining the trigger DOM, focus, state and normal180ms easing.; Clear the already-started informational popover presentation on a real mid-animation reduced preference, retaining the trigger DOM, focus, state and normal180ms easing."
     },
     {
       "source": "packages/smoothui/components/ai-approval/index.tsx",
@@ -13604,8 +13605,8 @@ export function PreviewPresence({children,...props}:any){const reduced=useReduce
       "source": "packages/smoothui/components/ai-task-list/index.tsx",
       "target": "packages/smoothui/components/ai-task-list/index.tsx",
       "originalSha256": "ef9a68c7283d28836303b0d3257dde156d25a18ea9571c74ff04ca01ddd56a81",
-      "sha256": "cabecc7e0eb741b0e853db39bcbca5c8fcfc8c26ecd148c7b270b0e402d93947",
-      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+      "sha256": "9178b93ed6a997d4dec02a313993fa17df7ad710b1dc01954dff9fed123224e2",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation.; Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation.; Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation.; Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation.; Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation.; Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation.; Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation.; Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation.; Synchronously paint the exact declared visual endpoint under real in-flight reduced motion, preserve native controls/focus and every normal upstream animation."
     },
     {
       "source": "packages/smoothui/components/switchboard-card/index.tsx",
@@ -13681,8 +13682,8 @@ export function PreviewPresence({children,...props}:any){const reduced=useReduce
       "source": "packages/smoothui/components/ai-artifact/index.tsx",
       "target": "packages/smoothui/components/ai-artifact/index.tsx",
       "originalSha256": "83c70ea5fc6974070d660d047bbf7b8489ca9a4dafd117c96eee5ca732afea32",
-      "sha256": "3401870a6deec36341e50545c67ae41193996f87f9d4677fcb22735629ccb93c",
-      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained."
+      "sha256": "56ff3d524377cf20e4d9338c646fb96985ecb04b903cbf274ffadf78a40ee1f6",
+      "adaptation": "module alias only; Resolve the pinned monorepo dependency locally; retain source behavior.; Resolve the pinned monorepo dependency locally; retain source behavior.; Use existing reactive reduced preference and immediate static Presence; normal Motion APIs and parameters retained.; Use the selected pane and native indicator endpoint on mid-flight reduction in both exit and entry phases; retain tab DOM/focus and all normal transitions.; Use the selected pane and native indicator endpoint on mid-flight reduction in both exit and entry phases; retain tab DOM/focus and all normal transitions.; Use the selected pane and native indicator endpoint on mid-flight reduction in both exit and entry phases; retain tab DOM/focus and all normal transitions.; Use the selected pane and native indicator endpoint on mid-flight reduction in both exit and entry phases; retain tab DOM/focus and all normal transitions.; Use the selected pane and native indicator endpoint on mid-flight reduction in both exit and entry phases; retain tab DOM/focus and all normal transitions.; Use the selected pane and native indicator endpoint on mid-flight reduction in both exit and entry phases; retain tab DOM/focus and all normal transitions.; Use the selected pane and native indicator endpoint on mid-flight reduction in both exit and entry phases; retain tab DOM/focus and all normal transitions."
     },
     {
       "source": "packages/smoothui/components/social-selector/index.tsx",

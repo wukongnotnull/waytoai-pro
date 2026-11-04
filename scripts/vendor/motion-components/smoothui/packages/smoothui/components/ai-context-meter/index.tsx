@@ -3,7 +3,7 @@
 import { cn } from "@smoothui/packages/smoothui-utils/cn";
 import { motion } from "motion/react";
 import { PreviewPresence as AnimatePresence, useReducedMotion } from "@smoothui/packages/smoothui-utils/cn";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 const SPRING_DEFAULT = {
   bounce: 0.1,
@@ -76,6 +76,7 @@ const AIContextMeter = ({
   warningAt = DEFAULT_WARNING_AT,
 }: AIContextMeterProps) => {
   const shouldReduceMotion = useReducedMotion();
+  const ContextPresence = shouldReduceMotion ? Fragment : AnimatePresence;
   const [isOpen, setIsOpen] = useState(false);
 
   const fraction = limit > 0 ? Math.min(1, Math.max(0, used / limit)) : 0;
@@ -146,7 +147,7 @@ const AIContextMeter = ({
         </span>
       </button>
 
-      <AnimatePresence>
+      <ContextPresence>
         {isOpen && hasBreakdown ? (
           <motion.div
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -185,7 +186,7 @@ const AIContextMeter = ({
             </ul>
           </motion.div>
         ) : null}
-      </AnimatePresence>
+      </ContextPresence>
     </div>
   );
 };

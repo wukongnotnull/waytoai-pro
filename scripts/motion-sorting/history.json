@@ -1962,6 +1962,31 @@
         "smoothui--ransom-note",
         "smoothui--social-selector"
       ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-04-0018-motion-daily-design.md",
+      "at": "2026-11-04T05:32:34.000Z",
+      "summary": "Finish the real in-flight context breakdown popover synchronously on reduced motion without replacing the trigger or changing normal animation.",
+      "files": [
+        "scripts/motion-components/reviewed-adaptations.json"
+      ],
+      "refs": [
+        "smoothui--ai-context-meter"
+      ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-04-0018-motion-daily-design.md",
+      "at": "2026-11-04T05:35:52.000Z",
+      "summary": "Finish task row contrast/SVG fill and artifact selection indicator/content in real reduced-motion exit and entry phases; retain normal motion and native tab focus.",
+      "files": [
+        "scripts/motion-components/reviewed-adaptations.json"
+      ],
+      "refs": [
+        "smoothui--ai-task-list",
+        "smoothui--ai-artifact"
+      ]
     }
   ],
   "excludedChanges": [
