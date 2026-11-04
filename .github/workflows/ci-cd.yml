@@ -143,7 +143,11 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: unit-browser-failure-node20
-          path: .audit/screenshots/
+          path: |
+            .audit/screenshots/
+            .audit/metadata-visible-red/
+            .audit/mid-parent-order-red/
+            .audit/country-theme-red/
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 7
@@ -209,7 +213,11 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: unit-browser-failure-build
-          path: .audit/screenshots/
+          path: |
+            .audit/screenshots/
+            .audit/metadata-visible-red/
+            .audit/mid-parent-order-red/
+            .audit/country-theme-red/
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 7

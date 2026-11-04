@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {readable} from './reduced-checks.mjs'
+import {readable,readables} from './reduced-checks.mjs'
 export const newDailySlugs=new Set(['emboss-surface','folder-reveal','time-machine-stack','ai-context-meter','ai-approval','ai-task-list','switchboard-card','country-picker','pixel-brush-canvas','morph-icon','unlock-face-id','image-metadata-preview','phototab','ascii-render','ransom-note','ai-reasoning','ai-artifact','social-selector','pixel-flow-field','vpn-widget'])
 async function until(page,fn){let error;const end=Date.now()+2500;do{try{return await fn()}catch(e){error=e;await page.waitForTimeout(25)}}while(Date.now()<end);throw error}
 export async function assertCountryTheme(frame){
@@ -29,7 +29,7 @@ export async function assertFolderOpen(frame){
 export async function assertMetadataOpen(frame){
  const image=frame.locator('.metadata-stage img');await readable(image)
  assert(await image.evaluate(el=>el.complete&&el.naturalWidth>0),'The actual source image must load')
- for(const cell of await frame.locator('[data-metadata-panel] td').all())await readable(cell)
+ await readables(frame.locator('[data-metadata-panel] td'))
  const geometry=await frame.locator('body').evaluate(()=>{
   const rect=r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height})
   const image=document.querySelector('.metadata-stage img'),panel=document.querySelector('[data-metadata-panel]')||document.querySelector('.metadata-stage .absolute.bottom-0')
