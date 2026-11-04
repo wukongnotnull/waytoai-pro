@@ -23,3 +23,11 @@
 
 ## CI失败诊断补充
 同提交Node20全套通过，Node22旧Kokonut分支冻结测试出现5秒超时；本地独立及与日更fixture并发37项均通过，根因尚未确认。先在原超时与所有原断言不变的前提下补阶段诊断，并在测试runner超时时由afterEach在关闭页面前留JSON/PNG，现有CI失败时上传这些必要证据；再据真实阶段证据修复。此步骤不改变产品、daily/live运行逻辑或构建产物；以完整文件SHA清单验证v4产品/检查证据与后续CI诊断提交的等价范围，不宣称已有通用缓存或将未执行范围计通过。
+
+## 共享样式许可闭包修订
+最后复核发现完整导出共享preview.css包含Velora/Fluid注册表主题、MagicUI及Animata原始CSS和Tailwind预设，但原生成器只附主组件来源和字体/依赖许可证，其他pack缺少相应共享CSS的全文声明。新增全185项导出及本地许可证链接的实际全文契约，先RED再修生成器：保留主来源声明，并按真实共享样式来源追加尚未包含的完整上游许可及锁定版本，不猜作者/年份，不手改vendor/生成物，不变来源pin、预览/交互/沙箱。PR106已合并，原main部署在暂存同步时取消，实时生产探测仍为135外部/527总，尚未发布本轮50；需一次实质性许可修复PR而非收尾记账PR，沿现有CI/CD重新发布。重新核对所有185实际导出及局部版权差异、代表完整工程实际还原安装构建、修改导出的实际原生复制（所有185项简中桌面逐项实际完整代码复制一次；未改提示词/复制实现，复用已有三语/尺寸/行为证据）；已有逐项效果/布局证据仅在真实渲染产物及运行处理器保持逐字节相同时复用，不把未执行项计通过。
+
+## 验收器重复定位修订
+PR107云端trace已证明Kokonut冻结测试的各原生操作与可见性检查均成功，但同一文本每次scroll/readable/ink分别重新定位，单次约80ms的重复往返累计耗尽5秒测试预算；另一次元数据检查顺序逐格读取八格也达到全局预算。保留所有原始断言、交互与超时：文本一次解析真实ElementHandle，在同一可见性+墨迹检查内复用并finally释放；元数据八格以一次evaluateAll原子读取，沿用原opacity>.99/可见比例>.98等谓词，仍须实际八格及图像完整、加载与上下位置断言。增加真实浏览器批量可见性反例测试，防空批、透明、裁剪、零尺寸、隐藏及屏外假通过。只改验收往返，不改变产品渲染或许可内容；CI覆盖所有消费者。
+
+- Cloud CI 41856269463 preserved traces show successful repeated `iframe >> enter-frame` selector resolution costing 100–160ms per operation; the complete real edit passes but exceeds the unchanged 5s fixture budget. Cache the exact ready opaque Frame in this fixture once, retain every native action, visibility/geometry assertion, original timeout and sandbox assertion. Verify the same regression locally and both required CI environments. Earlier handle batching alone was insufficient; no product effect change.

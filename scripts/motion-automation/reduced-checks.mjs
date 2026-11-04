@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 
-export async function readable(locator){
- const state=await locator.evaluate(el=>{
+function visibilityStates(input){
+ const elements=Array.isArray(input)?input:[input]
+ return elements.map(el=>{
   const r=el.getBoundingClientRect();let left=Math.max(0,r.left),top=Math.max(0,r.top),right=Math.min(innerWidth,r.right),bottom=Math.min(innerHeight,r.bottom),opacity=1
   for(let n=el;n;n=n.parentElement){
    const s=getComputedStyle(n),b=n.getBoundingClientRect();opacity*=+s.opacity
@@ -11,9 +12,11 @@ export async function readable(locator){
   }
   return {width:r.width,height:r.height,opacity,visibleRatio:r.width*r.height?Math.max(0,right-left)*Math.max(0,bottom-top)/(r.width*r.height):0}
  })
- assert(state.width>0&&state.height>0&&state.opacity>.99&&state.visibleRatio>.98,'Content must be visibly inside every clipping ancestor: '+JSON.stringify(state))
- return state
 }
+function assertReadableState(state){assert(state.width>0&&state.height>0&&state.opacity>.99&&state.visibleRatio>.98,'Content must be visibly inside every clipping ancestor: '+JSON.stringify(state))}
+export async function readable(locator){const [state]=await locator.evaluate(visibilityStates);assertReadableState(state);return state}
+export async function readables(locator){const states=await locator.evaluateAll(visibilityStates);assert(states.length>0,'The batch must contain actual rendered elements');for(const state of states)assertReadableState(state);return states}
+
 async function terminal(check){
  let error
  for(let i=0;i<12;i++){try{return await check()}catch(e){error=e;await new Promise(resolve=>setTimeout(resolve,25))}}

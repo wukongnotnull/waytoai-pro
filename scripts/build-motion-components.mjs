@@ -51,6 +51,13 @@ for(const group of ['velora','libraries','magicui','primitives','movin','fancy',
 // Shader dependency contains the full Apache license required by the NOTICE.
 const apache=read('node_modules/@paper-design/shaders/LICENSE')
 licenses.libraries+='\n\nPaper Design Shaders\n'+apache
+// Every engineering export embeds the same stylesheet, including these locked
+// upstream CSS sources. Preserve their full notices alongside each primary source.
+for(const group of Object.keys(licenses))for(const shared of ['velora','fluid','magicui','animata']){
+  if(group!==shared)licenses[group]+='\n\nShared preview stylesheet — '+sources[shared].repo+'@'+sources[shared].ref+'\n'+read(join(vendor,shared,'LICENSE'))
+}
+const tailwind=JSON.parse(read('node_modules/tailwindcss/package.json'))
+for(const group of Object.keys(licenses))licenses[group]+='\n\nShared compiled stylesheet — tailwindcss@'+tailwind.version+'\n'+read('node_modules/tailwindcss/LICENSE')
 let thirdParty='Bundled npm dependency licenses (versions fixed by package-lock.json).\n'
 for(const name of [...bundledPackages].sort()){
   const dir=resolve('node_modules',name),pkg=JSON.parse(read(join(dir,'package.json')))
