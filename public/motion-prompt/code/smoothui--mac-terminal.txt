@@ -165,8 +165,8 @@ export const fiftySmoothSamples = [
       "pointer"
     ],
     "name": {
-      "zh-CN": "分层文字透视平面",
-      "zh-TW": "分層文字透視平面",
+      "zh-CN": "指针驱动的分层文字透视平面",
+      "zh-TW": "指標驅動的分層文字透視平面",
       "en": "Layered Perspective Text Plane"
     },
     "meaning": {
@@ -7837,6 +7837,7 @@ const AnimatedAvatarGroup = ({
               height: size,
               width: size,
               zIndex: visibleAvatars.length - index,
+              marginLeft: shouldReduceMotion ? marginLeft : undefined,
             }}
             transition={{
               ...springTransition,
@@ -7880,6 +7881,7 @@ const AnimatedAvatarGroup = ({
             height: size,
             width: size,
             zIndex: 0,
+            marginLeft: shouldReduceMotion ? (expanded ? 4 : -overlapPx) : undefined,
           }}
           transition={{
             ...springTransition,
@@ -41304,8 +41306,8 @@ export function PreviewPresence({children,...props}:any){const reduced=useReduce
       "source": "packages/smoothui/components/animated-avatar-group/index.tsx",
       "target": "packages/smoothui/components/animated-avatar-group/index.tsx",
       "originalSha256": "bd538c22c14b33c2aa53c6b2082ae3b20841b4fd9763f0174abd9abca5f567e4",
-      "sha256": "c8d1447d82b0d7c93dcea6db7012963c4aa755b4300b1268ff7d8c15dc794a85",
-      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior."
+      "sha256": "3067677b7c6f9dad70199d17dd4ceae393f2dec15da62877df49dee6face8ff3",
+      "adaptation": "module alias only; Resolve pinned monorepo alias to its exact locally imported dependency closure.; Related real native mid-toggle/preference preflights require the existing reactive reduced-motion and static Presence adapter; retain original normal Motion behavior.; Initial native reduced mode freezes RAF before Motion can commit overlap; directly commit the actual reduced layout margin.; Commit the overflow counter overlap alongside reduced avatar spacing without a scheduled animation frame."
     },
     {
       "source": "packages/smoothui/components/sidebar/index.tsx",

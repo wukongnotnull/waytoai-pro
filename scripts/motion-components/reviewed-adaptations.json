@@ -3723,5 +3723,21 @@
     "new": "        <motion.div\n          ref={markerNodeRef}\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute top-0 left-0\"",
     "expectedCount": 1,
     "why": "Bind the measured source marker to its actual DOM node for reduced static completion."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/animated-avatar-group/index.tsx",
+    "old": "              zIndex: visibleAvatars.length - index,",
+    "new": "              zIndex: visibleAvatars.length - index,\n              marginLeft: shouldReduceMotion ? marginLeft : undefined,",
+    "expectedCount": 1,
+    "why": "Initial native reduced mode freezes RAF before Motion can commit overlap; directly commit the actual reduced layout margin."
+  },
+  {
+    "pack": "smoothui",
+    "path": "packages/smoothui/components/animated-avatar-group/index.tsx",
+    "old": "            zIndex: 0,",
+    "new": "            zIndex: 0,\n            marginLeft: shouldReduceMotion ? (expanded ? 4 : -overlapPx) : undefined,",
+    "expectedCount": 1,
+    "why": "Commit the overflow counter overlap alongside reduced avatar spacing without a scheduled animation frame."
   }
 ]

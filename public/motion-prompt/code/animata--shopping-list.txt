@@ -162,8 +162,8 @@ export const fiftySmoothSamples = [
       "pointer"
     ],
     "name": {
-      "zh-CN": "分层文字透视平面",
-      "zh-TW": "分層文字透視平面",
+      "zh-CN": "指针驱动的分层文字透视平面",
+      "zh-TW": "指標驅動的分層文字透視平面",
       "en": "Layered Perspective Text Plane"
     },
     "meaning": {

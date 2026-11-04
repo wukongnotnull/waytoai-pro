@@ -12740,8 +12740,8 @@
       "pointer"
     ],
     "name": {
-      "zh-CN": "分层文字透视平面",
-      "zh-TW": "分層文字透視平面",
+      "zh-CN": "指针驱动的分层文字透视平面",
+      "zh-TW": "指標驅動的分層文字透視平面",
       "en": "Layered Perspective Text Plane"
     },
     "meaning": {
@@ -12794,8 +12794,8 @@
       "en": "Lines occupy separate Z planes inside a shared pointer-rotated perspective; reduced motion restores a plain paragraph."
     },
     "ask": {
-      "zh-CN": "请在我的项目加入这个交互：分层文字透视平面",
-      "zh-TW": "請在我的專案加入這個互動：分層文字透視平面",
+      "zh-CN": "请在我的项目加入这个交互：指针驱动的分层文字透视平面",
+      "zh-TW": "請在我的專案加入這個互動：指標驅動的分層文字透視平面",
       "en": "Add this interaction to my project: Layered Perspective Text Plane"
     },
     "spec": {

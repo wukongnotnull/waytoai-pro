@@ -111,6 +111,7 @@ const AnimatedAvatarGroup = ({
               height: size,
               width: size,
               zIndex: visibleAvatars.length - index,
+              marginLeft: shouldReduceMotion ? marginLeft : undefined,
             }}
             transition={{
               ...springTransition,
@@ -154,6 +155,7 @@ const AnimatedAvatarGroup = ({
             height: size,
             width: size,
             zIndex: 0,
+            marginLeft: shouldReduceMotion ? (expanded ? 4 : -overlapPx) : undefined,
           }}
           transition={{
             ...springTransition,
