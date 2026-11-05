@@ -187,19 +187,19 @@ it('normalizes invalid sort and seeds without discarding unrelated parameters or
   try { expect(new URLSearchParams(random.w.location.search).get('seed')).toMatch(/^[a-z0-9]{1,32}$/i) } finally { random.dom.window.close() }
 })
 
-it('orders real catalog chronology and keeps stable name ties for all three time sorts', () => {
+// Each sort has an independent contract and timeout budget. Running all three
+// through every category in one JSDOM test exceeded 5s on the Node 20 CI runner.
+it.each([['added-desc', 'addedAt', -1], ['added-asc', 'addedAt', 1], ['updated-desc', 'updatedAt', -1]])('orders real catalog chronology and keeps stable name ties for %s', (mode, field, direction) => {
   const s = load()
   try {
     const { w } = s
     expect(w.MP_CHRONOLOGY).toBeDefined()
-    for (const [mode, field, direction] of [['added-desc', 'addedAt', -1], ['added-asc', 'addedAt', 1], ['updated-desc', 'updatedAt', -1]]) {
-      s.select(mode)
-      for (const group of w.MP_CATALOG.groups) {
-        s.d.querySelector('#filter-packs-' + group.pack).click()
-        const refs = s.refs(group.pack)
-        const expected = w.MP_CATALOG.elements.filter(e => e.group === group.pack).sort((a, b) => direction * (Date.parse(w.MP_CHRONOLOGY[a.ref][field]) - Date.parse(w.MP_CHRONOLOGY[b.ref][field])) || a.name.en.localeCompare(b.name.en, 'en', { sensitivity: 'base' }) || a.ref.localeCompare(b.ref)).map(e => e.ref)
-        expect(refs).toEqual(expected)
-      }
+    s.select(mode)
+    for (const group of w.MP_CATALOG.groups) {
+      s.d.querySelector('#filter-packs-' + group.pack).click()
+      const refs = s.refs(group.pack)
+      const expected = w.MP_CATALOG.elements.filter(e => e.group === group.pack).sort((a, b) => direction * (Date.parse(w.MP_CHRONOLOGY[a.ref][field]) - Date.parse(w.MP_CHRONOLOGY[b.ref][field])) || a.name.en.localeCompare(b.name.en, 'en', { sensitivity: 'base' }) || a.ref.localeCompare(b.ref)).map(e => e.ref)
+      expect(refs).toEqual(expected)
     }
   } finally { s.dom.window.close() }
 })
