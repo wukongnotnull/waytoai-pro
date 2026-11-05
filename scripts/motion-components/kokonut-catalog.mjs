@@ -545,728 +545,2111 @@ export const kokonutSamples = [
     "parameters": {},
     "export": "LocationPickerDemo"
   },
-{
-  "pack": "kokonut",
-  "slug": "avatar-picker",
-  "id": "K011",
-  "component": "AvatarPicker",
-  "path": "components/kokonutui/avatar-picker.tsx",
-  "taxonomy": [
-    "forms",
-    "selection"
-  ],
-  "triggers": [
-    "drag",
-    "click"
-  ],
-  "name": {
-    "zh-CN": "姓名种子头像转盘与选择",
-    "zh-TW": "姓名種子頭像轉盤與選擇",
-    "en": "Name-seeded Avatar Spinner and Choice"
-  },
-  "meaning": {
-    "zh-CN": "由姓名种子生成多张矢量面孔，通过旋转、随机切换和键盘选择确认头像；不是被动像素头像脉冲。",
-    "zh-TW": "由姓名種子產生多張向量面孔，透過旋轉、隨機切換和鍵盤選擇確認頭像；不是被動像素頭像脈衝。",
-    "en": "Generate vector faces from a name, spin or shuffle variants and confirm a keyboard-operable choice, rather than showing a passive pixel pulse."
-  },
-  "use": {
-    "zh-CN": "用于姓名种子头像转盘与选择的本地交互工程。S054是像素头像脉冲；此项姓名种子多选、旋转、实际确认。",
-    "zh-TW": "用於姓名種子頭像轉盤與選擇的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for name-seeded avatar spinner and choice. The complete local project includes the real controls and data flow described above."
-  },
-  "parameters": {
-    "defaultValue": {
-      "displayName": "Local Guest",
-      "variant": 0
-    }
-  },
-  "export": "Daily05AvatarDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "boarding-pass",
-  "id": "K012",
-  "component": "BoardingPass",
-  "path": "components/kokonutui/boarding-pass.tsx",
-  "taxonomy": [
-    "pages",
-    "commerce"
-  ],
-  "triggers": [
-    "click"
-  ],
-  "name": {
-    "zh-CN": "登机牌逐字符航班变更翻片",
-    "zh-TW": "登機證逐字元航班變更翻片",
-    "en": "Character-flap Flight Change Boarding Pass"
-  },
-  "meaning": {
-    "zh-CN": "控制航班登机口和时间改变，按字符翻片并保留初始值的变更标记；这是本地航班示例。",
-    "zh-TW": "控制航班登機口和時間變更，按字元翻片並保留初始值的變更標記；這是本機航班示例。",
-    "en": "Change controlled flight gate and boarding time, flip characters and retain issued-value change markers; all flight data is local."
-  },
-  "use": {
-    "zh-CN": "用于登机牌逐字符航班变更翻片的本地交互工程。无航班变更翻片；N013是交易行变回单。",
-    "zh-TW": "用於登機證逐字元航班變更翻片的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for character-flap flight change boarding pass. The complete local project includes the real controls and data flow described above."
-  },
-  "parameters": {
-    "gate": "A10",
-    "changedGate": "B12",
-    "date": "05 Nov 2026"
-  },
-  "export": "Daily05BoardingDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "card-field",
-  "id": "K013",
-  "component": "CardField",
-  "path": "components/kokonutui/card-field.tsx",
-  "taxonomy": [
-    "forms",
-    "fields"
-  ],
-  "triggers": [
-    "click"
-  ],
-  "name": {
-    "zh-CN": "分组银行卡校验与支付回执",
-    "zh-TW": "分組銀行卡驗證與付款回執",
-    "en": "Brand-grouped Card Validation and Payment State"
-  },
-  "meaning": {
-    "zh-CN": "按卡品牌分组并校验测试卡号，收拢编号后填写到期日和安全码，显示本地支付状态。",
-    "zh-TW": "按卡片品牌分組並驗證測試卡號，收攏編號後填寫到期日和安全碼，顯示本機付款狀態。",
-    "en": "Group and validate a test card by brand, fold its number and enter expiry/security fields, then show local payment state."
-  },
-  "use": {
-    "zh-CN": "用于分组银行卡校验与支付回执的本地交互工程。K001金额键盘，不含卡号品牌分组、校验和到期字段。",
-    "zh-TW": "用於分組銀行卡驗證與付款回執的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for brand-grouped card validation and payment state. The complete local project includes the real controls and data flow described above."
-  },
-  "parameters": {
-    "amount": 48,
-    "testMode": false
-  },
-  "export": "Daily05CardDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "clip-trimmer",
-  "id": "K014",
-  "component": "ClipTrimmer",
-  "path": "components/kokonutui/clip-trimmer.tsx",
-  "taxonomy": [
-    "media",
-    "playback"
-  ],
-  "triggers": [
-    "drag",
-    "click"
-  ],
-  "name": {
-    "zh-CN": "双端最短长度约束的画面裁剪轨",
-    "zh-TW": "雙端最短長度約束的畫面裁剪軌",
-    "en": "Two-ended Minimum-length Clip Range"
-  },
-  "meaning": {
-    "zh-CN": "拖动片段两端、平移所保留区间或键盘微调，约束最短长度；使用本地宽图模拟帧条，不含视频。",
-    "zh-TW": "拖曳片段兩端、平移保留區間或鍵盤微調，約束最短長度；使用本機寬圖模擬影格列，不含影片。",
-    "en": "Drag either trim handle, move the kept range or use keyboard steps with a minimum clip length; a local wide image simulates frames, with no video content."
-  },
-  "use": {
-    "zh-CN": "用于双端最短长度约束的画面裁剪轨的本地交互工程。S009单进度唱片；此项双端区间移动/缩放和最短片段。",
-    "zh-TW": "用於雙端最短長度約束的畫面裁剪軌的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for two-ended minimum-length clip range. The complete local project includes the real controls and data flow described above."
-  },
-  "parameters": {
-    "duration": 12,
-    "defaultRange": {
-      "start": 2,
-      "end": 9
+  {
+    "pack": "kokonut",
+    "slug": "avatar-picker",
+    "id": "K011",
+    "component": "AvatarPicker",
+    "path": "components/kokonutui/avatar-picker.tsx",
+    "taxonomy": [
+      "forms",
+      "selection"
+    ],
+    "triggers": [
+      "drag",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "姓名种子头像转盘与选择",
+      "zh-TW": "姓名種子頭像轉盤與選擇",
+      "en": "Name-seeded Avatar Spinner and Choice"
     },
-    "minLength": 1
-  },
-  "export": "Daily05ClipDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "currency-transfer",
-  "id": "K015",
-  "component": "CurrencyTransfer",
-  "path": "components/kokonutui/currency-transfer.tsx",
-  "taxonomy": [
-    "pages",
-    "commerce"
-  ],
-  "triggers": [
-    "click"
-  ],
-  "name": {
-    "zh-CN": "汇兑处理步骤与到账回单",
-    "zh-TW": "匯兌處理步驟與到帳回單",
-    "en": "Currency Transfer Stages and Arrival Receipt"
-  },
-  "meaning": {
-    "zh-CN": "模拟处理、汇兑、到账与失败重试，金额和步骤轨道同步变化；不会连接银行或发送款项。",
-    "zh-TW": "模擬處理、匯兌、到帳與失敗重試，金額和步驟軌同步變化；不會連接銀行或傳送款項。",
-    "en": "Simulate processing, conversion, arrival and failure/retry with synchronized money and stage rails. No bank is contacted and no money moves."
-  },
-  "use": {
-    "zh-CN": "用于汇兑处理步骤与到账回单的本地交互工程。D002单位换算；此项外汇转账多阶段到账与失败重试。",
-    "zh-TW": "用於匯兌處理步驟與到帳回單的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for currency transfer stages and arrival receipt. The complete local project includes the real controls and data flow described above."
-  },
-  "parameters": {
-    "rate": 0.92,
-    "txnId": "LOCAL-205"
-  },
-  "export": "Daily05TransferDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "detent-dial",
-  "id": "K016",
-  "component": "DetentDial",
-  "path": "components/kokonutui/detent-dial.tsx",
-  "taxonomy": [
-    "forms",
-    "fields"
-  ],
-  "triggers": [
-    "drag",
-    "click"
-  ],
-  "name": {
-    "zh-CN": "惯性棘轮旋钮与越界回弹",
-    "zh-TW": "慣性棘輪旋鈕與越界回彈",
-    "en": "Inertial Detent Dial with Boundary Spring"
-  },
-  "meaning": {
-    "zh-CN": "连续拖转后按离散档位减速落位，越界弹回，刻度邻域产生方向波；键盘可直接步进。",
-    "zh-TW": "連續拖轉後按離散檔位減速落位，越界回彈，刻度鄰域產生方向波；鍵盤可直接步進。",
-    "en": "Drag an inertial knob into discrete detents, spring back from bounds and see directional tick swells, with direct keyboard steps."
-  },
-  "use": {
-    "zh-CN": "用于惯性棘轮旋钮与越界回弹的本地交互工程。D012连续角度渐变；此项离散档位、惯性、刻度波与越界弹回。",
-    "zh-TW": "用於慣性棘輪旋鈕與越界回彈的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for inertial detent dial with boundary spring. The complete local project includes the real controls and data flow described above."
-  },
-  "parameters": {
-    "min": 16,
-    "max": 30,
-    "step": 0.5,
-    "size": 210
-  },
-  "export": "Daily05DetentDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "focal-point-picker",
-  "id": "K017",
-  "component": "FocalPointPicker",
-  "path": "components/kokonutui/focal-point-picker.tsx",
-  "taxonomy": [
-    "media",
-    "images"
-  ],
-  "triggers": [
-    "drag",
-    "click"
-  ],
-  "name": {
-    "zh-CN": "图像焦点与多比例裁剪联动",
-    "zh-TW": "圖像焦點與多比例裁剪連動",
-    "en": "Focal Point and Multi-ratio Crop Previews"
-  },
-  "meaning": {
-    "zh-CN": "点击或拖动照片中的焦点，实时改变正方形和横幅裁剪的物体位置，并用窗口显示裁剪区域。",
-    "zh-TW": "點擊或拖曳照片中的焦點，即時改變正方形和橫幅裁剪的物體位置，並用視窗顯示裁剪區域。",
-    "en": "Move the source-image focal point and observe live square/banner object-position crops plus an overlaid crop window."
-  },
-  "use": {
-    "zh-CN": "用于图像焦点与多比例裁剪联动的本地交互工程。D009通用XY，L356放大镜；此项多宽高比真实object-position裁剪。",
-    "zh-TW": "用於圖像焦點與多比例裁剪連動的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for focal point and multi-ratio crop previews. The complete local project includes the real controls and data flow described above."
-  },
-  "parameters": {
-    "imageRatio": 1.5,
-    "defaultValue": {
-      "x": 0.5,
-      "y": 0.5
+    "meaning": {
+      "zh-CN": "由姓名种子生成多张矢量面孔，通过旋转、随机切换和键盘选择确认头像；不是被动像素头像脉冲。",
+      "zh-TW": "由姓名種子產生多張向量面孔，透過旋轉、隨機切換和鍵盤選擇確認頭像；不是被動像素頭像脈衝。",
+      "en": "Generate vector faces from a name, spin or shuffle variants and confirm a keyboard-operable choice, rather than showing a passive pixel pulse."
     },
-    "crops": [
-      {
-        "label": "Square",
-        "ratio": 1
-      },
-      {
-        "label": "Banner",
-        "ratio": 2.5
+    "use": {
+      "zh-CN": "用于姓名种子头像转盘与选择的本地交互工程。S054是像素头像脉冲；此项姓名种子多选、旋转、实际确认。",
+      "zh-TW": "用於姓名種子頭像轉盤與選擇的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for name-seeded avatar spinner and choice. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "defaultValue": {
+        "displayName": "Local Guest",
+        "variant": 0
       }
-    ]
+    },
+    "export": "Daily05AvatarDemo"
   },
-  "export": "Daily05FocalDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "marking-menu",
-  "id": "K018",
-  "component": "MarkingMenu",
-  "path": "components/kokonutui/marking-menu.tsx",
-  "taxonomy": [
-    "navigation",
-    "menus"
-  ],
-  "triggers": [
-    "drag",
-    "click"
-  ],
-  "name": {
-    "zh-CN": "方向标记手势菜单",
-    "zh-TW": "方向標記手勢選單",
-    "en": "Directional Gesture Marking Menu"
+  {
+    "pack": "kokonut",
+    "slug": "boarding-pass",
+    "id": "K012",
+    "component": "BoardingPass",
+    "path": "components/kokonutui/boarding-pass.tsx",
+    "taxonomy": [
+      "pages",
+      "commerce"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "登机牌逐字符航班变更翻片",
+      "zh-TW": "登機證逐字元航班變更翻片",
+      "en": "Character-flap Flight Change Boarding Pass"
+    },
+    "meaning": {
+      "zh-CN": "控制航班登机口和时间改变，按字符翻片并保留初始值的变更标记；这是本地航班示例。",
+      "zh-TW": "控制航班登機口和時間變更，按字元翻片並保留初始值的變更標記；這是本機航班示例。",
+      "en": "Change controlled flight gate and boarding time, flip characters and retain issued-value change markers; all flight data is local."
+    },
+    "use": {
+      "zh-CN": "用于登机牌逐字符航班变更翻片的本地交互工程。无航班变更翻片；N013是交易行变回单。",
+      "zh-TW": "用於登機證逐字元航班變更翻片的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for character-flap flight change boarding pass. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "gate": "A10",
+      "changedGate": "B12",
+      "date": "05 Nov 2026"
+    },
+    "export": "Daily05BoardingDemo"
   },
-  "meaning": {
-    "zh-CN": "通过按压指向后释放、点击或键盘选择径向目的地，显示方向轨迹和选择结果。",
-    "zh-TW": "透過按壓指向後放開、點擊或鍵盤選擇徑向目的地，顯示方向軌跡和選擇結果。",
-    "en": "Press, point and release or use clicks/keyboard to select a radial destination, with an actual directional trail and result."
+  {
+    "pack": "kokonut",
+    "slug": "card-field",
+    "id": "K013",
+    "component": "CardField",
+    "path": "components/kokonutui/card-field.tsx",
+    "taxonomy": [
+      "forms",
+      "fields"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "分组银行卡校验与支付回执",
+      "zh-TW": "分組銀行卡驗證與付款回執",
+      "en": "Brand-grouped Card Validation and Payment State"
+    },
+    "meaning": {
+      "zh-CN": "按卡品牌分组并校验测试卡号，收拢编号后填写到期日和安全码，显示本地支付状态。",
+      "zh-TW": "按卡片品牌分組並驗證測試卡號，收攏編號後填寫到期日和安全碼，顯示本機付款狀態。",
+      "en": "Group and validate a test card by brand, fold its number and enter expiry/security fields, then show local payment state."
+    },
+    "use": {
+      "zh-CN": "用于分组银行卡校验与支付回执的本地交互工程。K001金额键盘，不含卡号品牌分组、校验和到期字段。",
+      "zh-TW": "用於分組銀行卡驗證與付款回執的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for brand-grouped card validation and payment state. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "amount": 48,
+      "testMode": false
+    },
+    "export": "Daily05CardDemo"
   },
-  "use": {
-    "zh-CN": "用于方向标记手势菜单的本地交互工程。L312页面幕布；此项指向/释放选项和方向手势。",
-    "zh-TW": "用於方向標記手勢選單的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for directional gesture marking menu. The complete local project includes the real controls and data flow described above."
+  {
+    "pack": "kokonut",
+    "slug": "clip-trimmer",
+    "id": "K014",
+    "component": "ClipTrimmer",
+    "path": "components/kokonutui/clip-trimmer.tsx",
+    "taxonomy": [
+      "media",
+      "playback"
+    ],
+    "triggers": [
+      "drag",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "双端最短长度约束的画面裁剪轨",
+      "zh-TW": "雙端最短長度約束的畫面裁剪軌",
+      "en": "Two-ended Minimum-length Clip Range"
+    },
+    "meaning": {
+      "zh-CN": "拖动片段两端、平移所保留区间或键盘微调，约束最短长度；使用本地宽图模拟帧条，不含视频。",
+      "zh-TW": "拖曳片段兩端、平移保留區間或鍵盤微調，約束最短長度；使用本機寬圖模擬影格列，不含影片。",
+      "en": "Drag either trim handle, move the kept range or use keyboard steps with a minimum clip length; a local wide image simulates frames, with no video content."
+    },
+    "use": {
+      "zh-CN": "用于双端最短长度约束的画面裁剪轨的本地交互工程。S009单进度唱片；此项双端区间移动/缩放和最短片段。",
+      "zh-TW": "用於雙端最短長度約束的畫面裁剪軌的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for two-ended minimum-length clip range. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "duration": 12,
+      "defaultRange": {
+        "start": 2,
+        "end": 9
+      },
+      "minLength": 1
+    },
+    "export": "Daily05ClipDemo"
   },
-  "parameters": {},
-  "export": "Daily05MarkingDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "photo-straighten",
-  "id": "K019",
-  "component": "PhotoStraighten",
-  "path": "components/kokonutui/photo-straighten.tsx",
-  "taxonomy": [
-    "media",
-    "images"
-  ],
-  "triggers": [
-    "drag",
-    "click"
-  ],
-  "name": {
-    "zh-CN": "照片校正角度与无空角放大",
-    "zh-TW": "照片校正角度與無空角放大",
-    "en": "Photo Straightening with Gap-free Crop Scale"
+  {
+    "pack": "kokonut",
+    "slug": "currency-transfer",
+    "id": "K015",
+    "component": "CurrencyTransfer",
+    "path": "components/kokonutui/currency-transfer.tsx",
+    "taxonomy": [
+      "pages",
+      "commerce"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "汇兑处理步骤与到账回单",
+      "zh-TW": "匯兌處理步驟與到帳回單",
+      "en": "Currency Transfer Stages and Arrival Receipt"
+    },
+    "meaning": {
+      "zh-CN": "模拟处理、汇兑、到账与失败重试，金额和步骤轨道同步变化；不会连接银行或发送款项。",
+      "zh-TW": "模擬處理、匯兌、到帳與失敗重試，金額和步驟軌同步變化；不會連接銀行或傳送款項。",
+      "en": "Simulate processing, conversion, arrival and failure/retry with synchronized money and stage rails. No bank is contacted and no money moves."
+    },
+    "use": {
+      "zh-CN": "用于汇兑处理步骤与到账回单的本地交互工程。D002单位换算；此项外汇转账多阶段到账与失败重试。",
+      "zh-TW": "用於匯兌處理步驟與到帳回單的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for currency transfer stages and arrival receipt. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "rate": 0.92,
+      "txnId": "LOCAL-205"
+    },
+    "export": "Daily05TransferDemo"
   },
-  "meaning": {
-    "zh-CN": "照片旋转校正同时自动增加覆盖缩放，保持裁剪角落不露空；有刻度、自动校正和复位。",
-    "zh-TW": "照片旋轉校正同時自動增加覆蓋縮放，保持裁剪角落不露空；有刻度、自動校正和復位。",
-    "en": "Rotate a crooked photo while automatically scaling enough to cover its crop corners; ruler, Auto and Reset are available."
+  {
+    "pack": "kokonut",
+    "slug": "detent-dial",
+    "id": "K016",
+    "component": "DetentDial",
+    "path": "components/kokonutui/detent-dial.tsx",
+    "taxonomy": [
+      "forms",
+      "fields"
+    ],
+    "triggers": [
+      "drag",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "惯性棘轮旋钮与越界回弹",
+      "zh-TW": "慣性棘輪旋鈕與越界回彈",
+      "en": "Inertial Detent Dial with Boundary Spring"
+    },
+    "meaning": {
+      "zh-CN": "连续拖转后按离散档位减速落位，越界弹回，刻度邻域产生方向波；键盘可直接步进。",
+      "zh-TW": "連續拖轉後按離散檔位減速落位，越界回彈，刻度鄰域產生方向波；鍵盤可直接步進。",
+      "en": "Drag an inertial knob into discrete detents, spring back from bounds and see directional tick swells, with direct keyboard steps."
+    },
+    "use": {
+      "zh-CN": "用于惯性棘轮旋钮与越界回弹的本地交互工程。D012连续角度渐变；此项离散档位、惯性、刻度波与越界弹回。",
+      "zh-TW": "用於慣性棘輪旋鈕與越界回彈的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for inertial detent dial with boundary spring. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "min": 16,
+      "max": 30,
+      "step": 0.5,
+      "size": 210
+    },
+    "export": "Daily05DetentDemo"
   },
-  "use": {
-    "zh-CN": "用于照片校正角度与无空角放大的本地交互工程。S036曝光值刻度；此项真实图像旋转加覆盖裁剪的scale。",
-    "zh-TW": "用於照片校正角度與無空角放大的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for photo straightening with gap-free crop scale. The complete local project includes the real controls and data flow described above."
+  {
+    "pack": "kokonut",
+    "slug": "focal-point-picker",
+    "id": "K017",
+    "component": "FocalPointPicker",
+    "path": "components/kokonutui/focal-point-picker.tsx",
+    "taxonomy": [
+      "media",
+      "images"
+    ],
+    "triggers": [
+      "drag",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "图像焦点与多比例裁剪联动",
+      "zh-TW": "圖像焦點與多比例裁剪連動",
+      "en": "Focal Point and Multi-ratio Crop Previews"
+    },
+    "meaning": {
+      "zh-CN": "点击或拖动照片中的焦点，实时改变正方形和横幅裁剪的物体位置，并用窗口显示裁剪区域。",
+      "zh-TW": "點擊或拖曳照片中的焦點，即時改變正方形和橫幅裁剪的物體位置，並用視窗顯示裁剪區域。",
+      "en": "Move the source-image focal point and observe live square/banner object-position crops plus an overlaid crop window."
+    },
+    "use": {
+      "zh-CN": "用于图像焦点与多比例裁剪联动的本地交互工程。D009通用XY，L356放大镜；此项多宽高比真实object-position裁剪。",
+      "zh-TW": "用於圖像焦點與多比例裁剪連動的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for focal point and multi-ratio crop previews. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "imageRatio": 1.5,
+      "defaultValue": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "crops": [
+        {
+          "label": "Square",
+          "ratio": 1
+        },
+        {
+          "label": "Banner",
+          "ratio": 2.5
+        }
+      ]
+    },
+    "export": "Daily05FocalDemo"
   },
-  "parameters": {
-    "tilt": 4.2,
-    "aspectRatio": 1.5
+  {
+    "pack": "kokonut",
+    "slug": "marking-menu",
+    "id": "K018",
+    "component": "MarkingMenu",
+    "path": "components/kokonutui/marking-menu.tsx",
+    "taxonomy": [
+      "navigation",
+      "menus"
+    ],
+    "triggers": [
+      "drag",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "方向标记手势菜单",
+      "zh-TW": "方向標記手勢選單",
+      "en": "Directional Gesture Marking Menu"
+    },
+    "meaning": {
+      "zh-CN": "通过按压指向后释放、点击或键盘选择径向目的地，显示方向轨迹和选择结果。",
+      "zh-TW": "透過按壓指向後放開、點擊或鍵盤選擇徑向目的地，顯示方向軌跡和選擇結果。",
+      "en": "Press, point and release or use clicks/keyboard to select a radial destination, with an actual directional trail and result."
+    },
+    "use": {
+      "zh-CN": "用于方向标记手势菜单的本地交互工程。L312页面幕布；此项指向/释放选项和方向手势。",
+      "zh-TW": "用於方向標記手勢選單的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for directional gesture marking menu. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {},
+    "export": "Daily05MarkingDemo"
   },
-  "export": "Daily05StraightenDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "pull-cord",
-  "id": "K020",
-  "component": "PullCord",
-  "path": "components/kokonutui/pull-cord.tsx",
-  "taxonomy": [
-    "actions",
-    "buttons"
-  ],
-  "triggers": [
-    "drag",
-    "click"
-  ],
-  "name": {
-    "zh-CN": "绳索物理拉动灯具开关",
-    "zh-TW": "繩索物理拉動燈具開關",
-    "en": "Physical Pull-cord Lamp Switch"
+  {
+    "pack": "kokonut",
+    "slug": "photo-straighten",
+    "id": "K019",
+    "component": "PhotoStraighten",
+    "path": "components/kokonutui/photo-straighten.tsx",
+    "taxonomy": [
+      "media",
+      "images"
+    ],
+    "triggers": [
+      "drag",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "照片校正角度与无空角放大",
+      "zh-TW": "照片校正角度與無空角放大",
+      "en": "Photo Straightening with Gap-free Crop Scale"
+    },
+    "meaning": {
+      "zh-CN": "照片旋转校正同时自动增加覆盖缩放，保持裁剪角落不露空；有刻度、自动校正和复位。",
+      "zh-TW": "照片旋轉校正同時自動增加覆蓋縮放，保持裁剪角落不露空；有刻度、自動校正和復位。",
+      "en": "Rotate a crooked photo while automatically scaling enough to cover its crop corners; ruler, Auto and Reset are available."
+    },
+    "use": {
+      "zh-CN": "用于照片校正角度与无空角放大的本地交互工程。S036曝光值刻度；此项真实图像旋转加覆盖裁剪的scale。",
+      "zh-TW": "用於照片校正角度與無空角放大的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for photo straightening with gap-free crop scale. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "tilt": 4.2,
+      "aspectRatio": 1.5
+    },
+    "export": "Daily05StraightenDemo"
   },
-  "meaning": {
-    "zh-CN": "拖动真实约束绳索超过阈值切换灯具状态，松开回弹；也可键盘切换，不控制设备。",
-    "zh-TW": "拖曳真實約束繩索超過閾值切換燈具狀態，放開回彈；也可鍵盤切換，不控制裝置。",
-    "en": "Pull the constrained physical cord beyond a threshold to switch a lamp state, then release its spring; keyboard switching is also supported without device control."
+  {
+    "pack": "kokonut",
+    "slug": "pull-cord",
+    "id": "K020",
+    "component": "PullCord",
+    "path": "components/kokonutui/pull-cord.tsx",
+    "taxonomy": [
+      "actions",
+      "buttons"
+    ],
+    "triggers": [
+      "drag",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "绳索物理拉动灯具开关",
+      "zh-TW": "繩索物理拉動燈具開關",
+      "en": "Physical Pull-cord Lamp Switch"
+    },
+    "meaning": {
+      "zh-CN": "拖动真实约束绳索超过阈值切换灯具状态，松开回弹；也可键盘切换，不控制设备。",
+      "zh-TW": "拖曳真實約束繩索超過閾值切換燈具狀態，放開回彈；也可鍵盤切換，不控制裝置。",
+      "en": "Pull the constrained physical cord beyond a threshold to switch a lamp state, then release its spring; keyboard switching is also supported without device control."
+    },
+    "use": {
+      "zh-CN": "用于绳索物理拉动灯具开关的本地交互工程。Y001弹性分隔线；此项绳索约束、拉过阈值切换与回弹。",
+      "zh-TW": "用於繩索物理拉動燈具開關的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for physical pull-cord lamp switch. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "defaultChecked": true
+    },
+    "export": "Daily05CordDemo"
   },
-  "use": {
-    "zh-CN": "用于绳索物理拉动灯具开关的本地交互工程。Y001弹性分隔线；此项绳索约束、拉过阈值切换与回弹。",
-    "zh-TW": "用於繩索物理拉動燈具開關的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for physical pull-cord lamp switch. The complete local project includes the real controls and data flow described above."
+  {
+    "pack": "kokonut",
+    "slug": "receipt-printer",
+    "id": "K021",
+    "component": "ReceiptPrinter",
+    "path": "components/kokonutui/receipt-printer.tsx",
+    "taxonomy": [
+      "pages",
+      "commerce"
+    ],
+    "triggers": [
+      "drag",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "热敏纸逐行输出与撕取",
+      "zh-TW": "熱感紙逐行輸出與撕取",
+      "en": "Line-fed Thermal Receipt and Tear"
+    },
+    "meaning": {
+      "zh-CN": "本地订单逐行送出热敏纸，可拖动撕下或键盘撕取后重新打印；不同于交易行展开回单。",
+      "zh-TW": "本機訂單逐行送出熱感紙，可拖曳撕下或鍵盤撕取後重新列印；不同於交易列展開回單。",
+      "en": "Feed a local order line by line as thermal paper, tear by drag or keyboard and print again; this differs from a transaction-row receipt morph."
+    },
+    "use": {
+      "zh-CN": "用于热敏纸逐行输出与撕取的本地交互工程。N013行变回单；此项纸张逐行打印、可拉扯撕纸和重打。",
+      "zh-TW": "用於熱感紙逐行輸出與撕取的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for line-fed thermal receipt and tear. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "merchant": "Local ceramics",
+      "autoPrint": false,
+      "tax": 0
+    },
+    "export": "Daily05ReceiptDemo"
   },
-  "parameters": {
-    "defaultChecked": true
+  {
+    "pack": "kokonut",
+    "slug": "signature-pad",
+    "id": "K022",
+    "component": "SignaturePad",
+    "path": "components/kokonutui/signature-pad.tsx",
+    "taxonomy": [
+      "forms",
+      "submission"
+    ],
+    "triggers": [
+      "drag",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "速度压力墨迹签名与SVG结果",
+      "zh-TW": "速度壓力墨跡簽名與SVG結果",
+      "en": "Pressure/velocity Signature with SVG Output"
+    },
+    "meaning": {
+      "zh-CN": "绘制速度与指针压力影响实际墨迹笔宽，可撤销和清除并获得真实SVG；无Canvas时提供具名签名降级。",
+      "zh-TW": "繪製速度與指標壓力影響實際墨跡筆寬，可復原和清除並獲得真實SVG；無Canvas時提供具名簽名降級。",
+      "en": "Draw ink whose width follows actual pointer pressure/velocity, undo/clear and obtain a real SVG; a named typed-signature fallback covers unavailable Canvas."
+    },
+    "use": {
+      "zh-CN": "用于速度压力墨迹签名与SVG结果的本地交互工程。S045曲线光标墨迹；此项压力/速度笔宽、撤销/清除并输出签名SVG。",
+      "zh-TW": "用於速度壓力墨跡簽名與SVG結果的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for pressure/velocity signature with svg output. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "label": "Local signature"
+    },
+    "export": "Daily05SignatureDemo"
   },
-  "export": "Daily05CordDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "receipt-printer",
-  "id": "K021",
-  "component": "ReceiptPrinter",
-  "path": "components/kokonutui/receipt-printer.tsx",
-  "taxonomy": [
-    "pages",
-    "commerce"
-  ],
-  "triggers": [
-    "drag",
-    "click"
-  ],
-  "name": {
-    "zh-CN": "热敏纸逐行输出与撕取",
-    "zh-TW": "熱感紙逐行輸出與撕取",
-    "en": "Line-fed Thermal Receipt and Tear"
+  {
+    "pack": "kokonut",
+    "slug": "stay-picker",
+    "id": "K023",
+    "component": "StayPicker",
+    "path": "components/kokonutui/stay-picker.tsx",
+    "taxonomy": [
+      "forms",
+      "selection"
+    ],
+    "triggers": [
+      "drag",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "含房价与售罄限制的连住选择",
+      "zh-TW": "含房價與售罄限制的連住選擇",
+      "en": "Priced Stay Range with Sold-out Nights"
+    },
+    "meaning": {
+      "zh-CN": "选择入住离店日期，逐夜核对可订状态、房价和最少晚数，再输出本地预约回执。",
+      "zh-TW": "選擇入住退房日期，逐夜核對可訂狀態、房價和最少晚數，再輸出本機預約回執。",
+      "en": "Choose check-in/out while enforcing per-night availability, prices and minimum nights, then produce a local reservation receipt."
+    },
+    "use": {
+      "zh-CN": "用于含房价与售罄限制的连住选择的本地交互工程。D007日期输入区间；此项按晚房价、不可订夜、最少晚数和下单回执。",
+      "zh-TW": "用於含房價與售罄限制的連住選擇的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for priced stay range with sold-out nights. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "month": "2026-11",
+      "minNights": 2,
+      "nightPrice": 50,
+      "blockedDate": "2026-11-07"
+    },
+    "export": "Daily05StayDemo"
   },
-  "meaning": {
-    "zh-CN": "本地订单逐行送出热敏纸，可拖动撕下或键盘撕取后重新打印；不同于交易行展开回单。",
-    "zh-TW": "本機訂單逐行送出熱感紙，可拖曳撕下或鍵盤撕取後重新列印；不同於交易列展開回單。",
-    "en": "Feed a local order line by line as thermal paper, tear by drag or keyboard and print again; this differs from a transaction-row receipt morph."
+  {
+    "pack": "kokonut",
+    "slug": "synced-transcript",
+    "id": "K024",
+    "component": "SyncedTranscript",
+    "path": "components/kokonutui/synced-transcript.tsx",
+    "taxonomy": [
+      "media",
+      "playback"
+    ],
+    "triggers": [
+      "drag",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "逐词时间对齐的文字稿定位",
+      "zh-TW": "逐詞時間對齊的文字稿定位",
+      "en": "Time-aligned Word Transcript Seeking"
+    },
+    "meaning": {
+      "zh-CN": "本地模拟播放进度与文字稿词元时间同步，点词或定位滑块跳转，可改速率和回到正在播放行。",
+      "zh-TW": "本機模擬播放進度與文字稿詞元時間同步，點詞或定位滑桿跳轉，可改速率和回到正在播放列。",
+      "en": "Follow locally simulated playback by timed words, seek through words or a slider, change speed and return to the currently spoken row."
+    },
+    "use": {
+      "zh-CN": "用于逐词时间对齐的文字稿定位的本地交互工程。L368阅读焦点不随播放定位；此项时间词元、播放速率与seek。",
+      "zh-TW": "用於逐詞時間對齊的文字稿定位的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for time-aligned word transcript seeking. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "duration": 8,
+      "title": "Local transcript · simulated playback"
+    },
+    "export": "Daily05TranscriptDemo"
   },
-  "use": {
-    "zh-CN": "用于热敏纸逐行输出与撕取的本地交互工程。N013行变回单；此项纸张逐行打印、可拉扯撕纸和重打。",
-    "zh-TW": "用於熱感紙逐行輸出與撕取的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for line-fed thermal receipt and tear. The complete local project includes the real controls and data flow described above."
+  {
+    "pack": "kokonut",
+    "slug": "team-selector",
+    "id": "K025",
+    "component": "TeamSelector",
+    "path": "components/kokonutui/team-selector.tsx",
+    "taxonomy": [
+      "forms",
+      "selection"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "团队席位堆排与月费联动",
+      "zh-TW": "團隊席位堆排與月費連動",
+      "en": "Team Seat Stack and Monthly Price"
+    },
+    "meaning": {
+      "zh-CN": "增减团队席位，让已知成员与开放席位重新排列，单价乘数量得到可核实月费；不发送邀请。",
+      "zh-TW": "增減團隊席位，讓已知成員與開放席位重新排列，單價乘數量得到可核實月費；不傳送邀請。",
+      "en": "Change seat count to reflow known members and open seats and verify price times count; no invitations are sent."
+    },
+    "use": {
+      "zh-CN": "用于团队席位堆排与月费联动的本地交互工程。L285邮箱邀请；此项席位增减、成员布局和真实单价总额。",
+      "zh-TW": "用於團隊席位堆排與月費連動的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for team seat stack and monthly price. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "defaultValue": 3,
+      "min": 1,
+      "max": 6,
+      "pricePerSeat": 8
+    },
+    "export": "Daily05TeamDemo"
   },
-  "parameters": {
-    "merchant": "Local ceramics",
-    "autoPrint": false,
-    "tax": 0
+  {
+    "pack": "kokonut",
+    "slug": "timezone-planner",
+    "id": "K026",
+    "component": "TimezonePlanner",
+    "path": "components/kokonutui/timezone-planner.tsx",
+    "taxonomy": [
+      "pages",
+      "apps"
+    ],
+    "triggers": [
+      "drag",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "跨时区可用时段排期",
+      "zh-TW": "跨時區可用時段排期",
+      "en": "Cross-timezone Working-window Planner"
+    },
+    "meaning": {
+      "zh-CN": "按真实IANA时区展示共同工作窗口，拖动或键盘移动会议区间，输出每人当地时间与可用性。",
+      "zh-TW": "按真實IANA時區顯示共同工作視窗，拖曳或鍵盤移動會議區間，輸出每人當地時間與可用性。",
+      "en": "Use real IANA zones to find overlapping working windows, drag or keyboard-adjust a meeting and read each participant’s local availability."
+    },
+    "use": {
+      "zh-CN": "用于跨时区可用时段排期的本地交互工程。N006只是时差表盘；此项共同工作窗口和可拖会议时段。",
+      "zh-TW": "用於跨時區可用時段排期的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for cross-timezone working-window planner. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "date": "2026-11-05",
+      "defaultStart": 540,
+      "defaultDuration": 60
+    },
+    "export": "Daily05TimezoneDemo"
   },
-  "export": "Daily05ReceiptDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "signature-pad",
-  "id": "K022",
-  "component": "SignaturePad",
-  "path": "components/kokonutui/signature-pad.tsx",
-  "taxonomy": [
-    "forms",
-    "submission"
-  ],
-  "triggers": [
-    "drag",
-    "click"
-  ],
-  "name": {
-    "zh-CN": "速度压力墨迹签名与SVG结果",
-    "zh-TW": "速度壓力墨跡簽名與SVG結果",
-    "en": "Pressure/velocity Signature with SVG Output"
+  {
+    "pack": "kokonut",
+    "slug": "ai-agent-lanes",
+    "id": "K027",
+    "component": "AIAgentLanes",
+    "path": "components/kokonutui/ai-agent-lanes.tsx",
+    "taxonomy": [
+      "pages",
+      "apps"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "多代理并行泳道与步骤时间轴",
+      "zh-TW": "多代理並行泳道與步驟時間軸",
+      "en": "Parallel Agent Lanes and Step Timeline"
+    },
+    "meaning": {
+      "zh-CN": "本地固定工具步骤按并行泳道展开，能暂停、选择步骤和定位时间，不调用模型或实际工具。",
+      "zh-TW": "本機固定工具步驟按並行泳道展開，能暫停、選擇步驟和定位時間，不呼叫模型或實際工具。",
+      "en": "Inspect fixed local tool steps across parallel lanes, pause, select a step and seek time, without models or actual tool calls."
+    },
+    "use": {
+      "zh-CN": "用于多代理并行泳道与步骤时间轴的本地交互工程。S014单任务清单；此项并行泳道、按工具步骤与全局时间定位。",
+      "zh-TW": "用於多代理並行泳道與步驟時間軸的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for parallel agent lanes and step timeline. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "task": "Review two local fixtures",
+      "durationSeconds": 3
+    },
+    "export": "Daily05LanesDemo"
   },
-  "meaning": {
-    "zh-CN": "绘制速度与指针压力影响实际墨迹笔宽，可撤销和清除并获得真实SVG；无Canvas时提供具名签名降级。",
-    "zh-TW": "繪製速度與指標壓力影響實際墨跡筆寬，可復原和清除並獲得真實SVG；無Canvas時提供具名簽名降級。",
-    "en": "Draw ink whose width follows actual pointer pressure/velocity, undo/clear and obtain a real SVG; a named typed-signature fallback covers unavailable Canvas."
+  {
+    "pack": "kokonut",
+    "slug": "ai-memory",
+    "id": "K028",
+    "component": "AIMemory",
+    "path": "components/kokonutui/ai-memory.tsx",
+    "taxonomy": [
+      "pages",
+      "apps"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "显式记忆增改忘记与使用开关",
+      "zh-TW": "明確記憶增改忘記與停用開關",
+      "en": "Explicit Local Memory Edits and Forgetting"
+    },
+    "meaning": {
+      "zh-CN": "明确演示本地记忆的新增、修改、忘记和关闭使用，展示记忆变化如何出现在回复中，不调用模型。",
+      "zh-TW": "明確示範本機記憶的新增、修改、忘記和關閉使用，展示記憶變化如何出現在回覆中，不呼叫模型。",
+      "en": "Explicitly add, edit, forget or disable local memories and show their effect on local replies, without any model service."
+    },
+    "use": {
+      "zh-CN": "用于显式记忆增改忘记与使用开关的本地交互工程。S012上下文用量；此项可编辑忘记、禁用使用的真实本地记忆数据。",
+      "zh-TW": "用於明確記憶增改忘記與停用開關的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for explicit local memory edits and forgetting. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "initialMemories": [],
+      "suggestions": [
+        "I prefer morning meetings"
+      ]
+    },
+    "export": "Daily05MemoryDemo"
   },
-  "use": {
-    "zh-CN": "用于速度压力墨迹签名与SVG结果的本地交互工程。S045曲线光标墨迹；此项压力/速度笔宽、撤销/清除并输出签名SVG。",
-    "zh-TW": "用於速度壓力墨跡簽名與SVG結果的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for pressure/velocity signature with svg output. The complete local project includes the real controls and data flow described above."
+  {
+    "pack": "kokonut",
+    "slug": "ai-message-queue",
+    "id": "K029",
+    "component": "AIMessageQueue",
+    "path": "components/kokonutui/ai-message-queue.tsx",
+    "taxonomy": [
+      "pages",
+      "apps"
+    ],
+    "triggers": [
+      "drag",
+      "click"
+    ],
+    "name": {
+      "zh-CN": "可重排编辑和抢先发送的消息队列",
+      "zh-TW": "可重排編輯和搶先傳送的訊息佇列",
+      "en": "Reorderable Editable Interrupting Message Queue"
+    },
+    "meaning": {
+      "zh-CN": "运行中对后续消息排队、键盘重排、编辑、删除或抢先发送打断；回复为固定本地回调。",
+      "zh-TW": "執行中對後續訊息排隊、鍵盤重排、編輯、刪除或搶先傳送中斷；回覆為固定本機回呼。",
+      "en": "Queue, keyboard-reorder, edit, remove or interrupt an in-flight local response with send-now; replies come from a fixed local callback."
+    },
+    "use": {
+      "zh-CN": "用于可重排编辑和抢先发送的消息队列的本地交互工程。A001决策收拢；此项运行中排队、重排、编辑和send-now打断。",
+      "zh-TW": "用於可重排編輯和搶先傳送的訊息佇列的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for reorderable editable interrupting message queue. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "stepMs": 700,
+      "initialQueue": [
+        "Add local tests",
+        "Keep local labels"
+      ]
+    },
+    "export": "Daily05QueueDemo"
   },
-  "parameters": {
-    "label": "Local signature"
+  {
+    "pack": "kokonut",
+    "slug": "ai-redact",
+    "id": "K030",
+    "component": "AIRedact",
+    "path": "components/kokonutui/ai-redact.tsx",
+    "taxonomy": [
+      "forms",
+      "fields"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "本地敏感信息占位传递与还原",
+      "zh-TW": "本機敏感資訊占位傳遞與還原",
+      "en": "Local Token Redaction and Reply Restoration"
+    },
+    "meaning": {
+      "zh-CN": "发送前将本地识别的敏感段替换为占位token，展示仅占位内容传入本地回复函数，再按开关还原。",
+      "zh-TW": "傳送前將本機辨識的敏感段替換為占位token，展示僅占位內容傳入本機回覆函式，再按開關還原。",
+      "en": "Replace locally detected sensitive spans with placeholder tokens before passing only masked text to a local callback, then optionally restore the reply."
+    },
+    "use": {
+      "zh-CN": "用于本地敏感信息占位传递与还原的本地交互工程。D013单字段遮蔽；此项真实token化、逐类敏感信息及本地回复还原。",
+      "zh-TW": "用於本機敏感資訊占位傳遞與還原的本機互動工程；保留真實操作與可核實輸出。",
+      "en": "Use for local token redaction and reply restoration. The complete local project includes the real controls and data flow described above."
+    },
+    "parameters": {
+      "defaultValue": "Contact Local Guest at local@example.test.",
+      "names": [
+        "Local Guest"
+      ]
+    },
+    "export": "Daily05RedactDemo"
   },
-  "export": "Daily05SignatureDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "stay-picker",
-  "id": "K023",
-  "component": "StayPicker",
-  "path": "components/kokonutui/stay-picker.tsx",
-  "taxonomy": [
-    "forms",
-    "selection"
-  ],
-  "triggers": [
-    "drag",
-    "click"
-  ],
-  "name": {
-    "zh-CN": "含房价与售罄限制的连住选择",
-    "zh-TW": "含房價與售罄限制的連住選擇",
-    "en": "Priced Stay Range with Sold-out Nights"
+  {
+    "pack": "kokonut",
+    "slug": "activity-terrain",
+    "id": "K031",
+    "component": "ActivityTerrain",
+    "path": "components/kokonutui/activity-terrain.tsx",
+    "taxonomy": [
+      "data",
+      "charts"
+    ],
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "活动地形与平面热图切换",
+      "zh-TW": "活動地形與平面熱圖切換",
+      "en": "Activity Terrain and Flat Heatmap"
+    },
+    "meaning": {
+      "zh-CN": "拖转立体日历柱阵，切换平面热图并查看每日计数。",
+      "zh-TW": "拖轉立體日曆柱陣，切換平面熱圖並查看每日計數。",
+      "en": "Rotate a calendar terrain, switch to a flat heatmap and inspect daily counts."
+    },
+    "use": {
+      "zh-CN": "用于活动地形与平面热图切换的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於活動地形與平面熱圖切換的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for activity terrain and flat heatmap. Data and actions remain local without service calls."
+    },
+    "parameters": {
+      "data": [
+        0,
+        7,
+        1,
+        8,
+        2,
+        9,
+        3,
+        11,
+        5,
+        12,
+        6,
+        0,
+        7,
+        1,
+        9,
+        3,
+        10,
+        4,
+        11,
+        5,
+        12,
+        7,
+        1,
+        8,
+        2,
+        9,
+        3,
+        10,
+        5,
+        12,
+        6,
+        0,
+        7,
+        1,
+        8,
+        3,
+        10,
+        4,
+        11,
+        5,
+        12,
+        6,
+        1,
+        8,
+        2,
+        9,
+        3,
+        10,
+        4,
+        12,
+        6,
+        0,
+        7,
+        1,
+        8,
+        2,
+        10,
+        4,
+        11,
+        5,
+        12,
+        6,
+        0,
+        8,
+        2,
+        9,
+        3,
+        10,
+        4,
+        11,
+        6,
+        0,
+        7,
+        1,
+        8,
+        2,
+        9,
+        4,
+        11,
+        5,
+        12,
+        6,
+        0,
+        7
+      ],
+      "endDate": "2026-11-06",
+      "title": "Local activity"
+    },
+    "export": "Daily06ActivityTerrainDemo"
   },
-  "meaning": {
-    "zh-CN": "选择入住离店日期，逐夜核对可订状态、房价和最少晚数，再输出本地预约回执。",
-    "zh-TW": "選擇入住退房日期，逐夜核對可訂狀態、房價和最少晚數，再輸出本機預約回執。",
-    "en": "Choose check-in/out while enforcing per-night availability, prices and minimum nights, then produce a local reservation receipt."
+  {
+    "pack": "kokonut",
+    "slug": "apple-activity-card",
+    "id": "K032",
+    "component": "AppleActivityCard",
+    "path": "components/kokonutui/apple-activity-card.tsx",
+    "taxonomy": [
+      "data",
+      "metrics"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "叠圈目标超额与环形明细",
+      "zh-TW": "疊圈目標超額與環形明細",
+      "en": "Over-goal Activity Rings"
+    },
+    "meaning": {
+      "zh-CN": "分层圆环显示不同目标完成度与超额圈数，选择环查看对应明细。",
+      "zh-TW": "分層圓環顯示不同目標完成度與超額圈數，選擇環查看對應明細。",
+      "en": "Layered rings expose individual goals and extra laps, with ring-specific detail."
+    },
+    "use": {
+      "zh-CN": "用于叠圈目标超额与环形明细的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於疊圈目標超額與環形明細的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for over-goal activity rings. Data and actions remain local without service calls."
+    },
+    "parameters": {
+      "title": "Local goals",
+      "activities": [
+        {
+          "label": "MOVE",
+          "color": "#f43f5e",
+          "colorEnd": "#fb7185",
+          "size": 200,
+          "current": 90,
+          "target": 120,
+          "unit": "MIN"
+        },
+        {
+          "label": "READ",
+          "color": "#22c55e",
+          "colorEnd": "#86efac",
+          "size": 155,
+          "current": 40,
+          "target": 30,
+          "unit": "MIN"
+        }
+      ]
+    },
+    "export": "Daily06AppleActivityCardDemo"
   },
-  "use": {
-    "zh-CN": "用于含房价与售罄限制的连住选择的本地交互工程。D007日期输入区间；此项按晚房价、不可订夜、最少晚数和下单回执。",
-    "zh-TW": "用於含房價與售罄限制的連住選擇的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for priced stay range with sold-out nights. The complete local project includes the real controls and data flow described above."
+  {
+    "pack": "kokonut",
+    "slug": "metric-card",
+    "id": "K033",
+    "component": "MetricCard",
+    "path": "components/kokonutui/metric-card.tsx",
+    "taxonomy": [
+      "data",
+      "charts"
+    ],
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "周期对比曲线与拖选区间",
+      "zh-TW": "週期對比曲線與拖選區間",
+      "en": "Period Comparison and Brush Range"
+    },
+    "meaning": {
+      "zh-CN": "切换统计周期与分项，曲线重采样变形，拖选日期区间比较总量。",
+      "zh-TW": "切換統計週期與分項，曲線重採樣變形，拖選日期區間比較總量。",
+      "en": "Resampled lines morph between periods and segments; brush a date range to compare totals."
+    },
+    "use": {
+      "zh-CN": "用于周期对比曲线与拖选区间的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於週期對比曲線與拖選區間的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for period comparison and brush range. Data and actions remain local without service calls."
+    },
+    "parameters": {
+      "label": "Local volume",
+      "segments": [
+        "Plans",
+        "Usage"
+      ],
+      "periods": [
+        7,
+        14,
+        30
+      ],
+      "defaultPeriod": 14,
+      "format": "number",
+      "data": [
+        {
+          "date": "2026-09-01",
+          "parts": [
+            20,
+            12
+          ]
+        },
+        {
+          "date": "2026-09-02",
+          "parts": [
+            27,
+            15
+          ]
+        },
+        {
+          "date": "2026-09-03",
+          "parts": [
+            34,
+            18
+          ]
+        },
+        {
+          "date": "2026-09-04",
+          "parts": [
+            41,
+            21
+          ]
+        },
+        {
+          "date": "2026-09-05",
+          "parts": [
+            48,
+            24
+          ]
+        },
+        {
+          "date": "2026-09-06",
+          "parts": [
+            55,
+            27
+          ]
+        },
+        {
+          "date": "2026-09-07",
+          "parts": [
+            62,
+            30
+          ]
+        },
+        {
+          "date": "2026-09-08",
+          "parts": [
+            69,
+            33
+          ]
+        },
+        {
+          "date": "2026-09-09",
+          "parts": [
+            26,
+            36
+          ]
+        },
+        {
+          "date": "2026-09-10",
+          "parts": [
+            33,
+            14
+          ]
+        },
+        {
+          "date": "2026-09-11",
+          "parts": [
+            40,
+            17
+          ]
+        },
+        {
+          "date": "2026-09-12",
+          "parts": [
+            47,
+            20
+          ]
+        },
+        {
+          "date": "2026-09-13",
+          "parts": [
+            54,
+            23
+          ]
+        },
+        {
+          "date": "2026-09-14",
+          "parts": [
+            61,
+            26
+          ]
+        },
+        {
+          "date": "2026-09-15",
+          "parts": [
+            68,
+            29
+          ]
+        },
+        {
+          "date": "2026-09-16",
+          "parts": [
+            25,
+            32
+          ]
+        },
+        {
+          "date": "2026-09-17",
+          "parts": [
+            32,
+            35
+          ]
+        },
+        {
+          "date": "2026-09-18",
+          "parts": [
+            39,
+            13
+          ]
+        },
+        {
+          "date": "2026-09-19",
+          "parts": [
+            46,
+            16
+          ]
+        },
+        {
+          "date": "2026-09-20",
+          "parts": [
+            53,
+            19
+          ]
+        },
+        {
+          "date": "2026-09-21",
+          "parts": [
+            60,
+            22
+          ]
+        },
+        {
+          "date": "2026-09-22",
+          "parts": [
+            67,
+            25
+          ]
+        },
+        {
+          "date": "2026-09-23",
+          "parts": [
+            24,
+            28
+          ]
+        },
+        {
+          "date": "2026-09-24",
+          "parts": [
+            31,
+            31
+          ]
+        },
+        {
+          "date": "2026-09-25",
+          "parts": [
+            38,
+            34
+          ]
+        },
+        {
+          "date": "2026-09-26",
+          "parts": [
+            45,
+            12
+          ]
+        },
+        {
+          "date": "2026-09-27",
+          "parts": [
+            52,
+            15
+          ]
+        },
+        {
+          "date": "2026-09-28",
+          "parts": [
+            59,
+            18
+          ]
+        },
+        {
+          "date": "2026-09-29",
+          "parts": [
+            66,
+            21
+          ]
+        },
+        {
+          "date": "2026-09-30",
+          "parts": [
+            23,
+            24
+          ]
+        },
+        {
+          "date": "2026-10-01",
+          "parts": [
+            30,
+            27
+          ]
+        },
+        {
+          "date": "2026-10-02",
+          "parts": [
+            37,
+            30
+          ]
+        },
+        {
+          "date": "2026-10-03",
+          "parts": [
+            44,
+            33
+          ]
+        },
+        {
+          "date": "2026-10-04",
+          "parts": [
+            51,
+            36
+          ]
+        },
+        {
+          "date": "2026-10-05",
+          "parts": [
+            58,
+            14
+          ]
+        },
+        {
+          "date": "2026-10-06",
+          "parts": [
+            65,
+            17
+          ]
+        },
+        {
+          "date": "2026-10-07",
+          "parts": [
+            22,
+            20
+          ]
+        },
+        {
+          "date": "2026-10-08",
+          "parts": [
+            29,
+            23
+          ]
+        },
+        {
+          "date": "2026-10-09",
+          "parts": [
+            36,
+            26
+          ]
+        },
+        {
+          "date": "2026-10-10",
+          "parts": [
+            43,
+            29
+          ]
+        },
+        {
+          "date": "2026-10-11",
+          "parts": [
+            50,
+            32
+          ]
+        },
+        {
+          "date": "2026-10-12",
+          "parts": [
+            57,
+            35
+          ]
+        },
+        {
+          "date": "2026-10-13",
+          "parts": [
+            64,
+            13
+          ]
+        },
+        {
+          "date": "2026-10-14",
+          "parts": [
+            21,
+            16
+          ]
+        },
+        {
+          "date": "2026-10-15",
+          "parts": [
+            28,
+            19
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "parts": [
+            35,
+            22
+          ]
+        },
+        {
+          "date": "2026-10-17",
+          "parts": [
+            42,
+            25
+          ]
+        },
+        {
+          "date": "2026-10-18",
+          "parts": [
+            49,
+            28
+          ]
+        },
+        {
+          "date": "2026-10-19",
+          "parts": [
+            56,
+            31
+          ]
+        },
+        {
+          "date": "2026-10-20",
+          "parts": [
+            63,
+            34
+          ]
+        },
+        {
+          "date": "2026-10-21",
+          "parts": [
+            20,
+            12
+          ]
+        },
+        {
+          "date": "2026-10-22",
+          "parts": [
+            27,
+            15
+          ]
+        },
+        {
+          "date": "2026-10-23",
+          "parts": [
+            34,
+            18
+          ]
+        },
+        {
+          "date": "2026-10-24",
+          "parts": [
+            41,
+            21
+          ]
+        },
+        {
+          "date": "2026-10-25",
+          "parts": [
+            48,
+            24
+          ]
+        },
+        {
+          "date": "2026-10-26",
+          "parts": [
+            55,
+            27
+          ]
+        },
+        {
+          "date": "2026-10-27",
+          "parts": [
+            62,
+            30
+          ]
+        },
+        {
+          "date": "2026-10-28",
+          "parts": [
+            69,
+            33
+          ]
+        },
+        {
+          "date": "2026-10-29",
+          "parts": [
+            26,
+            36
+          ]
+        },
+        {
+          "date": "2026-10-30",
+          "parts": [
+            33,
+            14
+          ]
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-10-15",
+          "label": "Local launch"
+        }
+      ]
+    },
+    "export": "Daily06MetricCardDemo"
   },
-  "parameters": {
-    "month": "2026-11",
-    "minNights": 2,
-    "nightPrice": 50,
-    "blockedDate": "2026-11-07"
+  {
+    "pack": "kokonut",
+    "slug": "uptime-card",
+    "id": "K034",
+    "component": "UptimeCard",
+    "path": "components/kokonutui/uptime-card.tsx",
+    "taxonomy": [
+      "data",
+      "charts"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "服务日历与故障时间线",
+      "zh-TW": "服務日曆與故障時間線",
+      "en": "Service Uptime Incident Timeline"
+    },
+    "meaning": {
+      "zh-CN": "选择服务故障日期，展开故障分钟数和按时间排列的处理记录。",
+      "zh-TW": "選擇服務故障日期，展開故障分鐘數和按時間排列的處理紀錄。",
+      "en": "Select an incident day to expand its downtime and chronological update trail."
+    },
+    "use": {
+      "zh-CN": "用于服务日历与故障时间线的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於服務日曆與故障時間線的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for service uptime incident timeline. Data and actions remain local without service calls."
+    },
+    "parameters": {
+      "title": "Local service uptime",
+      "days": 30,
+      "endDate": "2026-11-06",
+      "services": [
+        {
+          "name": "Local API",
+          "incidents": {
+            "22": {
+              "title": "Local latency incident",
+              "status": "degraded",
+              "minutes": 18,
+              "updates": [
+                {
+                  "time": "10:00",
+                  "label": "Investigating"
+                },
+                {
+                  "time": "10:18",
+                  "label": "Resolved"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Local storage",
+          "incidents": {
+            "25": {
+              "title": "Local maintenance",
+              "status": "down",
+              "minutes": 7,
+              "updates": [
+                {
+                  "time": "14:00",
+                  "label": "Maintenance"
+                },
+                {
+                  "time": "14:07",
+                  "label": "Restored"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "export": "Daily06UptimeCardDemo"
   },
-  "export": "Daily05StayDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "synced-transcript",
-  "id": "K024",
-  "component": "SyncedTranscript",
-  "path": "components/kokonutui/synced-transcript.tsx",
-  "taxonomy": [
-    "media",
-    "playback"
-  ],
-  "triggers": [
-    "drag",
-    "click"
-  ],
-  "name": {
-    "zh-CN": "逐词时间对齐的文字稿定位",
-    "zh-TW": "逐詞時間對齊的文字稿定位",
-    "en": "Time-aligned Word Transcript Seeking"
+  {
+    "pack": "kokonut",
+    "slug": "liquid-gauge",
+    "id": "K035",
+    "component": "LiquidGauge",
+    "path": "components/kokonutui/liquid-gauge.tsx",
+    "taxonomy": [
+      "forms",
+      "fields"
+    ],
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "可拖液位与危险水位反馈",
+      "zh-TW": "可拖液位與危險水位回饋",
+      "en": "Draggable Liquid Capacity Gauge"
+    },
+    "meaning": {
+      "zh-CN": "拖动液面或使用键盘改变容量，液体波纹与阈值警色同步变化。",
+      "zh-TW": "拖動液面或使用鍵盤改變容量，液體波紋與閾值警色同步變化。",
+      "en": "Drag or key-adjust capacity while the liquid surface and threshold warning respond."
+    },
+    "use": {
+      "zh-CN": "用于可拖液位与危险水位反馈的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於可拖液位與危險水位回饋的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for draggable liquid capacity gauge. Data and actions remain local without service calls."
+    },
+    "parameters": {
+      "defaultValue": 35,
+      "label": "Local tank",
+      "total": 100,
+      "unit": "L",
+      "warnAt": 80
+    },
+    "export": "Daily06LiquidGaugeDemo"
   },
-  "meaning": {
-    "zh-CN": "本地模拟播放进度与文字稿词元时间同步，点词或定位滑块跳转，可改速率和回到正在播放行。",
-    "zh-TW": "本機模擬播放進度與文字稿詞元時間同步，點詞或定位滑桿跳轉，可改速率和回到正在播放列。",
-    "en": "Follow locally simulated playback by timed words, seek through words or a slider, change speed and return to the currently spoken row."
+  {
+    "pack": "kokonut",
+    "slug": "status-island",
+    "id": "K036",
+    "component": "StatusIsland",
+    "path": "components/kokonutui/status-island.tsx",
+    "taxonomy": [
+      "overlays",
+      "feedback"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "任务岛展开与完成回执",
+      "zh-TW": "任務島展開與完成回執",
+      "en": "Expandable Task Island"
+    },
+    "meaning": {
+      "zh-CN": "任务摘要胶囊展开为任务列表，进度与完成回执在同一几何容器内交接。",
+      "zh-TW": "任務摘要膠囊展開為任務清單，進度與完成回執在同一幾何容器內交接。",
+      "en": "A task-summary pill expands into a list, handing progress and completion between shared surfaces."
+    },
+    "use": {
+      "zh-CN": "用于任务岛展开与完成回执的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於任務島展開與完成回執的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for expandable task island. Data and actions remain local without service calls."
+    },
+    "parameters": {
+      "dismissAfter": 0
+    },
+    "export": "Daily06StatusIslandDemo"
   },
-  "use": {
-    "zh-CN": "用于逐词时间对齐的文字稿定位的本地交互工程。L368阅读焦点不随播放定位；此项时间词元、播放速率与seek。",
-    "zh-TW": "用於逐詞時間對齊的文字稿定位的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for time-aligned word transcript seeking. The complete local project includes the real controls and data flow described above."
+  {
+    "pack": "kokonut",
+    "slug": "scroll-index",
+    "id": "K037",
+    "component": "ScrollIndex",
+    "path": "components/kokonutui/scroll-index.tsx",
+    "taxonomy": [
+      "navigation",
+      "menus"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "段落索引刻度与滚动定位",
+      "zh-TW": "段落索引刻度與捲動定位",
+      "en": "Article Tick Index and Scroll Position"
+    },
+    "meaning": {
+      "zh-CN": "段落标题映射到侧边刻度，点击刻度定位内容，滚动时跟踪当前段落。",
+      "zh-TW": "段落標題映射到側邊刻度，點擊刻度定位內容，捲動時追蹤目前段落。",
+      "en": "Heading ticks navigate a scrollable article and track the current section."
+    },
+    "use": {
+      "zh-CN": "用于段落索引刻度与滚动定位的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於段落索引刻度與捲動定位的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for article tick index and scroll position. Data and actions remain local without service calls."
+    },
+    "parameters": {
+      "scroller": "self",
+      "selector": "h2"
+    },
+    "export": "Daily06ScrollIndexDemo"
   },
-  "parameters": {
-    "duration": 8,
-    "title": "Local transcript · simulated playback"
+  {
+    "pack": "kokonut",
+    "slug": "contact-sheet",
+    "id": "K038",
+    "component": "ContactSheet",
+    "path": "components/kokonutui/contact-sheet.tsx",
+    "taxonomy": [
+      "media",
+      "images"
+    ],
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "胶片接触印样标记与放大镜",
+      "zh-TW": "膠片接觸印樣標記與放大鏡",
+      "en": "Contact Sheet Picks and Loupe"
+    },
+    "meaning": {
+      "zh-CN": "胶片条支持选片、排除与放大镜检查，导出选择的帧编号而非下载素材。",
+      "zh-TW": "膠片條支援選片、排除與放大鏡檢查，匯出選取的影格編號而非下載素材。",
+      "en": "Mark film frames, reject takes and inspect with a loupe; export selected frame numbers locally."
+    },
+    "use": {
+      "zh-CN": "用于胶片接触印样标记与放大镜的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於膠片接觸印樣標記與放大鏡的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for contact sheet picks and loupe. Data and actions remain local without service calls."
+    },
+    "parameters": {
+      "title": "Local contact sheet",
+      "perStrip": 3,
+      "firstFrame": 1,
+      "frames": [
+        {
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23fda4af%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22140%22%20r%3D%2285%22%20fill%3D%22%23fff%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M0%20400L190%20160L390%20300L600%20100V400Z%22%20fill%3D%22%23172554%22%20opacity%3D%22.65%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%22370%22%20fill%3D%22white%22%20font-size%3D%2230%22%3ELOCAL%20FRAME%201%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "alt": "Local frame 1"
+        },
+        {
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23a5b4fc%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22140%22%20r%3D%2285%22%20fill%3D%22%23fff%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M0%20400L190%20176L390%20300L600%20100V400Z%22%20fill%3D%22%23172554%22%20opacity%3D%22.65%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%22370%22%20fill%3D%22white%22%20font-size%3D%2230%22%3ELOCAL%20FRAME%202%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "alt": "Local frame 2"
+        },
+        {
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%2367e8f9%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22140%22%20r%3D%2285%22%20fill%3D%22%23fff%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M0%20400L190%20192L390%20300L600%20100V400Z%22%20fill%3D%22%23172554%22%20opacity%3D%22.65%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%22370%22%20fill%3D%22white%22%20font-size%3D%2230%22%3ELOCAL%20FRAME%203%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "alt": "Local frame 3"
+        },
+        {
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23fde68a%22%2F%3E%3Ccircle%20cx%3D%22260%22%20cy%3D%22140%22%20r%3D%2285%22%20fill%3D%22%23fff%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M0%20400L190%20208L390%20300L600%20100V400Z%22%20fill%3D%22%23172554%22%20opacity%3D%22.65%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%22370%22%20fill%3D%22white%22%20font-size%3D%2230%22%3ELOCAL%20FRAME%204%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "alt": "Local frame 4"
+        },
+        {
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%2386efac%22%2F%3E%3Ccircle%20cx%3D%22310%22%20cy%3D%22140%22%20r%3D%2285%22%20fill%3D%22%23fff%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M0%20400L190%20224L390%20300L600%20100V400Z%22%20fill%3D%22%23172554%22%20opacity%3D%22.65%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%22370%22%20fill%3D%22white%22%20font-size%3D%2230%22%3ELOCAL%20FRAME%205%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "alt": "Local frame 5"
+        },
+        {
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23c4b5fd%22%2F%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22140%22%20r%3D%2285%22%20fill%3D%22%23fff%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M0%20400L190%20240L390%20300L600%20100V400Z%22%20fill%3D%22%23172554%22%20opacity%3D%22.65%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%22370%22%20fill%3D%22white%22%20font-size%3D%2230%22%3ELOCAL%20FRAME%206%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "alt": "Local frame 6"
+        }
+      ],
+      "defaultMarks": {}
+    },
+    "export": "Daily06ContactSheetDemo"
   },
-  "export": "Daily05TranscriptDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "team-selector",
-  "id": "K025",
-  "component": "TeamSelector",
-  "path": "components/kokonutui/team-selector.tsx",
-  "taxonomy": [
-    "forms",
-    "selection"
-  ],
-  "triggers": [
-    "click"
-  ],
-  "name": {
-    "zh-CN": "团队席位堆排与月费联动",
-    "zh-TW": "團隊席位堆排與月費連動",
-    "en": "Team Seat Stack and Monthly Price"
+  {
+    "pack": "kokonut",
+    "slug": "lightbox-grid",
+    "id": "K039",
+    "component": "LightboxGrid",
+    "path": "components/kokonutui/lightbox-grid.tsx",
+    "taxonomy": [
+      "media",
+      "images"
+    ],
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "图片网格共享几何与拖拽退场",
+      "zh-TW": "圖片網格共享幾何與拖曳退場",
+      "en": "Shared-geometry Drag-dismiss Lightbox"
+    },
+    "meaning": {
+      "zh-CN": "缩略图沿原位置展开为灯箱，支持相邻图片导航与拖动关闭后回归原格。",
+      "zh-TW": "縮圖沿原位置展開為燈箱，支援相鄰圖片導覽與拖動關閉後回歸原格。",
+      "en": "Thumbnails expand from their exact grid geometry; navigate images and drag-dismiss back to the originating tile."
+    },
+    "use": {
+      "zh-CN": "用于图片网格共享几何与拖拽退场的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於圖片網格共享幾何與拖曳退場的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for shared-geometry drag-dismiss lightbox. Data and actions remain local without service calls."
+    },
+    "parameters": {
+      "images": [
+        {
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23fda4af%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22140%22%20r%3D%2285%22%20fill%3D%22%23fff%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M0%20400L190%20160L390%20300L600%20100V400Z%22%20fill%3D%22%23172554%22%20opacity%3D%22.65%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%22370%22%20fill%3D%22white%22%20font-size%3D%2230%22%3ELOCAL%20FRAME%201%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "alt": "Local image 1",
+          "width": 600,
+          "height": 400,
+          "caption": "Local geometry study 1"
+        },
+        {
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23a5b4fc%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22140%22%20r%3D%2285%22%20fill%3D%22%23fff%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M0%20400L190%20176L390%20300L600%20100V400Z%22%20fill%3D%22%23172554%22%20opacity%3D%22.65%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%22370%22%20fill%3D%22white%22%20font-size%3D%2230%22%3ELOCAL%20FRAME%202%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "alt": "Local image 2",
+          "width": 600,
+          "height": 400,
+          "caption": "Local geometry study 2"
+        },
+        {
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%2367e8f9%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22140%22%20r%3D%2285%22%20fill%3D%22%23fff%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M0%20400L190%20192L390%20300L600%20100V400Z%22%20fill%3D%22%23172554%22%20opacity%3D%22.65%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%22370%22%20fill%3D%22white%22%20font-size%3D%2230%22%3ELOCAL%20FRAME%203%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "alt": "Local image 3",
+          "width": 600,
+          "height": 400,
+          "caption": "Local geometry study 3"
+        },
+        {
+          "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23fde68a%22%2F%3E%3Ccircle%20cx%3D%22260%22%20cy%3D%22140%22%20r%3D%2285%22%20fill%3D%22%23fff%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M0%20400L190%20208L390%20300L600%20100V400Z%22%20fill%3D%22%23172554%22%20opacity%3D%22.65%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%22370%22%20fill%3D%22white%22%20font-size%3D%2230%22%3ELOCAL%20FRAME%204%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "alt": "Local image 4",
+          "width": 600,
+          "height": 400,
+          "caption": "Local geometry study 4"
+        }
+      ]
+    },
+    "export": "Daily06LightboxGridDemo"
   },
-  "meaning": {
-    "zh-CN": "增减团队席位，让已知成员与开放席位重新排列，单价乘数量得到可核实月费；不发送邀请。",
-    "zh-TW": "增減團隊席位，讓已知成員與開放席位重新排列，單價乘數量得到可核實月費；不傳送邀請。",
-    "en": "Change seat count to reflow known members and open seats and verify price times count; no invitations are sent."
+  {
+    "pack": "kokonut",
+    "slug": "page-flip",
+    "id": "K040",
+    "component": "PageFlip",
+    "path": "components/kokonutui/page-flip.tsx",
+    "taxonomy": [
+      "media",
+      "transitions"
+    ],
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "可抓纸角的卷页翻书",
+      "zh-TW": "可抓紙角的捲頁翻書",
+      "en": "Corner-grab Curling Page Book"
+    },
+    "meaning": {
+      "zh-CN": "抓住书页边角卷曲翻页，纸张正反与阴影联动，保留前后页键盘操作。",
+      "zh-TW": "抓住書頁邊角捲曲翻頁，紙張正反與陰影連動，保留前後頁鍵盤操作。",
+      "en": "Grab page corners to curl a two-sided sheet with coordinated shading and keyboard page navigation."
+    },
+    "use": {
+      "zh-CN": "用于可抓纸角的卷页翻书的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於可抓紙角的捲頁翻書的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for corner-grab curling page book. Data and actions remain local without service calls."
+    },
+    "parameters": {},
+    "export": "Daily06PageFlipDemo"
   },
-  "use": {
-    "zh-CN": "用于团队席位堆排与月费联动的本地交互工程。L285邮箱邀请；此项席位增减、成员布局和真实单价总额。",
-    "zh-TW": "用於團隊席位堆排與月費連動的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for team seat stack and monthly price. The complete local project includes the real controls and data flow described above."
+  {
+    "pack": "kokonut",
+    "slug": "tear-button",
+    "id": "K041",
+    "component": "TearButton",
+    "path": "components/kokonutui/tear-button.tsx",
+    "taxonomy": [
+      "actions",
+      "buttons"
+    ],
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "沿齿孔撕下的确认票据",
+      "zh-TW": "沿齒孔撕下的確認票據",
+      "en": "Perforated Tear-off Confirmation"
+    },
+    "meaning": {
+      "zh-CN": "拖曳纸质票根沿齿孔撕开才确认操作，短拖松手会弹回，结果仅保存在本地。",
+      "zh-TW": "拖曳紙質票根沿齒孔撕開才確認操作，短拖放手會彈回，結果僅儲存在本機。",
+      "en": "Drag a perforated stub until it tears to confirm; an early release springs back and the result remains local."
+    },
+    "use": {
+      "zh-CN": "用于沿齿孔撕下的确认票据的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於沿齒孔撕下的確認票據的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for perforated tear-off confirmation. Data and actions remain local without service calls."
+    },
+    "parameters": {
+      "label": "Archive local draft",
+      "confirmedLabel": "Local draft archived",
+      "resetAfter": 0
+    },
+    "export": "Daily06TearButtonDemo"
   },
-  "parameters": {
-    "defaultValue": 3,
-    "min": 1,
-    "max": 6,
-    "pricePerSeat": 8
+  {
+    "pack": "kokonut",
+    "slug": "hold-button",
+    "id": "K042",
+    "component": "HoldButton",
+    "path": "components/kokonutui/hold-button.tsx",
+    "taxonomy": [
+      "actions",
+      "buttons"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "可取消长按确认进度",
+      "zh-TW": "可取消長按確認進度",
+      "en": "Cancellable Hold-to-confirm Progress"
+    },
+    "meaning": {
+      "zh-CN": "持续按住按钮填满进度才确认，提前松开取消，支持键盘持续按压。",
+      "zh-TW": "持續按住按鈕填滿進度才確認，提前放開取消，支援鍵盤持續按壓。",
+      "en": "Hold to fill a confirmation track; early release cancels, with real held-key support."
+    },
+    "use": {
+      "zh-CN": "用于可取消长按确认进度的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於可取消長按確認進度的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for cancellable hold-to-confirm progress. Data and actions remain local without service calls."
+    },
+    "parameters": {
+      "holdDuration": 900,
+      "resetAfter": 0,
+      "completeLabel": "Confirmed locally"
+    },
+    "export": "Daily06HoldButtonDemo"
   },
-  "export": "Daily05TeamDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "timezone-planner",
-  "id": "K026",
-  "component": "TimezonePlanner",
-  "path": "components/kokonutui/timezone-planner.tsx",
-  "taxonomy": [
-    "pages",
-    "apps"
-  ],
-  "triggers": [
-    "drag",
-    "click"
-  ],
-  "name": {
-    "zh-CN": "跨时区可用时段排期",
-    "zh-TW": "跨時區可用時段排期",
-    "en": "Cross-timezone Working-window Planner"
+  {
+    "pack": "kokonut",
+    "slug": "undo-button",
+    "id": "K043",
+    "component": "UndoButton",
+    "path": "components/kokonutui/undo-button.tsx",
+    "taxonomy": [
+      "actions",
+      "buttons"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "可撤销时限与最终提交",
+      "zh-TW": "可復原時限與最終提交",
+      "en": "Undo Window and Deferred Commit"
+    },
+    "meaning": {
+      "zh-CN": "操作后显示倒计时撤销窗口，撤销恢复原状态，超时才提交本地操作。",
+      "zh-TW": "操作後顯示倒數復原視窗，復原恢復原狀態，逾時才提交本機操作。",
+      "en": "An action opens a timed undo window; undo restores the original state and expiry commits locally."
+    },
+    "use": {
+      "zh-CN": "用于可撤销时限与最终提交的产品交互参考；数据与操作仅在本地，不连接真实服务。 减少动态时不显示冻结倒计时，改为明确选择撤销或立即提交。",
+      "zh-TW": "用於可復原時限與最終提交的產品互動參考；資料與操作僅在本機，不連接真實服務。 減少動態時不顯示凍結倒數，改為明確選擇復原或立即提交。",
+      "en": "Use for undo window and deferred commit. Data and actions remain local without service calls. Reduced motion replaces the frozen countdown with explicit Undo and Commit now choices."
+    },
+    "parameters": {
+      "label": "Archive draft",
+      "doneLabel": "Draft archived",
+      "duration": 2500,
+      "resetAfter": null
+    },
+    "export": "Daily06UndoButtonDemo"
   },
-  "meaning": {
-    "zh-CN": "按真实IANA时区展示共同工作窗口，拖动或键盘移动会议区间，输出每人当地时间与可用性。",
-    "zh-TW": "按真實IANA時區顯示共同工作視窗，拖曳或鍵盤移動會議區間，輸出每人當地時間與可用性。",
-    "en": "Use real IANA zones to find overlapping working windows, drag or keyboard-adjust a meeting and read each participant’s local availability."
+  {
+    "pack": "kokonut",
+    "slug": "cart-button",
+    "id": "K044",
+    "component": "AddToCartButton",
+    "path": "components/kokonutui/cart-button.tsx",
+    "taxonomy": [
+      "forms",
+      "selection"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "原位展开购物数量步进器",
+      "zh-TW": "原位展開購物數量步進器",
+      "en": "In-place Cart Quantity Stepper"
+    },
+    "meaning": {
+      "zh-CN": "加入按钮原位扩展为数量加减，长按连续步进，到达上限提示并保持加号位置稳定。",
+      "zh-TW": "加入按鈕原位擴展為數量加減，長按連續步進，到達上限提示並保持加號位置穩定。",
+      "en": "Add expands into a quantity stepper with held-repeat, upper-limit feedback and a stable plus-button position."
+    },
+    "use": {
+      "zh-CN": "用于原位展开购物数量步进器的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於原位展開購物數量步進器的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for in-place cart quantity stepper. Data and actions remain local without service calls."
+    },
+    "parameters": {
+      "name": "Local notebook",
+      "max": 4
+    },
+    "export": "Daily06AddToCartButtonDemo"
   },
-  "use": {
-    "zh-CN": "用于跨时区可用时段排期的本地交互工程。N006只是时差表盘；此项共同工作窗口和可拖会议时段。",
-    "zh-TW": "用於跨時區可用時段排期的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for cross-timezone working-window planner. The complete local project includes the real controls and data flow described above."
+  {
+    "pack": "kokonut",
+    "slug": "command-button",
+    "id": "K045",
+    "component": "CommandButton",
+    "path": "components/kokonutui/command-button.tsx",
+    "taxonomy": [
+      "actions",
+      "buttons"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "真实快捷键与实体键帽联动",
+      "zh-TW": "真實快速鍵與實體鍵帽連動",
+      "en": "Live Shortcut and Physical Keycaps"
+    },
+    "meaning": {
+      "zh-CN": "显示实体键帽的按钮响应实际快捷组合，逐键按下状态与点击操作同步。",
+      "zh-TW": "顯示實體鍵帽的按鈕回應實際快速鍵組合，逐鍵按下狀態與點擊操作同步。",
+      "en": "Physical keycaps sink as the real shortcut keys go down and invoke the same local action as clicking."
+    },
+    "use": {
+      "zh-CN": "用于真实快捷键与实体键帽联动的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於真實快速鍵與實體鍵帽連動的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for live shortcut and physical keycaps. Data and actions remain local without service calls."
+    },
+    "parameters": {
+      "shortcut": "alt+k",
+      "global": true
+    },
+    "export": "Daily06CommandButtonDemo"
   },
-  "parameters": {
-    "date": "2026-11-05",
-    "defaultStart": 540,
-    "defaultDuration": 60
+  {
+    "pack": "kokonut",
+    "slug": "profile-dropdown",
+    "id": "K046",
+    "component": "ProfileDropdown",
+    "path": "components/kokonutui/profile-dropdown.tsx",
+    "taxonomy": [
+      "navigation",
+      "menus"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "多账户菜单与长按退出",
+      "zh-TW": "多帳戶選單與長按登出",
+      "en": "Account Switcher and Held Sign-out"
+    },
+    "meaning": {
+      "zh-CN": "菜单内切换账户、状态和主题，子面板沿共享容器滑入，退出需持续按压确认。",
+      "zh-TW": "選單內切換帳戶、狀態和佈景，子面板沿共用容器滑入，登出需持續按壓確認。",
+      "en": "Switch accounts, status and theme in sliding subpanels; a held confirmation guards local sign-out."
+    },
+    "use": {
+      "zh-CN": "用于多账户菜单与长按退出的产品交互参考；数据与操作仅在本地，不连接真实服务。 减少动态时使用等价原生账户、状态和主题控件；退出仍需真实长按。",
+      "zh-TW": "用於多帳戶選單與長按登出的產品互動參考；資料與操作僅在本機，不連接真實服務。 減少動態時使用等價原生帳戶、狀態和佈景控制項；登出仍需真實長按。",
+      "en": "Use for account switcher and held sign-out. Data and actions remain local without service calls. Reduced motion uses equivalent native account, status and theme controls; sign-out still needs a real full-duration hold."
+    },
+    "parameters": {
+      "accounts": [
+        {
+          "id": "personal",
+          "name": "Local Guest",
+          "email": "guest@example.test",
+          "plan": "Demo"
+        },
+        {
+          "id": "team",
+          "name": "Local Team",
+          "email": "team@example.test",
+          "plan": "Demo"
+        }
+      ],
+      "holdDuration": 900
+    },
+    "export": "Daily06ProfileDropdownDemo"
   },
-  "export": "Daily05TimezoneDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "ai-agent-lanes",
-  "id": "K027",
-  "component": "AIAgentLanes",
-  "path": "components/kokonutui/ai-agent-lanes.tsx",
-  "taxonomy": [
-    "pages",
-    "apps"
-  ],
-  "triggers": [
-    "click"
-  ],
-  "name": {
-    "zh-CN": "多代理并行泳道与步骤时间轴",
-    "zh-TW": "多代理並行泳道與步驟時間軸",
-    "en": "Parallel Agent Lanes and Step Timeline"
+  {
+    "pack": "kokonut",
+    "slug": "ai-inline-edit",
+    "id": "K047",
+    "component": "AIInlineEdit",
+    "path": "components/kokonutui/ai-inline-edit.tsx",
+    "taxonomy": [
+      "text",
+      "reading"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "选中文字的行内改写与接受",
+      "zh-TW": "選取文字的行內改寫與接受",
+      "en": "Selection-bound Inline Rewrite"
+    },
+    "meaning": {
+      "zh-CN": "选择段落文字后输入修改指令，展示逐段差异并接受或拒绝本地固定改写。",
+      "zh-TW": "選取段落文字後輸入修改指令，展示逐段差異並接受或拒絕本機固定改寫。",
+      "en": "Select paragraph text, supply an instruction, then accept or reject a local deterministic rewrite in place."
+    },
+    "use": {
+      "zh-CN": "用于选中文字的行内改写与接受的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於選取文字的行內改寫與接受的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for selection-bound inline rewrite. Data and actions remain local without service calls."
+    },
+    "parameters": {
+      "title": "Local editing note",
+      "paragraphs": [
+        "Clear writing begins with a useful sentence. Select a phrase and revise it locally.",
+        "This demo never calls a model or sends your text anywhere."
+      ]
+    },
+    "export": "Daily06AIInlineEditDemo"
   },
-  "meaning": {
-    "zh-CN": "本地固定工具步骤按并行泳道展开，能暂停、选择步骤和定位时间，不调用模型或实际工具。",
-    "zh-TW": "本機固定工具步驟按並行泳道展開，能暫停、選擇步驟和定位時間，不呼叫模型或實際工具。",
-    "en": "Inspect fixed local tool steps across parallel lanes, pause, select a step and seek time, without models or actual tool calls."
+  {
+    "pack": "kokonut",
+    "slug": "ai-model-selector",
+    "id": "K048",
+    "component": "AIModelSelector",
+    "path": "components/kokonutui/ai-model-selector.tsx",
+    "taxonomy": [
+      "forms",
+      "selection"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "按能力联动的模型与推理档位",
+      "zh-TW": "按能力連動的模型與推理檔位",
+      "en": "Model-dependent Reasoning Effort Selector"
+    },
+    "meaning": {
+      "zh-CN": "选择本地演示模型后，推理档位按可用能力重排，键盘或拖动改变档位。",
+      "zh-TW": "選擇本機示範模型後，推理檔位按可用能力重排，鍵盤或拖曳改變檔位。",
+      "en": "A local model choice changes the available reasoning steps; choose effort by keyboard or dragging."
+    },
+    "use": {
+      "zh-CN": "用于按能力联动的模型与推理档位的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於按能力連動的模型與推理檔位的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for model-dependent reasoning effort selector. Data and actions remain local without service calls."
+    },
+    "parameters": {
+      "models": [
+        {
+          "id": "fast",
+          "name": "Local Fast",
+          "description": "Local selection only",
+          "efforts": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium"
+            }
+          ],
+          "defaultEffort": "low"
+        },
+        {
+          "id": "deep",
+          "name": "Local Deep",
+          "description": "No model request",
+          "efforts": [
+            {
+              "id": "medium",
+              "label": "Medium"
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ],
+          "defaultEffort": "high"
+        }
+      ]
+    },
+    "export": "Daily06AIModelSelectorDemo"
   },
-  "use": {
-    "zh-CN": "用于多代理并行泳道与步骤时间轴的本地交互工程。S014单任务清单；此项并行泳道、按工具步骤与全局时间定位。",
-    "zh-TW": "用於多代理並行泳道與步驟時間軸的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for parallel agent lanes and step timeline. The complete local project includes the real controls and data flow described above."
+  {
+    "pack": "kokonut",
+    "slug": "ai-tool-approval",
+    "id": "K049",
+    "component": "AIToolApproval",
+    "path": "components/kokonutui/ai-tool-approval.tsx",
+    "taxonomy": [
+      "forms",
+      "submission"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "工具调用审批与拒绝状态",
+      "zh-TW": "工具呼叫審批與拒絕狀態",
+      "en": "Tool-call Approval and Denial"
+    },
+    "meaning": {
+      "zh-CN": "查看本地工具参数并批准或拒绝调用，状态从待批准转为可见结果，不执行真实命令。",
+      "zh-TW": "查看本機工具參數並批准或拒絕呼叫，狀態從待批准轉為可見結果，不執行真實命令。",
+      "en": "Inspect local tool arguments, allow or deny, and reveal the result state without executing commands."
+    },
+    "use": {
+      "zh-CN": "用于工具调用审批与拒绝状态的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於工具呼叫審批與拒絕狀態的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for tool-call approval and denial. Data and actions remain local without service calls."
+    },
+    "parameters": {},
+    "export": "Daily06AIToolApprovalDemo"
   },
-  "parameters": {
-    "task": "Review two local fixtures",
-    "durationSeconds": 3
-  },
-  "export": "Daily05LanesDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "ai-memory",
-  "id": "K028",
-  "component": "AIMemory",
-  "path": "components/kokonutui/ai-memory.tsx",
-  "taxonomy": [
-    "pages",
-    "apps"
-  ],
-  "triggers": [
-    "click"
-  ],
-  "name": {
-    "zh-CN": "显式记忆增改忘记与使用开关",
-    "zh-TW": "明確記憶增改忘記與停用開關",
-    "en": "Explicit Local Memory Edits and Forgetting"
-  },
-  "meaning": {
-    "zh-CN": "明确演示本地记忆的新增、修改、忘记和关闭使用，展示记忆变化如何出现在回复中，不调用模型。",
-    "zh-TW": "明確示範本機記憶的新增、修改、忘記和關閉使用，展示記憶變化如何出現在回覆中，不呼叫模型。",
-    "en": "Explicitly add, edit, forget or disable local memories and show their effect on local replies, without any model service."
-  },
-  "use": {
-    "zh-CN": "用于显式记忆增改忘记与使用开关的本地交互工程。S012上下文用量；此项可编辑忘记、禁用使用的真实本地记忆数据。",
-    "zh-TW": "用於明確記憶增改忘記與停用開關的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for explicit local memory edits and forgetting. The complete local project includes the real controls and data flow described above."
-  },
-  "parameters": {
-    "initialMemories": [],
-    "suggestions": [
-      "I prefer morning meetings"
-    ]
-  },
-  "export": "Daily05MemoryDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "ai-message-queue",
-  "id": "K029",
-  "component": "AIMessageQueue",
-  "path": "components/kokonutui/ai-message-queue.tsx",
-  "taxonomy": [
-    "pages",
-    "apps"
-  ],
-  "triggers": [
-    "drag",
-    "click"
-  ],
-  "name": {
-    "zh-CN": "可重排编辑和抢先发送的消息队列",
-    "zh-TW": "可重排編輯和搶先傳送的訊息佇列",
-    "en": "Reorderable Editable Interrupting Message Queue"
-  },
-  "meaning": {
-    "zh-CN": "运行中对后续消息排队、键盘重排、编辑、删除或抢先发送打断；回复为固定本地回调。",
-    "zh-TW": "執行中對後續訊息排隊、鍵盤重排、編輯、刪除或搶先傳送中斷；回覆為固定本機回呼。",
-    "en": "Queue, keyboard-reorder, edit, remove or interrupt an in-flight local response with send-now; replies come from a fixed local callback."
-  },
-  "use": {
-    "zh-CN": "用于可重排编辑和抢先发送的消息队列的本地交互工程。A001决策收拢；此项运行中排队、重排、编辑和send-now打断。",
-    "zh-TW": "用於可重排編輯和搶先傳送的訊息佇列的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for reorderable editable interrupting message queue. The complete local project includes the real controls and data flow described above."
-  },
-  "parameters": {
-    "stepMs": 700,
-    "initialQueue": [
-      "Add local tests",
-      "Keep local labels"
-    ]
-  },
-  "export": "Daily05QueueDemo"
-},
-{
-  "pack": "kokonut",
-  "slug": "ai-redact",
-  "id": "K030",
-  "component": "AIRedact",
-  "path": "components/kokonutui/ai-redact.tsx",
-  "taxonomy": [
-    "forms",
-    "fields"
-  ],
-  "triggers": [
-    "click"
-  ],
-  "name": {
-    "zh-CN": "本地敏感信息占位传递与还原",
-    "zh-TW": "本機敏感資訊占位傳遞與還原",
-    "en": "Local Token Redaction and Reply Restoration"
-  },
-  "meaning": {
-    "zh-CN": "发送前将本地识别的敏感段替换为占位token，展示仅占位内容传入本地回复函数，再按开关还原。",
-    "zh-TW": "傳送前將本機辨識的敏感段替換為占位token，展示僅占位內容傳入本機回覆函式，再按開關還原。",
-    "en": "Replace locally detected sensitive spans with placeholder tokens before passing only masked text to a local callback, then optionally restore the reply."
-  },
-  "use": {
-    "zh-CN": "用于本地敏感信息占位传递与还原的本地交互工程。D013单字段遮蔽；此项真实token化、逐类敏感信息及本地回复还原。",
-    "zh-TW": "用於本機敏感資訊占位傳遞與還原的本機互動工程；保留真實操作與可核實輸出。",
-    "en": "Use for local token redaction and reply restoration. The complete local project includes the real controls and data flow described above."
-  },
-  "parameters": {
-    "defaultValue": "Contact Local Guest at local@example.test.",
-    "names": [
-      "Local Guest"
-    ]
-  },
-  "export": "Daily05RedactDemo"
-}
+  {
+    "pack": "kokonut",
+    "slug": "ai-autocomplete",
+    "id": "K050",
+    "component": "AIAutocomplete",
+    "path": "components/kokonutui/ai-autocomplete.tsx",
+    "taxonomy": [
+      "forms",
+      "fields"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "光标尾部幽灵续写与逐词接受",
+      "zh-TW": "游標尾端幽靈續寫與逐詞接受",
+      "en": "Caret-tail Ghost Completion"
+    },
+    "meaning": {
+      "zh-CN": "停止输入后在光标尾部显示本地续写，Tab接受整段，右箭头接受一词，Escape拒绝。",
+      "zh-TW": "停止輸入後在游標尾端顯示本機續寫，Tab接受整段，右箭頭接受一詞，Escape拒絕。",
+      "en": "After typing pauses, a local ghost completion follows the caret; Tab accepts all, Right one word and Escape rejects."
+    },
+    "use": {
+      "zh-CN": "用于光标尾部幽灵续写与逐词接受的产品交互参考；数据与操作仅在本地，不连接真实服务。",
+      "zh-TW": "用於游標尾端幽靈續寫與逐詞接受的產品互動參考；資料與操作僅在本機，不連接真實服務。",
+      "en": "Use for caret-tail ghost completion. Data and actions remain local without service calls."
+    },
+    "parameters": {
+      "label": "Local writing",
+      "delay": 250,
+      "placeholder": "Type a local sentence…"
+    },
+    "export": "Daily06AIAutocompleteDemo"
+  }
 ]
+
 export const kokonutSettings = Object.fromEntries(kokonutSamples.map(sample=>[sample.slug,sample.parameters]))

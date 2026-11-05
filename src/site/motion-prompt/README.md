@@ -4,7 +4,7 @@
 
 ## 当前来源与目录
 
-当前生成目录为原 Motion Prompt 192项、Lucian 200项和外部组件205项，共597项。本轮基于已发布不可变main `121b7a0f97ec16b1eae8ffc087e782227040d836`（577/185），增加Kokonut K011–K030共20项，沿用既有锁定提交，不升级来源或依赖。候选、重复、修复和未验收项不计正式新增；本轮逐项差异、实际验证、发布和清理状态统一见[每日二十项验收入口](../../../docs/wukong-code-project/qa/motion-daily-20261105/verification.md)及其引用的唯一记录。此前五十项的历史见[五十项批次入口](../../../docs/wukong-code-project/qa/motion-fifty-20261104/verification.md)。数量不是未来收录上限。
+当前生成目录为原 Motion Prompt 192项、Lucian 200项和外部组件225项，共617项。本轮基于不可变main `82626dd68dd58e7ddc06d7e579de2e96618e71e5`（597/205），增加Kokonut K031–K050共20项，沿用既有锁定提交，不升级来源或依赖。新增包括贡献地形、活动环、区间指标、运行时间条、液体容量、状态岛、文章定位、联系印样、灯箱、翻页、撕票、长按、撤销、购物车、快捷命令、账户菜单及四项本地文字/选择/审批交互。AI命名示例均用本地确定性回调，不请求模型或外部服务；自制图像内嵌本地SVG。候选、重复、修复和未验收项不计正式新增；本轮差异、验收、发布和清理状态统一见[每日二十项验收入口](../../../docs/wukong-code-project/qa/motion-daily-20261106/verification.md)及其引用的唯一记录。此前批次见[11月5日入口](../../../docs/wukong-code-project/qa/motion-daily-20261105/verification.md)和[五十项入口](../../../docs/wukong-code-project/qa/motion-fifty-20261104/verification.md)。数量不是未来收录上限。
 
 | 来源 | 锁定版本 | 本地完整许可 |
 | --- | --- | --- |
