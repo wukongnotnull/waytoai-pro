@@ -68,6 +68,12 @@ module.OUT_DIR = module.SRC / 'styles/fonts/cjk'
 module.FACES = [module.FACES[int(sys.argv[3])]]
 package, source_name, output_name = module.FACES[0]
 font_source = module.NODE_MODULES / package / 'files' / source_name
+# Decode the locked real font once; subsequent operations exercise the same
+# real WOFF2 path with a small input instead of repeating full CJK compression.
+module.NODE_MODULES = module.ROOT / 'input' / '@fontsource'
+fixture_font = module.NODE_MODULES / package / 'files' / source_name
+module.subset_one(font_source, fixture_font, '常外典野牙')
+font_source = fixture_font
 family = package.rsplit('-', 1)[-1]
 weight = output_name.removesuffix('.woff2').rsplit('-', 1)[-1]
 supplement_name = f'guide-serif-{family}-400.woff2' if 'serif' in package else f'detail-{family}-{weight}.woff2'
