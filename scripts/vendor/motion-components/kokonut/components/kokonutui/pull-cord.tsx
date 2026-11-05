@@ -287,11 +287,17 @@ export default function PullCord({
 
   useEffect(() => {
     const s = sim.current;
-    s.reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    return () => cancelAnimationFrame(s.raf);
-  }, []);
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const change = () => {
+      s.reduceMotion = media.matches;
+      if (!media.matches) return;
+      cancelAnimationFrame(s.raf);s.raf=0;s.last=0;s.carry=0;
+      if(s.held<0){s.xs.set(REST.xs);s.ys.set(REST.ys);s.pxs.set(REST.xs);s.pys.set(REST.ys);draw()}
+      else {s.pxs.set(s.xs);s.pys.set(s.ys)}
+    };
+    media.addEventListener('change',change);change();
+    return () => {media.removeEventListener('change',change);cancelAnimationFrame(s.raf)};
+  }, [draw]);
 
   const localPoint = (event: PointerEvent) => {
     const rect = svgRef.current?.getBoundingClientRect();
@@ -349,7 +355,7 @@ export default function PullCord({
     s.targetY = s.ys[nearest];
     s.armed = true;
     setGrabbing(true);
-    wake();
+    if (!s.reduceMotion) wake();
   };
 
   const handlePointerMove = (event: PointerEvent<SVGSVGElement>) => {
@@ -369,6 +375,10 @@ export default function PullCord({
       latest.current.toggle(!latest.current.checked);
     } else if (!s.armed && target.pull < CLICK_PULL * 0.4) {
       s.armed = true;
+    }
+    if (s.reduceMotion) {
+      s.xs[s.held]=target.x;s.ys[s.held]=target.y;
+      constrain();s.pxs.set(s.xs);s.pys.set(s.ys);draw();return;
     }
     wake();
   };

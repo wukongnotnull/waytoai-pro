@@ -4427,5 +4427,77 @@
     "new": "      onComplete: () => {\n        settle.current = null;\n        if (!drag.current) {",
     "expectedCount": 1,
     "why": "A finished spring cannot later overwrite an actual completed manual correction."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-redact.tsx",
+    "old": "  MotionConfig,",
+    "new": "  MotionConfig,\n  usePresence,",
+    "expectedCount": 1,
+    "why": "Use the locked Motion presence API to complete real reduced exits without retaining old controls."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-redact.tsx",
+    "old": "function TokenChip({\n  match,\n  kept,\n  onToggle,\n  onPoint,\n}: {\n  match: Match;\n  kept: boolean;\n  onToggle: () => void;\n  /** Lights up this token's spans in the composer. */\n  onPoint: (on: boolean) => void;\n}) {\n  const Icon = ICON[match.kind];\n  const locked = match.kind === \"secret\";\n  let label = `${match.value} is sent as ${match.token}. Send it as is`;\n  if (locked) {\n    label = `${match.token}. Keys and secrets are always masked`;\n  } else if (kept) {\n    label = `${match.value} is sent as is. Mask it again`;\n  }\n  return (\n    <motion.button\n      animate={{ opacity: 1, filter: \"blur(0px)\" }}\n      aria-disabled={locked || undefined}\n      aria-label={label}\n      aria-pressed={!kept}\n      className={cn(\n        \"flex h-6 items-center gap-1 rounded-md px-1.5 font-mono text-[10.5px] ring-1 transition-colors duration-150\",\n        kept &&\n          \"text-zinc-400 ring-black/[0.06] hover:text-zinc-600 active:bg-zinc-900/[0.05] dark:text-zinc-500 dark:ring-white/[0.08] dark:active:bg-white/[0.06] dark:hover:text-zinc-300\",\n        !kept &&\n          \"bg-white text-zinc-700 ring-black/[0.08] dark:bg-zinc-900 dark:text-zinc-200 dark:ring-white/10\",\n        !(kept || locked) &&\n          \"hover:bg-zinc-100 active:bg-zinc-200/80 dark:active:bg-zinc-700 dark:hover:bg-zinc-800\",\n        locked && \"cursor-default\"\n      )}\n      exit={{\n        opacity: 0,\n        filter: \"blur(2px)\",\n        transition: { duration: 0.1 },\n      }}\n      initial={{ opacity: 0, filter: \"blur(2px)\" }}\n      onBlur={() => onPoint(false)}\n      onClick={locked ? undefined : onToggle}\n      onFocus={() => onPoint(true)}\n      onPointerEnter={(event) => {\n        if (event.pointerType === \"mouse\") {\n          onPoint(true);\n        }\n      }}\n      onPointerLeave={() => onPoint(false)}\n      title={locked ? \"Keys and secrets are always masked\" : match.value}\n      transition={{ duration: 0.15, ease: EASE_OUT }}\n      type=\"button\"\n    >\n      <Icon aria-hidden=\"true\" className=\"size-3\" />\n      <span className={cn(kept && \"line-through\")}>{match.token}</span>\n      {locked && (\n        <Lock\n          aria-hidden=\"true\"\n          className=\"-mr-0.5 size-2.5 text-zinc-400 dark:text-zinc-500\"\n        />\n      )}\n    </motion.button>\n  );\n}\n",
+    "new": "function TokenChip({\n  match,\n  kept,\n  onToggle,\n  onPoint,\n}: {\n  match: Match;\n  kept: boolean;\n  onToggle: () => void;\n  /** Lights up this token's spans in the composer. */\n  onPoint: (on: boolean) => void;\n}) {\n  const reduced = useNativeReducedMode();\n  const [present, remove] = usePresence(reduced);\n  useEffect(() => { if (reduced && !present) remove?.(); }, [reduced, present, remove]);\n  const Icon = ICON[match.kind];\n  const locked = match.kind === \"secret\";\n  let label = `${match.value} is sent as ${match.token}. Send it as is`;\n  if (locked) {\n    label = `${match.token}. Keys and secrets are always masked`;\n  } else if (kept) {\n    label = `${match.value} is sent as is. Mask it again`;\n  }\n  if (reduced && !present) return null;\n  const Button = reduced ? 'button' : motion.button;\n  return (\n    <Button\n      {...(reduced ? {} : {animate:{opacity:1,filter:\"blur(0px)\"},exit:{opacity:0,filter:\"blur(2px)\",transition:{duration:0.1}},initial:{opacity:0,filter:\"blur(2px)\"},transition:{duration:0.15,ease:EASE_OUT}})}\n      aria-disabled={locked || undefined}\n      aria-label={label}\n      aria-pressed={!kept}\n      className={cn(\n        \"flex h-6 items-center gap-1 rounded-md px-1.5 font-mono text-[10.5px] ring-1 transition-colors duration-150\",\n        kept &&\n          \"text-zinc-400 ring-black/[0.06] hover:text-zinc-600 active:bg-zinc-900/[0.05] dark:text-zinc-500 dark:ring-white/[0.08] dark:active:bg-white/[0.06] dark:hover:text-zinc-300\",\n        !kept &&\n          \"bg-white text-zinc-700 ring-black/[0.08] dark:bg-zinc-900 dark:text-zinc-200 dark:ring-white/10\",\n        !(kept || locked) &&\n          \"hover:bg-zinc-100 active:bg-zinc-200/80 dark:active:bg-zinc-700 dark:hover:bg-zinc-800\",\n        locked && \"cursor-default\"\n      )}\n      onBlur={() => onPoint(false)}\n      onClick={locked ? undefined : onToggle}\n      onFocus={() => onPoint(true)}\n      onPointerEnter={(event) => {\n        if (event.pointerType === \"mouse\") {\n          onPoint(true);\n        }\n      }}\n      onPointerLeave={() => onPoint(false)}\n      title={locked ? \"Keys and secrets are always masked\" : match.value}\n      type=\"button\"\n    >\n      <Icon aria-hidden=\"true\" className=\"size-3\" />\n      <span className={cn(kept && \"line-through\")}>{match.token}</span>\n      {locked && (\n        <Lock\n          aria-hidden=\"true\"\n          className=\"-mr-0.5 size-2.5 text-zinc-400 dark:text-zinc-500\"\n        />\n      )}\n    </Button>\n  );\n}\n",
+    "expectedCount": 1,
+    "why": "Preserve normal token fade exactly; reduced current chips use native buttons and real removed chips acknowledge presence immediately, so the emptied composer cannot overlay replies or retain keyboard stops."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-redact.tsx",
+    "old": "  const id = useId();\n  return (\n    <div className=\"flex h-7 items-center rounded-lg bg-zinc-100 p-0.5 text-[12px] dark:bg-zinc-800\">",
+    "new": "  const id = useId();\n  const reduced = useNativeReducedMode();\n  const Background = reduced ? 'span' : motion.span;\n  return (\n    <div className=\"flex h-7 items-center rounded-lg bg-zinc-100 p-0.5 text-[12px] dark:bg-zinc-800\">",
+    "expectedCount": 1,
+    "why": "Render the actually selected native static view background under reduction, retaining normal shared-layout movement."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-redact.tsx",
+    "old": "            <motion.span\n              className=\"absolute inset-0 rounded-md bg-white shadow-xs dark:bg-zinc-700\"\n              layoutId={`${id}-view`}\n              transition={{ duration: 0.22, ease: EASE_OUT }}\n            />",
+    "new": "            <Background\n              className=\"absolute inset-0 rounded-md bg-white shadow-xs dark:bg-zinc-700\"\n              {...(reduced ? {} : {layoutId:`${id}-view`,transition:{duration:0.22,ease:EASE_OUT}})}\n            />",
+    "expectedCount": 1,
+    "why": "The selected view must occupy its own button, not an old frozen projection from the other view."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-redact.tsx",
+    "old": "  let offset = 0;\n  let order = 0;",
+    "new": "  const reduced = useNativeReducedMode();\n  let offset = 0;\n  let order = 0;",
+    "expectedCount": 1,
+    "why": "Switch actual restored/masked segments directly under native reduced motion rather than waiting on a frozen exit."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-redact.tsx",
+    "old": "    // Swaps ripple through the message one placeholder at a time.",
+    "new": "    if (reduced) {\n      const hidden = masked || (hideSecrets && segment.kind === \"secret\");\n      return <span key={key} className={hidden ? \"inline-flex translate-y-[-1px] items-center rounded-[5px] bg-zinc-900/[0.07] px-1 align-middle font-mono text-[11px] text-zinc-600 leading-5 dark:bg-white/10 dark:text-zinc-300\" : \"underline decoration-zinc-400/70 decoration-dotted underline-offset-4 dark:decoration-zinc-500\"} title={hidden ? undefined : `Sent as ${segment.token}`}>{hidden ? segment.token : segment.value}</span>;\n    }\n    // Swaps ripple through the message one placeholder at a time.",
+    "expectedCount": 1,
+    "why": "Keep real placeholder/value restoration and the always-hidden secret invariant operable under reduced clocks; preserve normal per-token ripple unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/pull-cord.tsx",
+    "old": "  useEffect(() => {\n    const s = sim.current;\n    s.reduceMotion = window.matchMedia(\n      \"(prefers-reduced-motion: reduce)\"\n    ).matches;\n    return () => cancelAnimationFrame(s.raf);\n  }, []);",
+    "new": "  useEffect(() => {\n    const s = sim.current;\n    const media = window.matchMedia('(prefers-reduced-motion: reduce)');\n    const change = () => {\n      s.reduceMotion = media.matches;\n      if (!media.matches) return;\n      cancelAnimationFrame(s.raf);s.raf=0;s.last=0;s.carry=0;\n      if(s.held<0){s.xs.set(REST.xs);s.ys.set(REST.ys);s.pxs.set(REST.xs);s.pys.set(REST.ys);draw()}\n      else {s.pxs.set(s.xs);s.pys.set(s.ys)}\n    };\n    media.addEventListener('change',change);change();\n    return () => {media.removeEventListener('change',change);cancelAnimationFrame(s.raf)};\n  }, [draw]);",
+    "expectedCount": 1,
+    "why": "Native mid-drag/release uses the actual current preference. Cancel inertial work, retain an active real hold, and settle unheld rope to its original static rest; normal physics unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/pull-cord.tsx",
+    "old": "    s.armed = true;\n    setGrabbing(true);\n    wake();",
+    "new": "    s.armed = true;\n    setGrabbing(true);\n    if (!s.reduceMotion) wake();",
+    "expectedCount": 1,
+    "why": "A static reduced hold is controlled by native pointer moves, without scheduling a paused animation loop."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/pull-cord.tsx",
+    "old": "    } else if (!s.armed && target.pull < CLICK_PULL * 0.4) {\n      s.armed = true;\n    }\n    wake();",
+    "new": "    } else if (!s.armed && target.pull < CLICK_PULL * 0.4) {\n      s.armed = true;\n    }\n    if (s.reduceMotion) {\n      s.xs[s.held]=target.x;s.ys[s.held]=target.y;\n      constrain();s.pxs.set(s.xs);s.pys.set(s.ys);draw();return;\n    }\n    wake();",
+    "expectedCount": 1,
+    "why": "Keep actual threshold switching and direct held geometry under reduction; the existing true pointer-up handler then draws the actual static rest endpoint."
   }
 ]

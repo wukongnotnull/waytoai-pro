@@ -24,6 +24,7 @@ import {
 import {
   AnimatePresence,
   MotionConfig,
+  usePresence,
   motion,
 } from "motion/react";
 import {
@@ -523,6 +524,9 @@ function TokenChip({
   /** Lights up this token's spans in the composer. */
   onPoint: (on: boolean) => void;
 }) {
+  const reduced = useNativeReducedMode();
+  const [present, remove] = usePresence(reduced);
+  useEffect(() => { if (reduced && !present) remove?.(); }, [reduced, present, remove]);
   const Icon = ICON[match.kind];
   const locked = match.kind === "secret";
   let label = `${match.value} is sent as ${match.token}. Send it as is`;
@@ -531,9 +535,11 @@ function TokenChip({
   } else if (kept) {
     label = `${match.value} is sent as is. Mask it again`;
   }
+  if (reduced && !present) return null;
+  const Button = reduced ? 'button' : motion.button;
   return (
-    <motion.button
-      animate={{ opacity: 1, filter: "blur(0px)" }}
+    <Button
+      {...(reduced ? {} : {animate:{opacity:1,filter:"blur(0px)"},exit:{opacity:0,filter:"blur(2px)",transition:{duration:0.1}},initial:{opacity:0,filter:"blur(2px)"},transition:{duration:0.15,ease:EASE_OUT}})}
       aria-disabled={locked || undefined}
       aria-label={label}
       aria-pressed={!kept}
@@ -547,12 +553,6 @@ function TokenChip({
           "hover:bg-zinc-100 active:bg-zinc-200/80 dark:active:bg-zinc-700 dark:hover:bg-zinc-800",
         locked && "cursor-default"
       )}
-      exit={{
-        opacity: 0,
-        filter: "blur(2px)",
-        transition: { duration: 0.1 },
-      }}
-      initial={{ opacity: 0, filter: "blur(2px)" }}
       onBlur={() => onPoint(false)}
       onClick={locked ? undefined : onToggle}
       onFocus={() => onPoint(true)}
@@ -563,7 +563,6 @@ function TokenChip({
       }}
       onPointerLeave={() => onPoint(false)}
       title={locked ? "Keys and secrets are always masked" : match.value}
-      transition={{ duration: 0.15, ease: EASE_OUT }}
       type="button"
     >
       <Icon aria-hidden="true" className="size-3" />
@@ -574,7 +573,7 @@ function TokenChip({
           className="-mr-0.5 size-2.5 text-zinc-400 dark:text-zinc-500"
         />
       )}
-    </motion.button>
+    </Button>
   );
 }
 
@@ -588,6 +587,7 @@ function Segments({
   /** Keys never come back into a reply, even on your side. */
   hideSecrets?: boolean;
 }) {
+  const reduced = useNativeReducedMode();
   let offset = 0;
   let order = 0;
   return segments.map((segment) => {
@@ -596,6 +596,10 @@ function Segments({
       typeof segment === "string" ? segment.length : segment.token.length;
     if (typeof segment === "string") {
       return <span key={key}>{segment}</span>;
+    }
+    if (reduced) {
+      const hidden = masked || (hideSecrets && segment.kind === "secret");
+      return <span key={key} className={hidden ? "inline-flex translate-y-[-1px] items-center rounded-[5px] bg-zinc-900/[0.07] px-1 align-middle font-mono text-[11px] text-zinc-600 leading-5 dark:bg-white/10 dark:text-zinc-300" : "underline decoration-zinc-400/70 decoration-dotted underline-offset-4 dark:decoration-zinc-500"} title={hidden ? undefined : `Sent as ${segment.token}`}>{hidden ? segment.token : segment.value}</span>;
     }
     // Swaps ripple through the message one placeholder at a time.
     const delay = Math.min(order, 6) * 0.06;
@@ -649,6 +653,8 @@ function ViewSwitch({
   onChange: (model: boolean) => void;
 }) {
   const id = useId();
+  const reduced = useNativeReducedMode();
+  const Background = reduced ? 'span' : motion.span;
   return (
     <div className="flex h-7 items-center rounded-lg bg-zinc-100 p-0.5 text-[12px] dark:bg-zinc-800">
       {[
@@ -668,10 +674,9 @@ function ViewSwitch({
           type="button"
         >
           {model === option.value && (
-            <motion.span
+            <Background
               className="absolute inset-0 rounded-md bg-white shadow-xs dark:bg-zinc-700"
-              layoutId={`${id}-view`}
-              transition={{ duration: 0.22, ease: EASE_OUT }}
+              {...(reduced ? {} : {layoutId:`${id}-view`,transition:{duration:0.22,ease:EASE_OUT}})}
             />
           )}
           <span className="relative">{option.label}</span>
