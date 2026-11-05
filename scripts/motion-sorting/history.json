@@ -2209,6 +2209,30 @@
         "smoothui--drawing-cursor",
         "smoothui--magnetic-field"
       ]
+    },
+    {
+      "commit": "bbbb75fd9f2f8637d7ee9d41ee2e80c5fe4f6b43",
+      "at": "2026-11-04T23:42:27.000Z",
+      "summary": "Settle real reduced token exits and selected view; restore values and preserve locked-secret reply masking.",
+      "files": [
+        "scripts/vendor/motion-components/kokonut/components/kokonutui/ai-redact.tsx",
+        "scripts/motion-components/reviewed-adaptations.json"
+      ],
+      "refs": [
+        "kokonut--ai-redact"
+      ]
+    },
+    {
+      "commit": "ec52f718bc967b968aca5e501e9edb204cf7a7aa",
+      "at": "2026-11-04T23:51:28.000Z",
+      "summary": "React to native mid-drag reduction and draw the true static released cord endpoint.",
+      "files": [
+        "scripts/vendor/motion-components/kokonut/components/kokonutui/pull-cord.tsx",
+        "scripts/motion-components/reviewed-adaptations.json"
+      ],
+      "refs": [
+        "kokonut--pull-cord"
+      ]
     }
   ],
   "excludedChanges": [
