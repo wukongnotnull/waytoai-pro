@@ -1,12 +1,12 @@
 import { it, expect } from 'vitest'
 import { readFileSync, existsSync } from 'node:fs'
 import { JSDOM } from 'jsdom'
-import { renderMotionPromptBody } from './build-landing.js'
 import { samples } from '../../../scripts/motion-components/catalog.mjs'
+import { legacyGalleryHtml, revealAllCards } from './gallery-test-helpers.js'
 const root = new URL('../../../public/motion-prompt/', import.meta.url)
 const read = name => readFileSync(new URL(name, root), 'utf8')
 function load(locale = 'en', query = '') {
-  const page = renderMotionPromptBody(locale)
+  const page = { html: legacyGalleryHtml(locale) }
   const dom = new JSDOM(`<html lang="${locale}"><body>${page.html}</body></html>`, { url:'https://waytoai.cn/motion-prompt/'+query,runScripts:'outside-only',pretendToBeVisual:true })
   const w=dom.window
   for(const name of ['catalog','lucian-catalog','components-catalog','adapter','sorting','popularity','taxonomy-data','taxonomy']) {
@@ -110,14 +110,17 @@ it.each(['zh-CN','zh-TW','en'])('mixes all sources in categories, cleans legacy 
   w.matchMedia=()=>({matches:false,addEventListener(){}})
   w.requestAnimationFrame=()=>0;w.HTMLElement.prototype.scrollIntoView=()=>{}
   w.HTMLCanvasElement.prototype.getContext=()=>({})
-  w.IntersectionObserver=class{observe(){}disconnect(){}}
+  let more
+  w.IntersectionObserver=class{constructor(fn,options){if(options.rootMargin==='600px 0px')more=fn}observe(){}disconnect(){}}
   w.fetch=async url=>({ok:true,text:async()=>read(url.replace('/motion-prompt/',''))})
   Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>{copied=text}}})
   for(const name of ['runtime','lucian','playback','site'])w.eval(read('assets/'+name+'.js'))
+  revealAllCards(d,more)
   expect(d.querySelector('#mp-source-select')).toBeNull()
   expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(w.MP_CATALOG.elements.filter(e=>e.taxonomy.path[0]==='media').length)
   expect(w.location.search).toBe('?category=media')
   d.querySelector('#filter-packs-navigation').click()
+  revealAllCards(d,more)
   expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(w.MP_CATALOG.elements.filter(e=>e.taxonomy.path[0]==='navigation').length)
   const q=d.querySelector('#q');q.value='Gooey';q.dispatchEvent(new w.Event('input'))
   // Both reviewed navigation effects match the same real keyword: the liquid
@@ -131,6 +134,7 @@ it.each(['zh-CN','zh-TW','en'])('mixes all sources in categories, cleans legacy 
   await new Promise(resolve=>{w.addEventListener('popstate',resolve,{once:true});w.history.back()})
   expect(w.location.search).toBe(before)
   d.querySelector('#filter-packs-all').click();q.value='';q.dispatchEvent(new w.Event('input'))
+  revealAllCards(d,more)
   expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(392+samples.length)
   const detailEntries=w.MP_CATALOG.elements.filter(e=>e.source || e.ref==='lp--magnetic-button' || e.ref==='web-motion--blur-up-gallery')
   let detailHashChanges=0,detailPopstates=0

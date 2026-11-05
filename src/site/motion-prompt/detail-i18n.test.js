@@ -7,6 +7,7 @@ import detailGuides from './detail-guides.json' with { type: 'json' }
 import guideUi from './detail-guide-ui.json' with { type: 'json' }
 import { create } from 'fontkit'
 import { renderMotionPromptBody } from './build-landing.js'
+import { galleryData } from './gallery-data.js'
 
 const read = name => readFileSync(new URL(`../../../public/motion-prompt/assets/${name}.js`, import.meta.url), 'utf8')
 function catalog(locale) {
@@ -14,8 +15,12 @@ function catalog(locale) {
   const dom = new JSDOM(`<html lang="${locale}"><body>${page.html}</body></html>`, {
     url: `https://waytoai.cn/${locale === 'en' ? 'en/' : locale === 'zh-TW' ? 'zh-TW/' : ''}motion-prompt`, runScripts: 'outside-only',
   })
-  for (const name of ['catalog', 'lucian-catalog', 'adapter']) dom.window.eval(read(name))
-  return { dom, entries: dom.window.MP_CATALOG.elements, prompt: dom.window.MP_PROMPT }
+  const data = galleryData(locale)
+  dom.window.eval(data.entry.content)
+  dom.window.eval(read('adapter'))
+  // Keep the historical 392-item translation scope, now using exported details.
+  const entries = data.index.elements.filter(e => /^(?:L)?\d+$/.test(e.id)).map(e => JSON.parse(data.assets.find(a => a.url === e.detailUrl).content))
+  return { dom, entries, prompt: dom.window.MP_PROMPT }
 }
 const numbers = s => (s.match(/\d+(?:\.\d+)?/g) || []).sort()
 
@@ -85,7 +90,8 @@ describe('localized detail content', () => {
   })
   it('injects only the current locale and keeps English descriptions unchanged', () => {
     const { dom, entries } = catalog('en')
-    expect(JSON.parse(dom.window.document.querySelector('#mp-detail-messages').textContent)).toEqual({})
+    expect(dom.window.document.querySelector('#mp-detail-messages')).toBeNull()
+    expect(Object.keys(entries[0].summary)).toEqual(['en'])
     const raw = new JSDOM('', { runScripts: 'outside-only' })
     for (const name of ['catalog', 'lucian-catalog']) raw.window.eval(read(name))
     const original = raw.window.MP_CATALOG.elements

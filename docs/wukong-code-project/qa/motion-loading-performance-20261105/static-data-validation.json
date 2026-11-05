@@ -1,0 +1,28 @@
+{
+  "results": [
+    {
+      "locale": "zh-CN",
+      "path": "motion-prompt/index.html",
+      "entries": 597,
+      "assets": 598,
+      "htmlBytes": 39489,
+      "indexBytes": 866945
+    },
+    {
+      "locale": "zh-TW",
+      "path": "zh-TW/motion-prompt/index.html",
+      "entries": 597,
+      "assets": 598,
+      "htmlBytes": 39539,
+      "indexBytes": 875484
+    },
+    {
+      "locale": "en",
+      "path": "en/motion-prompt/index.html",
+      "entries": 597,
+      "assets": 598,
+      "htmlBytes": 39666,
+      "indexBytes": 754529
+    }
+  ]
+}

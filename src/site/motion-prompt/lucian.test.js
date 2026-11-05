@@ -57,9 +57,10 @@ describe('Lucian Animation integration', () => {
 
 import { JSDOM } from 'jsdom'
 import { renderMotionPromptBody } from './build-landing.js'
+import { legacyGalleryHtml, revealAllCards } from './gallery-test-helpers.js'
 
 it('filters both libraries and loads only visible DOM previews, with local detail code', async () => {
-  const dom = new JSDOM(`<html lang="zh-CN"><body>${renderMotionPromptBody().html}</body></html>`, { url:'https://waytoai.cn/motion-prompt',runScripts:'outside-only',pretendToBeVisual:true })
+  const dom = new JSDOM(`<html lang="zh-CN"><body>${legacyGalleryHtml('zh-CN')}</body></html>`, { url:'https://waytoai.cn/motion-prompt',runScripts:'outside-only',pretendToBeVisual:true })
   const w=dom.window, d=w.document, observers=[]
   let copied=''
   w.matchMedia=()=>({matches:false,addEventListener(){}})
@@ -69,6 +70,8 @@ it('filters both libraries and loads only visible DOM previews, with local detai
   w.fetch=async url=>({ok:true,text:async()=>read(url.replace('/motion-prompt/',''))})
   Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>{copied=text}}})
   for(const f of ['runtime','catalog','lucian-catalog','adapter','sorting','popularity','taxonomy-data','taxonomy','lucian','playback','site']) w.eval(read(`assets/${f}.js`))
+  const reveal = () => revealAllCards(d, observers[1].cb)
+  reveal()
   expect(d.querySelectorAll('.tile')).toHaveLength(392)
   expect(d.querySelectorAll('#packs .chip')).toHaveLength(12)
   expect(d.querySelectorAll('.pack')).toHaveLength(11)
@@ -79,6 +82,7 @@ it('filters both libraries and loads only visible DOM previews, with local detai
   expect(d.querySelector('.tile-id')).toBeNull()
   for (const pack of d.querySelectorAll('.pack')) {
     d.querySelector('#filter-packs-' + pack.dataset.pack).click()
+    reveal()
     expect(pack.hidden).toBe(false)
     if (historicalCounts[pack.dataset.pack]) expect(pack.querySelectorAll('.tile')).toHaveLength(historicalCounts[pack.dataset.pack])
     const ids=Array.from(pack.querySelectorAll('.tile')).map(a=>a.dataset.id)
@@ -86,10 +90,12 @@ it('filters both libraries and loads only visible DOM previews, with local detai
     expect(names).toEqual([...names].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'})))
   }
   d.querySelector('#filter-packs-all').click()
+  reveal()
   expect(d.querySelectorAll('#tiles-all .tile')).toHaveLength(392)
   expect(d.querySelectorAll('iframe')).toHaveLength(0)
   const chips=Array.from(d.querySelectorAll('#packs .chip'))
   chips[10].click()
+  reveal()
   expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(76)
   expect(d.querySelectorAll('#cats .chip')).toHaveLength(7)
   const q=d.querySelector('#q')
@@ -194,7 +200,8 @@ it('restores category and search history without the removed facet panel',async(
   const dom=new JSDOM(`<html lang="en"><body>${renderMotionPromptBody('en').html}</body></html>`,{url:'https://waytoai.cn/motion-prompt?category=text/headlines&motion=type&trigger=auto',runScripts:'outside-only',pretendToBeVisual:true})
   const w=dom.window,d=w.document
   w.HTMLElement.prototype.scrollIntoView=()=>{}
-  w.IntersectionObserver=class {observe(){}disconnect(){}}
+  let more
+  w.IntersectionObserver=class {constructor(fn, options){if(options.rootMargin === '600px 0px') more=fn}observe(){}disconnect(){}}
   w.matchMedia=()=>({matches:false,addEventListener(){}});w.requestAnimationFrame=()=>0;w.HTMLCanvasElement.prototype.getContext=()=>({});w.fetch=async()=>({ok:true,text:async()=>''})
   for(const f of ['runtime','catalog','lucian-catalog','adapter','sorting','popularity','taxonomy-data','taxonomy','lucian','playback','site'])w.eval(read(`assets/${f}.js`))
   const visible=()=>Array.from(d.querySelectorAll('.tile-box:not([hidden]) .tile')).map(a=>a.dataset.id)
@@ -215,18 +222,21 @@ it('restores category and search history without the removed facet panel',async(
   expect(d.querySelector('#empty').hidden).toBe(false)
   d.querySelector('#packs [data-filter-key="path:"]').click()
   q.value='';q.dispatchEvent(new w.Event('input'))
+  revealAllCards(d, more)
   expect(visible()).toHaveLength(392);expect(w.location.search).toBe('')
   dom.window.close()
 },15000)
 
 it.each(['zh-CN', 'zh-TW', 'en'])('uses the shared reading layout for all 392 details in %s without leaking sample content', locale => {
-  const dom = new JSDOM(`<html lang="${locale}"><body>${renderMotionPromptBody(locale).html}</body></html>`, { url:'https://waytoai.cn/motion-prompt', runScripts:'outside-only', pretendToBeVisual:true })
+  const dom = new JSDOM(`<html lang="${locale}"><body>${legacyGalleryHtml(locale)}</body></html>`, { url:'https://waytoai.cn/motion-prompt', runScripts:'outside-only', pretendToBeVisual:true })
   const w = dom.window, d = w.document
   w.matchMedia = () => ({ matches:false, addEventListener(){} })
   w.requestAnimationFrame = () => 0
   w.HTMLCanvasElement.prototype.getContext = () => ({})
-  w.IntersectionObserver = class { observe(){} disconnect(){} }
+  let more
+  w.IntersectionObserver = class { constructor(fn, options){if(options.rootMargin === '600px 0px') more=fn} observe(){} disconnect(){} }
   for (const f of ['runtime','catalog','lucian-catalog','adapter','sorting','popularity','taxonomy-data','taxonomy','lucian','playback','site']) w.eval(read(`assets/${f}.js`))
+  revealAllCards(d, more)
   const ui = JSON.parse(d.querySelector('#mp-guide-ui').textContent)
   for (const group of w.MP_CATALOG.groups) {
     expect(d.getElementById('group-' + group.pack)?.tagName).toBe('SECTION')

@@ -2,6 +2,7 @@
 (function (g) {
   'use strict';
   var image = new Image(), loaded = false, cache = new Map();
+  var requested = false;
   var skyReady = new Promise(function (resolve) {
     image.onload = function () { loaded = true; resolve(true); };
     image.onerror = function () { resolve(false); };
@@ -13,6 +14,7 @@
     k.closePath(); k.fill();
   }
   function backdrop(k, w, h, camera, options, project) {
+    if (!requested) { requested = true; image.src = '/motion-prompt/scenes/anime-sky.webp'; }
     var o = options || {}, horizon = project(camera, camera.x, 0, camera.z + 10000).y;
     horizon = Math.max(-h * 4, Math.min(h * 4, horizon));
     k.save();
@@ -111,5 +113,4 @@
     return value;
   }
   g.MP_SCENE = { ready: ready, hud: hud, backdrop: backdrop, tree: tree, building: building };
-  image.src = '/motion-prompt/scenes/anime-sky.webp';
 })(window);

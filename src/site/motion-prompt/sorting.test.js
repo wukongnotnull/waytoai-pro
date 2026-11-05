@@ -2,6 +2,7 @@ import { it, expect } from 'vitest'
 import { readFileSync, existsSync } from 'node:fs'
 import { JSDOM } from 'jsdom'
 import { renderMotionPromptBody } from './build-landing.js'
+import { revealAllCards } from './gallery-test-helpers.js'
 
 const assets = new URL('../../../public/motion-prompt/assets/', import.meta.url)
 const read = name => readFileSync(new URL(name + '.js', assets), 'utf8')
@@ -12,7 +13,8 @@ function load(locale = 'en', query = '', snapshot = { version: 1, generatedAt: n
   w.requestAnimationFrame = () => 0
   w.HTMLElement.prototype.scrollIntoView = () => {}
   w.HTMLCanvasElement.prototype.getContext = () => ({})
-  w.IntersectionObserver = class { observe() {} disconnect() {} }
+  let more
+  w.IntersectionObserver = class { constructor(fn, options) { if (options.rootMargin === '600px 0px') more = fn } observe() {} disconnect() {} }
   w.fetch = async () => ({ ok: true, text: async () => 'reference code' })
   Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async () => {} } })
   w.MP_POPULARITY = { load: async () => snapshot, trackCopy: (ref, kind) => calls.push({ ref, kind }) }
@@ -20,7 +22,11 @@ function load(locale = 'en', query = '', snapshot = { version: 1, generatedAt: n
     if (existsSync(new URL(name + '.js', assets))) w.eval(read(name))
   }
   const select = value => { const input = d.querySelector('#sort'); input.value = value; input.dispatchEvent(new w.Event('change')) }
-  const refs = (group = '') => [...d.querySelectorAll(`${group ? '#tiles-' + group : '#grid'} .tile-box:not([hidden]) .tile`)].map(a => a._tile.el.ref)
+  revealAllCards(d, more)
+  const refs = (group = '') => {
+    revealAllCards(d, more)
+    return [...d.querySelectorAll(`${group ? '#tiles-' + group : '#grid'} .tile-box:not([hidden]) .tile`)].map(a => a._tile.el.ref)
+  }
   return { dom, w, d, calls, select, refs }
 }
 const flush = () => new Promise(resolve => setImmediate(resolve))

@@ -4,8 +4,7 @@ import { renderLoadingPlaceholder } from '../loading-state.js'
 import { versionedPublicAsset } from '../content-version.js'
 import { samples } from '../../../scripts/motion-components/catalog.mjs'
 import { messages } from './messages.js'
-import detailTranslations from './detail-translations.json' with { type: 'json' }
-import detailGuides from './detail-guides.json' with { type: 'json' }
+import { galleryData } from './gallery-data.js'
 import detailGuideUi from './detail-guide-ui.json' with { type: 'json' }
 import { common as cn } from '../../i18n/zh-CN/common.js'
 import { common as tw } from '../../i18n/zh-TW/common.js'
@@ -43,14 +42,12 @@ export function renderMotionPromptBody(locale = 'zh-CN') {
   const nav = renderProductTopbar({ locale, productPath: PATH, shellClass: 'mp-shell', idPrefix: 'mp', brandHomeLabel: locale === 'en' ? 'WayToAI' : 'AI之道', productLabel: 'Motion Prompt', langSwitcher: common.langSwitcher })
   const json = JSON.stringify(messages).replace(/</g, '\\u003c')
   const guideUi = JSON.stringify(detailGuideUi[locale]).replace(/</g, '\\u003c')
-  const details = JSON.stringify(Object.fromEntries(Object.entries(detailTranslations).map(([id, entry]) => [id, entry[locale]]).filter(([, value]) => value))).replace(/</g, '\\u003c')
-  const guides = JSON.stringify(Object.fromEntries(Object.entries(detailGuides).map(([id, entry]) => [id, entry[locale]]).filter(([, value]) => value))).replace(/</g, '\\u003c')
-  const scripts = ['canvas-i18n', 'runtime', 'character', 'scene', 'catalog', 'lucian-catalog', 'components-catalog', 'adapter', 'chronology', 'sorting', 'popularity', 'sort-menu', 'taxonomy-data', 'taxonomy', 'lucian', 'playback', 'site'].map(name => {
+  const scripts = ['canvas-i18n', 'runtime', 'character', 'scene', 'index', 'adapter', 'sorting', 'popularity', 'sort-menu', 'taxonomy', 'lucian', 'playback', 'site'].map(name => {
     const path = `/motion-prompt/assets/${name}.js`
-    const src = name === 'site' || name === 'lucian' ? versionedPublicAsset(path) : path
+    const src = name === 'index' ? galleryData(locale).entry.url : versionedPublicAsset(path)
     return `<script defer data-mp-script src="${src}"></script>`
   }).join('\n')
-  return { bodyClass: 'ds-product motion-prompt-landing theme-light', html: `${nav}${body}<script data-mp-loading>${`(${galleryLoadingBootstrap.toString()})();`}</script><script type="application/json" id="mp-messages">${json}</script><script type="application/json" id="mp-detail-messages">${details}</script><script type="application/json" id="mp-detail-guides">${guides}</script><script type="application/json" id="mp-guide-ui">${guideUi}</script>${scripts}` }
+  return { bodyClass: 'ds-product motion-prompt-landing theme-light', html: `${nav}${body}<script data-mp-loading>${`(${galleryLoadingBootstrap.toString()})();`}</script><script type="application/json" id="mp-messages">${json}</script><script type="application/json" id="mp-guide-ui">${guideUi}</script>${scripts}` }
 }
 export function buildMotionPromptLanding(locale = 'zh-CN') {
   const { bodyClass, html } = renderMotionPromptBody(locale)
