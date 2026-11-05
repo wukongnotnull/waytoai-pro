@@ -5075,5 +5075,19 @@
     "new": "        animate={{ width: open ? WIDTH_OPEN : WIDTH_CLOSED }}\n        data-cart-open={open}\n        style={{\"--site-cart-width\":(open ? WIDTH_OPEN : WIDTH_CLOSED)+\"px\"} as any}",
     "expectedCount": 1,
     "why": "Expose only the actual controlled target width for direct static paint."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/hold-button.tsx",
+    "old": "    // Touch pointers are captured implicitly, which would keep the hold\n    // going after the finger slides off. Release so pointerleave cancels it.\n    if (e.currentTarget.hasPointerCapture(e.pointerId)) {\n      e.currentTarget.releasePointerCapture(e.pointerId);\n    }",
+    "new": "    // Keep the stable button as the touch target when motion preference\n    // changes replace an animated label. Pointer movement below still cancels\n    // a hold as soon as the finger leaves the actual button bounds.\n    e.currentTarget.setPointerCapture(e.pointerId);",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/hold-button.tsx",
+    "old": "        onPointerDown={handlePointerDown}\n        onPointerLeave={(e) => {",
+    "new": "        onPointerDown={handlePointerDown}\n        onPointerMove={(e) => {\n          props.onPointerMove?.(e);\n          const box = e.currentTarget.getBoundingClientRect();\n          if (phaseRef.current === \"holding\" && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) {\n            endHold();\n            if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);\n          }\n        }}\n        onPointerLeave={(e) => {",
+    "expectedCount": 1
   }
 ]

@@ -291,11 +291,10 @@ export default function HoldButton({
     if (e.button !== 0) {
       return;
     }
-    // Touch pointers are captured implicitly, which would keep the hold
-    // going after the finger slides off. Release so pointerleave cancels it.
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    }
+    // Keep the stable button as the touch target when motion preference
+    // changes replace an animated label. Pointer movement below still cancels
+    // a hold as soon as the finger leaves the actual button bounds.
+    e.currentTarget.setPointerCapture(e.pointerId);
     startHold(e.timeStamp);
   };
 
@@ -347,6 +346,14 @@ export default function HoldButton({
           endHold();
         }}
         onPointerDown={handlePointerDown}
+        onPointerMove={(e) => {
+          props.onPointerMove?.(e);
+          const box = e.currentTarget.getBoundingClientRect();
+          if (phaseRef.current === "holding" && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) {
+            endHold();
+            if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+          }
+        }}
         onPointerLeave={(e) => {
           onPointerLeave?.(e);
           endHold();
