@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedThrough": "e19ad5a5a32cf6108d672df3c1b6b3b2c0ea5ccb",
+  "reviewedThrough": "e957458b69663aaa539bb932b6853947e9fee3df",
   "timeBasis": "Repository Git committer date, normalized to UTC; first recorded inclusion, not upstream publication or production deployment.",
   "additions": [
     {
@@ -827,6 +827,37 @@
         "kokonut--ai-memory",
         "kokonut--ai-message-queue",
         "kokonut--ai-redact"
+      ]
+    },
+    {
+      "commit": "e957458b69663aaa539bb932b6853947e9fee3df",
+      "at": "2026-11-05T22:40:41.000Z",
+      "summary": "Twenty distinct public Kokonut studies, local deterministic interactions and reviewed native reduction adaptations.",
+      "files": [
+        "scripts/motion-components/kokonut-catalog.mjs",
+        "public/motion-prompt/components/catalog.json"
+      ],
+      "refs": [
+        "kokonut--activity-terrain",
+        "kokonut--apple-activity-card",
+        "kokonut--metric-card",
+        "kokonut--uptime-card",
+        "kokonut--liquid-gauge",
+        "kokonut--status-island",
+        "kokonut--scroll-index",
+        "kokonut--contact-sheet",
+        "kokonut--lightbox-grid",
+        "kokonut--page-flip",
+        "kokonut--tear-button",
+        "kokonut--hold-button",
+        "kokonut--undo-button",
+        "kokonut--cart-button",
+        "kokonut--command-button",
+        "kokonut--profile-dropdown",
+        "kokonut--ai-inline-edit",
+        "kokonut--ai-model-selector",
+        "kokonut--ai-tool-approval",
+        "kokonut--ai-autocomplete"
       ]
     }
   ],
