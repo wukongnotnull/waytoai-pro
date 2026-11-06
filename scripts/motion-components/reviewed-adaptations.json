@@ -4499,5 +4499,595 @@
     "new": "    } else if (!s.armed && target.pull < CLICK_PULL * 0.4) {\n      s.armed = true;\n    }\n    if (s.reduceMotion) {\n      s.xs[s.held]=target.x;s.ys[s.held]=target.y;\n      constrain();s.pxs.set(s.xs);s.pys.set(s.ys);draw();return;\n    }\n    wake();",
     "expectedCount": 1,
     "why": "Keep actual threshold switching and direct held geometry under reduction; the existing true pointer-up handler then draws the actual static rest endpoint."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/lightbox-grid.tsx",
+    "old": "import Image from \"next/image\";",
+    "new": "function Image({fill,priority,quality,sizes,placeholder,blurDataURL,unoptimized,...props}: any) { return <img {...props} style={{...props.style,...(fill?{position:\"absolute\",inset:0,width:\"100%\",height:\"100%\"}:{})}}/>; }",
+    "expectedCount": 1,
+    "why": "Replace framework image wrapper with native local image and preserve fill geometry; no optimizer, remote assets or new dependency."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/hold-button.tsx",
+    "old": "        aria-disabled={phase === \"complete\" || undefined}",
+    "new": "        aria-label={props[\"aria-label\"] ?? (typeof label === \"string\" ? label : undefined)}\n        aria-disabled={phase === \"complete\" || undefined}",
+    "expectedCount": 1,
+    "why": "Name the real button once while its two painted clip layers animate, preserving caller override and state semantics."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-model-selector.tsx",
+    "old": "absolute bottom-full left-0 z-10 mb-2 w-72 origin-bottom-left",
+    "new": "absolute top-full left-0 z-10 mt-2 w-72 origin-top-left",
+    "expectedCount": 1,
+    "why": "Open inside the sandbox below its trigger rather than clipping an upward menu above the viewport; retain actual radio and effort controls."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-inline-edit.tsx",
+    "old": "          onChange={(event) => onInstruction(event.target.value)}",
+    "new": "          onChange={(event) => onInstruction(event.target.value)}\n          onKeyDown={(event) => { if (!event.nativeEvent.isComposing && event.key === \"Enter\" && instruction.trim()) { event.preventDefault(); onRun(instruction.trim()); } }}",
+    "expectedCount": 1,
+    "why": "Execute local instruction from native Enter without requiring allow-forms in the preview sandbox."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-inline-edit.tsx",
+    "old": "          aria-label=\"Rewrite\"",
+    "new": "          aria-label=\"Rewrite\"\n          onClick={(event) => { event.preventDefault(); if (instruction.trim()) onRun(instruction.trim()); }}",
+    "expectedCount": 1,
+    "why": "Keep real submit-button activation functional without allowing sandbox form navigation; the form cannot double submit."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/apple-activity-card.tsx",
+    "old": "useReducedMotion()",
+    "new": "useLiveReducedMotion()",
+    "expectedCount": 1,
+    "why": "Subscribe to current native media changes instead of capturing the initial reduced flag."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/apple-activity-card.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nimport { useSyncExternalStore as useSiteMediaStore } from 'react';\nfunction subscribeSiteMotion(notify:()=>void){const media=window.matchMedia('(prefers-reduced-motion: reduce)');media.addEventListener('change',notify);return()=>media.removeEventListener('change',notify)}\nfunction useLiveReducedMotion(){return useSiteMediaStore(subscribeSiteMotion,()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,()=>false)}\n",
+    "expectedCount": 1,
+    "why": "Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/contact-sheet.tsx",
+    "old": "useReducedMotion()",
+    "new": "useLiveReducedMotion()",
+    "expectedCount": 1,
+    "why": "Subscribe to current native media changes instead of capturing the initial reduced flag."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/contact-sheet.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nimport { useSyncExternalStore as useSiteMediaStore } from 'react';\nfunction subscribeSiteMotion(notify:()=>void){const media=window.matchMedia('(prefers-reduced-motion: reduce)');media.addEventListener('change',notify);return()=>media.removeEventListener('change',notify)}\nfunction useLiveReducedMotion(){return useSiteMediaStore(subscribeSiteMotion,()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,()=>false)}\n",
+    "expectedCount": 1,
+    "why": "Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/lightbox-grid.tsx",
+    "old": "useReducedMotion()",
+    "new": "useLiveReducedMotion()",
+    "expectedCount": 1,
+    "why": "Subscribe to current native media changes instead of capturing the initial reduced flag."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/lightbox-grid.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nimport { useSyncExternalStore as useSiteMediaStore } from 'react';\nfunction subscribeSiteMotion(notify:()=>void){const media=window.matchMedia('(prefers-reduced-motion: reduce)');media.addEventListener('change',notify);return()=>media.removeEventListener('change',notify)}\nfunction useLiveReducedMotion(){return useSiteMediaStore(subscribeSiteMotion,()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,()=>false)}\n",
+    "expectedCount": 1,
+    "why": "Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/page-flip.tsx",
+    "old": "useReducedMotion()",
+    "new": "useLiveReducedMotion()",
+    "expectedCount": 1,
+    "why": "Subscribe to current native media changes instead of capturing the initial reduced flag."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/page-flip.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nimport { useSyncExternalStore as useSiteMediaStore } from 'react';\nfunction subscribeSiteMotion(notify:()=>void){const media=window.matchMedia('(prefers-reduced-motion: reduce)');media.addEventListener('change',notify);return()=>media.removeEventListener('change',notify)}\nfunction useLiveReducedMotion(){return useSiteMediaStore(subscribeSiteMotion,()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,()=>false)}\n",
+    "expectedCount": 1,
+    "why": "Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/hold-button.tsx",
+    "old": "useReducedMotion()",
+    "new": "useLiveReducedMotion()",
+    "expectedCount": 1,
+    "why": "Subscribe to current native media changes instead of capturing the initial reduced flag."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/hold-button.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nimport { useSyncExternalStore as useSiteMediaStore } from 'react';\nfunction subscribeSiteMotion(notify:()=>void){const media=window.matchMedia('(prefers-reduced-motion: reduce)');media.addEventListener('change',notify);return()=>media.removeEventListener('change',notify)}\nfunction useLiveReducedMotion(){return useSiteMediaStore(subscribeSiteMotion,()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,()=>false)}\n",
+    "expectedCount": 1,
+    "why": "Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/undo-button.tsx",
+    "old": "useReducedMotion()",
+    "new": "useLiveReducedMotion()",
+    "expectedCount": 1,
+    "why": "Subscribe to current native media changes instead of capturing the initial reduced flag."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/undo-button.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nimport { useSyncExternalStore as useSiteMediaStore } from 'react';\nfunction subscribeSiteMotion(notify:()=>void){const media=window.matchMedia('(prefers-reduced-motion: reduce)');media.addEventListener('change',notify);return()=>media.removeEventListener('change',notify)}\nfunction useLiveReducedMotion(){return useSiteMediaStore(subscribeSiteMotion,()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,()=>false)}\n",
+    "expectedCount": 1,
+    "why": "Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-inline-edit.tsx",
+    "old": "setTimeout(",
+    "new": "motionTimeout(",
+    "expectedCount": 6,
+    "why": "Cancel and finish only local pending state delays on native reduction; preserve normal virtual-clock timing and cancellation."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-inline-edit.tsx",
+    "old": "clearTimeout(",
+    "new": "clearMotionTimeout(",
+    "expectedCount": 6,
+    "why": "Cancel and finish only local pending state delays on native reduction; preserve normal virtual-clock timing and cancellation."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-inline-edit.tsx",
+    "old": "requestAnimationFrame(",
+    "new": "motionFrame(",
+    "expectedCount": 1,
+    "why": "Selection measurement remains functional when visual RAF is frozen."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-inline-edit.tsx",
+    "old": "useReducedMotion()",
+    "new": "useLiveReducedMotion()",
+    "expectedCount": 1,
+    "why": "Subscribe to current native media changes instead of capturing the initial reduced flag."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-inline-edit.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nimport { useSyncExternalStore as useSiteMediaStore } from 'react';\nfunction subscribeSiteMotion(notify:()=>void){const media=window.matchMedia('(prefers-reduced-motion: reduce)');media.addEventListener('change',notify);return()=>media.removeEventListener('change',notify)}\nfunction useLiveReducedMotion(){return useSiteMediaStore(subscribeSiteMotion,()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,()=>false)}\n\nconst siteTimers=new Map<number,()=>void>();\nfunction clearMotionTimeout(id:number|undefined){if(id!==undefined){siteTimers.get(id)?.();siteTimers.delete(id);window.clearTimeout(id)}}\nfunction motionTimeout(callback:()=>void,delay:number){const media=window.matchMedia('(prefers-reduced-motion: reduce)');if(media.matches){callback();return 0}let active=true,id=0;const clean=()=>{active=false;media.removeEventListener('change',changed);window.clearTimeout(id);siteTimers.delete(id)};const finish=()=>{if(!active)return;clean();callback()};const changed=()=>{if(media.matches)finish()};id=window.setTimeout(finish,delay);siteTimers.set(id,clean);media.addEventListener('change',changed);return id}\nfunction motionFrame(callback:FrameRequestCallback){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){queueMicrotask(()=>callback(performance.now()));return 0}return requestAnimationFrame(callback)}\n",
+    "expectedCount": 1,
+    "why": "Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-autocomplete.tsx",
+    "old": "setTimeout(",
+    "new": "motionTimeout(",
+    "expectedCount": 2,
+    "why": "Cancel and finish only local pending state delays on native reduction; preserve normal virtual-clock timing and cancellation."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-autocomplete.tsx",
+    "old": "clearTimeout(",
+    "new": "clearMotionTimeout(",
+    "expectedCount": 2,
+    "why": "Cancel and finish only local pending state delays on native reduction; preserve normal virtual-clock timing and cancellation."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-autocomplete.tsx",
+    "old": "requestAnimationFrame(",
+    "new": "motionFrame(",
+    "expectedCount": 1,
+    "why": "Selection measurement remains functional when visual RAF is frozen."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-autocomplete.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nimport { useSyncExternalStore as useSiteMediaStore } from 'react';\nfunction subscribeSiteMotion(notify:()=>void){const media=window.matchMedia('(prefers-reduced-motion: reduce)');media.addEventListener('change',notify);return()=>media.removeEventListener('change',notify)}\nfunction useLiveReducedMotion(){return useSiteMediaStore(subscribeSiteMotion,()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,()=>false)}\n\nconst siteTimers=new Map<number,()=>void>();\nfunction clearMotionTimeout(id:number|undefined){if(id!==undefined){siteTimers.get(id)?.();siteTimers.delete(id);window.clearTimeout(id)}}\nfunction motionTimeout(callback:()=>void,delay:number){const media=window.matchMedia('(prefers-reduced-motion: reduce)');if(media.matches){callback();return 0}let active=true,id=0;const clean=()=>{active=false;media.removeEventListener('change',changed);window.clearTimeout(id);siteTimers.delete(id)};const finish=()=>{if(!active)return;clean();callback()};const changed=()=>{if(media.matches)finish()};id=window.setTimeout(finish,delay);siteTimers.set(id,clean);media.addEventListener('change',changed);return id}\nfunction motionFrame(callback:FrameRequestCallback){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){queueMicrotask(()=>callback(performance.now()));return 0}return requestAnimationFrame(callback)}\n",
+    "expectedCount": 1,
+    "why": "Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/hold-button.tsx",
+    "old": "  const startHold = () => {",
+    "new": "  const heldAt = useRef<number | null>(null);\n  const startHold = (stamp?:number) => {\n    heldAt.current = stamp ?? null;",
+    "expectedCount": 1,
+    "why": "Record trusted input event timestamps independently of the paused visual clock."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/hold-button.tsx",
+    "old": "startHold();",
+    "new": "startHold(e.timeStamp);",
+    "expectedCount": 2,
+    "why": "Preserve real pointer and keyboard down timestamps."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/hold-button.tsx",
+    "old": "    // Picks up from wherever a previous drain left the fill.",
+    "new": "    if(window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches){progress.jump(0);return;}\n    // Picks up from wherever a previous drain left the fill.",
+    "expectedCount": 1,
+    "why": "Static confirmation stays cancellable and does not depend on an animation completion callback."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/hold-button.tsx",
+    "old": "  const endHold = () => {",
+    "new": "  const endHold = (stamp?:number) => {\n    if(phaseRef.current === \"holding\" && window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches && typeof stamp === \"number\" && heldAt.current !== null && stamp-heldAt.current >= holdDuration){animationRef.current?.stop();progress.jump(1);heldAt.current=null;complete();return;}",
+    "expectedCount": 1,
+    "why": "Only a real full-duration release confirms in static mode; cancellation/blur cannot confirm."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/hold-button.tsx",
+    "old": "if (HOLD_KEYS.has(e.key)) {\n      endHold();",
+    "new": "if (HOLD_KEYS.has(e.key)) {\n      endHold(e.timeStamp);",
+    "expectedCount": 1,
+    "why": "Use the matching key release to validate duration."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/hold-button.tsx",
+    "old": "          onPointerUp?.(e);\n          endHold();",
+    "new": "          onPointerUp?.(e);\n          endHold(e.timeStamp);",
+    "expectedCount": 1,
+    "why": "Use the matching pointer release to validate duration."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/tear-button.tsx",
+    "old": "  const wake = useCallback(() => {\n    const s = sim.current;",
+    "new": "  const wake = useCallback(() => {\n    const s = sim.current;\n    if(s.reduceMotion){cancelAnimationFrame(s.raf);s.raf=0;s.last=0;s.speed=0;if(s.flying){setPhase(\"torn\");if(stubRef.current)stubRef.current.style.opacity=\"0\";}else if(s.auto || s.target>=TEAR_ANGLE*0.96){s.angle=TEAR_ANGLE;drawTear();detach();setPhase(\"torn\");if(stubRef.current)stubRef.current.style.opacity=\"0\";}else{s.angle=s.target;drawTear();}return;}",
+    "expectedCount": 1,
+    "why": "Native static mode must commit the same keyboard/drag tear boundary without frozen RAF."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/tear-button.tsx",
+    "old": "  }, [tick]);",
+    "new": "  }, [tick, drawTear, detach]);",
+    "expectedCount": 1,
+    "why": "Track the same deterministic tear render callbacks."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/tear-button.tsx",
+    "old": "      s.reduceMotion = query.matches;\n    };",
+    "new": "      s.reduceMotion = query.matches;\n      if(s.reduceMotion)wake();\n    };",
+    "expectedCount": 1,
+    "why": "Finish a current keyboard or pointer tear when native preference switches."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/lightbox-grid.tsx",
+    "old": "        alpha.set(0);\n        animate(alpha, 1, { duration: 0.18 });",
+    "new": "        if(reduceMotion){alpha.jump(1);fade.jump(1);setSettled(true);return;}\n        alpha.set(0);\n        animate(alpha, 1, { duration: 0.18 });",
+    "expectedCount": 1,
+    "why": "Show the actual image synchronously in reduced mode."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/lightbox-grid.tsx",
+    "old": "      if (!to || reduceMotion) {",
+    "new": "      if(reduceMotion){alpha.jump(0);fade.jump(0);finish();return;}\n      if (!to) {",
+    "expectedCount": 1,
+    "why": "Close the actual viewer without waiting for a frozen fade promise."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/lightbox-grid.tsx",
+    "old": "}: ViewerProps) {",
+    "new": "}: ViewerProps) {\n  const nativeReduced=useLiveReducedMotion();",
+    "expectedCount": 1,
+    "why": "Viewer geometry and pixels respond to native preference changes."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/lightbox-grid.tsx",
+    "old": "style={{ opacity: backdrop }}",
+    "new": "style={{ opacity: nativeReduced ? 0.92 : backdrop }}",
+    "expectedCount": 1,
+    "why": "Paint a real static backdrop."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/lightbox-grid.tsx",
+    "old": "          x,\n          y,\n          scale,\n          clipPath: clip,\n          opacity: alpha,",
+    "new": "          x: nativeReduced ? 0 : x,\n          y: nativeReduced ? 0 : y,\n          scale: nativeReduced ? 1 : scale,\n          clipPath: nativeReduced ? openClip() : clip,\n          opacity: nativeReduced ? 1 : alpha,",
+    "expectedCount": 1,
+    "why": "Land the actual image geometry when native preference interrupts opening."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/activity-terrain.tsx",
+    "old": "    s.reduceMotion = motion.matches;\n    const resize",
+    "new": "    s.reduceMotion = motion.matches;\n    const nativeChange=()=>{s.reduceMotion=motion.matches;if(s.reduceMotion){cancelAnimationFrame(s.raf);s.raf=0;s.last=0;s.bumpSpeeds.fill(0);wake();}};motion.addEventListener(\"change\",nativeChange);\n    const resize",
+    "expectedCount": 1,
+    "why": "Settle a live terrain rotation/flat transition at its actual target on native change."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/activity-terrain.tsx",
+    "old": "      s.yaw = clamp(s.yaw, -YAW_LIMIT, YAW_LIMIT);",
+    "new": "      s.yaw = s.pitchTarget === 0 ? 0 : clamp(s.yaw, -YAW_LIMIT, YAW_LIMIT);",
+    "expectedCount": 1,
+    "why": "Flat heatmaps must actually face straight on."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/activity-terrain.tsx",
+    "old": "      resize.disconnect();",
+    "new": "      motion.removeEventListener(\"change\",nativeChange);\n      resize.disconnect();",
+    "expectedCount": 1,
+    "why": "Dispose the terrain native subscription."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/liquid-gauge.tsx",
+    "old": "    const onMotion = () => {\n      s.reduceMotion = motion.matches;\n    };",
+    "new": "    const onMotion = () => {\n      s.reduceMotion = motion.matches;\n      if(s.reduceMotion){cancelAnimationFrame(s.raf);s.raf=0;s.last=0;s.level=s.target;s.levelSpeed=0;s.heights.fill(0);s.speeds.fill(0);draw();}\n    };",
+    "expectedCount": 1,
+    "why": "Settle the actual liquid level and wave geometry at the current controlled target."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/metric-card.tsx",
+    "old": "    const start = performance.now();",
+    "new": "    const media=window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n    const finishNative=()=>{if(media.matches){cancelAnimationFrame(m.raf);land();}};media.addEventListener(\"change\",finishNative);\n    const start = performance.now();",
+    "expectedCount": 1,
+    "why": "Complete current resampled SVG paths from the actual period when native preference interrupts a morph."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/metric-card.tsx",
+    "old": "    return () => cancelAnimationFrame(m.raf);",
+    "new": "    return () => {media.removeEventListener(\"change\",finishNative);cancelAnimationFrame(m.raf);};",
+    "expectedCount": 1,
+    "why": "Dispose the scoped SVG completion subscription."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/uptime-card.tsx",
+    "old": "    s.reduceMotion = window.matchMedia(\n      \"(prefers-reduced-motion: reduce)\"\n    ).matches;\n    return () => cancelAnimationFrame(s.raf);\n  }, []);",
+    "new": "    const media=window.matchMedia(\"(prefers-reduced-motion: reduce)\");s.reduceMotion=media.matches;\n    const change=()=>{s.reduceMotion=media.matches;if(s.reduceMotion){cancelAnimationFrame(s.raf);s.raf=0;s.last=0;s.weights.set(s.target);paint();}};media.addEventListener(\"change\",change);\n    return()=>{media.removeEventListener(\"change\",change);cancelAnimationFrame(s.raf);};\n  }, [paint]);",
+    "expectedCount": 1,
+    "why": "Land actual per-day bar flex weights and dispose the native subscription."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/scroll-index.tsx",
+    "old": "    const reduceMotion = window.matchMedia(\n      \"(prefers-reduced-motion: reduce)\"\n    ).matches;",
+    "new": "    const siteMedia=window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n    let reduceMotion=siteMedia.matches;\n    let nativeTarget:number|null=null;",
+    "expectedCount": 1,
+    "why": "Read current native preference for every real navigation and track only a pending jump destination."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/scroll-index.tsx",
+    "old": "      const to = Math.min(Math.max(target, 0), usesWindow ? 1e9 : end);",
+    "new": "      const to = Math.min(Math.max(target, 0), usesWindow ? 1e9 : end);\n      nativeTarget=to;",
+    "expectedCount": 1,
+    "why": "Remember the actual bounded scroll target."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/scroll-index.tsx",
+    "old": "    const onInput = () => stopTween();",
+    "new": "    const onInput = () => {nativeTarget=null;stopTween();};",
+    "expectedCount": 1,
+    "why": "A reader scroll cancels pending jump semantics as well as interpolation."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/scroll-index.tsx",
+    "old": "    measure();\n    paint();",
+    "new": "    const onNativeMotion=()=>{reduceMotion=siteMedia.matches;if(reduceMotion&&nativeTarget!==null){stopTween();setScroll(nativeTarget);paint();}};siteMedia.addEventListener(\"change\",onNativeMotion);\n    measure();\n    paint();",
+    "expectedCount": 1,
+    "why": "Finish the real pending scroll on native preference change, not via inspection scrollIntoView."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/scroll-index.tsx",
+    "old": "      resize.disconnect();",
+    "new": "      siteMedia.removeEventListener(\"change\",onNativeMotion);\n      resize.disconnect();",
+    "expectedCount": 1,
+    "why": "Dispose the article native subscription."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/contact-sheet.tsx",
+    "old": "AnimatePresence,",
+    "new": "AnimatePresence as SiteMotionPresence,",
+    "expectedCount": 1,
+    "why": "Retain normal presence transitions under their original import name."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/contact-sheet.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nfunction AnimatePresence(props:any){const reduced=useLiveReducedMotion();return reduced?<>{props.children}</>:<SiteMotionPresence {...props}/>;}\n",
+    "expectedCount": 1,
+    "why": "Only reduced-mode presence bypasses exit waiting; all actual current children still render."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/hold-button.tsx",
+    "old": "AnimatePresence,",
+    "new": "AnimatePresence as SiteMotionPresence,",
+    "expectedCount": 1,
+    "why": "Retain normal presence transitions under their original import name."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/hold-button.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nfunction AnimatePresence(props:any){const reduced=useLiveReducedMotion();return reduced?<>{props.children}</>:<SiteMotionPresence {...props}/>;}\n",
+    "expectedCount": 1,
+    "why": "Only reduced-mode presence bypasses exit waiting; all actual current children still render."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/undo-button.tsx",
+    "old": "AnimatePresence,",
+    "new": "AnimatePresence as SiteMotionPresence,",
+    "expectedCount": 1,
+    "why": "Retain normal presence transitions under their original import name."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/undo-button.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nfunction AnimatePresence(props:any){const reduced=useLiveReducedMotion();return reduced?<>{props.children}</>:<SiteMotionPresence {...props}/>;}\n",
+    "expectedCount": 1,
+    "why": "Only reduced-mode presence bypasses exit waiting; all actual current children still render."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-inline-edit.tsx",
+    "old": "AnimatePresence,",
+    "new": "AnimatePresence as SiteMotionPresence,",
+    "expectedCount": 1,
+    "why": "Retain normal presence transitions under their original import name."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-inline-edit.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nfunction AnimatePresence(props:any){const reduced=useLiveReducedMotion();return reduced?<>{props.children}</>:<SiteMotionPresence {...props}/>;}\n",
+    "expectedCount": 1,
+    "why": "Only reduced-mode presence bypasses exit waiting; all actual current children still render."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-model-selector.tsx",
+    "old": "AnimatePresence,",
+    "new": "AnimatePresence as SiteMotionPresence,",
+    "expectedCount": 1,
+    "why": "Retain normal presence transitions under their original import name."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-model-selector.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nimport { useSyncExternalStore as useSiteMediaStore } from 'react';\nfunction subscribeSiteMotion(notify:()=>void){const media=window.matchMedia('(prefers-reduced-motion: reduce)');media.addEventListener('change',notify);return()=>media.removeEventListener('change',notify)}\nfunction useLiveReducedMotion(){return useSiteMediaStore(subscribeSiteMotion,()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,()=>false)}\n\nfunction AnimatePresence(props:any){const reduced=useLiveReducedMotion();return reduced?<>{props.children}</>:<SiteMotionPresence {...props}/>;}\n",
+    "expectedCount": 1,
+    "why": "Only reduced-mode presence bypasses exit waiting; all actual current children still render."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-tool-approval.tsx",
+    "old": "AnimatePresence,",
+    "new": "AnimatePresence as SiteMotionPresence,",
+    "expectedCount": 1,
+    "why": "Retain normal presence transitions under their original import name."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ai-tool-approval.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nimport { useSyncExternalStore as useSiteMediaStore } from 'react';\nfunction subscribeSiteMotion(notify:()=>void){const media=window.matchMedia('(prefers-reduced-motion: reduce)');media.addEventListener('change',notify);return()=>media.removeEventListener('change',notify)}\nfunction useLiveReducedMotion(){return useSiteMediaStore(subscribeSiteMotion,()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,()=>false)}\n\nfunction AnimatePresence(props:any){const reduced=useLiveReducedMotion();return reduced?<>{props.children}</>:<SiteMotionPresence {...props}/>;}\n",
+    "expectedCount": 1,
+    "why": "Only reduced-mode presence bypasses exit waiting; all actual current children still render."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/page-flip.tsx",
+    "old": "  /** Keeps the corner where paper can reach: the page stays on its spine. */",
+    "new": "  useEffect(()=>{\n    if(!reduceMotion)return;\n    const current=turnRef.current;if(!current)return;\n    const crossed=current.dir===1?current.at.x<size.w:current.at.x>size.w;\n    const finish=committingRef.current||Boolean(pressRef.current?.dragging&&crossed);\n    animRef.current?.stop();playingRef.current=false;committingRef.current=false;pressRef.current=null;setAt(null);setHeading(null);\n    if(finish){const next=spread+current.dir;setSpread(next);onSpreadChangeRef.current?.(next);}\n  },[reduceMotion,spread,size.w,setAt]);\n\n  /** Keeps the corner where paper can reach: the page stays on its spine. */",
+    "expectedCount": 1,
+    "why": "Complete a committed page turn at its real spread when native reduction interrupts; cancel an uncommitted corner without inventing navigation."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/undo-button.tsx",
+    "old": "pending: `${doneLabel}. Undo, ${seconds} second${seconds === 1 ? \"\" : \"s\"} left`,",
+    "new": "pending: reduceMotion ? `${doneLabel}. Undo or commit now` : `${doneLabel}. Undo, ${seconds} second${seconds === 1 ? \"\" : \"s\"} left`,",
+    "expectedCount": 1,
+    "why": "Static mode gives an explicit commit choice rather than promising expiry on a paused visual clock."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/undo-button.tsx",
+    "old": "<Countdown reduceMotion={!!reduceMotion} value={seconds} />",
+    "new": "{!reduceMotion && <Countdown reduceMotion={false} value={seconds} />}",
+    "expectedCount": 1,
+    "why": "Do not show a misleading frozen countdown under reduction."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/undo-button.tsx",
+    "old": "      </motion.button>\n      <svg",
+    "new": "      </motion.button>\n      {reduceMotion && phase === \"pending\" && <button type=\"button\" className=\"ml-2 rounded-full border border-zinc-200 bg-white px-3 text-xs text-zinc-900\" onClick={()=>{elapsedRef.current=duration;remainingRef.current=0;paint();setPhase(\"done\");callbacks.current.onCommit?.();}}>Commit now</button>}\n      <svg",
+    "expectedCount": 1,
+    "why": "Explicit static commit updates the real source phase, countdown state and callback together; normal expiry is unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/cart-button.tsx",
+    "old": "useReducedMotion()",
+    "new": "useLiveReducedMotion()",
+    "expectedCount": 2,
+    "why": "Keep actual quantity controls synchronized with native reduction changes. The immutable raw source has two call sites: AddToCartButton and the separate default CartButtonDemo."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/cart-button.tsx",
+    "old": "AnimatePresence,",
+    "new": "AnimatePresence as SiteMotionPresence,",
+    "expectedCount": 1,
+    "why": "Preserve normal rolling-digit presence while removing stale digit copies under reduction."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/cart-button.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nimport { useSyncExternalStore as useSiteMediaStore } from 'react';\nfunction subscribeSiteMotion(notify:()=>void){const media=window.matchMedia('(prefers-reduced-motion: reduce)');media.addEventListener('change',notify);return()=>media.removeEventListener('change',notify)}\nfunction useLiveReducedMotion(){return useSiteMediaStore(subscribeSiteMotion,()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,()=>false)}\nfunction AnimatePresence(props:any){return useLiveReducedMotion()?<>{props.children}</>:<SiteMotionPresence {...props}/>;}\n",
+    "expectedCount": 1,
+    "why": "Scoped native subscription and reduced presence; shared renderer and clock stay unchanged."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/cart-button.tsx",
+    "old": "        animate={{ width: open ? WIDTH_OPEN : WIDTH_CLOSED }}",
+    "new": "        animate={{ width: open ? WIDTH_OPEN : WIDTH_CLOSED }}\n        data-cart-open={open}\n        style={{\"--site-cart-width\":(open ? WIDTH_OPEN : WIDTH_CLOSED)+\"px\"} as any}",
+    "expectedCount": 1,
+    "why": "Expose only the actual controlled target width for direct static paint."
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/hold-button.tsx",
+    "old": "    // Touch pointers are captured implicitly, which would keep the hold\n    // going after the finger slides off. Release so pointerleave cancels it.\n    if (e.currentTarget.hasPointerCapture(e.pointerId)) {\n      e.currentTarget.releasePointerCapture(e.pointerId);\n    }",
+    "new": "    // Keep the stable button as the touch target when motion preference\n    // changes replace an animated label. Pointer movement below still cancels\n    // a hold as soon as the finger leaves the actual button bounds.\n    e.currentTarget.setPointerCapture(e.pointerId);",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/hold-button.tsx",
+    "old": "        onPointerDown={handlePointerDown}\n        onPointerLeave={(e) => {",
+    "new": "        onPointerDown={handlePointerDown}\n        onPointerMove={(e) => {\n          props.onPointerMove?.(e);\n          const box = e.currentTarget.getBoundingClientRect();\n          if (phaseRef.current === \"holding\" && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) {\n            endHold();\n            if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);\n          }\n        }}\n        onPointerLeave={(e) => {",
+    "expectedCount": 1
   }
 ]

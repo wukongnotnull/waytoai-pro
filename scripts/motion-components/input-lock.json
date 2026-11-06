@@ -149,7 +149,27 @@
         "components/kokonutui/ai-agent-lanes.tsx",
         "components/kokonutui/ai-memory.tsx",
         "components/kokonutui/ai-message-queue.tsx",
-        "components/kokonutui/ai-redact.tsx"
+        "components/kokonutui/ai-redact.tsx",
+        "components/kokonutui/activity-terrain.tsx",
+        "components/kokonutui/apple-activity-card.tsx",
+        "components/kokonutui/metric-card.tsx",
+        "components/kokonutui/uptime-card.tsx",
+        "components/kokonutui/liquid-gauge.tsx",
+        "components/kokonutui/status-island.tsx",
+        "components/kokonutui/scroll-index.tsx",
+        "components/kokonutui/contact-sheet.tsx",
+        "components/kokonutui/lightbox-grid.tsx",
+        "components/kokonutui/page-flip.tsx",
+        "components/kokonutui/tear-button.tsx",
+        "components/kokonutui/hold-button.tsx",
+        "components/kokonutui/undo-button.tsx",
+        "components/kokonutui/cart-button.tsx",
+        "components/kokonutui/command-button.tsx",
+        "components/kokonutui/profile-dropdown.tsx",
+        "components/kokonutui/ai-inline-edit.tsx",
+        "components/kokonutui/ai-model-selector.tsx",
+        "components/kokonutui/ai-tool-approval.tsx",
+        "components/kokonutui/ai-autocomplete.tsx"
       ]
     },
     "affectui": {
