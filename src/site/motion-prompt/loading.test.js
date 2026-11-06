@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { JSDOM } from 'jsdom'
 import { renderMotionPromptBody } from './build-landing.js'
+import { galleryData } from './gallery-data.js'
 const read = name => readFileSync(new URL('../../../public/motion-prompt/' + name, import.meta.url), 'utf8')
 const doms = []
 const scriptByPath = (document, path) => [...document.querySelectorAll('script[src]')]
@@ -45,27 +46,30 @@ describe('gallery loading feedback', () => {
     // catalog failure does not create then discard hundreds of hidden iframes.
     let intersect
     w.history.replaceState(null, '', '/motion-prompt/')
-    w.IntersectionObserver = class { constructor(fn) { intersect = fn } observe() {} disconnect() {} }
+    w.IntersectionObserver = class { constructor(fn, options) { if (options.rootMargin !== '600px 0px') intersect = fn } observe() {} disconnect() {} }
     w.matchMedia = () => ({ matches: false, addEventListener() {} })
     w.requestAnimationFrame = () => 0
     w.cancelAnimationFrame = () => {}
     w.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, { get: () => () => {} })
     w.fetch = async () => ({ ok: false, status: 503 })
-    for (const name of ['runtime', 'catalog', 'lucian-catalog', 'components-catalog', 'adapter', 'chronology', 'sorting', 'popularity', 'sort-menu', 'taxonomy-data', 'taxonomy', 'lucian', 'playback', 'site']) {
-      if (name !== skipped) w.eval(read(`assets/${name}.js`))
+    for (const script of w.document.querySelectorAll('script[data-mp-script]')) {
+      const path = new URL(script.src).pathname
+      const name = path.includes('/data/') ? 'index' : path.split('/').at(-1).replace('.js', '')
+      if (name !== skipped) {
+        try { w.eval(name === 'index' ? galleryData('en').entry.content : read(`assets/${name}.js`)) } catch { /* Browser continues deferred scripts after the reported resource failure. */ }
+      }
     }
     return intersect
   }
-  it.each(['lucian-catalog', 'components-catalog'])('retains a recoverable %s failure when the remaining real scripts build a partial grid', skipped => {
+  it.each(['index', 'adapter'])('retains a recoverable %s failure without presenting a partial directory', skipped => {
     const { w, d, records } = page()
     w.eval(d.querySelector('script[data-mp-loading]').textContent)
     const host = d.querySelector('#mp-grid-loading'), record = records.get(host)
-    scriptByPath(d, `/motion-prompt/assets/${skipped}.js`).dispatchEvent(new w.Event('error'))
+    scriptByPath(d, skipped === 'index' ? galleryData('en').entry.url : `/motion-prompt/assets/${skipped}.js`).dispatchEvent(new w.Event('error'))
     const createElement = vi.spyOn(d, 'createElement')
-    const intersect = runDirectory(w, skipped)
+    runDirectory(w, skipped)
     const tiles = [...d.querySelectorAll('.tile')]
-    expect(tiles.length).toBeGreaterThan(0)
-    expect(tiles).toHaveLength(w.MP_CATALOG.elements.length)
+    expect(tiles).toHaveLength(0)
     // This directory failure case must not eagerly create every offscreen preview.
     const framesCreated = () => createElement.mock.calls.filter(([tag]) => tag === 'iframe').length
     expect(framesCreated()).toBe(0)
@@ -74,15 +78,8 @@ describe('gallery loading feedback', () => {
     expect(host.hidden).toBe(false)
     expect(typeof record.options.retry).toBe('function')
 
-    // Keep the real preview adapter exercised: one visible card mounts once,
-    // leaves the viewport cleanly, and cannot clear the directory's sticky error.
-    const tile = tiles.find(node => node._tile.el.renderer === 'dom')
-    expect(tile).toBeDefined()
-    intersect([{ target: tile, isIntersecting: true }])
-    expect(framesCreated()).toBe(1)
-    expect(tile.querySelector('iframe').getAttribute('sandbox')).toBe('allow-scripts')
-    intersect([{ target: tile, isIntersecting: false }])
-    expect(tile.querySelector('iframe')).toBeNull()
+    // Late callbacks cannot clear the directory's sticky error.
+    w.MP_GALLERY_LOADING.ready()
     expect(record.ready).not.toHaveBeenCalled()
     expect(host.hidden).toBe(false)
   })
@@ -177,7 +174,7 @@ it('tracks only visible canvas waits, completes after a successful draw, and ret
   w.matchMedia = () => ({ matches: false })
   w.requestAnimationFrame = fn => { queue.set(++id, fn); return id }
   w.cancelAnimationFrame = key => queue.delete(key)
-  w.IntersectionObserver = class { constructor(fn) { observe = fn } observe() {} disconnect() {} }
+  w.IntersectionObserver = class { constructor(fn, options) { if (options.rootMargin !== '600px 0px') observe = fn } observe() {} disconnect() {} }
   w.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, { get: (o, key) => o[key] || (() => {}) })
   w.fetch = async () => ({ ok: true, text: async () => 'code' })
   for (const name of ['runtime', 'catalog', 'lucian-catalog', 'adapter', 'sorting', 'popularity', 'taxonomy-data', 'taxonomy', 'lucian', 'playback', 'site']) w.eval(read(`assets/${name}.js`))

@@ -12,6 +12,7 @@
   var guides = guideNode ? JSON.parse(guideNode.textContent) : {};
   var guideUiNode = document.getElementById && document.getElementById('mp-guide-ui');
   var guideUi = guideUiNode ? JSON.parse(guideUiNode.textContent) : {};
+  if (!catalog.prepared) {
   catalog.packs.forEach(function (pack) {
     pack.title[locale] = pack.title[locale] || pack.title[key] || pack.title.en;
     pack.categories.forEach(function (category) { category[locale] = category[locale] || category[key] || category.en; });
@@ -59,6 +60,7 @@
       if (element[field]) element[field][locale] = element[field][locale] || element[field][key] || element[field].en;
     });
   });
+  }
   // Prompt labels share the route language; identifiers, URLs and attribution stay intact.
   var promptLabels = {
     'zh-CN': { please: '请使用 ', spec: '动作规格：', demo: '动态示例：', code: '参考代码：', working: '完整 HTML/CSS/JavaScript 代码：', helper: '公共辅助代码：', character: '人物图片：', characterHelper: '人物辅助代码：', environment: '动漫环境辅助代码：', sky: '天空图片：', buildings: '建筑与挺拔树木：由环境辅助代码中的 Canvas 示意图形绘制。', frame: '画面：640×360（16:9）', characterAsk: '使用展示页提供的六视角人物，按镜头方向切换最接近的视角。', adapt: '保留参考动作的节奏与缓动参数，按我的需求调整文字、颜色和素材。', domAdapt: '保留交互、节奏与缓动，按项目调整颜色、文字和状态，并保留 MIT 署名。' },

@@ -1,0 +1,69 @@
+{
+  "settings": {
+    "latencyMs": 60,
+    "downloadBytesPerSec": 1600000,
+    "cpuRate": 4,
+    "observationAfterGalleryMs": 4000,
+    "environment": "local Astro dev, server transform prewarmed; not a production timing claim"
+  },
+  "samplesPerCondition": 2,
+  "beforeCommit": "82626dd68dd58e7ddc06d7e579de2e96618e71e5",
+  "results": [
+    {
+      "device": "desktop",
+      "cache": "cold",
+      "beforeMs": 3641,
+      "afterMs": 2223,
+      "beforePreviewMs": 3988,
+      "afterPreviewMs": 2444,
+      "beforeWireBytes": 10727917,
+      "afterWireBytes": 7440107,
+      "beforeLongTaskMs": 1034,
+      "afterLongTaskMs": 427,
+      "galleryReductionPercent": 39
+    },
+    {
+      "device": "desktop",
+      "cache": "warm",
+      "beforeMs": 795,
+      "afterMs": 633,
+      "beforePreviewMs": 1239,
+      "afterPreviewMs": 747,
+      "beforeWireBytes": 412087,
+      "afterWireBytes": 56700,
+      "beforeLongTaskMs": 655,
+      "afterLongTaskMs": 78,
+      "galleryReductionPercent": 20
+    },
+    {
+      "device": "mobile",
+      "cache": "cold",
+      "beforeMs": 3344,
+      "afterMs": 1798,
+      "beforePreviewMs": 3672,
+      "afterPreviewMs": 2739,
+      "beforeWireBytes": 8504889,
+      "afterWireBytes": 5216888,
+      "beforeLongTaskMs": 737,
+      "afterLongTaskMs": 158,
+      "galleryReductionPercent": 46
+    },
+    {
+      "device": "mobile",
+      "cache": "warm",
+      "beforeMs": 786,
+      "afterMs": 613,
+      "beforePreviewMs": 1145,
+      "afterPreviewMs": 749,
+      "beforeWireBytes": 408150,
+      "afterWireBytes": 52827,
+      "beforeLongTaskMs": 557,
+      "afterLongTaskMs": 73,
+      "galleryReductionPercent": 22
+    }
+  ],
+  "cacheLabels": {
+    "cold": "cache-cleared navigation",
+    "warm": "cached navigation; not page reload"
+  }
+}

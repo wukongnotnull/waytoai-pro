@@ -88,6 +88,7 @@ export default `
       <p class="d-meaning" id="d-meaning"></p>
       <p class="d-summary" id="d-summary"></p>
     </div>
+    <div id="d-loading" class="d-stage" hidden></div>
     <div class="d-stage" id="d-preview"><canvas id="d-canvas" aria-hidden="true"></canvas></div>
     <div class="d-main" id="d-content" role="group" data-t-attr="aria-label:detailContentLabel">
       <div id="d-guide" hidden></div>

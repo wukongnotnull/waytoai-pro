@@ -13,7 +13,7 @@ export function galleryLoadingBootstrap() {
     if (event.target && event.target.matches && event.target.matches('script[data-mp-script]')) fail();
   }
   function initializationError(event) {
-    if (event.filename && event.filename.indexOf('/motion-prompt/assets/') !== -1) fail();
+    if (event.filename && /\/motion-prompt\/(assets|data)\//.test(event.filename)) fail();
   }
   function detach() {
     document.removeEventListener('error', resourceError, true);

@@ -2,6 +2,7 @@ import { it, expect } from 'vitest'
 import { readFileSync, existsSync } from 'node:fs'
 import { JSDOM } from 'jsdom'
 import { renderMotionPromptBody } from './build-landing.js'
+import { revealAllCards } from './gallery-test-helpers.js'
 
 const assets = new URL('../../../public/motion-prompt/assets/', import.meta.url)
 const read = name => readFileSync(new URL(name + '.js', assets), 'utf8')
@@ -12,7 +13,8 @@ function load(locale = 'en', query = '', snapshot = { version: 1, generatedAt: n
   w.requestAnimationFrame = () => 0
   w.HTMLElement.prototype.scrollIntoView = () => {}
   w.HTMLCanvasElement.prototype.getContext = () => ({})
-  w.IntersectionObserver = class { observe() {} disconnect() {} }
+  let more
+  w.IntersectionObserver = class { constructor(fn, options) { if (options.rootMargin === '600px 0px') more = fn } observe() {} disconnect() {} }
   w.fetch = async () => ({ ok: true, text: async () => 'reference code' })
   Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async () => {} } })
   w.MP_POPULARITY = { load: async () => snapshot, trackCopy: (ref, kind) => calls.push({ ref, kind }) }
@@ -20,7 +22,11 @@ function load(locale = 'en', query = '', snapshot = { version: 1, generatedAt: n
     if (existsSync(new URL(name + '.js', assets))) w.eval(read(name))
   }
   const select = value => { const input = d.querySelector('#sort'); input.value = value; input.dispatchEvent(new w.Event('change')) }
-  const refs = (group = '') => [...d.querySelectorAll(`${group ? '#tiles-' + group : '#grid'} .tile-box:not([hidden]) .tile`)].map(a => a._tile.el.ref)
+  revealAllCards(d, more)
+  const refs = (group = '') => {
+    revealAllCards(d, more)
+    return [...d.querySelectorAll(`${group ? '#tiles-' + group : '#grid'} .tile-box:not([hidden]) .tile`)].map(a => a._tile.el.ref)
+  }
   return { dom, w, d, calls, select, refs }
 }
 const flush = () => new Promise(resolve => setImmediate(resolve))
@@ -181,19 +187,19 @@ it('normalizes invalid sort and seeds without discarding unrelated parameters or
   try { expect(new URLSearchParams(random.w.location.search).get('seed')).toMatch(/^[a-z0-9]{1,32}$/i) } finally { random.dom.window.close() }
 })
 
-it('orders real catalog chronology and keeps stable name ties for all three time sorts', () => {
+// Each sort has an independent contract and timeout budget. Running all three
+// through every category in one JSDOM test exceeded 5s on the Node 20 CI runner.
+it.each([['added-desc', 'addedAt', -1], ['added-asc', 'addedAt', 1], ['updated-desc', 'updatedAt', -1]])('orders real catalog chronology and keeps stable name ties for %s', (mode, field, direction) => {
   const s = load()
   try {
     const { w } = s
     expect(w.MP_CHRONOLOGY).toBeDefined()
-    for (const [mode, field, direction] of [['added-desc', 'addedAt', -1], ['added-asc', 'addedAt', 1], ['updated-desc', 'updatedAt', -1]]) {
-      s.select(mode)
-      for (const group of w.MP_CATALOG.groups) {
-        s.d.querySelector('#filter-packs-' + group.pack).click()
-        const refs = s.refs(group.pack)
-        const expected = w.MP_CATALOG.elements.filter(e => e.group === group.pack).sort((a, b) => direction * (Date.parse(w.MP_CHRONOLOGY[a.ref][field]) - Date.parse(w.MP_CHRONOLOGY[b.ref][field])) || a.name.en.localeCompare(b.name.en, 'en', { sensitivity: 'base' }) || a.ref.localeCompare(b.ref)).map(e => e.ref)
-        expect(refs).toEqual(expected)
-      }
+    s.select(mode)
+    for (const group of w.MP_CATALOG.groups) {
+      s.d.querySelector('#filter-packs-' + group.pack).click()
+      const refs = s.refs(group.pack)
+      const expected = w.MP_CATALOG.elements.filter(e => e.group === group.pack).sort((a, b) => direction * (Date.parse(w.MP_CHRONOLOGY[a.ref][field]) - Date.parse(w.MP_CHRONOLOGY[b.ref][field])) || a.name.en.localeCompare(b.name.en, 'en', { sensitivity: 'base' }) || a.ref.localeCompare(b.ref)).map(e => e.ref)
+      expect(refs).toEqual(expected)
     }
   } finally { s.dom.window.close() }
 })

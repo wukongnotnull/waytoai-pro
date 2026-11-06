@@ -3,6 +3,10 @@
 (function (g) {
   'use strict';
   var image = new Image(), loaded = false;
+  var requested = false;
+  function ensureImage() {
+    if (!requested) { requested = true; image.src = '/motion-prompt/characters/young-man-six-views.webp'; }
+  }
   // Front, left three-quarter, left profile, back, right profile, right three-quarter.
   // Rectangles retain full hair and shoes; all share the same ground baseline.
   var views = [[8,40,288,942], [302,40,272,942], [574,40,172,942], [758,40,290,942], [1058,40,170,942], [1236,40,288,942]];
@@ -20,6 +24,7 @@
     image.onerror = function () { resolve(false); };
   });
   function draw(ctx, scale, options) {
+    ensureImage();
     if (!loaded) return false;
     var o = options || {}, rect = views[viewAt(o.viewAngle || 0)];
     var height = 1.79, width = height * rect[2] / rect[3];
@@ -34,6 +39,7 @@
   }
   var portraitMasks = {};
   function portrait(ctx, options) {
+    ensureImage();
     if (!loaded) return false;
     var o = options, rect = views[0], amount = Math.max(0, Math.min(1, o.amount));
     var width = o.height * rect[2] / rect[3], left = o.x - width / 2;
@@ -98,6 +104,7 @@
   }
   // The original photographic demonstrations share one front-facing subject.
   function photo(ctx, o) {
+    ensureImage();
     if (!loaded) return false;
     var rect = views[0], width = o.height * rect[2] / rect[3], left = o.x - width / 2;
     if (o.mask) { ctx.drawImage(image, rect[0], rect[1], rect[2], rect[3], left, o.y, width, o.height); return true; }
@@ -135,5 +142,4 @@
     return true;
   }
   g.MP_CHARACTER = { ready: ready, draw: draw, portrait: portrait, photo: photo, viewAt: viewAt };
-  image.src = '/motion-prompt/characters/young-man-six-views.webp';
 })(window);

@@ -1,0 +1,62 @@
+[
+  {
+    "path": "after.json",
+    "sha256": "7d627c7b84e322908f3792d5c30575ac8e9142a563b7c4bea315585289eb666b"
+  },
+  {
+    "path": "baseline.json",
+    "sha256": "478296b7b6a7263808033db02679da362f0eaecc9fe59c5a2e70391567e8c481"
+  },
+  {
+    "path": "browser-results.json",
+    "sha256": "33989cc6d51535e69b6ad5b7717541c1065f9a61501157538c382e6ae97744b3"
+  },
+  {
+    "path": "browser.txt",
+    "sha256": "365bb9c2dca3ef0cf0025961aeeb50076e715ca30317165a3a83befcb2c6b8b7"
+  },
+  {
+    "path": "comparison.json",
+    "sha256": "c8dcef51eaccd2051eb267b8adf3b019a50fda10a4c9b5e37949fcd595f11f7f"
+  },
+  {
+    "path": "desktop.png",
+    "sha256": "5b9fe1858a78fbd3ac80e735644f597cb1d3a9dd1f17ca332b4c3dd3938b9dd9"
+  },
+  {
+    "path": "detail-copy.png",
+    "sha256": "d8b05ad8f01f64c3b24419a620f1503481273b21eee13d9bf8b33720f1283589"
+  },
+  {
+    "path": "index-failure.png",
+    "sha256": "6fd33c51a94277587188a8648c6b09cbcf34979befd9d02dcf6d53974eb5cb23"
+  },
+  {
+    "path": "lifecycle.json",
+    "sha256": "d05a0d311e49da8b8b2236820aeeee3c307ca906a682c61115f73b0ce4e4f130"
+  },
+  {
+    "path": "mobile.png",
+    "sha256": "3bb33367fa9bc92f68075e6f51285a4a8a99bdcf2a5122b8cfcd614e0564b08a"
+  },
+  {
+    "path": "reload.json",
+    "sha256": "a072e18f1faf8aa9cf489ea50fc552fbfc4410296de11858d36201447fa2ba0c"
+  },
+  {
+    "path": "static-data-validation.json",
+    "sha256": "abb658b91e2f71bd494bc8cc59d23c8ecfe0f53f0ba527b532f273e3695db33e"
+  },
+  {
+    "path": "verification.md",
+    "sha256": "faffe5d7f5664a9603d388b6b1c686073cd2d9ef9fb3ecee1675c6ea3cd58434"
+  },
+  {
+    "path": "vitest-adapter.txt",
+    "sha256": "cb8920b7adb34581e38d58652b3f61fbc59e1512e34ef2b4b1b4942948b296bd"
+  },
+  {
+    "path": "vitest-targeted.txt",
+    "sha256": "7f65fdfde3af12e2ebe1f8b128645a78d03c942c32c6bbc3ba4906ca2af7f654"
+  }
+]

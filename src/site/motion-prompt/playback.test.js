@@ -63,7 +63,7 @@ it('integrates visibility, filtering, pack readiness and paused detail redraws',
   w.matchMedia = () => ({ matches: false })
   w.requestAnimationFrame = fn => { queue.set(++next, fn); return next }
   w.cancelAnimationFrame = id => queue.delete(id)
-  w.IntersectionObserver = class { constructor(fn) { observe = fn } observe() {} disconnect() {} }
+  w.IntersectionObserver = class { constructor(fn, options) { if (options.rootMargin !== '600px 0px') observe = fn } observe() {} disconnect() {} }
   w.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, { get: (o, key) => o[key] || (() => {}) })
   w.fetch = async () => ({ ok: true, text: async () => 'code' })
   const read = name => readFileSync(new URL(`../../../public/motion-prompt/assets/${name}.js`, import.meta.url), 'utf8')
@@ -76,13 +76,14 @@ it('integrates visibility, filtering, pack readiness and paused detail redraws',
     const pack = w.MotionPrompt.packs[el.pack] ||= { cells: [], fonts: [] }
     pack.cells[+el.no - 1] = () => painted.push(el.id)
   }
-  for (const script of d.head.querySelectorAll('script')) script.onload()
   observe(tiles.map(target => ({ target, isIntersecting: true })))
+  for (const script of d.head.querySelectorAll('script')) script.onload()
   tick(16)
   expect(painted).toEqual(tiles.map(a => a.dataset.id))
   expect(queue.size).toBe(1)
   const q = d.querySelector('#q')
   q.value = tiles[0]._tile.el.name.en; q.dispatchEvent(new w.Event('input'))
+  observe([{ target: tiles[0], isIntersecting: true }])
   painted.length = 0; tick(32)
   expect(painted).toEqual([tiles[0].dataset.id]) // hidden tile stays intersecting until IO updates
   hidden = true; d.dispatchEvent(new w.Event('visibilitychange'))
@@ -103,6 +104,7 @@ it('integrates visibility, filtering, pack readiness and paused detail redraws',
   expect(queue.size).toBe(0)
   w.location.hash = ''; w.dispatchEvent(new w.HashChangeEvent('hashchange'))
   q.value = ''; q.dispatchEvent(new w.Event('input'))
+  observe(tiles.map(target => ({ target, isIntersecting: true })))
   const bad = tiles[0]._tile.el
   w.MotionPrompt.packs[bad.pack].cells[+bad.no - 1] = () => { throw new Error('bad drawing') }
   d.querySelector('#play').click(); tick(10080)

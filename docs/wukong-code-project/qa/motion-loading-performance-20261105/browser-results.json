@@ -1,0 +1,141 @@
+{
+  "base": "http://127.0.0.1:4330",
+  "results": [
+    {
+      "locale": "zh-CN",
+      "device": "desktop",
+      "status": "passed",
+      "ref": "camera2--barrel-roll",
+      "initialCards": 24,
+      "checks": [
+        "scroll batch",
+        "keyboard continuation",
+        "detail identity/license",
+        "native prompt/code clipboard",
+        "return position/focus",
+        "cross-language search",
+        "sort/filter/history",
+        "play budget",
+        "pause/reduced motion",
+        "legacy deep link/full-result navigation",
+        "no horizontal overflow"
+      ]
+    },
+    {
+      "locale": "zh-CN",
+      "device": "mobile",
+      "status": "passed",
+      "ref": "camera2--barrel-roll",
+      "initialCards": 24,
+      "checks": [
+        "scroll batch",
+        "keyboard continuation",
+        "detail identity/license",
+        "native prompt/code clipboard",
+        "return position/focus",
+        "cross-language search",
+        "sort/filter/history",
+        "play budget",
+        "pause/reduced motion",
+        "legacy deep link/full-result navigation",
+        "no horizontal overflow"
+      ]
+    },
+    {
+      "locale": "zh-TW",
+      "device": "desktop",
+      "status": "passed",
+      "ref": "camera2--barrel-roll",
+      "initialCards": 24,
+      "checks": [
+        "scroll batch",
+        "keyboard continuation",
+        "detail identity/license",
+        "native prompt/code clipboard",
+        "return position/focus",
+        "cross-language search",
+        "sort/filter/history",
+        "play budget",
+        "pause/reduced motion",
+        "legacy deep link/full-result navigation",
+        "no horizontal overflow"
+      ]
+    },
+    {
+      "locale": "zh-TW",
+      "device": "mobile",
+      "status": "passed",
+      "ref": "camera2--barrel-roll",
+      "initialCards": 24,
+      "checks": [
+        "scroll batch",
+        "keyboard continuation",
+        "detail identity/license",
+        "native prompt/code clipboard",
+        "return position/focus",
+        "cross-language search",
+        "sort/filter/history",
+        "play budget",
+        "pause/reduced motion",
+        "legacy deep link/full-result navigation",
+        "no horizontal overflow"
+      ]
+    },
+    {
+      "locale": "en",
+      "device": "desktop",
+      "status": "passed",
+      "ref": "camera2--barrel-roll",
+      "initialCards": 24,
+      "checks": [
+        "scroll batch",
+        "keyboard continuation",
+        "detail identity/license",
+        "native prompt/code clipboard",
+        "return position/focus",
+        "cross-language search",
+        "sort/filter/history",
+        "play budget",
+        "pause/reduced motion",
+        "legacy deep link/full-result navigation",
+        "no horizontal overflow"
+      ]
+    },
+    {
+      "locale": "en",
+      "device": "mobile",
+      "status": "passed",
+      "ref": "camera2--barrel-roll",
+      "initialCards": 24,
+      "checks": [
+        "scroll batch",
+        "keyboard continuation",
+        "detail identity/license",
+        "native prompt/code clipboard",
+        "return position/focus",
+        "cross-language search",
+        "sort/filter/history",
+        "play budget",
+        "pause/reduced motion",
+        "legacy deep link/full-result navigation",
+        "no horizontal overflow"
+      ]
+    },
+    {
+      "status": "passed",
+      "checks": [
+        "detail HTTP failure",
+        "no stale copy/source",
+        "retry recovery"
+      ]
+    },
+    {
+      "status": "passed",
+      "checks": [
+        "index network failure",
+        "no partial directory",
+        "reload retry recovery"
+      ]
+    }
+  ]
+}

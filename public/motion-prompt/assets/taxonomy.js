@@ -40,7 +40,7 @@
     return p.toString() ? '?' + p.toString() : '';
   }
   C.elements.forEach(function (el) {
-    var a = D.items[el.id] || (el.source && el.taxonomy);
+    var a = D.items[el.id] || ((C.prepared || el.source) && el.taxonomy);
     if (!a || pathNodes(a.path).length !== a.path.length) throw new Error('Missing taxonomy: ' + el.id);
     el.taxonomy = a; el.sourceCategory = el.category;
     el.group = a.path[0]; el.category = a.path[1];

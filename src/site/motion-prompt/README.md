@@ -2,6 +2,26 @@
 
 本文是本站 `/motion-prompt` 的当前实施入口。长期收录与质量规则见 [AGENTS.md](../../../AGENTS.md)；下述路径、字段、渲染方式和命令描述当前实现，架构变更时同步更新。历史过程保留在 [spec](../../../docs/wukong-code-project/specs/2026-11-02-2124-motion-component-sources-design.md) 和 [实施计划](../../../docs/wukong-code-project/plans/2026-11-02-2124-motion-component-sources.md)，不从历史段落恢复已移除的交互。
 
+## 首屏与增量加载（2026-11-05，本地实现）
+
+完整目录仍为597项。`gallery-data.js`在构建期执行现有目录适配和分类，生成当前语言轻量索引、完整搜索词、时间排序元数据，以及逐项逐语言详情。`src/pages/motion-prompt/data/[...asset].js`预渲染3份索引和1791份详情，路径含实际内容SHA摘要；原目录、上游输入锁、预览实现、参考代码和许可证保持原来源。
+
+初始HTML不再内嵌全部详情翻译，页面也不再直接下载三份完整catalog。索引保留原规范化搜索文本的唯一词集合，仍支持原来的跨语言/子串搜索；当前语言/英文名称留在索引，说明、规格、用途、提示词依赖和署名随单项详情加载。成功详情在当前页面缓存，失败不缓存；切换/关闭忽略迟到响应，慢请求可取消后重试，复制按钮仅在当前详情就绪后启用。深链启动不加载被详情覆盖的列表预览。
+
+| 参数 | 当前值及依据 |
+| --- | --- |
+| 首批/追加卡片 | 每批24张；1365px三列和390px单列均覆盖首屏，浏览器验证滚动与键盘衔接 |
+| 追加缓冲 | 列表尾端距视口600px触发；键盘到达本批末6项时提前追加 |
+| 预览可见缓冲 | 上下80px，离屏卸载iframe |
+| 预览启动并发 | 宽度≥600px为2，窄屏1；包括尚未就绪的iframe和Canvas包；慢项10秒后释放队列额度，保留自身反馈 |
+| 自动播放预算 | 宽度≥600px为4，窄屏2；悬停/键盘焦点优先，其他已就绪预览保持暂停画面 |
+
+筛选、排序、结果总数和详情导航基于完整数据；DOM仅渲染当前前缀，后续随滚动追加。已有卡片节点保留以恢复位置，继续浏览完整目录后DOM仍会增长，本次不是完整虚拟列表。支持`moveBefore`时仍复用已有iframe上下文；无IntersectionObserver时按滚动和实际几何回退。Canvas包仅在相关预览需要时请求，人物/天空图仅在实际绘制需要时下载，原始矢量回退保留。
+
+定向验收及数字见[验证记录](../../../docs/wukong-code-project/qa/motion-loading-performance-20261105/verification.md)。本地受控冷缓存首屏中位数：桌面3.64→2.22秒，窄屏3.34→1.80秒；每条件2样本，不代表生产速度。实际reload另有优化后补测，不将热缓存导航复访误称为刷新前后对照。本次未推送、合并或部署。
+
+仅本页构建与复验入口：`node scripts/motion-performance/build.mjs`、`node scripts/motion-performance/check-build.mjs`；`serve.mjs`在4330端口提供定向产物及原public资源，`MOTION_BASE_URL=http://127.0.0.1:4330 node scripts/motion-performance/verify.mjs`验证代表契约。`measure.mjs`默认对比冷缓存与热缓存导航，`MOTION_MEASURE_RELOAD=1`单测真正reload。完整命令及未验证范围见验证记录，不据此运行全站或全条目矩阵。
+
 ## 当前来源与目录
 
 当前生成目录为原 Motion Prompt 192项、Lucian 200项和外部组件225项，共617项。本轮基于不可变main `82626dd68dd58e7ddc06d7e579de2e96618e71e5`（597/205），增加Kokonut K031–K050共20项，沿用既有锁定提交，不升级来源或依赖。新增包括贡献地形、活动环、区间指标、运行时间条、液体容量、状态岛、文章定位、联系印样、灯箱、翻页、撕票、长按、撤销、购物车、快捷命令、账户菜单及四项本地文字/选择/审批交互。AI命名示例均用本地确定性回调，不请求模型或外部服务；自制图像内嵌本地SVG。候选、重复、修复和未验收项不计正式新增；本轮差异、验收、发布和清理状态统一见[每日二十项验收入口](../../../docs/wukong-code-project/qa/motion-daily-20261106/verification.md)及其引用的唯一记录。此前批次见[11月5日入口](../../../docs/wukong-code-project/qa/motion-daily-20261105/verification.md)和[五十项入口](../../../docs/wukong-code-project/qa/motion-fifty-20261104/verification.md)。数量不是未来收录上限。
@@ -75,7 +95,7 @@ npx vitest run src/site/motion-prompt/loading.test.js src/site/motion-prompt/pla
 
 `--runtime-only` 同样检查 Lucian HEAD 必须为 `7e339faa1cc5e87496cb7ce556a5b22aadbe76f8`，重建 200 份预览 HTML（含早期错误监听的 head 顺序）、`clock.js`、`frame.js` 和 `frame.css`，不重新导入目录清单、组件实现或参考代码。本次没有变更参考工程模板、上游版本和许可证；共享加载方案与验收标准见 [spec](../../../docs/wukong-code-project/specs/2026-11-03-1525-loading-skeleton-design.md)，实际执行结果见[最终验收记录](../../../docs/wukong-code-project/qa/loading-skeleton/verification.md)。构建后执行 `node scripts/loading-automation/browser.mjs` 验证全站慢加载/失败恢复；历史200项双尺寸加载协议回归使用 `LOADING_BASE_URL=http://127.0.0.1:4352 node scripts/loading-automation/legacy.mjs`，需先启动对应本地preview。
 
-加载协议脚本采用内容版本URL：图库 `site.js`/`lucian.js` 由 `src/site/content-version.js` 读取实际字节生成 `v=SHA256前12位`；子帧clock/player由两个生成器在写入本次runtime后计算相同版本。保留旧路径服务，避免回访缓存将新HTML与缺少就绪协议的旧脚本混用。构建后运行 `node scripts/loading-automation/cache-upgrade.mjs`，使用同origin真实HTTP缓存验证从基线升级，不使用会关闭缓存的Playwright路由拦截。
+加载协议脚本采用内容版本URL：图库全部入口脚本及按需Canvas包由 `src/site/content-version.js` 读取实际字节生成 `v=SHA256前12位`，新索引/详情采用带内容摘要的文件名；子帧clock/player沿用两个生成器的原版本协议。保留旧public路径供既有引用使用。数据端点在Astro dev响应中声明immutable；静态生产HTTP缓存仍由既有Nginx配置决定，本次未更改服务器配置。原加载协议历史的真实HTTP缓存验证入口为 `scripts/loading-automation/cache-upgrade.mjs`，本次定向范围见首屏优化验证记录。
 
 ## 输入校验（已实现）
 
@@ -103,7 +123,7 @@ npx vitest run src/site/motion-prompt/loading.test.js src/site/motion-prompt/pla
 
 - 搜索旁的排序菜单提供英文名称 A–Z/Z–A、最近添加、最早添加、最近更新、随机排列、热门优先。`assets/sort-menu.js` 保留原生select作为值/change契约和增强失败回退，以页面自有combobox/listbox统一按钮、面板、字体、圆角、边框和黑底反白选中态；`applySort()` 同步当前值。支持方向键/Home/End、前缀定位、确认/取消、Tab离开和外部点击关闭，选中当前项不触发额外change。面板按视口边界限宽和滚动。全部视图全局排序，具体分类显示当前范围内排序的结果；搜索结果和详情前后导航使用同一顺序。同时间/同热度以英文名 A–Z、ref 排定。
 - `sort=name-asc|name-desc|added-desc|added-asc|updated-desc|random|popular`，默认 A–Z 从 URL 省略。随机使用 `seed` 固定本轮顺序；重排按钮生成新种子，筛选、详情、刷新、分享不重新洗牌。非法排序回默认，非法随机种子重新生成；离开随机清理 seed。仅本页的语言链接额外携带 sort/seed，其余查询/详情沿用原有语言切换行为。
-- `assets/sorting.js` 只比较数据，`site.js` 移动现有卡片节点并更新导航，不重建整张图库。空分类路径时移动到全局`tiles-all`列表，分类section/list保留ID但隐藏为空容器；具体分类时移回原列表。完整order始终按当前排序比较，筛选外直链也沿此顺序导航。支持 `Element.moveBefore` 时保留 iframe 浏览上下文；较旧浏览器用 `insertBefore`，被移动 iframe 可能由浏览器重新加载。卡片/预览节点标识、暂停与减少动态状态仍保留。
+- `assets/sorting.js`只比较数据，`site.js`维护完整order和筛选结果，再按当前渲染批次移动/补建卡片。空分类路径用全局`tiles-all`列表，分类section/list保留ID；具体分类用原列表。筛选外直链沿完整排序导航。支持`Element.moveBefore`时复用已有iframe上下文；较旧浏览器用`insertBefore`，被移动iframe可能由浏览器重新加载。卡片/预览节点标识、暂停与减少动态状态保留。
 - `scripts/motion-sorting/history.json` 是时间记录来源；`npm run build:motion-sorting` 生成 `assets/chronology.js`，生产 prebuild 会执行。记录覆盖整个实际目录，缺失、重复、悬空或逆序时间报错，不能用构建时间补齐。
 - 历史首次收录及实质更新按真实 Git 记录回填，同批共享时间；不代表上游创作或生产上线时刻。效果、参数、提示词、参考代码、重要说明变化算更新，错字、格式和普通站点样式不算。详细逐提交证据、排除依据、后续维护见 [时间证据](../../../scripts/motion-sorting/chronology-history.md)。
 - 新项首次提交前，向 additions 追加 `basis:"reviewed-local-record"`、`commit:null`、真实 dated spec 的 `record` 路径、实际审查收录 UTC ISO `at`（毫秒 `.000Z`）、summary、files、refs；不得编造尚不存在的自引用提交 SHA。之后保留该审查时间，实质变更向 updates 追加记录，不改原 addedAt。云端只额外允许修改这个 history.json，生成器和热门汇总逻辑继续受保护。
@@ -128,7 +148,7 @@ Umami 3.3.1 公共 track API 内部会吞掉部分网络错误，完成 Promise 
 
 ## 目录、复制与来源展示
 
-`assets/catalog.js`、`lucian-catalog.js`、`components-catalog.js` 在 `adapter.js` 之前加载；适配器提供本地语言别名、命名代码URL、指南和提示词。外部组件条目含 `source`、`previewUrl`、`codeUrl`、`runtime`、`parameters`、`license` 及对应演示。
+`assets/catalog.js`、`lucian-catalog.js`、`components-catalog.js`目前是构建期原始输入；`gallery-data.js`复用`adapter.js`完成语言别名、代码URL和指南适配。浏览器改为加载轻量索引，`adapter.js`对已准备目录只注册原提示词生成器。外部组件完整详情仍含`source`、`previewUrl`、`codeUrl`、`runtime`、`parameters`、`license`及对应演示，按需详情不会改变导出的内容契约。
 
 全部条目通过独立 `provenance` 提供来源仓库、锁定版本URL、许可说明和本地全文链接；`site.js`将其放在 `#d-body` 最后一个元素 `#d-source`，位于说明和复制区域之后。`source`仍控制新增组件专用提示词，不能给旧条目补同名字段而改变其提示词分支。
 

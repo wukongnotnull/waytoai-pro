@@ -1,0 +1,5644 @@
+{
+  "base": "http://127.0.0.1:4328",
+  "settings": {
+    "latencyMs": 60,
+    "downloadBytesPerSec": 1600000,
+    "cpuRate": 4,
+    "observationAfterGalleryMs": 4000,
+    "environment": "local Astro dev, server transform prewarmed; not a production timing claim"
+  },
+  "results": [
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1365,
+        "height": 900
+      },
+      "sample": 1,
+      "cache": "cold",
+      "wireBytes": 10727917,
+      "gallery": 3998.599999964237,
+      "preview": 4386.899999976158,
+      "longTasks": [
+        {
+          "start": 3819.899999976158,
+          "duration": 322
+        },
+        {
+          "start": 4146.099999964237,
+          "duration": 115
+        },
+        {
+          "start": 4371.399999976158,
+          "duration": 91
+        },
+        {
+          "start": 4484.299999952316,
+          "duration": 70
+        },
+        {
+          "start": 6436.599999964237,
+          "duration": 117
+        },
+        {
+          "start": 6962.399999976158,
+          "duration": 137
+        },
+        {
+          "start": 7296.099999964237,
+          "duration": 127
+        },
+        {
+          "start": 7463.299999952316,
+          "duration": 57
+        },
+        {
+          "start": 7579.899999976158,
+          "duration": 211
+        },
+        {
+          "start": 8066.799999952316,
+          "duration": 158
+        }
+      ],
+      "errors": [],
+      "initialCards": 597,
+      "cards": 597,
+      "frames": 7,
+      "elements": 3826,
+      "navigation": {
+        "name": "http://127.0.0.1:4328/motion-prompt",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 7969,
+        "navigationId": 906,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.09999996423721313,
+        "domainLookupStart": 2.799999952316284,
+        "domainLookupEnd": 3.399999976158142,
+        "connectStart": 3.399999976158142,
+        "secureConnectionStart": 0,
+        "connectEnd": 3.699999988079071,
+        "requestStart": 4.299999952316284,
+        "responseStart": 12.5,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 12.5,
+        "responseEnd": 559.1999999880791,
+        "transferSize": 398070,
+        "encodedBodySize": 397770,
+        "decodedBodySize": 397770,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 1726.8999999761581,
+        "domContentLoadedEventStart": 4002.399999976158,
+        "domContentLoadedEventEnd": 4006.099999964237,
+        "domComplete": 7969,
+        "loadEventStart": 7969,
+        "loadEventEnd": 7969,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "resources": [
+        {
+          "name": "/src/styles/fonts/fonts-sc.css",
+          "transfer": 5110,
+          "encoded": 4810,
+          "decoded": 4810
+        },
+        {
+          "name": "/src/styles/ds-core.css",
+          "transfer": 234921,
+          "encoded": 234621,
+          "decoded": 234621
+        },
+        {
+          "name": "/src/styles/ds/skins/product-chrome.css",
+          "transfer": 5206,
+          "encoded": 4906,
+          "decoded": 4906
+        },
+        {
+          "name": "/src/styles/ds/skins/motion-prompt-landing.css",
+          "transfer": 54692,
+          "encoded": 54392,
+          "decoded": 54392
+        },
+        {
+          "name": "/@vite/client",
+          "transfer": 297971,
+          "encoded": 297671,
+          "decoded": 297671
+        },
+        {
+          "name": "/@fs/Users/wukong/Documents/waytoai-pro/node_modules/astro/dist/runtime/client/dev-toolbar/entrypoint.js",
+          "transfer": 52765,
+          "encoded": 52465,
+          "decoded": 52465
+        },
+        {
+          "name": "/src/styles/ds/skins/motion-prompt-landing.css",
+          "transfer": 786,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/ds/skins/blockhoops-landing.css",
+          "transfer": 763,
+          "encoded": 463,
+          "decoded": 463
+        },
+        {
+          "name": "/src/styles/ds/skins/spider-turret-landing.css",
+          "transfer": 786,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/fonts/fonts-sc.css",
+          "transfer": 706,
+          "encoded": 406,
+          "decoded": 406
+        },
+        {
+          "name": "/src/styles/fonts/fonts-tc.css",
+          "transfer": 706,
+          "encoded": 406,
+          "decoded": 406
+        },
+        {
+          "name": "/src/styles/ds-core.css",
+          "transfer": 675,
+          "encoded": 375,
+          "decoded": 375
+        },
+        {
+          "name": "/src/styles/ds/skins/home.css",
+          "transfer": 697,
+          "encoded": 397,
+          "decoded": 397
+        },
+        {
+          "name": "/src/styles/ds/skins/product-chrome.css",
+          "transfer": 747,
+          "encoded": 447,
+          "decoded": 447
+        },
+        {
+          "name": "/src/styles/ds/skins/chronobee-landing.css",
+          "transfer": 758,
+          "encoded": 458,
+          "decoded": 458
+        },
+        {
+          "name": "/src/styles/ds/skins/qnoto-landing.css",
+          "transfer": 742,
+          "encoded": 442,
+          "decoded": 442
+        },
+        {
+          "name": "/src/styles/ds/skins/vole-landing.css",
+          "transfer": 741,
+          "encoded": 441,
+          "decoded": 441
+        },
+        {
+          "name": "/src/styles/ds/skins/wukong-code-landing.css",
+          "transfer": 780,
+          "encoded": 480,
+          "decoded": 480
+        },
+        {
+          "name": "/src/styles/ds/skins/image-inspirer-landing.css",
+          "transfer": 791,
+          "encoded": 491,
+          "decoded": 491
+        },
+        {
+          "name": "/src/styles/ds/skins/niukx-landing.css",
+          "transfer": 742,
+          "encoded": 442,
+          "decoded": 442
+        },
+        {
+          "name": "/src/styles/ds/skins/pangu-distill-landing.css",
+          "transfer": 786,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/ds/skins/wukong-git-graph-landing.css",
+          "transfer": 809,
+          "encoded": 509,
+          "decoded": 509
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 4178,
+          "encoded": 3878,
+          "decoded": 3878
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/settings.js",
+          "transfer": 8236,
+          "encoded": 7936,
+          "decoded": 7936
+        },
+        {
+          "name": "/@id/__x00__astro:toolbar:internal",
+          "transfer": 9255,
+          "encoded": 8955,
+          "decoded": 8955
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/helpers.js",
+          "transfer": 14567,
+          "encoded": 14267,
+          "decoded": 14267
+        },
+        {
+          "name": "/motion-prompt/assets/canvas-i18n.js",
+          "transfer": 19758,
+          "encoded": 19458,
+          "decoded": 19458
+        },
+        {
+          "name": "/motion-prompt/assets/runtime.js",
+          "transfer": 1170,
+          "encoded": 870,
+          "decoded": 870
+        },
+        {
+          "name": "/motion-prompt/assets/character.js",
+          "transfer": 7590,
+          "encoded": 7290,
+          "decoded": 7290
+        },
+        {
+          "name": "/motion-prompt/assets/scene.js",
+          "transfer": 6351,
+          "encoded": 6051,
+          "decoded": 6051
+        },
+        {
+          "name": "/motion-prompt/assets/catalog.js",
+          "transfer": 583296,
+          "encoded": 582996,
+          "decoded": 582996
+        },
+        {
+          "name": "/motion-prompt/assets/lucian-catalog.js",
+          "transfer": 593809,
+          "encoded": 593509,
+          "decoded": 593509
+        },
+        {
+          "name": "/motion-prompt/assets/adapter.js",
+          "transfer": 10158,
+          "encoded": 9858,
+          "decoded": 9858
+        },
+        {
+          "name": "/motion-prompt/assets/chronology.js",
+          "transfer": 62499,
+          "encoded": 62199,
+          "decoded": 62199
+        },
+        {
+          "name": "/motion-prompt/assets/components-catalog.js",
+          "transfer": 874067,
+          "encoded": 873767,
+          "decoded": 873767
+        },
+        {
+          "name": "/motion-prompt/assets/sorting.js",
+          "transfer": 2061,
+          "encoded": 1761,
+          "decoded": 1761
+        },
+        {
+          "name": "/motion-prompt/assets/popularity.js",
+          "transfer": 6279,
+          "encoded": 5979,
+          "decoded": 5979
+        },
+        {
+          "name": "/motion-prompt/assets/sort-menu.js",
+          "transfer": 6284,
+          "encoded": 5984,
+          "decoded": 5984
+        },
+        {
+          "name": "/motion-prompt/assets/taxonomy-data.js",
+          "transfer": 90476,
+          "encoded": 90176,
+          "decoded": 90176
+        },
+        {
+          "name": "/motion-prompt/assets/taxonomy.js",
+          "transfer": 3539,
+          "encoded": 3239,
+          "decoded": 3239
+        },
+        {
+          "name": "/motion-prompt/assets/lucian.js",
+          "transfer": 3014,
+          "encoded": 2714,
+          "decoded": 2714
+        },
+        {
+          "name": "/motion-prompt/assets/playback.js",
+          "transfer": 1229,
+          "encoded": 929,
+          "decoded": 929
+        },
+        {
+          "name": "/motion-prompt/assets/site.js",
+          "transfer": 37006,
+          "encoded": 36706,
+          "decoded": 36706
+        },
+        {
+          "name": "/node_modules/vite/dist/client/env.mjs",
+          "transfer": 4840,
+          "encoded": 4540,
+          "decoded": 4540
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/window.js",
+          "transfer": 19584,
+          "encoded": 19284,
+          "decoded": 19284
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+          "transfer": 23964,
+          "encoded": 23664,
+          "decoded": 23664
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2",
+          "transfer": 24656,
+          "encoded": 24356,
+          "decoded": 24356
+        },
+        {
+          "name": "/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2",
+          "transfer": 22132,
+          "encoded": 21832,
+          "decoded": 21832
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2",
+          "transfer": 24752,
+          "encoded": 24452,
+          "decoded": 24452
+        },
+        {
+          "name": "/motion-prompt/characters/young-man-six-views.webp",
+          "transfer": 1209998,
+          "encoded": 1209698,
+          "decoded": 1209698
+        },
+        {
+          "name": "/motion-prompt/scenes/anime-sky.webp",
+          "transfer": 124608,
+          "encoded": 124308,
+          "decoded": 124308
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-400.woff2",
+          "transfer": 262044,
+          "encoded": 261744,
+          "decoded": 261744
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-700.woff2",
+          "transfer": 268852,
+          "encoded": 268552,
+          "decoded": 268552
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2",
+          "transfer": 24572,
+          "encoded": 24272,
+          "decoded": 24272
+        },
+        {
+          "name": "/motion-prompt/packs/motion/pack.js",
+          "transfer": 50123,
+          "encoded": 49823,
+          "decoded": 49823
+        },
+        {
+          "name": "/motion-prompt/packs/camera/pack.js",
+          "transfer": 35271,
+          "encoded": 34971,
+          "decoded": 34971
+        },
+        {
+          "name": "/motion-prompt/packs/ui/pack.js",
+          "transfer": 39751,
+          "encoded": 39451,
+          "decoded": 39451
+        },
+        {
+          "name": "/motion-prompt/packs/lp/pack.js",
+          "transfer": 44098,
+          "encoded": 43798,
+          "decoded": 43798
+        },
+        {
+          "name": "/motion-prompt/packs/photo/pack.js",
+          "transfer": 40343,
+          "encoded": 40043,
+          "decoded": 40043
+        },
+        {
+          "name": "/motion-prompt/packs/motion2/pack.js",
+          "transfer": 54933,
+          "encoded": 54633,
+          "decoded": 54633
+        },
+        {
+          "name": "/motion-prompt/packs/lp2/pack.js",
+          "transfer": 62173,
+          "encoded": 61873,
+          "decoded": 61873
+        },
+        {
+          "name": "/motion-prompt/packs/camera2/pack.js",
+          "transfer": 41774,
+          "encoded": 41474,
+          "decoded": 41474
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/index.js",
+          "transfer": 37994,
+          "encoded": 37694,
+          "decoded": 37694
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/astro.js",
+          "transfer": 109329,
+          "encoded": 109029,
+          "decoded": 109029
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/xray.js",
+          "transfer": 31290,
+          "encoded": 30990,
+          "decoded": 30990
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/settings.js",
+          "transfer": 35303,
+          "encoded": 35003,
+          "decoded": 35003
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/index.js",
+          "transfer": 6837,
+          "encoded": 6537,
+          "decoded": 6537
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/toolbar.js",
+          "transfer": 86626,
+          "encoded": 86326,
+          "decoded": 86326
+        },
+        {
+          "name": "/motion-prompt/fonts/detail-sc-700.woff2",
+          "transfer": 79344,
+          "encoded": 79044,
+          "decoded": 79044
+        },
+        {
+          "name": "/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2",
+          "transfer": 21468,
+          "encoded": 21168,
+          "decoded": 21168
+        },
+        {
+          "name": "/motion-prompt/fonts/detail-sc-400.woff2",
+          "transfer": 77644,
+          "encoded": 77344,
+          "decoded": 77344
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-500.woff2",
+          "transfer": 265740,
+          "encoded": 265440,
+          "decoded": 265440
+        },
+        {
+          "name": "/motion-prompt/components/previews/affectui--tips-panel.html",
+          "transfer": 922,
+          "encoded": 622,
+          "decoded": 622
+        },
+        {
+          "name": "/motion-prompt/lucian/previews/224.html",
+          "transfer": 9113,
+          "encoded": 8813,
+          "decoded": 8813
+        },
+        {
+          "name": "/motion-prompt/lucian/previews/280.html",
+          "transfer": 10165,
+          "encoded": 9865,
+          "decoded": 9865
+        },
+        {
+          "name": "/motion-prompt/lucian/previews/235.html",
+          "transfer": 9153,
+          "encoded": 8853,
+          "decoded": 8853
+        },
+        {
+          "name": "/motion-prompt/components/previews/animata--music-stack-interaction.html",
+          "transfer": 918,
+          "encoded": 618,
+          "decoded": 618
+        },
+        {
+          "name": "/motion-prompt/components/previews/smoothui--rolling-text.html",
+          "transfer": 900,
+          "encoded": 600,
+          "decoded": 600
+        },
+        {
+          "name": "/motion-prompt/components/previews/magicui--file-tree.html",
+          "transfer": 880,
+          "encoded": 580,
+          "decoded": 580
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/highlight.js",
+          "transfer": 12050,
+          "encoded": 11750,
+          "decoded": 11750
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/window.js",
+          "transfer": 7895,
+          "encoded": 7595,
+          "decoded": 7595
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/annotations.js",
+          "transfer": 4162,
+          "encoded": 3862,
+          "decoded": 3862
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/index.js",
+          "transfer": 7335,
+          "encoded": 7035,
+          "decoded": 7035
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-item.js",
+          "transfer": 17040,
+          "encoded": 16740,
+          "decoded": 16740
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-window.js",
+          "transfer": 52321,
+          "encoded": 52021,
+          "decoded": 52021
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-ui.js",
+          "transfer": 28318,
+          "encoded": 28018,
+          "decoded": 28018
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/icons.js",
+          "transfer": 277885,
+          "encoded": 277585,
+          "decoded": 277585
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/icons.js",
+          "transfer": 5950,
+          "encoded": 5650,
+          "decoded": 5650
+        },
+        {
+          "name": "/node_modules/html-escaper/esm/index.js",
+          "transfer": 13196,
+          "encoded": 12896,
+          "decoded": 12896
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/badge.js",
+          "transfer": 16780,
+          "encoded": 16480,
+          "decoded": 16480
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/button.js",
+          "transfer": 25495,
+          "encoded": 25195,
+          "decoded": 25195
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/card.js",
+          "transfer": 20139,
+          "encoded": 19839,
+          "decoded": 19839
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/highlight.js",
+          "transfer": 21960,
+          "encoded": 21660,
+          "decoded": 21660
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/icon.js",
+          "transfer": 5967,
+          "encoded": 5667,
+          "decoded": 5667
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/radio-checkbox.js",
+          "transfer": 16632,
+          "encoded": 16332,
+          "decoded": 16332
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/select.js",
+          "transfer": 18447,
+          "encoded": 18147,
+          "decoded": 18147
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/toggle.js",
+          "transfer": 19316,
+          "encoded": 19016,
+          "decoded": 19016
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/tooltip.js",
+          "transfer": 23380,
+          "encoded": 23080,
+          "decoded": 23080
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/a11y.js",
+          "transfer": 122484,
+          "encoded": 122184,
+          "decoded": 122184
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/perf.js",
+          "transfer": 23887,
+          "encoded": 23587,
+          "decoded": 23587
+        },
+        {
+          "name": "/node_modules/.vite/deps/astro___axobject-query.js",
+          "transfer": 112834,
+          "encoded": 112534,
+          "decoded": 112534
+        },
+        {
+          "name": "/node_modules/.vite/deps/astro___aria-query.js",
+          "transfer": 205580,
+          "encoded": 205280,
+          "decoded": 205280
+        },
+        {
+          "name": "/node_modules/.vite/deps/chunk-DZZM6G22.js",
+          "transfer": 6480,
+          "encoded": 6180,
+          "decoded": 6180
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 300,
+          "encoded": 3878,
+          "decoded": 3878
+        }
+      ]
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1365,
+        "height": 900
+      },
+      "sample": 1,
+      "cache": "warm",
+      "wireBytes": 412087,
+      "gallery": 781.5,
+      "preview": 1230.6000000238419,
+      "longTasks": [
+        {
+          "start": 675.3999999761581,
+          "duration": 211
+        },
+        {
+          "start": 889,
+          "duration": 97
+        },
+        {
+          "start": 1068,
+          "duration": 77
+        },
+        {
+          "start": 1699.699999988079,
+          "duration": 143
+        },
+        {
+          "start": 2430.699999988079,
+          "duration": 118
+        }
+      ],
+      "errors": [],
+      "initialCards": 597,
+      "cards": 597,
+      "frames": 7,
+      "elements": 3826,
+      "navigation": {
+        "name": "http://127.0.0.1:4328/motion-prompt",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 2095.199999988079,
+        "navigationId": 242,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 24.100000023841858,
+        "domainLookupStart": 24.100000023841858,
+        "domainLookupEnd": 24.100000023841858,
+        "connectStart": 24.100000023841858,
+        "secureConnectionStart": 0,
+        "connectEnd": 24.100000023841858,
+        "requestStart": 24.80000001192093,
+        "responseStart": 33.60000002384186,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 33.60000002384186,
+        "responseEnd": 348.19999998807907,
+        "transferSize": 398070,
+        "encodedBodySize": 397770,
+        "decodedBodySize": 397770,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 101.10000002384186,
+        "unloadEventEnd": 101.10000002384186,
+        "domInteractive": 361.5,
+        "domContentLoadedEventStart": 786.6000000238419,
+        "domContentLoadedEventEnd": 789.6999999880791,
+        "domComplete": 2094.5,
+        "loadEventStart": 2095.199999988079,
+        "loadEventEnd": 2095.199999988079,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "resources": [
+        {
+          "name": "/src/styles/fonts/fonts-sc.css",
+          "transfer": 300,
+          "encoded": 4810,
+          "decoded": 4810
+        },
+        {
+          "name": "/src/styles/ds-core.css",
+          "transfer": 300,
+          "encoded": 234621,
+          "decoded": 234621
+        },
+        {
+          "name": "/src/styles/ds/skins/product-chrome.css",
+          "transfer": 300,
+          "encoded": 4906,
+          "decoded": 4906
+        },
+        {
+          "name": "/src/styles/ds/skins/motion-prompt-landing.css",
+          "transfer": 300,
+          "encoded": 54392,
+          "decoded": 54392
+        },
+        {
+          "name": "/@vite/client",
+          "transfer": 300,
+          "encoded": 297671,
+          "decoded": 297671
+        },
+        {
+          "name": "/@fs/Users/wukong/Documents/waytoai-pro/node_modules/astro/dist/runtime/client/dev-toolbar/entrypoint.js",
+          "transfer": 0,
+          "encoded": 52465,
+          "decoded": 52465
+        },
+        {
+          "name": "/src/styles/ds/skins/motion-prompt-landing.css",
+          "transfer": 300,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/ds/skins/blockhoops-landing.css",
+          "transfer": 300,
+          "encoded": 463,
+          "decoded": 463
+        },
+        {
+          "name": "/src/styles/ds/skins/spider-turret-landing.css",
+          "transfer": 300,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/fonts/fonts-sc.css",
+          "transfer": 300,
+          "encoded": 406,
+          "decoded": 406
+        },
+        {
+          "name": "/src/styles/fonts/fonts-tc.css",
+          "transfer": 300,
+          "encoded": 406,
+          "decoded": 406
+        },
+        {
+          "name": "/src/styles/ds-core.css",
+          "transfer": 300,
+          "encoded": 375,
+          "decoded": 375
+        },
+        {
+          "name": "/src/styles/ds/skins/home.css",
+          "transfer": 300,
+          "encoded": 397,
+          "decoded": 397
+        },
+        {
+          "name": "/src/styles/ds/skins/product-chrome.css",
+          "transfer": 300,
+          "encoded": 447,
+          "decoded": 447
+        },
+        {
+          "name": "/src/styles/ds/skins/chronobee-landing.css",
+          "transfer": 300,
+          "encoded": 458,
+          "decoded": 458
+        },
+        {
+          "name": "/src/styles/ds/skins/qnoto-landing.css",
+          "transfer": 300,
+          "encoded": 442,
+          "decoded": 442
+        },
+        {
+          "name": "/src/styles/ds/skins/vole-landing.css",
+          "transfer": 300,
+          "encoded": 441,
+          "decoded": 441
+        },
+        {
+          "name": "/src/styles/ds/skins/wukong-code-landing.css",
+          "transfer": 300,
+          "encoded": 480,
+          "decoded": 480
+        },
+        {
+          "name": "/src/styles/ds/skins/image-inspirer-landing.css",
+          "transfer": 300,
+          "encoded": 491,
+          "decoded": 491
+        },
+        {
+          "name": "/src/styles/ds/skins/niukx-landing.css",
+          "transfer": 300,
+          "encoded": 442,
+          "decoded": 442
+        },
+        {
+          "name": "/src/styles/ds/skins/pangu-distill-landing.css",
+          "transfer": 300,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/ds/skins/wukong-git-graph-landing.css",
+          "transfer": 300,
+          "encoded": 509,
+          "decoded": 509
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 300,
+          "encoded": 3878,
+          "decoded": 3878
+        },
+        {
+          "name": "/@id/__x00__astro:toolbar:internal",
+          "transfer": 300,
+          "encoded": 8955,
+          "decoded": 8955
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/helpers.js",
+          "transfer": 0,
+          "encoded": 14267,
+          "decoded": 14267
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/settings.js",
+          "transfer": 0,
+          "encoded": 7936,
+          "decoded": 7936
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/window.js",
+          "transfer": 0,
+          "encoded": 19284,
+          "decoded": 19284
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/vite/dist/client/env.mjs",
+          "transfer": 300,
+          "encoded": 4540,
+          "decoded": 4540
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-400.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-700.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/canvas-i18n.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/runtime.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/character.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/scene.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/catalog.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/lucian-catalog.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/components-catalog.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/adapter.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/chronology.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/sorting.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/popularity.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/sort-menu.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/taxonomy-data.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/taxonomy.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/lucian.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/playback.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/site.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/characters/young-man-six-views.webp",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/scenes/anime-sky.webp",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/packs/motion/pack.js",
+          "transfer": 300,
+          "encoded": 49823,
+          "decoded": 49823
+        },
+        {
+          "name": "/motion-prompt/packs/camera/pack.js",
+          "transfer": 300,
+          "encoded": 34971,
+          "decoded": 34971
+        },
+        {
+          "name": "/motion-prompt/packs/ui/pack.js",
+          "transfer": 300,
+          "encoded": 39451,
+          "decoded": 39451
+        },
+        {
+          "name": "/motion-prompt/packs/lp/pack.js",
+          "transfer": 300,
+          "encoded": 43798,
+          "decoded": 43798
+        },
+        {
+          "name": "/motion-prompt/packs/photo/pack.js",
+          "transfer": 300,
+          "encoded": 40043,
+          "decoded": 40043
+        },
+        {
+          "name": "/motion-prompt/packs/motion2/pack.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/packs/lp2/pack.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/packs/camera2/pack.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/astro.js",
+          "transfer": 0,
+          "encoded": 109029,
+          "decoded": 109029
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/index.js",
+          "transfer": 0,
+          "encoded": 37694,
+          "decoded": 37694
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/xray.js",
+          "transfer": 0,
+          "encoded": 30990,
+          "decoded": 30990
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/settings.js",
+          "transfer": 0,
+          "encoded": 35003,
+          "decoded": 35003
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/toolbar.js",
+          "transfer": 0,
+          "encoded": 86326,
+          "decoded": 86326
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/index.js",
+          "transfer": 0,
+          "encoded": 6537,
+          "decoded": 6537
+        },
+        {
+          "name": "/motion-prompt/fonts/detail-sc-700.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/fonts/detail-sc-400.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-500.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/icons.js",
+          "transfer": 0,
+          "encoded": 277585,
+          "decoded": 277585
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/icons.js",
+          "transfer": 0,
+          "encoded": 5650,
+          "decoded": 5650
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/window.js",
+          "transfer": 0,
+          "encoded": 7595,
+          "decoded": 7595
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/highlight.js",
+          "transfer": 0,
+          "encoded": 11750,
+          "decoded": 11750
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/annotations.js",
+          "transfer": 0,
+          "encoded": 3862,
+          "decoded": 3862
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/index.js",
+          "transfer": 0,
+          "encoded": 7035,
+          "decoded": 7035
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-item.js",
+          "transfer": 0,
+          "encoded": 16740,
+          "decoded": 16740
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-window.js",
+          "transfer": 0,
+          "encoded": 52021,
+          "decoded": 52021
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-ui.js",
+          "transfer": 0,
+          "encoded": 28018,
+          "decoded": 28018
+        },
+        {
+          "name": "/node_modules/html-escaper/esm/index.js",
+          "transfer": 0,
+          "encoded": 12896,
+          "decoded": 12896
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/badge.js",
+          "transfer": 0,
+          "encoded": 16480,
+          "decoded": 16480
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/button.js",
+          "transfer": 0,
+          "encoded": 25195,
+          "decoded": 25195
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/card.js",
+          "transfer": 0,
+          "encoded": 19839,
+          "decoded": 19839
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/highlight.js",
+          "transfer": 0,
+          "encoded": 21660,
+          "decoded": 21660
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/icon.js",
+          "transfer": 0,
+          "encoded": 5667,
+          "decoded": 5667
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/radio-checkbox.js",
+          "transfer": 0,
+          "encoded": 16332,
+          "decoded": 16332
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/select.js",
+          "transfer": 0,
+          "encoded": 18147,
+          "decoded": 18147
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/toggle.js",
+          "transfer": 0,
+          "encoded": 19016,
+          "decoded": 19016
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/tooltip.js",
+          "transfer": 0,
+          "encoded": 23080,
+          "decoded": 23080
+        },
+        {
+          "name": "/motion-prompt/components/previews/affectui--tips-panel.html",
+          "transfer": 300,
+          "encoded": 622,
+          "decoded": 622
+        },
+        {
+          "name": "/motion-prompt/lucian/previews/224.html",
+          "transfer": 300,
+          "encoded": 8813,
+          "decoded": 8813
+        },
+        {
+          "name": "/motion-prompt/lucian/previews/280.html",
+          "transfer": 300,
+          "encoded": 9865,
+          "decoded": 9865
+        },
+        {
+          "name": "/motion-prompt/lucian/previews/235.html",
+          "transfer": 300,
+          "encoded": 8853,
+          "decoded": 8853
+        },
+        {
+          "name": "/motion-prompt/components/previews/animata--music-stack-interaction.html",
+          "transfer": 300,
+          "encoded": 618,
+          "decoded": 618
+        },
+        {
+          "name": "/motion-prompt/components/previews/smoothui--rolling-text.html",
+          "transfer": 300,
+          "encoded": 600,
+          "decoded": 600
+        },
+        {
+          "name": "/motion-prompt/components/previews/magicui--file-tree.html",
+          "transfer": 300,
+          "encoded": 580,
+          "decoded": 580
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/a11y.js",
+          "transfer": 0,
+          "encoded": 122184,
+          "decoded": 122184
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/perf.js",
+          "transfer": 0,
+          "encoded": 23587,
+          "decoded": 23587
+        },
+        {
+          "name": "/node_modules/.vite/deps/astro___aria-query.js",
+          "transfer": 0,
+          "encoded": 205280,
+          "decoded": 205280
+        },
+        {
+          "name": "/node_modules/.vite/deps/astro___axobject-query.js",
+          "transfer": 0,
+          "encoded": 112534,
+          "decoded": 112534
+        },
+        {
+          "name": "/node_modules/.vite/deps/chunk-DZZM6G22.js",
+          "transfer": 0,
+          "encoded": 6180,
+          "decoded": 6180
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 300,
+          "encoded": 3878,
+          "decoded": 3878
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 300,
+          "encoded": 3878,
+          "decoded": 3878
+        }
+      ]
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1365,
+        "height": 900
+      },
+      "sample": 2,
+      "cache": "cold",
+      "wireBytes": 10727917,
+      "gallery": 3283.5,
+      "preview": 3588.800000011921,
+      "longTasks": [
+        {
+          "start": 3174.600000023842,
+          "duration": 223
+        },
+        {
+          "start": 3402.300000011921,
+          "duration": 98
+        },
+        {
+          "start": 3633.300000011921,
+          "duration": 76
+        },
+        {
+          "start": 3769.5,
+          "duration": 73
+        },
+        {
+          "start": 3853.800000011921,
+          "duration": 51
+        },
+        {
+          "start": 7165.5,
+          "duration": 141
+        }
+      ],
+      "errors": [],
+      "initialCards": 597,
+      "cards": 597,
+      "frames": 7,
+      "elements": 3826,
+      "navigation": {
+        "name": "http://127.0.0.1:4328/motion-prompt",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 6980.400000035763,
+        "navigationId": 1319,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 17.100000023841858,
+        "domainLookupStart": 17.100000023841858,
+        "domainLookupEnd": 17.100000023841858,
+        "connectStart": 17.100000023841858,
+        "secureConnectionStart": 0,
+        "connectEnd": 17.100000023841858,
+        "requestStart": 17.69999998807907,
+        "responseStart": 34.60000002384186,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 34.60000002384186,
+        "responseEnd": 694.4000000357628,
+        "transferSize": 398070,
+        "encodedBodySize": 397770,
+        "decodedBodySize": 397770,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 120.19999998807907,
+        "unloadEventEnd": 120.19999998807907,
+        "domInteractive": 759.8000000119209,
+        "domContentLoadedEventStart": 3287.600000023842,
+        "domContentLoadedEventEnd": 3290,
+        "domComplete": 6980.400000035763,
+        "loadEventStart": 6980.400000035763,
+        "loadEventEnd": 6980.400000035763,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "low"
+        }
+      },
+      "resources": [
+        {
+          "name": "/src/styles/fonts/fonts-sc.css",
+          "transfer": 5110,
+          "encoded": 4810,
+          "decoded": 4810
+        },
+        {
+          "name": "/src/styles/ds-core.css",
+          "transfer": 234921,
+          "encoded": 234621,
+          "decoded": 234621
+        },
+        {
+          "name": "/src/styles/ds/skins/product-chrome.css",
+          "transfer": 5206,
+          "encoded": 4906,
+          "decoded": 4906
+        },
+        {
+          "name": "/src/styles/ds/skins/motion-prompt-landing.css",
+          "transfer": 54692,
+          "encoded": 54392,
+          "decoded": 54392
+        },
+        {
+          "name": "/@vite/client",
+          "transfer": 297971,
+          "encoded": 297671,
+          "decoded": 297671
+        },
+        {
+          "name": "/src/styles/ds/skins/motion-prompt-landing.css",
+          "transfer": 786,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/@fs/Users/wukong/Documents/waytoai-pro/node_modules/astro/dist/runtime/client/dev-toolbar/entrypoint.js",
+          "transfer": 52765,
+          "encoded": 52465,
+          "decoded": 52465
+        },
+        {
+          "name": "/src/styles/ds/skins/blockhoops-landing.css",
+          "transfer": 763,
+          "encoded": 463,
+          "decoded": 463
+        },
+        {
+          "name": "/src/styles/ds/skins/spider-turret-landing.css",
+          "transfer": 786,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/fonts/fonts-sc.css",
+          "transfer": 706,
+          "encoded": 406,
+          "decoded": 406
+        },
+        {
+          "name": "/src/styles/fonts/fonts-tc.css",
+          "transfer": 706,
+          "encoded": 406,
+          "decoded": 406
+        },
+        {
+          "name": "/src/styles/ds-core.css",
+          "transfer": 675,
+          "encoded": 375,
+          "decoded": 375
+        },
+        {
+          "name": "/src/styles/ds/skins/home.css",
+          "transfer": 697,
+          "encoded": 397,
+          "decoded": 397
+        },
+        {
+          "name": "/src/styles/ds/skins/product-chrome.css",
+          "transfer": 747,
+          "encoded": 447,
+          "decoded": 447
+        },
+        {
+          "name": "/src/styles/ds/skins/chronobee-landing.css",
+          "transfer": 758,
+          "encoded": 458,
+          "decoded": 458
+        },
+        {
+          "name": "/src/styles/ds/skins/qnoto-landing.css",
+          "transfer": 742,
+          "encoded": 442,
+          "decoded": 442
+        },
+        {
+          "name": "/src/styles/ds/skins/vole-landing.css",
+          "transfer": 741,
+          "encoded": 441,
+          "decoded": 441
+        },
+        {
+          "name": "/src/styles/ds/skins/wukong-code-landing.css",
+          "transfer": 780,
+          "encoded": 480,
+          "decoded": 480
+        },
+        {
+          "name": "/src/styles/ds/skins/image-inspirer-landing.css",
+          "transfer": 791,
+          "encoded": 491,
+          "decoded": 491
+        },
+        {
+          "name": "/src/styles/ds/skins/niukx-landing.css",
+          "transfer": 742,
+          "encoded": 442,
+          "decoded": 442
+        },
+        {
+          "name": "/src/styles/ds/skins/pangu-distill-landing.css",
+          "transfer": 786,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/ds/skins/wukong-git-graph-landing.css",
+          "transfer": 809,
+          "encoded": 509,
+          "decoded": 509
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 4178,
+          "encoded": 3878,
+          "decoded": 3878
+        },
+        {
+          "name": "/@id/__x00__astro:toolbar:internal",
+          "transfer": 9255,
+          "encoded": 8955,
+          "decoded": 8955
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/helpers.js",
+          "transfer": 14567,
+          "encoded": 14267,
+          "decoded": 14267
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/settings.js",
+          "transfer": 8236,
+          "encoded": 7936,
+          "decoded": 7936
+        },
+        {
+          "name": "/motion-prompt/assets/runtime.js",
+          "transfer": 1170,
+          "encoded": 870,
+          "decoded": 870
+        },
+        {
+          "name": "/motion-prompt/assets/canvas-i18n.js",
+          "transfer": 19758,
+          "encoded": 19458,
+          "decoded": 19458
+        },
+        {
+          "name": "/motion-prompt/assets/character.js",
+          "transfer": 7590,
+          "encoded": 7290,
+          "decoded": 7290
+        },
+        {
+          "name": "/motion-prompt/assets/scene.js",
+          "transfer": 6351,
+          "encoded": 6051,
+          "decoded": 6051
+        },
+        {
+          "name": "/motion-prompt/assets/catalog.js",
+          "transfer": 583296,
+          "encoded": 582996,
+          "decoded": 582996
+        },
+        {
+          "name": "/motion-prompt/assets/lucian-catalog.js",
+          "transfer": 593809,
+          "encoded": 593509,
+          "decoded": 593509
+        },
+        {
+          "name": "/motion-prompt/assets/adapter.js",
+          "transfer": 10158,
+          "encoded": 9858,
+          "decoded": 9858
+        },
+        {
+          "name": "/motion-prompt/assets/chronology.js",
+          "transfer": 62499,
+          "encoded": 62199,
+          "decoded": 62199
+        },
+        {
+          "name": "/motion-prompt/assets/components-catalog.js",
+          "transfer": 874067,
+          "encoded": 873767,
+          "decoded": 873767
+        },
+        {
+          "name": "/motion-prompt/assets/sorting.js",
+          "transfer": 2061,
+          "encoded": 1761,
+          "decoded": 1761
+        },
+        {
+          "name": "/motion-prompt/assets/popularity.js",
+          "transfer": 6279,
+          "encoded": 5979,
+          "decoded": 5979
+        },
+        {
+          "name": "/motion-prompt/assets/sort-menu.js",
+          "transfer": 6284,
+          "encoded": 5984,
+          "decoded": 5984
+        },
+        {
+          "name": "/motion-prompt/assets/taxonomy.js",
+          "transfer": 3539,
+          "encoded": 3239,
+          "decoded": 3239
+        },
+        {
+          "name": "/motion-prompt/assets/taxonomy-data.js",
+          "transfer": 90476,
+          "encoded": 90176,
+          "decoded": 90176
+        },
+        {
+          "name": "/motion-prompt/assets/lucian.js",
+          "transfer": 3014,
+          "encoded": 2714,
+          "decoded": 2714
+        },
+        {
+          "name": "/motion-prompt/assets/playback.js",
+          "transfer": 1229,
+          "encoded": 929,
+          "decoded": 929
+        },
+        {
+          "name": "/motion-prompt/assets/site.js",
+          "transfer": 37006,
+          "encoded": 36706,
+          "decoded": 36706
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+          "transfer": 23964,
+          "encoded": 23664,
+          "decoded": 23664
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2",
+          "transfer": 24656,
+          "encoded": 24356,
+          "decoded": 24356
+        },
+        {
+          "name": "/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2",
+          "transfer": 22132,
+          "encoded": 21832,
+          "decoded": 21832
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2",
+          "transfer": 24752,
+          "encoded": 24452,
+          "decoded": 24452
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/window.js",
+          "transfer": 19584,
+          "encoded": 19284,
+          "decoded": 19284
+        },
+        {
+          "name": "/node_modules/vite/dist/client/env.mjs",
+          "transfer": 4840,
+          "encoded": 4540,
+          "decoded": 4540
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-400.woff2",
+          "transfer": 262044,
+          "encoded": 261744,
+          "decoded": 261744
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-700.woff2",
+          "transfer": 268852,
+          "encoded": 268552,
+          "decoded": 268552
+        },
+        {
+          "name": "/motion-prompt/characters/young-man-six-views.webp",
+          "transfer": 1209998,
+          "encoded": 1209698,
+          "decoded": 1209698
+        },
+        {
+          "name": "/motion-prompt/scenes/anime-sky.webp",
+          "transfer": 124608,
+          "encoded": 124308,
+          "decoded": 124308
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2",
+          "transfer": 24572,
+          "encoded": 24272,
+          "decoded": 24272
+        },
+        {
+          "name": "/motion-prompt/packs/camera/pack.js",
+          "transfer": 35271,
+          "encoded": 34971,
+          "decoded": 34971
+        },
+        {
+          "name": "/motion-prompt/packs/motion/pack.js",
+          "transfer": 50123,
+          "encoded": 49823,
+          "decoded": 49823
+        },
+        {
+          "name": "/motion-prompt/packs/ui/pack.js",
+          "transfer": 39751,
+          "encoded": 39451,
+          "decoded": 39451
+        },
+        {
+          "name": "/motion-prompt/packs/lp/pack.js",
+          "transfer": 44098,
+          "encoded": 43798,
+          "decoded": 43798
+        },
+        {
+          "name": "/motion-prompt/packs/photo/pack.js",
+          "transfer": 40343,
+          "encoded": 40043,
+          "decoded": 40043
+        },
+        {
+          "name": "/motion-prompt/packs/motion2/pack.js",
+          "transfer": 54933,
+          "encoded": 54633,
+          "decoded": 54633
+        },
+        {
+          "name": "/motion-prompt/packs/lp2/pack.js",
+          "transfer": 62173,
+          "encoded": 61873,
+          "decoded": 61873
+        },
+        {
+          "name": "/motion-prompt/packs/camera2/pack.js",
+          "transfer": 41774,
+          "encoded": 41474,
+          "decoded": 41474
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/astro.js",
+          "transfer": 109329,
+          "encoded": 109029,
+          "decoded": 109029
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/index.js",
+          "transfer": 37994,
+          "encoded": 37694,
+          "decoded": 37694
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/xray.js",
+          "transfer": 31290,
+          "encoded": 30990,
+          "decoded": 30990
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/settings.js",
+          "transfer": 35303,
+          "encoded": 35003,
+          "decoded": 35003
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/toolbar.js",
+          "transfer": 86626,
+          "encoded": 86326,
+          "decoded": 86326
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/index.js",
+          "transfer": 6837,
+          "encoded": 6537,
+          "decoded": 6537
+        },
+        {
+          "name": "/motion-prompt/fonts/detail-sc-700.woff2",
+          "transfer": 79344,
+          "encoded": 79044,
+          "decoded": 79044
+        },
+        {
+          "name": "/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2",
+          "transfer": 21468,
+          "encoded": 21168,
+          "decoded": 21168
+        },
+        {
+          "name": "/motion-prompt/fonts/detail-sc-400.woff2",
+          "transfer": 77644,
+          "encoded": 77344,
+          "decoded": 77344
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-500.woff2",
+          "transfer": 265740,
+          "encoded": 265440,
+          "decoded": 265440
+        },
+        {
+          "name": "/motion-prompt/components/previews/affectui--tips-panel.html",
+          "transfer": 922,
+          "encoded": 622,
+          "decoded": 622
+        },
+        {
+          "name": "/motion-prompt/lucian/previews/224.html",
+          "transfer": 9113,
+          "encoded": 8813,
+          "decoded": 8813
+        },
+        {
+          "name": "/motion-prompt/lucian/previews/280.html",
+          "transfer": 10165,
+          "encoded": 9865,
+          "decoded": 9865
+        },
+        {
+          "name": "/motion-prompt/lucian/previews/235.html",
+          "transfer": 9153,
+          "encoded": 8853,
+          "decoded": 8853
+        },
+        {
+          "name": "/motion-prompt/components/previews/animata--music-stack-interaction.html",
+          "transfer": 918,
+          "encoded": 618,
+          "decoded": 618
+        },
+        {
+          "name": "/motion-prompt/components/previews/smoothui--rolling-text.html",
+          "transfer": 900,
+          "encoded": 600,
+          "decoded": 600
+        },
+        {
+          "name": "/motion-prompt/components/previews/magicui--file-tree.html",
+          "transfer": 880,
+          "encoded": 580,
+          "decoded": 580
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/icons.js",
+          "transfer": 5950,
+          "encoded": 5650,
+          "decoded": 5650
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/icons.js",
+          "transfer": 277885,
+          "encoded": 277585,
+          "decoded": 277585
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/window.js",
+          "transfer": 7895,
+          "encoded": 7595,
+          "decoded": 7595
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/highlight.js",
+          "transfer": 12050,
+          "encoded": 11750,
+          "decoded": 11750
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/annotations.js",
+          "transfer": 4162,
+          "encoded": 3862,
+          "decoded": 3862
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/index.js",
+          "transfer": 7335,
+          "encoded": 7035,
+          "decoded": 7035
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-item.js",
+          "transfer": 17040,
+          "encoded": 16740,
+          "decoded": 16740
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-window.js",
+          "transfer": 52321,
+          "encoded": 52021,
+          "decoded": 52021
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-ui.js",
+          "transfer": 28318,
+          "encoded": 28018,
+          "decoded": 28018
+        },
+        {
+          "name": "/node_modules/html-escaper/esm/index.js",
+          "transfer": 13196,
+          "encoded": 12896,
+          "decoded": 12896
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/badge.js",
+          "transfer": 16780,
+          "encoded": 16480,
+          "decoded": 16480
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/button.js",
+          "transfer": 25495,
+          "encoded": 25195,
+          "decoded": 25195
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/card.js",
+          "transfer": 20139,
+          "encoded": 19839,
+          "decoded": 19839
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/highlight.js",
+          "transfer": 21960,
+          "encoded": 21660,
+          "decoded": 21660
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/icon.js",
+          "transfer": 5967,
+          "encoded": 5667,
+          "decoded": 5667
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/radio-checkbox.js",
+          "transfer": 16632,
+          "encoded": 16332,
+          "decoded": 16332
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/select.js",
+          "transfer": 18447,
+          "encoded": 18147,
+          "decoded": 18147
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/toggle.js",
+          "transfer": 19316,
+          "encoded": 19016,
+          "decoded": 19016
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/tooltip.js",
+          "transfer": 23380,
+          "encoded": 23080,
+          "decoded": 23080
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/a11y.js",
+          "transfer": 122484,
+          "encoded": 122184,
+          "decoded": 122184
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/perf.js",
+          "transfer": 23887,
+          "encoded": 23587,
+          "decoded": 23587
+        },
+        {
+          "name": "/node_modules/.vite/deps/astro___aria-query.js",
+          "transfer": 205580,
+          "encoded": 205280,
+          "decoded": 205280
+        },
+        {
+          "name": "/node_modules/.vite/deps/astro___axobject-query.js",
+          "transfer": 112834,
+          "encoded": 112534,
+          "decoded": 112534
+        },
+        {
+          "name": "/node_modules/.vite/deps/chunk-DZZM6G22.js",
+          "transfer": 6480,
+          "encoded": 6180,
+          "decoded": 6180
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 300,
+          "encoded": 3878,
+          "decoded": 3878
+        }
+      ]
+    },
+    {
+      "device": "desktop",
+      "viewport": {
+        "width": 1365,
+        "height": 900
+      },
+      "sample": 2,
+      "cache": "warm",
+      "wireBytes": 412087,
+      "gallery": 809.1999999880791,
+      "preview": 1247.699999988079,
+      "longTasks": [
+        {
+          "start": 706.1999999880791,
+          "duration": 221
+        },
+        {
+          "start": 931.0999999642372,
+          "duration": 113
+        },
+        {
+          "start": 1081.5999999642372,
+          "duration": 77
+        },
+        {
+          "start": 1789.3999999761581,
+          "duration": 148
+        },
+        {
+          "start": 2462.099999964237,
+          "duration": 105
+        }
+      ],
+      "errors": [],
+      "initialCards": 597,
+      "cards": 597,
+      "frames": 7,
+      "elements": 3826,
+      "navigation": {
+        "name": "http://127.0.0.1:4328/motion-prompt",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 2177.7999999523163,
+        "navigationId": 7804,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 21.799999952316284,
+        "domainLookupStart": 21.799999952316284,
+        "domainLookupEnd": 21.799999952316284,
+        "connectStart": 21.799999952316284,
+        "secureConnectionStart": 0,
+        "connectEnd": 21.799999952316284,
+        "requestStart": 22.19999998807907,
+        "responseStart": 34.59999996423721,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 34.59999996423721,
+        "responseEnd": 349.5,
+        "transferSize": 398070,
+        "encodedBodySize": 397770,
+        "decodedBodySize": 397770,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 119.19999998807907,
+        "unloadEventEnd": 119.19999998807907,
+        "domInteractive": 363.7999999523163,
+        "domContentLoadedEventStart": 815.3999999761581,
+        "domContentLoadedEventEnd": 819.5,
+        "domComplete": 2177.2999999523163,
+        "loadEventStart": 2177.7999999523163,
+        "loadEventEnd": 2177.7999999523163,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "resources": [
+        {
+          "name": "/src/styles/fonts/fonts-sc.css",
+          "transfer": 300,
+          "encoded": 4810,
+          "decoded": 4810
+        },
+        {
+          "name": "/src/styles/ds-core.css",
+          "transfer": 300,
+          "encoded": 234621,
+          "decoded": 234621
+        },
+        {
+          "name": "/src/styles/ds/skins/product-chrome.css",
+          "transfer": 300,
+          "encoded": 4906,
+          "decoded": 4906
+        },
+        {
+          "name": "/src/styles/ds/skins/motion-prompt-landing.css",
+          "transfer": 300,
+          "encoded": 54392,
+          "decoded": 54392
+        },
+        {
+          "name": "/@vite/client",
+          "transfer": 300,
+          "encoded": 297671,
+          "decoded": 297671
+        },
+        {
+          "name": "/@fs/Users/wukong/Documents/waytoai-pro/node_modules/astro/dist/runtime/client/dev-toolbar/entrypoint.js",
+          "transfer": 0,
+          "encoded": 52465,
+          "decoded": 52465
+        },
+        {
+          "name": "/src/styles/ds/skins/motion-prompt-landing.css",
+          "transfer": 300,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/ds/skins/blockhoops-landing.css",
+          "transfer": 300,
+          "encoded": 463,
+          "decoded": 463
+        },
+        {
+          "name": "/src/styles/ds/skins/spider-turret-landing.css",
+          "transfer": 300,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/fonts/fonts-sc.css",
+          "transfer": 300,
+          "encoded": 406,
+          "decoded": 406
+        },
+        {
+          "name": "/src/styles/fonts/fonts-tc.css",
+          "transfer": 300,
+          "encoded": 406,
+          "decoded": 406
+        },
+        {
+          "name": "/src/styles/ds-core.css",
+          "transfer": 300,
+          "encoded": 375,
+          "decoded": 375
+        },
+        {
+          "name": "/src/styles/ds/skins/home.css",
+          "transfer": 300,
+          "encoded": 397,
+          "decoded": 397
+        },
+        {
+          "name": "/src/styles/ds/skins/product-chrome.css",
+          "transfer": 300,
+          "encoded": 447,
+          "decoded": 447
+        },
+        {
+          "name": "/src/styles/ds/skins/chronobee-landing.css",
+          "transfer": 300,
+          "encoded": 458,
+          "decoded": 458
+        },
+        {
+          "name": "/src/styles/ds/skins/qnoto-landing.css",
+          "transfer": 300,
+          "encoded": 442,
+          "decoded": 442
+        },
+        {
+          "name": "/src/styles/ds/skins/vole-landing.css",
+          "transfer": 300,
+          "encoded": 441,
+          "decoded": 441
+        },
+        {
+          "name": "/src/styles/ds/skins/wukong-code-landing.css",
+          "transfer": 300,
+          "encoded": 480,
+          "decoded": 480
+        },
+        {
+          "name": "/src/styles/ds/skins/image-inspirer-landing.css",
+          "transfer": 300,
+          "encoded": 491,
+          "decoded": 491
+        },
+        {
+          "name": "/src/styles/ds/skins/niukx-landing.css",
+          "transfer": 300,
+          "encoded": 442,
+          "decoded": 442
+        },
+        {
+          "name": "/src/styles/ds/skins/pangu-distill-landing.css",
+          "transfer": 300,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/ds/skins/wukong-git-graph-landing.css",
+          "transfer": 300,
+          "encoded": 509,
+          "decoded": 509
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 300,
+          "encoded": 3878,
+          "decoded": 3878
+        },
+        {
+          "name": "/@id/__x00__astro:toolbar:internal",
+          "transfer": 300,
+          "encoded": 8955,
+          "decoded": 8955
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/helpers.js",
+          "transfer": 0,
+          "encoded": 14267,
+          "decoded": 14267
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/settings.js",
+          "transfer": 0,
+          "encoded": 7936,
+          "decoded": 7936
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/window.js",
+          "transfer": 0,
+          "encoded": 19284,
+          "decoded": 19284
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/vite/dist/client/env.mjs",
+          "transfer": 300,
+          "encoded": 4540,
+          "decoded": 4540
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-400.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-700.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/canvas-i18n.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/runtime.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/character.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/scene.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/catalog.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/lucian-catalog.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/components-catalog.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/adapter.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/chronology.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/sorting.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/popularity.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/sort-menu.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/taxonomy-data.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/taxonomy.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/lucian.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/playback.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/site.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/characters/young-man-six-views.webp",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/scenes/anime-sky.webp",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/packs/motion/pack.js",
+          "transfer": 300,
+          "encoded": 49823,
+          "decoded": 49823
+        },
+        {
+          "name": "/motion-prompt/packs/camera/pack.js",
+          "transfer": 300,
+          "encoded": 34971,
+          "decoded": 34971
+        },
+        {
+          "name": "/motion-prompt/packs/ui/pack.js",
+          "transfer": 300,
+          "encoded": 39451,
+          "decoded": 39451
+        },
+        {
+          "name": "/motion-prompt/packs/lp/pack.js",
+          "transfer": 300,
+          "encoded": 43798,
+          "decoded": 43798
+        },
+        {
+          "name": "/motion-prompt/packs/photo/pack.js",
+          "transfer": 300,
+          "encoded": 40043,
+          "decoded": 40043
+        },
+        {
+          "name": "/motion-prompt/packs/motion2/pack.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/packs/lp2/pack.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/packs/camera2/pack.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/astro.js",
+          "transfer": 0,
+          "encoded": 109029,
+          "decoded": 109029
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/index.js",
+          "transfer": 0,
+          "encoded": 37694,
+          "decoded": 37694
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/xray.js",
+          "transfer": 0,
+          "encoded": 30990,
+          "decoded": 30990
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/settings.js",
+          "transfer": 0,
+          "encoded": 35003,
+          "decoded": 35003
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/toolbar.js",
+          "transfer": 0,
+          "encoded": 86326,
+          "decoded": 86326
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/index.js",
+          "transfer": 0,
+          "encoded": 6537,
+          "decoded": 6537
+        },
+        {
+          "name": "/motion-prompt/fonts/detail-sc-700.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/fonts/detail-sc-400.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-500.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/icons.js",
+          "transfer": 0,
+          "encoded": 277585,
+          "decoded": 277585
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/icons.js",
+          "transfer": 0,
+          "encoded": 5650,
+          "decoded": 5650
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/window.js",
+          "transfer": 0,
+          "encoded": 7595,
+          "decoded": 7595
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/highlight.js",
+          "transfer": 0,
+          "encoded": 11750,
+          "decoded": 11750
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/annotations.js",
+          "transfer": 0,
+          "encoded": 3862,
+          "decoded": 3862
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/index.js",
+          "transfer": 0,
+          "encoded": 7035,
+          "decoded": 7035
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-item.js",
+          "transfer": 0,
+          "encoded": 16740,
+          "decoded": 16740
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-window.js",
+          "transfer": 0,
+          "encoded": 52021,
+          "decoded": 52021
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-ui.js",
+          "transfer": 0,
+          "encoded": 28018,
+          "decoded": 28018
+        },
+        {
+          "name": "/node_modules/html-escaper/esm/index.js",
+          "transfer": 0,
+          "encoded": 12896,
+          "decoded": 12896
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/badge.js",
+          "transfer": 0,
+          "encoded": 16480,
+          "decoded": 16480
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/button.js",
+          "transfer": 0,
+          "encoded": 25195,
+          "decoded": 25195
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/card.js",
+          "transfer": 0,
+          "encoded": 19839,
+          "decoded": 19839
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/highlight.js",
+          "transfer": 0,
+          "encoded": 21660,
+          "decoded": 21660
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/icon.js",
+          "transfer": 0,
+          "encoded": 5667,
+          "decoded": 5667
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/radio-checkbox.js",
+          "transfer": 0,
+          "encoded": 16332,
+          "decoded": 16332
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/select.js",
+          "transfer": 0,
+          "encoded": 18147,
+          "decoded": 18147
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/toggle.js",
+          "transfer": 0,
+          "encoded": 19016,
+          "decoded": 19016
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/tooltip.js",
+          "transfer": 0,
+          "encoded": 23080,
+          "decoded": 23080
+        },
+        {
+          "name": "/motion-prompt/components/previews/affectui--tips-panel.html",
+          "transfer": 300,
+          "encoded": 622,
+          "decoded": 622
+        },
+        {
+          "name": "/motion-prompt/lucian/previews/224.html",
+          "transfer": 300,
+          "encoded": 8813,
+          "decoded": 8813
+        },
+        {
+          "name": "/motion-prompt/lucian/previews/280.html",
+          "transfer": 300,
+          "encoded": 9865,
+          "decoded": 9865
+        },
+        {
+          "name": "/motion-prompt/lucian/previews/235.html",
+          "transfer": 300,
+          "encoded": 8853,
+          "decoded": 8853
+        },
+        {
+          "name": "/motion-prompt/components/previews/animata--music-stack-interaction.html",
+          "transfer": 300,
+          "encoded": 618,
+          "decoded": 618
+        },
+        {
+          "name": "/motion-prompt/components/previews/smoothui--rolling-text.html",
+          "transfer": 300,
+          "encoded": 600,
+          "decoded": 600
+        },
+        {
+          "name": "/motion-prompt/components/previews/magicui--file-tree.html",
+          "transfer": 300,
+          "encoded": 580,
+          "decoded": 580
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/a11y.js",
+          "transfer": 0,
+          "encoded": 122184,
+          "decoded": 122184
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/perf.js",
+          "transfer": 0,
+          "encoded": 23587,
+          "decoded": 23587
+        },
+        {
+          "name": "/node_modules/.vite/deps/astro___aria-query.js",
+          "transfer": 0,
+          "encoded": 205280,
+          "decoded": 205280
+        },
+        {
+          "name": "/node_modules/.vite/deps/astro___axobject-query.js",
+          "transfer": 0,
+          "encoded": 112534,
+          "decoded": 112534
+        },
+        {
+          "name": "/node_modules/.vite/deps/chunk-DZZM6G22.js",
+          "transfer": 0,
+          "encoded": 6180,
+          "decoded": 6180
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 300,
+          "encoded": 3878,
+          "decoded": 3878
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 300,
+          "encoded": 3878,
+          "decoded": 3878
+        }
+      ]
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sample": 1,
+      "cache": "cold",
+      "wireBytes": 8504889,
+      "gallery": 3403,
+      "preview": 3758,
+      "longTasks": [
+        {
+          "start": 3239,
+          "duration": 321
+        },
+        {
+          "start": 3564.899999976158,
+          "duration": 111
+        },
+        {
+          "start": 3749.899999976158,
+          "duration": 82
+        },
+        {
+          "start": 3893.899999976158,
+          "duration": 70
+        },
+        {
+          "start": 5319.399999976158,
+          "duration": 101
+        },
+        {
+          "start": 5705.599999964237,
+          "duration": 177
+        }
+      ],
+      "errors": [],
+      "initialCards": 597,
+      "cards": 597,
+      "frames": 1,
+      "elements": 3825,
+      "navigation": {
+        "name": "http://127.0.0.1:4328/motion-prompt",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 5491.699999988079,
+        "navigationId": 1029,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0,
+        "domainLookupStart": 0.3999999761581421,
+        "domainLookupEnd": 0.5,
+        "connectStart": 0.5,
+        "secureConnectionStart": 0,
+        "connectEnd": 0.699999988079071,
+        "requestStart": 0.699999988079071,
+        "responseStart": 9.800000011920929,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 9.800000011920929,
+        "responseEnd": 736.6999999880791,
+        "transferSize": 398070,
+        "encodedBodySize": 397770,
+        "decodedBodySize": 397770,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 820.0999999642372,
+        "domContentLoadedEventStart": 3408,
+        "domContentLoadedEventEnd": 3413.199999988079,
+        "domComplete": 5491.699999988079,
+        "loadEventStart": 5491.699999988079,
+        "loadEventEnd": 5491.699999988079,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "resources": [
+        {
+          "name": "/src/styles/fonts/fonts-sc.css",
+          "transfer": 5110,
+          "encoded": 4810,
+          "decoded": 4810
+        },
+        {
+          "name": "/src/styles/ds-core.css",
+          "transfer": 234921,
+          "encoded": 234621,
+          "decoded": 234621
+        },
+        {
+          "name": "/src/styles/ds/skins/product-chrome.css",
+          "transfer": 5206,
+          "encoded": 4906,
+          "decoded": 4906
+        },
+        {
+          "name": "/src/styles/ds/skins/motion-prompt-landing.css",
+          "transfer": 54692,
+          "encoded": 54392,
+          "decoded": 54392
+        },
+        {
+          "name": "/@vite/client",
+          "transfer": 297971,
+          "encoded": 297671,
+          "decoded": 297671
+        },
+        {
+          "name": "/@fs/Users/wukong/Documents/waytoai-pro/node_modules/astro/dist/runtime/client/dev-toolbar/entrypoint.js",
+          "transfer": 52765,
+          "encoded": 52465,
+          "decoded": 52465
+        },
+        {
+          "name": "/src/styles/ds/skins/motion-prompt-landing.css",
+          "transfer": 786,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/ds/skins/blockhoops-landing.css",
+          "transfer": 763,
+          "encoded": 463,
+          "decoded": 463
+        },
+        {
+          "name": "/src/styles/ds/skins/spider-turret-landing.css",
+          "transfer": 786,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/fonts/fonts-sc.css",
+          "transfer": 706,
+          "encoded": 406,
+          "decoded": 406
+        },
+        {
+          "name": "/src/styles/fonts/fonts-tc.css",
+          "transfer": 706,
+          "encoded": 406,
+          "decoded": 406
+        },
+        {
+          "name": "/src/styles/ds-core.css",
+          "transfer": 675,
+          "encoded": 375,
+          "decoded": 375
+        },
+        {
+          "name": "/src/styles/ds/skins/home.css",
+          "transfer": 697,
+          "encoded": 397,
+          "decoded": 397
+        },
+        {
+          "name": "/src/styles/ds/skins/product-chrome.css",
+          "transfer": 747,
+          "encoded": 447,
+          "decoded": 447
+        },
+        {
+          "name": "/src/styles/ds/skins/chronobee-landing.css",
+          "transfer": 758,
+          "encoded": 458,
+          "decoded": 458
+        },
+        {
+          "name": "/src/styles/ds/skins/qnoto-landing.css",
+          "transfer": 742,
+          "encoded": 442,
+          "decoded": 442
+        },
+        {
+          "name": "/src/styles/ds/skins/vole-landing.css",
+          "transfer": 741,
+          "encoded": 441,
+          "decoded": 441
+        },
+        {
+          "name": "/src/styles/ds/skins/wukong-code-landing.css",
+          "transfer": 780,
+          "encoded": 480,
+          "decoded": 480
+        },
+        {
+          "name": "/src/styles/ds/skins/image-inspirer-landing.css",
+          "transfer": 791,
+          "encoded": 491,
+          "decoded": 491
+        },
+        {
+          "name": "/src/styles/ds/skins/niukx-landing.css",
+          "transfer": 742,
+          "encoded": 442,
+          "decoded": 442
+        },
+        {
+          "name": "/src/styles/ds/skins/pangu-distill-landing.css",
+          "transfer": 786,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/ds/skins/wukong-git-graph-landing.css",
+          "transfer": 809,
+          "encoded": 509,
+          "decoded": 509
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 4178,
+          "encoded": 3878,
+          "decoded": 3878
+        },
+        {
+          "name": "/@id/__x00__astro:toolbar:internal",
+          "transfer": 9255,
+          "encoded": 8955,
+          "decoded": 8955
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/helpers.js",
+          "transfer": 14567,
+          "encoded": 14267,
+          "decoded": 14267
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/settings.js",
+          "transfer": 8236,
+          "encoded": 7936,
+          "decoded": 7936
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+          "transfer": 23964,
+          "encoded": 23664,
+          "decoded": 23664
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2",
+          "transfer": 24656,
+          "encoded": 24356,
+          "decoded": 24356
+        },
+        {
+          "name": "/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2",
+          "transfer": 22132,
+          "encoded": 21832,
+          "decoded": 21832
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2",
+          "transfer": 24752,
+          "encoded": 24452,
+          "decoded": 24452
+        },
+        {
+          "name": "/motion-prompt/assets/canvas-i18n.js",
+          "transfer": 19758,
+          "encoded": 19458,
+          "decoded": 19458
+        },
+        {
+          "name": "/motion-prompt/assets/runtime.js",
+          "transfer": 1170,
+          "encoded": 870,
+          "decoded": 870
+        },
+        {
+          "name": "/motion-prompt/assets/scene.js",
+          "transfer": 6351,
+          "encoded": 6051,
+          "decoded": 6051
+        },
+        {
+          "name": "/motion-prompt/assets/character.js",
+          "transfer": 7590,
+          "encoded": 7290,
+          "decoded": 7290
+        },
+        {
+          "name": "/motion-prompt/assets/catalog.js",
+          "transfer": 583296,
+          "encoded": 582996,
+          "decoded": 582996
+        },
+        {
+          "name": "/motion-prompt/assets/lucian-catalog.js",
+          "transfer": 593809,
+          "encoded": 593509,
+          "decoded": 593509
+        },
+        {
+          "name": "/motion-prompt/assets/adapter.js",
+          "transfer": 10158,
+          "encoded": 9858,
+          "decoded": 9858
+        },
+        {
+          "name": "/motion-prompt/assets/components-catalog.js",
+          "transfer": 874067,
+          "encoded": 873767,
+          "decoded": 873767
+        },
+        {
+          "name": "/motion-prompt/assets/chronology.js",
+          "transfer": 62499,
+          "encoded": 62199,
+          "decoded": 62199
+        },
+        {
+          "name": "/motion-prompt/assets/sorting.js",
+          "transfer": 2061,
+          "encoded": 1761,
+          "decoded": 1761
+        },
+        {
+          "name": "/motion-prompt/assets/popularity.js",
+          "transfer": 6279,
+          "encoded": 5979,
+          "decoded": 5979
+        },
+        {
+          "name": "/motion-prompt/assets/sort-menu.js",
+          "transfer": 6284,
+          "encoded": 5984,
+          "decoded": 5984
+        },
+        {
+          "name": "/motion-prompt/assets/taxonomy.js",
+          "transfer": 3539,
+          "encoded": 3239,
+          "decoded": 3239
+        },
+        {
+          "name": "/motion-prompt/assets/taxonomy-data.js",
+          "transfer": 90476,
+          "encoded": 90176,
+          "decoded": 90176
+        },
+        {
+          "name": "/motion-prompt/assets/lucian.js",
+          "transfer": 3014,
+          "encoded": 2714,
+          "decoded": 2714
+        },
+        {
+          "name": "/motion-prompt/assets/playback.js",
+          "transfer": 1229,
+          "encoded": 929,
+          "decoded": 929
+        },
+        {
+          "name": "/motion-prompt/assets/site.js",
+          "transfer": 37006,
+          "encoded": 36706,
+          "decoded": 36706
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/window.js",
+          "transfer": 19584,
+          "encoded": 19284,
+          "decoded": 19284
+        },
+        {
+          "name": "/node_modules/vite/dist/client/env.mjs",
+          "transfer": 4840,
+          "encoded": 4540,
+          "decoded": 4540
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-700.woff2",
+          "transfer": 268852,
+          "encoded": 268552,
+          "decoded": 268552
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-400.woff2",
+          "transfer": 262044,
+          "encoded": 261744,
+          "decoded": 261744
+        },
+        {
+          "name": "/motion-prompt/characters/young-man-six-views.webp",
+          "transfer": 1209998,
+          "encoded": 1209698,
+          "decoded": 1209698
+        },
+        {
+          "name": "/motion-prompt/scenes/anime-sky.webp",
+          "transfer": 124608,
+          "encoded": 124308,
+          "decoded": 124308
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2",
+          "transfer": 24572,
+          "encoded": 24272,
+          "decoded": 24272
+        },
+        {
+          "name": "/motion-prompt/packs/motion/pack.js",
+          "transfer": 50123,
+          "encoded": 49823,
+          "decoded": 49823
+        },
+        {
+          "name": "/motion-prompt/packs/camera/pack.js",
+          "transfer": 35271,
+          "encoded": 34971,
+          "decoded": 34971
+        },
+        {
+          "name": "/motion-prompt/packs/ui/pack.js",
+          "transfer": 39751,
+          "encoded": 39451,
+          "decoded": 39451
+        },
+        {
+          "name": "/motion-prompt/packs/lp/pack.js",
+          "transfer": 44098,
+          "encoded": 43798,
+          "decoded": 43798
+        },
+        {
+          "name": "/motion-prompt/packs/photo/pack.js",
+          "transfer": 40343,
+          "encoded": 40043,
+          "decoded": 40043
+        },
+        {
+          "name": "/motion-prompt/packs/motion2/pack.js",
+          "transfer": 54933,
+          "encoded": 54633,
+          "decoded": 54633
+        },
+        {
+          "name": "/motion-prompt/packs/lp2/pack.js",
+          "transfer": 62173,
+          "encoded": 61873,
+          "decoded": 61873
+        },
+        {
+          "name": "/motion-prompt/packs/camera2/pack.js",
+          "transfer": 41774,
+          "encoded": 41474,
+          "decoded": 41474
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/astro.js",
+          "transfer": 109329,
+          "encoded": 109029,
+          "decoded": 109029
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/index.js",
+          "transfer": 37994,
+          "encoded": 37694,
+          "decoded": 37694
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/xray.js",
+          "transfer": 31290,
+          "encoded": 30990,
+          "decoded": 30990
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/settings.js",
+          "transfer": 35303,
+          "encoded": 35003,
+          "decoded": 35003
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/toolbar.js",
+          "transfer": 86626,
+          "encoded": 86326,
+          "decoded": 86326
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/index.js",
+          "transfer": 6837,
+          "encoded": 6537,
+          "decoded": 6537
+        },
+        {
+          "name": "/motion-prompt/fonts/detail-sc-700.woff2",
+          "transfer": 79344,
+          "encoded": 79044,
+          "decoded": 79044
+        },
+        {
+          "name": "/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2",
+          "transfer": 21468,
+          "encoded": 21168,
+          "decoded": 21168
+        },
+        {
+          "name": "/motion-prompt/fonts/detail-sc-400.woff2",
+          "transfer": 77644,
+          "encoded": 77344,
+          "decoded": 77344
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-500.woff2",
+          "transfer": 265740,
+          "encoded": 265440,
+          "decoded": 265440
+        },
+        {
+          "name": "/motion-prompt/components/previews/affectui--tips-panel.html",
+          "transfer": 922,
+          "encoded": 622,
+          "decoded": 622
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/highlight.js",
+          "transfer": 12050,
+          "encoded": 11750,
+          "decoded": 11750
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/window.js",
+          "transfer": 7895,
+          "encoded": 7595,
+          "decoded": 7595
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/annotations.js",
+          "transfer": 4162,
+          "encoded": 3862,
+          "decoded": 3862
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/index.js",
+          "transfer": 7335,
+          "encoded": 7035,
+          "decoded": 7035
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-item.js",
+          "transfer": 17040,
+          "encoded": 16740,
+          "decoded": 16740
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-ui.js",
+          "transfer": 28318,
+          "encoded": 28018,
+          "decoded": 28018
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-window.js",
+          "transfer": 52321,
+          "encoded": 52021,
+          "decoded": 52021
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/icons.js",
+          "transfer": 5950,
+          "encoded": 5650,
+          "decoded": 5650
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/icons.js",
+          "transfer": 277885,
+          "encoded": 277585,
+          "decoded": 277585
+        },
+        {
+          "name": "/node_modules/html-escaper/esm/index.js",
+          "transfer": 13196,
+          "encoded": 12896,
+          "decoded": 12896
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/badge.js",
+          "transfer": 16780,
+          "encoded": 16480,
+          "decoded": 16480
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/button.js",
+          "transfer": 25495,
+          "encoded": 25195,
+          "decoded": 25195
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/card.js",
+          "transfer": 20139,
+          "encoded": 19839,
+          "decoded": 19839
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/icon.js",
+          "transfer": 5967,
+          "encoded": 5667,
+          "decoded": 5667
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/highlight.js",
+          "transfer": 21960,
+          "encoded": 21660,
+          "decoded": 21660
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/radio-checkbox.js",
+          "transfer": 16632,
+          "encoded": 16332,
+          "decoded": 16332
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/select.js",
+          "transfer": 18447,
+          "encoded": 18147,
+          "decoded": 18147
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/toggle.js",
+          "transfer": 19316,
+          "encoded": 19016,
+          "decoded": 19016
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/tooltip.js",
+          "transfer": 23380,
+          "encoded": 23080,
+          "decoded": 23080
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/a11y.js",
+          "transfer": 122484,
+          "encoded": 122184,
+          "decoded": 122184
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/perf.js",
+          "transfer": 23887,
+          "encoded": 23587,
+          "decoded": 23587
+        },
+        {
+          "name": "/node_modules/.vite/deps/astro___axobject-query.js",
+          "transfer": 112834,
+          "encoded": 112534,
+          "decoded": 112534
+        },
+        {
+          "name": "/node_modules/.vite/deps/astro___aria-query.js",
+          "transfer": 205580,
+          "encoded": 205280,
+          "decoded": 205280
+        },
+        {
+          "name": "/node_modules/.vite/deps/chunk-DZZM6G22.js",
+          "transfer": 6480,
+          "encoded": 6180,
+          "decoded": 6180
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 300,
+          "encoded": 3878,
+          "decoded": 3878
+        }
+      ]
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sample": 1,
+      "cache": "warm",
+      "wireBytes": 408150,
+      "gallery": 781.5999999642372,
+      "preview": 1106.8999999761581,
+      "longTasks": [
+        {
+          "start": 668.8999999761581,
+          "duration": 215
+        },
+        {
+          "start": 887.3999999761581,
+          "duration": 85
+        },
+        {
+          "start": 1004.1999999880791,
+          "duration": 64
+        },
+        {
+          "start": 1232.0999999642372,
+          "duration": 163
+        }
+      ],
+      "errors": [],
+      "initialCards": 597,
+      "cards": 597,
+      "frames": 1,
+      "elements": 3825,
+      "navigation": {
+        "name": "http://127.0.0.1:4328/motion-prompt",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 1571.5999999642372,
+        "navigationId": 5378,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 3.199999988079071,
+        "domainLookupStart": 3.199999988079071,
+        "domainLookupEnd": 3.199999988079071,
+        "connectStart": 3.199999988079071,
+        "secureConnectionStart": 0,
+        "connectEnd": 3.199999988079071,
+        "requestStart": 3.599999964237213,
+        "responseStart": 16.5,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 16.5,
+        "responseEnd": 332,
+        "transferSize": 398070,
+        "encodedBodySize": 397770,
+        "decodedBodySize": 397770,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 87,
+        "unloadEventEnd": 87,
+        "domInteractive": 345.89999997615814,
+        "domContentLoadedEventStart": 786.2999999523163,
+        "domContentLoadedEventEnd": 789.7999999523163,
+        "domComplete": 1571,
+        "loadEventStart": 1571.5999999642372,
+        "loadEventEnd": 1571.5999999642372,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "resources": [
+        {
+          "name": "/src/styles/fonts/fonts-sc.css",
+          "transfer": 300,
+          "encoded": 4810,
+          "decoded": 4810
+        },
+        {
+          "name": "/src/styles/ds-core.css",
+          "transfer": 300,
+          "encoded": 234621,
+          "decoded": 234621
+        },
+        {
+          "name": "/src/styles/ds/skins/product-chrome.css",
+          "transfer": 300,
+          "encoded": 4906,
+          "decoded": 4906
+        },
+        {
+          "name": "/src/styles/ds/skins/motion-prompt-landing.css",
+          "transfer": 300,
+          "encoded": 54392,
+          "decoded": 54392
+        },
+        {
+          "name": "/@vite/client",
+          "transfer": 300,
+          "encoded": 297671,
+          "decoded": 297671
+        },
+        {
+          "name": "/@fs/Users/wukong/Documents/waytoai-pro/node_modules/astro/dist/runtime/client/dev-toolbar/entrypoint.js",
+          "transfer": 0,
+          "encoded": 52465,
+          "decoded": 52465
+        },
+        {
+          "name": "/src/styles/ds/skins/motion-prompt-landing.css",
+          "transfer": 300,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/ds/skins/blockhoops-landing.css",
+          "transfer": 300,
+          "encoded": 463,
+          "decoded": 463
+        },
+        {
+          "name": "/src/styles/ds/skins/spider-turret-landing.css",
+          "transfer": 300,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/fonts/fonts-sc.css",
+          "transfer": 300,
+          "encoded": 406,
+          "decoded": 406
+        },
+        {
+          "name": "/src/styles/fonts/fonts-tc.css",
+          "transfer": 300,
+          "encoded": 406,
+          "decoded": 406
+        },
+        {
+          "name": "/src/styles/ds-core.css",
+          "transfer": 300,
+          "encoded": 375,
+          "decoded": 375
+        },
+        {
+          "name": "/src/styles/ds/skins/home.css",
+          "transfer": 300,
+          "encoded": 397,
+          "decoded": 397
+        },
+        {
+          "name": "/src/styles/ds/skins/product-chrome.css",
+          "transfer": 300,
+          "encoded": 447,
+          "decoded": 447
+        },
+        {
+          "name": "/src/styles/ds/skins/chronobee-landing.css",
+          "transfer": 300,
+          "encoded": 458,
+          "decoded": 458
+        },
+        {
+          "name": "/src/styles/ds/skins/qnoto-landing.css",
+          "transfer": 300,
+          "encoded": 442,
+          "decoded": 442
+        },
+        {
+          "name": "/src/styles/ds/skins/vole-landing.css",
+          "transfer": 300,
+          "encoded": 441,
+          "decoded": 441
+        },
+        {
+          "name": "/src/styles/ds/skins/wukong-code-landing.css",
+          "transfer": 300,
+          "encoded": 480,
+          "decoded": 480
+        },
+        {
+          "name": "/src/styles/ds/skins/image-inspirer-landing.css",
+          "transfer": 300,
+          "encoded": 491,
+          "decoded": 491
+        },
+        {
+          "name": "/src/styles/ds/skins/niukx-landing.css",
+          "transfer": 300,
+          "encoded": 442,
+          "decoded": 442
+        },
+        {
+          "name": "/src/styles/ds/skins/pangu-distill-landing.css",
+          "transfer": 300,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/ds/skins/wukong-git-graph-landing.css",
+          "transfer": 300,
+          "encoded": 509,
+          "decoded": 509
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 300,
+          "encoded": 3878,
+          "decoded": 3878
+        },
+        {
+          "name": "/@id/__x00__astro:toolbar:internal",
+          "transfer": 300,
+          "encoded": 8955,
+          "decoded": 8955
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/helpers.js",
+          "transfer": 0,
+          "encoded": 14267,
+          "decoded": 14267
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/settings.js",
+          "transfer": 0,
+          "encoded": 7936,
+          "decoded": 7936
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/window.js",
+          "transfer": 0,
+          "encoded": 19284,
+          "decoded": 19284
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/vite/dist/client/env.mjs",
+          "transfer": 300,
+          "encoded": 4540,
+          "decoded": 4540
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-400.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-700.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/canvas-i18n.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/runtime.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/character.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/scene.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/catalog.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/lucian-catalog.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/components-catalog.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/adapter.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/chronology.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/sorting.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/popularity.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/sort-menu.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/taxonomy-data.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/taxonomy.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/lucian.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/playback.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/site.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/characters/young-man-six-views.webp",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/scenes/anime-sky.webp",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/packs/motion/pack.js",
+          "transfer": 300,
+          "encoded": 49823,
+          "decoded": 49823
+        },
+        {
+          "name": "/motion-prompt/packs/camera/pack.js",
+          "transfer": 300,
+          "encoded": 34971,
+          "decoded": 34971
+        },
+        {
+          "name": "/motion-prompt/packs/ui/pack.js",
+          "transfer": 300,
+          "encoded": 39451,
+          "decoded": 39451
+        },
+        {
+          "name": "/motion-prompt/packs/lp/pack.js",
+          "transfer": 300,
+          "encoded": 43798,
+          "decoded": 43798
+        },
+        {
+          "name": "/motion-prompt/packs/photo/pack.js",
+          "transfer": 300,
+          "encoded": 40043,
+          "decoded": 40043
+        },
+        {
+          "name": "/motion-prompt/packs/motion2/pack.js",
+          "transfer": 300,
+          "encoded": 54633,
+          "decoded": 54633
+        },
+        {
+          "name": "/motion-prompt/packs/lp2/pack.js",
+          "transfer": 300,
+          "encoded": 61873,
+          "decoded": 61873
+        },
+        {
+          "name": "/motion-prompt/packs/camera2/pack.js",
+          "transfer": 300,
+          "encoded": 41474,
+          "decoded": 41474
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/astro.js",
+          "transfer": 0,
+          "encoded": 109029,
+          "decoded": 109029
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/index.js",
+          "transfer": 0,
+          "encoded": 37694,
+          "decoded": 37694
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/xray.js",
+          "transfer": 0,
+          "encoded": 30990,
+          "decoded": 30990
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/settings.js",
+          "transfer": 0,
+          "encoded": 35003,
+          "decoded": 35003
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/toolbar.js",
+          "transfer": 0,
+          "encoded": 86326,
+          "decoded": 86326
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/index.js",
+          "transfer": 0,
+          "encoded": 6537,
+          "decoded": 6537
+        },
+        {
+          "name": "/motion-prompt/fonts/detail-sc-700.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/fonts/detail-sc-400.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-500.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/icons.js",
+          "transfer": 0,
+          "encoded": 277585,
+          "decoded": 277585
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/icons.js",
+          "transfer": 0,
+          "encoded": 5650,
+          "decoded": 5650
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/window.js",
+          "transfer": 0,
+          "encoded": 7595,
+          "decoded": 7595
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/highlight.js",
+          "transfer": 0,
+          "encoded": 11750,
+          "decoded": 11750
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/annotations.js",
+          "transfer": 0,
+          "encoded": 3862,
+          "decoded": 3862
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/index.js",
+          "transfer": 0,
+          "encoded": 7035,
+          "decoded": 7035
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-item.js",
+          "transfer": 0,
+          "encoded": 16740,
+          "decoded": 16740
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-window.js",
+          "transfer": 0,
+          "encoded": 52021,
+          "decoded": 52021
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-ui.js",
+          "transfer": 0,
+          "encoded": 28018,
+          "decoded": 28018
+        },
+        {
+          "name": "/node_modules/html-escaper/esm/index.js",
+          "transfer": 0,
+          "encoded": 12896,
+          "decoded": 12896
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/badge.js",
+          "transfer": 0,
+          "encoded": 16480,
+          "decoded": 16480
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/button.js",
+          "transfer": 0,
+          "encoded": 25195,
+          "decoded": 25195
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/card.js",
+          "transfer": 0,
+          "encoded": 19839,
+          "decoded": 19839
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/highlight.js",
+          "transfer": 0,
+          "encoded": 21660,
+          "decoded": 21660
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/icon.js",
+          "transfer": 0,
+          "encoded": 5667,
+          "decoded": 5667
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/radio-checkbox.js",
+          "transfer": 0,
+          "encoded": 16332,
+          "decoded": 16332
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/select.js",
+          "transfer": 0,
+          "encoded": 18147,
+          "decoded": 18147
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/toggle.js",
+          "transfer": 0,
+          "encoded": 19016,
+          "decoded": 19016
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/tooltip.js",
+          "transfer": 0,
+          "encoded": 23080,
+          "decoded": 23080
+        },
+        {
+          "name": "/motion-prompt/components/previews/affectui--tips-panel.html",
+          "transfer": 300,
+          "encoded": 622,
+          "decoded": 622
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/a11y.js",
+          "transfer": 0,
+          "encoded": 122184,
+          "decoded": 122184
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/perf.js",
+          "transfer": 0,
+          "encoded": 23587,
+          "decoded": 23587
+        },
+        {
+          "name": "/node_modules/.vite/deps/astro___aria-query.js",
+          "transfer": 0,
+          "encoded": 205280,
+          "decoded": 205280
+        },
+        {
+          "name": "/node_modules/.vite/deps/astro___axobject-query.js",
+          "transfer": 0,
+          "encoded": 112534,
+          "decoded": 112534
+        },
+        {
+          "name": "/node_modules/.vite/deps/chunk-DZZM6G22.js",
+          "transfer": 0,
+          "encoded": 6180,
+          "decoded": 6180
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 300,
+          "encoded": 3878,
+          "decoded": 3878
+        }
+      ]
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sample": 2,
+      "cache": "cold",
+      "wireBytes": 8504889,
+      "gallery": 3285.099999964237,
+      "preview": 3585.599999964237,
+      "longTasks": [
+        {
+          "start": 3166.599999964237,
+          "duration": 236
+        },
+        {
+          "start": 3407.599999964237,
+          "duration": 101
+        },
+        {
+          "start": 3635.599999964237,
+          "duration": 77
+        },
+        {
+          "start": 3778.7999999523163,
+          "duration": 62
+        },
+        {
+          "start": 5567.399999976158,
+          "duration": 136
+        }
+      ],
+      "errors": [],
+      "initialCards": 597,
+      "cards": 597,
+      "frames": 1,
+      "elements": 3825,
+      "navigation": {
+        "name": "http://127.0.0.1:4328/motion-prompt",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 5299.699999988079,
+        "navigationId": 3764,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 3.899999976158142,
+        "domainLookupStart": 3.899999976158142,
+        "domainLookupEnd": 3.899999976158142,
+        "connectStart": 3.899999976158142,
+        "secureConnectionStart": 0,
+        "connectEnd": 3.899999976158142,
+        "requestStart": 4.399999976158142,
+        "responseStart": 19.899999976158142,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 19.899999976158142,
+        "responseEnd": 742.2999999523163,
+        "transferSize": 398070,
+        "encodedBodySize": 397770,
+        "decodedBodySize": 397770,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 77.19999998807907,
+        "unloadEventEnd": 77.19999998807907,
+        "domInteractive": 759.3999999761581,
+        "domContentLoadedEventStart": 3289.2999999523163,
+        "domContentLoadedEventEnd": 3292.099999964237,
+        "domComplete": 5299.699999988079,
+        "loadEventStart": 5299.699999988079,
+        "loadEventEnd": 5299.699999988079,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "resources": [
+        {
+          "name": "/src/styles/fonts/fonts-sc.css",
+          "transfer": 5110,
+          "encoded": 4810,
+          "decoded": 4810
+        },
+        {
+          "name": "/src/styles/ds/skins/product-chrome.css",
+          "transfer": 5206,
+          "encoded": 4906,
+          "decoded": 4906
+        },
+        {
+          "name": "/src/styles/ds/skins/motion-prompt-landing.css",
+          "transfer": 54692,
+          "encoded": 54392,
+          "decoded": 54392
+        },
+        {
+          "name": "/src/styles/ds-core.css",
+          "transfer": 234921,
+          "encoded": 234621,
+          "decoded": 234621
+        },
+        {
+          "name": "/@vite/client",
+          "transfer": 297971,
+          "encoded": 297671,
+          "decoded": 297671
+        },
+        {
+          "name": "/src/styles/ds/skins/motion-prompt-landing.css",
+          "transfer": 786,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/@fs/Users/wukong/Documents/waytoai-pro/node_modules/astro/dist/runtime/client/dev-toolbar/entrypoint.js",
+          "transfer": 52765,
+          "encoded": 52465,
+          "decoded": 52465
+        },
+        {
+          "name": "/src/styles/ds/skins/blockhoops-landing.css",
+          "transfer": 763,
+          "encoded": 463,
+          "decoded": 463
+        },
+        {
+          "name": "/src/styles/ds/skins/spider-turret-landing.css",
+          "transfer": 786,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/fonts/fonts-sc.css",
+          "transfer": 706,
+          "encoded": 406,
+          "decoded": 406
+        },
+        {
+          "name": "/src/styles/fonts/fonts-tc.css",
+          "transfer": 706,
+          "encoded": 406,
+          "decoded": 406
+        },
+        {
+          "name": "/src/styles/ds-core.css",
+          "transfer": 675,
+          "encoded": 375,
+          "decoded": 375
+        },
+        {
+          "name": "/src/styles/ds/skins/home.css",
+          "transfer": 697,
+          "encoded": 397,
+          "decoded": 397
+        },
+        {
+          "name": "/src/styles/ds/skins/product-chrome.css",
+          "transfer": 747,
+          "encoded": 447,
+          "decoded": 447
+        },
+        {
+          "name": "/src/styles/ds/skins/chronobee-landing.css",
+          "transfer": 758,
+          "encoded": 458,
+          "decoded": 458
+        },
+        {
+          "name": "/src/styles/ds/skins/qnoto-landing.css",
+          "transfer": 742,
+          "encoded": 442,
+          "decoded": 442
+        },
+        {
+          "name": "/src/styles/ds/skins/vole-landing.css",
+          "transfer": 741,
+          "encoded": 441,
+          "decoded": 441
+        },
+        {
+          "name": "/src/styles/ds/skins/wukong-code-landing.css",
+          "transfer": 780,
+          "encoded": 480,
+          "decoded": 480
+        },
+        {
+          "name": "/src/styles/ds/skins/image-inspirer-landing.css",
+          "transfer": 791,
+          "encoded": 491,
+          "decoded": 491
+        },
+        {
+          "name": "/src/styles/ds/skins/niukx-landing.css",
+          "transfer": 742,
+          "encoded": 442,
+          "decoded": 442
+        },
+        {
+          "name": "/src/styles/ds/skins/pangu-distill-landing.css",
+          "transfer": 786,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/ds/skins/wukong-git-graph-landing.css",
+          "transfer": 809,
+          "encoded": 509,
+          "decoded": 509
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 4178,
+          "encoded": 3878,
+          "decoded": 3878
+        },
+        {
+          "name": "/@id/__x00__astro:toolbar:internal",
+          "transfer": 9255,
+          "encoded": 8955,
+          "decoded": 8955
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/helpers.js",
+          "transfer": 14567,
+          "encoded": 14267,
+          "decoded": 14267
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/settings.js",
+          "transfer": 8236,
+          "encoded": 7936,
+          "decoded": 7936
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+          "transfer": 23964,
+          "encoded": 23664,
+          "decoded": 23664
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2",
+          "transfer": 24656,
+          "encoded": 24356,
+          "decoded": 24356
+        },
+        {
+          "name": "/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2",
+          "transfer": 22132,
+          "encoded": 21832,
+          "decoded": 21832
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2",
+          "transfer": 24752,
+          "encoded": 24452,
+          "decoded": 24452
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/window.js",
+          "transfer": 19584,
+          "encoded": 19284,
+          "decoded": 19284
+        },
+        {
+          "name": "/motion-prompt/assets/canvas-i18n.js",
+          "transfer": 19758,
+          "encoded": 19458,
+          "decoded": 19458
+        },
+        {
+          "name": "/motion-prompt/assets/runtime.js",
+          "transfer": 1170,
+          "encoded": 870,
+          "decoded": 870
+        },
+        {
+          "name": "/motion-prompt/assets/character.js",
+          "transfer": 7590,
+          "encoded": 7290,
+          "decoded": 7290
+        },
+        {
+          "name": "/motion-prompt/assets/scene.js",
+          "transfer": 6351,
+          "encoded": 6051,
+          "decoded": 6051
+        },
+        {
+          "name": "/motion-prompt/assets/catalog.js",
+          "transfer": 583296,
+          "encoded": 582996,
+          "decoded": 582996
+        },
+        {
+          "name": "/motion-prompt/assets/lucian-catalog.js",
+          "transfer": 593809,
+          "encoded": 593509,
+          "decoded": 593509
+        },
+        {
+          "name": "/motion-prompt/assets/components-catalog.js",
+          "transfer": 874067,
+          "encoded": 873767,
+          "decoded": 873767
+        },
+        {
+          "name": "/motion-prompt/assets/adapter.js",
+          "transfer": 10158,
+          "encoded": 9858,
+          "decoded": 9858
+        },
+        {
+          "name": "/motion-prompt/assets/chronology.js",
+          "transfer": 62499,
+          "encoded": 62199,
+          "decoded": 62199
+        },
+        {
+          "name": "/motion-prompt/assets/sorting.js",
+          "transfer": 2061,
+          "encoded": 1761,
+          "decoded": 1761
+        },
+        {
+          "name": "/motion-prompt/assets/popularity.js",
+          "transfer": 6279,
+          "encoded": 5979,
+          "decoded": 5979
+        },
+        {
+          "name": "/motion-prompt/assets/sort-menu.js",
+          "transfer": 6284,
+          "encoded": 5984,
+          "decoded": 5984
+        },
+        {
+          "name": "/motion-prompt/assets/taxonomy.js",
+          "transfer": 3539,
+          "encoded": 3239,
+          "decoded": 3239
+        },
+        {
+          "name": "/motion-prompt/assets/taxonomy-data.js",
+          "transfer": 90476,
+          "encoded": 90176,
+          "decoded": 90176
+        },
+        {
+          "name": "/motion-prompt/assets/lucian.js",
+          "transfer": 3014,
+          "encoded": 2714,
+          "decoded": 2714
+        },
+        {
+          "name": "/motion-prompt/assets/playback.js",
+          "transfer": 1229,
+          "encoded": 929,
+          "decoded": 929
+        },
+        {
+          "name": "/motion-prompt/assets/site.js",
+          "transfer": 37006,
+          "encoded": 36706,
+          "decoded": 36706
+        },
+        {
+          "name": "/node_modules/vite/dist/client/env.mjs",
+          "transfer": 4840,
+          "encoded": 4540,
+          "decoded": 4540
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-400.woff2",
+          "transfer": 262044,
+          "encoded": 261744,
+          "decoded": 261744
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-700.woff2",
+          "transfer": 268852,
+          "encoded": 268552,
+          "decoded": 268552
+        },
+        {
+          "name": "/motion-prompt/characters/young-man-six-views.webp",
+          "transfer": 1209998,
+          "encoded": 1209698,
+          "decoded": 1209698
+        },
+        {
+          "name": "/motion-prompt/scenes/anime-sky.webp",
+          "transfer": 124608,
+          "encoded": 124308,
+          "decoded": 124308
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2",
+          "transfer": 24572,
+          "encoded": 24272,
+          "decoded": 24272
+        },
+        {
+          "name": "/motion-prompt/packs/camera/pack.js",
+          "transfer": 35271,
+          "encoded": 34971,
+          "decoded": 34971
+        },
+        {
+          "name": "/motion-prompt/packs/motion/pack.js",
+          "transfer": 50123,
+          "encoded": 49823,
+          "decoded": 49823
+        },
+        {
+          "name": "/motion-prompt/packs/ui/pack.js",
+          "transfer": 39751,
+          "encoded": 39451,
+          "decoded": 39451
+        },
+        {
+          "name": "/motion-prompt/packs/lp/pack.js",
+          "transfer": 44098,
+          "encoded": 43798,
+          "decoded": 43798
+        },
+        {
+          "name": "/motion-prompt/packs/photo/pack.js",
+          "transfer": 40343,
+          "encoded": 40043,
+          "decoded": 40043
+        },
+        {
+          "name": "/motion-prompt/packs/motion2/pack.js",
+          "transfer": 54933,
+          "encoded": 54633,
+          "decoded": 54633
+        },
+        {
+          "name": "/motion-prompt/packs/lp2/pack.js",
+          "transfer": 62173,
+          "encoded": 61873,
+          "decoded": 61873
+        },
+        {
+          "name": "/motion-prompt/packs/camera2/pack.js",
+          "transfer": 41774,
+          "encoded": 41474,
+          "decoded": 41474
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/astro.js",
+          "transfer": 109329,
+          "encoded": 109029,
+          "decoded": 109029
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/index.js",
+          "transfer": 37994,
+          "encoded": 37694,
+          "decoded": 37694
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/xray.js",
+          "transfer": 31290,
+          "encoded": 30990,
+          "decoded": 30990
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/settings.js",
+          "transfer": 35303,
+          "encoded": 35003,
+          "decoded": 35003
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/toolbar.js",
+          "transfer": 86626,
+          "encoded": 86326,
+          "decoded": 86326
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/index.js",
+          "transfer": 6837,
+          "encoded": 6537,
+          "decoded": 6537
+        },
+        {
+          "name": "/motion-prompt/fonts/detail-sc-700.woff2",
+          "transfer": 79344,
+          "encoded": 79044,
+          "decoded": 79044
+        },
+        {
+          "name": "/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2",
+          "transfer": 21468,
+          "encoded": 21168,
+          "decoded": 21168
+        },
+        {
+          "name": "/motion-prompt/fonts/detail-sc-400.woff2",
+          "transfer": 77644,
+          "encoded": 77344,
+          "decoded": 77344
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-500.woff2",
+          "transfer": 265740,
+          "encoded": 265440,
+          "decoded": 265440
+        },
+        {
+          "name": "/motion-prompt/components/previews/affectui--tips-panel.html",
+          "transfer": 922,
+          "encoded": 622,
+          "decoded": 622
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/highlight.js",
+          "transfer": 12050,
+          "encoded": 11750,
+          "decoded": 11750
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/window.js",
+          "transfer": 7895,
+          "encoded": 7595,
+          "decoded": 7595
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/annotations.js",
+          "transfer": 4162,
+          "encoded": 3862,
+          "decoded": 3862
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/index.js",
+          "transfer": 7335,
+          "encoded": 7035,
+          "decoded": 7035
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-item.js",
+          "transfer": 17040,
+          "encoded": 16740,
+          "decoded": 16740
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-window.js",
+          "transfer": 52321,
+          "encoded": 52021,
+          "decoded": 52021
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-ui.js",
+          "transfer": 28318,
+          "encoded": 28018,
+          "decoded": 28018
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/icons.js",
+          "transfer": 5950,
+          "encoded": 5650,
+          "decoded": 5650
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/icons.js",
+          "transfer": 277885,
+          "encoded": 277585,
+          "decoded": 277585
+        },
+        {
+          "name": "/node_modules/html-escaper/esm/index.js",
+          "transfer": 13196,
+          "encoded": 12896,
+          "decoded": 12896
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/badge.js",
+          "transfer": 16780,
+          "encoded": 16480,
+          "decoded": 16480
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/button.js",
+          "transfer": 25495,
+          "encoded": 25195,
+          "decoded": 25195
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/card.js",
+          "transfer": 20139,
+          "encoded": 19839,
+          "decoded": 19839
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/highlight.js",
+          "transfer": 21960,
+          "encoded": 21660,
+          "decoded": 21660
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/icon.js",
+          "transfer": 5967,
+          "encoded": 5667,
+          "decoded": 5667
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/radio-checkbox.js",
+          "transfer": 16632,
+          "encoded": 16332,
+          "decoded": 16332
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/select.js",
+          "transfer": 18447,
+          "encoded": 18147,
+          "decoded": 18147
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/toggle.js",
+          "transfer": 19316,
+          "encoded": 19016,
+          "decoded": 19016
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/tooltip.js",
+          "transfer": 23380,
+          "encoded": 23080,
+          "decoded": 23080
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/a11y.js",
+          "transfer": 122484,
+          "encoded": 122184,
+          "decoded": 122184
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/perf.js",
+          "transfer": 23887,
+          "encoded": 23587,
+          "decoded": 23587
+        },
+        {
+          "name": "/node_modules/.vite/deps/astro___aria-query.js",
+          "transfer": 205580,
+          "encoded": 205280,
+          "decoded": 205280
+        },
+        {
+          "name": "/node_modules/.vite/deps/astro___axobject-query.js",
+          "transfer": 112834,
+          "encoded": 112534,
+          "decoded": 112534
+        },
+        {
+          "name": "/node_modules/.vite/deps/chunk-DZZM6G22.js",
+          "transfer": 6480,
+          "encoded": 6180,
+          "decoded": 6180
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 300,
+          "encoded": 3878,
+          "decoded": 3878
+        }
+      ]
+    },
+    {
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sample": 2,
+      "cache": "warm",
+      "wireBytes": 408150,
+      "gallery": 791.2000000476837,
+      "preview": 1183.2000000476837,
+      "longTasks": [
+        {
+          "start": 666,
+          "duration": 250
+        },
+        {
+          "start": 919.2000000476837,
+          "duration": 116
+        },
+        {
+          "start": 1069.9000000357628,
+          "duration": 55
+        },
+        {
+          "start": 1454.9000000357628,
+          "duration": 165
+        }
+      ],
+      "errors": [],
+      "initialCards": 597,
+      "cards": 597,
+      "frames": 1,
+      "elements": 3825,
+      "navigation": {
+        "name": "http://127.0.0.1:4328/motion-prompt",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 1415.9000000357628,
+        "navigationId": 9080,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/html",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 11,
+        "domainLookupStart": 11,
+        "domainLookupEnd": 11,
+        "connectStart": 11,
+        "secureConnectionStart": 0,
+        "connectEnd": 11,
+        "requestStart": 11.600000023841858,
+        "responseStart": 24.700000047683716,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 24.700000047683716,
+        "responseEnd": 339.9000000357628,
+        "transferSize": 398070,
+        "encodedBodySize": 397770,
+        "decodedBodySize": 397770,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 93.80000001192093,
+        "unloadEventEnd": 93.80000001192093,
+        "domInteractive": 354,
+        "domContentLoadedEventStart": 797.9000000357628,
+        "domContentLoadedEventEnd": 803.6000000238419,
+        "domComplete": 1415.800000011921,
+        "loadEventStart": 1415.9000000357628,
+        "loadEventEnd": 1415.9000000357628,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null,
+        "confidence": {
+          "randomizedTriggerRate": 0.4994798,
+          "value": "high"
+        }
+      },
+      "resources": [
+        {
+          "name": "/src/styles/fonts/fonts-sc.css",
+          "transfer": 300,
+          "encoded": 4810,
+          "decoded": 4810
+        },
+        {
+          "name": "/src/styles/ds-core.css",
+          "transfer": 300,
+          "encoded": 234621,
+          "decoded": 234621
+        },
+        {
+          "name": "/src/styles/ds/skins/product-chrome.css",
+          "transfer": 300,
+          "encoded": 4906,
+          "decoded": 4906
+        },
+        {
+          "name": "/src/styles/ds/skins/motion-prompt-landing.css",
+          "transfer": 300,
+          "encoded": 54392,
+          "decoded": 54392
+        },
+        {
+          "name": "/@vite/client",
+          "transfer": 300,
+          "encoded": 297671,
+          "decoded": 297671
+        },
+        {
+          "name": "/@fs/Users/wukong/Documents/waytoai-pro/node_modules/astro/dist/runtime/client/dev-toolbar/entrypoint.js",
+          "transfer": 0,
+          "encoded": 52465,
+          "decoded": 52465
+        },
+        {
+          "name": "/src/styles/ds/skins/motion-prompt-landing.css",
+          "transfer": 300,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/ds/skins/blockhoops-landing.css",
+          "transfer": 300,
+          "encoded": 463,
+          "decoded": 463
+        },
+        {
+          "name": "/src/styles/ds/skins/spider-turret-landing.css",
+          "transfer": 300,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/fonts/fonts-sc.css",
+          "transfer": 300,
+          "encoded": 406,
+          "decoded": 406
+        },
+        {
+          "name": "/src/styles/fonts/fonts-tc.css",
+          "transfer": 300,
+          "encoded": 406,
+          "decoded": 406
+        },
+        {
+          "name": "/src/styles/ds-core.css",
+          "transfer": 300,
+          "encoded": 375,
+          "decoded": 375
+        },
+        {
+          "name": "/src/styles/ds/skins/home.css",
+          "transfer": 300,
+          "encoded": 397,
+          "decoded": 397
+        },
+        {
+          "name": "/src/styles/ds/skins/product-chrome.css",
+          "transfer": 300,
+          "encoded": 447,
+          "decoded": 447
+        },
+        {
+          "name": "/src/styles/ds/skins/chronobee-landing.css",
+          "transfer": 300,
+          "encoded": 458,
+          "decoded": 458
+        },
+        {
+          "name": "/src/styles/ds/skins/qnoto-landing.css",
+          "transfer": 300,
+          "encoded": 442,
+          "decoded": 442
+        },
+        {
+          "name": "/src/styles/ds/skins/vole-landing.css",
+          "transfer": 300,
+          "encoded": 441,
+          "decoded": 441
+        },
+        {
+          "name": "/src/styles/ds/skins/wukong-code-landing.css",
+          "transfer": 300,
+          "encoded": 480,
+          "decoded": 480
+        },
+        {
+          "name": "/src/styles/ds/skins/image-inspirer-landing.css",
+          "transfer": 300,
+          "encoded": 491,
+          "decoded": 491
+        },
+        {
+          "name": "/src/styles/ds/skins/niukx-landing.css",
+          "transfer": 300,
+          "encoded": 442,
+          "decoded": 442
+        },
+        {
+          "name": "/src/styles/ds/skins/pangu-distill-landing.css",
+          "transfer": 300,
+          "encoded": 486,
+          "decoded": 486
+        },
+        {
+          "name": "/src/styles/ds/skins/wukong-git-graph-landing.css",
+          "transfer": 300,
+          "encoded": 509,
+          "decoded": 509
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 300,
+          "encoded": 3878,
+          "decoded": 3878
+        },
+        {
+          "name": "/@id/__x00__astro:toolbar:internal",
+          "transfer": 300,
+          "encoded": 8955,
+          "decoded": 8955
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/helpers.js",
+          "transfer": 0,
+          "encoded": 14267,
+          "decoded": 14267
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/settings.js",
+          "transfer": 0,
+          "encoded": 7936,
+          "decoded": 7936
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/window.js",
+          "transfer": 0,
+          "encoded": 19284,
+          "decoded": 19284
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/vite/dist/client/env.mjs",
+          "transfer": 300,
+          "encoded": 4540,
+          "decoded": 4540
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-400.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-700.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/canvas-i18n.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/runtime.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/character.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/scene.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/catalog.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/lucian-catalog.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/components-catalog.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/adapter.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/chronology.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/sorting.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/popularity.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/sort-menu.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/taxonomy-data.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/taxonomy.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/lucian.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/playback.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/assets/site.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/characters/young-man-six-views.webp",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/scenes/anime-sky.webp",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/packs/motion/pack.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/packs/camera/pack.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/packs/ui/pack.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/packs/lp/pack.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/packs/photo/pack.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/packs/motion2/pack.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/packs/lp2/pack.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/packs/camera2/pack.js",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/astro.js",
+          "transfer": 0,
+          "encoded": 109029,
+          "decoded": 109029
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/index.js",
+          "transfer": 0,
+          "encoded": 37694,
+          "decoded": 37694
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/xray.js",
+          "transfer": 0,
+          "encoded": 30990,
+          "decoded": 30990
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/settings.js",
+          "transfer": 0,
+          "encoded": 35003,
+          "decoded": 35003
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/toolbar.js",
+          "transfer": 0,
+          "encoded": 86326,
+          "decoded": 86326
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/index.js",
+          "transfer": 0,
+          "encoded": 6537,
+          "decoded": 6537
+        },
+        {
+          "name": "/motion-prompt/fonts/detail-sc-700.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/motion-prompt/fonts/detail-sc-400.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/src/styles/fonts/cjk/noto-sans-sc-500.woff2",
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/icons.js",
+          "transfer": 0,
+          "encoded": 277585,
+          "decoded": 277585
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/icons.js",
+          "transfer": 0,
+          "encoded": 5650,
+          "decoded": 5650
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/window.js",
+          "transfer": 0,
+          "encoded": 7595,
+          "decoded": 7595
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/utils/highlight.js",
+          "transfer": 0,
+          "encoded": 11750,
+          "decoded": 11750
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/annotations.js",
+          "transfer": 0,
+          "encoded": 3862,
+          "decoded": 3862
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/index.js",
+          "transfer": 0,
+          "encoded": 7035,
+          "decoded": 7035
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-item.js",
+          "transfer": 0,
+          "encoded": 16740,
+          "decoded": 16740
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-list-window.js",
+          "transfer": 0,
+          "encoded": 52021,
+          "decoded": 52021
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/ui/audit-ui.js",
+          "transfer": 0,
+          "encoded": 28018,
+          "decoded": 28018
+        },
+        {
+          "name": "/node_modules/html-escaper/esm/index.js",
+          "transfer": 0,
+          "encoded": 12896,
+          "decoded": 12896
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/badge.js",
+          "transfer": 0,
+          "encoded": 16480,
+          "decoded": 16480
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/button.js",
+          "transfer": 0,
+          "encoded": 25195,
+          "decoded": 25195
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/card.js",
+          "transfer": 0,
+          "encoded": 19839,
+          "decoded": 19839
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/highlight.js",
+          "transfer": 0,
+          "encoded": 21660,
+          "decoded": 21660
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/icon.js",
+          "transfer": 0,
+          "encoded": 5667,
+          "decoded": 5667
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/radio-checkbox.js",
+          "transfer": 0,
+          "encoded": 16332,
+          "decoded": 16332
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/select.js",
+          "transfer": 0,
+          "encoded": 18147,
+          "decoded": 18147
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/toggle.js",
+          "transfer": 0,
+          "encoded": 19016,
+          "decoded": 19016
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/ui-library/tooltip.js",
+          "transfer": 0,
+          "encoded": 23080,
+          "decoded": 23080
+        },
+        {
+          "name": "/motion-prompt/components/previews/affectui--tips-panel.html",
+          "transfer": 300,
+          "encoded": 622,
+          "decoded": 622
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/a11y.js",
+          "transfer": 0,
+          "encoded": 122184,
+          "decoded": 122184
+        },
+        {
+          "name": "/node_modules/astro/dist/runtime/client/dev-toolbar/apps/audit/rules/perf.js",
+          "transfer": 0,
+          "encoded": 23587,
+          "decoded": 23587
+        },
+        {
+          "name": "/node_modules/.vite/deps/astro___aria-query.js",
+          "transfer": 0,
+          "encoded": 205280,
+          "decoded": 205280
+        },
+        {
+          "name": "/node_modules/.vite/deps/astro___axobject-query.js",
+          "transfer": 0,
+          "encoded": 112534,
+          "decoded": 112534
+        },
+        {
+          "name": "/node_modules/.vite/deps/chunk-DZZM6G22.js",
+          "transfer": 0,
+          "encoded": 6180,
+          "decoded": 6180
+        },
+        {
+          "name": "/favicon.svg",
+          "transfer": 300,
+          "encoded": 3878,
+          "decoded": 3878
+        }
+      ]
+    }
+  ]
+}
