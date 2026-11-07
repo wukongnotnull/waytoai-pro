@@ -223,7 +223,7 @@ export function Daily06AIToolApprovalDemo(){const [calls,setCalls]=useState<any[
 export function Daily06AIAutocompleteDemo(){const [text,setText]=useState('');return <Daily06Shell slug="ai-autocomplete" result={'Local text: '+text}><AIAutocomplete {...settings['ai-autocomplete']} value={text} onValueChange={setText} suggest={text=>text.trim()&&!text.endsWith('local completion.')?' local completion.':null} className="daily06-widget"/></Daily06Shell>}
 
 // New studies keep styles scoped in the component so unrelated exports stay byte-identical.
-const daily07Style=`.daily07-bg[data-graphics-fallback=true]{background-image:repeating-linear-gradient(105deg,#f1f5f9 0,#fff 18px,#cbd5e1 38px,#f8fafc 58px)}.daily07-deck-overlay{position:fixed;inset:8px;padding:8px}.daily07-deck-overlay [role=dialog]{max-height:100%!important}.daily07-deck-overlay [role=dialog]>div:first-child{max-height:35vh}html[data-static=true] .daily07-deck-overlay{opacity:1!important}.daily07-bg>div.relative{min-height:0!important;height:100%;padding:16px!important}html[data-static=true] .daily07-deck-overlay,html[data-static=true] .daily07-deck-overlay [style*="opacity"]{opacity:1!important;transform:none!important}.daily07-shell[data-reduced=true] [data-kokonut=particle-button] button[data-status]{width:auto!important}.daily07-shell[data-reduced=true] [data-kokonut=particle-button] [data-label]{opacity:1!important;filter:none!important;transform:none!important}.daily07-shell[data-reduced=true] [data-status=success] [data-label]:not([data-label=success]),.daily07-shell[data-reduced=true] [data-status=error] [data-label]:not([data-label=error]),.daily07-shell[data-reduced=true] [data-status=pending] [data-label]:not([data-label=pending]),.daily07-shell[data-reduced=true] [data-status=idle] [data-label]:not([data-label=idle]){display:none!important}.daily07-shell{padding:8px}.daily07-shell .daily-stage{grid-template-columns:minmax(0,1fr);align-items:start;padding:4px;min-height:0}.daily07-sample{width:100%;min-width:0;max-width:620px;display:flex;flex-direction:column;align-items:center;gap:8px}.daily07-sample>*{max-width:100%;min-width:0}.daily07-magnet{margin:34px}.daily07-sample .daily07-widget{width:min(100%,420px)}.daily07-sample>.daily07-bg{position:relative;width:100%;height:clamp(110px,calc(100vh - 90px),350px);min-height:0!important;padding:0!important;overflow:hidden;border-radius:12px}.daily07-bg h1,.daily07-bg h2,.daily07-bg [data-ink-title]{font-size:clamp(26px,6vw,60px)!important;line-height:1.1}.daily07-physics{font-size:clamp(28px,9vw,60px);width:100%;padding:8px 10px}.daily07-physics>div{font-size:clamp(28px,9vw,60px)}.daily07-sample .daily07-flip{width:clamp(72px,calc(45vh - 48px),190px)}.daily07-face{height:100%;padding:12px;display:flex;flex-direction:column;justify-content:center;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;font-size:clamp(11px,3vw,18px)}.daily07-deck{min-height:0!important;padding:8px!important}.daily07-deck>section{width:clamp(70px,calc(60vh - 75px),180px)!important}.daily07-deck-overlay [role=dialog]{max-height:calc(100vh - 16px);overflow:hidden}.daily07-nav-pages{height:70px;overflow:auto;border:1px solid #ddd;border-radius:8px}.daily07-nav-pages>section{min-height:70px;padding:8px;font-size:12px}.daily07-compact-toggle{font-size:11px;padding:5px 10px;border:1px solid #ccc;border-radius:8px}.daily07-sample .daily07-player{width:min(100%,390px);padding:10px}.daily07-player>[class*=flex]{gap:8px}.daily07-player [data-now-playing-disc]{max-width:100%}@media(max-height:280px){.daily07-player [data-now-playing-disc]{width:58px;height:58px}.daily07-player .size-28{width:58px;height:58px}.daily07-player{font-size:11px}.daily07-physics{padding:0}.daily07-physics>div{font-size:28px}.daily07-bg h1,.daily07-bg h2{font-size:28px!important}}`;
+const daily07Style=`@media(prefers-reduced-motion:reduce){.daily07-deck-overlay,.daily07-deck-overlay [style*="opacity"]{opacity:1!important;transform:none!important}}.daily07-bg[data-graphics-fallback=true]{background-image:repeating-linear-gradient(105deg,#f1f5f9 0,#fff 18px,#cbd5e1 38px,#f8fafc 58px)}.daily07-deck-overlay{position:fixed;inset:8px;padding:8px}.daily07-deck-overlay [role=dialog]{max-height:100%!important}.daily07-deck-overlay [role=dialog]>div:first-child{max-height:35vh}html[data-static=true] .daily07-deck-overlay{opacity:1!important}.daily07-bg>div.relative{min-height:0!important;height:100%;padding:16px!important}html[data-static=true] .daily07-deck-overlay,html[data-static=true] .daily07-deck-overlay [style*="opacity"]{opacity:1!important;transform:none!important}.daily07-shell[data-reduced=true] [data-kokonut=particle-button] button[data-status]{width:auto!important}.daily07-shell[data-reduced=true] [data-kokonut=particle-button] [data-label]{opacity:1!important;filter:none!important;transform:none!important}.daily07-shell[data-reduced=true] [data-status=success] [data-label]:not([data-label=success]),.daily07-shell[data-reduced=true] [data-status=error] [data-label]:not([data-label=error]),.daily07-shell[data-reduced=true] [data-status=pending] [data-label]:not([data-label=pending]),.daily07-shell[data-reduced=true] [data-status=idle] [data-label]:not([data-label=idle]){display:none!important}.daily07-shell{padding:8px}.daily07-shell .daily-stage{grid-template-columns:minmax(0,1fr);align-items:start;padding:4px;min-height:0}.daily07-sample{width:100%;min-width:0;max-width:620px;display:flex;flex-direction:column;align-items:center;gap:8px}.daily07-sample>*{max-width:100%;min-width:0}.daily07-magnet{margin:34px}.daily07-sample .daily07-widget{width:min(100%,420px)}.daily07-sample>.daily07-bg{position:relative;width:100%;height:clamp(110px,calc(100vh - 90px),350px);min-height:0!important;padding:0!important;overflow:hidden;border-radius:12px}.daily07-bg h1,.daily07-bg h2,.daily07-bg [data-ink-title]{font-size:clamp(26px,6vw,60px)!important;line-height:1.1}.daily07-physics{font-size:clamp(28px,9vw,60px);width:100%;padding:8px 10px}.daily07-physics>div{font-size:clamp(28px,9vw,60px)}.daily07-sample .daily07-flip{width:clamp(72px,calc(45vh - 48px),190px)}.daily07-face{height:100%;padding:12px;display:flex;flex-direction:column;justify-content:center;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;font-size:clamp(11px,3vw,18px)}.daily07-deck{min-height:0!important;padding:8px!important}.daily07-deck>section{width:clamp(70px,calc(60vh - 75px),180px)!important}.daily07-deck-overlay [role=dialog]{max-height:calc(100vh - 16px);overflow:hidden}.daily07-nav-pages{height:70px;overflow:auto;border:1px solid #ddd;border-radius:8px}.daily07-nav-pages>section{min-height:70px;padding:8px;font-size:12px}.daily07-compact-toggle{font-size:11px;padding:5px 10px;border:1px solid #ccc;border-radius:8px}.daily07-sample .daily07-player{width:min(100%,390px);padding:10px}.daily07-player>[class*=flex]{gap:8px}.daily07-player [data-now-playing-disc]{max-width:100%}@media(max-height:280px){.daily07-player [data-now-playing-disc]{width:58px;height:58px}.daily07-player .size-28{width:58px;height:58px}.daily07-player{font-size:11px}.daily07-physics{padding:0}.daily07-physics>div{font-size:28px}.daily07-bg h1,.daily07-bg h2{font-size:28px!important}}`;
 function Daily07Shell({slug,children,result='Local interactive study',physical=false}:{slug:string,children:React.ReactNode,result?:string,physical?:boolean}){
  const {reduced}=usePreviewMotion();const [generation,setGeneration]=useState(0);const [graphicsFailed,setGraphicsFailed]=useState(false);const sectionRef=React.useRef<HTMLElement>(null)
  React.useEffect(()=>{const section=sectionRef.current;if(!section||!physical)return;const sync=()=>setGraphicsFailed(!!section.querySelector('[data-graphics-fallback=true]'));sync();const observer=new MutationObserver(sync);observer.observe(section,{subtree:true,attributes:true,attributeFilter:['data-graphics-fallback']});return()=>observer.disconnect()},[physical,generation,reduced])
@@ -238,7 +238,11 @@ export function Daily07CarouselCardsDemo(){const [result,setResult]=useState('Ch
 export function Daily07LiquidGlassCardDemo(){const [result,setResult]=useState('Track: Local study A');return <Daily07Shell slug="liquid-glass-card" result={result}><D07NowPlaying {...settings['liquid-glass-card']} className="daily07-player" onTrackChange={(index:number)=>setResult('Track: '+settings['liquid-glass-card'].tracks[index].title)}/></Daily07Shell>}
 export function Daily07LiquidSliderDemo(){const [value,setValue]=useState(35);return <Daily07Shell slug="liquid-slider" result={'Blend: '+value+'%'}><D07LiquidSlider {...settings['liquid-slider']} value={value} onValueChange={setValue} className="daily07-widget"/></Daily07Shell>}
 export function Daily07MorphicNavbarDemo(){const [compact,setCompact]=useState(false);return <Daily07Shell slug="morphic-navbar" result={compact?'Compact local navigation':'Expanded local navigation'}><button className="daily07-compact-toggle" onClick={()=>setCompact(v=>!v)}>Toggle compact navigation</button><D07MorphicNavbar {...settings['morphic-navbar']} compact={compact}/><div className="daily07-widget daily07-nav-pages"><section id="local-home">Local home overview</section><section id="local-notes">Local notes workspace</section><section id="local-work">Local work portfolio</section></div></Daily07Shell>}
-export function Daily07ParticleButtonDemo(){const [fail,setFail]=useState(false),[result,setResult]=useState('No local save yet');return <Daily07Shell slug="particle-button" result={result}><label><input type="checkbox" checked={fail} onChange={e=>setFail(e.target.checked)}/> Simulate local rejection</label><D07ParticleButton {...settings['particle-button']} onClick={()=>fail?Promise.reject(new Error('Local rejected fixture')):Promise.resolve()} onSuccess={()=>setResult('Local save succeeded')} onError={()=>setResult('Local save rejected')}>Save local draft</D07ParticleButton></Daily07Shell>}
+export function Daily07ParticleButtonDemo(){
+ const [fail,setFail]=useState(false),[pending,setPending]=useState(false),[result,setResult]=useState('No local save yet');const operation=React.useRef<{resolve:()=>void,reject:(error:Error)=>void,fail:boolean}|null>(null)
+ const finish=()=>{const active=operation.current;if(!active)return;operation.current=null;setPending(false);if(active.fail)active.reject(new Error('Local rejected fixture'));else active.resolve()}
+ return <Daily07Shell slug="particle-button" result={result}><label><input type="checkbox" checked={fail} disabled={pending} onChange={e=>setFail(e.target.checked)}/> Simulate local rejection</label><D07ParticleButton {...settings['particle-button']} onClick={()=>new Promise<void>((resolve,reject)=>{operation.current={resolve,reject,fail};setPending(true)})} onSuccess={()=>setResult('Local save succeeded')} onError={()=>setResult('Local save rejected')}>Save local draft</D07ParticleButton>{pending&&<button className="daily07-compact-toggle" onClick={finish}>Finish local save</button>}</Daily07Shell>
+}
 export function Daily07CradleTextDemo(){return <Daily07Shell slug="cradle-text" physical><D07CradleText {...settings['cradle-text']} className="daily07-physics"/></Daily07Shell>}
 export function Daily07PluckedTextDemo(){return <Daily07Shell slug="plucked-text" physical><D07PluckedText {...settings['plucked-text']} className="daily07-physics"/></Daily07Shell>}
 export function Daily07SwooshTextDemo(){return <Daily07Shell slug="swoosh-text" physical><D07SwooshText {...settings['swoosh-text']} className="daily07-physics"/></Daily07Shell>}
@@ -3047,8 +3051,8 @@ export const kokonutSamples = [
   "component": "CardFlip",
   "path": "components/kokonutui/card-flip.tsx",
   "taxonomy": [
-    "media",
-    "transitions"
+    "layout",
+    "cards"
   ],
   "triggers": [
     "drag"
@@ -3725,6 +3729,21 @@ export const kokonutSettings = Object.fromEntries(kokonutSamples.map(sample=>[sa
 import {useSyncExternalStore as useSiteMediaStore} from "react";
 function useSiteLiveMotion(){return useSiteMediaStore(callback=>{const media=matchMedia("(prefers-reduced-motion: reduce)");media.addEventListener("change",callback);return()=>media.removeEventListener("change",callback)},()=>matchMedia("(prefers-reduced-motion: reduce)").matches,()=>true)}
 
+const siteRunTimers = new Map<number, () => void>();
+function siteRunCancel(id: number | undefined) { if (id === undefined) return; siteRunTimers.get(id)?.(); window.clearTimeout(id); }
+function siteRunDelay(fn: () => void, delay: number) {
+  const media = matchMedia("(prefers-reduced-motion: reduce)");
+  if (media.matches) { fn(); return 0; }
+  let id = 0;
+  const cleanup = () => { window.clearTimeout(id); media.removeEventListener("change", change); siteRunTimers.delete(id); };
+  const finish = () => { cleanup(); fn(); };
+  const change = () => { if (media.matches) finish(); };
+  id = window.setTimeout(finish, delay);
+  siteRunTimers.set(id, cleanup);
+  media.addEventListener("change", change);
+  return id;
+}
+
 
 /**
  * @author: @kokonutui
@@ -4306,7 +4325,7 @@ function ActionSearchBar({
 
   const closePalette = useCallback(
     (restoreFocus: boolean) => {
-      window.clearTimeout(holdTimer.current);
+      siteRunCancel(holdTimer.current);
       runToken.current += 1;
       setRunning(null);
       setOpenState(false);
@@ -4322,7 +4341,7 @@ function ActionSearchBar({
     [setOpenState]
   );
 
-  useEffect(() => () => window.clearTimeout(holdTimer.current), []);
+  useEffect(() => () => siteRunCancel(holdTimer.current), []);
 
   /* -- ⌘K, only while the palette is on screen -- */
 
@@ -4504,7 +4523,7 @@ function ActionSearchBar({
     }
     setRunning({ key: row.key, phase: "done" });
     setAnnouncement(`${row.item.label}, done`);
-    holdTimer.current = window.setTimeout(() => {
+    holdTimer.current = siteRunDelay(() => {
       if (token !== runToken.current) {
         return;
       }
@@ -20058,6 +20077,7 @@ export default function CardStack({
         <AnimatePresence>
           {open && (
             <DeckDetails
+              accent={accent}
               actionLabel={actionLabel}
               card={open}
               closeRef={closeRef}
@@ -20074,6 +20094,7 @@ export default function CardStack({
 }
 
 function DeckDetails({
+  accent,
   card,
   openId,
   actionLabel,
@@ -20081,6 +20102,7 @@ function DeckDetails({
   onClose,
   closeRef,
 }: {
+  accent: string;
   card: DeckCard;
   openId: string | null;
   actionLabel: string;
@@ -20092,6 +20114,7 @@ function DeckDetails({
     <motion.div
       animate={{ opacity: 1 }}
       className="daily07-deck-overlay absolute inset-0 z-[2000] flex items-center justify-center bg-white/85 p-3 dark:bg-zinc-950/85"
+      style={{ "--deck-accent": accent } as CSSProperties}
       exit={{ opacity: 0 }}
       initial={{ opacity: 0 }}
       onClick={(event) => {
@@ -51568,8 +51591,8 @@ export function PreviewPresence({children,...props}:any){
       "source": "components/kokonutui/action-search-bar.tsx",
       "target": "components/kokonutui/action-search-bar.tsx",
       "originalSha256": "657c92cf00dca08acce26ad44455e3b5ae1c34d30aa80c54d5fd7b927a0eb12f",
-      "sha256": "354db195494fcd679a90803d69437aa70bcb0af2fc0b87dfb28a8ff54d8d840d",
-      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
+      "sha256": "3dd0932cbcc1467e879f4478140430bba5f0efea71ae7020fe2863dc3ad773b7",
+      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
     },
     {
       "source": "components/kokonutui/activity-terrain.tsx",
@@ -51715,8 +51738,8 @@ export function PreviewPresence({children,...props}:any){
       "source": "components/kokonutui/card-stack.tsx",
       "target": "components/kokonutui/card-stack.tsx",
       "originalSha256": "c1c2b94515884adcc3ea2733dfe2c45395935e1bbfb744a87712c6c4f5d2a0ad",
-      "sha256": "88185808f6484fc268f0de0039e2867084502f45f87eaa3f068b7818717fe48f",
-      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
+      "sha256": "6dca6043b90122ce0dc462bea809a58d82e30d39220b7da29feb133f130e5bd5",
+      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
     },
     {
       "source": "components/kokonutui/carousel-cards.tsx",

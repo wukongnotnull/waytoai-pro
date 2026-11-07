@@ -797,6 +797,7 @@ export default function CardStack({
         <AnimatePresence>
           {open && (
             <DeckDetails
+              accent={accent}
               actionLabel={actionLabel}
               card={open}
               closeRef={closeRef}
@@ -813,6 +814,7 @@ export default function CardStack({
 }
 
 function DeckDetails({
+  accent,
   card,
   openId,
   actionLabel,
@@ -820,6 +822,7 @@ function DeckDetails({
   onClose,
   closeRef,
 }: {
+  accent: string;
   card: DeckCard;
   openId: string | null;
   actionLabel: string;
@@ -831,6 +834,7 @@ function DeckDetails({
     <motion.div
       animate={{ opacity: 1 }}
       className="daily07-deck-overlay absolute inset-0 z-[2000] flex items-center justify-center bg-white/85 p-3 dark:bg-zinc-950/85"
+      style={{ "--deck-accent": accent } as CSSProperties}
       exit={{ opacity: 0 }}
       initial={{ opacity: 0 }}
       onClick={(event) => {

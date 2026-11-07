@@ -13,8 +13,8 @@
       "source": "components/kokonutui/action-search-bar.tsx",
       "target": "components/kokonutui/action-search-bar.tsx",
       "originalSha256": "657c92cf00dca08acce26ad44455e3b5ae1c34d30aa80c54d5fd7b927a0eb12f",
-      "sha256": "354db195494fcd679a90803d69437aa70bcb0af2fc0b87dfb28a8ff54d8d840d",
-      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
+      "sha256": "3dd0932cbcc1467e879f4478140430bba5f0efea71ae7020fe2863dc3ad773b7",
+      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
     },
     {
       "source": "components/kokonutui/activity-terrain.tsx",
@@ -160,8 +160,8 @@
       "source": "components/kokonutui/card-stack.tsx",
       "target": "components/kokonutui/card-stack.tsx",
       "originalSha256": "c1c2b94515884adcc3ea2733dfe2c45395935e1bbfb744a87712c6c4f5d2a0ad",
-      "sha256": "88185808f6484fc268f0de0039e2867084502f45f87eaa3f068b7818717fe48f",
-      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
+      "sha256": "6dca6043b90122ce0dc462bea809a58d82e30d39220b7da29feb133f130e5bd5",
+      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
     },
     {
       "source": "components/kokonutui/carousel-cards.tsx",

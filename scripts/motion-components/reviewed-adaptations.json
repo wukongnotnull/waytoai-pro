@@ -5101,7 +5101,7 @@
     "pack": "kokonut",
     "path": "components/kokonutui/action-search-bar.tsx",
     "old": "\"use client\";",
-    "new": "\"use client\";\nimport {useSyncExternalStore as useSiteMediaStore} from \"react\";\nfunction useSiteLiveMotion(){return useSiteMediaStore(callback=>{const media=matchMedia(\"(prefers-reduced-motion: reduce)\");media.addEventListener(\"change\",callback);return()=>media.removeEventListener(\"change\",callback)},()=>matchMedia(\"(prefers-reduced-motion: reduce)\").matches,()=>true)}\n",
+    "new": "\"use client\";\nimport {useSyncExternalStore as useSiteMediaStore} from \"react\";\nfunction useSiteLiveMotion(){return useSiteMediaStore(callback=>{const media=matchMedia(\"(prefers-reduced-motion: reduce)\");media.addEventListener(\"change\",callback);return()=>media.removeEventListener(\"change\",callback)},()=>matchMedia(\"(prefers-reduced-motion: reduce)\").matches,()=>true)}\n\nconst siteRunTimers = new Map<number, () => void>();\nfunction siteRunCancel(id: number | undefined) { if (id === undefined) return; siteRunTimers.get(id)?.(); window.clearTimeout(id); }\nfunction siteRunDelay(fn: () => void, delay: number) {\n  const media = matchMedia(\"(prefers-reduced-motion: reduce)\");\n  if (media.matches) { fn(); return 0; }\n  let id = 0;\n  const cleanup = () => { window.clearTimeout(id); media.removeEventListener(\"change\", change); siteRunTimers.delete(id); };\n  const finish = () => { cleanup(); fn(); };\n  const change = () => { if (media.matches) finish(); };\n  id = window.setTimeout(finish, delay);\n  siteRunTimers.set(id, cleanup);\n  media.addEventListener(\"change\", change);\n  return id;\n}\n",
     "expectedCount": 1
   },
   {
@@ -5256,6 +5256,48 @@
     "path": "components/kokonutui/ink-background.tsx",
     "old": "if (!fluid) {",
     "new": "if (!fluid) {\n      if (root) root.dataset.graphicsFallback = \"true\";",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/action-search-bar.tsx",
+    "old": "holdTimer.current = window.setTimeout(",
+    "new": "holdTimer.current = siteRunDelay(",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/action-search-bar.tsx",
+    "old": "window.clearTimeout(holdTimer.current)",
+    "new": "siteRunCancel(holdTimer.current)",
+    "expectedCount": 2
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "            <DeckDetails\n              actionLabel=",
+    "new": "            <DeckDetails\n              accent={accent}\n              actionLabel=",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "function DeckDetails({\n  card,",
+    "new": "function DeckDetails({\n  accent,\n  card,",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "  card: DeckCard;\n  openId: string | null;",
+    "new": "  accent: string;\n  card: DeckCard;\n  openId: string | null;",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "className=\"daily07-deck-overlay absolute inset-0 z-[2000] flex items-center justify-center bg-white/85 p-3 dark:bg-zinc-950/85\"",
+    "new": "className=\"daily07-deck-overlay absolute inset-0 z-[2000] flex items-center justify-center bg-white/85 p-3 dark:bg-zinc-950/85\"\n      style={{ \"--deck-accent\": accent } as CSSProperties}",
     "expectedCount": 1
   }
 ]

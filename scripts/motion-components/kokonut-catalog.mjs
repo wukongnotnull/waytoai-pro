@@ -2754,8 +2754,8 @@ export const kokonutSamples = [
   "component": "CardFlip",
   "path": "components/kokonutui/card-flip.tsx",
   "taxonomy": [
-    "media",
-    "transitions"
+    "layout",
+    "cards"
   ],
   "triggers": [
     "drag"

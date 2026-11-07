@@ -2,6 +2,21 @@
 import {useSyncExternalStore as useSiteMediaStore} from "react";
 function useSiteLiveMotion(){return useSiteMediaStore(callback=>{const media=matchMedia("(prefers-reduced-motion: reduce)");media.addEventListener("change",callback);return()=>media.removeEventListener("change",callback)},()=>matchMedia("(prefers-reduced-motion: reduce)").matches,()=>true)}
 
+const siteRunTimers = new Map<number, () => void>();
+function siteRunCancel(id: number | undefined) { if (id === undefined) return; siteRunTimers.get(id)?.(); window.clearTimeout(id); }
+function siteRunDelay(fn: () => void, delay: number) {
+  const media = matchMedia("(prefers-reduced-motion: reduce)");
+  if (media.matches) { fn(); return 0; }
+  let id = 0;
+  const cleanup = () => { window.clearTimeout(id); media.removeEventListener("change", change); siteRunTimers.delete(id); };
+  const finish = () => { cleanup(); fn(); };
+  const change = () => { if (media.matches) finish(); };
+  id = window.setTimeout(finish, delay);
+  siteRunTimers.set(id, cleanup);
+  media.addEventListener("change", change);
+  return id;
+}
+
 
 /**
  * @author: @kokonutui
@@ -583,7 +598,7 @@ function ActionSearchBar({
 
   const closePalette = useCallback(
     (restoreFocus: boolean) => {
-      window.clearTimeout(holdTimer.current);
+      siteRunCancel(holdTimer.current);
       runToken.current += 1;
       setRunning(null);
       setOpenState(false);
@@ -599,7 +614,7 @@ function ActionSearchBar({
     [setOpenState]
   );
 
-  useEffect(() => () => window.clearTimeout(holdTimer.current), []);
+  useEffect(() => () => siteRunCancel(holdTimer.current), []);
 
   /* -- ⌘K, only while the palette is on screen -- */
 
@@ -781,7 +796,7 @@ function ActionSearchBar({
     }
     setRunning({ key: row.key, phase: "done" });
     setAnnouncement(`${row.item.label}, done`);
-    holdTimer.current = window.setTimeout(() => {
+    holdTimer.current = siteRunDelay(() => {
       if (token !== runToken.current) {
         return;
       }
