@@ -5089,5 +5089,173 @@
     "old": "        onPointerDown={handlePointerDown}\n        onPointerLeave={(e) => {",
     "new": "        onPointerDown={handlePointerDown}\n        onPointerMove={(e) => {\n          props.onPointerMove?.(e);\n          const box = e.currentTarget.getBoundingClientRect();\n          if (phaseRef.current === \"holding\" && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) {\n            endHold();\n            if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);\n          }\n        }}\n        onPointerLeave={(e) => {",
     "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/action-search-bar.tsx",
+    "old": "useReducedMotion()",
+    "new": "useSiteLiveMotion()",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/action-search-bar.tsx",
+    "old": "\"use client\";",
+    "new": "\"use client\";\nimport {useSyncExternalStore as useSiteMediaStore} from \"react\";\nfunction useSiteLiveMotion(){return useSiteMediaStore(callback=>{const media=matchMedia(\"(prefers-reduced-motion: reduce)\");media.addEventListener(\"change\",callback);return()=>media.removeEventListener(\"change\",callback)},()=>matchMedia(\"(prefers-reduced-motion: reduce)\").matches,()=>true)}\n",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "useReducedMotion()",
+    "new": "useSiteLiveMotion()",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "\"use client\";",
+    "new": "\"use client\";\nimport {useSyncExternalStore as useSiteMediaStore} from \"react\";\nfunction useSiteLiveMotion(){return useSiteMediaStore(callback=>{const media=matchMedia(\"(prefers-reduced-motion: reduce)\");media.addEventListener(\"change\",callback);return()=>media.removeEventListener(\"change\",callback)},()=>matchMedia(\"(prefers-reduced-motion: reduce)\").matches,()=>true)}\n\nfunction AnimatePresence(props:any){return useSiteLiveMotion()?<>{props.children}</>:<SiteDaily07Presence {...props}/>;}\n",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/morphic-navbar.tsx",
+    "old": "useReducedMotion()",
+    "new": "useSiteLiveMotion()",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/morphic-navbar.tsx",
+    "old": "\"use client\";",
+    "new": "\"use client\";\nimport {useSyncExternalStore as useSiteMediaStore} from \"react\";\nfunction useSiteLiveMotion(){return useSiteMediaStore(callback=>{const media=matchMedia(\"(prefers-reduced-motion: reduce)\");media.addEventListener(\"change\",callback);return()=>media.removeEventListener(\"change\",callback)},()=>matchMedia(\"(prefers-reduced-motion: reduce)\").matches,()=>true)}\n",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/particle-button.tsx",
+    "old": "useReducedMotion()",
+    "new": "useSiteLiveMotion()",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/particle-button.tsx",
+    "old": "\"use client\";",
+    "new": "\"use client\";\nimport {useSyncExternalStore as useSiteMediaStore} from \"react\";\nfunction useSiteLiveMotion(){return useSiteMediaStore(callback=>{const media=matchMedia(\"(prefers-reduced-motion: reduce)\");media.addEventListener(\"change\",callback);return()=>media.removeEventListener(\"change\",callback)},()=>matchMedia(\"(prefers-reduced-motion: reduce)\").matches,()=>true)}\n",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/morphic-navbar.tsx",
+    "old": "import Link from \"next/link\";",
+    "new": "const Link = \"a\";",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/morphic-navbar.tsx",
+    "old": "import { usePathname } from \"next/navigation\";",
+    "new": "const usePathname = () => window.location.pathname;",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/rain-glass-background.tsx",
+    "old": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1800&q=80&auto=format&fit=crop",
+    "new": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fef3c7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2338bdf8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22500%22%20fill%3D%22url%28%23sky%29%22%2F%3E%3Ccircle%20cx%3D%22630%22%20cy%3D%22100%22%20r%3D%2255%22%20fill%3D%22%23fff7ed%22%2F%3E%3Cpath%20d%3D%22M0%20380L230%20170L430%20360L600%20210L800%20380V500H0Z%22%20fill%3D%22%23334155%22%2F%3E%3Cpath%20d%3D%22M0%20420L310%20300L620%20430L800%20350V500H0Z%22%20fill%3D%22%230f766e%22%2F%3E%3C%2Fsvg%3E",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/halftone-background.tsx",
+    "old": "introStart = performance.now();",
+    "new": "introStart = Math.max(performance.now(), Number.EPSILON);",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/action-search-bar.tsx",
+    "old": "  useLayoutEffect(() => {\n    const panel = panelRef.current;\n    if (!(open && panel && fadeNextOpen.current)) {\n      return;\n    }\n    fadeNextOpen.current = false;\n    panel.animate([{ opacity: 0 }, { opacity: 1 }], {\n      duration: 120,\n      easing: EASE_OUT,\n    });\n  }, [open]);",
+    "new": "  useLayoutEffect(() => {\n    const panel = panelRef.current;\n    if (!(open && panel && fadeNextOpen.current)) {\n      return;\n    }\n    fadeNextOpen.current = false;\n    if (reduce) return;\n    const animation = panel.animate([{ opacity: 0 }, { opacity: 1 }], {\n      duration: 120,\n      easing: EASE_OUT,\n    });\n    return () => animation.cancel();\n  }, [open, reduce]);",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/action-search-bar.tsx",
+    "old": "  useLayoutEffect(() => {\n    const list = listRef.current;\n    const dir = slideNext.current;\n    slideNext.current = 0;\n    if (!list || dir === 0) {\n      return;\n    }\n    list.animate(\n      [\n        {\n          transform: reduce ? \"none\" : `translateX(${dir * 14}px)`,\n          opacity: 0,\n        },\n        { transform: \"none\", opacity: 1 },\n      ],\n      { duration: 200, easing: EASE_OUT }\n    );\n  }, [stack.length]);",
+    "new": "  useLayoutEffect(() => {\n    const list = listRef.current;\n    const dir = slideNext.current;\n    slideNext.current = 0;\n    if (!list || dir === 0 || reduce) {\n      return;\n    }\n    const animation = list.animate(\n      [\n        {\n          transform: reduce ? \"none\" : `translateX(${dir * 14}px)`,\n          opacity: 0,\n        },\n        { transform: \"none\", opacity: 1 },\n      ],\n      { duration: 200, easing: EASE_OUT }\n    );\n    return () => animation.cancel();\n  }, [stack.length, reduce]);",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "  AnimatePresence,",
+    "new": "  AnimatePresence as SiteDaily07Presence,",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "  const tick = useCallback(",
+    "new": "  // Finish the committed order directly when native motion reduction freezes RAF.\n  useEffect(() => {\n    if (!reduceMotion) return;\n    cancelAnimationFrame(raf.current);\n    raf.current = 0;\n    drag.current = null;\n    progress.current = 0;\n    orderRef.current.forEach((index, depth) => {\n      bodies.current[index].phase = \"rest\";\n      bodies.current[index].z = null;\n      advance(index, depth, 0);\n    });\n  }, [reduceMotion, advance]);\n\n  const tick = useCallback(",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/morphic-navbar.tsx",
+    "old": "window.history.pushState(null, \"\", href);",
+    "new": "window.location.hash = href;",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "function DeckDetails({\n  card,\n  openId,\n  actionLabel,\n  onAction,\n  onClose,\n  closeRef,\n}: {\n  card: DeckCard;\n  openId: string | null;\n  actionLabel: string;\n  onAction?: (card: DeckCard) => void;\n  onClose: () => void;\n  closeRef: RefObject<HTMLButtonElement | null>;\n}) {\n  return (\n    <motion.div\n      animate={{ opacity: 1 }}\n      className=\"absolute inset-0 z-[2000] flex items-center justify-center bg-white/85 p-3 dark:bg-zinc-950/85\"\n      exit={{ opacity: 0 }}\n      initial={{ opacity: 0 }}\n      onClick={(event) => {\n        if (event.target === event.currentTarget) {\n          onClose();\n        }\n      }}\n      transition={{ duration: 0.2, ease: EASE_OUT }}\n    >\n      <motion.div\n        aria-label={card.title}\n        aria-modal=\"true\"\n        className=\"relative flex max-h-full w-full max-w-sm flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-2 shadow-[0_24px_48px_-12px_rgb(0_0_0/0.25)] dark:border-zinc-800 dark:bg-zinc-900\"\n        layoutDependency={openId}\n        layoutId={`deck-${card.id}`}\n        role=\"dialog\"\n        transition={LAYOUT_SPRING}\n      >\n        <motion.div\n          className=\"relative aspect-[2/1] w-full shrink-0 overflow-hidden rounded-xl\"\n          layoutDependency={openId}\n          layoutId={`deck-art-${card.id}`}\n          transition={LAYOUT_SPRING}\n        >\n          {card.art}\n        </motion.div>\n        <motion.div\n          animate={{ opacity: 1, y: 0 }}\n          className=\"min-h-0 overflow-y-auto px-2 pt-3 pb-1\"\n          exit={{ opacity: 0, transition: { duration: 0.1 } }}\n          initial={{ opacity: 0, y: 6 }}\n          transition={{ duration: 0.25, delay: 0.08, ease: EASE_OUT }}\n        >\n          <div className=\"flex items-baseline justify-between gap-3\">\n            <h3 className=\"font-medium text-base text-zinc-900 dark:text-zinc-100\">\n              {card.title}\n            </h3>\n            {card.price && (\n              <span className=\"text-sm text-zinc-900 tabular-nums dark:text-zinc-100\">\n                {card.price}\n              </span>\n            )}\n          </div>\n          <p className=\"text-xs text-zinc-500 dark:text-zinc-400\">\n            {card.subtitle}\n          </p>\n          <p className=\"mt-2 text-sm text-zinc-600 leading-relaxed dark:text-zinc-300\">\n            {card.description}\n          </p>\n          <dl className=\"mt-3 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800\">\n            {card.specs.map((spec) => (\n              <div\n                className=\"min-w-0 bg-white px-2.5 py-2 dark:bg-zinc-900\"\n                key={spec.label}\n              >\n                <dt className=\"text-[11px] text-zinc-500 dark:text-zinc-400\">\n                  {spec.label}\n                </dt>\n                <dd className=\"truncate text-xs text-zinc-900 dark:text-zinc-100\">\n                  {spec.value}\n                </dd>\n              </div>\n            ))}\n          </dl>\n          <button\n            className=\"mt-3 h-9 w-full rounded-lg bg-[var(--deck-accent)] font-medium text-sm text-white transition-[filter] duration-150 ease-out hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 active:brightness-95 dark:focus-visible:ring-offset-zinc-900\"\n            onClick={() => onAction?.(card)}\n            type=\"button\"\n          >\n            {actionLabel}\n          </button>\n        </motion.div>\n        <button\n          aria-label=\"Close details\"\n          className=\"absolute top-4 right-4 flex size-7 items-center justify-center rounded-full bg-white text-zinc-600 transition-colors duration-150 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100\"\n          onClick={onClose}\n          ref={closeRef}\n          type=\"button\"\n        >\n          <X className=\"size-3.5\" />\n        </button>\n      </motion.div>\n    </motion.div>\n  );\n}\n",
+    "new": "function DeckDetails({\n  card,\n  openId,\n  actionLabel,\n  onAction,\n  onClose,\n  closeRef,\n}: {\n  card: DeckCard;\n  openId: string | null;\n  actionLabel: string;\n  onAction?: (card: DeckCard) => void;\n  onClose: () => void;\n  closeRef: RefObject<HTMLButtonElement | null>;\n}) {\n  return createPortal(\n    <motion.div\n      animate={{ opacity: 1 }}\n      className=\"daily07-deck-overlay absolute inset-0 z-[2000] flex items-center justify-center bg-white/85 p-3 dark:bg-zinc-950/85\"\n      exit={{ opacity: 0 }}\n      initial={{ opacity: 0 }}\n      onClick={(event) => {\n        if (event.target === event.currentTarget) {\n          onClose();\n        }\n      }}\n      transition={{ duration: 0.2, ease: EASE_OUT }}\n    >\n      <motion.div\n        aria-label={card.title}\n        aria-modal=\"true\"\n        className=\"relative flex max-h-full w-full max-w-sm flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-2 shadow-[0_24px_48px_-12px_rgb(0_0_0/0.25)] dark:border-zinc-800 dark:bg-zinc-900\"\n        layoutDependency={openId}\n        layoutId={`deck-${card.id}`}\n        role=\"dialog\"\n        transition={LAYOUT_SPRING}\n      >\n        <motion.div\n          className=\"relative aspect-[2/1] w-full shrink-0 overflow-hidden rounded-xl\"\n          layoutDependency={openId}\n          layoutId={`deck-art-${card.id}`}\n          transition={LAYOUT_SPRING}\n        >\n          {card.art}\n        </motion.div>\n        <motion.div\n          animate={{ opacity: 1, y: 0 }}\n          className=\"min-h-0 overflow-y-auto px-2 pt-3 pb-1\"\n          exit={{ opacity: 0, transition: { duration: 0.1 } }}\n          initial={{ opacity: 0, y: 6 }}\n          transition={{ duration: 0.25, delay: 0.08, ease: EASE_OUT }}\n        >\n          <div className=\"flex items-baseline justify-between gap-3\">\n            <h3 className=\"font-medium text-base text-zinc-900 dark:text-zinc-100\">\n              {card.title}\n            </h3>\n            {card.price && (\n              <span className=\"text-sm text-zinc-900 tabular-nums dark:text-zinc-100\">\n                {card.price}\n              </span>\n            )}\n          </div>\n          <p className=\"text-xs text-zinc-500 dark:text-zinc-400\">\n            {card.subtitle}\n          </p>\n          <p className=\"mt-2 text-sm text-zinc-600 leading-relaxed dark:text-zinc-300\">\n            {card.description}\n          </p>\n          <dl className=\"mt-3 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800\">\n            {card.specs.map((spec) => (\n              <div\n                className=\"min-w-0 bg-white px-2.5 py-2 dark:bg-zinc-900\"\n                key={spec.label}\n              >\n                <dt className=\"text-[11px] text-zinc-500 dark:text-zinc-400\">\n                  {spec.label}\n                </dt>\n                <dd className=\"truncate text-xs text-zinc-900 dark:text-zinc-100\">\n                  {spec.value}\n                </dd>\n              </div>\n            ))}\n          </dl>\n          <button\n            className=\"mt-3 h-9 w-full rounded-lg bg-[var(--deck-accent)] font-medium text-sm text-white transition-[filter] duration-150 ease-out hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 active:brightness-95 dark:focus-visible:ring-offset-zinc-900\"\n            onClick={() => onAction?.(card)}\n            type=\"button\"\n          >\n            {actionLabel}\n          </button>\n        </motion.div>\n        <button\n          aria-label=\"Close details\"\n          className=\"absolute top-4 right-4 flex size-7 items-center justify-center rounded-full bg-white text-zinc-600 transition-colors duration-150 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100\"\n          onClick={onClose}\n          ref={closeRef}\n          type=\"button\"\n        >\n          <X className=\"size-3.5\" />\n        </button>\n      </motion.div>\n    </motion.div>, document.body\n  );\n}\n",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nimport {createPortal} from \"react-dom\";",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/drape-background.tsx",
+    "old": "if (!(root && canvas && gl && probe)) {",
+    "new": "if (!(root && canvas && gl && probe)) {\n      if (root) root.dataset.graphicsFallback = \"true\";",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/drape-background.tsx",
+    "old": "if (!renderer) {",
+    "new": "if (!renderer) {\n      if (root) root.dataset.graphicsFallback = \"true\";",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/rain-glass-background.tsx",
+    "old": "if (!(root && canvas && probe && pane && water && clear)) {",
+    "new": "if (!(root && canvas && probe && pane && water && clear)) {\n      if (root) root.dataset.graphicsFallback = \"true\";",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/caustics-background.tsx",
+    "old": "if (!(root && canvas && probe && water)) {",
+    "new": "if (!(root && canvas && probe && water)) {\n      if (root) root.dataset.graphicsFallback = \"true\";",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ink-background.tsx",
+    "old": "if (!fluid) {",
+    "new": "if (!fluid) {\n      if (root) root.dataset.graphicsFallback = \"true\";",
+    "expectedCount": 1
   }
 ]
