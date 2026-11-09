@@ -365,6 +365,48 @@
       "originalSha256": "01a41ce3712048687e3cb96e3835a2b6e88b864ece1ff058a7fed82501e28c5d",
       "sha256": "334a9a129f44cb8b110072362b7075fd09f9fcc99a208f011d3079764761333a",
       "adaptation": "module alias only; Cancel and finish only local pending state delays on native reduction; preserve normal virtual-clock timing and cancellation.; Cancel and finish only local pending state delays on native reduction; preserve normal virtual-clock timing and cancellation.; Selection measurement remains functional when visual RAF is frozen.; Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox."
+    },
+    {
+      "source": "components/kokonutui/bento-grid.tsx",
+      "target": "components/kokonutui/bento-grid.tsx",
+      "originalSha256": "02ae32d79145f781b4580b9101fa6eab1fc3ab8ed0207fc2165bb6ef800a7f51",
+      "sha256": "612399dcfba6cbf3d1a052aa1fe22f11ebfd9c9729ad217219f1622b25785ac9",
+      "adaptation": "module alias only; expose immediate size content under reduced motion; pass reduced mode to each card; select the settled content; render one fully visible size body under frozen clock; close conditional size body; leave upstream animated behavior by default; pass the host preference to the widget"
+    },
+    {
+      "source": "components/kokonutui/marker-text.tsx",
+      "target": "components/kokonutui/marker-text.tsx",
+      "originalSha256": "c340d25f469f143991fc60e78b8abbb9c4ffaec5892e5bb46d60fda48024081b",
+      "sha256": "254bb3f4d71c3421c8018cd85c4af2b3a803f65d5bf9d505c945d7b424f0af21",
+      "adaptation": "module alias only; report static drawn strokes once without a frozen timer; arm immediately when native reduction freezes the preview frame scheduler; arm immediately when native reduction freezes the preview frame scheduler; arm immediately when native reduction freezes the preview frame scheduler; arm immediately when native reduction freezes the preview frame scheduler"
+    },
+    {
+      "source": "components/kokonutui/split-flap-text.tsx",
+      "target": "components/kokonutui/split-flap-text.tsx",
+      "originalSha256": "229788be435b89f02e54ed170157392edf2970ef57b2201752458e3f18d08bd9",
+      "sha256": "7fcac3ed11a249e990a2a39fd11ba8f1f9af31b5bb2da04bd983a2cd346045d0",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/kokonutui/switch-button.tsx",
+      "target": "components/kokonutui/switch-button.tsx",
+      "originalSha256": "64ddb2ea9b310c15d9e8b4da2a131b2ece3de378402754fe9561348db77a29ab",
+      "sha256": "daa7003bd65aaa233ddf3d0ffdad5894c94b4316a2d88e4c75669011241cdc08",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/kokonutui/dot-field.tsx",
+      "target": "components/kokonutui/dot-field.tsx",
+      "originalSha256": "a7ea0dfda7d6ae297229ffbc61958b154a729565f6002b04548eee518161211b",
+      "sha256": "d7ec99a154f406ec1fdb71ea7f30cf95ceacd7b027f0466756490dc645f78d2d",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/kokonutui/smooth-tab.tsx",
+      "target": "components/kokonutui/smooth-tab.tsx",
+      "originalSha256": "208d60717174642723193a624864b4323e44d5e29b2ea820be68a4de6991213c",
+      "sha256": "60064a2ab58c5baf71419d5c9ba7aeb63e385123bb44bf2e9c51e7b5fc019c20",
+      "adaptation": "module alias only; settle any active spring synchronously before the preview clock freezes; keep tab, clip and painted panel in sync in static mode; include the synchronous painter in the settle closure; drop the unused reduced-mode animation curve"
     }
   ]
 }

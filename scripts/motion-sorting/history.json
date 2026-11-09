@@ -859,6 +859,38 @@
         "kokonut--ai-tool-approval",
         "kokonut--ai-autocomplete"
       ]
+    },
+    {
+      "at": "2026-11-09T21:09:22.000Z",
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-10-0500-motion-daily-design.md",
+      "summary": "First local catalog build of N023–N036 and K071–K076",
+      "refs": [
+        "animata--direction-card",
+        "animata--expense-tracker",
+        "animata--sleep-tracker",
+        "animata--led-board",
+        "animata--collab-card",
+        "animata--webhooks-card",
+        "animata--interactive-grid",
+        "animata--ripple-button",
+        "animata--animatedtimeline",
+        "animata--double-underline",
+        "animata--speed-dial",
+        "animata--disclose-image",
+        "animata--expandable",
+        "animata--transition-list",
+        "kokonut--bento-grid",
+        "kokonut--marker-text",
+        "kokonut--split-flap-text",
+        "kokonut--switch-button",
+        "kokonut--dot-field",
+        "kokonut--smooth-tab"
+      ],
+      "files": [
+        "scripts/motion-components/animata-catalog.mjs",
+        "scripts/motion-components/kokonut-catalog.mjs"
+      ]
     }
   ],
   "updates": [

@@ -1,7 +1,12 @@
+import { day10Refs, checkDay10 } from './daily-20261110-checks.mjs'
 import {fiftyRefs,checkFifty} from './fifty-checks.mjs'
 import assert from 'node:assert/strict'
 import {readable} from './reduced-checks.mjs'
 export async function checkDaily(page,f,e){
+ if (day10Refs.has(e.ref || e.pack + "--" + e.slug)) {
+   const reduced = await f.locator("html").getAttribute("data-static") === "true"
+   return checkDay10(page, f, e.slug, reduced ? "initial" : "normal")
+ }
  if(fiftyRefs.has(e.ref||e.pack+'--'+e.slug))return checkFifty(page,f,e)
  if(e.pack==='smoothui'){const {checkSmoothui}=await import('./smoothui-checks.mjs');return checkSmoothui(page,f,e)}
  if(e.pack==='animata'){const {checkAnimata}=await import('./animata-checks.mjs');return checkAnimata(page,f,e)}

@@ -24,7 +24,10 @@
 
 ## 当前来源与目录
 
-当前生成目录为原 Motion Prompt 192项、Lucian 200项和外部组件225项，共617项。本轮基于不可变main `82626dd68dd58e7ddc06d7e579de2e96618e71e5`（597/205），增加Kokonut K031–K050共20项，沿用既有锁定提交，不升级来源或依赖。新增包括贡献地形、活动环、区间指标、运行时间条、液体容量、状态岛、文章定位、联系印样、灯箱、翻页、撕票、长按、撤销、购物车、快捷命令、账户菜单及四项本地文字/选择/审批交互。AI命名示例均用本地确定性回调，不请求模型或外部服务；自制图像内嵌本地SVG。候选、重复、修复和未验收项不计正式新增；本轮差异、验收、发布和清理状态统一见[每日二十项验收入口](../../../docs/wukong-code-project/qa/motion-daily-20261106/verification.md)及其引用的唯一记录。此前批次见[11月5日入口](../../../docs/wukong-code-project/qa/motion-daily-20261105/verification.md)和[五十项入口](../../../docs/wukong-code-project/qa/motion-fifty-20261104/verification.md)。数量不是未来收录上限。
+11 月 10 日批次基于 `777006e`，增加 Animata N023–N036 与 Kokonut K071–K076 共 20 项。目录在该基线上为 637 项，其中 245 项是外部组件。PR #115 的已交付条目纳入查重，留在原 PR。设计与本地验收见[本轮规范](../../../docs/wukong-code-project/specs/2026-11-10-0500-motion-daily-design.md)和[验收入口](../../../docs/wukong-code-project/qa/motion-daily-20261110/verification.md)。定时任务以提交、推送和创建 PR 为交付终点。
+
+
+上一批基线包含原 Motion Prompt 192项、Lucian 200项和外部组件225项，共617项。本轮基于不可变main `82626dd68dd58e7ddc06d7e579de2e96618e71e5`（597/205），增加Kokonut K031–K050共20项，沿用既有锁定提交，不升级来源或依赖。新增包括贡献地形、活动环、区间指标、运行时间条、液体容量、状态岛、文章定位、联系印样、灯箱、翻页、撕票、长按、撤销、购物车、快捷命令、账户菜单及四项本地文字/选择/审批交互。AI命名示例均用本地确定性回调，不请求模型或外部服务；自制图像内嵌本地SVG。候选、重复、修复和未验收项不计正式新增；本轮差异、验收、发布和清理状态统一见[每日二十项验收入口](../../../docs/wukong-code-project/qa/motion-daily-20261106/verification.md)及其引用的唯一记录。此前批次见[11月5日入口](../../../docs/wukong-code-project/qa/motion-daily-20261105/verification.md)和[五十项入口](../../../docs/wukong-code-project/qa/motion-fifty-20261104/verification.md)。数量不是未来收录上限。
 
 | 来源 | 锁定版本 | 本地完整许可 |
 | --- | --- | --- |
@@ -70,6 +73,8 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 | `scripts/build-motion-components.mjs` / `npm run build:motion-components` | 从本地输入生成IIFE bundle、预览HTML、CSS/字体、目录、许可及多文件参考代码；`theme.css`也是生成文件 |
 | `scripts/import-lucian-motion.mjs <checkout>` | 按锁定版本生成Lucian目录、200个预览、MIT参考代码及播放器 |
 | `scripts/build-motion-named-code.mjs` | 原集合命名参考代码；重新导入Lucian后执行，更新 `public/motion-prompt/code/` |
+
+`node scripts/import-motion-components.mjs --source animata <锁定 checkout>` 可为已收录且仓库与提交未变的审计来源重新导入当前锁定文件。单来源模式使用相同 Git 对象与本地输入校验，保留其他来源输出。新增来源或更换提交仍须全量导入。
 
 当前外部组件导入器和生成器支持输入锁中的十一个来源，新增来源保留逐文件原始/适配摘要，见vendor的`imported-files.json`。增加来源或条目需要审查导入、依赖、许可、主题、计数和生成代码，不是只添加目录数据。具体缺口见文末待办。
 

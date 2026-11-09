@@ -1,3 +1,9 @@
+import WidgetGrid, { type WidgetLayoutItem } from '@kokonut/components/kokonutui/bento-grid'
+import { MarkerText, Mark } from '@kokonut/components/kokonutui/marker-text'
+import SplitFlapText from '@kokonut/components/kokonutui/split-flap-text'
+import SwitchButton from '@kokonut/components/kokonutui/switch-button'
+import DotField from '@kokonut/components/kokonutui/dot-field'
+import SmoothTab from '@kokonut/components/kokonutui/smooth-tab'
 import ActivityTerrain from '@kokonut/components/kokonutui/activity-terrain'
 import AppleActivityCard from '@kokonut/components/kokonutui/apple-activity-card'
 import MetricCard from '@kokonut/components/kokonutui/metric-card'
@@ -158,4 +164,63 @@ export function Daily06AIModelSelectorDemo(){const [value,setValue]=useState({mo
 export function Daily06AIToolApprovalDemo(){const [calls,setCalls]=useState<any[]>([{id:'local-review',tool:'read_file',title:'Review local fixture',input:{file:'draft.txt'},reason:'Local approval state demo; nothing is read',state:'approval-requested'}]);return <Daily06Shell slug="ai-tool-approval" result={'Local tool state: '+calls[0].state}><AIToolApproval calls={calls} onRespond={(id,approved)=>setCalls(calls.map(c=>({...c,state:approved?'output-available':'output-denied',output:approved?['Local fixture approved; no command executed']:[]})))} className="daily06-widget"/></Daily06Shell>}
 export function Daily06AIAutocompleteDemo(){const [text,setText]=useState('');return <Daily06Shell slug="ai-autocomplete" result={'Local text: '+text}><AIAutocomplete {...settings['ai-autocomplete']} value={text} onValueChange={setText} suggest={text=>text.trim()&&!text.endsWith('local completion.')?' local completion.':null} className="daily06-widget"/></Daily06Shell>}
 
-mount({"activity-terrain":Daily06ActivityTerrainDemo,"apple-activity-card":Daily06AppleActivityCardDemo,"metric-card":Daily06MetricCardDemo,"uptime-card":Daily06UptimeCardDemo,"liquid-gauge":Daily06LiquidGaugeDemo,"status-island":Daily06StatusIslandDemo,"scroll-index":Daily06ScrollIndexDemo,"contact-sheet":Daily06ContactSheetDemo,"lightbox-grid":Daily06LightboxGridDemo,"page-flip":Daily06PageFlipDemo,"tear-button":Daily06TearButtonDemo,"hold-button":Daily06HoldButtonDemo,"undo-button":Daily06UndoButtonDemo,"cart-button":Daily06AddToCartButtonDemo,"command-button":Daily06CommandButtonDemo,"profile-dropdown":Daily06ProfileDropdownDemo,"ai-inline-edit":Daily06AIInlineEditDemo,"ai-model-selector":Daily06AIModelSelectorDemo,"ai-tool-approval":Daily06AIToolApprovalDemo,"ai-autocomplete":Daily06AIAutocompleteDemo,'avatar-picker':Daily05AvatarDemo,'boarding-pass':Daily05BoardingDemo,'card-field':Daily05CardDemo,'clip-trimmer':Daily05ClipDemo,'currency-transfer':Daily05TransferDemo,'detent-dial':Daily05DetentDemo,'focal-point-picker':Daily05FocalDemo,'marking-menu':Daily05MarkingDemo,'photo-straighten':Daily05StraightenDemo,'pull-cord':Daily05CordDemo,'receipt-printer':Daily05ReceiptDemo,'signature-pad':Daily05SignatureDemo,'stay-picker':Daily05StayDemo,'synced-transcript':Daily05TranscriptDemo,'team-selector':Daily05TeamDemo,'timezone-planner':Daily05TimezoneDemo,'ai-agent-lanes':Daily05LanesDemo,'ai-memory':Daily05MemoryDemo,'ai-message-queue':Daily05QueueDemo,'ai-redact':Daily05RedactDemo,'amount-pad':AmountPadDemo,'tip-selector':TipSelectorDemo,'seat-map':SeatMapDemo,'spending-ring':SpendingRingDemo,'save-button':SaveCollectionDemo,'ai-token-alternatives':TokenAlternativesDemo,'ai-diff-review':DiffReviewDemo,'ai-branches':ConversationBranchesDemo,'slot-picker':SlotPickerDemo,'location-picker':LocationPickerDemo})
+
+function Day10Kokonut({ children, result }: { children: React.ReactNode; result?: string }) {
+  const { reduced } = usePreviewMotion()
+  return <main className="day10-demo" data-reduced={reduced}>{children}{result && <output>{result}</output>}</main>
+}
+
+export function Daily10WidgetGridDemo() {
+  const { reduced } = usePreviewMotion()
+  const config = settings['bento-grid']
+  const items = React.useMemo(() => config.items.map(title => ({ id: title, title, defaultSpan: 2, render: (size: string) => <small>{size.toUpperCase()} view</small> })), [config])
+  const [layout, setLayout] = useState<WidgetLayoutItem[]>(() => items.map(item => ({ id: item.id, span: 2 })))
+  return <Day10Kokonut result={layout.map(item => item.id + ' ' + item.span).join(' · ')}>
+    <WidgetGrid still={reduced} className="day10-bento" items={items} layout={layout} rowHeight={config.rowHeight} onLayoutChange={setLayout} />
+  </Day10Kokonut>
+}
+
+export function Daily10MarkerTextDemo() {
+  const [show, setShow] = useState(false)
+  const [drawn, setDrawn] = useState(false)
+  return <Day10Kokonut result={drawn ? 'Annotations drawn' : 'Study notes'}>
+    <MarkerText className="day10-markers" show={show} gap={settings['marker-text'].gap} onDrawn={() => setDrawn(true)}>
+      <Mark>Review the draft</Mark> before <Mark type="circle">Friday</Mark>, then send the <Mark type="box">final notes</Mark>.
+    </MarkerText>
+    <button className="day10-control" onClick={() => { setDrawn(false); setShow(!show) }}>{show ? 'Hide annotations' : 'Draw annotations'}</button>
+  </Day10Kokonut>
+}
+
+export function Daily10SplitFlapTextDemo() {
+  const [index, setIndex] = useState(0)
+  const config = settings['split-flap-text']
+  return <Day10Kokonut>
+    <div className="day10-flaps"><SplitFlapText text={config.lines[index]} length={config.length} /></div>
+    <button className="day10-control" onClick={() => setIndex(1 - index)}>Change board message</button>
+  </Day10Kokonut>
+}
+
+export function Daily10SwitchButtonDemo() {
+  const [theme, setTheme] = useState('light')
+  return <Day10Kokonut result={'Local theme: ' + theme}>
+    <div className="day10-theme"><span>Local reading surface</span><SwitchButton size="default" reveal showLabel onThemeChange={setTheme} /></div>
+  </Day10Kokonut>
+}
+
+export function Daily10DotFieldDemo() {
+  const { reduced } = usePreviewMotion()
+  return <Day10Kokonut>
+    <DotField key={String(reduced)} className="day10-dot-field" {...settings['dot-field']}><span>Touch the dot field</span></DotField>
+  </Day10Kokonut>
+}
+
+export function Daily10SmoothTabDemo() {
+  const config = settings['smooth-tab']
+  const [value, setValue] = useState(config.defaultTabId)
+  return <Day10Kokonut>
+    <style>{'.day10-tabs [role=tabpanel] { min-height: 88px; padding: 12px; }'}</style>
+    <SmoothTab className="day10-tabs" label="Local panels" value={value} onChange={setValue} items={config.titles.map(title => ({ id: title.toLowerCase(), title, content: <p>{title} panel</p> }))} />
+  </Day10Kokonut>
+}
+
+mount({'bento-grid':Daily10WidgetGridDemo, 'marker-text':Daily10MarkerTextDemo, 'split-flap-text':Daily10SplitFlapTextDemo, 'switch-button':Daily10SwitchButtonDemo, 'dot-field':Daily10DotFieldDemo, 'smooth-tab':Daily10SmoothTabDemo, "activity-terrain":Daily06ActivityTerrainDemo,"apple-activity-card":Daily06AppleActivityCardDemo,"metric-card":Daily06MetricCardDemo,"uptime-card":Daily06UptimeCardDemo,"liquid-gauge":Daily06LiquidGaugeDemo,"status-island":Daily06StatusIslandDemo,"scroll-index":Daily06ScrollIndexDemo,"contact-sheet":Daily06ContactSheetDemo,"lightbox-grid":Daily06LightboxGridDemo,"page-flip":Daily06PageFlipDemo,"tear-button":Daily06TearButtonDemo,"hold-button":Daily06HoldButtonDemo,"undo-button":Daily06UndoButtonDemo,"cart-button":Daily06AddToCartButtonDemo,"command-button":Daily06CommandButtonDemo,"profile-dropdown":Daily06ProfileDropdownDemo,"ai-inline-edit":Daily06AIInlineEditDemo,"ai-model-selector":Daily06AIModelSelectorDemo,"ai-tool-approval":Daily06AIToolApprovalDemo,"ai-autocomplete":Daily06AIAutocompleteDemo,'avatar-picker':Daily05AvatarDemo,'boarding-pass':Daily05BoardingDemo,'card-field':Daily05CardDemo,'clip-trimmer':Daily05ClipDemo,'currency-transfer':Daily05TransferDemo,'detent-dial':Daily05DetentDemo,'focal-point-picker':Daily05FocalDemo,'marking-menu':Daily05MarkingDemo,'photo-straighten':Daily05StraightenDemo,'pull-cord':Daily05CordDemo,'receipt-printer':Daily05ReceiptDemo,'signature-pad':Daily05SignatureDemo,'stay-picker':Daily05StayDemo,'synced-transcript':Daily05TranscriptDemo,'team-selector':Daily05TeamDemo,'timezone-planner':Daily05TimezoneDemo,'ai-agent-lanes':Daily05LanesDemo,'ai-memory':Daily05MemoryDemo,'ai-message-queue':Daily05QueueDemo,'ai-redact':Daily05RedactDemo,'amount-pad':AmountPadDemo,'tip-selector':TipSelectorDemo,'seat-map':SeatMapDemo,'spending-ring':SpendingRingDemo,'save-button':SaveCollectionDemo,'ai-token-alternatives':TokenAlternativesDemo,'ai-diff-review':DiffReviewDemo,'ai-branches':ConversationBranchesDemo,'slot-picker':SlotPickerDemo,'location-picker':LocationPickerDemo})

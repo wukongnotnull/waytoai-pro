@@ -169,7 +169,13 @@
         "components/kokonutui/ai-inline-edit.tsx",
         "components/kokonutui/ai-model-selector.tsx",
         "components/kokonutui/ai-tool-approval.tsx",
-        "components/kokonutui/ai-autocomplete.tsx"
+        "components/kokonutui/ai-autocomplete.tsx",
+        "components/kokonutui/bento-grid.tsx",
+        "components/kokonutui/marker-text.tsx",
+        "components/kokonutui/split-flap-text.tsx",
+        "components/kokonutui/switch-button.tsx",
+        "components/kokonutui/dot-field.tsx",
+        "components/kokonutui/smooth-tab.tsx"
       ]
     },
     "affectui": {
@@ -345,7 +351,26 @@
         "animata/widget/delivery-card.tsx",
         "animata/widget/alarm-clock.tsx",
         "animata/button/toggle-switch.tsx",
-        "animata/tabs/shift-tabs.tsx"
+        "animata/tabs/shift-tabs.tsx",
+        "animata/card/collab-card.css",
+        "animata/button/ripple-button.css",
+        "animata/fabs/speed-dial.css",
+        "animata/graphs/bar-chart.tsx",
+        "animata/text/wave-reveal.tsx",
+        "animata/widget/direction-card.tsx",
+        "animata/widget/expense-tracker.tsx",
+        "animata/widget/sleep-tracker.tsx",
+        "animata/card/led-board.tsx",
+        "animata/card/collab-card.tsx",
+        "animata/card/WebHooks-card.tsx",
+        "animata/background/interactive-grid.tsx",
+        "animata/button/ripple-button.tsx",
+        "animata/progress/animatedtimeline.tsx",
+        "animata/text/double-underline.tsx",
+        "animata/fabs/speed-dial.tsx",
+        "animata/image/disclose-image.tsx",
+        "animata/carousel/expandable.tsx",
+        "animata/list/transition-list.tsx"
       ]
     }
   },
