@@ -22925,5 +22925,112 @@
         "Respect reduced motion; pause offscreen and preserve keyboard interaction."
       ]
     }
+  },
+  {
+    "pack": "mengto",
+    "slug": "scrubbable-product-demo",
+    "id": "MT001",
+    "path": "agent-skills/web-design/html-demo/demo/index.html",
+    "collectionUrl": "https://prompt-motion.com/mengto-a7f4679",
+    "component": "HTMLDemo.mount",
+    "taxonomy": {
+      "path": [
+        "media",
+        "playback"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "click",
+        "drag"
+      ]
+    },
+    "triggers": [
+      "auto",
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "可拖动时间轴的产品演示",
+      "zh-TW": "可拖曳時間軸的產品示範",
+      "en": "Scrubbable Product Demo"
+    },
+    "meaning": {
+      "zh-CN": "同一条时间轴驱动光标输入、扫线显影和图片展开。可暂停、拖动进度或跳到任一步。",
+      "zh-TW": "同一條時間軸驅動游標輸入、掃線顯影和圖片展開。可暫停、拖曳進度或跳到任一步。",
+      "en": "A single clock drives cursor typing, a scan-line reveal and an expanding image. Pause, scrub or jump to any step."
+    },
+    "use": {
+      "zh-CN": "用于官网或文档中的产品功能演示，访客可以逐步查看界面状态。示例中的图片和操作均为本地素材。",
+      "zh-TW": "用於官網或文件中的產品功能示範，訪客可以逐步查看介面狀態。範例中的圖片和操作均為本機素材。",
+      "en": "Use in landing pages or docs so visitors can inspect each UI state in a walkthrough. The artwork and simulated actions are local."
+    },
+    "ask": {
+      "zh-CN": "用 HTMLDemo.mount 为我的产品实现可拖动时间轴的交互演示。",
+      "zh-TW": "用 HTMLDemo.mount 為我的產品實作可拖曳時間軸的互動示範。",
+      "en": "Build a scrubbable walkthrough of my product using HTMLDemo.mount."
+    },
+    "parameters": {
+      "stage": [
+        1200,
+        750
+      ],
+      "steps": [
+        6,
+        6.5,
+        5.6
+      ],
+      "duration": 18.1,
+      "tickMs": 40
+    },
+    "spec": {
+      "zh-CN": [
+        "按时间绘制三个 DOM 场景：输入 6 秒、扫线显影 6.5 秒、展开 5.6 秒；按比例缩放 1200 × 750 舞台。",
+        "使用原生按钮和滑杆控制播放、跳步和进度。减少动态时显示各步的静态末帧。",
+        "保留指针缓动、显影遮罩和展开动线。用自有素材替换演示内容，资源应随工程本地提供。"
+      ],
+      "zh-TW": [
+        "按時間繪製三個 DOM 場景：輸入 6 秒、掃線顯影 6.5 秒、展開 5.6 秒；按比例縮放 1200 × 750 舞台。",
+        "使用原生按鈕和滑桿控制播放、跳步和進度。減少動態時顯示各步的靜態末幀。",
+        "保留指標緩動、顯影遮罩和展開動線。用自有素材替換示範內容，資源應隨專案在本機提供。"
+      ],
+      "en": [
+        "Draw three DOM scenes from elapsed time: typing for 6 s, scan reveal for 6.5 s and expand for 5.6 s. Scale the 1200 × 750 stage as a unit.",
+        "Use native buttons and a range input for playback, step selection and scrubbing. Show each selected step’s end frame with reduced motion.",
+        "Keep the pointer easing, reveal mask and expand path. Replace the sample artwork with assets you own and ship them with the reference."
+      ]
+    },
+    "source": {
+      "repo": "MengTo/Skills",
+      "upstreamRef": "409b4d04c98559bbd9d3344260e3a0878df30d43",
+      "path": "agent-skills/web-design/html-demo/demo/index.html",
+      "url": "https://github.com/MengTo/Skills/blob/409b4d04c98559bbd9d3344260e3a0878df30d43/agent-skills/web-design/html-demo/demo/index.html"
+    },
+    "renderer": "dom",
+    "runtime": "HTML / CSS / JavaScript",
+    "width": 576,
+    "height": 324,
+    "no": 1,
+    "cycle": 18.1,
+    "previewUrl": "/motion-prompt/components/previews/mengto--scrubbable-product-demo.html",
+    "codeUrl": "/motion-prompt/code/mengto--scrubbable-product-demo.txt",
+    "ref": "mengto--scrubbable-product-demo",
+    "install": "npm install && npm run dev  # Vite 6.4.3; runtime uses browser APIs",
+    "usage": "HTMLDemo.mount(document.getElementById('demo'), { steps: STEPS, bar: true });\n// Define three steps with { id, name, dur, html, draw(t, $) } as in index.html.",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/mengto.txt",
+    "attribution": "© 2026 Meng To",
+    "tags": [
+      "Meng To",
+      "HTML Demo",
+      "timeline",
+      "scrub"
+    ],
+    "summary": {
+      "zh-CN": "同一条时间轴驱动光标输入、扫线显影和图片展开。可暂停、拖动进度或跳到任一步。",
+      "zh-TW": "同一條時間軸驅動游標輸入、掃線顯影和圖片展開。可暫停、拖曳進度或跳到任一步。",
+      "en": "A single clock drives cursor typing, a scan-line reveal and an expanding image. Pause, scrub or jump to any step."
+    },
+    "category": "playback"
   }
 ]

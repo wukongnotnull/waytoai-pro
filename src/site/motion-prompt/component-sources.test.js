@@ -151,7 +151,7 @@ it.each(['zh-CN','zh-TW','en'])('mixes all sources in categories, cleans legacy 
     if(!e.source)continue
     expect(d.querySelector('#detail iframe').src).toContain(e.previewUrl+'?interactive=1')
     expect(d.querySelector('#d-source').textContent).toContain(e.source.repo)
-    expect(d.querySelector('#d-sub').textContent).toContain('React')
+    expect(d.querySelector('#d-sub').textContent).toContain(e.runtime)
     d.querySelector('#d-copy-prompt').click();await Promise.resolve()
     expect(copied).toBe(d.querySelector('#d-prompt').textContent)
     d.querySelector('#d-copy-code').click();await new Promise(r=>setTimeout(r,0))

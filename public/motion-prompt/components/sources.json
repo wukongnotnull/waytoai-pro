@@ -42,5 +42,9 @@
   "animata": {
     "repo": "codse/animata",
     "ref": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8"
+  },
+  "mengto": {
+    "repo": "MengTo/Skills",
+    "ref": "409b4d04c98559bbd9d3344260e3a0878df30d43"
   }
 }

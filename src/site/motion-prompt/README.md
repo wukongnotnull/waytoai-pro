@@ -22,15 +22,21 @@
 
 仅本页构建与复验入口：`node scripts/motion-performance/build.mjs`、`node scripts/motion-performance/check-build.mjs`；`serve.mjs`在4330端口提供定向产物及原public资源，`MOTION_BASE_URL=http://127.0.0.1:4330 node scripts/motion-performance/verify.mjs`验证代表契约。`measure.mjs`默认对比冷缓存与热缓存导航，`MOTION_MEASURE_RELOAD=1`单测真正reload。完整命令及未验证范围见验证记录，不据此运行全站或全条目矩阵。
 
+## prompt-motion.com 来源核查（2026-11-24）
+
+首页 240 个作品与模板区 2 个演示均已逐页核对。收录 `mengto--scrubbable-product-demo`，即影片中有 MIT 源码的网页工作流。根据 [完整来源清单](../../../docs/wukong-code-project/qa/prompt-motion-com-20261124/candidates.md)，其余 241 个公开条目保留为候选或影片参考。来源、许可和单项验收见 [验证记录](../../../docs/wukong-code-project/qa/prompt-motion-com-20261124/verification.md)。
+
+当前本地目录共 618 项（原集合 192、Lucian 200、外部 226）。Meng To 的三步示例由 `scripts/motion-components/html-demo/` 从锁定的 HTML、CSS 与原生 JavaScript 生成。本站替换了演示品牌和图像，保留时间轴、步骤按钮、扫线和展开；公共组件预览与导出继续使用相同的构建入口。源文件 SHA-256 保存在 `input-lock.json`，导入器最后一个来源参数接受锁定的 `MengTo/Skills` 工作区。详细参考不需要任何浏览器运行时依赖，可直接打开 `index.html` 或通过锁定版本的 Vite 构建。
+
 ## 当前来源与目录
 
-当前生成目录为原 Motion Prompt 192项、Lucian 200项和外部组件225项，共617项。本轮基于不可变main `82626dd68dd58e7ddc06d7e579de2e96618e71e5`（597/205），增加Kokonut K031–K050共20项，沿用既有锁定提交，不升级来源或依赖。新增包括贡献地形、活动环、区间指标、运行时间条、液体容量、状态岛、文章定位、联系印样、灯箱、翻页、撕票、长按、撤销、购物车、快捷命令、账户菜单及四项本地文字/选择/审批交互。AI命名示例均用本地确定性回调，不请求模型或外部服务；自制图像内嵌本地SVG。候选、重复、修复和未验收项不计正式新增；本轮差异、验收、发布和清理状态统一见[每日二十项验收入口](../../../docs/wukong-code-project/qa/motion-daily-20261106/verification.md)及其引用的唯一记录。此前批次见[11月5日入口](../../../docs/wukong-code-project/qa/motion-daily-20261105/verification.md)和[五十项入口](../../../docs/wukong-code-project/qa/motion-fifty-20261104/verification.md)。数量不是未来收录上限。
+2026-11-06 批次生成目录为原 Motion Prompt 192项、Lucian 200项和外部组件225项，共617项。该批基于不可变main `82626dd68dd58e7ddc06d7e579de2e96618e71e5`（597/205），增加Kokonut K031–K050共20项，沿用既有锁定提交，不升级来源或依赖。新增包括贡献地形、活动环、区间指标、运行时间条、液体容量、状态岛、文章定位、联系印样、灯箱、翻页、撕票、长按、撤销、购物车、快捷命令、账户菜单及四项本地文字/选择/审批交互。AI命名示例均用本地确定性回调，不请求模型或外部服务；自制图像内嵌本地SVG。候选、重复、修复和未验收项不计正式新增；本轮差异、验收、发布和清理状态统一见[每日二十项验收入口](../../../docs/wukong-code-project/qa/motion-daily-20261106/verification.md)及其引用的唯一记录。此前批次见[11月5日入口](../../../docs/wukong-code-project/qa/motion-daily-20261105/verification.md)和[五十项入口](../../../docs/wukong-code-project/qa/motion-fifty-20261104/verification.md)。数量不是未来收录上限。
 
 | 来源 | 锁定版本 | 本地完整许可 |
 | --- | --- | --- |
 | [showheyohtaki/motion-prompt](https://github.com/showheyohtaki/motion-prompt) | `7819d3879eb7d5a1475c11c001bedffb5cab64af` | `public/motion-prompt/LICENSE.txt`（MIT，©2026 Shohei Ohtaki） |
 | [Seokwoooo/lucian-uxui-prompt](https://github.com/Seokwoooo/lucian-uxui-prompt) | `7e339faa1cc5e87496cb7ce556a5b22aadbe76f8` | `public/motion-prompt/lucian/LICENSE.txt`（MIT，©2026 Seokwoooo） |
-| Velora、Fluid、Libraries.dev、Magic UI、Motion Primitives、Movin、Fancy、Kokonut、AffectUI、SmoothUI、Animata | `scripts/motion-components/input-lock.json`（权威输入锁）；vendor下 `sources.json` 为兼容构建的生成清单 | `public/motion-prompt/components/licenses/` |
+| Velora、Fluid、Libraries.dev、Magic UI、Motion Primitives、Movin、Fancy、Kokonut、AffectUI、SmoothUI、Animata、Meng To | `scripts/motion-components/input-lock.json`（权威输入锁）；vendor下 `sources.json` 为兼容构建的生成清单 | `public/motion-prompt/components/licenses/` |
 
 Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interface 001–200。首批9项为Velora Magnetic Button / Text Reveal / Aurora Background、Fluid Tabs / Dropdown / Slider、Libraries.dev Border Beam / Liquid Gooey / Metal FX。第二批新增5项见下表。之后PR #75单独新增V005拖入发光文件选择区（`velora--file-drop`，表单/字段），仅列出本地文件名和大小，不读取内容或上传；此项属于本轮20项之前的15外部组件基线。Libraries仅使用公共源码及自建演示，未引入Pro预设、Studio导出或ML模型。
 
@@ -71,7 +77,7 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 | `scripts/import-lucian-motion.mjs <checkout>` | 按锁定版本生成Lucian目录、200个预览、MIT参考代码及播放器 |
 | `scripts/build-motion-named-code.mjs` | 原集合命名参考代码；重新导入Lucian后执行，更新 `public/motion-prompt/code/` |
 
-当前外部组件导入器和生成器支持输入锁中的十一个来源，新增来源保留逐文件原始/适配摘要，见vendor的`imported-files.json`。增加来源或条目需要审查导入、依赖、许可、主题、计数和生成代码，不是只添加目录数据。具体缺口见文末待办。
+当前外部组件导入器和生成器支持输入锁中的十二个来源，新增来源保留逐文件原始/适配摘要，见vendor的`imported-files.json`。增加来源或条目需要审查导入、依赖、许可、主题、计数和生成代码，不是只添加目录数据。具体缺口见文末待办。
 
 更新流程：先按规则评估候选和重复效果，记录spec及失败测试；核实并更新输入锁和必要导入逻辑，使用干净的专用checkout导入，再重新生成产物并执行分层验证。升级原Motion Prompt时还需对照上游 `index.html` 和 `assets/site.js`，保留本站路径、语言及禁用callback的适配。
 
@@ -101,7 +107,7 @@ npx vitest run src/site/motion-prompt/loading.test.js src/site/motion-prompt/pla
 
 设计与验证过程见 [输入锁定spec](../../../docs/wukong-code-project/specs/2026-11-02-1650-motion-input-lock-design.md) 和 [实施计划](../../../docs/wukong-code-project/plans/2026-11-02-1650-motion-input-lock.md)。
 
-- `input-lock.json`记录十一库repo/ref及快照路径；`input-lock.mjs`在任何vendor写入前校验全部来源和独立本地输入。拒绝错误HEAD、修改/暂存/删除及未跟踪文件；不会自动清理checkout，无关未跟踪文件也须自行处理。
+- `input-lock.json`记录十二库repo/ref及快照路径；`input-lock.mjs`在任何vendor写入前校验全部来源和独立本地输入。拒绝错误HEAD、修改/暂存/删除及未跟踪文件；不会自动清理checkout，无关未跟踪文件也须自行处理。
 - 实际导入从锁定提交的原始Git tree/blob对象建立临时快照，不读取工作区源码，不应用archive属性、工作区过滤或本地Git replacement。即使assume-unchanged隐藏了本地修改，也不会导入那份修改。快照中缺少锁定路径或含不支持的链接/子模块时失败；结束或抛错后清理临时快照。
 - Inter许可锁定官方提交 `3ac1bd32a473ea60d40d8f444820247e96dd7e70`，本地 `fluid/Inter-LICENSE.txt` 的SHA-256必须匹配锁文件。导入不再联网请求master；许可缺失或被修改时，在写入vendor前失败。恢复时按锁定URL取回并核对摘要，不应只修改摘要以接受未经核实的文本。
 - 输入锁升级后同步审查路径及许可来源。源字体字节由Fluid的锁定提交约束；npm构建依赖沿用 `package-lock.json`。导出参考工程的依赖锁定不属于本次校验范围。

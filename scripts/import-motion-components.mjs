@@ -10,6 +10,10 @@ withPinnedInputs(lock, Object.fromEntries(Object.keys(lock.sources).map((id,i)=>
 const inputs = Object.fromEntries(Object.entries(lock.sources).map(([id,source])=>[id,{...source,dir:directories[id]}]))
 function copy(from,to) { mkdirSync(dirname(to),{recursive:true});cpSync(from,to,{recursive:true}) }
 for(const [id,s] of Object.entries(inputs)) {
+  if(id==='mengto') {
+    for(const path of s.paths)copy(join(s.dir,path),join(dest,id,path.split('/').at(-1)))
+    continue
+  }
   copy(join(s.dir,['magicui','animata'].includes(id)?'LICENSE.md':id==='primitives'?'LICENCE.md':'LICENSE'),join(dest,id,'LICENSE'))
 }
 const v=inputs.velora.dir

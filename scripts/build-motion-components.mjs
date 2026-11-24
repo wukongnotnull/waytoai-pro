@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync, existsSync
 import { resolve, dirname, join, relative } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { build } from 'esbuild'
+import { buildHtmlDemo } from './motion-components/html-demo/build.mjs'
 import { samples,sourceNames } from './motion-components/catalog.mjs'
 import { contentVersion } from '../src/site/content-version.js'
 const out=resolve('public/motion-prompt/components'),vendor=resolve('scripts/vendor/motion-components'),base='/motion-prompt/components/'
@@ -29,7 +30,8 @@ const clockVersion=contentVersion(read('public/motion-prompt/lucian/clock.js'))
 const frameVersion=contentVersion(read(join(out,'frame.js')))
 const banner='/*! Public component previews; source commits and complete licenses: '+base+'sources.json and '+base+'licenses/. */'
 const bundledPackages=new Set()
-for(const group of Object.keys(sources)){
+const reactPacks=Object.keys(sources).filter(group=>group!=='mengto')
+for(const group of reactPacks){
   const result=await build({entryPoints:[`scripts/motion-components/${group}.tsx`],outfile:join(out,group+'.js'),bundle:true,metafile:true,format:'iife',jsx:'automatic',minify:true,legalComments:'linked',banner:{js:banner},define:{'process.env.NODE_ENV':'"production"','import.meta.hot':'undefined',__VOICE_SURFACE__:'false'},alias:aliases})
   for(const input of Object.keys(result.metafile.inputs)){const match=input.match(/(?:^|\/)node_modules\/((?:@[^/]+\/)?[^/]+)\//);if(match)bundledPackages.add(match[1])}
 }
@@ -73,7 +75,9 @@ for(const [group,text] of Object.entries(licenses))write(join(out,'licenses',gro
 const npmDeps=Object.keys(JSON.parse(read('package.json')).devDependencies).filter(n=>['react','react-dom','motion','clsx','tailwind-merge','lucide-react','@paper-design/shaders','react-use-measure','class-variance-authority'].includes(n)||n.startsWith('@radix-ui/'))
 const deps=Object.fromEntries(npmDeps.map(n=>[n,JSON.parse(read('node_modules/'+n+'/package.json')).version]))
 const attributions={velora:'MIT © 2026 Aigars Silkalns',fluid:'MIT © 2026 Micka Touillaud',libraries:'MIT © 2026 Jakub Antalik / Jakub',magicui:'MIT © Magic UI',primitives:'MIT © 2024 ibelick',movin:'MIT-0 · Movin',fancy:'MIT © 2024 Daniel Petho',kokonut:'MIT © 2025 kokonutUI',affectui:'MIT © 2026 Florian Höller (adfects)',smoothui:'MIT © 2024 Eduardo Calvo',animata:'MIT © Animata'}
+const viteVersion=JSON.parse(read('node_modules/vite/package.json')).version
 const catalog=samples.map((s,i)=>{
+  if(s.pack==='mengto')return buildHtmlDemo(s,{base,clockVersion,viteVersion})
   const ref=s.pack+'--'+s.slug,source={repo:sources[s.pack].repo,upstreamRef:sources[s.pack].ref,path:s.path,url:`https://github.com/${sources[s.pack].repo}/blob/${sources[s.pack].ref}/${s.path}`}
   const params=JSON.stringify(s.parameters),license=s.pack==='movin'?'MIT-0':s.slug==='metal-fx'?'MIT + Apache-2.0 / Paper Design NOTICE':'MIT'
   const local=`/motion-prompt/code/${ref}.txt`
@@ -93,7 +97,7 @@ const catalog=samples.map((s,i)=>{
   write(join(out,'previews',ref+'.html'),`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${s.name.en}</title><script src="/motion-prompt/lucian/clock.js?v=${clockVersion}"></script><link rel="stylesheet" href="${base}preview.css"></head><body data-sample="${s.slug}"><div id="root"><p>Loading ${s.name.en}…</p></div><script src="${base+s.pack}.js"></script><script src="${base}frame.js?v=${frameVersion}"></script></body></html>\n`)
   const sourceFiles=files(join(vendor,s.pack)).filter(p=>/\.[tj]sx?$/.test(p)||(s.pack==='animata'&&p.endsWith('.css')))
   const projectFiles=[...(['smoothui','animata'].includes(s.pack)?['scripts/motion-components/fifty-catalog.mjs','scripts/motion-components/fifty-shared.tsx',`scripts/motion-components/fifty-${s.pack}.tsx`]:[]),`scripts/motion-components/${s.pack}.tsx`,'scripts/motion-components/mount.tsx',...(['kokonut','affectui','smoothui','animata'].includes(s.pack)?['scripts/motion-components/'+s.pack+'-catalog.mjs']:['movin','fancy'].includes(s.pack)?['scripts/motion-components/daily-catalog.mjs']:['scripts/motion-components/settings.mjs',...(additional?['scripts/motion-components/extra-catalog.mjs']:[])]),...sourceFiles,...(['movin','fancy','kokonut','affectui','smoothui','animata'].includes(s.pack)?[join(vendor,s.pack,'imported-files.json')]:[])]
-  const packageJson={private:true,type:'module',scripts:{dev:'vite --host 127.0.0.1'},dependencies:projectDeps,devDependencies:{vite:JSON.parse(read('node_modules/vite/package.json')).version}}
+  const packageJson={private:true,type:'module',scripts:{dev:'vite --host 127.0.0.1'},dependencies:projectDeps,devDependencies:{vite:viteVersion}}
   const index=`<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="./preview.css"></head><body data-sample="${s.slug}"><div id="root"></div><script type="module" src="/scripts/motion-components/${s.pack}.tsx"></script></body></html>`
   const vite=`import {defineConfig} from 'vite'; import {resolve} from 'node:path'; export default defineConfig({define:{__VOICE_SURFACE__:false},esbuild:{jsx:'automatic'},resolve:{alias:{'@velora':resolve('scripts/vendor/motion-components/velora'),'@fluid':resolve('scripts/vendor/motion-components/fluid'),'@magicui':resolve('scripts/vendor/motion-components/magicui/apps/www'),'@primitives':resolve('scripts/vendor/motion-components/primitives'),'@movin':resolve('scripts/vendor/motion-components/movin'),'@fancy':resolve('scripts/vendor/motion-components/fancy/src'),'@kokonut':resolve('scripts/vendor/motion-components/kokonut'),'@affectui':resolve('scripts/vendor/motion-components/affectui'),'@smoothui':resolve('scripts/vendor/motion-components/smoothui'),'@animata':resolve('scripts/vendor/motion-components/animata')}}});`
   const sections=[`Motion Prompt — ${s.name.en}\nSource: ${source.repo}\nCommit: ${source.upstreamRef}\nSource file: ${source.url}\n${entry.attribution}\nLicense: ${license}\n\nRebuild this same demo: create the named files below, npm install, npm run dev.\n${['movin','fancy','kokonut','affectui','smoothui','animata'].includes(s.pack)?'Upstream sources and explicit local adaptations are recorded in imported-files.json; @/ aliases are mapped locally.':'The public upstream algorithms are unchanged; @/ module aliases are mapped locally.'} Demo content and isolated styles are site adaptations.\n${install}\nParameters: ${params}\nFluid uses vendored registry code, not an npm package. Libraries public npm packages are alternatives to the included vendored source.\n\n`,'===== package.json =====\n'+JSON.stringify(packageJson,null,2),'===== index.html =====\n'+index,'===== vite.config.js =====\n'+vite,...projectFiles.map(p=>'===== '+relative(resolve('.'),resolve(p))+' =====\n'+read(p)), '===== preview.css =====\n'+style,'===== LICENSES.txt =====\n'+licenses[s.pack]+'\n\n'+thirdParty]
@@ -104,4 +108,4 @@ write(join(out,'catalog.json'),JSON.stringify(catalog,null,2)+'\n')
 write(join(out,'sources.json'),JSON.stringify(sources,null,2)+'\n')
 const packs=Object.keys(sources).map(pack=>({pack,renderer:'dom',count:catalog.filter(s=>s.pack===pack).length,title:{'zh-CN':sourceNames[pack],'zh-TW':sourceNames[pack],en:sourceNames[pack]},categories:[]}))
 write('public/motion-prompt/assets/components-catalog.js',`/* Generated by scripts/build-motion-components.mjs. */\n(function(){var c=window.MP_CATALOG;var entries=${JSON.stringify(catalog)};c.elements.push.apply(c.elements,entries);c.packs.push.apply(c.packs,${JSON.stringify(packs)});c.count=c.elements.length;})();\n`)
-console.log(`Built ${catalog.length} source previews, ${packs.length} local bundles and licensed reference files`)
+console.log(`Built ${catalog.length} source previews, ${reactPacks.length} local bundles and licensed reference files`)

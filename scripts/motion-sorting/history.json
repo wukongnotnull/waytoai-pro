@@ -859,6 +859,20 @@
         "kokonut--ai-tool-approval",
         "kokonut--ai-autocomplete"
       ]
+    },
+    {
+      "basis": "reviewed-local-record",
+      "record": "docs/wukong-code-project/specs/2026-11-24-prompt-motion-com-import.md",
+      "at": "2026-11-24T04:07:19.000Z",
+      "summary": "First inclusion of Meng To’s HTML product walkthrough referenced by prompt-motion.com.",
+      "files": [
+        "public/motion-prompt/assets/components-catalog.js",
+        "public/motion-prompt/components/previews/mengto--scrubbable-product-demo.html",
+        "public/motion-prompt/code/mengto--scrubbable-product-demo.txt"
+      ],
+      "refs": [
+        "mengto--scrubbable-product-demo"
+      ]
     }
   ],
   "updates": [
