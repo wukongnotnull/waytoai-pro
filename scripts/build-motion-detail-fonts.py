@@ -16,6 +16,7 @@ data = json.loads(source.read_text())
 guides = json.loads((ROOT / 'src/site/motion-prompt/detail-guides.json').read_text())
 guide_ui = json.loads((ROOT / 'src/site/motion-prompt/detail-guide-ui.json').read_text())
 components = json.loads((ROOT / 'public/motion-prompt/components/catalog.json').read_text())
+components += json.loads((ROOT / 'public/motion-prompt/components/shotcraft/catalog.json').read_text())
 def component_text(locale):
     return [{key: entry[key][locale] for key in ['name', 'meaning', 'use', 'spec', 'ask']} for entry in components]
 out = ROOT / 'public/motion-prompt/fonts'

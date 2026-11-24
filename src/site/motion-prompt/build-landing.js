@@ -2,7 +2,6 @@ import template from './template.js'
 import { galleryLoadingBootstrap } from './loading-bootstrap.js'
 import { renderLoadingPlaceholder } from '../loading-state.js'
 import { versionedPublicAsset } from '../content-version.js'
-import { samples } from '../../../scripts/motion-components/catalog.mjs'
 import { messages } from './messages.js'
 import { galleryData } from './gallery-data.js'
 import detailGuideUi from './detail-guide-ui.json' with { type: 'json' }
@@ -17,7 +16,7 @@ import { renderDocument } from '../document.js'
 import { renderProductTopbar } from '../product-topbar.js'
 
 const PATH = '/motion-prompt/'
-const COUNT = String(392 + samples.length)
+const COUNT = String(galleryData('zh-CN').index.count)
 export function motionPromptSeo(locale = 'zh-CN') {
   const title = messages[locale].title
   const description = locale === 'en' ? `Explore ${COUNT} animated examples of motion graphics, camera moves, UI components, web effects and photo styles. Copy prompts and reference code for your AI.` : messages[locale].lead.replace('{n}', COUNT)

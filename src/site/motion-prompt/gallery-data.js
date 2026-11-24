@@ -7,7 +7,7 @@ import guides from './detail-guides.json' with { type: 'json' }
 import guideUi from './detail-guide-ui.json' with { type: 'json' }
 
 export const galleryLocales = ['zh-CN', 'zh-TW', 'en']
-const scripts = ['catalog', 'lucian-catalog', 'components-catalog', 'adapter', 'chronology', 'sorting', 'taxonomy-data', 'taxonomy']
+const scripts = ['catalog', 'lucian-catalog', 'components-catalog', 'shotcraft-catalog', 'adapter', 'chronology', 'sorting', 'taxonomy-data', 'taxonomy']
 const cache = new Map()
 const localized = (data, locale) => Object.fromEntries(Object.entries(data).filter(([, value]) => value[locale]).map(([id, value]) => [id, value[locale]]))
 

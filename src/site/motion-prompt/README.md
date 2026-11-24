@@ -24,7 +24,15 @@
 
 ## 当前来源与目录
 
-当前生成目录为原 Motion Prompt 192项、Lucian 200项和外部组件225项，共617项。本轮基于不可变main `82626dd68dd58e7ddc06d7e579de2e96618e71e5`（597/205），增加Kokonut K031–K050共20项，沿用既有锁定提交，不升级来源或依赖。新增包括贡献地形、活动环、区间指标、运行时间条、液体容量、状态岛、文章定位、联系印样、灯箱、翻页、撕票、长按、撤销、购物车、快捷命令、账户菜单及四项本地文字/选择/审批交互。AI命名示例均用本地确定性回调，不请求模型或外部服务；自制图像内嵌本地SVG。候选、重复、修复和未验收项不计正式新增；本轮差异、验收、发布和清理状态统一见[每日二十项验收入口](../../../docs/wukong-code-project/qa/motion-daily-20261106/verification.md)及其引用的唯一记录。此前批次见[11月5日入口](../../../docs/wukong-code-project/qa/motion-daily-20261105/verification.md)和[五十项入口](../../../docs/wukong-code-project/qa/motion-fifty-20261104/verification.md)。数量不是未来收录上限。
+2026-11-24 本地新增指定 Shotcraft 网站全部 **124 张卡片 / 150 种样式**，当前合计 **767 项 = 原有 617 + 新增 150**。新增项以“时序演示 / Timeline”标明完整场景编排，与可操作产品组件区分；按既有分类混排，不设来源筛选。锁定 `Vincentwei1021/video-shotcraft@59f3e9b9e936ff2bce0e18446226d770a3f2f61f`，Apache-2.0 © 2026 Wei Yihao；Remotion 4.0.484 自有许可单独列出，用户已确认个人或不超过 3 人团队。此段为当前新增状态，下文 617 项和各历史批次数字保留各自验收范围。
+
+导入入口为 `scripts/motion-shotcraft/import.mjs`，清单为同目录 `manifest.json`，可重现适配在 `adapt.mjs`，vendor 原始/适配 SHA 在 `scripts/vendor/motion-shotcraft/imported-files.json`。`npm run build:motion-shotcraft` 生成独立目录、10 个按需加载包、150 个隔离预览、150 份含 npm lock 的完整参考工程和页面中文补充字体；常规 `build:motion-components` 末尾也调用该构建器。新增目录进入图库轻量索引、时间排序、热度统计和来源署名。
+
+演示品牌改为 motion-prompt；原 Logo、逐字口号和独立图元拼装标志均适配，截图改用本地 SVG 界面素材。详情末尾及导出保留真实来源与完整许可证，许可路径为 `/motion-prompt/components/licenses/shotcraft.txt`。预览沿用现有并发/播放预算，提供暂停、定位、重播、键盘操作、离屏管理和减少动态；加载失败显示可读反馈。没有导入预渲染 MP4、第三方 CDN、外部字体或网络服务。
+
+本批定向验收、已知限制、来源差异与截图见[交付记录](../../../docs/wukong-code-project/qa/motion-shotcraft-20261124/verification.md)及[来源审查](../../../docs/wukong-code-project/qa/motion-shotcraft-20261124/source-review.md)。未修改项目版本号；未推送、创建 PR、合并或部署本批改动。
+
+此前 2026-11-06 批次的生成目录为原 Motion Prompt 192项、Lucian 200项和外部组件225项，共617项。该轮基于不可变main `82626dd68dd58e7ddc06d7e579de2e96618e71e5`（597/205），增加Kokonut K031–K050共20项，沿用既有锁定提交，不升级来源或依赖。新增包括贡献地形、活动环、区间指标、运行时间条、液体容量、状态岛、文章定位、联系印样、灯箱、翻页、撕票、长按、撤销、购物车、快捷命令、账户菜单及四项本地文字/选择/审批交互。AI命名示例均用本地确定性回调，不请求模型或外部服务；自制图像内嵌本地SVG。候选、重复、修复和未验收项不计正式新增；本轮差异、验收、发布和清理状态统一见[每日二十项验收入口](../../../docs/wukong-code-project/qa/motion-daily-20261106/verification.md)及其引用的唯一记录。此前批次见[11月5日入口](../../../docs/wukong-code-project/qa/motion-daily-20261105/verification.md)和[五十项入口](../../../docs/wukong-code-project/qa/motion-fifty-20261104/verification.md)。数量不是未来收录上限。
 
 | 来源 | 锁定版本 | 本地完整许可 |
 | --- | --- | --- |

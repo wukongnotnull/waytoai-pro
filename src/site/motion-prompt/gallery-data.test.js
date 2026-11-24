@@ -13,7 +13,7 @@ describe('lightweight gallery entry', () => {
       const d = dom.window.document
       const scripts = [...d.querySelectorAll('script[src]')].map(s => s.getAttribute('src'))
       expect(scripts.some(src => /^\/motion-prompt\/data\/[^/]+\/index\.[a-f0-9]{12}\.js$/.test(src))).toBe(true)
-      expect(scripts.some(src => /\/(catalog|lucian-catalog|components-catalog|chronology|taxonomy-data)\.js/.test(src))).toBe(false)
+      expect(scripts.some(src => /\/(catalog|lucian-catalog|components-catalog|shotcraft-catalog|chronology|taxonomy-data)\.js/.test(src))).toBe(false)
       expect(d.querySelector('#mp-detail-messages')).toBeNull()
       expect(d.querySelector('#mp-detail-guides')).toBeNull()
     } finally { dom.window.close() }
@@ -25,7 +25,7 @@ it.each(['zh-CN', 'zh-TW', 'en'])('preserves original cross-language search and 
   const current = new JSDOM(`<html lang="${locale}">${renderMotionPromptBody(locale).html}</html>`, { url: 'https://waytoai.cn/motion-prompt', runScripts: 'outside-only' })
   const read = name => readFileSync(new URL('../../../public/motion-prompt/assets/' + name + '.js', import.meta.url), 'utf8')
   try {
-    for (const name of ['catalog', 'lucian-catalog', 'components-catalog', 'adapter', 'taxonomy-data', 'taxonomy']) old.window.eval(read(name))
+    for (const name of ['catalog', 'lucian-catalog', 'components-catalog', 'shotcraft-catalog', 'adapter', 'taxonomy-data', 'taxonomy']) old.window.eval(read(name))
     const data = galleryData(locale)
     current.window.eval(data.entry.content)
     for (const name of ['adapter', 'taxonomy']) current.window.eval(read(name))

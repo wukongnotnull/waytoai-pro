@@ -1,5 +1,6 @@
 import { samples } from '../../../scripts/motion-components/catalog.mjs'
 import inputLock from '../../../scripts/motion-components/input-lock.json' with { type: 'json' }
+import shotcraft from '../../../scripts/motion-shotcraft/manifest.json' with { type: 'json' }
 import { escapeHtml, escapeAttr } from '../../components/html.js'
 
 const originalSources = [
@@ -21,6 +22,6 @@ export function sourceCreditsFor(entries, lock) {
   return credits
 }
 
-export function renderSourceCredits(entries = samples, lock = inputLock) {
+export function renderSourceCredits(entries = [...samples, { pack: 'shotcraft' }], lock = { sources: { ...inputLock.sources, shotcraft: { repo: shotcraft.repo } } }) {
   return sourceCreditsFor(entries, lock).map(({ id, repo }) => `<a${id ? ` id="${id}"` : ''} href="${escapeAttr('https://github.com/' + repo)}" rel="noopener">${escapeHtml(repo)}<span aria-hidden="true">↗</span></a>`).join('\n')
 }

@@ -26,7 +26,7 @@ test('generates chronology for every catalog ref from checked-in records', () =>
   expect(result.status, result.stderr).toBe(0)
   const context = { window: {} }
   vm.createContext(context)
-  for (const name of ['catalog', 'lucian-catalog', 'components-catalog', 'chronology']) {
+  for (const name of ['catalog', 'lucian-catalog', 'components-catalog', 'shotcraft-catalog', 'chronology']) {
     vm.runInContext(readFileSync(join(root, `public/motion-prompt/assets/${name}.js`), 'utf8'), context)
   }
   const refs = context.window.MP_CATALOG.elements.map(entry => `${entry.pack}--${entry.slug}`).sort()
@@ -189,7 +189,7 @@ test.each([false, true])('rebuilds without Git, including reviewed local records
   temporary.push(directory)
   const source = structuredClone(history)
   const catalog = [...entries]
-  for (const file of [...['catalog', 'lucian-catalog', 'components-catalog'].map(name => `public/motion-prompt/assets/${name}.js`), ...new Set([...source.additions, ...source.updates].filter(event => event.basis === 'reviewed-local-record').map(event => event.record))]) {
+  for (const file of [...['catalog', 'lucian-catalog', 'components-catalog', 'shotcraft-catalog'].map(name => `public/motion-prompt/assets/${name}.js`), ...new Set([...source.additions, ...source.updates].filter(event => event.basis === 'reviewed-local-record').map(event => event.record))]) {
     mkdirSync(resolve(directory, file, '..'), { recursive: true })
     cpSync(join(root, file), join(directory, file))
   }

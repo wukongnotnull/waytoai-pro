@@ -1,0 +1,1805 @@
+{
+  "note": "Lexical nearest matches are review aids, not semantic duplicate detection. The delivered scene descriptions and source paths provide per-item comparison evidence; all entries are explicitly named timed studies.",
+  "entries": [
+    {
+      "ref": "shotcraft--assemble-then-type-flyin",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/assemble-then-type-flyin/AssembleThenTypeFlyin.tsx",
+      "category": [
+        "pages",
+        "structure"
+      ],
+      "nearestExisting": "web-motion--letters-scatter",
+      "existingEffect": "Tap the word and its letters fly off in every direction, spinning and bouncing off the walls, hang there for a moment, then spring back into place. You can also grab a single letter and throw it; let go and it flies at that speed before coming home.",
+      "deliveredScene": "Textless component shells fly in from every direction onto an empty dark grid, then every character arrives from 3D space with its own large rotation and settles into position.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--aurora-bloom-bg-flip",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/aurora-bloom-bg-flip/AuroraBloomBgFlip.tsx",
+      "category": [
+        "graphics",
+        "atmosphere"
+      ],
+      "nearestExisting": "web-motion--line-mask-reveal",
+      "existingEffect": "A campaign headline slides up line by line from under an invisible mask, and once the last line lands a hand-drawn underline is sketched in. Move to the next copy and the current lines slip out upward while the new ones rise in from below, one after another.",
+      "deliveredScene": "A soft purple-orange aurora blob rises from the bottom of a light frame, then the whole background slams dark in under half a second while the copy blur-swaps to a new line.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--autolayout-gap-dial",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/interaction/autolayout-gap-dial/AutolayoutGapDial.tsx",
+      "category": [
+        "layout",
+        "arrangement"
+      ],
+      "nearestExisting": "motion2--pixelate",
+      "existingEffect": "Turns into coarse blocks, then switches",
+      "deliveredScene": "A gap value dial pushes a row of blocks apart in real time while badge digits tick, then everything springs back into place.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--avatar-bracket-carousel",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/avatar-bracket-carousel/AvatarBracketCarousel.tsx",
+      "category": [
+        "layout",
+        "arrangement"
+      ],
+      "nearestExisting": "web-motion--reading-focus",
+      "existingEffect": "Only the sentence under the cursor stays sharp while the others fade. As the focus moves, the bar on the left slides along, stretching and shrinking to the sentence’s height, and the counter above rolls to show which sentence you are on. ↑/↓ on the keyboard move one sentence at a time too.",
+      "deliveredScene": "A four-corner focus bracket stays locked mid-sentence while a vertical queue of avatars springs through it three times, each one sharpening and growing as it enters the frame and shrinking, dimming and blurring as it leaves.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--basic-3d-scene",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/camera/basic-3d-scene/Basic3DScene.tsx",
+      "category": [
+        "media",
+        "products"
+      ],
+      "nearestExisting": "web-motion--timeline-light-up",
+      "existingEffect": "Scroll down and the vertical line in the middle fills with light from the top, and each year’s dot pops up and lights as the tip of the line reaches it. That year’s card slides in from alternating sides, and scrolling back up switches the line and cards off in reverse.",
+      "deliveredScene": "Impress-style spatial slides: cards sit at scattered 3D poses and the camera flies to align with each one by inverting its transform, ending on a pulled-back overview where every card lights up.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--paparazzi-flash",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/rhythm/beat-cut-moves/PaparazziFlash.tsx",
+      "category": [
+        "media",
+        "images"
+      ],
+      "nearestExisting": "camera2--insert-shot",
+      "existingEffect": "Cut in to a detail of the same scene",
+      "deliveredScene": "Three white flashes each hard-cut to a different crop of the same subject (wide, card, digits), settling on the number.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--beat-step-list-theme-cycle",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/rhythm/beat-step-list-theme-cycle/BeatStepListThemeCycle.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "affectui--tips-panel",
+      "existingEffect": "A responsive tip grid staggers in; each action becomes a completion state and updates the count while the list scrolls independently.",
+      "deliveredScene": "An adjective list steps up one row per beat while a fixed center pill catches each word and the background recolors on the same beat.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--before-after-slider-scrub",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/data/before-after-slider-scrub/BeforeAfterSliderScrub.tsx",
+      "category": [
+        "media",
+        "images"
+      ],
+      "nearestExisting": "lp--before-after-slider",
+      "existingEffect": "Drag a divider to compare before and after",
+      "deliveredScene": "Before and after views share one frame while a fast-then-slow slider reveals the processed result.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--bezier-source-converge-merge",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/bezier-source-converge-merge/BezierSourceConvergeMerge.tsx",
+      "category": [
+        "layout",
+        "arrangement"
+      ],
+      "nearestExisting": "smoothui--ai-artifact",
+      "existingEffect": "Slide preview and source panes along a consistent axis while sharing the selected tab plate; no model requests.",
+      "deliveredScene": "Four source nodes each draw a thin bezier curve toward one convergence point, then slide along their own curve and shrink as if swallowed, while accent data packets glide the paths and the curves erase backward.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--blur-slide",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/blur-slide/BlurSlide.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "web-motion--blur-in-quote",
+      "existingEffect": "The words of a quote float out of focus, then come into focus one after another as they settle into place. Move on and the current words blur away as if scattering, while the speaker’s name slides up from below. A bar at the bottom shows when it will move on by itself.",
+      "deliveredScene": "Title words rise into place one after another as vertical offset, blur, and opacity converge on a single shared ease, with the subtitle following before the title settles.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--bottom-push-stack-wipe",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/bottom-push-stack-wipe/BottomPushStackWipe.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "motion2--push-transition",
+      "existingEffect": "The next scene pushes the current one out",
+      "deliveredScene": "Each new scene pushes up from the bottom edge with its own saturated background color, physically shoving the old scene out of frame.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--brace-expand",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/brace-expand/BraceExpand.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "motion--zoom-through",
+      "existingEffect": "Zooms into an object and passes through it into the next scene",
+      "deliveredScene": "A tight pair of braces appears at center, then springs apart and scales up to title size, revealing the text through a clip width bound strictly to the brace gap.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--brand-frame-snap",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/brand-frame-snap/BrandFrameSnap.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "motion2--split-screen",
+      "existingEffect": "Divides the frame to show scenes side by side",
+      "deliveredScene": "A thick brand-color frame grows around the screen before content arrives, then hard-flips its color on the same frame the inner layout switches.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--brand-ink-open",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/brand-ink-open/BrandInkOpen.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "photo--vignette",
+      "existingEffect": "The corners darken and draw the eye to the centre",
+      "deliveredScene": "Ink crosshairs draw in, the wordmark stamps letter by letter, a subtitle types on, then the lockup holds and lifts away.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--panel-to-canvas",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/interaction/canvas-materialize-moves/PanelToCanvasMaterialize.tsx",
+      "category": [
+        "layout",
+        "arrangement"
+      ],
+      "nearestExisting": "web-motion--stack-to-fan",
+      "existingEffect": "Hover the stack of polaroids and it fans out slightly; tap it and the photos fly out into a neat grid. Tap one photo in the grid and the photos gather back into a stack with that one on top, each landing at a slightly different angle.",
+      "deliveredScene": "Checkboxes tick themselves, then table rows arc out of the panel and morph mid-flight into canvas cards, landing with casual tilts.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--diagram-cascade",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/interaction/canvas-materialize-moves/DiagramCascadeBuild.tsx",
+      "category": [
+        "data",
+        "charts"
+      ],
+      "nearestExisting": "motion--pop-in",
+      "existingEffect": "Pops into view with a small bounce",
+      "deliveredScene": "A typed prompt sprouts a diagram tree: root, children, grandchildren pop layer by layer with connector lines drawing ahead of each node.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--card-flip-reveal",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/card-flip-reveal/CardFlipReveal.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "web-motion--timeline-light-up",
+      "existingEffect": "Scroll down and the vertical line in the middle fills with light from the top, and each year’s dot pops up and lights as the tip of the line reaches it. That year’s card slides in from alternating sides, and scrolling back up switches the line and cards off in reverse.",
+      "deliveredScene": "Feature cards rotate 180 degrees around the Y axis, flash at the edge, and reveal a large result on the back.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--card-flock-tumble",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/card-flock-tumble/CardFlockTumble.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "animata--transaction-list",
+      "existingEffect": "The icon, name and amount share layout identity from a transaction row into a receipt containing payment method, card suffix and date, then return to the row.",
+      "deliveredScene": "Three UI cards tumble in 3D from edge-on to a stepped formation, keep slowly rotating, then collapse inward and burst into a smoke ring under a giant word.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--card-stack",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/card-stack/CardStack.tsx",
+      "category": [
+        "layout",
+        "cards"
+      ],
+      "nearestExisting": "web-motion--blur-in-quote",
+      "existingEffect": "The words of a quote float out of focus, then come into focus one after another as they settle into place. Move on and the current words blur away as if scattering, while the speaker’s name slides up from below. A bar at the bottom shows when it will move on by itself.",
+      "deliveredScene": "Eight cards spring up from below the frame one after another and pile into a single stack, then the whole pile fans out into a 3D arc as each card rotates, slides sideways and steps back in depth.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--carousel-3d",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/carousel-3d/Carousel3D.tsx",
+      "category": [
+        "layout",
+        "cards"
+      ],
+      "nearestExisting": "web-motion--timeline-light-up",
+      "existingEffect": "Scroll down and the vertical line in the middle fills with light from the top, and each year’s dot pops up and lights as the tip of the line reaches it. That year’s card slides in from alternating sides, and scrolling back up switches the line and cards off in reverse.",
+      "deliveredScene": "Eight cards sit on a circular ring laid out with sin and cos, spinning through exactly one full revolution while each card billboards outward with matched front and back faces so it never reads as mirrored or upside down.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--oscilloscope-stream",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/data/chart-live-moves/OscilloscopeStreamV2.tsx",
+      "category": [
+        "data",
+        "charts"
+      ],
+      "nearestExisting": "camera--pan",
+      "existingEffect": "Pivot the camera left or right",
+      "deliveredScene": "A live curve writes itself in at the right edge with sudden spikes, then brakes to a true standstill.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--unit-dot-swarm-regroup",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/data/chart-live-moves/UnitDotSwarmRegroupV2.tsx",
+      "category": [
+        "data",
+        "charts"
+      ],
+      "nearestExisting": "ui--badge",
+      "existingEffect": "A small dot with a number showing a count",
+      "deliveredScene": "A dot swarm migrates in three staggered spring acts and finally regroups into a number.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--axis-rescale-shock",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/data/chart-live-moves/AxisRescaleShockV2.tsx",
+      "category": [
+        "data",
+        "charts"
+      ],
+      "nearestExisting": "lp2--timeline-on-scroll",
+      "existingEffect": "A timeline line grows as you scroll",
+      "deliveredScene": "A new value bursts 220px out of the chart frame, forcing the axis to rescale: ticks swap, the grid densifies, the old line flattens.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--chip-grid-single-select-blackout",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/interaction/chip-grid-single-select-blackout/ChipGridSingleSelectBlackout.tsx",
+      "category": [
+        "pages",
+        "apps"
+      ],
+      "nearestExisting": "camera2--fade-to-black",
+      "existingEffect": "The picture darkens to black",
+      "deliveredScene": "Five option chips fade in, then a single grey press frame flashes before the chosen chip turns solid black with a tiny bounce while the others drop to eighteen percent without moving.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--circle-match-iris",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/circle-match-iris/CircleMatchIris.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "motion--shape-transition",
+      "existingEffect": "Shapes cover the screen and uncover the next scene",
+      "deliveredScene": "An iris expands from a circular UI element and lands on a matching circle in the next scene.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--cloner-depth-echo",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/cloner-depth-echo/ClonerDepthEcho.tsx",
+      "category": [
+        "layout",
+        "cards"
+      ],
+      "nearestExisting": "camera2--cutaway",
+      "existingEffect": "Cut to something else, then back",
+      "deliveredScene": "A card duplicates into a diagonal depth trail, holds briefly, then accelerates back into one springy original.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--cast-ensemble",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/interaction/collab-cursor-moves/CursorCastEnsemble.tsx",
+      "category": [
+        "graphics",
+        "cursors"
+      ],
+      "nearestExisting": "web-motion--spoiler-reveal",
+      "existingEffect": "Spoiler phrases are covered in shimmering grains of sand; tap one and the grains scatter outward from that spot as the text appears. Phrases that wrap are covered line by line, and ‘Hide again’ gathers the grains back to cover them.",
+      "deliveredScene": "Five named cursors spring in staggered, drift on sine paths, one types a cameo line, and the whole cast gathers to watch at the end.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--countdown-arc-scatter",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/countdown-arc-scatter/CountdownArcScatter.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "motion--particles",
+      "existingEffect": "Many small pieces fly out and scatter",
+      "deliveredScene": "Numbers arranged tangentially along a large arc sweep past and brake to a stop, the winning digit sliding out of the dial to become the first character of the headline.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--crane-rise-reveal",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/opening/crane-rise-reveal/CraneRiseReveal.tsx",
+      "category": [
+        "pages",
+        "hero"
+      ],
+      "nearestExisting": "camera--crane-up",
+      "existingEffect": "Lift the camera up",
+      "deliveredScene": "The camera starts tight on one data row, rises and pulls back, then reveals a full dashboard filling the frame.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--crash-zoom-punch",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/camera/crash-zoom-punch/CrashZoomReal.tsx",
+      "category": [
+        "media",
+        "products"
+      ],
+      "nearestExisting": "camera2--extreme-close-up",
+      "existingEffect": "Fill the frame with one small detail",
+      "deliveredScene": "A six-frame push races from a wide view to a target close-up, ending with either an elastic overshoot or a heavy impact stop.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--cursor-flyover",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/camera/cursor-flyover/CursorFlyover.tsx",
+      "category": [
+        "graphics",
+        "cursors"
+      ],
+      "nearestExisting": "web-motion--tile-flip-wave",
+      "existingEffect": "Sixty-four tiles form one picture, then flip in turn as a ripple spreads from where you press, turning into a different picture on their backs. Each tile tips over in the direction the wave travels, and tiles under the cursor lift slightly forward, rippling after your fingertip.",
+      "deliveredScene": "After an overview fade-in the camera flies to each of four screen corners in turn while an SVG cursor arrives with it, pointing and leaving a click ripple at every stop.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--dataviz-landscape-open",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/opening/dataviz-landscape-open/DatavizLandscapeOpen.tsx",
+      "category": [
+        "data",
+        "charts"
+      ],
+      "nearestExisting": "web-motion--aurora-mesh",
+      "existingEffect": "A gradient background where five pools of light overlap and blend as they drift slowly across a dark sky. Hover and one light trails after your cursor while the others lean toward it, and switching palettes melts the colors over gradually instead of swapping at once. A fine film grain sits on top.",
+      "deliveredScene": "Streams of light merge across a dark data landscape while labels hover and a shallow-depth camera glides forward.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--deck-deal-flyin",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/deck-deal-flyin/DeckDealFlyin.tsx",
+      "category": [
+        "layout",
+        "cards"
+      ],
+      "nearestExisting": "smoothui--app-download-stack",
+      "existingEffect": "Floating app marks expand into a selection grid, then gather into a simulated processing receipt.",
+      "deliveredScene": "A physical card stack opens the scene, then cards accelerate into a live grid as the camera follows the growing page.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--multiplane",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/camera/depth-layer-moves/MultiplaneReal.tsx",
+      "category": [
+        "media",
+        "products"
+      ],
+      "nearestExisting": "motion--parallax",
+      "existingEffect": "Near and far layers move at different speeds to show depth",
+      "deliveredScene": "A multiplane parallax dolly: three layers slide at different speeds, pulling depth out of flat screenshots.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--doc-park-left-pill-deal",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/doc-park-left-pill-deal/DocParkLeftPillDeal.tsx",
+      "category": [
+        "layout",
+        "arrangement"
+      ],
+      "nearestExisting": "web-motion--reading-focus",
+      "existingEffect": "Only the sentence under the cursor stays sharp while the others fade. As the focus moves, the bar on the left slides along, stretching and shrinking to the sentence’s height, and the counter above rolls to show which sentence you are on. ↑/↓ on the keyboard move one sentence at a time too.",
+      "deliveredScene": "The source document slides left until only a sliver remains and keeps scrolling slowly, while three outlined pills are dealt one at a time, each followed by a caption that darkens word by word.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--document-typewriter-reveal",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/document-typewriter-reveal/DocumentTypewriterReveal.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "photo--split-lighting",
+      "existingEffect": "Light from the side splits the face into lit and dark halves",
+      "deliveredScene": "A fully typeset document writes itself behind one accent-color caret, opens both side columns, and drops history entries into the rail.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--draw-svg-trace",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/draw-svg-trace/DrawSvgTrace.tsx",
+      "category": [
+        "graphics",
+        "shapes"
+      ],
+      "nearestExisting": "smoothui--ai-context-meter",
+      "existingEffect": "Draw actual context usage as an arc, change hue at thresholds, and reveal a content breakdown on focus.",
+      "deliveredScene": "An ink stroke traces an element outline, closes with a dark flash, and hands focus to the revealed content.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--contact-shadow-lift",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/element-body-moves/ContactShadowLift.tsx",
+      "category": [
+        "layout",
+        "cards"
+      ],
+      "nearestExisting": "lp--hover-lift",
+      "existingEffect": "On hover, the element rises with a deeper shadow",
+      "deliveredScene": "A card lifts off the page with a growing, fading contact shadow beneath, then drops back with a tiny squash.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--flying-words",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/flying-words/FlyingWords.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "camera2--barrel-roll",
+      "existingEffect": "Roll the camera a full turn on its axis",
+      "deliveredScene": "Keywords spawn deep in a perspective tunnel and rush past the camera along the z axis, fading in and out on a lifecycle curve across two seamless loops.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--fracture",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/opening/fracture/Fracture.tsx",
+      "category": [
+        "pages",
+        "hero"
+      ],
+      "nearestExisting": "web-motion--starfield-warp",
+      "existingEffect": "A space scene where stars fly out toward you from the center. Hold down and the speed builds until the stars stretch into long streaks that shift blue, as if jumping to warp, then ease back to cruising speed when you let go. Move the cursor and the heading bends slightly that way.",
+      "deliveredScene": "Twenty-five 3D tiles fly in from scattered space and lock into a poster in a center-out ripple, hold for a beat, then accelerate outward off-screen in all directions.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--reticle-lock-on",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/fui-hud-moves/ReticleLockOn.tsx",
+      "category": [
+        "media",
+        "images"
+      ],
+      "nearestExisting": "smoothui--clip-corners-button",
+      "existingEffect": "Four triangular corner cutouts move inward on hover while the button body and its label stay fixed.",
+      "deliveredScene": "Four corner brackets fly in and clamp onto the target with an overshoot snap; the target brightens and its label pops.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--needle-sweep-selftest",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/data/gauge-readout-moves/NeedleSweepSelftest.tsx",
+      "category": [
+        "data",
+        "metrics"
+      ],
+      "nearestExisting": "motion--overshoot",
+      "existingEffect": "Goes a little past the target, then settles back",
+      "deliveredScene": "Ignition self-test: gauge needles slam to full arc, then swing back with overshoot to their true values, staggered across dials.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--tape-scroll-fixed-pointer",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/data/gauge-readout-moves/TapeScrollFixedPointer.tsx",
+      "category": [
+        "data",
+        "metrics"
+      ],
+      "nearestExisting": "camera2--bullet-time",
+      "existingEffect": "Time stands still while the camera circles",
+      "deliveredScene": "The pointer holds still while a long scale tape crawls, sprints at 45px/f, and spring-brakes onto the final reading.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--glass-pill-dictation-typing",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/interaction/glass-pill-dictation-typing/GlassPillDictationTyping.tsx",
+      "category": [
+        "text",
+        "reading"
+      ],
+      "nearestExisting": "web-motion--stack-to-fan",
+      "existingEffect": "Hover the stack of polaroids and it fans out slightly; tap it and the photos fly out into a neat grid. Tap one photo in the grid and the photos gather back into a stack with that one on top, each landing at a slightly different angle.",
+      "deliveredScene": "A fixed-width glass pill pops in slightly oversized and settles, glowing with an accent gradient inside that fades out as a placeholder sentence types across it.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--glitch-cycle",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/glitch-cycle/GlitchCycle.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "motion--zoom-through",
+      "existingEffect": "Zooms into an object and passes through it into the next scene",
+      "deliveredScene": "Status phrases cycle through one monospace slot, each dissolving into noise at both ends with RGB split and jitter, while a progress bar tracks the whole run.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--glow-orb-ambient",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/glow-flyline-moves/GlowOrbAmbient.tsx",
+      "category": [
+        "graphics",
+        "atmosphere"
+      ],
+      "nearestExisting": "velora--aurora-background",
+      "existingEffect": "Three blurred gradient layers drift at different rhythms to create an aurora atmosphere.",
+      "deliveredScene": "Three huge blurred glow orbs drift on twin sine paths, driving edge-light on nearby cards by distance.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--flyline-arc",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/glow-flyline-moves/FlylineArc.tsx",
+      "category": [
+        "graphics",
+        "shapes"
+      ],
+      "nearestExisting": "camera--orbit-arc-shot",
+      "existingEffect": "Circle around the subject",
+      "deliveredScene": "A glowing head draws a bezier flyline between cards in 22 frames, the tail fading behind it; the endpoint pulses on arrival.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--orb-flyline-relay",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/glow-flyline-moves/OrbFlylineRelay.tsx",
+      "category": [
+        "graphics",
+        "shapes"
+      ],
+      "nearestExisting": "motion--impact-shake",
+      "existingEffect": "The whole frame shakes when something lands",
+      "deliveredScene": "Orbs and flylines welded together: a background orb surges on the exact frame its flyline lands, so backdrop answers foreground.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--gradient-transition",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/gradient-transition/GradientTransition.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "primitives--text-shimmer-wave",
+      "existingEffect": "Each letter phases through depth, rotation, scale and color, forming a 3D shimmer wave; change amplitude rather than sweeping only a background gradient.",
+      "deliveredScene": "The background morphs smoothly through linear, radial, and conic CSS gradients — angle, color stops, center, and radius each interpolated per-parameter with narrow cross-fades between types.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--gradient-word-sweep",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/gradient-word-sweep/GradientWordSweep.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "photo--rim-light",
+      "existingEffect": "A light from behind that outlines the subject's edge",
+      "deliveredScene": "A gradient light sweeps left to right across a keyword, charging each character with glow that decays behind the wavefront until the whole word breathes.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--grain-dissolve",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/outro/grain-dissolve/GrainDissolve.tsx",
+      "category": [
+        "pages",
+        "conversion"
+      ],
+      "nearestExisting": "lp2--loading-button",
+      "existingEffect": "Shows loading, then done, inside the button",
+      "deliveredScene": "A clean line of text boils into displaced grain noise inside a hatched selection frame, then the particle cloud condenses into a larger glowing wordmark that locks sharp.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--graze-face-tour",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/camera/graze-face-tour/GrazeFaceTour.tsx",
+      "category": [
+        "media",
+        "products"
+      ],
+      "nearestExisting": "camera2--hyperlapse",
+      "existingEffect": "A time-lapse shot while the camera travels",
+      "deliveredScene": "The camera skims low across the UI surface like terrain while page text hovers above the interface and settles down as the shot advances.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--hashtag-to-pill-materialize",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/interaction/hashtag-to-pill-materialize/HashtagToPillMaterialize.tsx",
+      "category": [
+        "text",
+        "reading"
+      ],
+      "nearestExisting": "lp2--view-transition",
+      "existingEffect": "A list photo expands into the detail page",
+      "deliveredScene": "A typed \"#word\" hard-cuts into a wide pill tag, holds, shrinks into its slot on the page, then hard-cuts again to reveal the finished view.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--icon-field-colorize",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/opening/icon-field-colorize/IconFieldColorize.tsx",
+      "category": [
+        "graphics",
+        "icons"
+      ],
+      "nearestExisting": "web-motion--circular-theme-switch",
+      "existingEffect": "Press the sun icon in the site header and a dark screen spreads out in a circle from that button until it covers the whole page, as the icon spins from sun to moon. Press it again and the light screen spreads back from the same spot. Text, cards and charts all change color with the theme.",
+      "deliveredScene": "A grid of grayscale icons staggers in to fill the screen, holds a beat, then brand-color bands ripple down and light the whole field at once.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--attention-bounce",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/icon-performance-moves/AttentionBounce.tsx",
+      "category": [
+        "layout",
+        "cards"
+      ],
+      "nearestExisting": "motion2--bounce",
+      "existingEffect": "Falls and bounces lower until it stops",
+      "deliveredScene": "An icon bounces with growing height, squashing on each landing with dust puffs, until the camera leans in and a panel pops.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--hit-counter",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/impact-feedback/HitCounter.tsx",
+      "category": [
+        "data",
+        "metrics"
+      ],
+      "nearestExisting": "camera2--over-the-shoulder",
+      "existingEffect": "Frame one person over another's shoulder",
+      "deliveredScene": "Three cards slam in one after another; every hit freezes 2 frames, floats damage digits, and bumps the combo counter.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--anime-impact",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/impact-feedback/AnimeImpact.tsx",
+      "category": [
+        "graphics",
+        "atmosphere"
+      ],
+      "nearestExisting": "motion2--split-screen",
+      "existingEffect": "Divides the frame to show scenes side by side",
+      "deliveredScene": "On the crash-zoom stop: 3 frames of full-screen negative, radial speed lines, and red-cyan fringing, all gone by frame 4.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--integration-hub-map",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/integration-hub-map/IntegrationHubMap.tsx",
+      "category": [
+        "data",
+        "charts"
+      ],
+      "nearestExisting": "motion--pop-in",
+      "existingEffect": "Pops into view with a small bounce",
+      "deliveredScene": "A page flips 180 degrees into an integration hub where five app icons pop in together and rainbow light tubes connect with pulses flowing through them.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--lead-word-zoom-assemble",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/lead-word-zoom-assemble/LeadWordZoomAssemble.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "web-motion--particle-text",
+      "existingEffect": "Hundreds of specks of light lie scattered, then spring in to assemble into the shape of a word. Bring the cursor close and the specks are pushed aside, opening a hole that closes again as you move away; press and they all fly to the positions of the next word to spell it out.",
+      "deliveredScene": "The lead word fills the frame at 2.3x and keeps drifting toward the viewer, then a single curve recedes it to size while the line slides left and the trailing words are pushed into their slots — pivoting on the lead word centre and the measured baseline.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--letterspace-materialize",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/opening/letterspace-materialize/LetterspaceMaterialize.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "motion2--shatter",
+      "existingEffect": "Breaks like glass and the shards fly off",
+      "deliveredScene": "Every letter of a widely tracked wordmark draws itself in parallel, growing like handwriting and finishing together on the same frame.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--spotlight-sweep",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/light-play-moves/SpotlightSweepReveal.tsx",
+      "category": [
+        "graphics",
+        "atmosphere"
+      ],
+      "nearestExisting": "photo--duotone",
+      "existingEffect": "Show the image in two colours, one for darks and one for lights",
+      "deliveredScene": "Two copies of the text: a dim one always on, a bright one revealed by a radial mask that sweeps twice before locking fully lit.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--sheen-sweep",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/light-play-moves/SheenSweepRetry.tsx",
+      "category": [
+        "graphics",
+        "atmosphere"
+      ],
+      "nearestExisting": "motion--light-sweep",
+      "existingEffect": "A band of light crosses a surface",
+      "deliveredScene": "A single 45-degree highlight band sweeps once across a dark card, clipped by its rounded corners.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--line-carry-transition",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/line-carry-transition/LineCarryTransition.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "motion--liquid-transition",
+      "existingEffect": "Liquid flows in and replaces the scene",
+      "deliveredScene": "A progress line exits scene A, guides the camera sideways, then turns corners to become the frame of scene B.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--list-reveal",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/list-reveal/ListReveal.tsx",
+      "category": [
+        "layout",
+        "arrangement"
+      ],
+      "nearestExisting": "smoothui--pinned-list",
+      "existingEffect": "Click or press P to move rows into the pinned group; remaining rows spring into place while focus and a maximum pinned count are preserved.",
+      "deliveredScene": "Menu rows scale into place one after another with a faint overshoot while the whole list drifts slowly upward, keeping the per-item entrance and the group motion on two independent layers.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--list-stack-press",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/list-stack-press/ListStackPress.tsx",
+      "category": [
+        "layout",
+        "arrangement"
+      ],
+      "nearestExisting": "web-motion--trending-search-roll",
+      "existingEffect": "Below a store's search box, a single line rolls through the live trending searches from #1 every few seconds, each with an up, down or new marker beside its rank. Press the line and a top-10 list unfolds below; a moment later the ranking refreshes and the changed items slide past each other into their new places. Press a term and it's typed into the search box as the list folds away.",
+      "deliveredScene": "List cards fly up from below, compress the growing stack on every landing, and advance a synchronized counter.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--logo-shrink-wordmark-lockup",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/outro/logo-shrink-wordmark-lockup/LogoShrinkWordmarkLockup.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "web-motion--quote-share-tooltip",
+      "existingEffect": "In a blog post, drag to select a sentence or press one, and a small tooltip pops up above it with highlight, copy and share buttons. Press highlight and color paints in beneath the sentence from left to right and stays; press copy and the button turns into a check as a ‘Quote copied’ notice slides up from below.",
+      "deliveredScene": "A neon slit ring shrinks fast into a solid white O with an overshoot brake, slides left to make room, letters stagger in one by one, and an accent slogan fades in below.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--magician-card-flourish",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/opening/magician-card-flourish/MagicianCardFlourish.tsx",
+      "category": [
+        "pages",
+        "hero"
+      ],
+      "nearestExisting": "animata--score-card",
+      "existingEffect": "A local goal flashes and increments the score, expands a scorer update and then returns to the compact score card.",
+      "deliveredScene": "A blue starburst flashes on black for a third of a second, then a card shoots out of the flash, spinning along an arc toward camera before freezing near full frame.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--marker-underline-title",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/marker-underline-title/MarkerUnderlineTitle.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "web-motion--line-mask-reveal",
+      "existingEffect": "A campaign headline slides up line by line from under an invisible mask, and once the last line lands a hand-drawn underline is sketched in. Move to the next copy and the current lines slip out upward while the new ones rise in from below, one after another.",
+      "deliveredScene": "After the headline settles, a marker stroke draws itself under the keyword — tapered, rough-edged, and slightly tilted to follow the italic.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--mosaic-reframe",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/mosaic-reframe/MosaicReframe.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "animata--music-stack-interaction",
+      "existingEffect": "The same covers move between a regular grid and overlapping Y-rotated spines, with shared cover/title layout and reversible controls.",
+      "deliveredScene": "Twelve tiles morph continuously between a regular grid, a feature mosaic with one hero slot, and a rotated diagonal cascade, each tile interpolating position and size independently with a slight stagger.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--neon-frame-forerun",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/neon-frame-forerun/NeonFrameForerun.tsx",
+      "category": [
+        "layout",
+        "arrangement"
+      ],
+      "nearestExisting": "motion--liquid-transition",
+      "existingEffect": "Liquid flows in and replaces the scene",
+      "deliveredScene": "A neon frame races ahead to outline the scene in steep perspective while components drop from above and the page brightens as they land.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--neon-frame-orbit-drop",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/neon-frame-orbit-drop/NeonFrameForerunOrbit.tsx",
+      "category": [
+        "layout",
+        "arrangement"
+      ],
+      "nearestExisting": "camera--pan",
+      "existingEffect": "Pivot the camera left or right",
+      "deliveredScene": "After a neon frame draws itself, the camera arcs left to right while every page component drops from the air and lands on the same frame.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--neon-triple-marquee",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/outro/neon-triple-marquee/NeonTripleMarquee.tsx",
+      "category": [
+        "text",
+        "captions"
+      ],
+      "nearestExisting": "web-motion--scroll-marquee-rows",
+      "existingEffect": "Three rows of big text drift slowly in opposite directions, then speed up with your scroll and lean slightly toward the motion. Scroll up and the direction flips; stop and they ease back to a lazy drift.",
+      "deliveredScene": "Three rows of outlined neon giants scroll in opposite directions across the full screen, lighting up in turn on a one-third phase offset.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--orbit-ring-title-open",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/opening/orbit-ring-title-open/OrbitRingTitleOpen.tsx",
+      "category": [
+        "pages",
+        "hero"
+      ],
+      "nearestExisting": "web-motion--marker-highlight",
+      "existingEffect": "A highlighter sweeps across the key phrases of a paragraph from left to right, one after another. A phrase that wraps is filled to the end of the first line before continuing on the next, and longer phrases take longer. Change the pen and the strokes bleed into the new color; ‘Redraw’ lifts them off and paints again from the start.",
+      "deliveredScene": "Eight 16:9 content cards orbit an ellipse at a constant rate with their contents frozen on the first frame, then all start playing together while the centred headline de-blurs into place and a marker block sweeps across the key phrase.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--outline-word-fill",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/outline-word-fill/OutlineWordFill.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "camera2--extreme-close-up",
+      "existingEffect": "Fill the frame with one small detail",
+      "deliveredScene": "An outlined word snaps down from triple size while a dashed circle and horizontal guides close in, then the stroke flips to solid white in a single frame with one brief glow.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--outro-group-photo-launch",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx",
+      "category": [
+        "pages",
+        "conversion"
+      ],
+      "nearestExisting": "photo--lens-flare",
+      "existingEffect": "Rings and spots of light from a bright source in the lens",
+      "deliveredScene": "Elements from the film assemble around the wordmark as a crane settle, stage light, and gold dust create a launch-event finale.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--tilt-reveal",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/camera/overhead-camera-moves/TiltReveal.tsx",
+      "category": [
+        "media",
+        "products"
+      ],
+      "nearestExisting": "camera2--extreme-close-up",
+      "existingEffect": "Fill the frame with one small detail",
+      "deliveredScene": "The whole page lies flat at -80 degrees and tilts upright in one 43-frame ease-out with a slight overshoot at the end.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--overhead-tabletop-drop",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/camera/overhead-camera-moves/OverheadTabletopDrop.tsx",
+      "category": [
+        "media",
+        "products"
+      ],
+      "nearestExisting": "animata--transaction-list",
+      "existingEffect": "The icon, name and amount share layout identity from a transaction row into a receipt containing payment method, card suffix and date, then return to the row.",
+      "deliveredScene": "A card array lies at 62 degrees overhead; the camera pans across the tabletop, then dives and lands on the layout.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--barn-door-split",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/page-turn-transitions/BarnDoorSplit.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "photo--split-lighting",
+      "existingEffect": "Light from the side splits the face into lit and dark halves",
+      "deliveredScene": "The old page splits into two halves that accelerate out to both sides, edges glowing, while the new page rises to meet the gap.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--page-waterfall-wall",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/page-waterfall-wall/PageWaterfallWall.tsx",
+      "category": [
+        "pages",
+        "structure"
+      ],
+      "nearestExisting": "web-motion--testimonial-columns",
+      "existingEffect": "In a landing page's testimonials section, review cards flow endlessly in two vertical columns, the left one moving up and the right one moving down at different speeds. The top and bottom edges fade softly, and the key sentence in each card is highlighted. Rest the pointer on a column and only that column stops while the card you point at lifts slightly.",
+      "deliveredScene": "Real page captures flow at different speeds across a tilted 3D wall, creating an endless field of content.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--comic-panel-split",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "motion2--split-screen",
+      "existingEffect": "Divides the frame to show scenes side by side",
+      "deliveredScene": "Three slanted comic panels show the same subject at three zooms, popping in 2 frames apart, each slowly pushing until the last panel eats the screen.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--paper-title-card",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/paper-title-card/PaperTitleCard.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "web-motion--kinetic-captions",
+      "existingEffect": "Press play and the captions pop in one word at a time on the beat of the speech, with key words swelling large before settling in color. When a sentence ends, its caption line folds up and away as the next one begins, and the waveform below rises and falls like a voice.",
+      "deliveredScene": "A sentence stamps onto paper word by word, highlights one amber italic term, and closes with a short rule.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--picker-carousel-feature-cycle",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/interaction/picker-carousel-feature-cycle/PickerCarouselFeatureCycle.tsx",
+      "category": [
+        "media",
+        "products"
+      ],
+      "nearestExisting": "motion--zoom-through",
+      "existingEffect": "Zooms into an object and passes through it into the next scene",
+      "deliveredScene": "A vertical mobile-style picker holds its focus pill still while the list passes through it, each item decelerating hard into place and resting for several frames before the next.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--pill-chip-slot-cycle-handled",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/pill-chip-slot-cycle-handled/PillChipSlotCycleHandled.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "web-motion--word-cube",
+      "existingEffect": "The key word sits on one face of a 3D box, and each change rolls the box downward to show the next face. As it rolls, the top face darkens and the front brightens, and the caption below turns over too. A progress bar fills while it advances on its own, and hovering pauses it.",
+      "deliveredScene": "A dark chip inside the sentence rolls through feature words, its width easing to each word so the surrounding text is pushed apart while grey ghost items show above and below.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--pill-slot-cycle",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/pill-slot-cycle/PillSlotCycle.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "web-motion--kinetic-captions",
+      "existingEffect": "Press play and the captions pop in one word at a time on the beat of the speech, with key words swelling large before settling in color. When a sentence ends, its caption line folds up and away as the next one begins, and the waveform below rises and falls like a voice.",
+      "deliveredScene": "A fixed sentence keeps its trailing pill slot spinning like a slot machine through feature words until the final word locks the sentence.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--ink-bleed-reveal",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/print-texture-transitions/InkBleedReveal.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "lp--ripple-effect",
+      "existingEffect": "A ripple spreads from the point that was pressed",
+      "deliveredScene": "A print-based reveal: ink bleeding outward from a drop point to consume the old scene.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--product-card-progressive-assemble",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/product-card-progressive-assemble/ProductCardProgressiveAssemble.tsx",
+      "category": [
+        "layout",
+        "cards"
+      ],
+      "nearestExisting": "web-motion--promo-code-summary",
+      "existingEffect": "In a checkout order summary, press “Have a promo code?” and an input slides open below. Apply a code that doesn't work and the field shakes its head with a red note; apply a valid one and the field folds into a code pill, a discount line slips in, and the total counts down while the old amount gets struck through and a “You saved” pill pops out. Press the × on the pill to put everything back.",
+      "deliveredScene": "A product card builds itself field by field as image, title and pills pop in, the old price gets struck through while an accent new price springs out, and highlighter blocks sweep across the copy.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--quad-split-parallel-scenes",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/rhythm/quad-split-parallel-scenes/QuadSplitParallelScenes.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "motion2--split-screen",
+      "existingEffect": "Divides the frame to show scenes side by side",
+      "deliveredScene": "The frame hard-cuts into a 2×2 grid where four micro-scenes run in parallel — typing, a whip zoom, word pops, and a cursor interaction chain — with every beat offset by a few frames.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--radial-ripple-phone-chips",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/radial-ripple-phone-chips/RadialRipplePhoneChips.tsx",
+      "category": [
+        "media",
+        "products"
+      ],
+      "nearestExisting": "smoothui--clip-corners-button",
+      "existingEffect": "Four triangular corner cutouts move inward on hover while the button body and its label stay fixed.",
+      "deliveredScene": "Four concentric grey circles breathe out of phase like water ripples while a centered phone mockup auto-scrolls its feed and two white feature chips spring in and hover.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--radial-wave",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/radial-wave/RadialWave.tsx",
+      "category": [
+        "layout",
+        "arrangement"
+      ],
+      "nearestExisting": "web-motion--dot-grid-wave",
+      "existingEffect": "Move the cursor over a tidy grid of dots and small ripples spread in rings from each spot you pass, the dots swelling, settling and blooming in color. Press to fire a big wave across the whole grid, and where several ripples meet they stack into larger swells.",
+      "deliveredScene": "A 17x9 dot grid lights up in rings that spread outward from the center, each dot overshooting its scale before settling into a steady glow, then a brighter pulse collapses back inward from the edges.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--research-card-stack-scroll",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/research-card-stack-scroll/ResearchCardStackScroll.tsx",
+      "category": [
+        "layout",
+        "cards"
+      ],
+      "nearestExisting": "web-motion--sticky-stack-cards",
+      "existingEffect": "As you scroll, each card comes to rest at the top, and while the next card slides over it, the one underneath shrinks, darkens and recedes. By the last card the stacked cards form steps.",
+      "deliveredScene": "Dark paper cards drop into the center every twelve frames and pile along a downward-right axis, squashing on landing while only the topmost card renders its full text as the rest blur into the stack.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--jump-cut-punch-in",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/rhythm/rhythm-interrupt-moves/JumpCutPunchIn.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "camera--zoom-in",
+      "existingEffect": "Magnify with the lens (camera stays put)",
+      "deliveredScene": "Three zoom steps with zero tweening, origin pinned on the target, each jump landing with a darkening pulse like a tick.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--misregistration-hit",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/riso-print-hits/RisoMisregistrationHit.tsx",
+      "category": [
+        "graphics",
+        "atmosphere"
+      ],
+      "nearestExisting": "lp2--back-to-top-button",
+      "existingEffect": "Appears lower down and returns you to the top",
+      "deliveredScene": "The title slams in and splits into two color plates offset 32px, oscillating down until they snap back into register with a scale pulse.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--row-embed",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/row-embed/RowEmbed.tsx",
+      "category": [
+        "layout",
+        "arrangement"
+      ],
+      "nearestExisting": "smoothui--ai-prompt-input",
+      "existingEffect": "The composer grows with text, keeps attachment identity and morphs send into stop during a local run.",
+      "deliveredScene": "Content rows descend with perspective, flatten into the page, and flash a thin amber seam at the moment of insertion.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--sakuga-timing-shift",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/rhythm/sakuga-timing-shift/SakugaTimingShift.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "camera--dutch-angle",
+      "existingEffect": "Tilt the frame diagonally",
+      "deliveredScene": "Movement begins in stepped, held drawings and suddenly switches to frame-by-frame acceleration at the climax.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--scan-bracket-sweep",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/scan-bracket-sweep/ScanBracketSweep.tsx",
+      "category": [
+        "media",
+        "images"
+      ],
+      "nearestExisting": "motion--pop-in",
+      "existingEffect": "Pops into view with a small bounce",
+      "deliveredScene": "A skeleton document pops to center, black L-shaped framing brackets drop into its corners, and a thin line with a gradient trail sweeps up and down across it five times.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--scanline-annotate-focus",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/scanline-annotate-focus/ScanlineAnnotateFocus.tsx",
+      "category": [
+        "media",
+        "images"
+      ],
+      "nearestExisting": "camera--tilt",
+      "existingEffect": "Pivot the camera up or down",
+      "deliveredScene": "A bright scanline travels down the page and, as it clears each block, camera framing brackets snap inward onto that region and a monospace caption types out beside it.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--scanline-assemble-flyin",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/scanline-assemble-flyin/ScanlineAssembleFlyin.tsx",
+      "category": [
+        "pages",
+        "structure"
+      ],
+      "nearestExisting": "web-motion--stack-to-fan",
+      "existingEffect": "Hover the stack of polaroids and it fans out slightly; tap it and the photos fly out into a neat grid. Tap one photo in the grid and the photos gather back into a stack with that one on top, each landing at a slightly different angle.",
+      "deliveredScene": "The page starts as an empty dark grid; a scanline descends and each component flies in from off-screen to snap into place behind it, with motion blur and a bright edge flash on landing.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--changelog-scroll-brake",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/data/scroll-brake-moves/ChangelogScrollBrake.tsx",
+      "category": [
+        "pages",
+        "apps"
+      ],
+      "nearestExisting": "web-motion--sticky-stack-cards",
+      "existingEffect": "As you scroll, each card comes to rest at the top, and while the next card slides over it, the one underneath shrinks, darkens and recedes. By the last card the stacked cards form steps.",
+      "deliveredScene": "A 2400px scroll decelerates exponentially over 50 frames, motion blur driven by per-frame speed, and the target row lifts lit while the rest dim.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--brake-reticle-lock",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/data/scroll-brake-moves/BrakeReticleLock.tsx",
+      "category": [
+        "pages",
+        "apps"
+      ],
+      "nearestExisting": "motion--overshoot",
+      "existingEffect": "Goes a little past the target, then settles back",
+      "deliveredScene": "The scroll overshoots 30px past the target and springs back, and on the brake frame corner brackets fly in and bite with a popping label.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--segmented-thumb-hero",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/interaction/segmented-thumb-hero/SegmentedThumbHero.tsx",
+      "category": [
+        "pages",
+        "apps"
+      ],
+      "nearestExisting": "kokonut--spending-ring",
+      "existingEffect": "Turn or flick segmented spending arcs under a fixed top marker. The readout follows each category and the ring snaps to a segment center; arrow keys also work.",
+      "deliveredScene": "An oversized segmented control gets a close-up: a cursor slides in, presses, and the white thumb snaps to the other segment as icons swap with a spring.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--flash-cut",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/assets/lib/FlashCut.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "camera--crane-up",
+      "existingEffect": "Lift the camera up",
+      "deliveredScene": "The camera pushes in and a white flash straddles the cut, hiding the page swap inside the flare.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--whip-pan",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/shot-transitions/WhipBrakeReal.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "camera--pan",
+      "existingEffect": "Pivot the camera left or right",
+      "deliveredScene": "The camera whips sideways so hard the middle frames smear illegible, and the new scene is waiting when it stops.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--mask-wipe",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/shot-transitions/PortalWipeV2.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "motion--mask-transition",
+      "existingEffect": "The next scene appears inside a growing shape",
+      "deliveredScene": "A real element in the page — a card — scales up into a full-screen window, and the next scene grows out from inside it.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--kanada-perspective-snap",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/slam-entrance-moves/KanadaPerspectiveSnap.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "motion2--stop-motion-style",
+      "existingEffect": "Moves in choppy steps, with frames dropped",
+      "deliveredScene": "Kanada-style snap: perspective 300 to 1500, rotate3d 58 degrees to flat, scale 1.7 to 1 in 18 frames, with a 4-frame overshoot as long shadows settle.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--score-slam",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/slam-entrance-moves/ScoreSlam.tsx",
+      "category": [
+        "data",
+        "metrics"
+      ],
+      "nearestExisting": "ui--bottom-sheet",
+      "existingEffect": "A panel slides up from the bottom of the screen",
+      "deliveredScene": "A card drops from 2.5x scale and 5 degrees in six accelerating frames; the landing frame fires a shock ring, dust, and screen shake at once.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--impact-burst-kit",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/slam-entrance-moves/ImpactBurstKit.tsx",
+      "category": [
+        "graphics",
+        "atmosphere"
+      ],
+      "nearestExisting": "lp2--like-button-animation",
+      "existingEffect": "The heart pops with a burst when liked",
+      "deliveredScene": "The full landing kit plus a physically-timed shockwave that shoves neighboring cards 30px outward with damped tilts as it passes.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--exploded-view",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/camera/space-camera-moves/ExplodedView.tsx",
+      "category": [
+        "media",
+        "products"
+      ],
+      "nearestExisting": "motion2--exploded-view",
+      "existingEffect": "Parts separate to show the structure inside",
+      "deliveredScene": "The page tilts into 3D and its parts blast apart along Z, hover a beat, then reassemble in reverse with a closing shake.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--drone-dive-landing",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/camera/space-camera-moves/DroneDiveLanding.tsx",
+      "category": [
+        "media",
+        "products"
+      ],
+      "nearestExisting": "lp2--3d-tilt",
+      "existingEffect": "The card tilts in 3D following the cursor",
+      "deliveredScene": "From a near-vertical hover the camera plunges, then air-brakes to a stop on the hero card close-up.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--freeze-annotate",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/rhythm/speed-ramp-freeze/FreezeAnnotateReal.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "camera--freeze-frame",
+      "existingEffect": "Pause the action for a beat",
+      "deliveredScene": "The stream freezes mid-flow, a circled annotation pops on the frozen frame, then everything thaws and keeps moving.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--spotlight-hero-card",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/opening/spotlight-hero-card/SpotlightHeroCard.tsx",
+      "category": [
+        "pages",
+        "hero"
+      ],
+      "nearestExisting": "photo--duotone",
+      "existingEffect": "Show the image in two colours, one for darks and one for lights",
+      "deliveredScene": "A spotlight selects one card, the camera pushes diagonally, the card lifts for two outline passes, then returns to the page.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--glow-wake-sleep-panel",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/spotlight-sweep-moves/GlowWakeSleepPanel.tsx",
+      "category": [
+        "overlays",
+        "panels"
+      ],
+      "nearestExisting": "photo--split-lighting",
+      "existingEffect": "Light from the side splits the face into lit and dark halves",
+      "deliveredScene": "Wake-and-sleep sweep: a reveal mask follows the light head left to right — lit where it passes, sinking back to dark behind it.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--slide-spotlight-pan",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/spotlight-sweep-moves/SlideSpotlightPan.tsx",
+      "category": [
+        "overlays",
+        "panels"
+      ],
+      "nearestExisting": "camera--pan",
+      "existingEffect": "Pivot the camera left or right",
+      "deliveredScene": "Edge-hugging glow: the beam rounds the corner and rides the top edge, violet bleed seeping into the UI, while the panel slides opposite like a camera pan.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--corner-spotlight-reveal",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/spotlight-sweep-moves/CornerSpotlightReveal.tsx",
+      "category": [
+        "overlays",
+        "panels"
+      ],
+      "nearestExisting": "ui--bottom-sheet",
+      "existingEffect": "A panel slides up from the bottom of the screen",
+      "deliveredScene": "A radial spotlight expands from the corner at strictly linear speed — lit inside, black outside — until the full screen is on. Light as the transition.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--steep-tilt-glide",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/camera/steep-tilt-glide/SteepTiltGlide.tsx",
+      "category": [
+        "media",
+        "products"
+      ],
+      "nearestExisting": "camera2--bullet-time",
+      "existingEffect": "Time stands still while the camera circles",
+      "deliveredScene": "A page stands at a steep 60-degree perspective and glides across a fixed camera with speed ghosting while text settles onto the surface mid-flight.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--stroke-segment-build",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/opening/stroke-segment-build/StrokeSegmentBuild.tsx",
+      "category": [
+        "graphics",
+        "shapes"
+      ],
+      "nearestExisting": "motion--zoom-through",
+      "existingEffect": "Zooms into an object and passes through it into the next scene",
+      "deliveredScene": "Disconnected title strokes illuminate in a scrambled order and become readable only when the final segments snap into place.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--glitch-displace",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/tear-streak-transitions/GlitchDisplace.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "motion--glitch",
+      "existingEffect": "The picture breaks up as if it were malfunctioning",
+      "deliveredScene": "A high-energy tear: horizontal glitch strips whose displacement hides the hard cut.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--bullet-time-freeze-orbit",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/camera/tension-camera-moves/BulletTimeFreezeOrbit.tsx",
+      "category": [
+        "media",
+        "products"
+      ],
+      "nearestExisting": "camera2--bullet-time",
+      "existingEffect": "Time stands still while the camera circles",
+      "deliveredScene": "A growing chart freezes mid-animation while the camera orbits the hovering UI plane 55 degrees and back, then time resumes.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--pull-back-isolation",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/camera/tension-camera-moves/PullBackIsolation.tsx",
+      "category": [
+        "media",
+        "products"
+      ],
+      "nearestExisting": "camera2--barrel-roll",
+      "existingEffect": "Roll the camera a full turn on its axis",
+      "deliveredScene": "The camera pulls back from one glowing card while its siblings go dark by distance, leaving it alone in a black field.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--terminal-3d",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/camera/terminal-3d/Terminal3D.tsx",
+      "category": [
+        "pages",
+        "apps"
+      ],
+      "nearestExisting": "smoothui--mac-terminal",
+      "existingEffect": "Activate a command/output timeline with real typing delays, minimize the terminal through its traffic light and restore its window state.",
+      "deliveredScene": "Three terminal windows float at different poses in 3D space; the camera flies between them with a sine pull-back, and at each stop a command types out and its results slide in line by line.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--text-as-mask",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/opening/text-as-mask/TextAsMask.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "motion2--text-mask",
+      "existingEffect": "Letters cut out to show a picture inside",
+      "deliveredScene": "Product footage moves inside oversized title letters before the type expands until the footage takes over the frame.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--text-column-converge",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/text-column-converge/TextColumnConverge.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "camera2--fly-through",
+      "existingEffect": "Fly through an opening into the next space",
+      "deliveredScene": "Two words pinned at opposite screen edges hard-swap through options, then slide together exactly once to lock into the final phrase.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--theme-sweep-toggle",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/interaction/theme-switch-moves/ThemeSweepToggle.tsx",
+      "category": [
+        "pages",
+        "apps"
+      ],
+      "nearestExisting": "camera2--extreme-close-up",
+      "existingEffect": "Fill the frame with one small detail",
+      "deliveredScene": "The dark theme sweeps across as a slanted clip-path edge with a glowing 4px line, recoloring everything it passes in one 38-frame pass.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--palette-theme-ripple",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/interaction/theme-switch-moves/PaletteThemeRipple.tsx",
+      "category": [
+        "pages",
+        "apps"
+      ],
+      "nearestExisting": "lp--ripple-effect",
+      "existingEffect": "A ripple spreads from the point that was pressed",
+      "deliveredScene": "The command palette collapses to a bright point, and from that point a circular ripple floods the new theme across the screen.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--timeline-travel",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/data/timeline-travel/TimelineTravel.tsx",
+      "category": [
+        "pages",
+        "apps"
+      ],
+      "nearestExisting": "camera--crane-up",
+      "existingEffect": "Lift the camera up",
+      "deliveredScene": "The camera accelerates along a horizontal version timeline, raises cards at each stop, then brakes sharply on the final milestone.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--title-demote-to-label",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/title-demote-to-label/TitleDemoteToLabel.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "web-motion--push-navigation-stack",
+      "existingEffect": "Tap an item in the list and the detail screen slides in from the right while the screen beneath recedes slightly to the left and dims. The large title shrinks and moves into the ‘Back’ label, and dragging from the left edge pulls it partway back under your finger, either returning or staying depending on where you let go.",
+      "deliveredScene": "A centered headline stands for a beat, then shrinks and slides to the top-left corner to become a section label as content grows beneath it.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--trailer-bumper",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/rhythm/trailer-grammar-moves/TrailerBumper.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "lp--hover-lift",
+      "existingEffect": "On hover, the element rises with a deeper shadow",
+      "deliveredScene": "Three 9-frame shots hard-cut in strict time, each with a tiny internal push, then 6 frames of black silence before the title rises.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--invisible-cut",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/transition-hidden-cut/InvisibleCut.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "camera--zoom-in",
+      "existingEffect": "Magnify with the lens (camera stays put)",
+      "deliveredScene": "An oversized card sweeps past the lens with heavy motion blur, and the background swaps scenes inside the fully-covered frames.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--versus-slam",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/transition-hidden-cut/VersusSlam.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "motion--impact-shake",
+      "existingEffect": "The whole frame shakes when something lands",
+      "deliveredScene": "Two half-screens with slanted edges charge from opposite sides and collide; the impact frame is the cut — white flash, shake, VS stamp.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--light-leak-burn",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/transition-hidden-cut/LightLeakBurn.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "photo--lens-flare",
+      "existingEffect": "Rings and spots of light from a bright source in the lens",
+      "deliveredScene": "Three amber light blooms sweep the diagonal, and at peak coverage the old page hard-cuts away beneath the flare.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--letterform-zoom",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/transition-travel/LetterformZoom.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "motion--zoom-through",
+      "existingEffect": "Zooms into an object and passes through it into the next scene",
+      "deliveredScene": "The next page shows through a giant letterform cut as a mask; the camera zooms through the letter until it swallows the frame.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--type-and-filter",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/interaction/type-and-filter/TypeAndFilter.tsx",
+      "category": [
+        "pages",
+        "apps"
+      ],
+      "nearestExisting": "motion--zoom-through",
+      "existingEffect": "Zooms into an object and passes through it into the next scene",
+      "deliveredScene": "A real interface types a search, collapses the grid to one result, then clicks through into the detail view.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--split-text-stagger",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/type-assembly-moves/SplitTextStagger.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "magicui--line-shadow-text",
+      "existingEffect": "A fine hatched shadow moves behind the glyphs; change its ink, distinct from a light sweep inside text.",
+      "deliveredScene": "Each character rises inside its own overflow box from 115% with a 10% overshoot, two frames apart, as the baseline grows beneath.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--drift-assembly",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/type-assembly-moves/LetterformDriftAssembly.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "web-motion--stack-to-fan",
+      "existingEffect": "Hover the stack of polaroids and it fans out slightly; tap it and the photos fly out into a neat grid. Tap one photo in the grid and the photos gather back into a stack with that one on top, each landing at a slightly different angle.",
+      "deliveredScene": "Characters drift in from seeded directions with blur, locking into place one by one, each lock landing a darkening pulse.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--text-on-path",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/type-assembly-moves/TextOnPath.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "motion2--text-on-a-path",
+      "existingEffect": "Text flows along a line or curve",
+      "deliveredScene": "Characters slide in single-file along a bezier curve, rotating with the tangent, then straighten level over 12 frames.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--letter-drop-physics",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/type-entrance-moves/LetterDropPhysics.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "smoothui--gravity-letters",
+      "existingEffect": "Individual glyphs fall with gravity, friction and bounce, settle against the stage and re-form at their original positions through pointer or keyboard control.",
+      "deliveredScene": "Characters fall from above under gravity, bounce twice, land crooked, then square up together on the final beat.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--font-weight-pump",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/type-rhythm-sync/FontWeightPump.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "fluid--tabs",
+      "existingEffect": "The selected pill glides between tabs, with fluid hover and stable font-weight transitions.",
+      "deliveredScene": "On each hit the strokes jump bold and spring back thin over 10 frames; accent beats also widen the word 8%.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--karaoke-fill-sync",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/type-rhythm-sync/KaraokeFillSync.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "camera--pan",
+      "existingEffect": "Pivot the camera left or right",
+      "deliveredScene": "Each word fills dark-to-bright left to right at speech speed and stays lit, a reading underline tracking the active word.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--error-retype",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/typewriter-moves/TypewriterErrorRetype.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "web-motion--autosave-indicator",
+      "existingEffect": "Start typing and three dots bob inside a cloud to show ‘Saving’; pause and they turn into a check that reads ‘Saved just now’. As time passes it switches to relative times like ‘Saved 10s ago’, and going offline draws a slash through the cloud with ‘Saved on this device’. Reconnect and a spinning arrow syncs it back.",
+      "deliveredScene": "Type, pause with a blinking cursor, backspace, retype without hesitation — a three-act correction that reads as human.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--ui-strip-away-outro",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/outro/ui-strip-away-outro/UiStripAwayOutro.tsx",
+      "category": [
+        "pages",
+        "structure"
+      ],
+      "nearestExisting": "web-motion--blinds-slice-slider",
+      "existingEffect": "Move to the next slide and the frame splits into eight vertical strips that flip over one after another to reveal the new scene on their backs. The strip edges darken as they turn so you can feel their thickness, and depending on direction the left or right strips go first.",
+      "deliveredScene": "After Publish is clicked the editor UI evaporates layer by layer from the edges inward, leaving one button to slide center, grow, and hand off to the wordmark.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--icon-flip-bloom",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/outro/ui-to-brand-morph/IconFlipBloomLogo.tsx",
+      "category": [
+        "graphics",
+        "icons"
+      ],
+      "nearestExisting": "smoothui--ai-prompt-input",
+      "existingEffect": "The composer grows with text, keeps attachment identity and morphs send into stop during a local run.",
+      "deliveredScene": "The icon rocks twice, flips flat to a sliver with double ghosting, swaps identity at the thinnest frame, and unfolds into the motion-prompt Frame Chisel mark — the amber cut slicing in on a second beat — as the wordmark lands.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--input-morph-assemble",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/outro/ui-to-brand-morph/InputMorphsIntoLogo.tsx",
+      "category": [
+        "graphics",
+        "icons"
+      ],
+      "nearestExisting": "smoothui--ai-prompt-input",
+      "existingEffect": "The composer grows with text, keeps attachment identity and morphs send into stop during a local run.",
+      "deliveredScene": "Send is clicked, the text flies off, the input box spring-morphs into a capsule that becomes the frame stem of the mark; the top and bottom bars and the amber cut drop into dashed construction outlines to assemble the motion-prompt mark.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--value-stagger-gradient",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/value-stagger-gradient/ValueStaggerGradient.tsx",
+      "category": [
+        "data",
+        "metrics"
+      ],
+      "nearestExisting": "motion2--kaleidoscope",
+      "existingEffect": "Mirrored patterns spread out symmetrically",
+      "deliveredScene": "Sixteen bars rise in a staggered sweep where height, hue, travel distance and blur are each spread as a gradient across the row, then a second beat re-origins the stagger at the center so the pulse amplitude fans out symmetrically.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--vertical-word-roll-blur-cycle",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/vertical-word-roll-blur-cycle/VerticalWordRollBlurCycle.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "camera2--fly-through",
+      "existingEffect": "Fly through an opening into the next space",
+      "deliveredScene": "The closing word of a tagline rolls vertically through a three-line reel, neighbouring rows blurring into grey depth while the settled word takes the accent color.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--voice-waveform-live",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/interaction/voice-waveform-live/VoiceWaveformLive.tsx",
+      "category": [
+        "media",
+        "playback"
+      ],
+      "nearestExisting": "affectui--smart-recommendation",
+      "existingEffect": "Open the reason; alternatives replace the reason and signal bars; accept shows confirmation with undo.",
+      "deliveredScene": "A recording capsule shows 64 live bars that surge with speech, shrink to a dotted line in pauses, and collapse on submit.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--bento-light-up",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/wall-reveal-moves/BentoLightUp.tsx",
+      "category": [
+        "layout",
+        "arrangement"
+      ],
+      "nearestExisting": "photo--split-lighting",
+      "existingEffect": "Light from the side splits the face into lit and dark halves",
+      "deliveredScene": "A dark 3x2 bento wall waits dimmed; amber light traces each cell border and the content brightens and lifts, cell by cell, until a slow push seals it.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--wireframe-draw-on",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/ui-entrance/wall-reveal-moves/WireframeDrawOn.tsx",
+      "category": [
+        "pages",
+        "structure"
+      ],
+      "nearestExisting": "camera--pan",
+      "existingEffect": "Pivot the camera left or right",
+      "deliveredScene": "The interface draws itself as blueprint linework first, then a glowing amber scanline sweeps left to right, solidifying wireframe into real UI.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--white-flash-logo-simplify-cut",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/white-flash-logo-simplify-cut/WhiteFlashLogoSimplifyCut.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "motion--liquid-transition",
+      "existingEffect": "Liquid flows in and replaces the scene",
+      "deliveredScene": "A liquid six-color gradient wordmark shimmers in place, the frame flash-burns to white with a blur-and-brightness pulse, and a flat gradient wordmark fades in and settles on the white.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--blinds-slice",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/transition/wipe-transitions/BlindsSlice.tsx",
+      "category": [
+        "media",
+        "transitions"
+      ],
+      "nearestExisting": "motion--flip",
+      "existingEffect": "Turns over like a card to show the other side",
+      "deliveredScene": "Twelve vertical slats flip in a staggered wave — the old page collapsing at one edge as the new one expands from the other, a bright seam riding the wave.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--word-relay-filmstrip",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/word-relay-filmstrip/WordRelayFilmstrip.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "web-motion--sticky-stack-cards",
+      "existingEffect": "As you scroll, each card comes to rest at the top, and while the next card slides over it, the one underneath shrinks, darkens and recedes. By the last card the stacked cards form steps.",
+      "deliveredScene": "A filmstrip of page cards steps vertically while a serif word relay swaps only its verb, each swap aligned to the center of the current card.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    },
+    {
+      "ref": "shotcraft--word-relay-geometry",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/typography/word-relay-geometry/WordRelayGeometry.tsx",
+      "category": [
+        "text",
+        "headlines"
+      ],
+      "nearestExisting": "smoothui--kinetic-type-scroll",
+      "existingEffect": "Each word has its own scroll window that continuously drives variable weight, tracking, scale, opacity and lift.",
+      "deliveredScene": "Three benefit words hand off in turn, each with its own geometry — a spinning dashed circle, three interlocking circles that trim into view, and a metallic sheen that resolves to pure white.",
+      "distinction": "A complete frame-based scene with seek, pause and replay, distinct from an individual interactive element."
+    }
+  ]
+}
