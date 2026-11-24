@@ -630,6 +630,11 @@
       if (provenance) {
         sourceInfo.appendChild(h('a', { href:provenance.url, target:'_blank', rel:'noopener', text:provenance.repo }));
         sourceInfo.appendChild(document.createTextNode(' · '));
+        if (provenance.reference) {
+          var referenceText = { 'zh-CN': '灵感参考', 'zh-TW': '靈感參考', en: 'Inspiration' };
+          sourceInfo.appendChild(h('a', { href:provenance.reference, target:'_blank', rel:'noopener', text:referenceText[lang] }));
+          sourceInfo.appendChild(document.createTextNode(' · '));
+        }
         sourceInfo.appendChild(h('a', { href:provenance.licenseUrl, target:'_blank', rel:'noopener', text:provenance.license }));
       }
     }

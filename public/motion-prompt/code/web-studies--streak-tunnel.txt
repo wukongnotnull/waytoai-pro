@@ -1,0 +1,495 @@
+Motion Prompt – Radial Speed Streak Tunnel
+Original implementation: WayToAI (MIT)
+Inspiration: https://prompt-motion.com/maxalexweber-67688b
+Content SHA-256: 4ded4f44203de880ec1f8fc565c9306827b498efddd7918f983e1f6140adc5f2
+Open index.html directly, or create the files below and run npm install && npm run dev.
+
+===== package.json =====
+{
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "6.4.3"
+  }
+}
+
+===== index.html =====
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Radial Speed Streak Tunnel</title>
+<style>:root { color-scheme: dark; font: 13px system-ui, sans-serif; background: #161e2a; color: #edf3f9; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { display: grid; min-height: 100dvh; place-content: center; gap: 4px; }
+canvas { display: block; width: min(100vw, calc((100dvh - 38px) * 16 / 9)); aspect-ratio: 16 / 9; }
+:root[data-interactive="false"] canvas { width: min(100vw, calc(100dvh * 16 / 9)); }
+#controls { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 6px; padding: 0 5px; }
+[hidden] { display: none !important; }
+button { font: inherit; font-size: 11px; line-height: 1; padding: 6px; min-height: 27px; border-radius: 5px; border: 1px solid #57708c; background: #25384d; color: inherit; white-space: nowrap; }
+button:disabled { opacity: .55; }
+input[type="range"] { width: 2em; min-width: 1.5em; flex: 1; accent-color: #9ee2ef; margin: 0; }
+:is(button, input):focus-visible { outline: 2px solid #b5f6fc; outline-offset: 1px; }
+#fallback { padding: 14px; margin: 0; }</style></head><body><main>
+<canvas role="img" aria-label="Streaks accelerate and stretch from a vanishing point. Move the origin or switch speeds."></canvas>
+<div id="controls" hidden><button id="play" type="button">Pause</button>
+<input id="range" type="range" aria-label="Animation position" min="0" max="1000" value="0">
+<button id="trigger" type="button" hidden></button><button id="reset" type="button">Reset</button></div>
+<p id="fallback" hidden>Streaks accelerate and stretch from a vanishing point. Move the origin or switch speeds. This preview requires Canvas 2D.</p>
+</main><script>
+const study = {"slug":"streak-tunnel","palette":{"paper":"#121a32","back":"#1e3153","soft":"#2f4770","grid":"#394763","ink":"#f4eedf","muted":"#b1c5df","accent":"#81d9e3","accent2":"#f3ab83","white":"#17243b"},"seconds":7,"still":0.59,"pointer":true,"action":"Change speed"}
+const W = 960
+const H = 540
+const TAU = 2 * Math.PI
+const scenes = new Map()
+const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value))
+const lerp = (a, b, t) => a + (b - a) * t
+const ease = t => (t = clamp(t), t * t * (3 - 2 * t))
+const progress = (t, start, width) => ease((t - start) / width)
+const noise = seed => {
+  const v = Math.sin(seed * 315.154) * 43758.5453
+  return v - Math.floor(v)
+}
+
+function text(g, value, x, y, size, color, options = {}) {
+  g.fillStyle = color
+  g.font = `${options.italic ? 'italic ' : ''}${options.weight ?? 600} ${size}px ${options.font ?? 'system-ui, sans-serif'}`
+  g.textAlign = options.align ?? 'left'
+  g.textBaseline = options.baseline ?? 'middle'
+  g.fillText(String(value), x, y)
+}
+
+function rect(g, x, y, w, h, fill, radius = 0) {
+  if (w <= 0 || h <= 0) return
+  g.fillStyle = fill
+  g.beginPath()
+  g.roundRect(x, y, w, h, Math.min(radius, w / 2, h / 2))
+  g.fill()
+}
+
+function dot(g, x, y, r, fill) {
+  if (r <= 0) return
+  g.fillStyle = fill
+  g.beginPath()
+  g.arc(x, y, r, 0, TAU)
+  g.fill()
+}
+
+function line(g, points, stroke, width = 2) {
+  if (points.length < 2) return
+  g.strokeStyle = stroke
+  g.lineWidth = width
+  g.lineCap = 'round'
+  g.lineJoin = 'round'
+  g.beginPath()
+  g.moveTo(...points[0])
+  for (const p of points.slice(1)) g.lineTo(...p)
+  g.stroke()
+}
+
+function poly(g, points, fill) {
+  g.fillStyle = fill
+  g.beginPath()
+  g.moveTo(...points[0])
+  for (const p of points.slice(1)) g.lineTo(...p)
+  g.closePath()
+  g.fill()
+}
+
+function grid(g, gap, color, margin = 0) {
+  g.strokeStyle = color
+  g.lineWidth = 1
+  g.beginPath()
+  for (let x = margin; x <= W - margin; x += gap) {
+    g.moveTo(x, margin)
+    g.lineTo(x, H - margin)
+  }
+  for (let y = margin; y <= H - margin; y += gap) {
+    g.moveTo(margin, y)
+    g.lineTo(W - margin, y)
+  }
+  g.stroke()
+}
+
+function ramp(g, y0, y1, colors) {
+  const gradient = g.createLinearGradient(0, y0, 0, y1)
+  colors.forEach((color, index) => gradient.addColorStop(index / (colors.length - 1), color))
+  return gradient
+}
+
+function tag(g, label, x, y, fill, ink) {
+  g.font = '650 17px system-ui'
+  const w = g.measureText(label).width + 24
+  rect(g, x, y, w, 36, fill, 18)
+  text(g, label, x + w / 2, y + 18, 17, ink, { align: 'center' })
+  return w
+}
+
+function arc(g, x, y, r, start, end, color, width = 2) {
+  g.strokeStyle = color
+  g.lineWidth = width
+  g.lineCap = 'round'
+  g.beginPath()
+  g.arc(x, y, r, start, end)
+  g.stroke()
+}
+
+function title(g, p, value, detail) {
+  text(g, value, 48, 62, 34, p.ink)
+  text(g, detail, 48, 103, 19, p.muted, { weight: 500 })
+}
+scenes.set('frame-loupe', (g, s, p) => {
+  const rate = 12
+  const at = Math.floor(s.t * rate * 2)
+  const frame = at % rate
+  const frameAt = n => 155 + 45 * n
+  const bounceAt = n => 345 - Math.sin(Math.PI * n / (rate - 1)) * 144
+  title(g, p, 'Frame loupe', 'The active keyframe, its position and the frame ruler agree.')
+  rect(g, 70, 142, 820, 244, p.back, 16)
+  line(g, [[128, 351], [843, 351]], p.grid, 2)
+  for (let i = 0; i < rate; i++) {
+    g.globalAlpha = i === frame ? 1 : .2
+    dot(g, frameAt(i), bounceAt(i), i === frame ? 26 : 12, i === frame ? p.accent2 : p.accent)
+    g.globalAlpha = 1
+    rect(g, 104 + i * 63, 416, 53, 43, i === frame ? p.accent2 : p.back, 7)
+    text(g, i + 1, 131 + i * 63, 439, 19, i === frame ? p.white : p.muted, { align:'center', font:'monospace' })
+  }
+  line(g, [[frameAt(frame), bounceAt(frame) + 34], [frameAt(frame), 350]], p.accent2, 2)
+})
+
+const sigil = ['..11111..','.1100011.','110000011','100111001','100101001','100111001','110000011','.1100011.','..11111..']
+scenes.set('glyph-grid', (g, s, p) => {
+  const t = progress(s.t, .04, .73)
+  const symbols = '·+=#%@%#'.split('')
+  title(g, p, 'Signal to glyph', 'Cells translate and quantize into an original mark.')
+  for (let y = 0; y < 11; y++) for (let x = 0; x < 28; x++) {
+    const i = y * 28 + x
+    const mark = sigil[y - 1]?.[x - 10] === '1'
+    const q = progress(t, noise(i * 9) * .55, .43)
+    const gx = 59 + x * 31, gy = 147 + y * 29
+    const px = gx + (1 - q) * (noise(i + 12) - .5) * 113
+    const py = gy + (1 - q) * (noise(i * 7 + 5) - .5) * 105
+    const code = mark ? symbols[Math.min(5, Math.floor(q * 6))] : q > .8 ? '·' : symbols[Math.floor(noise(i + 5) * 5)]
+    g.globalAlpha = mark ? .53 + .47 * q : .65 - .39 * q
+    text(g, code, px, py, 23, mark ? p.accent : p.muted, { align:'center', font:'monospace' })
+  }
+  g.globalAlpha = 1
+})
+
+scenes.set('beat-block-type', (g, s, p) => {
+  const beat = s.t * 8
+  const index = Math.floor(beat)
+  const phase = beat - index
+  const words = ['BUILD', 'A', 'BRIGHTER', 'SIGNAL']
+  const hit = 1 - progress(phase, .03, .47)
+  const shade = index % 2 ? p.accent : p.paper
+  const ink = index % 2 ? p.white : p.ink
+  rect(g, 0, 0, W, H, shade)
+  const size = index % 4 === 2 ? 143 : 184
+  g.save(); g.translate(480, 266); g.rotate((index % 2 ? 1 : -1) * .04 * hit)
+  text(g, words[index % 4], 0, 14 + 96 * hit, size * (1 + hit * .12), ink, { align:'center', weight:850 })
+  g.restore()
+  for (let i = 0; i < 8; i++) rect(g, 212 + 69 * i, 451, i === index ? 48 : 32, 9, i === index ? p.accent2 : (index % 2 ? p.white : p.grid), 5)
+  text(g, `${index + 1} / 8`, 480, 490, 21, ink, { align:'center', font:'monospace' })
+})
+
+scenes.set('isometric-steps', (g, s, p) => {
+  const heights = [74, 117, 155, 191, 232, 267, 321]
+  const t = progress(s.t, .03, .66)
+  const base = i => [161 + i * 104, 443 - i * 20]
+  title(g, p, 'Steps into depth', 'Extruded blocks rise in sequence as a marker crosses their tops.')
+  for (let i = 0; i < heights.length; i++) {
+    const [x, y] = base(i)
+    const h = heights[i] * progress(t, i * .064, .53)
+    poly(g, [[x,y], [x+69,y], [x+69,y-h], [x,y-h]], i % 2 ? p.accent : p.soft)
+    poly(g, [[x+69,y], [x+103,y-25], [x+103,y-h-25], [x+69,y-h]], p.back)
+    poly(g, [[x,y-h], [x+69,y-h], [x+103,y-h-25], [x+34,y-h-25]], i % 2 ? p.accent2 : p.grid)
+  }
+  const u = s.t * 6
+  const at = Math.min(5, Math.floor(u))
+  const [a, b] = [base(at), base(at + 1)]
+  const top = i => heights[i] * progress(t, i * .064, .53)
+  const f = u - at
+  const x = lerp(a[0], b[0], f) + 48
+  const y = lerp(a[1] - top(at), b[1] - top(at + 1), f) - 35 - Math.sin(f * Math.PI) * 34
+  dot(g, x, y, 18, p.ink)
+})
+
+scenes.set('junction-paths', (g, s, p) => {
+  grid(g, 39, p.grid)
+  title(g, p, 'From source to branches', 'Packets traverse the trunk before choosing different outlets.')
+  const paths = [
+    [[70,271],[248,271],[411,271],[552,177],[858,177]],
+    [[70,271],[248,271],[411,271],[590,271],[858,271]],
+    [[70,271],[248,271],[411,271],[552,376],[858,376]],
+  ]
+  for (let j = 0; j < paths.length; j++) {
+    const path = paths[j]
+    const color = j % 2 ? p.accent2 : p.accent
+    line(g, path, j ? p.soft : p.grid, 7)
+    for (let i = 0; i < 7; i++) {
+      const t = (s.t * 1.8 + i * .143 + j * .041) % 1 * (path.length - 1)
+      const [a,b] = path.slice(Math.floor(t), Math.floor(t) + 2)
+      const f = t % 1
+      if (t < 1.9 && j > 0) continue
+      dot(g, lerp(a[0], b[0], f), lerp(a[1], b[1], f), 9, color)
+    }
+    dot(g, ...path.at(-1), 15, color)
+  }
+  dot(g, 411, 271, 22, p.ink)
+})
+
+scenes.set('iris-halftone', (g, s, p) => {
+  const look = s.pointer || [485 + 224 * Math.sin(s.t * TAU), 267 + 95 * Math.cos(s.t * TAU)]
+  const pupil = [480 + (look[0] - 480) * .34, 270 + (look[1] - 270) * .37]
+  const round = 72 + 16 * Math.sin(s.t * TAU * 2)
+  const eye = [[137,270], [287,171], [480,141], [672,172], [823,270], [672,361], [480,401], [287,364]]
+  g.save();g.beginPath();g.moveTo(...eye[0]);eye.slice(1).forEach(pt=>g.lineTo(...pt));g.closePath();g.clip()
+  for (let x = 144; x < 829; x += 12) for (let y = 132; y < 414; y += 12) {
+    const d = Math.hypot(x - pupil[0], y - pupil[1]);const r = d < round ? 5.6 : clamp((.5 + .5 * Math.sin(d * .056)) * 4.6, .6)
+    dot(g, x, y, r, d < round + 34 ? p.accent2 : p.accent)
+  }
+  g.restore()
+  dot(g, pupil[0] - 21, pupil[1] - 29, 12, p.ink)
+  line(g, [...eye, eye[0]], p.grid, 3)
+})
+
+scenes.set('streak-tunnel', (g, s, p) => {
+  const speed = s.action % 2 ? 1.85 : 1
+  const center = s.pointer || [480, 270]
+  const drift = speed * s.t * 1.3
+  for (let i = 0; i < 134; i++) {
+    const a = noise(i * 7 + 12) * TAU
+    const t = (noise(i + 2) + drift) % 1
+    const r1 = 36 + t ** 2.4 * 552
+    const r0 = Math.max(25, r1 - t * t * 79 * speed)
+    const f = Math.sin(Math.PI * t)
+    g.globalAlpha = .21 + f * .78
+    const points = [r0,r1].map(r => [center[0] + r * Math.cos(a),center[1] + r * .65 * Math.sin(a)])
+    line(g, points, i % 4 ? p.accent : p.accent2, Math.max(1, r1 / 113))
+  }
+  g.globalAlpha = 1
+})
+
+scenes.set('reconcile-notes', (g, s, p) => {
+  const u = progress(s.t, .25, .38)
+  const active = s.action % 2 ? 0 : 2
+  title(g, p, 'Compare line items', 'The connector reveals a row present in notes but absent from the bill.')
+  const labels = ['Day pass', 'Locker', 'Materials']
+  const prices = ['$20', '$5', '$8']
+  rect(g, 65, 154, 343, 300, p.back, 15)
+  rect(g, 551, 154, 343, 300, p.back, 15)
+  text(g, 'Site notes', 92, 200, 26, p.ink)
+  text(g, 'Draft bill', 580, 200, 26, p.ink)
+  for (let i = 0; i < 3; i++) {
+    const y = 256 + 57 * i
+    if (i === active && u > 0) rect(g, 84, y - 20, 302 * u, 40, p.soft, 8)
+    text(g, labels[i], 93, y, 23, p.ink)
+    text(g, prices[i], 367, y, 22, p.muted, { align:'right' })
+    if (i !== active) {
+      text(g, labels[i], 580, y, 23, p.ink)
+      text(g, prices[i], 859, y, 22, p.muted, { align:'right' })
+    } else if (u > 0) {
+      line(g, [[408,y], [408 + 143 * u,y]], p.accent2, 4)
+      if (u > .83) text(g, 'Missing', 581, y, 23, p.accent2)
+    }
+  }
+})
+
+scenes.set('zoom-tile', (g, s, p) => {
+  const k = s.action % 6
+  const cx = 220 + (k % 3) * 260, cy = 169 + Math.floor(k / 3) * 212
+  const t = progress(s.t, .26, .47)
+  const scale = 1 + t * 2.28
+  g.save(); g.translate(lerp(0, 480, t),lerp(0, 270, t));g.scale(scale,scale);g.translate(-cx * t,-cy * t)
+  const colors = [p.soft,p.accent,p.accent2,p.back,'#c58373','#517100']
+  for (let i = 0; i < 6; i++) {
+    const x = 105 + (i % 3) * 260, y = 81 + Math.floor(i / 3) * 212
+    rect(g, x, y, 229, 177, colors[i], 13)
+    const r = 40 + 9 * Math.sin(s.t * TAU + i)
+    dot(g, x + 114, y + 85, r, i === k ? p.white : p.paper)
+    if (i === k) {
+      g.strokeStyle = p.ink;g.lineWidth = 4;g.strokeRect(x - 5,y - 5,239,187)
+    }
+  }
+  g.restore()
+})
+
+scenes.set('hinged-screen', (g, s, p) => {
+  const angle = progress(s.t, .22, .44) * Math.PI / 2
+  const top = 380 - 234 * Math.cos(angle)
+  const close = progress(s.t, .57, .18)
+  grid(g, 40, p.grid)
+  const bottom = [[236,381],[730,381],[817,451],[154,451]]
+  poly(g, bottom, p.soft)
+  for (let i = 0; i < 7; i++) line(g, [[260 + i * 64,400],[245 + i * 69,428]], p.grid, 4)
+  poly(g, [[236,381],[730,381],[760,top],[208,top]], p.accent)
+  poly(g, [[252,368],[714,368],[737,top+16],[229,top+16]], p.back)
+  const frame = clamp((380 - top) / 234)
+  if (frame > .15) {
+    for (let i = 0; i < 4; i++) rect(g, 294, lerp(353, 210 + i * 27, frame), 250 + noise(i) * 121, 8 * frame, p.accent2, 3)
+  }
+  if (close > 0) {
+    g.globalAlpha = close
+    text(g, 'Sleep', 480, 329 - 84 * close, 42, p.ink, { align:'center' })
+    g.globalAlpha = 1
+  }
+})
+const root = document.documentElement
+const interactive = !window.MP_PREVIEW_CLOCK || new URLSearchParams(location.search).get('interactive') === '1'
+const canvas = document.querySelector('canvas')
+const controls = document.getElementById('controls')
+const play = document.getElementById('play')
+const range = document.getElementById('range')
+const trigger = document.getElementById('trigger')
+const reset = document.getElementById('reset')
+const painter = scenes.get(study.slug)
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const context = canvas.getContext('2d')
+const state = { t: motion.matches ? study.still : 0, action: 0, pointer: null }
+let parentPlaying = !window.MP_PREVIEW_CLOCK
+let parentReduced = false
+let localPlaying = true
+let frame = 0
+let last = null
+let onScreen = true
+
+root.dataset.interactive = String(interactive)
+controls.hidden = !interactive
+trigger.hidden = !study.action
+trigger.textContent = study.action || ''
+
+function draw() {
+  context.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0)
+  context.clearRect(0, 0, W, H)
+  rect(context, 0, 0, W, H, study.palette.paper)
+  context.save()
+  painter(context, state, study.palette)
+  context.restore()
+  range.value = String(Math.round(state.t * 1000))
+  canvas.dataset.position = range.value
+}
+
+function resize() {
+  const box = canvas.getBoundingClientRect()
+  const dpr = Math.min(devicePixelRatio || 1, 2)
+  const width = Math.max(1, Math.round(box.width * dpr))
+  const height = Math.max(1, Math.round(box.height * dpr))
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width
+    canvas.height = height
+  }
+  draw()
+}
+
+function tick(now) {
+  frame = 0
+  if (last !== null) state.t = (state.t + (now - last) / (study.seconds * 1000)) % 1
+  last = now
+  draw()
+  sync()
+}
+
+function sync() {
+  const animate = localPlaying && parentPlaying && !motion.matches && !parentReduced && onScreen && !document.hidden
+  root.dataset.static = String(motion.matches || parentReduced)
+  play.disabled = motion.matches || parentReduced
+  play.textContent = localPlaying ? 'Pause' : 'Play'
+  play.setAttribute('aria-label', localPlaying ? 'Pause animation' : 'Play animation')
+  if (animate && !frame) frame = requestAnimationFrame(tick)
+  if (!animate) {
+    cancelAnimationFrame(frame)
+    frame = 0
+    last = null
+  }
+}
+
+function applyMotion() {
+  if (motion.matches || parentReduced) {
+    state.t = study.still
+    draw()
+  }
+  sync()
+}
+
+if (!context || !painter) {
+  canvas.hidden = true
+  controls.hidden = true
+  document.getElementById('fallback').hidden = false
+  root.dataset.previewStatus = 'failed'
+} else {
+  resize()
+  new ResizeObserver(resize).observe(canvas)
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting
+    sync()
+  }).observe(canvas)
+  window.addEventListener('message', event => {
+    if (event.source !== parent || event.data?.type !== 'mp-lucian-play') return
+    const reducedChanged = parentReduced !== Boolean(event.data.reducedMotion)
+    parentPlaying = Boolean(event.data.playing)
+    parentReduced = Boolean(event.data.reducedMotion)
+    if (reducedChanged) applyMotion()
+    else sync()
+  })
+  document.addEventListener('visibilitychange', sync)
+  motion.addEventListener('change', applyMotion)
+  play.addEventListener('click', () => { localPlaying = !localPlaying; sync() })
+  range.addEventListener('input', () => {
+    localPlaying = false
+    state.t = Number(range.value) / 1000
+    draw()
+    sync()
+  })
+  trigger.addEventListener('click', () => {
+    localPlaying = false
+    state.action += 1
+    state.t = study.still
+    draw()
+    sync()
+  })
+  reset.addEventListener('click', () => {
+    state.t = motion.matches || parentReduced ? study.still : 0
+    state.action = 0
+    state.pointer = null
+    last = null
+    draw()
+  })
+  if (study.pointer && interactive) {
+    const change = event => {
+      const box = canvas.getBoundingClientRect()
+      state.pointer = [clamp((event.clientX - box.x) / box.width) * W, clamp((event.clientY - box.y) / box.height) * H]
+      draw()
+    }
+    canvas.addEventListener('pointermove', change)
+    canvas.addEventListener('pointerleave', () => { state.pointer = null; draw() })
+  }
+  root.dataset.previewStatus = 'ready'
+  sync()
+}
+</script></body></html>
+
+===== LICENSES.txt =====
+MIT License
+
+Copyright (c) 2026 WayToAI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

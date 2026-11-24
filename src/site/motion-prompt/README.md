@@ -22,11 +22,17 @@
 
 仅本页构建与复验入口：`node scripts/motion-performance/build.mjs`、`node scripts/motion-performance/check-build.mjs`；`serve.mjs`在4330端口提供定向产物及原public资源，`MOTION_BASE_URL=http://127.0.0.1:4330 node scripts/motion-performance/verify.mjs`验证代表契约。`measure.mjs`默认对比冷缓存与热缓存导航，`MOTION_MEASURE_RELOAD=1`单测真正reload。完整命令及未验证范围见验证记录，不据此运行全站或全条目矩阵。
 
+## prompt-motion.com 原创网页续收（2026-11-24）
+
+首轮余下的 241 项已逐项核对原帖、公开仓库及许可，并映射到实际网页机制。新增 56 个本站原创效果，其中 176 个来源对应本轮实现，65 个来源复用现有 36 个效果。来源、去重依据和实际条目见 [241 项清单](../../../docs/wukong-code-project/qa/prompt-motion-com-web-studies-20261124/sources.md)，验收结果见 [验证记录](../../../docs/wukong-code-project/qa/prompt-motion-com-web-studies-20261124/verification.md)。
+
+图库当前共 674 项（原集合 192、Lucian 200、外部组件 226、原创动效 56）。`scripts/motion-components/web-studies/` 提供独立 Canvas 2D 场景、无运行时依赖的预览和命名文件导出。用 `npm run build:motion-components` 生成预览、详情数据、参考工程和 MIT 许可。`originalStudy` 记录灵感和实现摘要，继续经现有图库分类、深链和预览时钟工作。详情保留独立的本站源文件与灵感链接。
+
 ## prompt-motion.com 来源核查（2026-11-24）
 
 首页 240 个作品与模板区 2 个演示均已逐页核对。收录 `mengto--scrubbable-product-demo`，即影片中有 MIT 源码的网页工作流。根据 [完整来源清单](../../../docs/wukong-code-project/qa/prompt-motion-com-20261124/candidates.md)，其余 241 个公开条目保留为候选或影片参考。来源、许可和单项验收见 [验证记录](../../../docs/wukong-code-project/qa/prompt-motion-com-20261124/verification.md)。
 
-当前本地目录共 618 项（原集合 192、Lucian 200、外部 226）。Meng To 的三步示例由 `scripts/motion-components/html-demo/` 从锁定的 HTML、CSS 与原生 JavaScript 生成。本站替换了演示品牌和图像，保留时间轴、步骤按钮、扫线和展开；公共组件预览与导出继续使用相同的构建入口。源文件 SHA-256 保存在 `input-lock.json`，导入器最后一个来源参数接受锁定的 `MengTo/Skills` 工作区。详细参考不需要任何浏览器运行时依赖，可直接打开 `index.html` 或通过锁定版本的 Vite 构建。
+首轮完成时目录共 618 项（原集合 192、Lucian 200、外部 226）。Meng To 的三步示例由 `scripts/motion-components/html-demo/` 从锁定的 HTML、CSS 与原生 JavaScript 生成。本站替换了演示品牌和图像，保留时间轴、步骤按钮、扫线和展开；公共组件预览与导出继续使用相同的构建入口。源文件 SHA-256 保存在 `input-lock.json`，导入器最后一个来源参数接受锁定的 `MengTo/Skills` 工作区。详细参考不需要任何浏览器运行时依赖，可直接打开 `index.html` 或通过锁定版本的 Vite 构建。
 
 ## 当前来源与目录
 

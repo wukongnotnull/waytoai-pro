@@ -1,0 +1,438 @@
+Motion Prompt – Strike and Rewrite Headline
+Original implementation: WayToAI (MIT)
+Inspiration: https://prompt-motion.com/paulo-kombucha-96431c
+Content SHA-256: 5c3e8dbf0f40a745423732e4ddc6b442f4eb8704db0fb3bb84e80d0d40b80712
+Open index.html directly, or create the files below and run npm install && npm run dev.
+
+===== package.json =====
+{
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "6.4.3"
+  }
+}
+
+===== index.html =====
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Strike and Rewrite Headline</title>
+<style>:root { color-scheme: dark; font: 13px system-ui, sans-serif; background: #161e2a; color: #edf3f9; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { display: grid; min-height: 100dvh; place-content: center; gap: 4px; }
+canvas { display: block; width: min(100vw, calc((100dvh - 38px) * 16 / 9)); aspect-ratio: 16 / 9; }
+:root[data-interactive="false"] canvas { width: min(100vw, calc(100dvh * 16 / 9)); }
+#controls { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 6px; padding: 0 5px; }
+[hidden] { display: none !important; }
+button { font: inherit; font-size: 11px; line-height: 1; padding: 6px; min-height: 27px; border-radius: 5px; border: 1px solid #57708c; background: #25384d; color: inherit; white-space: nowrap; }
+button:disabled { opacity: .55; }
+input[type="range"] { width: 2em; min-width: 1.5em; flex: 1; accent-color: #9ee2ef; margin: 0; }
+:is(button, input):focus-visible { outline: 2px solid #b5f6fc; outline-offset: 1px; }
+#fallback { padding: 14px; margin: 0; }</style></head><body><main>
+<canvas role="img" aria-label="A marker crosses the original phrase. The replacement appears highlighted on the next line while the original remains legible."></canvas>
+<div id="controls" hidden><button id="play" type="button">Pause</button>
+<input id="range" type="range" aria-label="Animation position" min="0" max="1000" value="0">
+<button id="trigger" type="button" hidden></button><button id="reset" type="button">Reset</button></div>
+<p id="fallback" hidden>A marker crosses the original phrase. The replacement appears highlighted on the next line while the original remains legible. This preview requires Canvas 2D.</p>
+</main><script>
+const study = {"slug":"contrast-edit","palette":{"paper":"#f5ead8","back":"#fff9ef","soft":"#edd6c2","grid":"#d8c8b8","ink":"#282137","muted":"#636170","accent":"#483d86","accent2":"#bc433c","white":"#fff9ef"},"seconds":5,"still":0.84,"pointer":false}
+const W = 960
+const H = 540
+const TAU = 2 * Math.PI
+const scenes = new Map()
+const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value))
+const lerp = (a, b, t) => a + (b - a) * t
+const ease = t => (t = clamp(t), t * t * (3 - 2 * t))
+const progress = (t, start, width) => ease((t - start) / width)
+const noise = seed => {
+  const v = Math.sin(seed * 315.154) * 43758.5453
+  return v - Math.floor(v)
+}
+
+function text(g, value, x, y, size, color, options = {}) {
+  g.fillStyle = color
+  g.font = `${options.italic ? 'italic ' : ''}${options.weight ?? 600} ${size}px ${options.font ?? 'system-ui, sans-serif'}`
+  g.textAlign = options.align ?? 'left'
+  g.textBaseline = options.baseline ?? 'middle'
+  g.fillText(String(value), x, y)
+}
+
+function rect(g, x, y, w, h, fill, radius = 0) {
+  if (w <= 0 || h <= 0) return
+  g.fillStyle = fill
+  g.beginPath()
+  g.roundRect(x, y, w, h, Math.min(radius, w / 2, h / 2))
+  g.fill()
+}
+
+function dot(g, x, y, r, fill) {
+  if (r <= 0) return
+  g.fillStyle = fill
+  g.beginPath()
+  g.arc(x, y, r, 0, TAU)
+  g.fill()
+}
+
+function line(g, points, stroke, width = 2) {
+  if (points.length < 2) return
+  g.strokeStyle = stroke
+  g.lineWidth = width
+  g.lineCap = 'round'
+  g.lineJoin = 'round'
+  g.beginPath()
+  g.moveTo(...points[0])
+  for (const p of points.slice(1)) g.lineTo(...p)
+  g.stroke()
+}
+
+function poly(g, points, fill) {
+  g.fillStyle = fill
+  g.beginPath()
+  g.moveTo(...points[0])
+  for (const p of points.slice(1)) g.lineTo(...p)
+  g.closePath()
+  g.fill()
+}
+
+function grid(g, gap, color, margin = 0) {
+  g.strokeStyle = color
+  g.lineWidth = 1
+  g.beginPath()
+  for (let x = margin; x <= W - margin; x += gap) {
+    g.moveTo(x, margin)
+    g.lineTo(x, H - margin)
+  }
+  for (let y = margin; y <= H - margin; y += gap) {
+    g.moveTo(margin, y)
+    g.lineTo(W - margin, y)
+  }
+  g.stroke()
+}
+
+function ramp(g, y0, y1, colors) {
+  const gradient = g.createLinearGradient(0, y0, 0, y1)
+  colors.forEach((color, index) => gradient.addColorStop(index / (colors.length - 1), color))
+  return gradient
+}
+
+function tag(g, label, x, y, fill, ink) {
+  g.font = '650 17px system-ui'
+  const w = g.measureText(label).width + 24
+  rect(g, x, y, w, 36, fill, 18)
+  text(g, label, x + w / 2, y + 18, 17, ink, { align: 'center' })
+  return w
+}
+
+function arc(g, x, y, r, start, end, color, width = 2) {
+  g.strokeStyle = color
+  g.lineWidth = width
+  g.lineCap = 'round'
+  g.beginPath()
+  g.arc(x, y, r, start, end)
+  g.stroke()
+}
+
+function title(g, p, value, detail) {
+  text(g, value, 48, 62, 34, p.ink)
+  text(g, detail, 48, 103, 19, p.muted, { weight: 500 })
+}
+function plate(g, x, y, w, h, angle, palette, draw) {
+  g.save()
+  g.translate(x, y)
+  g.rotate(angle)
+  g.shadowBlur = 15
+  g.shadowColor = '#17203165'
+  g.shadowOffsetY = 7
+  rect(g, -w / 2, -h / 2, w, h, palette.back, 12)
+  g.shadowBlur = 0
+  g.shadowOffsetY = 0
+  draw(w, h)
+  g.restore()
+}
+
+scenes.set('depth-flyover', (g, s, p) => {
+  grid(g, 40, p.grid)
+  const near = Math.sin(s.t * TAU)
+  const selected = (Math.floor(s.t * 3) + s.action) % 3
+  const artwork = ['Field notes', 'Signal paths', 'Studio log']
+  const layouts = [0, 1, 2].map(i => ({ i, depth: Math.cos(i * TAU / 3 + s.t * TAU) })).sort((a, b) => a.depth - b.depth)
+  for (const { i, depth } of layouts) {
+    const f = i * TAU / 3 + s.t * TAU
+    const x = 480 + 304 * Math.sin(f), y = 262 + 91 * depth
+    const w = 352 * (1 + depth * .34), h = w * .55
+    const label = artwork[i]
+    plate(g, x, y, w, h, Math.sin(f) * .2, p, () => {
+      rect(g, -w / 2, -h / 2, w, h * .12, p.accent, 5)
+      text(g, label, -w / 2 + 14, -h / 2 + h * .06, 17, p.white)
+      for (let j = 0; j < 3; j++) {
+        const px = -w / 2 + 18 + (w - 31) * j / 3
+        rect(g, px, -h * .24, (w - 50) / 3, h * .42, j === i ? p.accent2 : p.soft, 6)
+        rect(g, px, h * .27, (w - 62) / 3, 5, p.muted, 2)
+      }
+      if (selected === i) {
+        g.strokeStyle = p.accent2; g.lineWidth = 3; g.strokeRect(-w / 2 - 5, -h / 2 - 5, w + 10, h + 10)
+      }
+    })
+  }
+  text(g, artwork[selected], 480 + near * 9, 44, 23, p.ink, { align: 'center' })
+})
+
+scenes.set('search-result-focus', (g, s, p) => {
+  const choices = [['moon station', 'A quiet outpost', 'Satellite'], ['tide archive', 'High-water readings', 'Archive'], ['garden map', 'Routes for spring', 'Field map']]
+  const k = (Math.floor(s.t * 2) + s.action) % choices.length
+  const [query, result, type] = choices[k]
+  const t = s.t * 2 % 1
+  const chars = Math.floor(progress(t, .06, .42) * query.length)
+  const reveal = progress(t, .48, .26)
+  const select = progress(t, .76, .17)
+  rect(g, 208, 126, 544, 75, p.back, 39)
+  arc(g, 247, 162, 10, 0, TAU, p.accent, 3)
+  line(g, [[252, 169], [263, 180]], p.accent, 3)
+  text(g, query.slice(0, chars) + (t < .48 ? '│' : ''), 284, 163, 30, p.ink, { font: 'monospace' })
+  g.globalAlpha = reveal
+  rect(g, 246 - select * 31, 249 - select * 16, 468 + select * 62, 140 + select * 78, select > .3 ? p.soft : p.back, 22)
+  text(g, type, 281, 277, 19, p.muted)
+  text(g, result, 281, 327, 37, p.ink)
+  rect(g, 282, 359, 249 + 65 * select, 9, p.accent, 4)
+  g.globalAlpha = 1
+})
+
+scenes.set('link-fold', (g, s, p) => {
+  const long = 'https://fieldnotes.example/archive/coast/reading-list'
+  const typed = progress(s.t, .04, .29)
+  const fold = progress(s.t, .41, .24)
+  const short = progress(s.t, .58, .24)
+  const w = lerp(729, 282, fold)
+  const width = Math.max(36, w - 68)
+  rect(g, 480 - w / 2, 199, w, 138, p.back, 48)
+  g.save(); g.beginPath(); g.rect(480 - width / 2, 218, width, 101); g.clip()
+  g.globalAlpha = 1 - fold
+  text(g, long.slice(0, Math.floor(typed * long.length)), 480 - width / 2, 268, 20, p.ink, { font: 'monospace' })
+  g.globalAlpha = Math.sin(fold * Math.PI)
+  rect(g, 480 - (172 * (1 - fold)) / 2, 261, 172 * (1 - fold), 14, p.accent2, 7)
+  g.globalAlpha = short
+  text(g, 'nt.example/t7', 480, 267, 30, p.accent, { align:'center', font: 'monospace' })
+  g.restore()
+  text(g, short > .8 ? 'Short link ready' : 'Link shortening', 480, 390, 26, p.muted, { align:'center' })
+})
+
+scenes.set('contrast-edit', (g, s, p) => {
+  const lineUp = progress(s.t, .11, .28)
+  const replace = progress(s.t, .45, .35)
+  rect(g, 68, 70, 824, 401, p.back, 22)
+  text(g, 'Edit the headline', 111, 128, 25, p.muted)
+  text(g, 'From', 124, 217, 39, p.ink, { font:'Georgia' })
+  g.globalAlpha = 1 - replace * .6
+  text(g, 'more noise', 257, 217, 72, p.ink, { font:'Georgia', italic:true })
+  g.globalAlpha = 1
+  if (lineUp > 0) line(g, [[263, 214], [263 + lineUp * 332, 207]], p.accent2, 7)
+  g.globalAlpha = replace
+  rect(g, 254, 284, 615 * replace, 108, p.soft, 15)
+  text(g, 'to', 137, 329, 39, p.ink, { font:'Georgia' })
+  text(g, 'fewer signals', 277, 334, 67, p.accent, { font:'Georgia', italic:true })
+  if (replace > .76) line(g, [[282, 380], [282 + 413 * ((replace - .76) / .24), 384]], p.accent2, 5)
+  g.globalAlpha = 1
+})
+
+scenes.set('paper-fold-message', (g, s, p) => {
+  grid(g, 41, p.grid)
+  const fly = progress(s.t, .01, .39)
+  const unfold = progress(s.t, .42, .37)
+  const x = lerp(107, 480, fly), y = lerp(448, 252, fly)
+  const width = lerp(140, 444, unfold), h = lerp(51, 244, unfold)
+  for (let i = 0; i < 14; i++) {
+    const u = fly - i * .027
+    if (u > 0) dot(g, lerp(107, 480, u), lerp(448, 252, u) + i * 3, 3.3, p.muted)
+  }
+  g.save(); g.translate(x, y); g.rotate(-.32 * (1 - fly));
+  poly(g, [[-width / 2, -h / 2], [width / 2, -h / 2 * unfold], [width / 2 * unfold, h / 2], [-width / 2, h / 2]], p.back)
+  poly(g, [[-width / 2, -h / 2], [width / 2 * (1 - unfold), 0], [-width / 2, h / 2]], p.soft)
+  if (unfold > .6) {
+    g.globalAlpha = (unfold - .6) / .4
+    text(g, 'A note from the docks', -177, -60, 27, p.ink, { font: 'Georgia' })
+    for (let i = 0; i < 3; i++) rect(g, -176, -16 + i * 31, 238 + noise(i + 3) * 83, 9, p.accent, 4)
+  }
+  g.restore()
+})
+
+scenes.set('page-bed', (g, s, p) => {
+  const u = progress(s.t, .07, .69)
+  const now = progress(s.t, .45, .32)
+  text(g, 'From page to chapters', 480, 62, 38, p.ink, { align: 'center' })
+  for (let i = 0; i < 9; i++) {
+    const phase = progress(s.t, .025 + i * .042, .36)
+    const x = lerp(371 + i * 10, 256 + i * 10, phase)
+    const y = lerp(391 - i * 11, 317 - i * 6, phase)
+    const w = 242 - i * 4
+    plate(g, x, y, w, 165, lerp(-.19, -.09, phase), p, () => {
+      for (let j = 0; j < 5; j++) rect(g, -91, -49 + j * 21, 105 + 57 * noise(i * 3 + j), 7, p.soft, 2)
+    })
+  }
+  for (let row = 0; row < 4; row++) {
+    const f = progress(now, row * .08, .41)
+    const x = lerp(880, 564, f), y = 175 + row * 81
+    rect(g, x, y, 293, 66, p.back, 10)
+    text(g, '0' + (row + 1), x + 21, y + 33, 23, p.accent2, { font: 'monospace' })
+    rect(g, x + 71, y + 28, (171 + noise(row) * 24) * u, 10, p.accent, 4)
+  }
+})
+const root = document.documentElement
+const interactive = !window.MP_PREVIEW_CLOCK || new URLSearchParams(location.search).get('interactive') === '1'
+const canvas = document.querySelector('canvas')
+const controls = document.getElementById('controls')
+const play = document.getElementById('play')
+const range = document.getElementById('range')
+const trigger = document.getElementById('trigger')
+const reset = document.getElementById('reset')
+const painter = scenes.get(study.slug)
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const context = canvas.getContext('2d')
+const state = { t: motion.matches ? study.still : 0, action: 0, pointer: null }
+let parentPlaying = !window.MP_PREVIEW_CLOCK
+let parentReduced = false
+let localPlaying = true
+let frame = 0
+let last = null
+let onScreen = true
+
+root.dataset.interactive = String(interactive)
+controls.hidden = !interactive
+trigger.hidden = !study.action
+trigger.textContent = study.action || ''
+
+function draw() {
+  context.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0)
+  context.clearRect(0, 0, W, H)
+  rect(context, 0, 0, W, H, study.palette.paper)
+  context.save()
+  painter(context, state, study.palette)
+  context.restore()
+  range.value = String(Math.round(state.t * 1000))
+  canvas.dataset.position = range.value
+}
+
+function resize() {
+  const box = canvas.getBoundingClientRect()
+  const dpr = Math.min(devicePixelRatio || 1, 2)
+  const width = Math.max(1, Math.round(box.width * dpr))
+  const height = Math.max(1, Math.round(box.height * dpr))
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width
+    canvas.height = height
+  }
+  draw()
+}
+
+function tick(now) {
+  frame = 0
+  if (last !== null) state.t = (state.t + (now - last) / (study.seconds * 1000)) % 1
+  last = now
+  draw()
+  sync()
+}
+
+function sync() {
+  const animate = localPlaying && parentPlaying && !motion.matches && !parentReduced && onScreen && !document.hidden
+  root.dataset.static = String(motion.matches || parentReduced)
+  play.disabled = motion.matches || parentReduced
+  play.textContent = localPlaying ? 'Pause' : 'Play'
+  play.setAttribute('aria-label', localPlaying ? 'Pause animation' : 'Play animation')
+  if (animate && !frame) frame = requestAnimationFrame(tick)
+  if (!animate) {
+    cancelAnimationFrame(frame)
+    frame = 0
+    last = null
+  }
+}
+
+function applyMotion() {
+  if (motion.matches || parentReduced) {
+    state.t = study.still
+    draw()
+  }
+  sync()
+}
+
+if (!context || !painter) {
+  canvas.hidden = true
+  controls.hidden = true
+  document.getElementById('fallback').hidden = false
+  root.dataset.previewStatus = 'failed'
+} else {
+  resize()
+  new ResizeObserver(resize).observe(canvas)
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting
+    sync()
+  }).observe(canvas)
+  window.addEventListener('message', event => {
+    if (event.source !== parent || event.data?.type !== 'mp-lucian-play') return
+    const reducedChanged = parentReduced !== Boolean(event.data.reducedMotion)
+    parentPlaying = Boolean(event.data.playing)
+    parentReduced = Boolean(event.data.reducedMotion)
+    if (reducedChanged) applyMotion()
+    else sync()
+  })
+  document.addEventListener('visibilitychange', sync)
+  motion.addEventListener('change', applyMotion)
+  play.addEventListener('click', () => { localPlaying = !localPlaying; sync() })
+  range.addEventListener('input', () => {
+    localPlaying = false
+    state.t = Number(range.value) / 1000
+    draw()
+    sync()
+  })
+  trigger.addEventListener('click', () => {
+    localPlaying = false
+    state.action += 1
+    state.t = study.still
+    draw()
+    sync()
+  })
+  reset.addEventListener('click', () => {
+    state.t = motion.matches || parentReduced ? study.still : 0
+    state.action = 0
+    state.pointer = null
+    last = null
+    draw()
+  })
+  if (study.pointer && interactive) {
+    const change = event => {
+      const box = canvas.getBoundingClientRect()
+      state.pointer = [clamp((event.clientX - box.x) / box.width) * W, clamp((event.clientY - box.y) / box.height) * H]
+      draw()
+    }
+    canvas.addEventListener('pointermove', change)
+    canvas.addEventListener('pointerleave', () => { state.pointer = null; draw() })
+  }
+  root.dataset.previewStatus = 'ready'
+  sync()
+}
+</script></body></html>
+
+===== LICENSES.txt =====
+MIT License
+
+Copyright (c) 2026 WayToAI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

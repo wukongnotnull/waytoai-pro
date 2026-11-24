@@ -23032,5 +23032,4899 @@
       "en": "A single clock drives cursor typing, a scan-line reveal and an expanding image. Pause, scrub or jump to any step."
     },
     "category": "playback"
+  },
+  {
+    "pack": "web-studies",
+    "no": 1,
+    "id": "WS-control-morph",
+    "slug": "control-morph",
+    "ref": "web-studies--control-morph",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 9,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/twoclipping-5cba86",
+      "version": "d79ecdc29c79d9c10dc9233af998a2d5b56b5817fc0335631209156eb355a4fb",
+      "post": "https://x.com/twoclipping/status/2103273003555402193"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--control-morph.html",
+    "codeUrl": "/motion-prompt/code/web-studies--control-morph.txt",
+    "parameters": {
+      "seconds": 9,
+      "still": 0.38,
+      "pointer": false,
+      "action": "Next state"
+    },
+    "name": {
+      "zh-CN": "单容器跨界面变形",
+      "zh-TW": "單一容器跨介面變形",
+      "en": "One-surface Control Morph"
+    },
+    "meaning": {
+      "zh-CN": "同一张容器连续改变长宽和圆角，在按钮、标签页、滑杆、图表、命令面板和确认状态之间切换。",
+      "zh-TW": "同一張容器連續改變長寬和圓角，在按鈕、分頁、滑桿、圖表、命令面板和確認狀態之間切換。",
+      "en": "One surface interpolates width, height and radius across a button, tabs, slider, chart, command panel and confirmation."
+    },
+    "summary": {
+      "zh-CN": "同一张容器连续改变长宽和圆角，在按钮、标签页、滑杆、图表、命令面板和确认状态之间切换。",
+      "zh-TW": "同一張容器連續改變長寬和圓角，在按鈕、分頁、滑桿、圖表、命令面板和確認狀態之間切換。",
+      "en": "One surface interpolates width, height and radius across a button, tabs, slider, chart, command panel and confirmation."
+    },
+    "use": {
+      "zh-CN": "用于在同一视觉锚点上串联不同界面状态。",
+      "zh-TW": "用於在同一視覺錨點上串聯不同介面狀態。",
+      "en": "Use to connect interface states around one visual anchor."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「单容器跨界面变形」。",
+      "zh-TW": "用原生 Canvas 實作「單一容器跨介面變形」。",
+      "en": "Implement One-surface Control Morph with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "同一张容器连续改变长宽和圆角，在按钮、标签页、滑杆、图表、命令面板和确认状态之间切换。",
+        "一个 9 秒的可拖动循环，画面从单一时间值计算。",
+        "用于在同一视觉锚点上串联不同界面状态。"
+      ],
+      "zh-TW": [
+        "同一張容器連續改變長寬和圓角，在按鈕、分頁、滑桿、圖表、命令面板和確認狀態之間切換。",
+        "一個 9 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於在同一視覺錨點上串聯不同介面狀態。"
+      ],
+      "en": [
+        "One surface interpolates width, height and radius across a button, tabs, slider, chart, command panel and confirmation.",
+        "A 9-second scrub-capable loop draws from one time value.",
+        "Use to connect interface states around one visual anchor."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "control-morph",
+      "Shape morphing through UI states"
+    ],
+    "category": "switching",
+    "taxonomy": {
+      "path": [
+        "navigation",
+        "switching"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 2,
+    "id": "WS-easing-tracks",
+    "slug": "easing-tracks",
+    "ref": "web-studies--easing-tracks",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 4,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/stephanlivera-df17a2",
+      "version": "f620bc315bb9884a22e0c515943dc80bacf23ea2f95120d7439f994af1a5f837",
+      "post": "https://x.com/stephanlivera/status/2103315922098470926"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--easing-tracks.html",
+    "codeUrl": "/motion-prompt/code/web-studies--easing-tracks.txt",
+    "parameters": {
+      "seconds": 4,
+      "still": 0.42,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "六种缓动同步赛道",
+      "zh-TW": "六種緩動同步賽道",
+      "en": "Six Easing Tracks"
+    },
+    "meaning": {
+      "zh-CN": "六条赛道共用同一个时间点和位移，两侧同步画出速度差异与缓动曲线。",
+      "zh-TW": "六條賽道共用同一個時間點和位移，兩側同步畫出速度差異與緩動曲線。",
+      "en": "Six equal-distance lanes share a timeline, with live position differences and easing curve profiles."
+    },
+    "summary": {
+      "zh-CN": "六条赛道共用同一个时间点和位移，两侧同步画出速度差异与缓动曲线。",
+      "zh-TW": "六條賽道共用同一個時間點和位移，兩側同步畫出速度差異與緩動曲線。",
+      "en": "Six equal-distance lanes share a timeline, with live position differences and easing curve profiles."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「六种缓动同步赛道」。",
+      "zh-TW": "用原生 Canvas 實作「六種緩動同步賽道」。",
+      "en": "Implement Six Easing Tracks with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "六条赛道共用同一个时间点和位移，两侧同步画出速度差异与缓动曲线。",
+        "一个 4 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "六條賽道共用同一個時間點和位移，兩側同步畫出速度差異與緩動曲線。",
+        "一個 4 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Six equal-distance lanes share a timeline, with live position differences and easing curve profiles.",
+        "A 4-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "easing-tracks",
+      "Claude motion designer showreel"
+    ],
+    "category": "basics",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "basics"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 3,
+    "id": "WS-truchet-wave",
+    "slug": "truchet-wave",
+    "ref": "web-studies--truchet-wave",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 7,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/stephanlivera-df17a2",
+      "version": "fca047b526fd94dcb76cc66627655bed21fc39bf16e8c9889073dfade949c380",
+      "post": "https://x.com/stephanlivera/status/2103315922098470926"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--truchet-wave.html",
+    "codeUrl": "/motion-prompt/code/web-studies--truchet-wave.txt",
+    "parameters": {
+      "seconds": 7,
+      "still": 0.59,
+      "pointer": true
+    },
+    "name": {
+      "zh-CN": "弧线瓷砖涟漪",
+      "zh-TW": "弧線磁磚漣漪",
+      "en": "Arc Tile Ripple"
+    },
+    "meaning": {
+      "zh-CN": "两种弧线拼砖形成连续图案，颜色沿径向波前传播，指针可改变波源。",
+      "zh-TW": "兩種弧線拼磚形成連續圖案，顏色沿徑向波前傳播，指標可改變波源。",
+      "en": "Alternating arc tiles form interlocking paths. Colors propagate radially around a movable pointer origin."
+    },
+    "summary": {
+      "zh-CN": "两种弧线拼砖形成连续图案，颜色沿径向波前传播，指针可改变波源。",
+      "zh-TW": "兩種弧線拼磚形成連續圖案，顏色沿徑向波前傳播，指標可改變波源。",
+      "en": "Alternating arc tiles form interlocking paths. Colors propagate radially around a movable pointer origin."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「弧线瓷砖涟漪」。",
+      "zh-TW": "用原生 Canvas 實作「弧線磁磚漣漪」。",
+      "en": "Implement Arc Tile Ripple with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "两种弧线拼砖形成连续图案，颜色沿径向波前传播，指针可改变波源。",
+        "一个 7 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "兩種弧線拼磚形成連續圖案，顏色沿徑向波前傳播，指標可改變波源。",
+        "一個 7 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Alternating arc tiles form interlocking paths. Colors propagate radially around a movable pointer origin.",
+        "A 7-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "truchet-wave",
+      "Claude motion designer showreel"
+    ],
+    "category": "shapes",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "shapes"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click",
+        "pointer"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 4,
+    "id": "WS-aperture-print",
+    "slug": "aperture-print",
+    "ref": "web-studies--aperture-print",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 7,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/twoclipping-221cab",
+      "version": "2e601125712c2984ab6c88536470e16ce6d575572cffa257e2286c4e1e8e66cb",
+      "post": "https://x.com/twoclipping/status/2103835273813496100"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--aperture-print.html",
+    "codeUrl": "/motion-prompt/code/web-studies--aperture-print.txt",
+    "parameters": {
+      "seconds": 7,
+      "still": 0.59,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "七叶光圈出片",
+      "zh-TW": "七葉光圈出片",
+      "en": "Seven-leaf Aperture Print"
+    },
+    "meaning": {
+      "zh-CN": "七片叶片旋合，开口收拢时推出带留白相框的原创风景图。",
+      "zh-TW": "七片葉片旋合，開口收攏時推出帶留白相框的原創風景圖。",
+      "en": "Seven blades rotate around an iris while an original, bordered landscape print slides out beneath it."
+    },
+    "summary": {
+      "zh-CN": "七片叶片旋合，开口收拢时推出带留白相框的原创风景图。",
+      "zh-TW": "七片葉片旋合，開口收攏時推出帶留白相框的原創風景圖。",
+      "en": "Seven blades rotate around an iris while an original, bordered landscape print slides out beneath it."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「七叶光圈出片」。",
+      "zh-TW": "用原生 Canvas 實作「七葉光圈出片」。",
+      "en": "Implement Seven-leaf Aperture Print with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "七片叶片旋合，开口收拢时推出带留白相框的原创风景图。",
+        "一个 7 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "七片葉片旋合，開口收攏時推出帶留白相框的原創風景圖。",
+        "一個 7 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Seven blades rotate around an iris while an original, bordered landscape print slides out beneath it.",
+        "A 7-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "aperture-print",
+      "Photo print app launch film"
+    ],
+    "category": "transitions",
+    "taxonomy": {
+      "path": [
+        "media",
+        "transitions"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 5,
+    "id": "WS-kinematic-ball",
+    "slug": "kinematic-ball",
+    "ref": "web-studies--kinematic-ball",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 5,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/blue-clarity-ef56d0",
+      "version": "54b92ccae0616f5b1cfc69a3fcb55ccef11c7decbf54b0d86ae6d88a5660f20f",
+      "post": "https://x.com/blue_clarity/status/2103564589065449603"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--kinematic-ball.html",
+    "codeUrl": "/motion-prompt/code/web-studies--kinematic-ball.txt",
+    "parameters": {
+      "seconds": 5,
+      "still": 0.46,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "弹跳残影与高度曲线",
+      "zh-TW": "彈跳殘影與高度曲線",
+      "en": "Bounce Trails and Height Plot"
+    },
+    "meaning": {
+      "zh-CN": "弹跳小球在接触地面时压扁，残影、压缩幅度和同步高度曲线来自同一轨迹。",
+      "zh-TW": "彈跳小球在接觸地面時壓扁，殘影、壓縮幅度和同步高度曲線來自同一軌跡。",
+      "en": "Floor contact squashes the ball. Onion skins, squash and a synchronized height plot use the same trajectory."
+    },
+    "summary": {
+      "zh-CN": "弹跳小球在接触地面时压扁，残影、压缩幅度和同步高度曲线来自同一轨迹。",
+      "zh-TW": "彈跳小球在接觸地面時壓扁，殘影、壓縮幅度和同步高度曲線來自同一軌跡。",
+      "en": "Floor contact squashes the ball. Onion skins, squash and a synchronized height plot use the same trajectory."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「弹跳残影与高度曲线」。",
+      "zh-TW": "用原生 Canvas 實作「彈跳殘影與高度曲線」。",
+      "en": "Implement Bounce Trails and Height Plot with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "弹跳小球在接触地面时压扁，残影、压缩幅度和同步高度曲线来自同一轨迹。",
+        "一个 5 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "彈跳小球在接觸地面時壓扁，殘影、壓縮幅度和同步高度曲線來自同一軌跡。",
+        "一個 5 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Floor contact squashes the ball. Onion skins, squash and a synchronized height plot use the same trajectory.",
+        "A 5-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "kinematic-ball",
+      "Particle sphere motion reel"
+    ],
+    "category": "basics",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "basics"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 6,
+    "id": "WS-poster-pressure",
+    "slug": "poster-pressure",
+    "ref": "web-studies--poster-pressure",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 4,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/pankajkumar-dev-0bee87",
+      "version": "c316a41725a7fbbab6dc83e98461c97fbdd41d4f4ae7924e7e83d306c4ca40b3",
+      "post": "https://x.com/pankajkumar_dev/status/2103502614134718609"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--poster-pressure.html",
+    "codeUrl": "/motion-prompt/code/web-studies--poster-pressure.txt",
+    "parameters": {
+      "seconds": 4,
+      "still": 0.52,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "大字撑开海报边框",
+      "zh-TW": "大字撐開海報邊框",
+      "en": "Type Pressure Poster"
+    },
+    "meaning": {
+      "zh-CN": "字重高的单词放大时推动海报四边弯曲；拖动可检查边框在不同压力下的变形。",
+      "zh-TW": "字重高的單字放大時推動海報四邊彎曲，拖曳可檢查邊框在不同壓力下的變形。",
+      "en": "An oversized word bows all four borders of a poster. Scrubbing reveals how the distortion changes with pressure."
+    },
+    "summary": {
+      "zh-CN": "字重高的单词放大时推动海报四边弯曲；拖动可检查边框在不同压力下的变形。",
+      "zh-TW": "字重高的單字放大時推動海報四邊彎曲，拖曳可檢查邊框在不同壓力下的變形。",
+      "en": "An oversized word bows all four borders of a poster. Scrubbing reveals how the distortion changes with pressure."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「大字撑开海报边框」。",
+      "zh-TW": "用原生 Canvas 實作「大字撐開海報邊框」。",
+      "en": "Implement Type Pressure Poster with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "字重高的单词放大时推动海报四边弯曲；拖动可检查边框在不同压力下的变形。",
+        "一个 4 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "字重高的單字放大時推動海報四邊彎曲，拖曳可檢查邊框在不同壓力下的變形。",
+        "一個 4 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "An oversized word bows all four borders of a poster. Scrubbing reveals how the distortion changes with pressure.",
+        "A 4-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "poster-pressure",
+      "Poster breaking its frame"
+    ],
+    "category": "headlines",
+    "taxonomy": {
+      "path": [
+        "text",
+        "headlines"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 7,
+    "id": "WS-typographic-carrier",
+    "slug": "typographic-carrier",
+    "ref": "web-studies--typographic-carrier",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 8,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/lexnlin-038035",
+      "version": "ed4988fbc8965eaf06388182a493c95ed35be353921f439194a960943cae1834",
+      "post": "https://x.com/LexnLin/status/2106101651010449796"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--typographic-carrier.html",
+    "codeUrl": "/motion-prompt/code/web-studies--typographic-carrier.txt",
+    "parameters": {
+      "seconds": 8,
+      "still": 0.69,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "字间延续的圆点",
+      "zh-TW": "字間延續的圓點",
+      "en": "Typographic Relay Dot"
+    },
+    "meaning": {
+      "zh-CN": "强调圆点在多个标题之间传递，分别成为标点、下划线笔头和字外轨道上的标记。",
+      "zh-TW": "強調圓點在多個標題之間傳遞，分別成為標點、底線筆頭和字外軌道上的標記。",
+      "en": "One accent dot carries a series of titles, changing from punctuation to an underline pen and orbit marker."
+    },
+    "summary": {
+      "zh-CN": "强调圆点在多个标题之间传递，分别成为标点、下划线笔头和字外轨道上的标记。",
+      "zh-TW": "強調圓點在多個標題之間傳遞，分別成為標點、底線筆頭和字外軌道上的標記。",
+      "en": "One accent dot carries a series of titles, changing from punctuation to an underline pen and orbit marker."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「字间延续的圆点」。",
+      "zh-TW": "用原生 Canvas 實作「字間延續的圓點」。",
+      "en": "Implement Typographic Relay Dot with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "强调圆点在多个标题之间传递，分别成为标点、下划线笔头和字外轨道上的标记。",
+        "一个 8 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "強調圓點在多個標題之間傳遞，分別成為標點、底線筆頭和字外軌道上的標記。",
+        "一個 8 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "One accent dot carries a series of titles, changing from punctuation to an underline pen and orbit marker.",
+        "A 8-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "typographic-carrier",
+      "Engraving-style Claude ad"
+    ],
+    "category": "headlines",
+    "taxonomy": {
+      "path": [
+        "text",
+        "headlines"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 8,
+    "id": "WS-secant-to-tangent",
+    "slug": "secant-to-tangent",
+    "ref": "web-studies--secant-to-tangent",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 7,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/linearuncle-5d2bae",
+      "version": "86da7937fa44da52a8329f84367b3eeb21f7d9a18bdb1c7e2e429a822fa71dc4",
+      "post": "https://x.com/LinearUncle/status/2103128559174971663"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--secant-to-tangent.html",
+    "codeUrl": "/motion-prompt/code/web-studies--secant-to-tangent.txt",
+    "parameters": {
+      "seconds": 7,
+      "still": 0.7,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "割线逐步逼近切线",
+      "zh-TW": "割線逐步逼近切線",
+      "en": "Secant to Tangent"
+    },
+    "meaning": {
+      "zh-CN": "移动两点间距，曲线、斜线、差分三角形和实时斜率同时更新。",
+      "zh-TW": "移動兩點間距，曲線、斜線、差分三角形和即時斜率同時更新。",
+      "en": "Shrink the distance between two points to update the secant, rise-run triangle and numerical slope together."
+    },
+    "summary": {
+      "zh-CN": "移动两点间距，曲线、斜线、差分三角形和实时斜率同时更新。",
+      "zh-TW": "移動兩點間距，曲線、斜線、差分三角形和即時斜率同時更新。",
+      "en": "Shrink the distance between two points to update the secant, rise-run triangle and numerical slope together."
+    },
+    "use": {
+      "zh-CN": "用于解释局部斜率与差分近似。",
+      "zh-TW": "用於解釋局部斜率與差分近似。",
+      "en": "Use to explain local slope and finite differences."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「割线逐步逼近切线」。",
+      "zh-TW": "用原生 Canvas 實作「割線逐步逼近切線」。",
+      "en": "Implement Secant to Tangent with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "移动两点间距，曲线、斜线、差分三角形和实时斜率同时更新。",
+        "一个 7 秒的可拖动循环，画面从单一时间值计算。",
+        "用于解释局部斜率与差分近似。"
+      ],
+      "zh-TW": [
+        "移動兩點間距，曲線、斜線、差分三角形和即時斜率同時更新。",
+        "一個 7 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於解釋局部斜率與差分近似。"
+      ],
+      "en": [
+        "Shrink the distance between two points to update the secant, rise-run triangle and numerical slope together.",
+        "A 7-second scrub-capable loop draws from one time value.",
+        "Use to explain local slope and finite differences."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "secant-to-tangent",
+      "Derivative concept explainer"
+    ],
+    "category": "charts",
+    "taxonomy": {
+      "path": [
+        "data",
+        "charts"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 9,
+    "id": "WS-stack-call",
+    "slug": "stack-call",
+    "ref": "web-studies--stack-call",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 8,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/emollick-8661a8",
+      "version": "dd3b62616112dd024860b19962b5ac746c78b91df523e0c71e2a66bd86f1591f",
+      "post": "https://x.com/emollick/status/2103688362960019567"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--stack-call.html",
+    "codeUrl": "/motion-prompt/code/web-studies--stack-call.txt",
+    "parameters": {
+      "seconds": 8,
+      "still": 0.49,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "递归调用栈回放",
+      "zh-TW": "遞迴呼叫堆疊回放",
+      "en": "Recursive Call Stack Playback"
+    },
+    "meaning": {
+      "zh-CN": "函数调用进入时叠加卡片，基例返回后逐层撤下并显示当前栈深。",
+      "zh-TW": "函式呼叫進入時疊加卡片，基例回傳後逐層撤下並顯示目前堆疊深度。",
+      "en": "Function calls stack new frames. The return path unwinds them with a live depth readout."
+    },
+    "summary": {
+      "zh-CN": "函数调用进入时叠加卡片，基例返回后逐层撤下并显示当前栈深。",
+      "zh-TW": "函式呼叫進入時疊加卡片，基例回傳後逐層撤下並顯示目前堆疊深度。",
+      "en": "Function calls stack new frames. The return path unwinds them with a live depth readout."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「递归调用栈回放」。",
+      "zh-TW": "用原生 Canvas 實作「遞迴呼叫堆疊回放」。",
+      "en": "Implement Recursive Call Stack Playback with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "函数调用进入时叠加卡片，基例返回后逐层撤下并显示当前栈深。",
+        "一个 8 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "函式呼叫進入時疊加卡片，基例回傳後逐層撤下並顯示目前堆疊深度。",
+        "一個 8 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Function calls stack new frames. The return path unwinds them with a live depth readout.",
+        "A 8-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "stack-call",
+      "Recursion explained in genres"
+    ],
+    "category": "charts",
+    "taxonomy": {
+      "path": [
+        "data",
+        "charts"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 10,
+    "id": "WS-bucket-rate",
+    "slug": "bucket-rate",
+    "ref": "web-studies--bucket-rate",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 12,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/parkerrex-1a54fe",
+      "version": "b60da1770387a69c9a08a254687065a8832fa6262fa0b54192fbc3fe1f1f5090",
+      "post": "https://x.com/ParkerRex/status/2103206747846701462"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--bucket-rate.html",
+    "codeUrl": "/motion-prompt/code/web-studies--bucket-rate.txt",
+    "parameters": {
+      "seconds": 12,
+      "still": 0.55,
+      "pointer": false,
+      "action": "Add burst"
+    },
+    "name": {
+      "zh-CN": "令牌桶事件回放",
+      "zh-TW": "權杖桶事件回放",
+      "en": "Token Bucket Event Playback"
+    },
+    "meaning": {
+      "zh-CN": "容量 10、每秒补充 1 个令牌。槽格、数值与时间轴同步显示批量请求成功或拒绝。",
+      "zh-TW": "容量 10、每秒補充 1 個權杖。槽格、數值與時間軸同步顯示批次請求成功或拒絕。",
+      "en": "A ten-token bucket refills at one per second. Cells, a counter and event dots show atomic accepts and denials."
+    },
+    "summary": {
+      "zh-CN": "容量 10、每秒补充 1 个令牌。槽格、数值与时间轴同步显示批量请求成功或拒绝。",
+      "zh-TW": "容量 10、每秒補充 1 個權杖。槽格、數值與時間軸同步顯示批次請求成功或拒絕。",
+      "en": "A ten-token bucket refills at one per second. Cells, a counter and event dots show atomic accepts and denials."
+    },
+    "use": {
+      "zh-CN": "用于说明限流、配额和时序事件。",
+      "zh-TW": "用於說明限流、配額和時序事件。",
+      "en": "Use to explain rate limiting, quotas and timed events."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「令牌桶事件回放」。",
+      "zh-TW": "用原生 Canvas 實作「權杖桶事件回放」。",
+      "en": "Implement Token Bucket Event Playback with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "容量 10、每秒补充 1 个令牌。槽格、数值与时间轴同步显示批量请求成功或拒绝。",
+        "一个 12 秒的可拖动循环，画面从单一时间值计算。",
+        "用于说明限流、配额和时序事件。"
+      ],
+      "zh-TW": [
+        "容量 10、每秒補充 1 個權杖。槽格、數值與時間軸同步顯示批次請求成功或拒絕。",
+        "一個 12 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於說明限流、配額和時序事件。"
+      ],
+      "en": [
+        "A ten-token bucket refills at one per second. Cells, a counter and event dots show atomic accepts and denials.",
+        "A 12-second scrub-capable loop draws from one time value.",
+        "Use to explain rate limiting, quotas and timed events."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "bucket-rate",
+      "Token bucket rate limiter"
+    ],
+    "category": "metrics",
+    "taxonomy": {
+      "path": [
+        "data",
+        "metrics"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 11,
+    "id": "WS-chart-odometer",
+    "slug": "chart-odometer",
+    "ref": "web-studies--chart-odometer",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 6,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/viktoroddy-98c1d8",
+      "version": "bfe85580753e7b6548cc060efd0b748191135fd4483e3ea2ae33b5bdd02ef683",
+      "post": "https://x.com/viktoroddy/status/2103802280617402509"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--chart-odometer.html",
+    "codeUrl": "/motion-prompt/code/web-studies--chart-odometer.txt",
+    "parameters": {
+      "seconds": 6,
+      "still": 0.67,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "曲线同步滚动计数",
+      "zh-TW": "曲線同步滾動計數",
+      "en": "Trend-linked Odometer"
+    },
+    "meaning": {
+      "zh-CN": "折线逐段向右绘制，同时驱动裁切视窗内的五位滚动数字。",
+      "zh-TW": "折線逐段向右繪製，同時驅動裁切視窗內的五位滾動數字。",
+      "en": "A line draws across the plot and drives five independently rolling digit windows."
+    },
+    "summary": {
+      "zh-CN": "折线逐段向右绘制，同时驱动裁切视窗内的五位滚动数字。",
+      "zh-TW": "折線逐段向右繪製，同時驅動裁切視窗內的五位滾動數字。",
+      "en": "A line draws across the plot and drives five independently rolling digit windows."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「曲线同步滚动计数」。",
+      "zh-TW": "用原生 Canvas 實作「曲線同步滾動計數」。",
+      "en": "Implement Trend-linked Odometer with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "折线逐段向右绘制，同时驱动裁切视窗内的五位滚动数字。",
+        "一个 6 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "折線逐段向右繪製，同時驅動裁切視窗內的五位滾動數字。",
+        "一個 6 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "A line draws across the plot and drives five independently rolling digit windows.",
+        "A 6-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "chart-odometer",
+      "MotionSites one million visitors"
+    ],
+    "category": "metrics",
+    "taxonomy": {
+      "path": [
+        "data",
+        "metrics"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 12,
+    "id": "WS-route-capacity",
+    "slug": "route-capacity",
+    "ref": "web-studies--route-capacity",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 8,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/prasad-pilla-2c0cba",
+      "version": "11909cbccfadfc321f5ac5d102e98f4149aa904ed5d9177c0ae3403ded51a663",
+      "post": "https://x.com/prasad_pilla/status/2103728953785496049"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--route-capacity.html",
+    "codeUrl": "/motion-prompt/code/web-studies--route-capacity.txt",
+    "parameters": {
+      "seconds": 8,
+      "still": 0.59,
+      "pointer": false,
+      "action": "Switch width"
+    },
+    "name": {
+      "zh-CN": "通道瓶颈流量图",
+      "zh-TW": "通道瓶頸流量圖",
+      "en": "Channel Bottleneck Flow"
+    },
+    "meaning": {
+      "zh-CN": "数据点在通道收窄处汇拢。可切换通道容量，比较粒子经过瓶颈时的间距。",
+      "zh-TW": "資料點在通道收窄處匯攏。可切換通道容量，比較粒子經過瓶頸時的間距。",
+      "en": "Data points converge at a throat. Toggle capacity to compare their spacing through the bottleneck."
+    },
+    "summary": {
+      "zh-CN": "数据点在通道收窄处汇拢。可切换通道容量，比较粒子经过瓶颈时的间距。",
+      "zh-TW": "資料點在通道收窄處匯攏。可切換通道容量，比較粒子經過瓶頸時的間距。",
+      "en": "Data points converge at a throat. Toggle capacity to compare their spacing through the bottleneck."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「通道瓶颈流量图」。",
+      "zh-TW": "用原生 Canvas 實作「通道瓶頸流量圖」。",
+      "en": "Implement Channel Bottleneck Flow with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "数据点在通道收窄处汇拢。可切换通道容量，比较粒子经过瓶颈时的间距。",
+        "一个 8 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "資料點在通道收窄處匯攏。可切換通道容量，比較粒子經過瓶頸時的間距。",
+        "一個 8 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Data points converge at a throat. Toggle capacity to compare their spacing through the bottleneck.",
+        "A 8-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "route-capacity",
+      "Alan agent platform promo"
+    ],
+    "category": "charts",
+    "taxonomy": {
+      "path": [
+        "data",
+        "charts"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 13,
+    "id": "WS-collision-keys",
+    "slug": "collision-keys",
+    "ref": "web-studies--collision-keys",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 8,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/kamstudiolabs-447565",
+      "version": "08535d02f0e63cfb65100ca68ebc63278b80ceb623441ee38def4b6fadf8b641",
+      "post": "https://x.com/KamStudioLabs/status/2102899866762440893"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--collision-keys.html",
+    "codeUrl": "/motion-prompt/code/web-studies--collision-keys.txt",
+    "parameters": {
+      "seconds": 8,
+      "still": 0.59,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "落球碰撞点亮音阶",
+      "zh-TW": "落球碰撞點亮音階",
+      "en": "Ball-impact Note Lights"
+    },
+    "meaning": {
+      "zh-CN": "小球沿抛物线接触音阶条时触发闪亮，下一次触点由固定节拍表确定。",
+      "zh-TW": "小球沿拋物線接觸音階條時觸發閃亮，下一次觸點由固定節拍表決定。",
+      "en": "A ball follows a sequence of arcs and flashes each note bar at contact. A fixed beat table selects each target."
+    },
+    "summary": {
+      "zh-CN": "小球沿抛物线接触音阶条时触发闪亮，下一次触点由固定节拍表确定。",
+      "zh-TW": "小球沿拋物線接觸音階條時觸發閃亮，下一次觸點由固定節拍表決定。",
+      "en": "A ball follows a sequence of arcs and flashes each note bar at contact. A fixed beat table selects each target."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「落球碰撞点亮音阶」。",
+      "zh-TW": "用原生 Canvas 實作「落球碰撞點亮音階」。",
+      "en": "Implement Ball-impact Note Lights with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "小球沿抛物线接触音阶条时触发闪亮，下一次触点由固定节拍表确定。",
+        "一个 8 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "小球沿拋物線接觸音階條時觸發閃亮，下一次觸點由固定節拍表決定。",
+        "一個 8 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "A ball follows a sequence of arcs and flashes each note bar at contact. A fixed beat table selects each target.",
+        "A 8-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "collision-keys",
+      "Collision-driven music machine"
+    ],
+    "category": "shapes",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "shapes"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 14,
+    "id": "WS-parallel-windows",
+    "slug": "parallel-windows",
+    "ref": "web-studies--parallel-windows",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 6,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/amol909s-27533e",
+      "version": "0769aa0a4da82f6b2dbb46e8dbee5c46061759f8e3a4c7e47da9475dc11e3d51",
+      "post": "https://x.com/Amol909S/status/2103456534768607293"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--parallel-windows.html",
+    "codeUrl": "/motion-prompt/code/web-studies--parallel-windows.txt",
+    "parameters": {
+      "seconds": 6,
+      "still": 0.59,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "单块展开并行工作窗",
+      "zh-TW": "單塊展開平行工作窗",
+      "en": "Parallel Workspaces Unfold"
+    },
+    "meaning": {
+      "zh-CN": "中心方块扩展成六块独立工作区，各窗内的任务进度以不同节奏出现。",
+      "zh-TW": "中央方塊擴展成六塊獨立工作區，各窗內的任務進度以不同節奏出現。",
+      "en": "One tile expands into six workspaces whose task bars appear at staggered times."
+    },
+    "summary": {
+      "zh-CN": "中心方块扩展成六块独立工作区，各窗内的任务进度以不同节奏出现。",
+      "zh-TW": "中央方塊擴展成六塊獨立工作區，各窗內的任務進度以不同節奏出現。",
+      "en": "One tile expands into six workspaces whose task bars appear at staggered times."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「单块展开并行工作窗」。",
+      "zh-TW": "用原生 Canvas 實作「單塊展開平行工作窗」。",
+      "en": "Implement Parallel Workspaces Unfold with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "中心方块扩展成六块独立工作区，各窗内的任务进度以不同节奏出现。",
+        "一个 6 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "中央方塊擴展成六塊獨立工作區，各窗內的任務進度以不同節奏出現。",
+        "一個 6 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "One tile expands into six workspaces whose task bars appear at staggered times.",
+        "A 6-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "parallel-windows",
+      "Commotion app showreel"
+    ],
+    "category": "arrangement",
+    "taxonomy": {
+      "path": [
+        "layout",
+        "arrangement"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 15,
+    "id": "WS-rail-window",
+    "slug": "rail-window",
+    "ref": "web-studies--rail-window",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 12,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/itsolelehmann-e47532",
+      "version": "f982ae01e6365e7e749d59f1d4fbad0f1a091e7dfbae420a1e2fbfa2ef205f38",
+      "post": "https://x.com/itsolelehmann/status/2103124033365762215"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--rail-window.html",
+    "codeUrl": "/motion-prompt/code/web-studies--rail-window.txt",
+    "parameters": {
+      "seconds": 12,
+      "still": 0.59,
+      "pointer": false,
+      "action": "Next season"
+    },
+    "name": {
+      "zh-CN": "列车窗内的四季视差",
+      "zh-TW": "列車窗內的四季視差",
+      "en": "Four Seasons Rail Window"
+    },
+    "meaning": {
+      "zh-CN": "固定车窗框内，近树和远山以不同速度掠过，并随时间切换四季色彩。",
+      "zh-TW": "固定車窗框內，近樹和遠山以不同速度掠過，並隨時間切換四季色彩。",
+      "en": "Near trees and distant hills move at different speeds behind a fixed railway window, with four seasonal palettes."
+    },
+    "summary": {
+      "zh-CN": "固定车窗框内，近树和远山以不同速度掠过，并随时间切换四季色彩。",
+      "zh-TW": "固定車窗框內，近樹和遠山以不同速度掠過，並隨時間切換四季色彩。",
+      "en": "Near trees and distant hills move at different speeds behind a fixed railway window, with four seasonal palettes."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「列车窗内的四季视差」。",
+      "zh-TW": "用原生 Canvas 實作「列車窗內的四季視差」。",
+      "en": "Implement Four Seasons Rail Window with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "固定车窗框内，近树和远山以不同速度掠过，并随时间切换四季色彩。",
+        "一个 12 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "固定車窗框內，近樹和遠山以不同速度掠過，並隨時間切換四季色彩。",
+        "一個 12 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Near trees and distant hills move at different speeds behind a fixed railway window, with four seasonal palettes.",
+        "A 12-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "rail-window",
+      "Four seasons train window"
+    ],
+    "category": "images",
+    "taxonomy": {
+      "path": [
+        "media",
+        "images"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 16,
+    "id": "WS-river-twilight",
+    "slug": "river-twilight",
+    "ref": "web-studies--river-twilight",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 12,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/demitiyageekzen-7770ad",
+      "version": "f11212687a328657a47b4bbfff8cc464e965b70f97ac5642f72c9f6667b09289",
+      "post": "https://x.com/DemitiyaGeekzen/status/2103517910274818523"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--river-twilight.html",
+    "codeUrl": "/motion-prompt/code/web-studies--river-twilight.txt",
+    "parameters": {
+      "seconds": 12,
+      "still": 0.61,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "河面暮色与倒影",
+      "zh-TW": "河面暮色與倒影",
+      "en": "River Twilight Reflection"
+    },
+    "meaning": {
+      "zh-CN": "天空冷暖变化与日月亮度同步，水面的横向反光线随波纹偏移。",
+      "zh-TW": "天空冷暖變化與日月亮度同步，水面的橫向反光線隨波紋偏移。",
+      "en": "Day-night sky colors drive the light source and offset the ripples of its reflected trail."
+    },
+    "summary": {
+      "zh-CN": "天空冷暖变化与日月亮度同步，水面的横向反光线随波纹偏移。",
+      "zh-TW": "天空冷暖變化與日月亮度同步，水面的橫向反光線隨波紋偏移。",
+      "en": "Day-night sky colors drive the light source and offset the ripples of its reflected trail."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「河面暮色与倒影」。",
+      "zh-TW": "用原生 Canvas 實作「河面暮色與倒影」。",
+      "en": "Implement River Twilight Reflection with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "天空冷暖变化与日月亮度同步，水面的横向反光线随波纹偏移。",
+        "一个 12 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "天空冷暖變化與日月亮度同步，水面的橫向反光線隨波紋偏移。",
+        "一個 12 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Day-night sky colors drive the light source and offset the ripples of its reflected trail.",
+        "A 12-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "river-twilight",
+      "Tengwang Pavilion moonlit river"
+    ],
+    "category": "atmosphere",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "atmosphere"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 17,
+    "id": "WS-lighthouse-sweep",
+    "slug": "lighthouse-sweep",
+    "ref": "web-studies--lighthouse-sweep",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 8,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/faroukzy-9ff23e",
+      "version": "4a2d14f18922b79378ada7978875885e3c96283fb7fefee23cf25575c2474dfe",
+      "post": "https://x.com/faroukzy/status/2103387771180138551"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--lighthouse-sweep.html",
+    "codeUrl": "/motion-prompt/code/web-studies--lighthouse-sweep.txt",
+    "parameters": {
+      "seconds": 8,
+      "still": 0.59,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "灯塔扫光与雾海",
+      "zh-TW": "燈塔掃光與霧海",
+      "en": "Lighthouse Sweep in Fog"
+    },
+    "meaning": {
+      "zh-CN": "环形旋转的柔光扫过海雾，分层波浪与固定海岸形成前后空间。",
+      "zh-TW": "環形旋轉的柔光掃過海霧，分層波浪與固定海岸形成前後空間。",
+      "en": "A soft rotating beam sweeps the fog, above layered waves and a stationary shoreline."
+    },
+    "summary": {
+      "zh-CN": "环形旋转的柔光扫过海雾，分层波浪与固定海岸形成前后空间。",
+      "zh-TW": "環形旋轉的柔光掃過海霧，分層波浪與固定海岸形成前後空間。",
+      "en": "A soft rotating beam sweeps the fog, above layered waves and a stationary shoreline."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「灯塔扫光与雾海」。",
+      "zh-TW": "用原生 Canvas 實作「燈塔掃光與霧海」。",
+      "en": "Implement Lighthouse Sweep in Fog with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "环形旋转的柔光扫过海雾，分层波浪与固定海岸形成前后空间。",
+        "一个 8 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "環形旋轉的柔光掃過海霧，分層波浪與固定海岸形成前後空間。",
+        "一個 8 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "A soft rotating beam sweeps the fog, above layered waves and a stationary shoreline.",
+        "A 8-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "lighthouse-sweep",
+      "The Last Light animated short"
+    ],
+    "category": "atmosphere",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "atmosphere"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 18,
+    "id": "WS-pixel-reflection",
+    "slug": "pixel-reflection",
+    "ref": "web-studies--pixel-reflection",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 8,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/0xevinho-3777d8",
+      "version": "58c3381e2b8a288e3e783b4e9880ef8c08937de582cbb490d72a45189eb17752",
+      "post": "https://x.com/0xEvinho/status/2103212966703436195"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--pixel-reflection.html",
+    "codeUrl": "/motion-prompt/code/web-studies--pixel-reflection.txt",
+    "parameters": {
+      "seconds": 8,
+      "still": 0.59,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "像素飞行器的水面镜像",
+      "zh-TW": "像素飛行器的水面鏡像",
+      "en": "Pixel Craft Water Reflection"
+    },
+    "meaning": {
+      "zh-CN": "原创像素飞行器按格跳动，水位下的镜像逐行偏移并衰减透明度。",
+      "zh-TW": "原創像素飛行器按格跳動，水位下的鏡像逐行偏移並衰減透明度。",
+      "en": "An original pixel craft moves on a grid while its reflection shifts and fades row by row."
+    },
+    "summary": {
+      "zh-CN": "原创像素飞行器按格跳动，水位下的镜像逐行偏移并衰减透明度。",
+      "zh-TW": "原創像素飛行器按格跳動，水位下的鏡像逐行偏移並衰減透明度。",
+      "en": "An original pixel craft moves on a grid while its reflection shifts and fades row by row."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「像素飞行器的水面镜像」。",
+      "zh-TW": "用原生 Canvas 實作「像素飛行器的水面鏡像」。",
+      "en": "Implement Pixel Craft Water Reflection with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "原创像素飞行器按格跳动，水位下的镜像逐行偏移并衰减透明度。",
+        "一个 8 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "原創像素飛行器按格跳動，水位下的鏡像逐行偏移並衰減透明度。",
+        "一個 8 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "An original pixel craft moves on a grid while its reflection shifts and fades row by row.",
+        "A 8-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "pixel-reflection",
+      "Pixel wizard crypto animation"
+    ],
+    "category": "atmosphere",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "atmosphere"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 19,
+    "id": "WS-woven-threads",
+    "slug": "woven-threads",
+    "ref": "web-studies--woven-threads",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 9,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/amitsingha89-150378",
+      "version": "de631aeb0ec4029d2cad38e4bee2b40c90a0aadf7016010dab7d4978c3a9ec99",
+      "post": "https://x.com/AmitSingha89/status/2103737604277780553"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--woven-threads.html",
+    "codeUrl": "/motion-prompt/code/web-studies--woven-threads.txt",
+    "parameters": {
+      "seconds": 9,
+      "still": 0.72,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "经纬交替织纹",
+      "zh-TW": "經緯交替織紋",
+      "en": "Alternating Thread Weave"
+    },
+    "meaning": {
+      "zh-CN": "纬线左右往返，按交错规律压住或穿过经线，逐行留下可检查的织纹。",
+      "zh-TW": "緯線左右往返，按交錯規律壓住或穿過經線，逐行留下可檢查的織紋。",
+      "en": "A weaving pass crosses above and below alternating warp strands, leaving an inspectable pattern row by row."
+    },
+    "summary": {
+      "zh-CN": "纬线左右往返，按交错规律压住或穿过经线，逐行留下可检查的织纹。",
+      "zh-TW": "緯線左右往返，按交錯規律壓住或穿過經線，逐行留下可檢查的織紋。",
+      "en": "A weaving pass crosses above and below alternating warp strands, leaving an inspectable pattern row by row."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「经纬交替织纹」。",
+      "zh-TW": "用原生 Canvas 實作「經緯交替織紋」。",
+      "en": "Implement Alternating Thread Weave with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "纬线左右往返，按交错规律压住或穿过经线，逐行留下可检查的织纹。",
+        "一个 9 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "緯線左右往返，按交錯規律壓住或穿過經線，逐行留下可檢查的織紋。",
+        "一個 9 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "A weaving pass crosses above and below alternating warp strands, leaving an inspectable pattern row by row.",
+        "A 9-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "woven-threads",
+      "Handwoven textiles brand explainer"
+    ],
+    "category": "shapes",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "shapes"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 20,
+    "id": "WS-lake-lensing",
+    "slug": "lake-lensing",
+    "ref": "web-studies--lake-lensing",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 8,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/rebutonepress-810f78",
+      "version": "bdbfa0ca6398246ddaa496d8c45d2b89cb5dfcefdd136611db2cf2bdf8ad117d",
+      "post": "https://x.com/RebutonePress/status/2103478369245688099"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--lake-lensing.html",
+    "codeUrl": "/motion-prompt/code/web-studies--lake-lensing.txt",
+    "parameters": {
+      "seconds": 8,
+      "still": 0.59,
+      "pointer": true
+    },
+    "name": {
+      "zh-CN": "星野透镜偏折",
+      "zh-TW": "星野透鏡偏折",
+      "en": "Starfield Lens Deflection"
+    },
+    "meaning": {
+      "zh-CN": "中心阴影周围的星点按与环的距离偏移，倾斜光带环绕；指针可移动透镜。",
+      "zh-TW": "中央陰影周圍的星點按與環的距離偏移，傾斜光帶環繞，指標可移動透鏡。",
+      "en": "Stars shift around a central shadow according to distance from the ring. A tilted band and movable lens illustrate optical bending."
+    },
+    "summary": {
+      "zh-CN": "中心阴影周围的星点按与环的距离偏移，倾斜光带环绕；指针可移动透镜。",
+      "zh-TW": "中央陰影周圍的星點按與環的距離偏移，傾斜光帶環繞，指標可移動透鏡。",
+      "en": "Stars shift around a central shadow according to distance from the ring. A tilted band and movable lens illustrate optical bending."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「星野透镜偏折」。",
+      "zh-TW": "用原生 Canvas 實作「星野透鏡偏折」。",
+      "en": "Implement Starfield Lens Deflection with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "中心阴影周围的星点按与环的距离偏移，倾斜光带环绕；指针可移动透镜。",
+        "一个 8 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "中央陰影周圍的星點按與環的距離偏移，傾斜光帶環繞，指標可移動透鏡。",
+        "一個 8 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Stars shift around a central shadow according to distance from the ring. A tilted band and movable lens illustrate optical bending.",
+        "A 8-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "lake-lensing",
+      "Black hole time story"
+    ],
+    "category": "atmosphere",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "atmosphere"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click",
+        "pointer"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 21,
+    "id": "WS-registration-ink",
+    "slug": "registration-ink",
+    "ref": "web-studies--registration-ink",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 5,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/rneayan-474bcf",
+      "version": "d11f7a911416e09aaa87efa4e265b46d6bd5fb81ef4dfb5071c2d49984a17603",
+      "post": "https://x.com/rneayan/status/2103401006281441493"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--registration-ink.html",
+    "codeUrl": "/motion-prompt/code/web-studies--registration-ink.txt",
+    "parameters": {
+      "seconds": 5,
+      "still": 0.59,
+      "pointer": false,
+      "action": "Offset plate"
+    },
+    "name": {
+      "zh-CN": "双色套印与错位",
+      "zh-TW": "雙色套印與錯位",
+      "en": "Two-ink Registration"
+    },
+    "meaning": {
+      "zh-CN": "两种点阵油墨分层靠拢，交叠处用正片叠底产生第三色，可切换套印偏移。",
+      "zh-TW": "兩種點陣油墨分層靠攏，交疊處用色彩增值產生第三色，可切換套印偏移。",
+      "en": "Two dotted ink plates slide into registration and multiply into a third color where they overlap. Toggle the offset."
+    },
+    "summary": {
+      "zh-CN": "两种点阵油墨分层靠拢，交叠处用正片叠底产生第三色，可切换套印偏移。",
+      "zh-TW": "兩種點陣油墨分層靠攏，交疊處用色彩增值產生第三色，可切換套印偏移。",
+      "en": "Two dotted ink plates slide into registration and multiply into a third color where they overlap. Toggle the offset."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「双色套印与错位」。",
+      "zh-TW": "用原生 Canvas 實作「雙色套印與錯位」。",
+      "en": "Implement Two-ink Registration with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "两种点阵油墨分层靠拢，交叠处用正片叠底产生第三色，可切换套印偏移。",
+        "一个 5 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "兩種點陣油墨分層靠攏，交疊處用色彩增值產生第三色，可切換套印偏移。",
+        "一個 5 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Two dotted ink plates slide into registration and multiply into a third color where they overlap. Toggle the offset.",
+        "A 5-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "registration-ink",
+      "Risograph studio intro"
+    ],
+    "category": "shapes",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "shapes"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 22,
+    "id": "WS-phosphor-trace",
+    "slug": "phosphor-trace",
+    "ref": "web-studies--phosphor-trace",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 7,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/rneayan-ea6129",
+      "version": "5940659cd5178200fb04658364552794b3bc7ab39553b9f6b9f99ed6162b2c99",
+      "post": "https://x.com/rneayan/status/2103401461837406275"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--phosphor-trace.html",
+    "codeUrl": "/motion-prompt/code/web-studies--phosphor-trace.txt",
+    "parameters": {
+      "seconds": 7,
+      "still": 0.59,
+      "pointer": false,
+      "action": "Change ratio"
+    },
+    "name": {
+      "zh-CN": "荧光余辉示波轨迹",
+      "zh-TW": "螢光餘暉示波軌跡",
+      "en": "Phosphor Afterglow Trace"
+    },
+    "meaning": {
+      "zh-CN": "横纵两个振荡信号驱动发光点，旧轨迹逐段变暗；切换频率可改变曲线形态。",
+      "zh-TW": "橫縱兩個振盪訊號驅動發光點，舊軌跡逐段變暗，切換頻率可改變曲線形態。",
+      "en": "Two oscillators drive a point with a decaying phosphor trail. Change the frequency ratio to reshape it."
+    },
+    "summary": {
+      "zh-CN": "横纵两个振荡信号驱动发光点，旧轨迹逐段变暗；切换频率可改变曲线形态。",
+      "zh-TW": "橫縱兩個振盪訊號驅動發光點，舊軌跡逐段變暗，切換頻率可改變曲線形態。",
+      "en": "Two oscillators drive a point with a decaying phosphor trail. Change the frequency ratio to reshape it."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「荧光余辉示波轨迹」。",
+      "zh-TW": "用原生 Canvas 實作「螢光餘暉示波軌跡」。",
+      "en": "Implement Phosphor Afterglow Trace with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "横纵两个振荡信号驱动发光点，旧轨迹逐段变暗；切换频率可改变曲线形态。",
+        "一个 7 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "橫縱兩個振盪訊號驅動發光點，舊軌跡逐段變暗，切換頻率可改變曲線形態。",
+        "一個 7 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Two oscillators drive a point with a decaying phosphor trail. Change the frequency ratio to reshape it.",
+        "A 7-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "phosphor-trace",
+      "Oscilloscope-style studio motion graphic"
+    ],
+    "category": "shapes",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "shapes"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 23,
+    "id": "WS-escape-rings",
+    "slug": "escape-rings",
+    "ref": "web-studies--escape-rings",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 12,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/kantamk-61f410",
+      "version": "f9df310bca87c198f2d713e97542a18ab5aa02f90adbb89e138d8d23194f4c09",
+      "post": "https://x.com/kantamk/status/2103148907228176511"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--escape-rings.html",
+    "codeUrl": "/motion-prompt/code/web-studies--escape-rings.txt",
+    "parameters": {
+      "seconds": 12,
+      "still": 0.32,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "小球逐环穿越",
+      "zh-TW": "小球逐環穿越",
+      "en": "Ball Through Twelve Rings"
+    },
+    "meaning": {
+      "zh-CN": "小球沿外扩螺旋依次找到十二道环的缺口。环数、轨迹和飞行残影可从时间轴重放。",
+      "zh-TW": "小球沿外擴螺旋依次找到十二道環的缺口。環數、軌跡和飛行殘影可從時間軸重播。",
+      "en": "A ball’s expanding spiral threads twelve ring openings, with a rewindable trail and cleared-ring count."
+    },
+    "summary": {
+      "zh-CN": "小球沿外扩螺旋依次找到十二道环的缺口。环数、轨迹和飞行残影可从时间轴重放。",
+      "zh-TW": "小球沿外擴螺旋依次找到十二道環的缺口。環數、軌跡和飛行殘影可從時間軸重播。",
+      "en": "A ball’s expanding spiral threads twelve ring openings, with a rewindable trail and cleared-ring count."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「小球逐环穿越」。",
+      "zh-TW": "用原生 Canvas 實作「小球逐環穿越」。",
+      "en": "Implement Ball Through Twelve Rings with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "小球沿外扩螺旋依次找到十二道环的缺口。环数、轨迹和飞行残影可从时间轴重放。",
+        "一个 12 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "小球沿外擴螺旋依次找到十二道環的缺口。環數、軌跡和飛行殘影可從時間軸重播。",
+        "一個 12 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "A ball’s expanding spiral threads twelve ring openings, with a rewindable trail and cleared-ring count.",
+        "A 12-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "escape-rings",
+      "Ball escaping twelve rings"
+    ],
+    "category": "shapes",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "shapes"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 24,
+    "id": "WS-wireframe-fill",
+    "slug": "wireframe-fill",
+    "ref": "web-studies--wireframe-fill",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 6,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/tdinh-me-815acb",
+      "version": "e48818706427947474cc4ad86282b9c2d718bfecbbf6edf7cbca96d0469dc2dc",
+      "post": "https://x.com/tdinh_me/status/2103704250329301409"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--wireframe-fill.html",
+    "codeUrl": "/motion-prompt/code/web-studies--wireframe-fill.txt",
+    "parameters": {
+      "seconds": 6,
+      "still": 0.72,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "线框描边过渡实心标记",
+      "zh-TW": "線框描邊過渡實心標記",
+      "en": "Wireframe to Solid Mark"
+    },
+    "meaning": {
+      "zh-CN": "高亮节点沿边推进，内部辐线跟进，同一个原创标记从线框转为填色形状。",
+      "zh-TW": "高亮節點沿邊推進，內部輻線跟進，同一個原創標記從線框轉為填色形狀。",
+      "en": "Lit nodes trace the perimeter and then draw spokes as an original mark transitions from wireframe to fill."
+    },
+    "summary": {
+      "zh-CN": "高亮节点沿边推进，内部辐线跟进，同一个原创标记从线框转为填色形状。",
+      "zh-TW": "高亮節點沿邊推進，內部輻線跟進，同一個原創標記從線框轉為填色形狀。",
+      "en": "Lit nodes trace the perimeter and then draw spokes as an original mark transitions from wireframe to fill."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「线框描边过渡实心标记」。",
+      "zh-TW": "用原生 Canvas 實作「線框描邊過渡實心標記」。",
+      "en": "Implement Wireframe to Solid Mark with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "高亮节点沿边推进，内部辐线跟进，同一个原创标记从线框转为填色形状。",
+        "一个 6 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "高亮節點沿邊推進，內部輻線跟進，同一個原創標記從線框轉為填色形狀。",
+        "一個 6 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Lit nodes trace the perimeter and then draw spokes as an original mark transitions from wireframe to fill.",
+        "A 6-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "wireframe-fill",
+      "TypingMind logo reveal"
+    ],
+    "category": "icons",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "icons"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 25,
+    "id": "WS-liquid-measure",
+    "slug": "liquid-measure",
+    "ref": "web-studies--liquid-measure",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 8,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/ror-fly-9950f1",
+      "version": "7a1ac1aa890e6ed78cacabce0a7fdc94bbd04bd991d55133b7e74b64e801c1e5",
+      "post": "https://x.com/Ror_Fly/status/2102853258582880547"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--liquid-measure.html",
+    "codeUrl": "/motion-prompt/code/web-studies--liquid-measure.txt",
+    "parameters": {
+      "seconds": 8,
+      "still": 0.59,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "刻度容器分段注入",
+      "zh-TW": "刻度容器分段注入",
+      "en": "Measured Liquid Pours"
+    },
+    "meaning": {
+      "zh-CN": "瓶口按三段节奏倾转，容器内的液面逐次抬升至不同刻度并保留分层颜色。",
+      "zh-TW": "瓶口按三段節奏傾轉，容器內的液面逐次抬升至不同刻度並保留分層顏色。",
+      "en": "Three timed pours raise liquid to labeled marks while preserving a distinct color for each layer."
+    },
+    "summary": {
+      "zh-CN": "瓶口按三段节奏倾转，容器内的液面逐次抬升至不同刻度并保留分层颜色。",
+      "zh-TW": "瓶口按三段節奏傾轉，容器內的液面逐次抬升至不同刻度並保留分層顏色。",
+      "en": "Three timed pours raise liquid to labeled marks while preserving a distinct color for each layer."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「刻度容器分段注入」。",
+      "zh-TW": "用原生 Canvas 實作「刻度容器分段注入」。",
+      "en": "Implement Measured Liquid Pours with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "瓶口按三段节奏倾转，容器内的液面逐次抬升至不同刻度并保留分层颜色。",
+        "一个 8 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "瓶口按三段節奏傾轉，容器內的液面逐次抬升至不同刻度並保留分層顏色。",
+        "一個 8 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Three timed pours raise liquid to labeled marks while preserving a distinct color for each layer.",
+        "A 8-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "liquid-measure",
+      "Negroni recipe animation"
+    ],
+    "category": "metrics",
+    "taxonomy": {
+      "path": [
+        "data",
+        "metrics"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 26,
+    "id": "WS-flock-stream",
+    "slug": "flock-stream",
+    "ref": "web-studies--flock-stream",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 8,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/ismailfahmi-557268",
+      "version": "ac66e33caf097108fd509eefed2c7fcd7fdeb726c11d07e16ef14d58e845112c",
+      "post": "https://x.com/ismailfahmi/status/2103557833153466403"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--flock-stream.html",
+    "codeUrl": "/motion-prompt/code/web-studies--flock-stream.txt",
+    "parameters": {
+      "seconds": 8,
+      "still": 0.59,
+      "pointer": true
+    },
+    "name": {
+      "zh-CN": "指针扰动的流带粒子",
+      "zh-TW": "指標擾動的流帶粒子",
+      "en": "Pointer-bent Particle Ribbon"
+    },
+    "meaning": {
+      "zh-CN": "各粒子沿时间驱动的流带往前滑行，靠近指针时弧度连续改变，保留不同长度的运动线。",
+      "zh-TW": "各粒子沿時間驅動的流帶往前滑行，靠近指標時弧度連續改變，保留不同長度的運動線。",
+      "en": "Streaks advect along a ribbon whose curvature bends near the cursor. Travel lengths vary by particle."
+    },
+    "summary": {
+      "zh-CN": "各粒子沿时间驱动的流带往前滑行，靠近指针时弧度连续改变，保留不同长度的运动线。",
+      "zh-TW": "各粒子沿時間驅動的流帶往前滑行，靠近指標時弧度連續改變，保留不同長度的運動線。",
+      "en": "Streaks advect along a ribbon whose curvature bends near the cursor. Travel lengths vary by particle."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「指针扰动的流带粒子」。",
+      "zh-TW": "用原生 Canvas 實作「指標擾動的流帶粒子」。",
+      "en": "Implement Pointer-bent Particle Ribbon with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "各粒子沿时间驱动的流带往前滑行，靠近指针时弧度连续改变，保留不同长度的运动线。",
+        "一个 8 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "各粒子沿時間驅動的流帶往前滑行，靠近指標時弧度連續改變，保留不同長度的運動線。",
+        "一個 8 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Streaks advect along a ribbon whose curvature bends near the cursor. Travel lengths vary by particle.",
+        "A 8-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "flock-stream",
+      "Drone Emprit showreel"
+    ],
+    "category": "shapes",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "shapes"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click",
+        "pointer"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 27,
+    "id": "WS-stamped-pass",
+    "slug": "stamped-pass",
+    "ref": "web-studies--stamped-pass",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 5,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/thismacapital-dfba20",
+      "version": "86e584e76cafa7a1ca16d3aae28e9116ca2fd6a1e6f903a0cd269013f6b54e19",
+      "post": "https://x.com/thismacapital/status/2103773635714375808"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--stamped-pass.html",
+    "codeUrl": "/motion-prompt/code/web-studies--stamped-pass.txt",
+    "parameters": {
+      "seconds": 5,
+      "still": 0.59,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "入场票卡与盖章",
+      "zh-TW": "入場票卡與蓋章",
+      "en": "Stamped Visitor Pass"
+    },
+    "meaning": {
+      "zh-CN": "原创票卡倾斜入场，独立印章旋转落下并回弹，形成清楚的验票状态。",
+      "zh-TW": "原創票卡傾斜入場，獨立印章旋轉落下並回彈，形成清楚的驗票狀態。",
+      "en": "A fictional visitor pass slides in at an angle. A separate ink stamp drops, rotates and settles into a check-in state."
+    },
+    "summary": {
+      "zh-CN": "原创票卡倾斜入场，独立印章旋转落下并回弹，形成清楚的验票状态。",
+      "zh-TW": "原創票卡傾斜入場，獨立印章旋轉落下並回彈，形成清楚的驗票狀態。",
+      "en": "A fictional visitor pass slides in at an angle. A separate ink stamp drops, rotates and settles into a check-in state."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「入场票卡与盖章」。",
+      "zh-TW": "用原生 Canvas 實作「入場票卡與蓋章」。",
+      "en": "Implement Stamped Visitor Pass with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "原创票卡倾斜入场，独立印章旋转落下并回弹，形成清楚的验票状态。",
+        "一个 5 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "原創票卡傾斜入場，獨立印章旋轉落下並回彈，形成清楚的驗票狀態。",
+        "一個 5 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "A fictional visitor pass slides in at an angle. A separate ink stamp drops, rotates and settles into a check-in state.",
+        "A 5-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "stamped-pass",
+      "Travel visa service promo"
+    ],
+    "category": "products",
+    "taxonomy": {
+      "path": [
+        "media",
+        "products"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 28,
+    "id": "WS-depth-flyover",
+    "slug": "depth-flyover",
+    "ref": "web-studies--depth-flyover",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 9,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/twoclipping-d89be5",
+      "version": "79d046476fb1635d699d7e51c8998b7711033f7fe9602deb5f0d520776d69452",
+      "post": "https://x.com/twoclipping/status/2110329502676951367"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--depth-flyover.html",
+    "codeUrl": "/motion-prompt/code/web-studies--depth-flyover.txt",
+    "parameters": {
+      "seconds": 9,
+      "still": 0.59,
+      "pointer": false,
+      "action": "Next view"
+    },
+    "name": {
+      "zh-CN": "多层页面掠过与聚焦",
+      "zh-TW": "多層頁面掠過與聚焦",
+      "en": "Layered Page Flyover"
+    },
+    "meaning": {
+      "zh-CN": "三张原创页面按深度排序，缩放和倾转形成前后关系；可切换取景框突出目标。",
+      "zh-TW": "三張原創頁面按深度排序，縮放和傾轉形成前後關係，可切換取景框突出目標。",
+      "en": "Depth sorting, scale and tilt carry three original page layouts past the viewer. Cycle the framing highlight."
+    },
+    "summary": {
+      "zh-CN": "三张原创页面按深度排序，缩放和倾转形成前后关系；可切换取景框突出目标。",
+      "zh-TW": "三張原創頁面按深度排序，縮放和傾轉形成前後關係，可切換取景框突出目標。",
+      "en": "Depth sorting, scale and tilt carry three original page layouts past the viewer. Cycle the framing highlight."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「多层页面掠过与聚焦」。",
+      "zh-TW": "用原生 Canvas 實作「多層頁面掠過與聚焦」。",
+      "en": "Implement Layered Page Flyover with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "三张原创页面按深度排序，缩放和倾转形成前后关系；可切换取景框突出目标。",
+        "一个 9 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "三張原創頁面按深度排序，縮放和傾轉形成前後關係，可切換取景框突出目標。",
+        "一個 9 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Depth sorting, scale and tilt carry three original page layouts past the viewer. Cycle the framing highlight.",
+        "A 9-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "depth-flyover",
+      "Landing page 3D scroll"
+    ],
+    "category": "products",
+    "taxonomy": {
+      "path": [
+        "media",
+        "products"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 29,
+    "id": "WS-search-result-focus",
+    "slug": "search-result-focus",
+    "ref": "web-studies--search-result-focus",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 9,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/lester-tyy-f897f7",
+      "version": "0d8be7bd903b2f31a830c591e2a5dc9e63d0f36f3600d3b1e65aab8879d48751",
+      "post": "https://x.com/lester_tyy/status/2103733819568480587"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--search-result-focus.html",
+    "codeUrl": "/motion-prompt/code/web-studies--search-result-focus.txt",
+    "parameters": {
+      "seconds": 9,
+      "still": 0.45,
+      "pointer": false,
+      "action": "Next query"
+    },
+    "name": {
+      "zh-CN": "搜索输入至结果聚焦",
+      "zh-TW": "搜尋輸入至結果聚焦",
+      "en": "Search to Result Focus"
+    },
+    "meaning": {
+      "zh-CN": "查询文字逐字出现，结果卡升起并扩大为选中状态；可切换三组本地数据。",
+      "zh-TW": "查詢文字逐字出現，結果卡升起並擴大為選取狀態，可切換三組本機資料。",
+      "en": "The query types on, and the resulting card rises and grows into focus. Cycle three local examples."
+    },
+    "summary": {
+      "zh-CN": "查询文字逐字出现，结果卡升起并扩大为选中状态；可切换三组本地数据。",
+      "zh-TW": "查詢文字逐字出現，結果卡升起並擴大為選取狀態，可切換三組本機資料。",
+      "en": "The query types on, and the resulting card rises and grows into focus. Cycle three local examples."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「搜索输入至结果聚焦」。",
+      "zh-TW": "用原生 Canvas 實作「搜尋輸入至結果聚焦」。",
+      "en": "Implement Search to Result Focus with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "查询文字逐字出现，结果卡升起并扩大为选中状态；可切换三组本地数据。",
+        "一个 9 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "查詢文字逐字出現，結果卡升起並擴大為選取狀態，可切換三組本機資料。",
+        "一個 9 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "The query types on, and the resulting card rises and grows into focus. Cycle three local examples.",
+        "A 9-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "search-result-focus",
+      "CloudJoi search showcase"
+    ],
+    "category": "fields",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "fields"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 30,
+    "id": "WS-link-fold",
+    "slug": "link-fold",
+    "ref": "web-studies--link-fold",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 6,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/steventey-0d20e4",
+      "version": "a8994f1b9af4fa512877a70df2cbf9eec364b8d3980beb7a8fb3d371450317c9",
+      "post": "https://x.com/steventey/status/2103625902211088880"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--link-fold.html",
+    "codeUrl": "/motion-prompt/code/web-studies--link-fold.txt",
+    "parameters": {
+      "seconds": 6,
+      "still": 0.78,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "长网址收拢为短链接",
+      "zh-TW": "長網址收攏為短連結",
+      "en": "Long URL to Short Link"
+    },
+    "meaning": {
+      "zh-CN": "输入框内的长网址随容器收窄压缩成亮线，随后在同一位置显出短链接。",
+      "zh-TW": "輸入框內的長網址隨容器收窄壓縮成亮線，隨後在同一位置顯出短連結。",
+      "en": "A typed URL compresses into a streak as its container narrows, before revealing a compact link in the same space."
+    },
+    "summary": {
+      "zh-CN": "输入框内的长网址随容器收窄压缩成亮线，随后在同一位置显出短链接。",
+      "zh-TW": "輸入框內的長網址隨容器收窄壓縮成亮線，隨後在同一位置顯出短連結。",
+      "en": "A typed URL compresses into a streak as its container narrows, before revealing a compact link in the same space."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「长网址收拢为短链接」。",
+      "zh-TW": "用原生 Canvas 實作「長網址收攏為短連結」。",
+      "en": "Implement Long URL to Short Link with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "输入框内的长网址随容器收窄压缩成亮线，随后在同一位置显出短链接。",
+        "一个 6 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "輸入框內的長網址隨容器收窄壓縮成亮線，隨後在同一位置顯出短連結。",
+        "一個 6 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "A typed URL compresses into a streak as its container narrows, before revealing a compact link in the same space.",
+        "A 6-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "link-fold",
+      "Dub promo video"
+    ],
+    "category": "fields",
+    "taxonomy": {
+      "path": [
+        "forms",
+        "fields"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 31,
+    "id": "WS-contrast-edit",
+    "slug": "contrast-edit",
+    "ref": "web-studies--contrast-edit",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 5,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/paulo-kombucha-96431c",
+      "version": "5c3e8dbf0f40a745423732e4ddc6b442f4eb8704db0fb3bb84e80d0d40b80712",
+      "post": "https://x.com/paulo_kombucha/status/2104481235028283883"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--contrast-edit.html",
+    "codeUrl": "/motion-prompt/code/web-studies--contrast-edit.txt",
+    "parameters": {
+      "seconds": 5,
+      "still": 0.84,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "划旧词与高亮改写",
+      "zh-TW": "劃舊詞與醒目改寫",
+      "en": "Strike and Rewrite Headline"
+    },
+    "meaning": {
+      "zh-CN": "手绘划线横过原词，加亮的新词在下一行显形，旧词仍能辨认。",
+      "zh-TW": "手繪劃線橫過原詞，加亮的新詞在下一行顯形，舊詞仍能辨認。",
+      "en": "A marker crosses the original phrase. The replacement appears highlighted on the next line while the original remains legible."
+    },
+    "summary": {
+      "zh-CN": "手绘划线横过原词，加亮的新词在下一行显形，旧词仍能辨认。",
+      "zh-TW": "手繪劃線橫過原詞，加亮的新詞在下一行顯形，舊詞仍能辨認。",
+      "en": "A marker crosses the original phrase. The replacement appears highlighted on the next line while the original remains legible."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「划旧词与高亮改写」。",
+      "zh-TW": "用原生 Canvas 實作「劃舊詞與醒目改寫」。",
+      "en": "Implement Strike and Rewrite Headline with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "手绘划线横过原词，加亮的新词在下一行显形，旧词仍能辨认。",
+        "一个 5 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "手繪劃線橫過原詞，加亮的新詞在下一行顯形，舊詞仍能辨認。",
+        "一個 5 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "A marker crosses the original phrase. The replacement appears highlighted on the next line while the original remains legible.",
+        "A 5-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "contrast-edit",
+      "Mascot referral program promo"
+    ],
+    "category": "headlines",
+    "taxonomy": {
+      "path": [
+        "text",
+        "headlines"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 32,
+    "id": "WS-paper-fold-message",
+    "slug": "paper-fold-message",
+    "ref": "web-studies--paper-fold-message",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 6,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/jake11moran-a269c4",
+      "version": "50d0b663c78ae49fc87808579ce7ec631465da474978c431f709b4e158eac17f",
+      "post": "https://x.com/jake11moran/status/2103247490237825416"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--paper-fold-message.html",
+    "codeUrl": "/motion-prompt/code/web-studies--paper-fold-message.txt",
+    "parameters": {
+      "seconds": 6,
+      "still": 0.76,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "纸飞机展开成便签",
+      "zh-TW": "紙飛機展開成便條",
+      "en": "Paper Flight to Note"
+    },
+    "meaning": {
+      "zh-CN": "折纸轮廓沿斜线飞入，张开折线和纸翼后变成可读的原创便签。",
+      "zh-TW": "摺紙輪廓沿斜線飛入，張開摺線與紙翼後變成可讀的原創便條。",
+      "en": "A folded silhouette flies in diagonally. Its crease and wing spread into an original readable note."
+    },
+    "summary": {
+      "zh-CN": "折纸轮廓沿斜线飞入，张开折线和纸翼后变成可读的原创便签。",
+      "zh-TW": "摺紙輪廓沿斜線飛入，張開摺線與紙翼後變成可讀的原創便條。",
+      "en": "A folded silhouette flies in diagonally. Its crease and wing spread into an original readable note."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「纸飞机展开成便签」。",
+      "zh-TW": "用原生 Canvas 實作「紙飛機展開成便條」。",
+      "en": "Implement Paper Flight to Note with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "折纸轮廓沿斜线飞入，张开折线和纸翼后变成可读的原创便签。",
+        "一个 6 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "摺紙輪廓沿斜線飛入，張開摺線與紙翼後變成可讀的原創便條。",
+        "一個 6 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "A folded silhouette flies in diagonally. Its crease and wing spread into an original readable note.",
+        "A 6-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "paper-fold-message",
+      "Animated agent session story"
+    ],
+    "category": "transitions",
+    "taxonomy": {
+      "path": [
+        "media",
+        "transitions"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 33,
+    "id": "WS-page-bed",
+    "slug": "page-bed",
+    "ref": "web-studies--page-bed",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 7,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/ajith-io-4c248f",
+      "version": "067a0944e07f180d48a7990cc9913e9c380ad5b2785a383f2d4f1110cceecac2",
+      "post": "https://x.com/ajith_io/status/2103800569584562538"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--page-bed.html",
+    "codeUrl": "/motion-prompt/code/web-studies--page-bed.txt",
+    "parameters": {
+      "seconds": 7,
+      "still": 0.68,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "纸页堆叠与章节拆分",
+      "zh-TW": "紙頁堆疊與章節拆分",
+      "en": "Paper Stack to Chapters"
+    },
+    "meaning": {
+      "zh-CN": "错位的纸页依次前移，右侧内容条以交错时间进入，显示文档拆分为章节的过程。",
+      "zh-TW": "錯位的紙頁依次前移，右側內容條以交錯時間進入，顯示文件拆分為章節的過程。",
+      "en": "Offset sheets advance in order while staggered chapter rows reveal how the document is broken up."
+    },
+    "summary": {
+      "zh-CN": "错位的纸页依次前移，右侧内容条以交错时间进入，显示文档拆分为章节的过程。",
+      "zh-TW": "錯位的紙頁依次前移，右側內容條以交錯時間進入，顯示文件拆分為章節的過程。",
+      "en": "Offset sheets advance in order while staggered chapter rows reveal how the document is broken up."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「纸页堆叠与章节拆分」。",
+      "zh-TW": "用原生 Canvas 實作「紙頁堆疊與章節拆分」。",
+      "en": "Implement Paper Stack to Chapters with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "错位的纸页依次前移，右侧内容条以交错时间进入，显示文档拆分为章节的过程。",
+        "一个 7 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "錯位的紙頁依次前移，右側內容條以交錯時間進入，顯示文件拆分為章節的過程。",
+        "一個 7 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Offset sheets advance in order while staggered chapter rows reveal how the document is broken up.",
+        "A 7-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "page-bed",
+      "Distilbook promo showreel"
+    ],
+    "category": "cards",
+    "taxonomy": {
+      "path": [
+        "layout",
+        "cards"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 34,
+    "id": "WS-time-cards",
+    "slug": "time-cards",
+    "ref": "web-studies--time-cards",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 10,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/kloss-xyz-fe0c31",
+      "version": "db51ea96033f38d83226ab9a918eb2e34575690717d4d2a04a336c42c5df130b",
+      "post": "https://x.com/kloss_xyz/status/2103652674336067876"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--time-cards.html",
+    "codeUrl": "/motion-prompt/code/web-studies--time-cards.txt",
+    "parameters": {
+      "seconds": 10,
+      "still": 0.59,
+      "pointer": false,
+      "action": "Next event"
+    },
+    "name": {
+      "zh-CN": "年份时间轴与纪事卡",
+      "zh-TW": "年份時間軸與紀事卡",
+      "en": "Milestone Cards on a Time Ruler"
+    },
+    "meaning": {
+      "zh-CN": "时间尺上的当前年份与主卡同步切换，可推进到下一则原创纪事。",
+      "zh-TW": "時間尺上的目前年份與主卡同步切換，可推進到下一則原創紀事。",
+      "en": "The highlighted year and editorial card advance together on a time ruler. Jump ahead one milestone."
+    },
+    "summary": {
+      "zh-CN": "时间尺上的当前年份与主卡同步切换，可推进到下一则原创纪事。",
+      "zh-TW": "時間尺上的目前年份與主卡同步切換，可推進到下一則原創紀事。",
+      "en": "The highlighted year and editorial card advance together on a time ruler. Jump ahead one milestone."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「年份时间轴与纪事卡」。",
+      "zh-TW": "用原生 Canvas 實作「年份時間軸與紀事卡」。",
+      "en": "Implement Milestone Cards on a Time Ruler with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "时间尺上的当前年份与主卡同步切换，可推进到下一则原创纪事。",
+        "一个 10 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "時間尺上的目前年份與主卡同步切換，可推進到下一則原創紀事。",
+        "一個 10 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "The highlighted year and editorial card advance together on a time ruler. Jump ahead one milestone.",
+        "A 10-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "time-cards",
+      "History of AI timeline"
+    ],
+    "category": "charts",
+    "taxonomy": {
+      "path": [
+        "data",
+        "charts"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 35,
+    "id": "WS-dimension-build",
+    "slug": "dimension-build",
+    "ref": "web-studies--dimension-build",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 8,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/lukasersil-0ed38e",
+      "version": "b6980bfe88d22a42b101c339551c1d24e329c70b656bb1495c1d2ae51debe4f6",
+      "post": "https://x.com/lukasersil/status/2103742861971726495"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--dimension-build.html",
+    "codeUrl": "/motion-prompt/code/web-studies--dimension-build.txt",
+    "parameters": {
+      "seconds": 8,
+      "still": 0.69,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "点线面体逐维构造",
+      "zh-TW": "點線面體逐維構造",
+      "en": "Point, Line, Surface, Solid"
+    },
+    "meaning": {
+      "zh-CN": "先拉长边线，再抬高得到平面，最后沿另一方向挤出成为可旋转的立体。",
+      "zh-TW": "先拉長邊線，再抬高得到平面，最後沿另一方向擠出成為可旋轉的立體。",
+      "en": "Length extends first, height forms a plane, and a third-axis extrusion creates a rotating solid."
+    },
+    "summary": {
+      "zh-CN": "先拉长边线，再抬高得到平面，最后沿另一方向挤出成为可旋转的立体。",
+      "zh-TW": "先拉長邊線，再抬高得到平面，最後沿另一方向擠出成為可旋轉的立體。",
+      "en": "Length extends first, height forms a plane, and a third-axis extrusion creates a rotating solid."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「点线面体逐维构造」。",
+      "zh-TW": "用原生 Canvas 實作「點線面體逐維構造」。",
+      "en": "Implement Point, Line, Surface, Solid with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "先拉长边线，再抬高得到平面，最后沿另一方向挤出成为可旋转的立体。",
+        "一个 8 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "先拉長邊線，再抬高得到平面，最後沿另一方向擠出成為可旋轉的立體。",
+        "一個 8 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Length extends first, height forms a plane, and a third-axis extrusion creates a rotating solid.",
+        "A 8-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "dimension-build",
+      "Motion techniques showreel"
+    ],
+    "category": "basics",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "basics"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 36,
+    "id": "WS-bezier-lab",
+    "slug": "bezier-lab",
+    "ref": "web-studies--bezier-lab",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 7,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/tequilafunks-97f6c9",
+      "version": "2bec3e46ec7a232a476a3784f2d04f32f4d0f3c3375d76b09636a555492ea2ea",
+      "post": "https://x.com/tequilafunks/status/2103528644828127728"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--bezier-lab.html",
+    "codeUrl": "/motion-prompt/code/web-studies--bezier-lab.txt",
+    "parameters": {
+      "seconds": 7,
+      "still": 0.59,
+      "pointer": true,
+      "action": "Swap points"
+    },
+    "name": {
+      "zh-CN": "贝塞尔控制点与轨迹",
+      "zh-TW": "貝茲曲線控制點與軌跡",
+      "en": "Bézier Control-point Lab"
+    },
+    "meaning": {
+      "zh-CN": "指针拖移控制点，实时更新三次贝塞尔路径和移动标记；按钮可交换控制点。",
+      "zh-TW": "指標拖移控制點，即時更新三次貝茲曲線路徑和移動標記，按鈕可交換控制點。",
+      "en": "Pointer motion changes a cubic Bézier control point, updating the path and moving marker. Swap the two controls."
+    },
+    "summary": {
+      "zh-CN": "指针拖移控制点，实时更新三次贝塞尔路径和移动标记；按钮可交换控制点。",
+      "zh-TW": "指標拖移控制點，即時更新三次貝茲曲線路徑和移動標記，按鈕可交換控制點。",
+      "en": "Pointer motion changes a cubic Bézier control point, updating the path and moving marker. Swap the two controls."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「贝塞尔控制点与轨迹」。",
+      "zh-TW": "用原生 Canvas 實作「貝茲曲線控制點與軌跡」。",
+      "en": "Implement Bézier Control-point Lab with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "指针拖移控制点，实时更新三次贝塞尔路径和移动标记；按钮可交换控制点。",
+        "一个 7 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "指標拖移控制點，即時更新三次貝茲曲線路徑和移動標記，按鈕可交換控制點。",
+        "一個 7 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Pointer motion changes a cubic Bézier control point, updating the path and moving marker. Swap the two controls.",
+        "A 7-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "bezier-lab",
+      "Claude motion design reel"
+    ],
+    "category": "basics",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "basics"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click",
+        "pointer"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 37,
+    "id": "WS-point-atlas",
+    "slug": "point-atlas",
+    "ref": "web-studies--point-atlas",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 7,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/jesscaroline7-1ff7cb",
+      "version": "b174b9cdbbb02b2710b5ce7c332f37f645bac39b9e9fb09b37e670ad53705d50",
+      "post": "https://x.com/jesscaroline7/status/2104336637752955094"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--point-atlas.html",
+    "codeUrl": "/motion-prompt/code/web-studies--point-atlas.txt",
+    "parameters": {
+      "seconds": 7,
+      "still": 0.71,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "点阵汇入城市群",
+      "zh-TW": "點陣匯入城市群",
+      "en": "Dot Lattice to City Clusters"
+    },
+    "meaning": {
+      "zh-CN": "均匀点阵分批移向五个原创地理中心，可追踪单点如何从格子移入群集。",
+      "zh-TW": "均勻點陣分批移向五個原創地理中心，可追蹤單點如何從格子移入群集。",
+      "en": "An even lattice moves in batches toward five fictional hubs, making each point’s change of position traceable."
+    },
+    "summary": {
+      "zh-CN": "均匀点阵分批移向五个原创地理中心，可追踪单点如何从格子移入群集。",
+      "zh-TW": "均勻點陣分批移向五個原創地理中心，可追蹤單點如何從格子移入群集。",
+      "en": "An even lattice moves in batches toward five fictional hubs, making each point’s change of position traceable."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「点阵汇入城市群」。",
+      "zh-TW": "用原生 Canvas 實作「點陣匯入城市群」。",
+      "en": "Implement Dot Lattice to City Clusters with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "均匀点阵分批移向五个原创地理中心，可追踪单点如何从格子移入群集。",
+        "一个 7 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "均勻點陣分批移向五個原創地理中心，可追蹤單點如何從格子移入群集。",
+        "一個 7 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "An even lattice moves in batches toward five fictional hubs, making each point’s change of position traceable.",
+        "A 7-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "point-atlas",
+      "Ondefica app motion reel"
+    ],
+    "category": "maps",
+    "taxonomy": {
+      "path": [
+        "data",
+        "maps"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 38,
+    "id": "WS-shadow-stage",
+    "slug": "shadow-stage",
+    "ref": "web-studies--shadow-stage",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 9,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/x4b47x-9cc84f",
+      "version": "517548c27acfbe245e366846f5a4c638967d40b8e8501e3884ad111ac68725f0",
+      "post": "https://x.com/x4b47x/status/2103019799614034026"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--shadow-stage.html",
+    "codeUrl": "/motion-prompt/code/web-studies--shadow-stage.txt",
+    "parameters": {
+      "seconds": 9,
+      "still": 0.48,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "剪影舞台与开合帘幕",
+      "zh-TW": "剪影舞台與開合帷幕",
+      "en": "Shadow Stage With Curtains"
+    },
+    "meaning": {
+      "zh-CN": "帘幕开合时保持舞台取景，原创鸟影飞过背光幕布与起伏地平线。",
+      "zh-TW": "帷幕開合時維持舞台取景，原創鳥影飛過背光幕布與起伏地平線。",
+      "en": "The stage framing holds while the curtains open and close. An original bird silhouette crosses the lit backdrop."
+    },
+    "summary": {
+      "zh-CN": "帘幕开合时保持舞台取景，原创鸟影飞过背光幕布与起伏地平线。",
+      "zh-TW": "帷幕開合時維持舞台取景，原創鳥影飛過背光幕布與起伏地平線。",
+      "en": "The stage framing holds while the curtains open and close. An original bird silhouette crosses the lit backdrop."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「剪影舞台与开合帘幕」。",
+      "zh-TW": "用原生 Canvas 實作「剪影舞台與開合帷幕」。",
+      "en": "Implement Shadow Stage With Curtains with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "帘幕开合时保持舞台取景，原创鸟影飞过背光幕布与起伏地平线。",
+        "一个 9 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "帷幕開合時維持舞台取景，原創鳥影飛過背光幕布與起伏地平線。",
+        "一個 9 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "The stage framing holds while the curtains open and close. An original bird silhouette crosses the lit backdrop.",
+        "A 9-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "shadow-stage",
+      "Shadow theatre home story"
+    ],
+    "category": "atmosphere",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "atmosphere"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 39,
+    "id": "WS-frame-loupe",
+    "slug": "frame-loupe",
+    "ref": "web-studies--frame-loupe",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 6,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/tolgayhickiran-e90799",
+      "version": "0243d88a90c24a0238be317aa4701bdcde182ded809d0e8831d4fe7e6cba1b70",
+      "post": "https://x.com/tolgayhickiran/status/2103619422128935120"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--frame-loupe.html",
+    "codeUrl": "/motion-prompt/code/web-studies--frame-loupe.txt",
+    "parameters": {
+      "seconds": 6,
+      "still": 0.37,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "关键帧尺与逐帧放大查看",
+      "zh-TW": "關鍵幀尺與逐幀放大檢視",
+      "en": "Keyframe Loupe"
+    },
+    "meaning": {
+      "zh-CN": "同一路径的十二个采样姿态叠在一起，当前姿态和时间尺以同一帧索引联动。",
+      "zh-TW": "同一路徑的十二個取樣姿態疊在一起，目前姿態和時間尺以同一幀索引連動。",
+      "en": "Twelve sampled poses are overlaid. The active pose and frame ruler highlight the same frame index."
+    },
+    "summary": {
+      "zh-CN": "同一路径的十二个采样姿态叠在一起，当前姿态和时间尺以同一帧索引联动。",
+      "zh-TW": "同一路徑的十二個取樣姿態疊在一起，目前姿態和時間尺以同一幀索引連動。",
+      "en": "Twelve sampled poses are overlaid. The active pose and frame ruler highlight the same frame index."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「关键帧尺与逐帧放大查看」。",
+      "zh-TW": "用原生 Canvas 實作「關鍵幀尺與逐幀放大檢視」。",
+      "en": "Implement Keyframe Loupe with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "同一路径的十二个采样姿态叠在一起，当前姿态和时间尺以同一帧索引联动。",
+        "一个 6 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "同一路徑的十二個取樣姿態疊在一起，目前姿態和時間尺以同一幀索引連動。",
+        "一個 6 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Twelve sampled poses are overlaid. The active pose and frame ruler highlight the same frame index.",
+        "A 6-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "frame-loupe",
+      "Motion design principles reel"
+    ],
+    "category": "playback",
+    "taxonomy": {
+      "path": [
+        "media",
+        "playback"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 40,
+    "id": "WS-glyph-grid",
+    "slug": "glyph-grid",
+    "ref": "web-studies--glyph-grid",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 7,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/kyonax-on-tech-aabc1d",
+      "version": "85734c812f571654b2f006c71b194ba41bac44934f901774ad1bc870a451edaa",
+      "post": "https://x.com/kyonax_on_tech/status/2103482598144049316"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--glyph-grid.html",
+    "codeUrl": "/motion-prompt/code/web-studies--glyph-grid.txt",
+    "parameters": {
+      "seconds": 7,
+      "still": 0.76,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "散列字符归位成标记",
+      "zh-TW": "散列字元歸位成標記",
+      "en": "Character Lattice to Mark"
+    },
+    "meaning": {
+      "zh-CN": "单宽字符从偏移位置回到网格，字符密度逐层加深，拼成原创符号。",
+      "zh-TW": "等寬字元從偏移位置回到網格，字元密度逐層加深，拼成原創符號。",
+      "en": "Monospace characters move into a lattice and increase in density, resolving into an original symbol."
+    },
+    "summary": {
+      "zh-CN": "单宽字符从偏移位置回到网格，字符密度逐层加深，拼成原创符号。",
+      "zh-TW": "等寬字元從偏移位置回到網格，字元密度逐層加深，拼成原創符號。",
+      "en": "Monospace characters move into a lattice and increase in density, resolving into an original symbol."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「散列字符归位成标记」。",
+      "zh-TW": "用原生 Canvas 實作「散列字元歸位成標記」。",
+      "en": "Implement Character Lattice to Mark with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "单宽字符从偏移位置回到网格，字符密度逐层加深，拼成原创符号。",
+        "一个 7 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "等寬字元從偏移位置回到網格，字元密度逐層加深，拼成原創符號。",
+        "一個 7 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Monospace characters move into a lattice and increase in density, resolving into an original symbol.",
+        "A 7-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "glyph-grid",
+      "org2html product showreel"
+    ],
+    "category": "icons",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "icons"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 41,
+    "id": "WS-beat-block-type",
+    "slug": "beat-block-type",
+    "ref": "web-studies--beat-block-type",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 6,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/twoclipping-6dd14e",
+      "version": "45d134863a285f3af727ff1b3337375f7b2e964daaac2c8e046a67dda191989a",
+      "post": "https://x.com/twoclipping/status/2102554209166000267"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--beat-block-type.html",
+    "codeUrl": "/motion-prompt/code/web-studies--beat-block-type.txt",
+    "parameters": {
+      "seconds": 6,
+      "still": 0.34,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "节拍冲击式大字",
+      "zh-TW": "節拍衝擊式大字",
+      "en": "Beat-block Typography"
+    },
+    "meaning": {
+      "zh-CN": "八个固定节拍推动大字逐词入场。字块随重拍落下、轻微倾斜并在拍尾归位。",
+      "zh-TW": "八個固定節拍推動大字逐詞入場。字塊隨重拍落下、輕微傾斜並在拍尾歸位。",
+      "en": "Eight marked beats bring in one oversized word at a time with an impact tilt and settle."
+    },
+    "summary": {
+      "zh-CN": "八个固定节拍推动大字逐词入场。字块随重拍落下、轻微倾斜并在拍尾归位。",
+      "zh-TW": "八個固定節拍推動大字逐詞入場。字塊隨重拍落下、輕微傾斜並在拍尾歸位。",
+      "en": "Eight marked beats bring in one oversized word at a time with an impact tilt and settle."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「节拍冲击式大字」。",
+      "zh-TW": "用原生 Canvas 實作「節拍衝擊式大字」。",
+      "en": "Implement Beat-block Typography with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "八个固定节拍推动大字逐词入场。字块随重拍落下、轻微倾斜并在拍尾归位。",
+        "一个 6 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "八個固定節拍推動大字逐詞入場。字塊隨重拍落下、輕微傾斜並在拍尾歸位。",
+        "一個 6 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Eight marked beats bring in one oversized word at a time with an impact tilt and settle.",
+        "A 6-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "beat-block-type",
+      "UGC ad generator promo"
+    ],
+    "category": "headlines",
+    "taxonomy": {
+      "path": [
+        "text",
+        "headlines"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 42,
+    "id": "WS-isometric-steps",
+    "slug": "isometric-steps",
+    "ref": "web-studies--isometric-steps",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 7,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/shneural-2abdfa",
+      "version": "22cbca64cb1d3b4f545cf0992fd72e0d1690322e6f24c0789ac948234c0bab12",
+      "post": "https://x.com/shneural/status/2103151003272962130"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--isometric-steps.html",
+    "codeUrl": "/motion-prompt/code/web-studies--isometric-steps.txt",
+    "parameters": {
+      "seconds": 7,
+      "still": 0.66,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "等距立体阶梯生长",
+      "zh-TW": "等距立體階梯生長",
+      "en": "Rising Isometric Steps"
+    },
+    "meaning": {
+      "zh-CN": "一组等距投影方块逐个立起，小球根据各级顶面高度跨越阶梯。",
+      "zh-TW": "一組等距投影方塊逐個立起，小球根據各級頂面高度跨越階梯。",
+      "en": "Isometric blocks rise in succession. A marker crosses the changing tops of successive steps."
+    },
+    "summary": {
+      "zh-CN": "一组等距投影方块逐个立起，小球根据各级顶面高度跨越阶梯。",
+      "zh-TW": "一組等距投影方塊逐個立起，小球根據各級頂面高度跨越階梯。",
+      "en": "Isometric blocks rise in succession. A marker crosses the changing tops of successive steps."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「等距立体阶梯生长」。",
+      "zh-TW": "用原生 Canvas 實作「等距立體階梯生長」。",
+      "en": "Implement Rising Isometric Steps with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "一组等距投影方块逐个立起，小球根据各级顶面高度跨越阶梯。",
+        "一个 7 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "一組等距投影方塊逐個立起，小球根據各級頂面高度跨越階梯。",
+        "一個 7 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Isometric blocks rise in succession. A marker crosses the changing tops of successive steps.",
+        "A 7-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "isometric-steps",
+      "Bold kinetic type showreel"
+    ],
+    "category": "shapes",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "shapes"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 43,
+    "id": "WS-junction-paths",
+    "slug": "junction-paths",
+    "ref": "web-studies--junction-paths",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 7,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/sayan-shanky-f850d8",
+      "version": "507cd3d9162fd88e82096664c9be253b19aafbcd8103861e0c43a6d7369385b0",
+      "post": "https://x.com/Sayan_shanky/status/2103736579449868515"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--junction-paths.html",
+    "codeUrl": "/motion-prompt/code/web-studies--junction-paths.txt",
+    "parameters": {
+      "seconds": 7,
+      "still": 0.59,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "主干分流路径",
+      "zh-TW": "主幹分流路徑",
+      "en": "Trunk-to-branch Flow"
+    },
+    "meaning": {
+      "zh-CN": "移动点沿共用主干进入分叉，在不同路径上保持方向并分别抵达三个终点。",
+      "zh-TW": "移動點沿共用主幹進入分叉，在不同路徑上保持方向並分別抵達三個終點。",
+      "en": "Moving packets share a trunk before taking separate branches to three endpoints."
+    },
+    "summary": {
+      "zh-CN": "移动点沿共用主干进入分叉，在不同路径上保持方向并分别抵达三个终点。",
+      "zh-TW": "移動點沿共用主幹進入分叉，在不同路徑上保持方向並分別抵達三個終點。",
+      "en": "Moving packets share a trunk before taking separate branches to three endpoints."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「主干分流路径」。",
+      "zh-TW": "用原生 Canvas 實作「主幹分流路徑」。",
+      "en": "Implement Trunk-to-branch Flow with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "移动点沿共用主干进入分叉，在不同路径上保持方向并分别抵达三个终点。",
+        "一个 7 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "移動點沿共用主幹進入分叉，在不同路徑上保持方向並分別抵達三個終點。",
+        "一個 7 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Moving packets share a trunk before taking separate branches to three endpoints.",
+        "A 7-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "junction-paths",
+      "AI data centre 3D tour"
+    ],
+    "category": "charts",
+    "taxonomy": {
+      "path": [
+        "data",
+        "charts"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 44,
+    "id": "WS-iris-halftone",
+    "slug": "iris-halftone",
+    "ref": "web-studies--iris-halftone",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 8,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/monokern-ade5b6",
+      "version": "53dc146e0f30c07be7f49d4c579ec65aee191a1c49a50ecc672b89333f1ef1c8",
+      "post": "https://x.com/monokern/status/2103563538828832979"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--iris-halftone.html",
+    "codeUrl": "/motion-prompt/code/web-studies--iris-halftone.txt",
+    "parameters": {
+      "seconds": 8,
+      "still": 0.59,
+      "pointer": true
+    },
+    "name": {
+      "zh-CN": "随指针偏移的网点虹膜",
+      "zh-TW": "隨指標偏移的網點虹膜",
+      "en": "Pointer-following Halftone Iris"
+    },
+    "meaning": {
+      "zh-CN": "眼形裁切内的网点按虹膜距离改变大小。移动指针可调整瞳孔位置。",
+      "zh-TW": "眼形裁切內的網點按虹膜距離改變大小。移動指標可調整瞳孔位置。",
+      "en": "Dots inside an eye-shaped mask change size by distance to the iris. Move the pointer to shift the pupil."
+    },
+    "summary": {
+      "zh-CN": "眼形裁切内的网点按虹膜距离改变大小。移动指针可调整瞳孔位置。",
+      "zh-TW": "眼形裁切內的網點按虹膜距離改變大小。移動指標可調整瞳孔位置。",
+      "en": "Dots inside an eye-shaped mask change size by distance to the iris. Move the pointer to shift the pupil."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「随指针偏移的网点虹膜」。",
+      "zh-TW": "用原生 Canvas 實作「隨指標偏移的網點虹膜」。",
+      "en": "Implement Pointer-following Halftone Iris with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "眼形裁切内的网点按虹膜距离改变大小。移动指针可调整瞳孔位置。",
+        "一个 8 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "眼形裁切內的網點按虹膜距離改變大小。移動指標可調整瞳孔位置。",
+        "一個 8 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Dots inside an eye-shaped mask change size by distance to the iris. Move the pointer to shift the pupil.",
+        "A 8-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "iris-halftone",
+      "Psychedelic hypnotic eye showreel"
+    ],
+    "category": "shapes",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "shapes"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click",
+        "pointer"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 45,
+    "id": "WS-streak-tunnel",
+    "slug": "streak-tunnel",
+    "ref": "web-studies--streak-tunnel",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 7,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/maxalexweber-67688b",
+      "version": "4ded4f44203de880ec1f8fc565c9306827b498efddd7918f983e1f6140adc5f2",
+      "post": "https://x.com/maxalexweber/status/2103118009535459784"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--streak-tunnel.html",
+    "codeUrl": "/motion-prompt/code/web-studies--streak-tunnel.txt",
+    "parameters": {
+      "seconds": 7,
+      "still": 0.59,
+      "pointer": true,
+      "action": "Change speed"
+    },
+    "name": {
+      "zh-CN": "中心辐射的速度星线",
+      "zh-TW": "中央輻射的速度星線",
+      "en": "Radial Speed Streak Tunnel"
+    },
+    "meaning": {
+      "zh-CN": "线段从消失点向外加速并拉长。可移动消失点或切换速度档。",
+      "zh-TW": "線段從消失點向外加速並拉長。可移動消失點或切換速度檔。",
+      "en": "Streaks accelerate and stretch from a vanishing point. Move the origin or switch speeds."
+    },
+    "summary": {
+      "zh-CN": "线段从消失点向外加速并拉长。可移动消失点或切换速度档。",
+      "zh-TW": "線段從消失點向外加速並拉長。可移動消失點或切換速度檔。",
+      "en": "Streaks accelerate and stretch from a vanishing point. Move the origin or switch speeds."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「中心辐射的速度星线」。",
+      "zh-TW": "用原生 Canvas 實作「中央輻射的速度星線」。",
+      "en": "Implement Radial Speed Streak Tunnel with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "线段从消失点向外加速并拉长。可移动消失点或切换速度档。",
+        "一个 7 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "線段從消失點向外加速並拉長。可移動消失點或切換速度檔。",
+        "一個 7 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Streaks accelerate and stretch from a vanishing point. Move the origin or switch speeds.",
+        "A 7-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "streak-tunnel",
+      "ODATANO Cardano hype edit"
+    ],
+    "category": "atmosphere",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "atmosphere"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click",
+        "pointer"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 46,
+    "id": "WS-reconcile-notes",
+    "slug": "reconcile-notes",
+    "ref": "web-studies--reconcile-notes",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 6,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/visheshbaghell-3aba37",
+      "version": "871986f05a184d4656f199b19c2fe166004cdc62f90e2c8fa925ce29abbf29c5",
+      "post": "https://x.com/VisheshBaghell/status/2103772327146119508"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--reconcile-notes.html",
+    "codeUrl": "/motion-prompt/code/web-studies--reconcile-notes.txt",
+    "parameters": {
+      "seconds": 6,
+      "still": 0.67,
+      "pointer": false,
+      "action": "Switch row"
+    },
+    "name": {
+      "zh-CN": "双栏单据差异连线",
+      "zh-TW": "雙欄單據差異連線",
+      "en": "Linked Invoice Difference"
+    },
+    "meaning": {
+      "zh-CN": "两栏同步排列同一组条目，连线和颜色提示当前缺失项，可切换比较对象。",
+      "zh-TW": "兩欄同步排列同一組條目，連線和顏色提示目前缺失項，可切換比較對象。",
+      "en": "Two aligned lists make a missing row visible with a drawn connector. Switch which row to compare."
+    },
+    "summary": {
+      "zh-CN": "两栏同步排列同一组条目，连线和颜色提示当前缺失项，可切换比较对象。",
+      "zh-TW": "兩欄同步排列同一組條目，連線和顏色提示目前缺失項，可切換比較對象。",
+      "en": "Two aligned lists make a missing row visible with a drawn connector. Switch which row to compare."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「双栏单据差异连线」。",
+      "zh-TW": "用原生 Canvas 實作「雙欄單據差異連線」。",
+      "en": "Implement Linked Invoice Difference with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "两栏同步排列同一组条目，连线和颜色提示当前缺失项，可切换比较对象。",
+        "一个 6 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "兩欄同步排列同一組條目，連線和顏色提示目前缺失項，可切換比較對象。",
+        "一個 6 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Two aligned lists make a missing row visible with a drawn connector. Switch which row to compare.",
+        "A 6-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "reconcile-notes",
+      "Tally product demo"
+    ],
+    "category": "tables",
+    "taxonomy": {
+      "path": [
+        "data",
+        "tables"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 47,
+    "id": "WS-zoom-tile",
+    "slug": "zoom-tile",
+    "ref": "web-studies--zoom-tile",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 7,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/antonio-kodheli-490109",
+      "version": "6cf971ac8034fefb820a31d61b4e8031241c0474838f90b7cf344d3892c29bd2",
+      "post": "https://x.com/antonio_kodheli/status/2107518066615582893"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--zoom-tile.html",
+    "codeUrl": "/motion-prompt/code/web-studies--zoom-tile.txt",
+    "parameters": {
+      "seconds": 7,
+      "still": 0.58,
+      "pointer": false,
+      "action": "Next tile"
+    },
+    "name": {
+      "zh-CN": "图库总览与单格推近",
+      "zh-TW": "圖庫總覽與單格推近",
+      "en": "Gallery Grid to Focus Tile"
+    },
+    "meaning": {
+      "zh-CN": "整张网格随取景平移并放大到选中单格。可切换焦点以重用同一视窗路径。",
+      "zh-TW": "整張網格隨取景平移並放大到選取方格，可切換焦點以重用同一視窗路徑。",
+      "en": "Pan and scale the entire grid toward one selected tile. Pick another tile to reuse the same camera path."
+    },
+    "summary": {
+      "zh-CN": "整张网格随取景平移并放大到选中单格。可切换焦点以重用同一视窗路径。",
+      "zh-TW": "整張網格隨取景平移並放大到選取方格，可切換焦點以重用同一視窗路徑。",
+      "en": "Pan and scale the entire grid toward one selected tile. Pick another tile to reuse the same camera path."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「图库总览与单格推近」。",
+      "zh-TW": "用原生 Canvas 實作「圖庫總覽與單格推近」。",
+      "en": "Implement Gallery Grid to Focus Tile with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "整张网格随取景平移并放大到选中单格。可切换焦点以重用同一视窗路径。",
+        "一个 7 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "整張網格隨取景平移並放大到選取方格，可切換焦點以重用同一視窗路徑。",
+        "一個 7 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Pan and scale the entire grid toward one selected tile. Pick another tile to reuse the same camera path.",
+        "A 7-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "zoom-tile",
+      "Prompt Motion site promo"
+    ],
+    "category": "transitions",
+    "taxonomy": {
+      "path": [
+        "media",
+        "transitions"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 48,
+    "id": "WS-hinged-screen",
+    "slug": "hinged-screen",
+    "ref": "web-studies--hinged-screen",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 7,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/cansincengiz-me-cf68dd",
+      "version": "c5708907547bb160350e77072b408a66f53d8043ffe82b3052883f4d2ce425ae",
+      "post": "https://x.com/cansincengiz_me/status/2103532681774424245"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--hinged-screen.html",
+    "codeUrl": "/motion-prompt/code/web-studies--hinged-screen.txt",
+    "parameters": {
+      "seconds": 7,
+      "still": 0.56,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "屏幕折叠与休眠反馈",
+      "zh-TW": "螢幕摺疊與休眠回饋",
+      "en": "Hinged Screen Sleep"
+    },
+    "meaning": {
+      "zh-CN": "面板绕底部铰链逐步缩短透视高度，界面内容随角度压缩并在合盖时显示休眠。",
+      "zh-TW": "面板繞底部鉸鏈逐步縮短透視高度，介面內容隨角度壓縮並在闔蓋時顯示休眠。",
+      "en": "A screen folds around its lower hinge, compressing its content before a sleep state appears."
+    },
+    "summary": {
+      "zh-CN": "面板绕底部铰链逐步缩短透视高度，界面内容随角度压缩并在合盖时显示休眠。",
+      "zh-TW": "面板繞底部鉸鏈逐步縮短透視高度，介面內容隨角度壓縮並在闔蓋時顯示休眠。",
+      "en": "A screen folds around its lower hinge, compressing its content before a sleep state appears."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「屏幕折叠与休眠反馈」。",
+      "zh-TW": "用原生 Canvas 實作「螢幕摺疊與休眠回饋」。",
+      "en": "Implement Hinged Screen Sleep with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "面板绕底部铰链逐步缩短透视高度，界面内容随角度压缩并在合盖时显示休眠。",
+        "一个 7 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "面板繞底部鉸鏈逐步縮短透視高度，介面內容隨角度壓縮並在闔蓋時顯示休眠。",
+        "一個 7 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "A screen folds around its lower hinge, compressing its content before a sleep state appears.",
+        "A 7-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "hinged-screen",
+      "Lidlezz app promo"
+    ],
+    "category": "products",
+    "taxonomy": {
+      "path": [
+        "media",
+        "products"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 49,
+    "id": "WS-switch-travel",
+    "slug": "switch-travel",
+    "ref": "web-studies--switch-travel",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 10,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/rossaxbt-94583b",
+      "version": "04ab31fbc31a24ce2658b83e623e5f8da36828ffccef61a5ffd6ba0e55235ca5",
+      "post": "https://x.com/rossaxbt/status/2108933141406638456"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--switch-travel.html",
+    "codeUrl": "/motion-prompt/code/web-studies--switch-travel.txt",
+    "parameters": {
+      "seconds": 10,
+      "still": 0.48,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "小球在多控件间接力",
+      "zh-TW": "小球在多控件間接力",
+      "en": "Ball Relay Across Controls"
+    },
+    "meaning": {
+      "zh-CN": "一颗小球依次连接开关、滑杆、通知和键区，再沿连续路径回到起点。",
+      "zh-TW": "一顆小球依次連接開關、滑桿、通知和鍵區，再沿連續路徑回到起點。",
+      "en": "One ball links a switch, slider, notification and keyboard before returning along the same connected scene."
+    },
+    "summary": {
+      "zh-CN": "一颗小球依次连接开关、滑杆、通知和键区，再沿连续路径回到起点。",
+      "zh-TW": "一顆小球依次連接開關、滑桿、通知和鍵區，再沿連續路徑回到起點。",
+      "en": "One ball links a switch, slider, notification and keyboard before returning along the same connected scene."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「小球在多控件间接力」。",
+      "zh-TW": "用原生 Canvas 實作「小球在多控件間接力」。",
+      "en": "Implement Ball Relay Across Controls with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "一颗小球依次连接开关、滑杆、通知和键区，再沿连续路径回到起点。",
+        "一个 10 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "一顆小球依次連接開關、滑桿、通知和鍵區，再沿連續路徑回到起點。",
+        "一個 10 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "One ball links a switch, slider, notification and keyboard before returning along the same connected scene.",
+        "A 10-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "switch-travel",
+      "White ball UI motion loop"
+    ],
+    "category": "switching",
+    "taxonomy": {
+      "path": [
+        "navigation",
+        "switching"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 50,
+    "id": "WS-cloud-relay",
+    "slug": "cloud-relay",
+    "ref": "web-studies--cloud-relay",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 7,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/ryan-morr-ccc796",
+      "version": "304f804a7f7fcca467277451018b55566efb22faec833f04d122b90b9763f3e9",
+      "post": "https://x.com/ryan_morr/status/2104249941136666741"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--cloud-relay.html",
+    "codeUrl": "/motion-prompt/code/web-studies--cloud-relay.txt",
+    "parameters": {
+      "seconds": 7,
+      "still": 0.58,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "草稿跨设备交接",
+      "zh-TW": "草稿跨裝置交接",
+      "en": "Cross-device Draft Relay"
+    },
+    "meaning": {
+      "zh-CN": "同一草稿块从桌面经中继节点移动到手机，进度与草稿位置独立可拖动。",
+      "zh-TW": "同一草稿塊從桌面經中繼節點移動到手機，可拖曳時間軸查看進度與草稿位置。",
+      "en": "One draft travels from desktop through a relay to a handset; scrub to see position and progress together."
+    },
+    "summary": {
+      "zh-CN": "同一草稿块从桌面经中继节点移动到手机，进度与草稿位置独立可拖动。",
+      "zh-TW": "同一草稿塊從桌面經中繼節點移動到手機，可拖曳時間軸查看進度與草稿位置。",
+      "en": "One draft travels from desktop through a relay to a handset; scrub to see position and progress together."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「草稿跨设备交接」。",
+      "zh-TW": "用原生 Canvas 實作「草稿跨裝置交接」。",
+      "en": "Implement Cross-device Draft Relay with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "同一草稿块从桌面经中继节点移动到手机，进度与草稿位置独立可拖动。",
+        "一个 7 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "同一草稿塊從桌面經中繼節點移動到手機，可拖曳時間軸查看進度與草稿位置。",
+        "一個 7 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "One draft travels from desktop through a relay to a handset; scrub to see position and progress together.",
+        "A 7-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "cloud-relay",
+      "Hoplite cloud handoff launch"
+    ],
+    "category": "charts",
+    "taxonomy": {
+      "path": [
+        "data",
+        "charts"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 51,
+    "id": "WS-orbit-phrases",
+    "slug": "orbit-phrases",
+    "ref": "web-studies--orbit-phrases",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 9,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/gizakdag-cf4ae6",
+      "version": "706af94e9c6049bc796f52567e54be891867ba228cc6148b7a9682f227fc48a8",
+      "post": "https://x.com/gizakdag/status/2103566030916239768"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--orbit-phrases.html",
+    "codeUrl": "/motion-prompt/code/web-studies--orbit-phrases.txt",
+    "parameters": {
+      "seconds": 9,
+      "still": 0.59,
+      "pointer": true
+    },
+    "name": {
+      "zh-CN": "短句沿立体轨道轮转",
+      "zh-TW": "短句沿立體軌道輪轉",
+      "en": "Orbiting Phrase Capsules"
+    },
+    "meaning": {
+      "zh-CN": "短句按深度排序绕中心转动，前后层使用不同对比度；指针可偏移轨道。",
+      "zh-TW": "短句按深度排序繞中央轉動，前後層使用不同對比度，指標可偏移軌道。",
+      "en": "Phrases orbit in depth order with contrasting near and far passes. Move the pointer to nudge the orbit."
+    },
+    "summary": {
+      "zh-CN": "短句按深度排序绕中心转动，前后层使用不同对比度；指针可偏移轨道。",
+      "zh-TW": "短句按深度排序繞中央轉動，前後層使用不同對比度，指標可偏移軌道。",
+      "en": "Phrases orbit in depth order with contrasting near and far passes. Move the pointer to nudge the orbit."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「短句沿立体轨道轮转」。",
+      "zh-TW": "用原生 Canvas 實作「短句沿立體軌道輪轉」。",
+      "en": "Implement Orbiting Phrase Capsules with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "短句按深度排序绕中心转动，前后层使用不同对比度；指针可偏移轨道。",
+        "一个 9 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "短句按深度排序繞中央轉動，前後層使用不同對比度，指標可偏移軌道。",
+        "一個 9 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Phrases orbit in depth order with contrasting near and far passes. Move the pointer to nudge the orbit.",
+        "A 9-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "orbit-phrases",
+      "Overthinking motion study"
+    ],
+    "category": "headlines",
+    "taxonomy": {
+      "path": [
+        "text",
+        "headlines"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click",
+        "pointer"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 52,
+    "id": "WS-file-zones",
+    "slug": "file-zones",
+    "ref": "web-studies--file-zones",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 8,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/yunn260414-60d996",
+      "version": "e834b23aa6eb654f56162138ee3debe28a78fe6fc825ffde2b0ee765b3f0af07",
+      "post": "https://x.com/Yunn260414/status/2104044910769016888"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--file-zones.html",
+    "codeUrl": "/motion-prompt/code/web-studies--file-zones.txt",
+    "parameters": {
+      "seconds": 8,
+      "still": 0.59,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "文件跨三种版本状态",
+      "zh-TW": "檔案跨三種版本狀態",
+      "en": "File Across Three Git States"
+    },
+    "meaning": {
+      "zh-CN": "文件签沿三栏移动，高亮依次标明工作区、暂存区和已记录版本。",
+      "zh-TW": "檔案籤沿三欄移動，高亮依次標明工作區、暫存區和已記錄版本。",
+      "en": "A file moves through labeled working, staged and recorded zones, with the active column highlighted."
+    },
+    "summary": {
+      "zh-CN": "文件签沿三栏移动，高亮依次标明工作区、暂存区和已记录版本。",
+      "zh-TW": "檔案籤沿三欄移動，高亮依次標明工作區、暫存區和已記錄版本。",
+      "en": "A file moves through labeled working, staged and recorded zones, with the active column highlighted."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「文件跨三种版本状态」。",
+      "zh-TW": "用原生 Canvas 實作「檔案跨三種版本狀態」。",
+      "en": "Implement File Across Three Git States with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "文件签沿三栏移动，高亮依次标明工作区、暂存区和已记录版本。",
+        "一个 8 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "檔案籤沿三欄移動，高亮依次標明工作區、暫存區和已記錄版本。",
+        "一個 8 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "A file moves through labeled working, staged and recorded zones, with the active column highlighted.",
+        "A 8-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "file-zones",
+      "What is Git explainer"
+    ],
+    "category": "charts",
+    "taxonomy": {
+      "path": [
+        "data",
+        "charts"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 53,
+    "id": "WS-foldable-sail",
+    "slug": "foldable-sail",
+    "ref": "web-studies--foldable-sail",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 8,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/buildfastwithai-ed9447",
+      "version": "5a35c44d0a85fc18c658b47073cc298eca9d3c9b83e39fdb8da5590b052c04ce",
+      "post": "https://x.com/BuildFastWithAI/status/2103152898708582551"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--foldable-sail.html",
+    "codeUrl": "/motion-prompt/code/web-studies--foldable-sail.txt",
+    "parameters": {
+      "seconds": 8,
+      "still": 0.59,
+      "pointer": false,
+      "action": "Fold / unfold"
+    },
+    "name": {
+      "zh-CN": "测绘机双侧铰链折叠",
+      "zh-TW": "測繪機雙側鉸鏈摺疊",
+      "en": "Twin-hinge Survey Craft"
+    },
+    "meaning": {
+      "zh-CN": "原创测绘机的两侧结构按铰链角度折叠，主体保持固定，可切换折叠状态。",
+      "zh-TW": "原創測繪機的兩側結構按鉸鏈角度摺疊，主體保持固定，可切換摺疊狀態。",
+      "en": "Panels on a fictional survey craft fold around two hinges while its spine stays fixed. Toggle the folded state."
+    },
+    "summary": {
+      "zh-CN": "原创测绘机的两侧结构按铰链角度折叠，主体保持固定，可切换折叠状态。",
+      "zh-TW": "原創測繪機的兩側結構按鉸鏈角度摺疊，主體保持固定，可切換摺疊狀態。",
+      "en": "Panels on a fictional survey craft fold around two hinges while its spine stays fixed. Toggle the folded state."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「测绘机双侧铰链折叠」。",
+      "zh-TW": "用原生 Canvas 實作「測繪機雙側鉸鏈摺疊」。",
+      "en": "Implement Twin-hinge Survey Craft with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "原创测绘机的两侧结构按铰链角度折叠，主体保持固定，可切换折叠状态。",
+        "一个 8 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "原創測繪機的兩側結構按鉸鏈角度摺疊，主體保持固定，可切換摺疊狀態。",
+        "一個 8 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Panels on a fictional survey craft fold around two hinges while its spine stays fixed. Toggle the folded state.",
+        "A 8-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "foldable-sail",
+      "Three.js Skyraider aircraft model"
+    ],
+    "category": "products",
+    "taxonomy": {
+      "path": [
+        "media",
+        "products"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 54,
+    "id": "WS-expression-token",
+    "slug": "expression-token",
+    "ref": "web-studies--expression-token",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 8,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/anthonyriera-9b1b2a",
+      "version": "783e9f4f25e436b6657f1878275ba1a2c0086af1276006f68325aafd69f1eee9",
+      "post": "https://x.com/anthonyriera/status/2103784508860305566"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--expression-token.html",
+    "codeUrl": "/motion-prompt/code/web-studies--expression-token.txt",
+    "parameters": {
+      "seconds": 8,
+      "still": 0.59,
+      "pointer": false,
+      "action": "Next mood"
+    },
+    "name": {
+      "zh-CN": "表情符号角色状态",
+      "zh-TW": "表情符號角色狀態",
+      "en": "Mascot Expression States"
+    },
+    "meaning": {
+      "zh-CN": "原创软角角色轻跳并切换眼睛与嘴部图形，可逐次查看听取、思考、就绪和休息。",
+      "zh-TW": "原創圓角角色輕跳並切換眼睛與嘴部圖形，可逐次查看聆聽、思考、就緒和休息。",
+      "en": "An original rounded mascot hops and changes its eyes and mouth through listening, thinking, ready and resting states."
+    },
+    "summary": {
+      "zh-CN": "原创软角角色轻跳并切换眼睛与嘴部图形，可逐次查看听取、思考、就绪和休息。",
+      "zh-TW": "原創圓角角色輕跳並切換眼睛與嘴部圖形，可逐次查看聆聽、思考、就緒和休息。",
+      "en": "An original rounded mascot hops and changes its eyes and mouth through listening, thinking, ready and resting states."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「表情符号角色状态」。",
+      "zh-TW": "用原生 Canvas 實作「表情符號角色狀態」。",
+      "en": "Implement Mascot Expression States with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "原创软角角色轻跳并切换眼睛与嘴部图形，可逐次查看听取、思考、就绪和休息。",
+        "一个 8 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "原創圓角角色輕跳並切換眼睛與嘴部圖形，可逐次查看聆聽、思考、就緒和休息。",
+        "一個 8 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "An original rounded mascot hops and changes its eyes and mouth through listening, thinking, ready and resting states.",
+        "A 8-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "expression-token",
+      "Reddit marketing tool launch video"
+    ],
+    "category": "icons",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "icons"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 55,
+    "id": "WS-concert-canon",
+    "slug": "concert-canon",
+    "ref": "web-studies--concert-canon",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 7,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/topi-003-b0e12c",
+      "version": "b13a27f28070f59eb290937d92704ea5887eba081f205ca784cd1d28b2d07d17",
+      "post": "https://x.com/_topi_003/status/2104088986969055288"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--concert-canon.html",
+    "codeUrl": "/motion-prompt/code/web-studies--concert-canon.txt",
+    "parameters": {
+      "seconds": 7,
+      "still": 0.46,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "五轨姿态错拍",
+      "zh-TW": "五軌姿態錯拍",
+      "en": "Five-track Gesture Canon"
+    },
+    "meaning": {
+      "zh-CN": "五个原创几何人形沿同一动作曲线运动，各轨使用固定相位差形成错拍。",
+      "zh-TW": "五個原創幾何人形沿同一動作曲線運動，各軌使用固定相位差形成錯拍。",
+      "en": "Five original geometric figures share a gesture curve with staggered phase offsets."
+    },
+    "summary": {
+      "zh-CN": "五个原创几何人形沿同一动作曲线运动，各轨使用固定相位差形成错拍。",
+      "zh-TW": "五個原創幾何人形沿同一動作曲線運動，各軌使用固定相位差形成錯拍。",
+      "en": "Five original geometric figures share a gesture curve with staggered phase offsets."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「五轨姿态错拍」。",
+      "zh-TW": "用原生 Canvas 實作「五軌姿態錯拍」。",
+      "en": "Implement Five-track Gesture Canon with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "五个原创几何人形沿同一动作曲线运动，各轨使用固定相位差形成错拍。",
+        "一个 7 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "五個原創幾何人形沿同一動作曲線運動，各軌使用固定相位差形成錯拍。",
+        "一個 7 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "Five original geometric figures share a gesture curve with staggered phase offsets.",
+        "A 7-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "concert-canon",
+      "Anime maid dance showreel"
+    ],
+    "category": "basics",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "basics"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
+  },
+  {
+    "pack": "web-studies",
+    "no": 56,
+    "id": "WS-pulse-to-line",
+    "slug": "pulse-to-line",
+    "ref": "web-studies--pulse-to-line",
+    "renderer": "dom",
+    "runtime": "HTML / Canvas 2D",
+    "width": 960,
+    "height": 540,
+    "cycle": 7,
+    "originalStudy": {
+      "reference": "https://prompt-motion.com/loicrambo-ad6830",
+      "version": "c543bb7911be458f664c0e86b0bec0047c6c09db8ee997730d312b5c1b28b642",
+      "post": "https://x.com/loicRambo/status/2103428454355980558"
+    },
+    "previewUrl": "/motion-prompt/components/previews/web-studies--pulse-to-line.html",
+    "codeUrl": "/motion-prompt/code/web-studies--pulse-to-line.txt",
+    "parameters": {
+      "seconds": 7,
+      "still": 0.57,
+      "pointer": false
+    },
+    "name": {
+      "zh-CN": "脉冲曲线画出并回平",
+      "zh-TW": "脈衝曲線畫出並回平",
+      "en": "Pulse Trace to Baseline"
+    },
+    "meaning": {
+      "zh-CN": "亮点逐段画出脉冲，随时间降低峰谷幅度，整条轨迹回到水平基线。",
+      "zh-TW": "亮點逐段畫出脈衝，隨時間降低峰谷幅度，整條軌跡回到水平基線。",
+      "en": "A bright tip draws a pulse while its amplitude gradually returns to baseline."
+    },
+    "summary": {
+      "zh-CN": "亮点逐段画出脉冲，随时间降低峰谷幅度，整条轨迹回到水平基线。",
+      "zh-TW": "亮點逐段畫出脈衝，隨時間降低峰谷幅度，整條軌跡回到水平基線。",
+      "en": "A bright tip draws a pulse while its amplitude gradually returns to baseline."
+    },
+    "use": {
+      "zh-CN": "用于产品演示、网页说明或交互式案例。",
+      "zh-TW": "用於產品示範、網頁說明或互動案例。",
+      "en": "Use in product demos, web explainers or interactive examples."
+    },
+    "ask": {
+      "zh-CN": "用原生 Canvas 实现「脉冲曲线画出并回平」。",
+      "zh-TW": "用原生 Canvas 實作「脈衝曲線畫出並回平」。",
+      "en": "Implement Pulse Trace to Baseline with the native Canvas API."
+    },
+    "spec": {
+      "zh-CN": [
+        "亮点逐段画出脉冲，随时间降低峰谷幅度，整条轨迹回到水平基线。",
+        "一个 7 秒的可拖动循环，画面从单一时间值计算。",
+        "用于产品演示、网页说明或交互式案例。"
+      ],
+      "zh-TW": [
+        "亮點逐段畫出脈衝，隨時間降低峰谷幅度，整條軌跡回到水平基線。",
+        "一個 7 秒的可拖曳循環，畫面從單一時間值計算。",
+        "用於產品示範、網頁說明或互動案例。"
+      ],
+      "en": [
+        "A bright tip draws a pulse while its amplitude gradually returns to baseline.",
+        "A 7-second scrub-capable loop draws from one time value.",
+        "Use in product demos, web explainers or interactive examples."
+      ]
+    },
+    "tags": [
+      "WayToAI",
+      "Canvas 2D",
+      "pulse-to-line",
+      "Cycle of life animation"
+    ],
+    "category": "shapes",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "shapes"
+      ],
+      "techniques": [],
+      "triggers": [
+        "auto",
+        "drag",
+        "click"
+      ]
+    },
+    "license": "MIT © 2026 WayToAI",
+    "licenseUrl": "/motion-prompt/components/licenses/web-studies.txt"
   }
 ]
