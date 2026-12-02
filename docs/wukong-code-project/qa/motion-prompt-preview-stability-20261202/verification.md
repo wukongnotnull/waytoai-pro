@@ -24,7 +24,7 @@
 
 - PR CI run `46875977073` 在 `Scoped tests & production build` 的全量测试阶段失败：Vitest worker 达到约 2 GB Node 堆限制；`daily-20261104.test.js` 中 country-picker 中途减少动态用例超过默认 5 秒；Kokonut Split Flap 的导入清单仍记录修改前的 SHA-256。
 - 已将 Split Flap 实际 SHA-256 与减少动态适配说明写回来源清单，重新构建并通过 6 项来源与参考代码检查；相关 country-picker 定向检查 4 项通过。
-- CI 全量测试改为单 worker，以降低并行浏览器夹具的内存峰值；受影响的中途切换用例 timeout 提高到 15 秒。修复已提交并推送后，需以新的 PR CI run 验证；该远端重跑结果尚未验证。
+- 两个 CI job（仓库默认 Node 与 Node 20）的全量 Vitest 均改为单 worker，以降低并行浏览器夹具的内存峰值；受影响的中途切换用例 timeout 提高到 15 秒。该设置已随首个修复提交推送，但 Node 20 job 仍保留旧命令，因此现在补齐并重新触发完整 PR CI；远端重跑结果尚未验证。
 
 ## 发布状态
 
