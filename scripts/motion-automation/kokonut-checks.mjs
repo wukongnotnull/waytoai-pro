@@ -1,8 +1,9 @@
+import {daily07Slugs,checkDaily07} from './daily-20261107-checks.mjs'
 import {daily06Slugs,checkDaily06} from './daily-20261106-checks.mjs'
 import {daily05Slugs,checkDaily05} from './daily-20261105-checks.mjs'
 import assert from 'node:assert/strict'
 import {readable} from './reduced-checks.mjs'
-export const kokonutSlugs=['amount-pad','tip-selector','seat-map','spending-ring','save-button','ai-token-alternatives','ai-diff-review','ai-branches','slot-picker','location-picker',...daily05Slugs,...daily06Slugs]
+export const kokonutSlugs=['amount-pad','tip-selector','seat-map','spending-ring','save-button','ai-token-alternatives','ai-diff-review','ai-branches','slot-picker','location-picker',...daily05Slugs,...daily06Slugs,...daily07Slugs]
 async function until(page,check,label){let error;const end=Date.now()+5000;do{try{return await check()}catch(e){error=e;await page.waitForTimeout(25)}}while(Date.now()<end);throw new Error(label+': '+error)}
 async function painted(locator){let last;const end=Date.now()+5000;do{let handle;try{handle=await locator.elementHandle();assert(handle);await handle.scrollIntoViewIfNeeded();await readable(handle);assert(await handle.evaluate(el=>{const s=getComputedStyle(el);return parseFloat(s.fontSize)>0&&s.color!=='transparent'&&!/^rgba\([^)]*,\s*0\)$/.test(s.color)}),'Text must have visible ink');return}catch(error){last=error;await new Promise(resolve=>setTimeout(resolve,25))}finally{if(handle)await handle.dispose().catch(()=>{})}}while(Date.now()<end);throw last}
 export async function assertKokonutRing(f,selected,angle){
@@ -14,6 +15,7 @@ export async function assertKokonutRing(f,selected,angle){
  assert(state.ink.length>0&&state.ink.every(p=>p.stroke!=='none'&&p.width>0&&p.opacity>0&&p.w>0&&p.h>0),'Selected ring must actually paint visible SVG arcs: '+JSON.stringify(state))
 }
 export async function checkKokonut(page,f,e){
+ if(daily07Slugs.includes(e.slug))return checkDaily07(page,f,e)
  if(daily06Slugs.includes(e.slug))return checkDaily06(page,f,e)
  if(daily05Slugs.includes(e.slug))return checkDaily05(page,f,e)
  // The daily/live callers use Playwright's standard30s default; only this

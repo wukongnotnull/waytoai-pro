@@ -1,3 +1,4 @@
+import {daily07Slugs,checkDaily07} from './daily-20261107-checks.mjs'
 import {daily06Slugs,checkDaily06} from './daily-20261106-checks.mjs'
 import {daily05Slugs,checkDaily05} from './daily-20261105-checks.mjs'
 import {fiftyRefs,checkFifty} from './fifty-checks.mjs'
@@ -64,7 +65,9 @@ async function runGroup({locale,width,mode}){
    await frame.locator('html[data-static="'+(mode==='initial'?'true':'false')+'"]').waitFor()
    await page.locator('#detail iframe').scrollIntoViewIfNeeded()
    let midAction
-   if(mode==='toggle'&&entry.pack==='kokonut'&&daily06Slugs.includes(entry.slug)){
+   if(mode==='toggle'&&entry.pack==='kokonut'&&daily07Slugs.includes(entry.slug)){
+    await checkDaily07(page,frame,entry,{mid:true});midAction={nativeReduced:true,actionStartedBeforePreference:true,actionDelayMs:60};
+   }else if(mode==='toggle'&&entry.pack==='kokonut'&&daily06Slugs.includes(entry.slug)){
     await checkDaily06(page,frame,entry,{mid:true});midAction={nativeReduced:true,actionStartedBeforePreference:true,actionDelayMs:60};
    }else if(mode==='toggle'&&entry.pack==='kokonut'&&daily05Slugs.includes(entry.slug)){
     await checkDaily05(page,frame,entry,{mid:true});midAction={actionDelayMs:60,nativeReduced:true};

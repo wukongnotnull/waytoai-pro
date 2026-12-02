@@ -4,7 +4,7 @@
 
 ## 首屏与增量加载（2026-11-05，本地实现）
 
-完整目录仍为597项。`gallery-data.js`在构建期执行现有目录适配和分类，生成当前语言轻量索引、完整搜索词、时间排序元数据，以及逐项逐语言详情。`src/pages/motion-prompt/data/[...asset].js`预渲染3份索引和1791份详情，路径含实际内容SHA摘要；原目录、上游输入锁、预览实现、参考代码和许可证保持原来源。
+此优化最初以597项目录测量；当前条目数量见下节生成目录。`gallery-data.js`在构建期执行现有目录适配和分类，生成当前语言轻量索引、完整搜索词、时间排序元数据，以及逐项逐语言详情。`src/pages/motion-prompt/data/[...asset].js`预渲染3份索引和逐项三语详情（原597项基准为1791份），路径含实际内容SHA摘要；原目录、上游输入锁、预览实现、参考代码和许可证保持原来源。
 
 初始HTML不再内嵌全部详情翻译，页面也不再直接下载三份完整catalog。索引保留原规范化搜索文本的唯一词集合，仍支持原来的跨语言/子串搜索；当前语言/英文名称留在索引，说明、规格、用途、提示词依赖和署名随单项详情加载。成功详情在当前页面缓存，失败不缓存；切换/关闭忽略迟到响应，慢请求可取消后重试，复制按钮仅在当前详情就绪后启用。深链启动不加载被详情覆盖的列表预览。
 
@@ -18,13 +18,15 @@
 
 筛选、排序、结果总数和详情导航基于完整数据；DOM仅渲染当前前缀，后续随滚动追加。已有卡片节点保留以恢复位置，继续浏览完整目录后DOM仍会增长，本次不是完整虚拟列表。支持`moveBefore`时仍复用已有iframe上下文；无IntersectionObserver时按滚动和实际几何回退。Canvas包仅在相关预览需要时请求，人物/天空图仅在实际绘制需要时下载，原始矢量回退保留。
 
-定向验收及数字见[验证记录](../../../docs/wukong-code-project/qa/motion-loading-performance-20261105/verification.md)。本地受控冷缓存首屏中位数：桌面3.64→2.22秒，窄屏3.34→1.80秒；每条件2样本，不代表生产速度。实际reload另有优化后补测，不将热缓存导航复访误称为刷新前后对照。本次未推送、合并或部署。
+定向验收及数字见[验证记录](../../../docs/wukong-code-project/qa/motion-loading-performance-20261105/verification.md)。本地受控冷缓存首屏中位数：桌面3.64→2.22秒，窄屏3.34→1.80秒；每条件2样本，不代表生产速度。实际reload另有优化后补测，不将热缓存导航复访误称为刷新前后对照。该优化已随PR #113合并；上述数据来自本地，不能据此声称生产部署或提速。
 
 仅本页构建与复验入口：`node scripts/motion-performance/build.mjs`、`node scripts/motion-performance/check-build.mjs`；`serve.mjs`在4330端口提供定向产物及原public资源，`MOTION_BASE_URL=http://127.0.0.1:4330 node scripts/motion-performance/verify.mjs`验证代表契约。`measure.mjs`默认对比冷缓存与热缓存导航，`MOTION_MEASURE_RELOAD=1`单测真正reload。完整命令及未验证范围见验证记录，不据此运行全站或全条目矩阵。
 
 ## 当前来源与目录
 
-当前生成目录为原 Motion Prompt 192项、Lucian 200项和外部组件225项，共617项。本轮基于不可变main `82626dd68dd58e7ddc06d7e579de2e96618e71e5`（597/205），增加Kokonut K031–K050共20项，沿用既有锁定提交，不升级来源或依赖。新增包括贡献地形、活动环、区间指标、运行时间条、液体容量、状态岛、文章定位、联系印样、灯箱、翻页、撕票、长按、撤销、购物车、快捷命令、账户菜单及四项本地文字/选择/审批交互。AI命名示例均用本地确定性回调，不请求模型或外部服务；自制图像内嵌本地SVG。候选、重复、修复和未验收项不计正式新增；本轮差异、验收、发布和清理状态统一见[每日二十项验收入口](../../../docs/wukong-code-project/qa/motion-daily-20261106/verification.md)及其引用的唯一记录。此前批次见[11月5日入口](../../../docs/wukong-code-project/qa/motion-daily-20261105/verification.md)和[五十项入口](../../../docs/wukong-code-project/qa/motion-fifty-20261104/verification.md)。数量不是未来收录上限。
+当前生成目录为原Motion Prompt192项、Lucian200项和外部组件245项，共637项。当前CI前批次基于main `777006ebe361e2c8a8e4dd6544c5cf4475bf1927`（617/225），新增Kokonut K051–K070共20项；沿用锁定来源，不升级项目版本、上游或根依赖。新增命令页、订阅铃、惯性双面卡、详情牌组、分层场景收藏轨道、本地模拟唱片、圆柱液面选择、分裂胶囊导航、异步粒子操作，以及摆字/弦振/挤出/阴影、可抓布料、网点放大镜、雨玻璃、焦散、流体墨字、铁屑磁场和刚体胶囊。暂缓高度重复的滑动确认、颗粒剧透、滚筒时间、地形图和重复导航/表单变形。
+
+本轮按用户要求完成必要本地验收、提交、推送与PR，CI与上线未计完成。唯一记录入口见[11月7日CI前交付](../../../docs/wukong-code-project/qa/motion-preci-20261107/verification.md)。既有[11月6日二十项](../../../docs/wukong-code-project/qa/motion-daily-20261106/verification.md)和[11月5日二十项](../../../docs/wukong-code-project/qa/motion-daily-20261105/verification.md)保留原始基线与验证范围。候选、重复、修复、未验收项不计新增。
 
 | 来源 | 锁定版本 | 本地完整许可 |
 | --- | --- | --- |

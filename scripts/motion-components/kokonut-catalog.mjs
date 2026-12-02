@@ -2649,7 +2649,779 @@ export const kokonutSamples = [
       "placeholder": "Type a local sentence…"
     },
     "export": "Daily06AIAutocompleteDemo"
-  }
+  },
+{
+  "pack": "kokonut",
+  "slug": "action-search-bar",
+  "id": "K051",
+  "component": "ActionSearchBar",
+  "path": "components/kokonutui/action-search-bar.tsx",
+  "taxonomy": [
+    "navigation",
+    "menus"
+  ],
+  "triggers": [
+    "click"
+  ],
+  "name": {
+    "zh-CN": "嵌套命令页与模糊搜索",
+    "zh-TW": "巢狀命令頁與模糊搜尋",
+    "en": "Nested Fuzzy Command Pages"
+  },
+  "meaning": {
+    "zh-CN": "模糊匹配命令的隐藏关键词，进入嵌套页面再返回，并记录本地最近操作。",
+    "zh-TW": "模糊比對命令的隱藏關鍵字，進入巢狀頁面再返回，並記錄本機最近操作。",
+    "en": "Fuzzy-match hidden keywords, enter nested command pages, go back and retain recent local actions."
+  },
+  "use": {
+    "zh-CN": "用于多级命令入口，不同于普通网址或图标搜索。",
+    "zh-TW": "用於多層命令入口，不同於一般網址或圖示搜尋。",
+    "en": "Use for nested command navigation, distinct from ordinary URL or favicon search."
+  },
+  "parameters": {
+    "items": [
+      {
+        "id": "files",
+        "label": "Local files",
+        "children": [
+          {
+            "id": "draft",
+            "label": "Open local draft",
+            "keywords": [
+              "document",
+              "note"
+            ]
+          },
+          {
+            "id": "archive",
+            "label": "Archive local draft"
+          }
+        ]
+      },
+      {
+        "id": "theme",
+        "label": "Local appearance",
+        "keywords": [
+          "theme"
+        ]
+      }
+    ],
+    "label": "Local command palette",
+    "placeholder": "Find local commands",
+    "shortcut": false
+  },
+  "export": "Daily07ActionSearchBarDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "bell-button",
+  "id": "K052",
+  "component": "BellButton",
+  "path": "components/kokonutui/bell-button.tsx",
+  "taxonomy": [
+    "actions",
+    "buttons"
+  ],
+  "triggers": [
+    "click"
+  ],
+  "name": {
+    "zh-CN": "铃锤回弹与订阅人数重排",
+    "zh-TW": "鈴錘回彈與訂閱人數重排",
+    "en": "Clapper Subscription Counter"
+  },
+  "meaning": {
+    "zh-CN": "切换订阅时铃身和铃锤独立摆动，人数位数在固定位置滚动变化。",
+    "zh-TW": "切換訂閱時鈴身和鈴錘獨立擺動，人數位數在固定位置滾動變化。",
+    "en": "Toggle a subscription with separate bell/clapper motion and rolling subscriber digits."
+  },
+  "use": {
+    "zh-CN": "用于本地关注状态演示，不请求系统通知权限。",
+    "zh-TW": "用於本機關注狀態示範，不要求系統通知權限。",
+    "en": "Use for a local follow state without requesting notification permission."
+  },
+  "parameters": {
+    "count": 128,
+    "label": "Follow locally",
+    "subscribedLabel": "Following locally"
+  },
+  "export": "Daily07BellButtonDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "card-flip",
+  "id": "K053",
+  "component": "CardFlip",
+  "path": "components/kokonutui/card-flip.tsx",
+  "taxonomy": [
+    "layout",
+    "cards"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "速度驱动的双面惯性翻卡",
+    "zh-TW": "速度驅動的雙面慣性翻卡",
+    "en": "Velocity-driven Two-sided Ticket"
+  },
+  "meaning": {
+    "zh-CN": "按下位置与拖拽释放速度决定旋转方向和圈数，键盘也可切换正反面。",
+    "zh-TW": "按下位置與拖曳釋放速度決定旋轉方向和圈數，鍵盤也可切換正反面。",
+    "en": "Press position and release velocity determine axis turns; keyboard controls reveal either face."
+  },
+  "use": {
+    "zh-CN": "用于双面信息卡，不是自动循环的翻转特效。",
+    "zh-TW": "用於雙面資訊卡，不是自動循環的翻轉特效。",
+    "en": "Use for two-sided information rather than an automatically looping flip."
+  },
+  "parameters": {
+    "axis": "y",
+    "label": "Local two-sided ticket"
+  },
+  "export": "Daily07CardFlipDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "card-stack",
+  "id": "K054",
+  "component": "CardStack",
+  "path": "components/kokonutui/card-stack.tsx",
+  "taxonomy": [
+    "media",
+    "products"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "抛回牌组与规格详情选择",
+    "zh-TW": "拋回牌組與規格詳情選擇",
+    "en": "Throw-return Product Deck and Details"
+  },
+  "meaning": {
+    "zh-CN": "将卡片抛出后沿弧线返回牌组底层；点击顶卡打开带规格与选择按钮的详情。",
+    "zh-TW": "將卡片拋出後沿弧線返回牌組底層；點擊頂卡開啟含規格與選擇按鈕的詳情。",
+    "en": "Throw cards along a return arc into the deck, then open the top card’s specifications and local selection action."
+  },
+  "use": {
+    "zh-CN": "用于小型产品牌组，比纯照片堆增加独立详情工作流。",
+    "zh-TW": "用於小型產品牌組，比純照片堆增加獨立詳情流程。",
+    "en": "Use for a product deck with an actual detail workflow, beyond a photo pile."
+  },
+  "parameters": {
+    "actionLabel": "Choose locally"
+  },
+  "export": "Daily07CardStackDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "carousel-cards",
+  "id": "K055",
+  "component": "CarouselCards",
+  "path": "components/kokonutui/carousel-cards.tsx",
+  "taxonomy": [
+    "navigation",
+    "switching"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "分层场景惯性轨道与收藏",
+    "zh-TW": "分層場景慣性軌道與收藏",
+    "en": "Parallax Scene Rail with Favorites"
+  },
+  "meaning": {
+    "zh-CN": "横向轨道保留拖动惯性，卡内景物分层视差，收藏按钮独立于卡片选择。",
+    "zh-TW": "橫向軌道保留拖曳慣性，卡內景物分層視差，收藏按鈕獨立於卡片選擇。",
+    "en": "An inertial horizontal rail contains layered drawn scenery and independent favorite actions."
+  },
+  "use": {
+    "zh-CN": "用于可收藏内容轨道，不同于旋转侧翼封面轮播。",
+    "zh-TW": "用於可收藏內容軌道，不同於旋轉側翼封面輪播。",
+    "en": "Use for a favoritable content rail rather than rotating coverflow wings."
+  },
+  "parameters": {
+    "title": "Local scene rail",
+    "eyebrow": "Drawn offline",
+    "items": [
+      {
+        "id": "a",
+        "title": "Local coast",
+        "location": "Drawn scene A",
+        "scene": "coast",
+        "price": 120
+      },
+      {
+        "id": "b",
+        "title": "Local ridge",
+        "location": "Drawn scene B",
+        "scene": "mountains",
+        "price": 140
+      },
+      {
+        "id": "c",
+        "title": "Local cabin",
+        "location": "Drawn scene C",
+        "scene": "lake",
+        "price": 160
+      }
+    ]
+  },
+  "export": "Daily07CarouselCardsDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "liquid-glass-card",
+  "id": "K056",
+  "component": "NowPlaying",
+  "path": "components/kokonutui/liquid-glass-card.tsx",
+  "taxonomy": [
+    "media",
+    "playback"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "折射玻璃唱片与擦盘进度",
+    "zh-TW": "折射玻璃唱片與擦盤進度",
+    "en": "Refractive Glass Scrubbable Record"
+  },
+  "meaning": {
+    "zh-CN": "玻璃卡内的唱片可旋转擦盘，进度支持拖动和键盘跳转，切歌会更换盘面。",
+    "zh-TW": "玻璃卡內的唱片可旋轉擦盤，進度支援拖曳和鍵盤跳轉，切歌會更換盤面。",
+    "en": "A refractive glass player supports disc scrubbing, draggable/keyed seeking and track-specific label art."
+  },
+  "use": {
+    "zh-CN": "用于模拟播放器，不下载或播放任何音频。",
+    "zh-TW": "用於模擬播放器，不下載或播放任何音訊。",
+    "en": "Use for a simulated player; no audio is fetched or played."
+  },
+  "parameters": {
+    "tracks": [
+      {
+        "title": "Local study A",
+        "artist": "Simulated record",
+        "duration": 120,
+        "artwork": 0
+      },
+      {
+        "title": "Local study B",
+        "artist": "No audio service",
+        "duration": 180,
+        "artwork": 1
+      }
+    ],
+    "autoPlay": false,
+    "glassEffect": true
+  },
+  "export": "Daily07LiquidGlassCardDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "liquid-slider",
+  "id": "K057",
+  "component": "LiquidSlider",
+  "path": "components/kokonutui/liquid-slider.tsx",
+  "taxonomy": [
+    "forms",
+    "selection"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "圆柱液面搅动数值滑杆",
+    "zh-TW": "圓柱液面攪動數值滑桿",
+    "en": "Cylindrical Liquid Value Slider"
+  },
+  "meaning": {
+    "zh-CN": "数值控制器以圆柱液面呈现，拖动会产生波浪与气泡，键盘按步长取整。",
+    "zh-TW": "數值控制器以圓柱液面呈現，拖曳會產生波浪與氣泡，鍵盤依步長取整。",
+    "en": "A cylindrical liquid value control stirs waves and bubbles and snaps keyboard changes to its numeric step."
+  },
+  "use": {
+    "zh-CN": "用于数值选择，不同于库存容量警戒仪表。",
+    "zh-TW": "用於數值選擇，不同於庫存容量警戒儀表。",
+    "en": "Use for numeric selection rather than a capacity warning gauge."
+  },
+  "parameters": {
+    "defaultValue": 35,
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "unit": "%",
+    "label": "Local blend"
+  },
+  "export": "Daily07LiquidSliderDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "morphic-navbar",
+  "id": "K058",
+  "component": "MorphicNavbar",
+  "path": "components/kokonutui/morphic-navbar.tsx",
+  "taxonomy": [
+    "navigation",
+    "menus"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "分裂胶囊拖选与折叠导航",
+    "zh-TW": "分裂膠囊拖選與摺疊導覽",
+    "en": "Split-capsule Scrubbing Navigation"
+  },
+  "meaning": {
+    "zh-CN": "选中链接将胶囊导航分开，指针可擦选目标，紧凑状态只保留当前入口。",
+    "zh-TW": "選中連結將膠囊導覽分開，指標可擦選目標，緊湊狀態只保留目前入口。",
+    "en": "The active link splits the capsule bar; scrub to select links and fold it into a compact current destination."
+  },
+  "use": {
+    "zh-CN": "用于预览内锚点导航，移除Next路由依赖，不离开本站。",
+    "zh-TW": "用於預覽內錨點導覽，移除Next路由依賴，不離開本站。",
+    "en": "Use local anchors inside the isolated preview without Next routing or leaving the site."
+  },
+  "parameters": {
+    "items": {
+      "#local-home": {
+        "name": "Home"
+      },
+      "#local-notes": {
+        "name": "Notes"
+      },
+      "#local-work": {
+        "name": "Work"
+      }
+    },
+    "defaultPath": "#local-home"
+  },
+  "export": "Daily07MorphicNavbarDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "particle-button",
+  "id": "K059",
+  "component": "ParticleButton",
+  "path": "components/kokonutui/particle-button.tsx",
+  "taxonomy": [
+    "forms",
+    "submission"
+  ],
+  "triggers": [
+    "click"
+  ],
+  "name": {
+    "zh-CN": "异步成功粒子与失败恢复按钮",
+    "zh-TW": "非同步成功粒子與失敗復原按鈕",
+    "en": "Promise-state Particle Action"
+  },
+  "meaning": {
+    "zh-CN": "操作完成才触发粒子，过程中显示等待，拒绝时显示可重试错误状态。",
+    "zh-TW": "操作完成才觸發粒子，過程中顯示等待，拒絕時顯示可重試錯誤狀態。",
+    "en": "Particles follow actual local promise completion, with pending and retryable rejection states."
+  },
+  "use": {
+    "zh-CN": "用于异步操作反馈，不是独立庆祝烟花；演示结果完全本地。",
+    "zh-TW": "用於非同步操作回饋，不是獨立慶祝煙火；示範結果完全本機。",
+    "en": "Use for asynchronous action feedback, with deterministic local outcomes."
+  },
+  "parameters": {
+    "pendingLabel": "Working locally",
+    "successLabel": "Saved locally",
+    "errorLabel": "Retry local save",
+    "successDuration": 5000,
+    "errorDuration": 5000
+  },
+  "export": "Daily07ParticleButtonDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "cradle-text",
+  "id": "K060",
+  "component": "CradleText",
+  "path": "components/kokonutui/cradle-text.tsx",
+  "taxonomy": [
+    "text",
+    "headlines"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "可抓放碰撞的文字牛顿摆",
+    "zh-TW": "可抓放碰撞的文字牛頓擺",
+    "en": "Colliding Pendulum Letter Cradle"
+  },
+  "meaning": {
+    "zh-CN": "每个字母由独立细线悬挂，拖起释放后通过相邻碰撞传递动量。",
+    "zh-TW": "每個字母由獨立細線懸掛，拖起釋放後透過相鄰碰撞傳遞動量。",
+    "en": "Individually suspended letters transfer momentum through collisions after a real grab and release."
+  },
+  "use": {
+    "zh-CN": "用于可操作的物理标题；减少动态时保留静态字形。",
+    "zh-TW": "用於可操作的物理標題；減少動態時保留靜態字形。",
+    "en": "Use for a physical heading with an understandable static reduced-motion state."
+  },
+  "parameters": {
+    "text": "SWING",
+    "intro": false,
+    "bounce": 0.94
+  },
+  "export": "Daily07CradleTextDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "plucked-text",
+  "id": "K061",
+  "component": "PluckedText",
+  "path": "components/kokonutui/plucked-text.tsx",
+  "taxonomy": [
+    "text",
+    "headlines"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "可拨弦的多模态文字振波",
+    "zh-TW": "可撥弦的多模態文字振波",
+    "en": "Plucked-string Modal Letter Waves"
+  },
+  "meaning": {
+    "zh-CN": "文字坐在弦线上，抓拉和扫过会激发不同模态的振动并逐渐衰减。",
+    "zh-TW": "文字坐在弦線上，抓拉和掃過會激發不同模態的振動並逐漸衰減。",
+    "en": "Letters ride a string with damped modal vibration driven by plucking and pointer strumming."
+  },
+  "use": {
+    "zh-CN": "用于弦振文字展示，不同于逐字透明度波浪。",
+    "zh-TW": "用於弦振文字展示，不同於逐字透明度波浪。",
+    "en": "Use for actual string vibration instead of an opacity-wave headline."
+  },
+  "parameters": {
+    "text": "PLUCK",
+    "tension": 1,
+    "strum": true
+  },
+  "export": "Daily07PluckedTextDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "swoosh-text",
+  "id": "K062",
+  "component": "SwooshText",
+  "path": "components/kokonutui/swoosh-text.tsx",
+  "taxonomy": [
+    "text",
+    "headlines"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "指针光源驱动的挤出字层",
+    "zh-TW": "指標光源驅動的擠出字層",
+    "en": "Pointer-lit Extruded Letter Layers"
+  },
+  "meaning": {
+    "zh-CN": "每个字后方堆叠深度层，指针移动改变挤出方向，释放后回到固定光照。",
+    "zh-TW": "每個字後方堆疊深度層，指標移動改變擠出方向，釋放後回到固定光照。",
+    "en": "Stacked extrusion layers behind each letter turn away from a pointer light and settle back."
+  },
+  "use": {
+    "zh-CN": "用于层叠立体字，不同于平面长阴影。",
+    "zh-TW": "用於層疊立體字，不同於平面長陰影。",
+    "en": "Use for layered three-dimensional lettering, distinct from a flat cast shadow."
+  },
+  "parameters": {
+    "text": "LIGHT",
+    "depth": 10,
+    "length": 0.24
+  },
+  "export": "Daily07SwooshTextDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "drape-background",
+  "id": "K063",
+  "component": "DrapeBackground",
+  "path": "components/kokonutui/drape-background.tsx",
+  "taxonomy": [
+    "graphics",
+    "atmosphere"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "可抓拽的褶皱布料表面",
+    "zh-TW": "可抓曳的褶皺布料表面",
+    "en": "Grabbable Pleated Cloth Surface"
+  },
+  "meaning": {
+    "zh-CN": "布料网格受微风、重力和手部抓拽共同作用，局部褶皱会传播并回落。",
+    "zh-TW": "布料網格受微風、重力和手部抓曳共同作用，局部褶皺會傳播並回落。",
+    "en": "A cloth mesh combines breeze, gravity and direct grabbing with propagated pleats and recovery."
+  },
+  "use": {
+    "zh-CN": "用于可触摸的织物背景，不是页面切换幕布。",
+    "zh-TW": "用於可觸摸的織物背景，不是頁面切換幕布。",
+    "en": "Use for a tangible cloth background rather than a page-transition curtain."
+  },
+  "parameters": {
+    "wind": 0.5,
+    "pleat": 30,
+    "interactive": true
+  },
+  "export": "Daily07DrapeBackgroundDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "halftone-background",
+  "id": "K064",
+  "component": "HalftoneBackground",
+  "path": "components/kokonutui/halftone-background.tsx",
+  "taxonomy": [
+    "graphics",
+    "atmosphere"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "网点印刷与双精度放大镜",
+    "zh-TW": "網點印刷與雙精度放大鏡",
+    "en": "Interactive Halftone Print Loupe"
+  },
+  "meaning": {
+    "zh-CN": "将明暗球体采样成旋转网点，指针处的放大镜以更高精度重新印刷。",
+    "zh-TW": "將明暗球體取樣成旋轉網點，指標處的放大鏡以更高精度重新印刷。",
+    "en": "A lit sphere is sampled into angled print dots; the pointer loupe resamples at higher resolution."
+  },
+  "use": {
+    "zh-CN": "用于印刷网屏研究，不同于图表的抖动填充。",
+    "zh-TW": "用於印刷網屏研究，不同於圖表的抖動填充。",
+    "en": "Use for print-screen studies rather than dither-filled charts."
+  },
+  "parameters": {
+    "cell": 9,
+    "angle": 45,
+    "loupe": true
+  },
+  "export": "Daily07HalftoneBackgroundDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "rain-glass-background",
+  "id": "K065",
+  "component": "RainGlassBackground",
+  "path": "components/kokonutui/rain-glass-background.tsx",
+  "taxonomy": [
+    "graphics",
+    "atmosphere"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "可擦雾的雨滴玻璃折射",
+    "zh-TW": "可擦霧的雨滴玻璃折射",
+    "en": "Wipeable Rain and Fog Refraction"
+  },
+  "meaning": {
+    "zh-CN": "雨滴会合并下滑并折射窗后图像，拖擦留下清晰区，之后逐渐起雾。",
+    "zh-TW": "雨滴會合併下滑並折射窗後圖像，拖擦留下清晰區，之後逐漸起霧。",
+    "en": "Rain drops merge, run and refract the view; wiping clears fog before it returns."
+  },
+  "use": {
+    "zh-CN": "用于雨窗氛围，图像由本站SVG提供，无第三方照片。",
+    "zh-TW": "用於雨窗氛圍，影像由本站SVG提供，無第三方照片。",
+    "en": "Use a self-made embedded scene for rainy-window atmosphere without third-party photos."
+  },
+  "parameters": {
+    "title": "LOCAL RAIN",
+    "rain": 0.5,
+    "interactive": true,
+    "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fef3c7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2338bdf8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22500%22%20fill%3D%22url%28%23sky%29%22%2F%3E%3Ccircle%20cx%3D%22630%22%20cy%3D%22100%22%20r%3D%2255%22%20fill%3D%22%23fff7ed%22%2F%3E%3Cpath%20d%3D%22M0%20380L230%20170L430%20360L600%20210L800%20380V500H0Z%22%20fill%3D%22%23334155%22%2F%3E%3Cpath%20d%3D%22M0%20420L310%20300L620%20430L800%20350V500H0Z%22%20fill%3D%22%230f766e%22%2F%3E%3C%2Fsvg%3E"
+  },
+  "export": "Daily07RainGlassBackgroundDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "caustics-background",
+  "id": "K066",
+  "component": "CausticsBackground",
+  "path": "components/kokonutui/caustics-background.tsx",
+  "taxonomy": [
+    "graphics",
+    "atmosphere"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "触摸涟漪焦散与对象投影",
+    "zh-TW": "觸摸漣漪焦散與物件投影",
+    "en": "Touch-ripple Caustics and Object Shadows"
+  },
+  "meaning": {
+    "zh-CN": "水下光网随波流动，触碰扩散涟漪，文字与标记对象在池底投下阴影。",
+    "zh-TW": "水下光網隨波流動，觸碰擴散漣漪，文字與標記物件在池底投下陰影。",
+    "en": "A pool-floor caustic network responds to ripples and includes shadows cast by foreground objects."
+  },
+  "use": {
+    "zh-CN": "用于交互水光背景，不同于普通蓝色波纹渐变。",
+    "zh-TW": "用於互動水光背景，不同於一般藍色波紋漸層。",
+    "en": "Use for interactive pool light, beyond a blue gradient ripple."
+  },
+  "parameters": {
+    "title": "LOCAL POOL",
+    "interactive": true
+  },
+  "export": "Daily07CausticsBackgroundDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "ink-background",
+  "id": "K067",
+  "component": "InkBackground",
+  "path": "components/kokonutui/ink-background.tsx",
+  "taxonomy": [
+    "text",
+    "headlines"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "可搅散并重新聚字的流体墨迹",
+    "zh-TW": "可攪散並重新聚字的流體墨跡",
+    "en": "Stirred Ink Letter Reassembly"
+  },
+  "meaning": {
+    "zh-CN": "墨字被指针搅动成为流体，点击滴墨，停止后颜色逐渐回聚成原来的标题。",
+    "zh-TW": "墨字被指標攪動成為流體，點擊滴墨，停止後顏色逐漸回聚成原本標題。",
+    "en": "Stir a fluid headline, drop ink with a press and let its dye gather into the original letters."
+  },
+  "use": {
+    "zh-CN": "用于流体字形，不同于离散粒子拼字；不使用视频或模型。",
+    "zh-TW": "用於流體字形，不同於離散粒子拼字；不使用影片或模型。",
+    "en": "Use for fluid lettering instead of discrete word particles, without video or model content."
+  },
+  "parameters": {
+    "text": "INK",
+    "accent": "#2563eb",
+    "interactive": true
+  },
+  "export": "Daily07InkBackgroundDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "shadow-text",
+  "id": "K068",
+  "component": "ShadowText",
+  "path": "components/kokonutui/shadow-text.tsx",
+  "taxonomy": [
+    "text",
+    "headlines"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "日照与指针投射的文字长阴影",
+    "zh-TW": "日照與指標投射的文字長陰影",
+    "en": "Sundial and Pointer-cast Type Shadows"
+  },
+  "meaning": {
+    "zh-CN": "根据光源高度生成逐层软阴影，临近指针可接管光源，离开后恢复日照。",
+    "zh-TW": "依光源高度生成逐層軟陰影，接近指標可接管光源，離開後恢復日照。",
+    "en": "Layered soft shadows follow sun height or a nearby pointer light before returning to daylight."
+  },
+  "use": {
+    "zh-CN": "用于投影字形研究，与实体挤出字层分别收录。",
+    "zh-TW": "用於投影字形研究，與實體擠出字層分別收錄。",
+    "en": "Use for cast-shadow lettering, separately from solid extrusion layers."
+  },
+  "parameters": {
+    "clock": false,
+    "interactive": true,
+    "reach": 1.2
+  },
+  "export": "Daily07ShadowTextDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "attract-button",
+  "id": "K069",
+  "component": "AttractButton",
+  "path": "components/kokonutui/attract-button.tsx",
+  "taxonomy": [
+    "actions",
+    "buttons"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "独立铁屑旋转的按钮磁场",
+    "zh-TW": "獨立鐵屑旋轉的按鈕磁場",
+    "en": "Iron-filing Magnetic Button Field"
+  },
+  "meaning": {
+    "zh-CN": "按钮周围每根铁屑独立旋转并受指针影响，焦点与触摸也能激活磁场。",
+    "zh-TW": "按鈕周圍每根鐵屑獨立旋轉並受指標影響，焦點與觸摸也能啟動磁場。",
+    "en": "Individual iron filings rotate around the button and respond to pointer, focus and touch."
+  },
+  "use": {
+    "zh-CN": "用于磁场质感按钮，不是按钮整体跟随光标位移。",
+    "zh-TW": "用於磁場質感按鈕，不是按鈕整體跟隨游標位移。",
+    "en": "Use for a magnetic material field rather than moving the whole button toward the cursor."
+  },
+  "parameters": {
+    "density": 1,
+    "radius": 32
+  },
+  "export": "Daily07AttractButtonDemo"
+},
+{
+  "pack": "kokonut",
+  "slug": "shape-hero",
+  "id": "K070",
+  "component": "ShapeHero",
+  "path": "components/kokonutui/shape-hero.tsx",
+  "taxonomy": [
+    "layout",
+    "arrangement"
+  ],
+  "triggers": [
+    "drag"
+  ],
+  "name": {
+    "zh-CN": "可投掷碰撞的胶囊刚体首屏",
+    "zh-TW": "可投擲碰撞的膠囊剛體首屏",
+    "en": "Throwable Capsule Rigid-body Hero"
+  },
+  "meaning": {
+    "zh-CN": "胶囊形状受重力、摩擦与碰撞约束，用户可以抓起并投掷，静止后休眠。",
+    "zh-TW": "膠囊形狀受重力、摩擦與碰撞約束，使用者可以抓起並投擲，靜止後休眠。",
+    "en": "Capsules fall, collide and respond to real grabbing and throwing, sleeping once settled."
+  },
+  "use": {
+    "zh-CN": "用于可操作的形状堆首屏，不同于预编排的漂浮UI。",
+    "zh-TW": "用於可操作的形狀堆首屏，不同於預先編排的漂浮UI。",
+    "en": "Use for a manipulable rigid-body hero rather than scripted floating UI."
+  },
+  "parameters": {
+    "title": "Local gravity",
+    "description": "Grab and throw the capsules",
+    "fill": 0.25
+  },
+  "export": "Daily07ShapeHeroDemo"
+}
 ]
 
 export const kokonutSettings = Object.fromEntries(kokonutSamples.map(sample=>[sample.slug,sample.parameters]))

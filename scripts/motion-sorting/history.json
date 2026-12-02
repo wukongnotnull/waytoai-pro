@@ -859,6 +859,37 @@
         "kokonut--ai-tool-approval",
         "kokonut--ai-autocomplete"
       ]
+    },
+    {
+      "commit": "a4c4b52a2ad65ba30788c7262215327534414681",
+      "at": "2026-11-07T01:23:02.000Z",
+      "summary": "Twenty distinct public Kokonut material and interaction studies; pre-CI local delivery.",
+      "files": [
+        "scripts/motion-components/kokonut-catalog.mjs",
+        "public/motion-prompt/components/catalog.json"
+      ],
+      "refs": [
+        "kokonut--action-search-bar",
+        "kokonut--bell-button",
+        "kokonut--card-flip",
+        "kokonut--card-stack",
+        "kokonut--carousel-cards",
+        "kokonut--liquid-glass-card",
+        "kokonut--liquid-slider",
+        "kokonut--morphic-navbar",
+        "kokonut--particle-button",
+        "kokonut--cradle-text",
+        "kokonut--plucked-text",
+        "kokonut--swoosh-text",
+        "kokonut--drape-background",
+        "kokonut--halftone-background",
+        "kokonut--rain-glass-background",
+        "kokonut--caustics-background",
+        "kokonut--ink-background",
+        "kokonut--shadow-text",
+        "kokonut--attract-button",
+        "kokonut--shape-hero"
+      ]
     }
   ],
   "updates": [
