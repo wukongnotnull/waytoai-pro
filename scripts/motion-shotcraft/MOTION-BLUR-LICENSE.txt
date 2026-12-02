@@ -1,0 +1,34 @@
+@remotion/motion-blur 4.0.484
+
+License declaration: MIT
+Verified in the exact version's package.json and documentation:
+https://github.com/remotion-dev/remotion/blob/v4.0.484/packages/motion-blur/package.json
+https://github.com/remotion-dev/remotion/blob/v4.0.484/packages/docs/docs/motion-blur/index.mdx
+
+Author field (verbatim): Matt McGillivray, Ilija Boshkov <ilija@codechem.com>, Jonny Burger <jonny@remotion.dev>
+
+This published version supplies no package LICENSE file or copyright notice.
+The unmodified SPDX MIT template follows; placeholders are intentionally not filled
+and no copyright holder or year is inferred. Its remotion dependency remains
+subject to the separate Remotion License.
+Template: https://github.com/spdx/license-list-data/blob/v3.26.0/text/MIT.txt
+
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+

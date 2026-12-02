@@ -21,7 +21,7 @@ export async function loadCatalogRefs(root) {
     if (error.code !== 'ENOENT') throw error
     assets = join(root, 'public/motion-prompt/assets')
   }
-  for (const name of ['catalog', 'lucian-catalog', 'components-catalog']) {
+  for (const name of ['catalog', 'lucian-catalog', 'components-catalog', 'shotcraft-catalog']) {
     runInNewContext(await readFile(join(assets, name + '.js'), 'utf8'), context, { timeout: 1000 })
   }
   return Array.from(context.window.MP_CATALOG.elements, entry => entry.ref || entry.pack + '--' + entry.slug)

@@ -26,7 +26,7 @@ async function renderWithSources(entries, sources) {
 
 describe('Motion Prompt footer source repositories', () => {
   it.each(['zh-CN', 'zh-TW', 'en'])('credits every repository actually used by the current samples in %s', locale => {
-    const repos = [...originalRepos, ...new Set(samples.map(sample => inputLock.sources[sample.pack].repo))]
+    const repos = [...originalRepos, ...new Set(samples.map(sample => inputLock.sources[sample.pack].repo)), 'Vincentwei1021/video-shotcraft']
     const html = renderMotionPromptBody(locale).html
     expect(footerLinks(html)).toEqual(repos.map(repo => ({ name: repo, href: 'https://github.com/' + repo })))
     const doc = new JSDOM(html).window.document
@@ -43,7 +43,7 @@ describe('Motion Prompt footer source repositories', () => {
       'base-alias': { repo: 'SHOWHEYOHTAKI/MOTION-PROMPT' },
       candidate: { repo: 'candidate/not-imported' },
     })
-    expect(footerLinks(html)).toEqual([...originalRepos, 'new-org/ui-effects'].map(repo => ({ name: repo, href: 'https://github.com/' + repo })))
+    expect(footerLinks(html)).toEqual([...originalRepos, 'new-org/ui-effects', 'Vincentwei1021/video-shotcraft'].map(repo => ({ name: repo, href: 'https://github.com/' + repo })))
     expect(html).not.toContain('candidate/not-imported')
     expect(html).not.toContain('ColorlibHQ/velora-ui')
   })

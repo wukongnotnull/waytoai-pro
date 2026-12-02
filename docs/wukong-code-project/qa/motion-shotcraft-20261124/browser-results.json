@@ -1,0 +1,3305 @@
+{
+  "scope": "150 new styles only; latest per-item result after recorded corrections",
+  "entries": [
+    {
+      "ref": "shotcraft--assemble-then-type-flyin",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "43c212c247bf803fe964ae327cfe59e74957649d70e69a3105fed60254440ffa",
+          "text": "Explore motion.\nExplore the shot.\nmotion-prompt\nShots\nWorkbench\nGallery\nInstall\nMOTION STUDIES · FRAME BY FRAME\nMotion studies, composed frame by frame.\nMake a promo\nWatch the reel\n1 prompt\n2.5D\n30 fps\nTO A FULL PROMO\nCA"
+        },
+        {
+          "frame": 104,
+          "sha256": "1c0f61cc8193421d04e99204d3251842742410097c677f019f5078c89449c659",
+          "text": "Explore motion.\nExplore the shot.\nmotion-prompt\nShots\nWorkbench\nGallery\nInstall\nMOTION STUDIES · FRAME BY FRAME\nMotion studies, composed frame by frame.\nMake a promo\nWatch the reel\n1 prompt\n2.5D\n30 fps\nTO A FULL PROMO\nCA"
+        },
+        {
+          "frame": 160,
+          "sha256": "efb2687118ee93b0929c91fc842642e9b99025d215622d5d5aacb4eb5e8b3763",
+          "text": "Explore motion.\nExplore the shot.\nmotion-prompt\nShots\nWorkbench\nGallery\nInstall\nMOTION STUDIES · FRAME BY FRAME\nMotion studies, composed frame by frame.\nMake a promo\nWatch the reel\n1 prompt\n2.5D\n30 fps\nTO A FULL PROMO\nCA"
+        }
+      ],
+      "evidence": ".audit/shotcraft/brand-recheck"
+    },
+    {
+      "ref": "shotcraft--aurora-bloom-bg-flip",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 19,
+          "sha256": "578ed9d343c1e9ad02cb319f0dafcbd6f7124fa4ef563a548bd8095196ea6273",
+          "text": "Promostookweeks\nMeetmotion-prompt\n▶\n↺\n5.2s"
+        },
+        {
+          "frame": 97,
+          "sha256": "b82d54ebc381d03df8ad13eea52912b3d1d327cd96d764da726235d72707e697",
+          "text": "Promostookweeks\nMeetmotion-prompt\n▶\n↺\n5.2s"
+        },
+        {
+          "frame": 148,
+          "sha256": "1ddffb3f771962b839d39c67e0c46fd384ba99d024b1652c5390c8010c0740e3",
+          "text": "Promostookweeks\nMeetmotion-prompt\n▶\n↺\n5.2s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--autolayout-gap-dial",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "bb769996723b13e360f578e0f97c63b2b98d193109190d47d08c72534aaf3dce",
+          "text": "AUTO LAYOUT · GAP\n12\npx\n0\n10\n20\n30\n40\n50\n60\n70\nRecipes\nGallery\nWorkbench\nShowcase\nInstall\nNav links\n1272 × 120\n12\n12\n12\n12\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 93,
+          "sha256": "638da84e9cececfb04031c413baddee37046382b249fdad41386efc6e546474b",
+          "text": "AUTO LAYOUT · GAP\n24\npx\n0\n10\n20\n30\n40\n50\n60\n70\n80\nRecipes\nGallery\nWorkbench\nShowcase\nInstall\nNav links\n1324 × 120\n24\n24\n24\n24\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 143,
+          "sha256": "68b057fcc12149feec08b6ead266b9f032b6fc43bcf1ef3f89ce548ba31b3720",
+          "text": "AUTO LAYOUT · GAP\n12\npx\n0\n10\n20\n30\n40\n50\n60\n70\nRecipes\nGallery\nWorkbench\nShowcase\nInstall\nNav links\n1272 × 120\n12\n12\n12\n12\n▶\n↺\n5.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--avatar-bracket-carousel",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 19,
+          "sha256": "5ed11a13ad6262a2282e563e7839318ca4c368a012780c39be0c255edbd19790",
+          "text": "Your\nDirector\nEditor\nAnimator\nSound\nagent\n▶\n↺\n5.2s"
+        },
+        {
+          "frame": 97,
+          "sha256": "da5098273a23251167c331d84111b97992f382cd1560c7307857917af99a7b48",
+          "text": "Your\nDirector\nEditor\nAnimator\nSound\nagent\n▶\n↺\n5.2s"
+        },
+        {
+          "frame": 148,
+          "sha256": "0ef78494b1417fda334fb46435171ce4dd736e4ed88be311f21fed2b47dc3f2a",
+          "text": "Your\nDirector\nEditor\nAnimator\nSound\nagent\n▶\n↺\n5.2s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--basic-3d-scene",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 27,
+          "sha256": "8a606b8e92ad55ed4fe34b88d8042caf8e04edfcbf81e7ab98254544968183f2",
+          "text": "01\n01\nCHAPTER · FRAME\nmotion-prompt\nFrame.\nReal page captures, staged for the camera.\n02\n02\nCHAPTER · MOTION\nmotion-prompt\nMotion.\nShot recipe cards turn moves into code.\n03\n03\nCHAPTER · SHIP\nmotion-prompt\nShip.\nFrom com"
+        },
+        {
+          "frame": 140,
+          "sha256": "c7389341ea86501f971c81c24ad96274bc36ce4b0b6fb5b846b9736ab7c53636",
+          "text": "01\n01\nCHAPTER · FRAME\nmotion-prompt\nFrame.\nReal page captures, staged for the camera.\n02\n02\nCHAPTER · MOTION\nmotion-prompt\nMotion.\nShot recipe cards turn moves into code.\n03\n03\nCHAPTER · SHIP\nmotion-prompt\nShip.\nFrom com"
+        },
+        {
+          "frame": 214,
+          "sha256": "1eaa6cff46a22dd22b39d980adfd2f40690dcf8afa91904ba94fa5feb42ecc81",
+          "text": "01\n01\nCHAPTER · FRAME\nmotion-prompt\nFrame.\nReal page captures, staged for the camera.\n02\n02\nCHAPTER · MOTION\nmotion-prompt\nMotion.\nShot recipe cards turn moves into code.\n03\n03\nCHAPTER · SHIP\nmotion-prompt\nShip.\nFrom com"
+        }
+      ],
+      "evidence": ".audit/shotcraft/brand-recheck"
+    },
+    {
+      "ref": "shotcraft--paparazzi-flash",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "32fc673c4e1b507ca64cd760f1936111e82bfb82da3bf0afc7f9bcb2149dd932",
+          "text": "motion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-pro"
+        },
+        {
+          "frame": 87,
+          "sha256": "4e9e4954b84629d931c91865b4154ab4fa7dafb6f4f8a471736a78485bdb306d",
+          "text": "motion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-pro"
+        },
+        {
+          "frame": 133,
+          "sha256": "712636893e83633a7ab57934d7caa73c11fa64de2172c4515e683da529119d40",
+          "text": "motion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-prompt\nmotion-pro"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--beat-step-list-theme-cycle",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "2d92d24b7675dcc5ab8486a5455306c5c0cc837af54f82d2a2a9e180090c65fe",
+          "text": "minimal\nclean\nmodern\nplayful\nexpressive\nbold\nyours.\ntimeless\nquiet\nminimal\nclean\nmodern\nplayful\nexpressive\nBOLD\nyours.\ntimeless\nquiet\nMake it\nmotion-prompt\nTHEME\n01\n02\n03\n04\n05\n/ 05\nBone\nEvery frame tells a story.\n▶\n↺\n4."
+        },
+        {
+          "frame": 87,
+          "sha256": "caac016561691154f3a5801251be3f88769fd76364fc48392db4345276cf667b",
+          "text": "minimal\nclean\nmodern\nplayful\nexpressive\nbold\nyours.\ntimeless\nquiet\nminimal\nclean\nmodern\nplayful\nexpressive\nBOLD\nyours.\ntimeless\nquiet\nMake it\nmotion-prompt\nTHEME\n01\n02\n03\n04\n05\n/ 05\nSun\nEvery frame tells a story.\n▶\n↺\n4.7"
+        },
+        {
+          "frame": 133,
+          "sha256": "2dc8309d94b2368a8e0c4eaa5ad97d13887384971bb543e9cd6089716857ecd8",
+          "text": "minimal\nclean\nmodern\nplayful\nexpressive\nbold\nyours.\ntimeless\nquiet\nminimal\nclean\nmodern\nplayful\nexpressive\nBOLD\nyours.\ntimeless\nquiet\nMake it\nmotion-prompt\nTHEME\n01\n02\n03\n04\n05\n/ 05\nSun\nEvery frame tells a story.\n▶\n↺\n4.7"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--before-after-slider-scrub",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "25cf38fe6ef98d50b384cc5a9e853f583f3f665638071bcdb2e1f47d86c38ddc",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        },
+        {
+          "frame": 93,
+          "sha256": "d2f131cd7166b8d5786d157b7eaa3e365e2910f0c27ccc1403ddf0f4ffcc321b",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        },
+        {
+          "frame": 143,
+          "sha256": "bc8c2fe2f43804408b72c34456af09be9d3c6e8a47420b9526edcfb0325995f8",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--bezier-source-converge-merge",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "a032e13db880cd6f589cad506aca103ee7bc1e3f608f27b7e48ca43be3f179e2",
+          "text": "From\nscreenshot\nto\nshowreel\n▶\n↺\n5.6s"
+        },
+        {
+          "frame": 104,
+          "sha256": "2b0b3177b822d7b4d66f046d74e1b34edd9d4548bef06adefdbcd2fb5b5ebd87",
+          "text": "From\nscreenshot\nto\nshowreel\n▶\n↺\n5.6s"
+        },
+        {
+          "frame": 160,
+          "sha256": "ebff7230a08c78809c4564407651d82b9989432a2b668c4da6e3f5357bd62b06",
+          "text": "From\nscreenshot\nto\nshowreel\n▶\n↺\n5.6s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--blur-slide",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 14,
+          "sha256": "fe718655ae689dafcdd8f38b8374af92c9ca8e88f53b1470ec9318acbb774674",
+          "text": "07\nmotion-prompt\nN° 07 — OCTOBER 2026\nPAGE 07\nRELEASE NOTES\nMake\nevery\nlaunch\nfeel\ncinematic.\nMotion\nstudies\nand\ncamera\nmovement,\ncomposed\nframe\nby\nframe.\n▶\n↺\n4.0s"
+        },
+        {
+          "frame": 74,
+          "sha256": "3de2ad08f0ac2cf9aed9710b517f5f6f062936def8139f671c1951abf41753c9",
+          "text": "07\nmotion-prompt\nN° 07 — OCTOBER 2026\nPAGE 07\nRELEASE NOTES\nMake\nevery\nlaunch\nfeel\ncinematic.\nMotion\nstudies\nand\ncamera\nmovement,\ncomposed\nframe\nby\nframe.\n▶\n↺\n4.0s"
+        },
+        {
+          "frame": 114,
+          "sha256": "3f2c3ec97d2f929b49227fd2350bcd6e8b0eaf41cfd2e1699bc932a461996f96",
+          "text": "07\nmotion-prompt\nN° 07 — OCTOBER 2026\nPAGE 07\nRELEASE NOTES\nMake\nevery\nlaunch\nfeel\ncinematic.\nMotion\nstudies\nand\ncamera\nmovement,\ncomposed\nframe\nby\nframe.\n▶\n↺\n4.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--bottom-push-stack-wipe",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "245fdaa8923a59b957a7cf0ef07ccc5cef660a3277967a1d83f68ee62cca0834",
+          "text": "00\nMOTION STUDY\nMeet\nmotion-prompt.\nA study in timing and composition.\nmotion-prompt\n▶\n↺\n5.7s"
+        },
+        {
+          "frame": 105,
+          "sha256": "475b2247427cb8e0601a5e6bad9c0d3c807871c63ec9e58d882b1ab3d7bf8f86",
+          "text": "02\nRHYTHM\nCut on\nthe beat.\nEvery shot lands on the music, frame for frame.\nmotion-prompt\nBeat sync · 128 BPM\n00:13\n01\nHook\n02\nZoom\n03\nWhip\n04\nSting\nPreview\nRender\n▶\n↺\n5.7s"
+        },
+        {
+          "frame": 162,
+          "sha256": "49399903ce0592cb849a741bb5d981626c260835d796a4b9a559ee7ab04528f3",
+          "text": "03\nDELIVERY\nDelivery,\nautomated.\nRender, export and publish the moment the cut locks.\nmotion-prompt\nTRIGGER\nWhen the cut locks\nRender 1080p master\n38s\nExplore the sequence\n2.4s\nPost to the gallery\n0.6s\n▶\n↺\n5.7s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--brace-expand",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 14,
+          "sha256": "2224d810c30140e6837bfc4f2fe82e2f9152bac96c5e2b37a48608bad4805cc2",
+          "text": "// frame-based motion studies\nmotion-prompt\n{\n}\nExplore motion, frame by frame.\n▶\n↺\n4.0s"
+        },
+        {
+          "frame": 74,
+          "sha256": "3e3ca4031a88c57b276f787bb4b7d0209341d0baf7224e91d1b96ea4151d2f2f",
+          "text": "// frame-based motion studies\nmotion-prompt\n{\n}\nExplore motion, frame by frame.\n▶\n↺\n4.0s"
+        },
+        {
+          "frame": 114,
+          "sha256": "9d99145f01ebd117e4bf08ebe9d883615fdf4107a79932c6e23e3be156b21e05",
+          "text": "// frame-based motion studies\nmotion-prompt\n{\n}\nExplore motion, frame by frame.\n▶\n↺\n4.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--brand-frame-snap",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "63c7c7b9b813d9316f236843818cfb6a1c5da86ac790158c856e1dd0ac0f2f16",
+          "text": "Promo card · 468 × 600\nmotion-prompt\nOpen source\n$0\n/ forever\nYour product, in motion.\nShot recipe cards\n2.5D camera moves\nBeat-synced cuts\nRender launch film\n404 × 76\nLAYERS\nPromo card\nHeader\nPrice\nFeatures\nRender launc"
+        },
+        {
+          "frame": 87,
+          "sha256": "3a87cb1c5739eb61346de068a1bc2edc18221f01cefa742fd48fef5264232864",
+          "text": "Promo card · 468 × 600\nmotion-prompt\nOpen source\n$0\n/ forever\nYour product, in motion.\nShot recipe cards\n2.5D camera moves\nBeat-synced cuts\nRender launch film\n404\n76\n32\n32\nTOKENS\ncolor/ink-900\ncolor/paper\nradius/lg\nspace"
+        },
+        {
+          "frame": 133,
+          "sha256": "cb6ceb652b15f9cd4c2701c3d6d93ff725005a34eb67ed3eb20c35dbef55eade",
+          "text": "Promo card · 468 × 600\nmotion-prompt\nOpen source\n$0\n/ forever\nYour product, in motion.\nShot recipe cards\n2.5D camera moves\nBeat-synced cuts\nRender launch film\n404\n76\n32\n32\nTOKENS\ncolor/ink-900\ncolor/paper\nradius/lg\nspace"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--brand-ink-open",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 12,
+          "sha256": "5b53bb70ec4495d8d5fe1067d29e1d8a68ae4df2e7788824df49cc6747bfc5aa",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\n▶\n↺\n3.5s"
+        },
+        {
+          "frame": 64,
+          "sha256": "f71e90e8eaff2a2b43311fe2aa83327bcec8bda26ba7660b95f573c0aa91fcba",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\nEXPLORE MOTION, FRAME BY FRAME.\n▶\n↺\n3.5s"
+        },
+        {
+          "frame": 99,
+          "sha256": "aa9728fce6556377cb92769beb6f7f8b56794551e4029a41282c2b2a0325623f",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\nEXPLORE MOTION, FRAME BY FRAME.\n▶\n↺\n3.5s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--panel-to-canvas",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "52a6bd7ba46875692fa9343db9d0c8ec15cd2fe72d715ff5d0a6441d5915cd24",
+          "text": "motion-prompt\n· STORYBOARD\nLaunch film\n1 shots pinned\nShot recipes\n5 suggested\nPick the shots for this cut.\nAdd to board\n1\nOn board\nCrash zoom punch-in\nAO\nText as mask opener\nLB\nOn board\nCursor flyover tour\nPS\nOn board\nC"
+        },
+        {
+          "frame": 93,
+          "sha256": "1e1574cbc2148dc55ddd98bda7269f94e5da82837abd0bfce2d095aebb1d7e58",
+          "text": "motion-prompt\n· STORYBOARD\nLaunch film\n1 shot pinned\nShot recipes\n5 suggested\nPick the shots for this cut.\nAdd to board\n3\nOn board\nText as mask opener\nLB\nOn board\nOn board\nGrain dissolve outro\nAO\nCrash zoom punch-in\nAO\nC"
+        },
+        {
+          "frame": 143,
+          "sha256": "bef3f26d7527ec758b9db43a5124f0bc924e29a20ff15140cda8030c6dd0b1ed",
+          "text": "motion-prompt\n· STORYBOARD\nLaunch film\n3 shots pinned\nShot recipes\n5 suggested\nPick the shots for this cut.\nAdd to board\n3\nOn board\nText as mask opener\nLB\nOn board\nOn board\nGrain dissolve outro\nAO\nCrash zoom punch-in\nAO\n"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--diagram-cascade",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 22,
+          "sha256": "968b65857fd08345727fb7283c6fcf87cfaba1eb64c881b8715eb1f0428e7f75",
+          "text": "Map the dat\n7 tables · 6 links\n▶\n↺\n6.0s"
+        },
+        {
+          "frame": 112,
+          "sha256": "c49316e347e1a475bfc0542b40a81b8927e3fcc69c69219a2cf16780bd9c1975",
+          "text": "Map the data model for motion-prompt\n7 tables · 6 links\nProject\nid\nPK\nuuid\ntitle\ntext\nStoryboard\nid\nPK\nuuid\nproj_id\nFK\nuuid\nRenderJob\nid\nPK\nuuid\nproj_id\nFK\nuuid\n▶\n↺\n6.0s"
+        },
+        {
+          "frame": 171,
+          "sha256": "495919833bf75cb204a32836dbf2ecf41860c6bdbd758bad6cc8594d326dabdf",
+          "text": "Map the data model for motion-prompt\n7 tables · 6 links\nProject\nid\nPK\nuuid\ntitle\ntext\nStoryboard\nid\nPK\nuuid\nproj_id\nFK\nuuid\nRenderJob\nid\nPK\nuuid\nproj_id\nFK\nuuid\nShot\nboard_id\nFK\nuuid\nframes\nint\nRecipe\nshot_id\nFK\nuuid\nmov"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--card-flip-reveal",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "22d6b9a61c4b49d41e0903c15103a697e8a26dd7249f3688793a9f8c40f5f607",
+          "text": "MOTION-PROMPT · LAUNCH RESULTS\nThree features. Three outcomes.\n01\nFEATURE\nMake a 30s launch film,\nopen on a crash zoom and\nend on the logo sting.\nTab\nto accept\nPrompt\nOne line in, a whole film out.\nPROMPT\nBEFORE\n48 min\nW"
+        },
+        {
+          "frame": 93,
+          "sha256": "c29c080f4e741ac103c23a2f9016d1f092263b2e28a373f1d52b4a5974cdcb68",
+          "text": "MOTION-PROMPT · LAUNCH RESULTS\nThree features. Three outcomes.\n01\nFEATURE\nMake a 30s launch film,\nopen on a crash zoom and\nend on the logo sting.\nTab\nto accept\nPrompt\nOne line in, a whole film out.\nPROMPT\nBEFORE\n48 min\nW"
+        },
+        {
+          "frame": 143,
+          "sha256": "a214fc6d851d3e134a937f37d6540a80a3ea0a760bc8979a46281883030a41d8",
+          "text": "MOTION-PROMPT · LAUNCH RESULTS\nThree features. Three outcomes.\n01\nFEATURE\nMake a 30s launch film,\nopen on a crash zoom and\nend on the logo sting.\nTab\nto accept\nPrompt\nOne line in, a whole film out.\nPROMPT\nBEFORE\n48 min\nW"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--card-flock-tumble",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 16,
+          "sha256": "5048fea9a01daf78883bb9e9445719dcea7545d7d0a97c520f0d1db3f2cf6e7a",
+          "text": "EXPLORE MOTION · EXPLORE MOTION · EXPLORE MOTION ·\nEXPLORE MOTION · EXPLORE MOTION · EXPLORE MOTION ·\nmotion-prompt\nHome\nInbox\nShots\nRenders\nGallery\nJL\nJamie Lee\nInbox\nAK\nMR\nJL\n+ New\n5 unread · Today\nAK\nAna Kim\nApproved "
+        },
+        {
+          "frame": 84,
+          "sha256": "23c0b8a3a81b581ce7b64c03f0b7c2c4cf81db5b29bb2569fef39a98299baab7",
+          "text": "motion-prompt\nCINEMATIC\nExplore motion, frame by frame.\n▶\n↺\n4.5s"
+        },
+        {
+          "frame": 128,
+          "sha256": "d721bd5b1c298aabf1c2396891fcbb708ecdba705b9d50c77d3a71d3a847d26d",
+          "text": "motion-prompt\nCINEMATIC\nExplore motion, frame by frame.\n▶\n↺\n4.5s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--card-stack",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "e6dc66535294e0456b21d121829769b8e61c73c938a4e5613a9738b2ea08ee2d",
+          "text": "motion-prompt · shot recipes\n01 / 09\nStart from a shot recipe.\nEDIT · 6 TRACKS\nBeat-synced cuts\n5.3s · 30 fps\nNine shot recipes. Every one ready to render.\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 93,
+          "sha256": "af3c21ede2d487d948322705ec412736d86636feaf2d31b5232545a441927213",
+          "text": "motion-prompt · shot recipes\n09 / 09\nStart from a shot recipe.\nEDIT · 6 TRACKS\nBeat-synced cuts\n5.3s · 30 fps\nDATA · 7 BARS\nBar chart rise\n2.4s · 30 fps\n+38%\nCHART · LIVE DRAW\nGrowth line draw\n5.2s · 30 fps\nDATA · 3 RING"
+        },
+        {
+          "frame": 143,
+          "sha256": "22502427fad736faa820e3114a4554a902c5f35a4cfd917fcc1b260bf58b28d1",
+          "text": "motion-prompt · shot recipes\n09 / 09\nStart from a shot recipe.\nEDIT · 6 TRACKS\nBeat-synced cuts\n5.3s · 30 fps\nDATA · 7 BARS\nBar chart rise\n2.4s · 30 fps\n+38%\nCHART · LIVE DRAW\nGrowth line draw\n5.2s · 30 fps\nDATA · 3 RING"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--carousel-3d",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "0b6d92d09a516cb59de5761c87d0bda268cce26b2abfb160c9f673ad12ffe76e",
+          "text": "SHOT 01\n●\n120\nbpm\nBeat Cuts\nEDIT · ON THE BEAT\nSHOT 01\n●\n120\nbpm\nBeat Cuts\nEDIT · ON THE BEAT\nSHOT 02\n●\n38°\ntilt\nSteep Tilt\nCAMERA · GLIDE\nSHOT 02\n●\n38°\ntilt\nSteep Tilt\nCAMERA · GLIDE\nSHOT 03\n●\n−14\nLUFS\nSound Design\nSFX "
+        },
+        {
+          "frame": 104,
+          "sha256": "a57390f584f07324fe655fe86d91727c4490a34cf843b1ebae6d1341e35c74e9",
+          "text": "SHOT 01\n●\n120\nbpm\nBeat Cuts\nEDIT · ON THE BEAT\nSHOT 01\n●\n120\nbpm\nBeat Cuts\nEDIT · ON THE BEAT\nSHOT 02\n●\n38°\ntilt\nSteep Tilt\nCAMERA · GLIDE\nSHOT 02\n●\n38°\ntilt\nSteep Tilt\nCAMERA · GLIDE\nSHOT 03\n●\n−14\nLUFS\nSound Design\nSFX "
+        },
+        {
+          "frame": 160,
+          "sha256": "14caa8bf4b8551c077a60e6a0c906daa01a4d9d640e6e8f46421fc8b2fa6d787",
+          "text": "SHOT 01\n●\n120\nbpm\nBeat Cuts\nEDIT · ON THE BEAT\nSHOT 01\n●\n120\nbpm\nBeat Cuts\nEDIT · ON THE BEAT\nSHOT 02\n●\n38°\ntilt\nSteep Tilt\nCAMERA · GLIDE\nSHOT 02\n●\n38°\ntilt\nSteep Tilt\nCAMERA · GLIDE\nSHOT 03\n●\n−14\nLUFS\nSound Design\nSFX "
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--oscilloscope-stream",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "75fa8228e41f604eb37d23c43b3fb1fd886160a42bd47476ba7dcd4ae5d5462b",
+          "text": "motion-prompt\nRENDER-FARM · PROD · FPS\nLIVE\n1,058\nfps\np99 frame time\n40ms\nFailed jobs\n0.02%\n−50s\n−40s\n−30s\n−20s\n−10s\nnow\n3k\n2k\n1k\n▶\n↺\n5.5s"
+        },
+        {
+          "frame": 102,
+          "sha256": "ecaefb242e5799d2eaabd45eb9c1cbe488794e24e5c3b621c80c827ddf6794a5",
+          "text": "motion-prompt\nRENDER-FARM · PROD · FPS\nLIVE\n967\nfps\np99 frame time\n44ms\nFailed jobs\n0.02%\n−50s\n−40s\n−30s\n−20s\n−10s\nnow\n3k\n2k\n1k\nBURST\n2,453 fps\n▶\n↺\n5.5s"
+        },
+        {
+          "frame": 157,
+          "sha256": "c9cfa4fa838bfd0d211592aad291449806b625df6b048bf2ac68fd4832e333de",
+          "text": "motion-prompt\nRENDER-FARM · PROD · FPS\nPAUSED\n1,329\nfps\np99 frame time\n42ms\nFailed jobs\n0.02%\n−50s\n−40s\n−30s\n−20s\n−10s\nnow\n3k\n2k\n1k\nBURST\n2,453 fps\n▶\n↺\n5.5s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--unit-dot-swarm-regroup",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 23,
+          "sha256": "eabe4735d79df7eff660e63086a5c872160417a560308a97ff8fe2b35dedfe1e",
+          "text": "motion-prompt\n· RENDERS · Q3 2026\nEvery dot is 40 renders\nSplit by format\nStacked by format\nTotal renders\nPromo\n7,210\nLaunch film\n4,102\nExplainer\n1,535\nEach dot ≈ 40 renders\n▶\n↺\n6.4s"
+        },
+        {
+          "frame": 119,
+          "sha256": "0dd5bf1a0ce0d6c2571e17fb089758c47980675875a4c995b96a907eb2aa2c71",
+          "text": "motion-prompt\n· RENDERS · Q3 2026\nEvery dot is 40 renders\nSplit by format\nStacked by format\nTotal renders\nPromo\n7,210\nLaunch film\n4,102\nExplainer\n1,535\nEach dot ≈ 40 renders\n▶\n↺\n6.4s"
+        },
+        {
+          "frame": 182,
+          "sha256": "a9000e02a2c15d131865cdb5ca4f43ecc1b1f04c7be6c854b125bb8c98606dba",
+          "text": "motion-prompt\n· RENDERS · Q3 2026\nEvery dot is 40 renders\nSplit by format\nStacked by format\nTotal renders\nPromo\n7,210\nLaunch film\n4,102\nExplainer\n1,535\nEach dot ≈ 40 renders\n▶\n↺\n6.4s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--axis-rescale-shock",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "fc9e238b8220f8da09666bbadfe96e7ff887f413f1470bf883a8acbc16e8402e",
+          "text": "motion-prompt\n· RENDERS · FY2026\nMonthly renders\nFY TOTAL\n493k\n0\n25k\n100k\n50k\n200k\n75k\n300k\n100k\n400k\nJan\nFeb\nMar\nApr\nMay\nJun\nJul\nAug\nSep\nOct\nNov\nDec\n▶\n↺\n5.6s"
+        },
+        {
+          "frame": 104,
+          "sha256": "16b94b88ef1ac118cfd77043e1704d4539a045ac25620ec890de84d7eb5d1380",
+          "text": "motion-prompt\n· RENDERS · FY2026\nMonthly renders\nFY TOTAL\n493k\n0\n25k\n100k\n50k\n200k\n75k\n300k\n100k\n400k\nJan\nFeb\nMar\nApr\nMay\nJun\nJul\nAug\nSep\nOct\nNov\nDec\n▶\n↺\n5.6s"
+        },
+        {
+          "frame": 160,
+          "sha256": "ebf4ba23c9cb5182c67659a19299fbc6c9973f5a50119a45257f47fefd8926de",
+          "text": "motion-prompt\n· RENDERS · FY2026\nMonthly renders\nFY TOTAL\n833k\n0\n25k\n100k\n50k\n200k\n75k\n300k\n100k\n400k\nJan\nFeb\nMar\nApr\nMay\nJun\nJul\nAug\nSep\nOct\nNov\nDec\n340k\n▲ 372% vs Nov\n▶\n↺\n5.6s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--chip-grid-single-select-blackout",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "e987d73dd0795bebfd9fe5aa38fd6c2d5a81a5a17f7670286974f1863a60d833",
+          "text": "motion-prompt\n· BILLING CYCLE\nHow would you like to pay?\nAnnual billing\nMonthly billing\nTwo-year commitment\nStudent\nNonprofit rate\n$42.00\n$34.44\n/mo\nSave 18% · billed $413.28 yearly\n▶\n↺\n5.5s"
+        },
+        {
+          "frame": 102,
+          "sha256": "0076283cfb4ba31906490f2a1eb2e0e9d528a7f4ff8c523f08b58ae81b203e1d",
+          "text": "motion-prompt\n· BILLING CYCLE\nHow would you like to pay?\nAnnual billing\nMonthly billing\nTwo-year commitment\nStudent\nNonprofit rate\n$42.00\n$34.44\n/mo\nSave 18% · billed $413.28 yearly\n▶\n↺\n5.5s"
+        },
+        {
+          "frame": 157,
+          "sha256": "e61d64dfcc8c12433e3a10b3441afbf72da5ede167c876610248d05df9054f58",
+          "text": "motion-prompt\n· BILLING CYCLE\nHow would you like to pay?\nAnnual billing\nMonthly billing\nTwo-year commitment\nStudent\nNonprofit rate\n$42.00\n$34.44\n/mo\nSave 18% · billed $413.28 yearly\n▶\n↺\n5.5s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--circle-match-iris",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "1849f8d25c3c1dfbb8d0c6c92d47f44df9a520d1f4f9c1e3791b70880fd9af40",
+          "text": "motion-prompt\n· BERLIN STUDIO\nWeek 41\nShots rendered\n01\nJO\nJonas Ortega\nLisbon · 7 films\n+8\n61\n02\nAS\nAiko Sato\nOsaka · 6 films\n+3\n53\n03\nYou\nBerlin · 6 films\n+5\n47\n04\nLB\nLena Brandt\nBerlin · 5 films\n−1\n44\n05\nTN\nTheo Nakam"
+        },
+        {
+          "frame": 102,
+          "sha256": "71fcb69681be2fabaad63c7d2823841eeaa12af5786489f721cc9258180449d7",
+          "text": "motion-prompt\n· BERLIN STUDIO\nWeek 41\nShots rendered\n01\nJO\nJonas Ortega\nLisbon · 7 films\n+8\n61\n02\nAS\nAiko Sato\nOsaka · 6 films\n+3\n53\n03\nYou\nBerlin · 6 films\n+5\n47\n04\nLB\nLena Brandt\nBerlin · 5 films\n−1\n44\n05\nTN\nTheo Nakam"
+        },
+        {
+          "frame": 157,
+          "sha256": "9a3f01eba848dd1714d5afccdaaf8f35c68ec92f5487d19b7ff6f78a44e00d5a",
+          "text": "motion-prompt\n· BERLIN STUDIO\nWeek 41\nShots rendered\n01\nJO\nJonas Ortega\nLisbon · 7 films\n+8\n61\n02\nAS\nAiko Sato\nOsaka · 6 films\n+3\n53\n03\nYou\nBerlin · 6 films\n+5\n47\n04\nLB\nLena Brandt\nBerlin · 5 films\n−1\n44\n05\nTN\nTheo Nakam"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--cloner-depth-echo",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "df11a16bab2887548f6834cb6d57d71221cb80cd9dd45758e4f7f5beeea9ccae",
+          "text": "launch-film\nS01\n30fps\n1080P\nS01\nS02\nS03\nS04\nS05\nS06\nS07\nS08\nOne prompt.\nEight shots.\n×\n1\nshot rendered\n▶\n↺\n4.6s"
+        },
+        {
+          "frame": 86,
+          "sha256": "8cf8e8d40ea3f7f045690c31ea801f2191f57927094e1a1872c21c5dd462100d",
+          "text": "launch-film\nS01\n30fps\n1080P\nS01\nS02\nS03\nS04\nS05\nS06\nS07\nS08\nOne prompt.\nEight shots.\n×\n7\n8\nshots rendered · one prompt\n▶\n↺\n4.6s"
+        },
+        {
+          "frame": 131,
+          "sha256": "e28d9b10a330cd22b8d27c5fcb85fd9f0274b1a1edb85cd61b6dec160d935d8e",
+          "text": "launch-film\nS01\n30fps\n1080P\nS01\nS02\nS03\nS04\nS05\nS06\nS07\nS08\nOne prompt.\nEight shots.\n×\n7\n8\nshots rendered · one prompt\n▶\n↺\n4.6s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--cast-ensemble",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 19,
+          "sha256": "ea9f9436778604b8776977046d8da663fb2e1c15c2da968d1ca00974a9394381",
+          "text": "Open on a crash zoom\nInes · 4 votes\nLogo sting outro\nKofi · In review\nBeat map at 120 BPM\nMei · 2 comments\nReal page captures\nTomás · Due Wed\nRenders: 214\nRita · Live count\nSFX pass\nInes · Needs mix\nPROJECT BRIEF\nDue Thu"
+        },
+        {
+          "frame": 97,
+          "sha256": "ba20affbfdee663b318aad61a06535cbdd7d95a220cd0af4e44521669ff84c07",
+          "text": "Open on a crash zoom\nInes · 4 votes\nLogo sting outro\nKofi · In review\nBeat map at 120 BPM\nMei · 2 comments\nReal page captures\nTomás · Due Wed\nRenders: 214\nRita · Live count\nSFX pass\nInes · Needs mix\nPROJECT BRIEF\nDue Thu"
+        },
+        {
+          "frame": 148,
+          "sha256": "c8cf4c7adecfbcfd03a2319fc6f3ea2c30f59e5018491eadf541e1c1d53ad6e1",
+          "text": "Open on a crash zoom\nInes · 4 votes\nLogo sting outro\nKofi · In review\nBeat map at 120 BPM\nMei · 2 comments\nReal page captures\nTomás · Due Wed\nRenders: 214\nRita · Live count\nSFX pass\nInes · Needs mix\nPROJECT BRIEF\nDue Thu"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--countdown-arc-scatter",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 12,
+          "sha256": "ff7696192a52381d5ef45688a3286a456dc83acadeaff1245782985cc540adce",
+          "text": "SETUP TIME\nmotion-prompt\n28\n22\n17\n10\n5\n4\nmin\nto\ninstall\n$ Explore motion-prompt\n▶\n↺\n3.3s"
+        },
+        {
+          "frame": 62,
+          "sha256": "a145e634e3bdf4b1614c8b77d91fcd4c1b0ce5ece103d89141c09e65c463f1f7",
+          "text": "SETUP TIME\nmotion-prompt\n5\nmin\nto\ninstall\n$ Explore motion-prompt\n▶\n↺\n3.3s"
+        },
+        {
+          "frame": 95,
+          "sha256": "d29a7cc315bd03a798aa8cc24b0aeecb99d24dac05d78301783cf6fd976c263e",
+          "text": "SETUP TIME\nmotion-prompt\n5\nmin\nto\ninstall\n$ Explore motion-prompt\n▶\n↺\n3.3s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--crane-rise-reveal",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "5ea44139bb5e4524def6ec66ad83e54742348ceb4aea220804a54407ad91f2fc",
+          "text": "motion-prompt\nShots\nRender queue\nTimeline\nWorkbench\nGallery\nSearch shots…\n⌘K\nLIVE · RENDER FARM\nRender queue\nUpdated live · 1080p · 30 fps · 4 render workers\n0\nframes rendered today ▲ 12.4%\nSHOT\nCUT\nRECIPE CARD\nETA\nSTATU"
+        },
+        {
+          "frame": 102,
+          "sha256": "c3eb09cb7a3a2b5dce3510f60ea8cdbac74e91b63c111479614e4e7c060ca202",
+          "text": "motion-prompt\nShots\nRender queue\nTimeline\nWorkbench\nGallery\nSearch shots…\n⌘K\nLIVE · RENDER FARM\nRender queue\nUpdated live · 1080p · 30 fps · 4 render workers\n47,947\nframes rendered today ▲ 12.4%\nSHOT\nCUT\nRECIPE CARD\nETA\n"
+        },
+        {
+          "frame": 157,
+          "sha256": "7f4385da5fe671e4b9d00c65b075113f6ebbc0d53afa2b622f70a5649ae9090f",
+          "text": "motion-prompt\nShots\nRender queue\nTimeline\nWorkbench\nGallery\nSearch shots…\n⌘K\nLIVE · RENDER FARM\nRender queue\nUpdated live · 1080p · 30 fps · 4 render workers\n48,210\nframes rendered today ▲ 12.4%\nSHOT\nCUT\nRECIPE CARD\nETA\n"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--crash-zoom-punch",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 16,
+          "sha256": "40c519dd4d7387cc1e32f0cd48d0b86024069f056fc06c39cd8884852068ddbc",
+          "text": "localhost:3000/projects\n▶\n↺\n4.4s"
+        },
+        {
+          "frame": 82,
+          "sha256": "8e012210bc872c63ff2f77a3bb3e99591996bfc9be9ba1752acc7393c01fc247",
+          "text": "localhost:3000/projects\nIN FOCUS · EFFICIENT MODELS\n−41%\ninference cost\nat equal accuracy, routed per query\n▶\n↺\n4.4s"
+        },
+        {
+          "frame": 125,
+          "sha256": "19e0d38e05e70c6d341607490d2e0dfd7cbe8f1eba1781f57a1abae77db84607",
+          "text": "localhost:3000/projects\nIN FOCUS · EFFICIENT MODELS\n−41%\ninference cost\nat equal accuracy, routed per query\n▶\n↺\n4.4s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--cursor-flyover",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 29,
+          "sha256": "2a707675e249fce52adccd80f7dba81df7f7c609e5cf12d6cf1d26cbe475a10c",
+          "text": "motion-prompt\nOverview\nShots\nRenders\nReleases\nSearch shots ⌘K\nFrames rendered\nLast 30 days\n7D\n30D\n90D\n2.48M\n7.31M\n▲ 18.2%\nShot previews\nWeekly · Sep\n48.2k\nSep 1\nSep 8\nSep 15\nSep 22\nSep 29\nSEP 22\n51,204\n+12%\nRelease · v4."
+        },
+        {
+          "frame": 149,
+          "sha256": "b9c58441802ccb00a3a6d9db40b8e354ab4e9e3d43050d287b8311b1bac9d884",
+          "text": "motion-prompt\nOverview\nShots\nRenders\nReleases\nSearch shots ⌘K\nFrames rendered\nLast 90 days\n7D\n30D\n90D\n2.48M\n7.31M\n▲ 24.6%\nShot previews\nWeekly · Sep\n48.2k\nSep 1\nSep 8\nSep 15\nSep 22\nSep 29\nSEP 22\n51,204\n+12%\nRelease · v4."
+        },
+        {
+          "frame": 228,
+          "sha256": "0873fab87eb35ef647ba607e077f504b91bd2060e72789c23d1753c629c781f5",
+          "text": "motion-prompt\nOverview\nShots\nRenders\nReleases\nSearch shots ⌘K\nFrames rendered\nLast 90 days\n7D\n30D\n90D\n2.48M\n7.31M\n▲ 24.6%\nShot previews\nWeekly · Sep\n48.2k\nSep 1\nSep 8\nSep 15\nSep 22\nSep 29\nSEP 22\n51,204\n+12%\nRelease · v4."
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--dataviz-landscape-open",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 22,
+          "sha256": "209c8d80369bc2b20c69a54a81a1245bd05f479f5e7d9392531c245e2541e94e",
+          "text": "motion-prompt · shot recipes\nEvery shot,\none film.\n▶\n↺\n6.0s"
+        },
+        {
+          "frame": 112,
+          "sha256": "8be0f8616846de1de2c3e5ad5b722705e9aafd93705e6e1eb5ef0a9cfbbb0380",
+          "text": "SHOT-06\nlockup\nSHOT-05\ntilt up\nSHOT-04\nbeat cut\nSHOT-03\nwhip pan\nSHOT-01\ndolly in\nSHOT-02\ncrash zoom\nmotion-prompt · shot recipes\nEvery shot,\none film.\n▶\n↺\n6.0s"
+        },
+        {
+          "frame": 171,
+          "sha256": "5c59d57618594f106a7f1fa03bccba7308f396c40d3b403218cf01dddb61cd19",
+          "text": "SHOT-06\nlockup\nSHOT-05\ntilt up\nSHOT-04\nbeat cut\nSHOT-03\nwhip pan\nSHOT-01\ndolly in\nSHOT-02\ncrash zoom\nmotion-prompt · shot recipes\nEvery shot,\none film.\n▶\n↺\n6.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--deck-deal-flyin",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "6efe5b19286b40302be954c906a57dedb9c6eeaf85602734e63e1fc8448a7428",
+          "text": "Your product,\nin motion.\n00\nREAL PAGE CAPTURES\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 93,
+          "sha256": "996aa4f728b67584c17a6c12e318645736bb0e48d1a2a010e8171ccd24ce4a3a",
+          "text": "Your product,\nin motion.\n20\nREAL PAGE CAPTURES\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 143,
+          "sha256": "9af12b74b2b66c6c8e5457efa4aae1445cec65f55bb93301bf9a490a049546b8",
+          "text": "Your product,\nin motion.\n26\nREAL PAGE CAPTURES\n▶\n↺\n5.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--multiplane",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "23beac1ca9b3940d52c863e22ced350865c543e2f54e626a8a21b92cf5382e8f",
+          "text": "IN FOCUS\nCalibration\nRouting\nEdgeAI\nBenchmark\nASR\nmotion-prompt\n2.5D CAMERA MOVES\nYour page, in depth.\nScreenshots, split into layers and flown in 2.5D.\n▶\n↺\n5.5s"
+        },
+        {
+          "frame": 102,
+          "sha256": "9928266cb108b9dd7db2b849f61009ea9bf8985d2697e967b13dd7c35385d48a",
+          "text": "IN FOCUS\nCalibration\nRouting\nEdgeAI\nBenchmark\nASR\nmotion-prompt\n2.5D CAMERA MOVES\nYour page, in depth.\nScreenshots, split into layers and flown in 2.5D.\n▶\n↺\n5.5s"
+        },
+        {
+          "frame": 157,
+          "sha256": "0fb18fb79731c5acffe9a86aaa1ba3df7008d0c7d9b199a8e8ecb53f59e0baa1",
+          "text": "IN FOCUS\nCalibration\nRouting\nEdgeAI\nBenchmark\nASR\nmotion-prompt\n2.5D CAMERA MOVES\nYour page, in depth.\nScreenshots, split into layers and flown in 2.5D.\n▶\n↺\n5.5s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--doc-park-left-pill-deal",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 21,
+          "sha256": "fac4f7dc272d09dc5d268913849eb8f40c238d4d28d831b006f997ad9d5eca85",
+          "text": "Launch film brief · motion-prompt\nA motion-prompt study · Oct 2 · 12 captures\nPRODUCT\nMotion studies for timing, rhythm, and composition.\nTakes a frontend repo, real page captures and a one-line prompt.\nA 1080p compositi"
+        },
+        {
+          "frame": 108,
+          "sha256": "f79bcc3544b7611433ee18af05c6d4aa053248d94e1ba3ad2f3b85542445f3d2",
+          "text": "Launch film brief · motion-prompt\nA motion-prompt study · Oct 2 · 12 captures\nPRODUCT\nMotion studies for timing, rhythm, and composition.\nTakes a frontend repo, real page captures and a one-line prompt.\nA 1080p compositi"
+        },
+        {
+          "frame": 165,
+          "sha256": "f3e491f1b4fb285506739372cd9f3f4cc6e04f16ef3fae734236121d0749bf96",
+          "text": "Launch film brief · motion-prompt\nA motion-prompt study · Oct 2 · 12 captures\nPRODUCT\nMotion studies for timing, rhythm, and composition.\nTakes a frontend repo, real page captures and a one-line prompt.\nA 1080p compositi"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--document-typewriter-reveal",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "ab9e8264e8e5a2f73a39f1903f619c45646b86597d25c570d9bb79e6a20e6e15",
+          "text": "From screenshot\nto showreel.\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 93,
+          "sha256": "71330344c7b2e383aaf92b55317ab365ed0b8716a338c97d8630daaeec5c8280",
+          "text": "2026 第 27 周\n7月3日\n2026-W27 · motion-prompt Weekly\n2026 第 26 周\n6月26日\n2026-W26 · motion-prompt Weekly\n2026 第 25 周\n6月19日\n2026-W25 · motion-prompt Weekly\n2026 第 24 周\n6月12日\n2026-W24 · motion-prompt Weekly\n2026 第 23 周\n6月5日\n2026"
+        },
+        {
+          "frame": 143,
+          "sha256": "33c26dea1af014331f331362cb090ed2d2f19c014e67b3af46859ea4a91b86ea",
+          "text": "2026 第 27 周\n7月3日\n2026-W27 · motion-prompt Weekly\n2026 第 26 周\n6月26日\n2026-W26 · motion-prompt Weekly\n2026 第 25 周\n6月19日\n2026-W25 · motion-prompt Weekly\n2026 第 24 周\n6月12日\n2026-W24 · motion-prompt Weekly\n2026 第 23 周\n6月5日\n2026"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--draw-svg-trace",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 16,
+          "sha256": "996419b23a2b2252e1cf9740e302889d7cef6a84fa8944ad22e7cc9547f0cbed",
+          "text": "LAUNCH FILM · RENDER\nv3 · 1080p30\nCuts on the beat\n100%\nEvery cut snaps to the downbeat. Rendered by motion-prompt.\nA\nB\nC\nD\nE\nF\nG\nH\nI\nJ\nK\nL\nENERGY · PER SHOT\nmotion-prompt\nagent · rendered 2m ago\n▶\n↺\n4.4s"
+        },
+        {
+          "frame": 82,
+          "sha256": "00c135af944284678bd29d2783f54832727e4b50049ebf6faf2d6eb63ebc2b8d",
+          "text": "LAUNCH FILM · RENDER\nv3 · 1080p30\nCuts on the beat\n100%\nEvery cut snaps to the downbeat. Rendered by motion-prompt.\nA\nB\nC\nD\nE\nF\nG\nH\nI\nJ\nK\nL\nENERGY · PER SHOT\nmotion-prompt\nagent · rendered 2m ago\n▶\n↺\n4.4s"
+        },
+        {
+          "frame": 125,
+          "sha256": "9bef3ff024e18ca1fe59dbea1019da29885699572cc665c8e87d3c26798f7669",
+          "text": "LAUNCH FILM · RENDER\nv3 · 1080p30\nCuts on the beat\n100%\nEvery cut snaps to the downbeat. Rendered by motion-prompt.\nA\nB\nC\nD\nE\nF\nG\nH\nI\nJ\nK\nL\nENERGY · PER SHOT\nmotion-prompt\nagent · rendered 2m ago\n▶\n↺\n4.4s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--contact-shadow-lift",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "c2f4092eb3fedbae7617abac220361d1c6987d1966332213fa3400a574ea93ba",
+          "text": "SHOT RECIPES · LAUNCH FILM\nPick your shot.\nWHIP PAN\n8f\nA blurred hand-off between two scenes.\n1\n2\n3\n4\n5\n6\n7\nCRASH ZOOM\n12f\nPunch in on the number that matters.\n1\n2\n3\n4\n5\n6\n7\nLOGO STING\n24f\nLands the mark on the final dow"
+        },
+        {
+          "frame": 93,
+          "sha256": "679c9fc3dc65a2b50b441c16c4aa5fd31739cfb06e871ab608e2201cc1783d86",
+          "text": "SHOT RECIPES · LAUNCH FILM\nPick your shot.\nWHIP PAN\n8f\nA blurred hand-off between two scenes.\n1\n2\n3\n4\n5\n6\n7\nCRASH ZOOM\n12f\nPunch in on the number that matters.\n1\n2\n3\n4\n5\n6\n7\nLOGO STING\n24f\nLands the mark on the final dow"
+        },
+        {
+          "frame": 143,
+          "sha256": "7fb403049621aae5d9dd18c337fcd0d5f6f657f39a3b470feabc0743bf5eb121",
+          "text": "SHOT RECIPES · LAUNCH FILM\nPick your shot.\nWHIP PAN\n8f\nA blurred hand-off between two scenes.\n1\n2\n3\n4\n5\n6\n7\nCRASH ZOOM\n12f\nPunch in on the number that matters.\n1\n2\n3\n4\n5\n6\n7\nLOGO STING\n24f\nLands the mark on the final dow"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--flying-words",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 22,
+          "sha256": "b5ba9fd14da72ac60cba2850dde13bb69d3f83fcff0f7420a5d4caf37232bd6b",
+          "text": "Timeline\nKeyframes\nEasing\nCamera\nDepth\nParallax\nMotion blur\nSprings\nLayers\nShot cards\nTypography\nLighting\nGrain\nRemotion\nBeat grid\nStagger\nTransitions\nColor\nWorkbench\nAudio sync\nStoryboard\nOrbit\nmotion-prompt\nExplore mot"
+        },
+        {
+          "frame": 112,
+          "sha256": "9b35d8fe6050b169c0014363be959515c1075ab853215796724afc09c12c7971",
+          "text": "Timeline\nKeyframes\nEasing\nCamera\nDepth\nParallax\nMotion blur\nSprings\nLayers\nShot cards\nTypography\nLighting\nGrain\nRemotion\nBeat grid\nStagger\nTransitions\nColor\nWorkbench\nAudio sync\nStoryboard\nOrbit\nmotion-prompt\nExplore mot"
+        },
+        {
+          "frame": 171,
+          "sha256": "d857e1206e5c6aa4adb78e70ae6af8f619317e71f8bafacec0ad317800640348",
+          "text": "Timeline\nKeyframes\nEasing\nCamera\nDepth\nParallax\nMotion blur\nSprings\nLayers\nShot cards\nTypography\nLighting\nGrain\nRemotion\nBeat grid\nStagger\nTransitions\nColor\nWorkbench\nAudio sync\nStoryboard\nOrbit\nmotion-prompt\nExplore mot"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--fracture",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 19,
+          "sha256": "0ece918dc0648196573b0c319ef8c4249bd04d2067d5bf2dfc280ff983eb7822",
+          "text": "INTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\n"
+        },
+        {
+          "frame": 97,
+          "sha256": "2417bd1c6e4f28ee656c31fadb8bd5786d7bf6a1b2cc55a059c1d8372bdd55e8",
+          "text": "INTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\n"
+        },
+        {
+          "frame": 148,
+          "sha256": "bc6a201bb0003ce140670a900d18646f3b9dc9451eb17db3c112f2a193c4a624",
+          "text": "INTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\nmotion-prompt\nINTRODUCING\n"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--reticle-lock-on",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 11,
+          "sha256": "7c9eae60afa93a555561641d56ce3767967a79139c1bfc038de8745e65f4998d",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        },
+        {
+          "frame": 56,
+          "sha256": "3bfc298ac72990008514bb3310ed7151433b1103ab0f28fa122c3a3333c86c2c",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        },
+        {
+          "frame": 86,
+          "sha256": "27a8e311261abfae1ea772a449c50e2d7e072c21aca5c9782ecfd49a22b71b70",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--needle-sweep-selftest",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "b3308958043836f0f1b45f7279bcefa39268c660a4b90b511671353baa76bd46",
+          "text": "Render node health\nmotion-prompt · render-node-02 · 3 sensors\nRunning self-test…\n0\n10\n20\n30\n40\n50\n60\n70\n80\n90\n100\n70%\nCPU\n0\n10\n20\n30\n40\n50\n60\n70\n80\n90\n100\n44%\nGPU\n0\n10\n20\n30\n40\n50\n60\n70\n80\n90\n100\n87%\nNETWORK\n▶\n↺\n4.7s"
+        },
+        {
+          "frame": 87,
+          "sha256": "3a2de204f6f2f2166a46f190cc27dfa88c90bf7b5ee941d3f1caa77a4c93af41",
+          "text": "Render node health\nmotion-prompt · render-node-02 · 3 sensors\nReady to render\n0\n10\n20\n30\n40\n50\n60\n70\n80\n90\n100\n70%\nCPU\n0\n10\n20\n30\n40\n50\n60\n70\n80\n90\n100\n44%\nGPU\n0\n10\n20\n30\n40\n50\n60\n70\n80\n90\n100\n87%\nNETWORK\n▶\n↺\n4.7s"
+        },
+        {
+          "frame": 133,
+          "sha256": "a999f24b9866ec6cd4682a759b495972cbf79e3e53f81083256121aec270216a",
+          "text": "Render node health\nmotion-prompt · render-node-02 · 3 sensors\nReady to render\n0\n10\n20\n30\n40\n50\n60\n70\n80\n90\n100\n70%\nCPU\n0\n10\n20\n30\n40\n50\n60\n70\n80\n90\n100\n44%\nGPU\n0\n10\n20\n30\n40\n50\n60\n70\n80\n90\n100\n87%\nNETWORK\n▶\n↺\n4.7s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--tape-scroll-fixed-pointer",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "6a200289a2ff792841306df02a204610477f386679561e6cd6ef7db3e6cd0e0c",
+          "text": "0\n50\n100\n150\nOLD LIMIT\n69\nk\nmotion-prompt · FRAMES / HOUR\nThroughput\ntripled.\n▲ 200%\n140k → 420k\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 93,
+          "sha256": "ed803f4c57bd4660f1ff891c765db89c27d8c77e322c7952bbb333e584d6066d",
+          "text": "300\n350\n400\n450\n500\nNEW LIMIT\n416\nk\nmotion-prompt · FRAMES / HOUR\nThroughput\ntripled.\n▲ 200%\n140k → 420k\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 143,
+          "sha256": "a0508eee6cb6fa68516639c0b6863cbea88f16b1f943a955ba99a6a24e6cd457",
+          "text": "300\n350\n400\n450\n500\n550\nNEW LIMIT\n420\nk\nmotion-prompt · FRAMES / HOUR\nThroughput\ntripled.\n▲ 200%\n140k → 420k\n▶\n↺\n5.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--glass-pill-dictation-typing",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 12,
+          "sha256": "9af95c4662e007e6981e767ab1351dc69c004bf9031184c624f3f17d4660be72",
+          "text": "Cu\nmotion-prompt\n· speak or type\n▶\n↺\n3.3s"
+        },
+        {
+          "frame": 62,
+          "sha256": "1dadaff11f3940f3c160ef115a0d245da8044c589766089cec5244d6a2e586c9",
+          "text": "Cut a launch film for my ap\nmotion-prompt\n· speak or type\n▶\n↺\n3.3s"
+        },
+        {
+          "frame": 95,
+          "sha256": "3d2900cdb1fe6a1ac9420e2808b312b6ee6ac187ecf26932cb034ea0367be112",
+          "text": "Cut a launch film for my app\nmotion-prompt\n· speak or type\n▶\n↺\n3.3s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--glitch-cycle",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "bc8096678875520559f3ba45b2d2374aeb522a597f9f4defd1553afbf446afd0",
+          "text": "RENDERING\n·\nmotion-prompt/launch-film\n#4127\n \n \nS\nT\nO\nR\nY\nB\nO\nA\nR\nD\nI\nN\nG\n \n \nSTEP 1/4\n14%\nCrafted with motion-prompt\n▶\n↺\n5.6s"
+        },
+        {
+          "frame": 104,
+          "sha256": "b216dfd579548ba1ae25393a85ed4e7a3b25ab722f9ae3731321a59f6c9ce460",
+          "text": "RENDERING\n·\nmotion-prompt/launch-film\n#4127\nR\nE\nN\nD\nE\nR\nI\nN\nG\n \nF\nR\nA\nM\nE\nS\n \nSTEP 3/4\n74%\nCrafted with motion-prompt\n▶\n↺\n5.6s"
+        },
+        {
+          "frame": 160,
+          "sha256": "18484ef2804e1d39c18b7dfa4736a230cd1e4011335bc20e15d59825e52dcfa0",
+          "text": "RENDERED\n·\nmotion-prompt/launch-film\n#4127\n \n \nR\nE\nA\nD\nY\n \nT\nO\n \nS\nH\nI\nP\n \n \nSTEP 4/4\n100%\nCrafted with motion-prompt\n▶\n↺\n5.6s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--glow-orb-ambient",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "782e8b027bdfd60d3af3735799a4642c3a0950b08af1740bb3df5ce2fddaea2e",
+          "text": "motion-prompt\nNow playing\nLaunch film\nBeat-synced cuts · film-grade SFX\n00:42\nREMAINING\n▶\n↺\n5.7s"
+        },
+        {
+          "frame": 105,
+          "sha256": "d4a8f3053d566aace0cad9855bc1d431d4a6425239ece6d7fcf023f4436cfaad",
+          "text": "motion-prompt\nNow playing\nLaunch film\nBeat-synced cuts · film-grade SFX\n00:39\nREMAINING\n▶\n↺\n5.7s"
+        },
+        {
+          "frame": 162,
+          "sha256": "3137a72b8621efa4bbc2a558699ae9bb0e68d0d9dbc3db29e3b112a6bc6e5d99",
+          "text": "motion-prompt\nNow playing\nLaunch film\nBeat-synced cuts · film-grade SFX\n00:38\nREMAINING\n▶\n↺\n5.7s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--flyline-arc",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "7088bb1f38c4551762b6572ceccfbbcd1a1f3725d4c9dc0d3b1a5f1e0c52d6e3",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        },
+        {
+          "frame": 87,
+          "sha256": "2c6ea406f07ca0f22c355a63e0cd1b7d04f229b9bda4cf3893a51a8af1e2d3fc",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        },
+        {
+          "frame": 133,
+          "sha256": "505aed165d33e74c448115621d2ea26a73e3180fe685b51e8de788da4d89948e",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--orb-flyline-relay",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "1beee2ac33d0a33705ca9bc37ab908fa9fc3000b1dcc1389c89541aea3f3a8c5",
+          "text": "Brief\nOne prompt · 1 page\nStoryboard\n8 shots · beat-synced\nShip\nlaunch-film.mp4\nSay it once. motion-prompt does the rest.\n▶\n↺\n5.5s"
+        },
+        {
+          "frame": 102,
+          "sha256": "46a048a74beba80b6a4deef30b48c98157a34ff98de6559da3b52db56b377c0e",
+          "text": "Brief\nOne prompt · 1 page\nStoryboard\n8 shots · beat-synced\nShip\nlaunch-film.mp4\nSay it once. motion-prompt does the rest.\n▶\n↺\n5.5s"
+        },
+        {
+          "frame": 157,
+          "sha256": "9f9c59481324fe00e997e6dc57d2c5216efb7e2b88275238860d93cd07470f25",
+          "text": "Brief\nOne prompt · 1 page\nStoryboard\n8 shots · beat-synced\nShip\nlaunch-film.mp4\nSay it once. motion-prompt does the rest.\n▶\n↺\n5.5s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--gradient-transition",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 24,
+          "sha256": "afa8375acf0bc775a3e7c3c991924bc2c287d927cc5730e618a2d9464ae1efb5",
+          "text": "Bend light.\nlinear-gradient(109deg, …)\n01 / 03\n▶\n↺\n6.7s"
+        },
+        {
+          "frame": 124,
+          "sha256": "09281e0983c740b5ce05355f874fd4bc5c11e2321528a8cc993ab69b7930e606",
+          "text": "Focus it.\nINTRODUCING\nmotion-prompt\nExplore motion, frame by frame.\nradial-gradient(circle 80% at 68% 38%)\n02 / 03\n▶\n↺\n6.7s"
+        },
+        {
+          "frame": 190,
+          "sha256": "912e4596c5f25ff3fab064636cb465e978230ae7a8aeb3073d1ea6e7a9d995ac",
+          "text": "INTRODUCING\nmotion-prompt\nExplore motion, frame by frame.\nconic-gradient(from 248deg at 64% 54%)\n03 / 03\n▶\n↺\n6.7s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--gradient-word-sweep",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 13,
+          "sha256": "e21ade5373099e87d93b3a8654d7b5d327eb3461b5c604c382be63a931b7d349",
+          "text": "Supercharged\nSupercharged\nSupercharged\nSupercharged\nSupercharged\nSupercharged\nSupercharged\n product films\nmade with motion-prompt\n▶\n↺\n3.5s"
+        },
+        {
+          "frame": 65,
+          "sha256": "9130d7b26e5e5f7d42c2402be8d44fb0e7fffd5eae46bb39c5463fa38a80c69c",
+          "text": "Supercharged\nSupercharged\nSupercharged\nSupercharged\nSupercharged\n product films\nmade with motion-prompt\n▶\n↺\n3.5s"
+        },
+        {
+          "frame": 100,
+          "sha256": "34870820dc505ee72f597ed13d66cc351d620c16543ca38776e88d15fe6db136",
+          "text": "Supercharged\nSupercharged\nSupercharged\nSupercharged\nSupercharged\n product films\nmade with motion-prompt\n▶\n↺\n3.5s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--grain-dissolve",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 7,
+          "sha256": "f899e87fcdb39f11d647d39780d288d15fcb1ad18206437052cf2098d031d969",
+          "text": "{ motion-prompt. Now Live }\nmotion-prompt\n▶\n↺\n2.0s"
+        },
+        {
+          "frame": 37,
+          "sha256": "572363aa99bbe09cba02d69814b0d08c8d325be52fdc2bb87d52dea6cd470918",
+          "text": "{ motion-prompt. Now Live }\nmotion-prompt\n▶\n↺\n2.0s"
+        },
+        {
+          "frame": 57,
+          "sha256": "b943803a90d7dc5760c57ce4c0130fd7582c9e5d677c03c90948e3f9034a2437",
+          "text": "{ motion-prompt. Now Live }\nmotion-prompt\n▶\n↺\n2.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--graze-face-tour",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "72b5c124b4f55ea140bd1d300e552121dd88753d2759dc5ef128ea77159dae9c",
+          "text": "Shot recipes\nStoryboards\nRenders\nMore\nSPACES\nSPACES\nO\nOpening\nO\nOpening\nC\nCamera moves\nC\nCamera moves\nT\nTransitions\nT\nTransitions\nRecipe handbook\nRecipe handbook\nWhip pans\nWhip pans\nMatch cuts\nMatch cuts\nMatch cuts\nMatch"
+        },
+        {
+          "frame": 93,
+          "sha256": "24f0b978176d59c4dbc327b0ddd2d033ba9b4a7fc2c447cf69f1aba73c8169d2",
+          "text": "Shot recipe cards\nLaunch film\nBeat-synced cuts\nRender queue\nmotion-prompt\nHome\n3\nInbox\nCompany\nPeople & Teams\nGoals\nDocs\nHome\nHome\nSearch shots, recipes…\n⌘K\nTodo\nComments\nDone\nDelegated\nTodo\nComments\nDone\nDelegated\nList\n"
+        },
+        {
+          "frame": 143,
+          "sha256": "87eda25cdf3c791f2bd3bc5193f1f90b75d97487de4cf1cac3e99086ca29d2c5",
+          "text": "Todo\nComments\nDone\nDelegated\nList\nGallery\nFilter\nGroup\nSort\nTODAY\nTASK NAME\nPROGRESS\nDUE\nRender launch film\nToday\nAdd shot: crash zoom\nToday\nBeat-sync the cuts\nTomorrow\nExplore the sequence\nFri\nExplore the sequence\nFri\nT"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--hashtag-to-pill-materialize",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 14,
+          "sha256": "c072a0a9b4a841ec62f75cabdf9f4988b2c71a58ec1f47df8f7e92b7c3fcb31f",
+          "text": "#s\n▶\n↺\n4.0s"
+        },
+        {
+          "frame": 74,
+          "sha256": "fd240236d9552b4abddf458584eb4ceebd8c3b10117be158041909b7450083e7",
+          "text": "shots\n▶\n↺\n4.0s"
+        },
+        {
+          "frame": 114,
+          "sha256": "c44c196c13e46b44c53a92691bf19fa4eeba77af407661856b46de6d82fc676b",
+          "text": "Notes\n/\nShots\nEdited just now\nMy favorite shots\nA few camera moves I keep stealing from\nmotion-prompt: the crash zoom, the orbit,\nthe whip pan. Welcome. Bring popcorn.\nshots\n▶\n↺\n4.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--icon-field-colorize",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "9c38fb4a0cf859d1c6dcbe04e2baebb8614388ef30317bdb19e09da6d6de27cc",
+          "text": "motion-prompt\nEvery shot,\none place.\n▶\n↺\n5.7s"
+        },
+        {
+          "frame": 105,
+          "sha256": "8c36300f49da71e7a85babb1a92f08c2c407235705336f83b479f57eda077b7e",
+          "text": "motion-prompt\nEvery shot,\none place.\n▶\n↺\n5.7s"
+        },
+        {
+          "frame": 162,
+          "sha256": "905290d2a4d7fe89baa9e05b03982b60ca861fccc90787636261499d3dccbeb6",
+          "text": "motion-prompt\nEvery shot,\none place.\n▶\n↺\n5.7s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--attention-bounce",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 19,
+          "sha256": "ecfd08e6ec005ecf5881afb68abf302f4751ab9d31e8edecae94faaf944f0d0d",
+          "text": "▶\n↺\n5.2s"
+        },
+        {
+          "frame": 97,
+          "sha256": "ff2fecdc3230492eaeedc2a2604646bffffb2ac66d1319072101d0d0da152170",
+          "text": "▶\n↺\n5.2s"
+        },
+        {
+          "frame": 148,
+          "sha256": "d8f9183d034b0affdc7116b8fe27e975ff22513e3b9f81028a3bfcecf5e81081",
+          "text": "1\nNEW IN MOTION-PROMPT\nEvery shot, tuned.\n00:00\nHero push-in\n2.5D\n00:04\nBeat-synced cuts\n12 cuts\n00:09\nLogo sting\n+ SFX\n▶\n↺\n5.2s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--hit-counter",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 21,
+          "sha256": "c952c5b4fc2adb6d7094ca420683246407fb9644ab2328a329521ffa4b4254d6",
+          "text": "motion-prompt\nWHAT’S NEW\n01\n02\n03\n01\nShot recipes\nPick a move, not a blank canvas.\n−2 h\nper shot\nCOMBO\n×0\nExplore timing in every composition.\n▶\n↺\n5.9s"
+        },
+        {
+          "frame": 109,
+          "sha256": "b03e54892953ce7926ea7c71e1b09e61a352c8af8c3159b48d93b1a05fba7b52",
+          "text": "motion-prompt\nWHAT’S NEW\n01\n02\n03\n01\nShot recipes\nPick a move, not a blank canvas.\n−2 h\nper shot\n02\nBeat-synced cuts\nEvery cut lands on the music.\n−1 day\nper edit\n03\n2.5D camera\nReal pages, filmed in depth.\n−3 days\nper p"
+        },
+        {
+          "frame": 167,
+          "sha256": "eb20c238e092604cc0ff14fc0eb935e397a707c5b5c31a4ae57ec22abad9dc67",
+          "text": "motion-prompt\nWHAT’S NEW\n01\n02\n03\n01\nShot recipes\nPick a move, not a blank canvas.\n−2 h\nper shot\n02\nBeat-synced cuts\nEvery cut lands on the music.\n−1 day\nper edit\n03\n2.5D camera\nReal pages, filmed in depth.\n−3 days\nper p"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--anime-impact",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 14,
+          "sha256": "275a3efe50d84164a41817279fee6911b15515630300819b5fa2a6d76420b7a4",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        },
+        {
+          "frame": 74,
+          "sha256": "140a73433e20de4107c9bb69cac949e4383cb9139ac3eca1179b96bbd9f91296",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        },
+        {
+          "frame": 114,
+          "sha256": "74b9816596537165bf3cfa4c74eaae4e3c95ded03d2c32a1c54e3c25168633e6",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--integration-hub-map",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "ec62f378d659e5223b9b0cb37dc4eae15587354bc204cf8b8716c1a5ed410194",
+          "text": "Launch Film v3\nEdited 2h ago\nStoryboard\n12 shots\n0:45\nDURATION\n0:45\nSTAGE\nRendering\nSHIPS\nSep 28\nDIRECTOR\nDana Whitfield\nSummary\nA 45-second launch film for the new pricing page, cut from real page captures. motion-promp"
+        },
+        {
+          "frame": 93,
+          "sha256": "00842d004ca67a85a035929091f666570ef84425fcdde6a429f283b0fa253dad",
+          "text": "Launch Film v3\nEdited 2h ago\nStoryboard\n12 shots\n0:45\nDURATION\n0:45\nSTAGE\nRendering\nSHIPS\nSep 28\nDIRECTOR\nDana Whitfield\nSummary\nA 45-second launch film for the new pricing page, cut from real page captures. motion-promp"
+        },
+        {
+          "frame": 143,
+          "sha256": "ad4822337171af0faa93f7db22eaeabcf7afc9cac1d9f8d616816f4fdbde9273",
+          "text": "Launch Film v3\nEdited 2h ago\nStoryboard\n12 shots\n0:45\nDURATION\n0:45\nSTAGE\nRendering\nSHIPS\nSep 28\nDIRECTOR\nDana Whitfield\nSummary\nA 45-second launch film for the new pricing page, cut from real page captures. motion-promp"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--lead-word-zoom-assemble",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 10,
+          "sha256": "e2eaed44eb42e7faf81a92d3dd4ab0b19636a70f989eb528801b5092411a3812",
+          "text": "Introducing motion-prompt\nOne shot card, one motion recipe — copy, paste, render.\n▶\n↺\n2.8s"
+        },
+        {
+          "frame": 52,
+          "sha256": "5263feec26539b14e233c8b2c2624abd631257cd31316b5f495794757f5d42f8",
+          "text": "Introducing motion-prompt\nOne shot card, one motion recipe — copy, paste, render.\n▶\n↺\n2.8s"
+        },
+        {
+          "frame": 80,
+          "sha256": "178585252c844a211572cdfd9d448d1e125c28e0e89ebf0a3511efee1f8a5c6f",
+          "text": "Introducing motion-prompt\nOne shot card, one motion recipe — copy, paste, render.\n▶\n↺\n2.8s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--letterspace-materialize",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 13,
+          "sha256": "ceabf8306f91bf9b7be0aa97de76a8c0c16a929e698fccdcb96286eb4675b032",
+          "text": "▶\n↺\n3.5s"
+        },
+        {
+          "frame": 65,
+          "sha256": "f13e8fed79c10382c06bc32f13e4532cd5af5d58b7c4dc9b3f11e6b8dd167f02",
+          "text": "▶\n↺\n3.5s"
+        },
+        {
+          "frame": 100,
+          "sha256": "9cbf6dc626790ef431e67f3a7c6499c48ae2f35bc76136ad28c89945cd026fe5",
+          "text": "▶\n↺\n3.5s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--spotlight-sweep",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "5cbce613ee383aadbe84e0bf24bf833464d23109c4f3aa642a11cc28caf5a8b2",
+          "text": "Explore the shot.\nExplore the shot.\nExplore the shot.\nTONIGHT · WORLD PREMIERE\nMotion studies, composed frame by frame.\nmotion-prompt\n▶\n↺\n5.7s"
+        },
+        {
+          "frame": 105,
+          "sha256": "5309d4ee74a11fae8352cc18d088c78d481a05abbfdf59d1980abc9b218da2c6",
+          "text": "Explore the shot.\nExplore the shot.\nExplore the shot.\nTONIGHT · WORLD PREMIERE\nMotion studies, composed frame by frame.\nmotion-prompt\n▶\n↺\n5.7s"
+        },
+        {
+          "frame": 162,
+          "sha256": "4fb63c692127a2b9b0f65f0f0eecf3e1f49e11d18f170ef3ecef68dc7d5a3fc8",
+          "text": "Explore the shot.\nExplore the shot.\nExplore the shot.\nTONIGHT · WORLD PREMIERE\nMotion studies, composed frame by frame.\nmotion-prompt\n▶\n↺\n5.7s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--sheen-sweep",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "5d9e708914c566f78bc9ff946a66197f2c659a7463877c9ac9970ae42ed38f79",
+          "text": "motion-prompt\nDIRECTOR\nA. MORENO\nSTUDIO\nMOTION-PROMPT\nCinematic,\nby default.\nShot recipe cards for your agent.\nFrom screenshot to showreel.\nMake your first film\n→\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 93,
+          "sha256": "46466ca3c024cafd68d9e3e17a73e7ab0294d8051e3125199d2955cf3f41ed99",
+          "text": "motion-prompt\nDIRECTOR\nA. MORENO\nSTUDIO\nMOTION-PROMPT\nCinematic,\nby default.\nShot recipe cards for your agent.\nFrom screenshot to showreel.\nMake your first film\n→\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 143,
+          "sha256": "1c67a762730da45a30f2e957ae74a751f6276f78b7aa973bde7e69e5a70024cc",
+          "text": "motion-prompt\nDIRECTOR\nA. MORENO\nSTUDIO\nMOTION-PROMPT\nCinematic,\nby default.\nShot recipe cards for your agent.\nFrom screenshot to showreel.\nMake your first film\n→\n▶\n↺\n5.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--line-carry-transition",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 23,
+          "sha256": "3c49cf5af6a79085acfffaca7ea666c81323774ee66008cada8e0051650cbd13",
+          "text": "01\nRENDER\nlaunch-film.mp4\n1920×1080 · 30 fps · h264\nRendering…\n97%\n46.5 / 48 MB\n02\nPREMIERE\nLaunch\nfilm.\nCrafted with motion-prompt · 30 fps\n▶\n↺\n6.3s"
+        },
+        {
+          "frame": 118,
+          "sha256": "6269979593a29c72b633412a0d07d3e539187cfdb518f9fb00205f5496a9199b",
+          "text": "01\nRENDER\nlaunch-film.mp4\n1920×1080 · 30 fps · h264\nReady to ship\n100%\n48.0 / 48 MB\n02\nPREMIERE\nLaunch\nfilm.\nCrafted with motion-prompt · 30 fps\n12 cm\n24 cm\n36 cm\n48 cm\n▶\n↺\n6.3s"
+        },
+        {
+          "frame": 181,
+          "sha256": "eb53f3dd7c6c25dc7dfa5db2bc232403c66b86cd16938db6e2007e9821cfd537",
+          "text": "01\nRENDER\nlaunch-film.mp4\n1920×1080 · 30 fps · h264\nReady to ship\n100%\n48.0 / 48 MB\n02\nPREMIERE\nLaunch\nfilm.\nCrafted with motion-prompt · 30 fps\nEXPLORE\nMOTION\nFrame by frame.\n12 cm\n24 cm\n36 cm\n48 cm\n▶\n↺\n6.3s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/brand-recheck-2"
+    },
+    {
+      "ref": "shotcraft--list-reveal",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 14,
+          "sha256": "71f4fc86ab3c320a8718e93dea7753b14efc509478820cc651446151e69c7f1f",
+          "text": "Home\n⌘1\nShots\n⌘2\nRenders\n⌘3\nReviews\n3\nSettings\n⌘,\nSign out\nmotion-prompt · workbench\nEvery shot,\nwithin reach.\nEvery recipe, render and storyboard,\none keystroke away.\n▶\n↺\n4.0s"
+        },
+        {
+          "frame": 74,
+          "sha256": "b143d1d50d57a6fbaf461ac492b88a3f059d99c68f70c9bc2a81c349e2930ad8",
+          "text": "Home\n⌘1\nShots\n⌘2\nRenders\n⌘3\nReviews\n3\nSettings\n⌘,\nSign out\nmotion-prompt · workbench\nEvery shot,\nwithin reach.\nEvery recipe, render and storyboard,\none keystroke away.\n▶\n↺\n4.0s"
+        },
+        {
+          "frame": 114,
+          "sha256": "b979d9c3dc601461213483f764d553a673235fddbf7929d4ecfa5d52832b30d3",
+          "text": "Home\n⌘1\nShots\n⌘2\nRenders\n⌘3\nReviews\n3\nSettings\n⌘,\nSign out\nmotion-prompt · workbench\nEvery shot,\nwithin reach.\nEvery recipe, render and storyboard,\none keystroke away.\n▶\n↺\n4.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--list-stack-press",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 11,
+          "sha256": "62a3a0f1d46d5230fda8c0233c3d03d4a6fe206411806ddeccd3e74dbccec8d4",
+          "text": "PAPER RADAR\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nOF 31 FETCHED TODAY\n▶\n↺\n2.9s"
+        },
+        {
+          "frame": 55,
+          "sha256": "a6ef550d1b59d74edb62a55e601dd45503c1ba1322110724b53f298a543460a7",
+          "text": "PAPER RADAR\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nOF 31 FETCHED TODAY\n▶\n↺\n2.9s"
+        },
+        {
+          "frame": 84,
+          "sha256": "addaf25b8c9264bc298d05d58959f48587cd97d3bd6bc48b4cb74b5703091751",
+          "text": "PAPER RADAR\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nOF 31 FETCHED TODAY\n▶\n↺\n2.9s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--logo-shrink-wordmark-lockup",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 16,
+          "sha256": "cd620a287a8fc41fcc64b82dad693b5389c52d745361be24b3a472204cc0742e",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\nEXPLORE MOTION, FRAME BY FRAME.\n▶\n↺\n4.4s"
+        },
+        {
+          "frame": 82,
+          "sha256": "40d46bc6a50039b504662197aba514b4994d2fee7b06f8398abbf6a4d6eda911",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\nEXPLORE MOTION, FRAME BY FRAME.\n▶\n↺\n4.4s"
+        },
+        {
+          "frame": 125,
+          "sha256": "5a8912875d169347d892a4041830d4130490f93ba519a1183efbeb4df6fb242f",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\nEXPLORE MOTION, FRAME BY FRAME.\n▶\n↺\n4.4s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--magician-card-flourish",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 19,
+          "sha256": "caf6f9ea3ae5bb4d8ecb0dc5e60ac05e54a99455c7c0ca9f7e6f887c03c9b1d8",
+          "text": "motion-prompt\nSC 01 · TAKE 01\nPREMIERE · REEL 01\nLaunch\nFilm\nADMIT ONE\n1920×1080 · 30 FPS\nmotion-prompt\nSC 01 · TAKE 01\nPREMIERE · REEL 01\nLaunch\nFilm\nADMIT ONE\n1920×1080 · 30 FPS\nmotion-prompt\nSC 01 · TAKE 01\nPREMIERE ·"
+        },
+        {
+          "frame": 97,
+          "sha256": "cd2a345e8b3e0efc5587d55a34cf8ab0abdb0064c1829a5a8ff9c50b3114ecf8",
+          "text": "motion-prompt\nSC 01 · TAKE 01\nPREMIERE · REEL 01\nLaunch\nFilm\nADMIT ONE\n1920×1080 · 30 FPS\nNOW SHOWING\nExplore\nthe frame.\nMotion studies,\ncomposed frame by frame.\n▶\n↺\n5.2s"
+        },
+        {
+          "frame": 148,
+          "sha256": "0b929caf1f139a38607f51b61fcbfaf0248925fbd1a2c6acf29a24f6a2c57fcf",
+          "text": "motion-prompt\nSC 01 · TAKE 01\nPREMIERE · REEL 01\nLaunch\nFilm\nADMIT ONE\n1920×1080 · 30 FPS\nNOW SHOWING\nExplore\nthe frame.\nMotion studies,\ncomposed frame by frame.\n▶\n↺\n5.2s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--marker-underline-title",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 9,
+          "sha256": "271346be43a9c900143a35a9c4551cf015c0843159bb96806b5e6e7c52857228",
+          "text": "Meet the new\nmotion-prompt\n▶\n↺\n2.5s"
+        },
+        {
+          "frame": 47,
+          "sha256": "50b3751cb225eb21c5d31c2008ad56f142cee506779e3722d816308a8e073eb8",
+          "text": "Meet the new\nmotion-prompt\n▶\n↺\n2.5s"
+        },
+        {
+          "frame": 71,
+          "sha256": "64c4ee8d068a4edd55603dea3f44aff03eb60095660a2ef799e7239bc57f7711",
+          "text": "Meet the new\nmotion-prompt\n▶\n↺\n2.5s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--mosaic-reframe",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 26,
+          "sha256": "3f25a60bb6f8ac273c78d538eca6551324f3c03d9f33f708fd58379184f7477c",
+          "text": "motion-prompt\nStoryboard\nGrid\nMosaic\nCascade\nEvery shot,\nin sequence.\nObserve. Pause. Replay.\n▶\n↺\n7.1s"
+        },
+        {
+          "frame": 133,
+          "sha256": "212066d7bd75ebe95e864ac67289b502a14ef4d21af1d3e83e509e2b92581d68",
+          "text": "motion-prompt\nStoryboard\nGrid\nMosaic\nCascade\nEvery shot,\nin sequence.\nObserve. Pause. Replay.\nFEATURED SHOT\nGolden Hour\nShot 01 · Crash zoom · 4.5 s\n▶\n↺\n7.1s"
+        },
+        {
+          "frame": 203,
+          "sha256": "ac2dd37f960257f6c85b529c51f8be31d9cefa229786db54602bb38875c2443c",
+          "text": "motion-prompt\nStoryboard\nGrid\nMosaic\nCascade\nEvery shot,\nin sequence.\nObserve. Pause. Replay.\n▶\n↺\n7.1s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--neon-frame-forerun",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "542cd0a1b628a035c4949ab6664d2d749a7146ac93e82e6c4a6a3cc97b269ff7",
+          "text": "motion-prompt\nmotion-prompt\nHome\nHome\nInbox\n4\nInbox\n4\nMy shots\nMy shots\nRenders\nRenders\nGood morning, Dana\nTue, Oct 14\nGood morning, Dana\nTue, Oct 14\nShots today\n6\n2 to tune\nShots today\n6\n2 to tune\nRendering\n3\nAvg. 4m\nRe"
+        },
+        {
+          "frame": 87,
+          "sha256": "76816f03ce3dd6b083f04cf1671ac1f57b9eb455d0211de3c3bd54f7034c2b15",
+          "text": "motion-prompt\nHome\nInbox\n4\nMy shots\nMy shots\nRenders\nRenders\nGood morning, Dana\nTue, Oct 14\nShots today\n6\n2 to tune\nShots today\n6\n2 to tune\nRendering\n3\nAvg. 4m\nRendering\n3\nAvg. 4m\nFilms this week\n24\n+38%\nFilms this week\n"
+        },
+        {
+          "frame": 133,
+          "sha256": "135ae7debc3ef1f3d419562a88c81931b8e38c276c227f7d0fa66c913b3f2f3b",
+          "text": "motion-prompt\nHome\nInbox\n4\nMy shots\nRenders\nGood morning, Dana\nTue, Oct 14\nShots today\n6\n2 to tune\nRendering\n3\nAvg. 4m\nFilms this week\n24\n+38%\nTODAY\nAdd shot: crash zoom\nToday\nDW\nSync cuts to the beat\nIn progress\nMK\nCapt"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--neon-frame-orbit-drop",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "6c915a1395e85cc9f523ee1fabf4d04cb4fcf59634cd3db9717ab95fbd9a8de9",
+          "text": "motion-prompt\nmotion-prompt\nHome\nHome\nInbox\n4\nInbox\n4\nMy Shots\nMy Shots\nRecipes\nRecipes\nRenders\nRenders\nGoals\nGoals\nSPACES\nSPACES\nL\nLaunch film\nL\nLaunch film\nP\nPromo reel\nP\nPromo reel\nE\nExplainers\nE\nExplainers\nS\nSound de"
+        },
+        {
+          "frame": 87,
+          "sha256": "bcebc050f81c0fec75bd2e1bc56b0e395e3eba7bef3ed73c5d85ed0c91b03d04",
+          "text": "motion-prompt\nHome\nInbox\n4\nMy Shots\nRecipes\nRenders\nGoals\nSPACES\nL\nLaunch film\nP\nPromo reel\nE\nExplainers\nS\nSound design\nP\nPage captures\nGood morning, Dana\nTuesday, Oct 14\nSearch shots, recipes and renders…\n⌘K\nLaunch film"
+        },
+        {
+          "frame": 133,
+          "sha256": "e62fdedcdbcf12edad21447a54964fc5bad26a1cc426ad1be8b5c58f693d4df4",
+          "text": "motion-prompt\nHome\nInbox\n4\nMy Shots\nRecipes\nRenders\nGoals\nSPACES\nL\nLaunch film\nP\nPromo reel\nE\nExplainers\nS\nSound design\nP\nPage captures\nGood morning, Dana\nTuesday, Oct 14\nSearch shots, recipes and renders…\n⌘K\nLaunch film"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--neon-triple-marquee",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "943e2c0fa007accf895bf0565afbce0808b2daf71f605204449d3ee35cf50ae6",
+          "text": "FRAME\nFRAME\nFRAME\nFRAME\nFRAME\nFRAME\nMOTION\nMOTION\nMOTION\nMOTION\nMOTION\nMOTION\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSH"
+        },
+        {
+          "frame": 93,
+          "sha256": "2216a772fc419531d898d6b04633d384795dc5a4a8a54f16391a35615cc97bd5",
+          "text": "FRAME\nFRAME\nFRAME\nFRAME\nFRAME\nFRAME\nMOTION\nMOTION\nMOTION\nMOTION\nMOTION\nMOTION\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSH"
+        },
+        {
+          "frame": 143,
+          "sha256": "d9c0b6bace3843d2cb3979ee1184387bc9eb2164845073f3fb137ef9855700ab",
+          "text": "FRAME\nFRAME\nFRAME\nFRAME\nFRAME\nFRAME\nMOTION\nMOTION\nMOTION\nMOTION\nMOTION\nMOTION\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\nSHIP\n▶\n↺\n5.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/brand-recheck-2"
+    },
+    {
+      "ref": "shotcraft--orbit-ring-title-open",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "fd6cf539ea7bc2f95223264cadba3391d4e175045dc549dcf1ebbf5fcaae0fa5",
+          "text": "RELEASE NOTES · 4.2\nMotion, considered.\nEvery card ships with timing, easing\nand a validated reference build.\nWEEKLY SUMMARY\n12 shots approved\n3 pending review · 1 re-render\nQ3 launch plan\nOwner · Studio team\nDue Oct 18\n"
+        },
+        {
+          "frame": 93,
+          "sha256": "692ad6e7c4fdb5ba7ad02aa528429ad05eff31206254e567fbaa9b986d2853b8",
+          "text": "RELEASE NOTES · 4.2\nMotion, considered.\nEvery card ships with timing, easing\nand a validated reference build.\nSummary\nQ3 launch plan\nOwner · Studio team\nDue Oct 18\nRENDERS / DAY\n+18.4%\n212\nETA 12 min\nDraft the storyboard"
+        },
+        {
+          "frame": 143,
+          "sha256": "39d60084eb651198e7c70c853628144e507c2606c8e876cf359c720089678ea5",
+          "text": "RELEASE NOTES · 4.2\nMotion, considered.\nEvery card ships with timing, easing\nand a validated reference build.\nSummary\nQ3 launch plan\nOwner · Studio team\nDue Oct 18\nRENDERS / DAY\n+18.4%\n212\nETA 12 min\nDraft the storyboard"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--outline-word-fill",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 11,
+          "sha256": "ce03009d289b735b787f224be34cd0bc4e43cd90e0e7d27acde9ba93a4fe0c4e",
+          "text": "BEFORE 1 week\nAFTER 4 hrs\nmotion-prompt\nFrom composition to motion.\nFaster\nFaster\n▶\n↺\n3.0s"
+        },
+        {
+          "frame": 56,
+          "sha256": "43118a6d6b2a5d3ba3e48820da5bec23b15165bd0a4ae8b014e3f1b79a351bf3",
+          "text": "BEFORE 1 week\nAFTER 4 hrs\nmotion-prompt\nFrom composition to motion.\nFaster\nFaster\n▶\n↺\n3.0s"
+        },
+        {
+          "frame": 86,
+          "sha256": "67c33efd76611e9a477fc2ca41abb8c3466228a21e3a095339460036ef774918",
+          "text": "BEFORE 1 week\nAFTER 4 hrs\nmotion-prompt\nFrom composition to motion.\nFaster\nFaster\n▶\n↺\n3.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--outro-group-photo-launch",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "ff9544495b783238a63880e4ff9042789f4df81926416c02b471cccd2d91df2f",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\nEXPLORE MOTION, FRAME BY FRAME.\n▶\n↺\n4.8s"
+        },
+        {
+          "frame": 90,
+          "sha256": "d58fdbda6c8664f76162a1414f2abb5866a0e2fe00f2f38b89297be2983da474",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\nEXPLORE MOTION, FRAME BY FRAME.\n▶\n↺\n4.8s"
+        },
+        {
+          "frame": 138,
+          "sha256": "c00791cb03519ec633fde3ad65543fed75afd33beed13926fc24c2176d6144bd",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\nEXPLORE MOTION, FRAME BY FRAME.\n▶\n↺\n4.8s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--tilt-reveal",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 14,
+          "sha256": "a4b17ee8ac22b181205eb16f5f9d73a39c55d4eb2b6bb84955574daf97687625",
+          "text": "motion-prompt\nOverview\nShots\nRenders\nGallery\nLast 12 months\nRENDER STUDIO · Q3 OVERVIEW\nRenders are up 38%\nOCT\nDEC\nFEB\nAPR\nJUN\nSEP\nFrames rendered\n4.82M\n+38%\nShots rendered\n12,480\n+2.1k\nCuts on the beat\n99.1%\n+1.4 pts\n▶\n"
+        },
+        {
+          "frame": 74,
+          "sha256": "f2e3dc9ec0cc74897d073bffa742252248b6dfe329ccfe7fd0a6ca1db54df8cf",
+          "text": "motion-prompt\nOverview\nShots\nRenders\nGallery\nLast 12 months\nRENDER STUDIO · Q3 OVERVIEW\nRenders are up 38%\nOCT\nDEC\nFEB\nAPR\nJUN\nSEP\nFrames rendered\n4.82M\n+38%\nShots rendered\n12,480\n+2.1k\nCuts on the beat\n99.1%\n+1.4 pts\n▶\n"
+        },
+        {
+          "frame": 114,
+          "sha256": "560895b4ae90ea19424796136e23ed1b26b7a6b342af7f93e9170905459991fd",
+          "text": "motion-prompt\nOverview\nShots\nRenders\nGallery\nLast 12 months\nRENDER STUDIO · Q3 OVERVIEW\nRenders are up 38%\nOCT\nDEC\nFEB\nAPR\nJUN\nSEP\nFrames rendered\n4.82M\n+38%\nShots rendered\n12,480\n+2.1k\nCuts on the beat\n99.1%\n+1.4 pts\n▶\n"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--overhead-tabletop-drop",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "5b2b2e03117d8bb45f543241cf9bd8fdeb03285b6ac9d3ecf4d726cb414ea5fc",
+          "text": "01\nSHOTS\n02\nHOME\n03\nCHANGELOG\nmotion-prompt\nProduct\nShots\nChangelog\nDocs\nView on GitHub\nPick a shot.\nShot recipes for cinematic product films.\nCrash zoom\n2s\n/ 60 frames\nPunch in on the one number that matters.\nDrone dive"
+        },
+        {
+          "frame": 87,
+          "sha256": "91ff511d6e467763d0430015efc63fb716ddfe9089c2ca70245fef60e786dbb3",
+          "text": "01\nSHOTS\n02\nHOME\n03\nCHANGELOG\nmotion-prompt\nProduct\nShots\nChangelog\nDocs\nView on GitHub\nPick a shot.\nShot recipes for cinematic product films.\nCrash zoom\n2s\n/ 60 frames\nPunch in on the one number that matters.\nDrone dive"
+        },
+        {
+          "frame": 133,
+          "sha256": "5a6b092b4ee8bec8e255627caefee866128c9faedbe34945edf56cdc77355140",
+          "text": "01\nSHOTS\n02\nHOME\n03\nCHANGELOG\nmotion-prompt\nProduct\nShots\nChangelog\nDocs\nView on GitHub\nPick a shot.\nShot recipes for cinematic product films.\nCrash zoom\n2s\n/ 60 frames\nPunch in on the one number that matters.\nDrone dive"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--barn-door-split",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "9aa39a06b7a6e562e1a4ed5cc679061ff1577192278936893f5f57c85a79f4d7",
+          "text": "CURRENT RELEASE\nmotion-prompt 3\nShot recipes for product films.\n64.0s\nMedian render\n12\nManual keyframes\n6\nPreview fps\nCURRENT RELEASE\nmotion-prompt 3\nShot recipes for product films.\n64.0s\nMedian render\n12\nManual keyframe"
+        },
+        {
+          "frame": 93,
+          "sha256": "9ea699f3207f28ddc1d5424ac8b506ef88d69d2167e4a3ee72d87f1908f3efcb",
+          "text": "INTRODUCING\nmotion-prompt 4\nFrom composition to motion.\n11.9s\nMedian render\n1\nManual keyframes\n28\nPreview fps\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 143,
+          "sha256": "a9512129b706fa4037768c8fca1f6ec9f2e9ba11fe5d79e9d83c1b542781bd12",
+          "text": "INTRODUCING\nmotion-prompt 4\nFrom composition to motion.\n11.8s\nMedian render\n0\nManual keyframes\n30\nPreview fps\n▶\n↺\n5.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--page-waterfall-wall",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "14f5facbefe425069da0b45032e19bc6d672c6808afd212408fa8f27b82597dd",
+          "text": "▶\n↺\n5.0s"
+        },
+        {
+          "frame": 93,
+          "sha256": "8ea40b22019c596d2fecf5503fc4452d054195900451cf30c0dbaa0bfa29b0cd",
+          "text": "▶\n↺\n5.0s"
+        },
+        {
+          "frame": 143,
+          "sha256": "6f0deda65c2a5d770d172c058421af5500e2e3b6bf94345158a38b699ddeab6f",
+          "text": "▶\n↺\n5.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--comic-panel-split",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 19,
+          "sha256": "a3549f55010e87a70ecd8bcea176ac1d9ea85618216aa574b33a667bc8defd55",
+          "text": "0.3\n0.5\n0.7\n1\n2\n5\n∞\nmotion-prompt 35mm 1:1.2 · Explore motion · EXPLORE MOTION · motion-prompt 35mm 1:1.2\n▶\n↺\n5.2s"
+        },
+        {
+          "frame": 97,
+          "sha256": "98f8211c48122e66fae8c128251714a3c75173385586610efe02cecf6e391064",
+          "text": "0.3\n0.5\n0.7\n1\n2\n5\n∞\nmotion-prompt 35mm 1:1.2 · Explore motion · EXPLORE MOTION · motion-prompt 35mm 1:1.2\nmotion-prompt\nExplore\nthe frame.\nThree angles, cut on the beat.\n▶\n↺\n5.2s"
+        },
+        {
+          "frame": 148,
+          "sha256": "1d0af60c393587b7466ee73339f798011a672b5095e0ef25daf66030e1d9458b",
+          "text": "0.3\n0.5\n0.7\n1\n2\n5\n∞\nmotion-prompt 35mm 1:1.2 · Explore motion · EXPLORE MOTION · motion-prompt 35mm 1:1.2\nmotion-prompt\nExplore\nthe frame.\nThree angles, cut on the beat.\n▶\n↺\n5.2s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--paper-title-card",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 7,
+          "sha256": "f0469395623b190013a9bab2aa936dd2ff22d8b1a20d1286bc9bb65d15337642",
+          "text": "Direct\nthe\nfilm.\nLet\nthe\nagent\nshoot\nit.\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nSHOTS RENDERED TODAY\n▶\n↺\n1.8s"
+        },
+        {
+          "frame": 34,
+          "sha256": "c8600aa9ac78c7fe32557fd7b00abc83e01900beb25a30a2312967e8fa46759e",
+          "text": "Direct\nthe\nfilm.\nLet\nthe\nagent\nshoot\nit.\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nSHOTS RENDERED TODAY\n▶\n↺\n1.8s"
+        },
+        {
+          "frame": 52,
+          "sha256": "a24a473ad1bfe1b7e65e6dd8592974f0a4526a548c58b7a712c2a775de1508cd",
+          "text": "Direct\nthe\nfilm.\nLet\nthe\nagent\nshoot\nit.\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nSHOTS RENDERED TODAY\n▶\n↺\n1.8s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--picker-carousel-feature-cycle",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 13,
+          "sha256": "976fe2f056a51faa86f49102e4a0aff97171d3c6d2ce37e601e559bf0ac28dbe",
+          "text": "Shot recipe cards\nReal page captures\n2.5D camera moves\nBeat-synced cuts\nFilm-grade SFX\nMotion workbench\nRemotion render\n▶\n↺\n3.6s"
+        },
+        {
+          "frame": 67,
+          "sha256": "5dfded6cb1a20cdf77d92f13f856faadcd47529d70d3e8c877750c66d99e4abd",
+          "text": "Shot recipe cards\nReal page captures\n2.5D camera moves\nBeat-synced cuts\nFilm-grade SFX\nMotion workbench\nRemotion render\n▶\n↺\n3.6s"
+        },
+        {
+          "frame": 103,
+          "sha256": "b01f6f5e605c8a410551c6cadc5224e28ebd9121213668104b9188715eeea783",
+          "text": "Shot recipe cards\nReal page captures\n2.5D camera moves\nBeat-synced cuts\nFilm-grade SFX\nMotion workbench\nRemotion render\n▶\n↺\n3.6s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--pill-chip-slot-cycle-handled",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "372211ed8976f84ee4fc4072fb97a804d7a8ac98fddd9179b6ad3a3834a4e674",
+          "text": "Your\n🎬\nShots\n🎥\nCamera\n🔊\nSound\n🎞️\nRenders\nCamera\nHandled\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 93,
+          "sha256": "42cab7c8a2a41d89f1e3a46763fabac97694010c23b3ffa0b62a3bcdc37c8a8c",
+          "text": "Your\n🎬\nShots\n🎥\nCamera\n🔊\nSound\n🎞️\nRenders\nCamera\nRenders\nHandled\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 143,
+          "sha256": "be8c289d12f14c5be7f41d2611a45a5823cf411b2c6c0185f2d7d71256a8f671",
+          "text": "Your\n🎬\nShots\n🎥\nCamera\n🔊\nSound\n🎞️\nRenders\nSound\nHandled\n▶\n↺\n5.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--pill-slot-cycle",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 24,
+          "sha256": "179d16094e2c71ac7982ddf9680a7c35ceb7fb214a44f223e07ce61f07eb1979",
+          "text": "One place to\nStoryboard it\n▶\n↺\n6.7s"
+        },
+        {
+          "frame": 124,
+          "sha256": "7e4c0deab0f816ec8c2635a5f64a56588f8e0599602a381e4a2c196bd8a1e3de",
+          "text": "One place to\nRender the film\n▶\n↺\n6.7s"
+        },
+        {
+          "frame": 190,
+          "sha256": "3676c91a26a14598b6b76efd091701d51bf9e0706b7ab358c75483bbf284e5ba",
+          "text": "One place to\ndo it all.\n▶\n↺\n6.7s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--ink-bleed-reveal",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 16,
+          "sha256": "891e1b0e268d3d5915aa9da1f48164179fe7ccd3361e2ac26f49d256bc55a0e3",
+          "text": "CHAPTER 02\nExplore motion.\nFrame by frame.\nEvery shot, tuned in one place.\nmotion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmoti"
+        },
+        {
+          "frame": 81,
+          "sha256": "87baa3aa9110f863dab85546a9ff666c439e7325d37643a714da2cda8a137f96",
+          "text": "CHAPTER 02\nExplore motion.\nFrame by frame.\nEvery shot, tuned in one place.\nmotion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmoti"
+        },
+        {
+          "frame": 124,
+          "sha256": "92ee77f34507d45cc9db78462c26032c77fba462584167c39b1ad69a08e77356",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--product-card-progressive-assemble",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 21,
+          "sha256": "654c4ee4bbb59cc619974378db08b7b02809c27ba32c5d915f6f26f76b94d006",
+          "text": "01 / 06\nmotion-prompt · AGENT SKILL\nmotion-prompt\nMotion study\nRemotion\nShot recipes\n$449\nFree\nOPEN SOURCE\nShot recipes that \ndirect every move.\nBuilt on \nreal page captures and 2.5D,\ncut to the beat, rendered in Remotio"
+        },
+        {
+          "frame": 107,
+          "sha256": "a30e06a141e4d1418fb7b804084b1a2359789fa18275fb61e46480fb73015e3d",
+          "text": "01 / 06\nmotion-prompt · AGENT SKILL\nmotion-prompt\nMotion study\nRemotion\nShot recipes\n$449\nFree\nOPEN SOURCE\nShot recipes that \ndirect every move.\nBuilt on \nreal page captures and 2.5D,\ncut to the beat, rendered in Remotio"
+        },
+        {
+          "frame": 163,
+          "sha256": "4db722bafd169de20f8d802b8ccdbf6629f487b5559e1fa9970470cf30daa343",
+          "text": "01 / 06\nmotion-prompt · AGENT SKILL\nmotion-prompt\nMotion study\nRemotion\nShot recipes\n$449\nFree\nOPEN SOURCE\nShot recipes that \ndirect every move.\nBuilt on \nreal page captures and 2.5D,\ncut to the beat, rendered in Remotio"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--quad-split-parallel-scenes",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 11,
+          "sha256": "9a770c36123ebdc82bef556f160837a82b81a5fa3d3c3d0f24ebf7fde3cdc3ed",
+          "text": "Recipes\nlocal\nmotion-prompt\nLaunch film.\nExplore motion, frame by frame.\n01 — WEB\n$ npx remo\n✓ bundle     1.8s\n✓ frames     900/900\n● promo.mp4 ready\n02 — RENDER\n03 — BRAND\nLaunch film · cut 3\nM\nJ\nR\n12 shots · 2 reviewer"
+        },
+        {
+          "frame": 56,
+          "sha256": "cdedc2dde99f12ca40f200e0113f19b647f92fef13e8aa13ebcb8fdeb45e5ed8",
+          "text": "Recipes\nGallery\nDocs\nPromo\nlocalhost:3000/promo\nmotion-prompt\nLaunch film.\nExplore motion, frame by frame.\n01 — WEB\n$ npx remotion render\n✓ bundle     1.8s\n✓ frames     900/900\n● promo.mp4 ready\n02 — RENDER\nPrompt.\nRende"
+        },
+        {
+          "frame": 86,
+          "sha256": "cdca9dd71b505babef581aaa6e9ce2c7867adfa3f8dbdb0418cf09eb29b51155",
+          "text": "Recipes\nGallery\nDocs\nPromo\nlocalhost:3000/promo\nmotion-prompt\nLaunch film.\nExplore motion, frame by frame.\n01 — WEB\n$ npx remotion render\n✓ bundle     1.8s\n✓ frames     900/900\n● promo.mp4 ready\n02 — RENDER\nPrompt.\nRende"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--radial-ripple-phone-chips",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "30cdbc9bdfd411d821f31807131e1e6f6f53f804a6bded7c635ebab17751c06b",
+          "text": "TODAY · 3 NEW SHOTS\nShot library\nNEW RECIPE\nCrash zoom punch\nCamera move · 2 styles · 1.2 s\nRecipes\nGraze face tour\n4.0 s · Camera\nRiso print hit\n4.0 s · Effects\nText as mask\n3.2 s · Opening\nTimeline travel\n5.0 s · Data\n"
+        },
+        {
+          "frame": 104,
+          "sha256": "120e81af3809796f97f260eb40a35430785f39175dd70454ab7f1b8164cdac91",
+          "text": "TODAY · 3 NEW SHOTS\nShot library\nNEW RECIPE\nCrash zoom punch\nCamera move · 2 styles · 1.2 s\nRecipes\nGraze face tour\n4.0 s · Camera\nRiso print hit\n4.0 s · Effects\nText as mask\n3.2 s · Opening\nTimeline travel\n5.0 s · Data\n"
+        },
+        {
+          "frame": 160,
+          "sha256": "7bad9e4933e75adfef94c845f647b00c9d0b229f58d6bc007b2735498cc64d1d",
+          "text": "TODAY · 3 NEW SHOTS\nShot library\nNEW RECIPE\nCrash zoom punch\nCamera move · 2 styles · 1.2 s\nRecipes\nGraze face tour\n4.0 s · Camera\nRiso print hit\n4.0 s · Effects\nText as mask\n3.2 s · Opening\nTimeline travel\n5.0 s · Data\n"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--radial-wave",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 14,
+          "sha256": "39bf4e53c41e102a93d80886c4072a7f8166c1e73ec4a087c215c624051ed155",
+          "text": "▶\n↺\n3.8s"
+        },
+        {
+          "frame": 71,
+          "sha256": "cfa93306da862f004dc067272d306d079103f335ddcae5fc5e02364417387691",
+          "text": "▶\n↺\n3.8s"
+        },
+        {
+          "frame": 108,
+          "sha256": "4119c49cd891c8b1131ebb70b5807a1dcdc61fcbe6c126de5e33f7e460fe2a62",
+          "text": "▶\n↺\n3.8s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--research-card-stack-scroll",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "90b052c31440713a422b49268ab44f0a3cf47d33daefb15dacc2c738ff90a380",
+          "text": "Sparse Attention Mechanisms for Long-Context Reasoning\nA. Author, B. Writer, C. Reader · preprint:2410.000\nRetrieval Drift in Multi-Hop Agent Pipelines\nA. Author, B. Writer, C. Reader · preprint:2411.011\nLatent Caching R"
+        },
+        {
+          "frame": 89,
+          "sha256": "5fb63efbcfdec96c273e73cd39a11efae1d6501597f1ac7326f0795f31b9a49e",
+          "text": "Sparse Attention Mechanisms for Long-Context Reasoning\nA. Author, B. Writer, C. Reader · preprint:2410.000\nRetrieval Drift in Multi-Hop Agent Pipelines\nA. Author, B. Writer, C. Reader · preprint:2411.011\nLatent Caching R"
+        },
+        {
+          "frame": 137,
+          "sha256": "410c113ad1dfa5caf6197a41929bb82b98ef3fce52110eac48fc1fe6b26a75f0",
+          "text": "Sparse Attention Mechanisms for Long-Context Reasoning\nA. Author, B. Writer, C. Reader · preprint:2410.000\nRetrieval Drift in Multi-Hop Agent Pipelines\nA. Author, B. Writer, C. Reader · preprint:2411.011\nLatent Caching R"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--jump-cut-punch-in",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 16,
+          "sha256": "c5c68a1a0bc38009c6932380784a3b190087043bec06eb88f3d13b79fbb64c31",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        },
+        {
+          "frame": 84,
+          "sha256": "195455859ef16a47b3f614109f866e4a691002d71e0c9cb0e44f5e3c683435a4",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        },
+        {
+          "frame": 128,
+          "sha256": "e0cff8e428a36225f93eff44bad95c50e0df106b9d44531f4a4ed5e3058cf6a9",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--misregistration-hit",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 14,
+          "sha256": "66d0a562db07a3aee362d14bc30c04251bbaba3ca79fd6c523c936d8afe1fcd8",
+          "text": "motion-prompt — Nº 07\nTWO-COLOUR RISO · 1 OF 300\nSHOT RECIPE CARDS\nCinematic product films\nONE PROMPT\nTo a finished promo\nBUILT ON REMOTION\nFor motion studies\nON REGISTER ✶ motion-prompt ✶\n▶\n↺\n4.0s"
+        },
+        {
+          "frame": 74,
+          "sha256": "0ebf4e9685ddaeb111861c4910188243864ae09c8eb35a6f2c1aa12dc3abf4c7",
+          "text": "motion-prompt — Nº 07\nTWO-COLOUR RISO · 1 OF 300\nSHOT RECIPE CARDS\nCinematic product films\nONE PROMPT\nTo a finished promo\nBUILT ON REMOTION\nFor motion studies\nCRAFT IT\nLOUD.\nCRAFT IT\nLOUD.\nON REGISTER ✶ motion-prompt ✶\n▶"
+        },
+        {
+          "frame": 114,
+          "sha256": "3584c47c4aa40669ce2d553131ab4744fea5d048e7c9623363ce98b4ffee1bf2",
+          "text": "motion-prompt — Nº 07\nTWO-COLOUR RISO · 1 OF 300\nSHOT RECIPE CARDS\nCinematic product films\nONE PROMPT\nTo a finished promo\nBUILT ON REMOTION\nFor motion studies\nCRAFT IT\nLOUD.\nCRAFT IT\nLOUD.\nON REGISTER ✶ motion-prompt ✶\n▶"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--row-embed",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 8,
+          "sha256": "3f6ed9bbc99634707c1875f1423cd39502535925e0780ac4ad1a07ea598db401",
+          "text": "▶\n↺\n2.3s"
+        },
+        {
+          "frame": 42,
+          "sha256": "7e1f774545b38e70c57f3186d9d14514d1a03be33e393fca500801b2c7fe5b69",
+          "text": "▶\n↺\n2.3s"
+        },
+        {
+          "frame": 65,
+          "sha256": "11e3b23ad2bf3e5bf9df1034e5f028fdc24ffd486160be2440570001732ab4d3",
+          "text": "▶\n↺\n2.3s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--sakuga-timing-shift",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "f1557692df455aabc2a97c20e1d30214b88eb8558c9aba23a420ba7bc74afc52",
+          "text": "12 FLD\nmotion-prompt\nrender 2048\n30fps\nevery frame, crafted\nON 3s\n3コマ打ち\n10 drawings per second\nSC 012 · CUT 04\nA07 · 16 dwg\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\nExposure sheet\n1 sec · 30 frames\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 93,
+          "sha256": "52ed74e2c712122c9515abc83dd9d91dea044c04192db9d5762446d5a9b4b3b6",
+          "text": "12 FLD\nmotion-prompt\nrender 2048\n30fps\nevery frame, crafted\nON 1s\n1コマ打ち\n30 drawings per second\nSC 012 · CUT 04\nB27 · 27 dwg\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\nExposure sheet\n"
+        },
+        {
+          "frame": 143,
+          "sha256": "e96ab6bcb2360ca9c010c32e3812cf2de7814edf4221e6613761b9f069d46a1e",
+          "text": "12 FLD\nmotion-prompt\nrender 2048\n30fps\nevery frame, crafted\nON 1s\n1コマ打ち\n30 drawings per second\nSC 012 · CUT 04\nB27 · 27 dwg\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\nExposure sheet\n"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--scan-bracket-sweep",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "d6ae46f1b47e37d9e066906539bebfe863dbe8cf2438652f50ea485048912142",
+          "text": "Launch Film — Shot List\nmotion-prompt · Storyboard v3 · 1080p · 30 fps\n7 SHOTS · 0:28\nSHOT\nRECIPE\nCUE\nFRAMES\nCold open\nText mask\n0:00\n96 f\nHero reveal\nSpotlight\n0:03\n120 f\nFeature tour\nGraze tour\n0:07\n150 f\nData beat\nRis"
+        },
+        {
+          "frame": 93,
+          "sha256": "64f71a0c571f1f478dacea2721d20337caec1dcf277cf56a5db5aabaaba36083",
+          "text": "Launch Film — Shot List\nmotion-prompt · Storyboard v3 · 1080p · 30 fps\n7 SHOTS · 0:28\nSHOT\nRECIPE\nCUE\nFRAMES\nCold open\nText mask\n0:00\n96 f\nHero reveal\nSpotlight\n0:03\n120 f\nFeature tour\nGraze tour\n0:07\n150 f\nData beat\nRis"
+        },
+        {
+          "frame": 143,
+          "sha256": "a47d9414811c01d8bac0caf5fa2a13815c897d9a6996a8689b758842ddd20974",
+          "text": "Launch Film — Shot List\nmotion-prompt · Storyboard v3 · 1080p · 30 fps\n7 SHOTS · 0:28\nSHOT\nRECIPE\nCUE\nFRAMES\nCold open\nText mask\n0:00\n96 f\nHero reveal\nSpotlight\n0:03\n120 f\nFeature tour\nGraze tour\n0:07\n150 f\nData beat\nRis"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--scanline-annotate-focus",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "cc53a6b6abb4c1606767b46011d042b873918d8a0f4e5d57750f0060a3c5f9cd",
+          "text": "READING\nmotion-prompt\nSIGNALS 00 / 06\nmotion-prompt\nmotion-prompt\nRecipes\nGallery\nDocs\nGitHub\nYour product,\nin motion.\nMotion studies, composed frame by frame. Explore timing and rhythm.\nRender a launch film\n→\n▶ Tide Vas"
+        },
+        {
+          "frame": 93,
+          "sha256": "b6eed62c5f0f1a061455f17234035421930272b5c6c0fa7496e28ab1ec4d3f67",
+          "text": "BRAND READ\nmotion-prompt\nSIGNALS 06 / 06\nmotion-prompt\nmotion-prompt\nRecipes\nGallery\nDocs\nGitHub\nYour product,\nin motion.\nMotion studies, composed frame by frame. Explore timing and rhythm.\nRender a launch film\n→\n▶ Tide "
+        },
+        {
+          "frame": 143,
+          "sha256": "a7f26549a90330b6a212097fac7fcbacbafae968b3eb0881cac92db21f4350cf",
+          "text": "BRAND READ\nmotion-prompt\nSIGNALS 06 / 06\nmotion-prompt\nmotion-prompt\nRecipes\nGallery\nDocs\nGitHub\nYour product,\nin motion.\nMotion studies, composed frame by frame. Explore timing and rhythm.\nRender a launch film\n→\n▶ Tide "
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--scanline-assemble-flyin",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 19,
+          "sha256": "06460807e20bf7885a32dc6eaa8110bd0f38e7110e0925251e4b21297544336b",
+          "text": "▸ BUILDING\nmotion-prompt / index\nBLOCKS 01 / 070.6 s\n1640\nNAV 1640×96\nBADGE 372×56\nH1 820×250\nBODY 760×96\nMEDIA 628×560\nCTA 560×76\nSTATS 1496×80\nmotion-prompt\nRecipes\nGallery\nDocs\nGet the skill\nNEW\nMotion workbench\n▶\n↺\n5"
+        },
+        {
+          "frame": 97,
+          "sha256": "ebe87af0c4eea77c5376695437493d8f02cc3005e993f28a9c7dc3cdfc9ea193",
+          "text": "✓ BUILT\nmotion-prompt / index\nBLOCKS 07 / 073.1 s\n1640\nmotion-prompt\nRecipes\nGallery\nDocs\nGet the skill\nNEW\nMotion workbench\nShoot the\nlaunch film.\nFrom composition to motion. Your agent lines up every cut for you.\nSHOT "
+        },
+        {
+          "frame": 148,
+          "sha256": "5777af326303ddd2b2cc6b56d86244743dc8c7649144dd65beeee561d15ddf39",
+          "text": "✓ BUILT\nmotion-prompt / index\nBLOCKS 07 / 073.1 s\n1640\nmotion-prompt\nRecipes\nGallery\nDocs\nGet the skill\nNEW\nMotion workbench\nShoot the\nlaunch film.\nFrom composition to motion. Your agent lines up every cut for you.\nSHOT "
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--changelog-scroll-brake",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "8371afc6b83777c12ad3ae120eee5aa7103cbaf38a5e8abe9bb8929b0fceb808",
+          "text": "v2.13\nFeature\nCrash zoom shot card\nJan 1\nv2.14\nImproved\nFaster Remotion renders\nRolled out to every project with no action required.\nJan 12\nv2.15\nFix\nAudio drift on long renders\nRolled out to every project with no action"
+        },
+        {
+          "frame": 93,
+          "sha256": "999e2e1e8261f180a4180c52de7bbff53351aa7e49549131d21b1ad422890a9f",
+          "text": "v2.13\nFeature\nCrash zoom shot card\nJan 1\nv2.14\nImproved\nFaster Remotion renders\nRolled out to every project with no action required.\nJan 12\nv2.15\nFix\nAudio drift on long renders\nRolled out to every project with no action"
+        },
+        {
+          "frame": 143,
+          "sha256": "0a329612462854f72936f40f1fff0dd25a0a12840d2e9562d2b93d45ad5f471f",
+          "text": "v2.13\nFeature\nCrash zoom shot card\nJan 1\nv2.14\nImproved\nFaster Remotion renders\nRolled out to every project with no action required.\nJan 12\nv2.15\nFix\nAudio drift on long renders\nRolled out to every project with no action"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--brake-reticle-lock",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "b5f112c327b483cb132fb178033be6f6930198278b37aa31bce3443c910cf42a",
+          "text": "✦\nCrash zoom shot card\nRolled out to every project.\nv2.11\nJan 1\n↗\nFaster Remotion renders\nNow 3× faster on long films.\nv2.12\nJan 12\n✓\nAudio drift on long renders\nFixed for macOS and Linux.\nv2.13\nJan 23\n✦\nBeat grid from a"
+        },
+        {
+          "frame": 93,
+          "sha256": "6161b8f355e43f6da97d5b38e92f6ad5e838193cc6f20dcccfd3a7d299e15924",
+          "text": "✦\nCrash zoom shot card\nRolled out to every project.\nv2.11\nJan 1\n↗\nFaster Remotion renders\nNow 3× faster on long films.\nv2.12\nJan 12\n✓\nAudio drift on long renders\nFixed for macOS and Linux.\nv2.13\nJan 23\n✦\nBeat grid from a"
+        },
+        {
+          "frame": 143,
+          "sha256": "1c6ddb67ba6ac6252dfb7919bad91fd0656fdd1b4750522a0fd7916ee07bce98",
+          "text": "✦\nCrash zoom shot card\nRolled out to every project.\nv2.11\nJan 1\n↗\nFaster Remotion renders\nNow 3× faster on long films.\nv2.12\nJan 12\n✓\nAudio drift on long renders\nFixed for macOS and Linux.\nv2.13\nJan 23\n✦\nBeat grid from a"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--segmented-thumb-hero",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 13,
+          "sha256": "e0b561255e0b404027e73ecabd80685fa8eb772789a494ddfa04f8a296843c5d",
+          "text": "Prompt\nFilm\n▶\n↺\n3.7s"
+        },
+        {
+          "frame": 68,
+          "sha256": "afe65918469331662030165989b4d1b6f56fbb9ec14c6bd90f5b9d3563633a49",
+          "text": "Prompt\nFilm\n▶\n↺\n3.7s"
+        },
+        {
+          "frame": 105,
+          "sha256": "ccd003153290b568a0c10c5a3c18e26e9c0ed27e3454593b967252727cd9ab08",
+          "text": "Prompt\nFilm\n▶\n↺\n3.7s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--flash-cut",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 14,
+          "sha256": "b3f4cb11ddbfc3e371c38490be11245da766f48f14dc81b1fa1f34425ab80955",
+          "text": "motion-prompt\n▶\n↺\n4.0s"
+        },
+        {
+          "frame": 74,
+          "sha256": "95a8e829f1ea35fbbacfaaa62090e00193bdd6f59e97b32301759a517e7ac595",
+          "text": "Explore the next frame\n▶\n↺\n4.0s"
+        },
+        {
+          "frame": 114,
+          "sha256": "9e670ce9eae118ba10f6967c11e5060d266ff70040264006a3bd55c4473500b5",
+          "text": "Explore the next frame\n▶\n↺\n4.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--whip-pan",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 16,
+          "sha256": "a1659120cd3aa37a31ada038d9b34f006a4cc9c47431694757184abdece218b9",
+          "text": "01\n02\n03\n04\n05\n06\n07\n08\n09\n10\nEFFICIENT MODELS\nPROJECT INDEX\nNº\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n/ 10\n▶\n↺\n4.3s"
+        },
+        {
+          "frame": 81,
+          "sha256": "59a63526aff438a4aea928cdcf3fee4695096979b609ddda4944409870ebb2fc",
+          "text": "01\n02\n03\n04\n05\n06\n07\n08\n09\n10\nEFFICIENT MODELS\nPROJECT INDEX\nNº\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n/ 10\n▶\n↺\n4.3s"
+        },
+        {
+          "frame": 124,
+          "sha256": "bc3ccca9237941d9c2307574385662d1bed16d6f38f0a08eaff6bae3f4fab919",
+          "text": "01\n02\n03\n04\n05\n06\n07\n08\n09\n10\nEFFICIENT MODELS\nPROJECT INDEX\nNº\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n/ 10\n▶\n↺\n4.3s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--mask-wipe",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "988d5237ee6a36086e88fe256065d773809d8faea73c54b41a6dcd01618df054",
+          "text": "motion-prompt\nWORKSPACE\nGood morning, Mara.\n6 projects · 2 rendered today\nLaunch Film\nPromo · 12 shots\nChangelog Reel\nRelease · 8 shots\nOnboarding Tour\nExplainer · 21 shots\nInk Press Teaser\nTemplate · 5 shots\nRender Queu"
+        },
+        {
+          "frame": 87,
+          "sha256": "8ce1cbc097a888271bf579242f91fe9a6be703f86ab0d2ef120f10c599cab853",
+          "text": "PROJECT · ANALYTICS\nPremiere Forecast\nViews\nNext 90 days\nTODAY\nMAY\nJUN\nJUL\nAUG\nSEP\n+18.4%\nvs last launch\n94%\nconfidence\n▶\n↺\n4.7s"
+        },
+        {
+          "frame": 133,
+          "sha256": "0ba227bfeb6944c56f119149375dbdc05110dbab4ce65bcd069ecc69ed4b63f0",
+          "text": "PROJECT · ANALYTICS\nPremiere Forecast\nViews\nNext 90 days\nTODAY\nMAY\nJUN\nJUL\nAUG\nSEP\n+18.4%\nvs last launch\n94%\nconfidence\n▶\n↺\n4.7s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--kanada-perspective-snap",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 14,
+          "sha256": "bb4bc52daa3e3a19a6f292ff1b55e2ff6431d2347f070be503ff142d2bd4ea93",
+          "text": "Explore motion ✦ EXPLORE MOTION ✦ Explore motion\nPREMIERE\nLaunch\nFilm\nYour product, in motion.\n60 SEC · 16:9 · 1080P\nWatch now\n+\nPremieres Friday  ·  shot with motion-prompt\n▶\n↺\n4.0s"
+        },
+        {
+          "frame": 74,
+          "sha256": "8ef84af794666641987cb9cb03d6e5f19916f4db5d4e92cd0dd5fa489ff66458",
+          "text": "Explore motion ✦ EXPLORE MOTION ✦ Explore motion\nPREMIERE\nLaunch\nFilm\nYour product, in motion.\n60 SEC · 16:9 · 1080P\nWatch now\n+\nPremieres Friday  ·  shot with motion-prompt\n▶\n↺\n4.0s"
+        },
+        {
+          "frame": 114,
+          "sha256": "d773974797cd093a68088d91ded5e9ce3b2ad90b848eb13e74862c616c3cf625",
+          "text": "Explore motion ✦ EXPLORE MOTION ✦ Explore motion\nPREMIERE\nLaunch\nFilm\nYour product, in motion.\n60 SEC · 16:9 · 1080P\nWatch now\n+\nPremieres Friday  ·  shot with motion-prompt\n▶\n↺\n4.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--score-slam",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 16,
+          "sha256": "32d8f99e2b14f7cd4488e040e32042526b50333646de908040bd07d9ead98885",
+          "text": "FULL TIME · 90+4′\nmotion-prompt\nKEY\nKeyframes\n3\n2\nMOTION CUP FINAL · BUILT ON REMOTION\nmotion-prompt lifts the Cup.\nCamera moves I would have keyframed for a week.\n▶\n↺\n4.5s"
+        },
+        {
+          "frame": 84,
+          "sha256": "752a397ba82f3dc4eb5491a905fccfa8f227c585f47b0f73283bba11a834b056",
+          "text": "FULL TIME · 90+4′\nmotion-prompt\nKEY\nKeyframes\n3\n2\nMOTION CUP FINAL · BUILT ON REMOTION\nmotion-prompt lifts the Cup.\nCamera moves I would have keyframed for a week.\n▶\n↺\n4.5s"
+        },
+        {
+          "frame": 128,
+          "sha256": "9a2360fd504787d0032e9f52673ec7073f654ed834dcf11340d8c1ed194ad9ba",
+          "text": "FULL TIME · 90+4′\nmotion-prompt\nKEY\nKeyframes\n3\n2\nMOTION CUP FINAL · BUILT ON REMOTION\nmotion-prompt lifts the Cup.\nCamera moves I would have keyframed for a week.\n▶\n↺\n4.5s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--impact-burst-kit",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "10fb1050541cb6796fe84beec654dd631920807796165f8dade45388452a44a6",
+          "text": "motion-prompt\n· formats\nFrom composition to motion.\nTeaser\nFor a social drop.\n15s\n9:16 social\nCrash-zoom open\nBeat-synced cuts\nLogo sting\nCut a teaser\nWalkthrough\nEvery feature, shot by shot.\n90s\nwith voiceover\nCursor fl"
+        },
+        {
+          "frame": 87,
+          "sha256": "a768e55bd09ec3c8bf983f2adfbfe35a2ad3470872d8a62e10e70c2728a0b943",
+          "text": "motion-prompt\n· formats\nFrom composition to motion.\nTeaser\nFor a social drop.\n15s\n9:16 social\nCrash-zoom open\nBeat-synced cuts\nLogo sting\nCut a teaser\nWalkthrough\nEvery feature, shot by shot.\n90s\nwith voiceover\nCursor fl"
+        },
+        {
+          "frame": 133,
+          "sha256": "017ec7bc70657e03fa6c098739780ac50f29dc3a34d7f75bf9793c09be5095d5",
+          "text": "motion-prompt\n· formats\nFrom composition to motion.\nTeaser\nFor a social drop.\n15s\n9:16 social\nCrash-zoom open\nBeat-synced cuts\nLogo sting\nCut a teaser\nWalkthrough\nEvery feature, shot by shot.\n90s\nwith voiceover\nCursor fl"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--exploded-view",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "4c0fe252469c5a15b1d72e9eff2a723dda8da7e78220989b4be30714badea669",
+          "text": "motion-prompt\nShots\n24\nStoryboard\nTimeline\nSound\nRenders\nSettings\nRender volume\nLast 14 days\nAssistant\nHero shot lands 6f late. Snap the cut to the kick?\n“Moved the crash zoom to f240, right on the beat, and…”\nApprove\nEd"
+        },
+        {
+          "frame": 105,
+          "sha256": "46088988d2666f8f004284d0885be31c2292a9467a148a787b52001cedef2ca8",
+          "text": "motion-prompt\nShots\n24\nStoryboard\nTimeline\nSound\nRenders\nSettings\nRender volume\nLast 14 days\nAssistant\nHero shot lands 6f late. Snap the cut to the kick?\n“Moved the crash zoom to f240, right on the beat, and…”\nApprove\nEd"
+        },
+        {
+          "frame": 162,
+          "sha256": "f9efbc25eb495fe6ff5a9d84dc9b48f92ba4a2b983b8fc93d9e88dce8650864e",
+          "text": "motion-prompt\nShots\n24\nStoryboard\nTimeline\nSound\nRenders\nSettings\nRender volume\nLast 14 days\nAssistant\nHero shot lands 6f late. Snap the cut to the kick?\n“Moved the crash zoom to f240, right on the beat, and…”\nApprove\nEd"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--drone-dive-landing",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 13,
+          "sha256": "951909ad1cc7c4bf2d8141de22d994a9fb41ffae97902406831718c9247662ed",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        },
+        {
+          "frame": 65,
+          "sha256": "68c05be43297864706a5465f2fca81c8aba85a38c008d186aeb4f35019c6b72d",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        },
+        {
+          "frame": 100,
+          "sha256": "b8ec2425dd49acce93d9435aa2b8cf73a507b9581d1eed0669534451258b5491",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--freeze-annotate",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 19,
+          "sha256": "02b26cc58491a8d2d73e816f4d9d6fb8c6f45e76441fc236467094d7d1cfc7b5",
+          "text": "LIVE\n00:01:12:19\nmotion-prompt\nShot review\n▶\n↺\n5.3s"
+        },
+        {
+          "frame": 98,
+          "sha256": "463083eeb36ba99846d2ac493c5ce4d197cc7e6eb664af0a546bef814234f2bb",
+          "text": "PAUSED\n00:01:13:15\nmotion-prompt\nShot review\nShip this first.\nM\nMarco · design review\nFRAME HELD · 0 FPS\n▶\n↺\n5.3s"
+        },
+        {
+          "frame": 150,
+          "sha256": "6c217e34de479519f0bbf83379e970077c88795e6aa6698f57991e677c3803f5",
+          "text": "1\nLIVE\n00:01:14:10\nmotion-prompt\nShot review\n▶\n↺\n5.3s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--spotlight-hero-card",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 21,
+          "sha256": "682a37e5a01327df162e82256e77ef4c7358c4a0ac3e24f140fbe479c4061a87",
+          "text": "▶\n↺\n5.7s"
+        },
+        {
+          "frame": 107,
+          "sha256": "f41086efce8da75af3ab3a781f1e23848a870ec57a25ea8e6f28705fe4fc98b4",
+          "text": "Your product,\nin motion.\n▶\n↺\n5.7s"
+        },
+        {
+          "frame": 163,
+          "sha256": "649f0ac5d99def2953172f1f1adb6fa1c32c586620b4d9e1f17e7319efda9b9b",
+          "text": "Your product,\nin motion.\n▶\n↺\n5.7s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--glow-wake-sleep-panel",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "1c2bc30f2c89e07f152263e0cbb65f7cb08d3473db038e8b391f95f95ec83b49",
+          "text": "motion-prompt\nmotion-prompt\n▶\n↺\n4.7s"
+        },
+        {
+          "frame": 87,
+          "sha256": "37a4a5ba9b90efcc4ba5ccc159abb066f58de242569bbba744d6794df783a28a",
+          "text": "motion-prompt\nmotion-prompt\n▶\n↺\n4.7s"
+        },
+        {
+          "frame": 133,
+          "sha256": "2c811f61e08fabda52aee2bfda2aec022d82c3dbbd0e466edcf10fa420080474",
+          "text": "motion-prompt\nmotion-prompt\n▶\n↺\n4.7s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--slide-spotlight-pan",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 16,
+          "sha256": "dcd81aac279550310b368d16208462610b2a72a7dd7fe4f79d1e7f3162702d76",
+          "text": "motion-prompt\n▶\n↺\n4.4s"
+        },
+        {
+          "frame": 82,
+          "sha256": "700bb516062476fef7c870b0c3d31f0c6be8e0d1ecdcc0b2b4f7dbb6a04ce4e2",
+          "text": "motion-prompt\n▶\n↺\n4.4s"
+        },
+        {
+          "frame": 125,
+          "sha256": "133457aeb1e298a2b75b2667e40e0560d48ddd03fc8ca30ba12dc79171bc09e9",
+          "text": "motion-prompt\n▶\n↺\n4.4s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--corner-spotlight-reveal",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 16,
+          "sha256": "4d475d713a8624f63e97dd6fb82deca3ba16659fa6e945921cabbedc397f5a26",
+          "text": "Shots\nAll\nCamera\nEffects\nData\nOutro\n▶\n↺\n4.3s"
+        },
+        {
+          "frame": 81,
+          "sha256": "f7a366f9f2de3fb9f2e0f651fddee898b601f9fadbc1bab379c997a2e5895812",
+          "text": "Shots\nAll\nCamera\nEffects\nData\nOutro\n▶\n↺\n4.3s"
+        },
+        {
+          "frame": 124,
+          "sha256": "930b5602b3383c932887edd3105336c5dda261dd9167b0b80f7393d62f5cbb73",
+          "text": "Shots\nAll\nCamera\nEffects\nData\nOutro\n▶\n↺\n4.3s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--steep-tilt-glide",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 14,
+          "sha256": "6a9b9af0c7717bb2b8e64a175a4327e0ca7a5a7ac6433579ba1db48ee77a7fad",
+          "text": "Shot recipes\nShot recipes\nmotion-prompt\nmotion-prompt\nLaunch storyboard\nCamera moves\nRenders\nmotion-prompt\nmotion-prompt\nHome\nHome\nInbox\nInbox\nDocs\nDocs\nDashboards\nDashboards\nW\nRender queue\n72%\nShot list\nStoryboard\nMon\nS"
+        },
+        {
+          "frame": 74,
+          "sha256": "cd034bba96cf59eb826b3cfda4384b6feaa1f0769e740e5a4a1b51b7b510ec9c",
+          "text": "Shot recipes\nmotion-prompt\nLaunch storyboard\nCamera moves\nRenders\nmotion-prompt\nHome\nInbox\nInbox\nDocs\nDocs\nDashboards\nDashboards\nW\nRender queue\n72%\nShot list\nStoryboard\nMon\nSound design\nWed\nFinal render\nFri\nRenders\nLaunc"
+        },
+        {
+          "frame": 114,
+          "sha256": "40b1f4efc422ffc00f1f6839bce03a888ee56c7fa3338ead722b04696810a2ed",
+          "text": "Shot recipes\nmotion-prompt\nLaunch storyboard\nCamera moves\nRenders\nmotion-prompt\nHome\nInbox\nDocs\nDashboards\nW\nRender queue\n72%\nShot list\nStoryboard\nMon\nSound design\nWed\nFinal render\nFri\nRenders\nLaunch film shots\nList\nBoar"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--stroke-segment-build",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "42d053387a192a1c43a15b55ae1bb10e13d9fb39ce6febd626517476e1ed8f6d",
+          "text": "motion-prompt● ONE PROMPT, ONE FILM\n▶\n↺\n5.5s"
+        },
+        {
+          "frame": 102,
+          "sha256": "c1df28ed5e5278bd5dcfa9df83ede18ceb70ca80f3135b9af0151f514951bd48",
+          "text": "motion-prompt● ONE PROMPT, ONE FILM\n▶\n↺\n5.5s"
+        },
+        {
+          "frame": 157,
+          "sha256": "38e22f12d594f66dec64eee95c5a95c659276d8bddc3700cba764d3b65945bc1",
+          "text": "motion-prompt● ONE PROMPT, ONE FILM\n▶\n↺\n5.5s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--glitch-displace",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 16,
+          "sha256": "edf66777ad64ea1f7d9fe51a54371145af7813f4993f4478482348fe75526c5f",
+          "text": "motion-prompt\n/\nReleases\nDEPLOYING · prod\nRELEASE 4.0.0 · BUILD 2047\nRolling out\nmotion-prompt\n97%\ntraffic shifted\n✓\neu-west-2\nhealthy\n38 ms\n✓\nap-south-1\nhealthy\n44 ms\n◌\nus-east-1\ndraining traffic…\nmotion-prompt 4.0.0 · "
+        },
+        {
+          "frame": 84,
+          "sha256": "a34a4616d235a23972f2db6bcd96c1fdd3b8330478f6ada433cf1510c404045a",
+          "text": "motion-prompt\n/\nReleases\nLIVE · prod\nRELEASE 4.0.0 · 18 OF 18 REGIONS\nmotion-prompt\nis live.\n41ms\np95 latency, global\n99.99%\nuptime during rollout\n0\nfailed requests\n2m 14s\nglobal propagation\nmotion-prompt 4.0.0 · SHA 9F3"
+        },
+        {
+          "frame": 128,
+          "sha256": "16e67ee391a1152d305b61b9082cb2c21899de5b4afb5c288bbea31427f5ec31",
+          "text": "motion-prompt\n/\nReleases\nLIVE · prod\nRELEASE 4.0.0 · 18 OF 18 REGIONS\nmotion-prompt\nis live.\n41ms\np95 latency, global\n99.99%\nuptime during rollout\n0\nfailed requests\n2m 14s\nglobal propagation\nmotion-prompt 4.0.0 · SHA 9F3"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--bullet-time-freeze-orbit",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "84338ff856aa63d9dfff65919f7579b73c8c5d6ef4083fb4e3c79fa88336771e",
+          "text": "RENDER FARM · PROMO\nFrames rendered\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n,\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n14k\nMon\n18k\nTue\n16k\nWed\n22k\nThu\n20k\nFri\n26k\nSat\n31"
+        },
+        {
+          "frame": 105,
+          "sha256": "f7cf110b9b3b1e4bcc5c5c4199814aeb393f8c6c1f07a6404ace5266e9c88376",
+          "text": "RENDER FARM · PROMO\nFrames rendered\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n,\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n14k\nMon\n18k\nTue\n16k\nWed\n22k\nThu\n20k\nFri\n26k\nSat\n31"
+        },
+        {
+          "frame": 162,
+          "sha256": "0811b9f047140b8c028d0a6db80878004158ef3423331832952871f020c09421",
+          "text": "RENDER FARM · PROMO\nFrames rendered\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n,\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n14k\nMon\n18k\nTue\n16k\nWed\n22k\nThu\n20k\nFri\n26k\nSat\n31"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--pull-back-isolation",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "75a7195cc0f3e26b8e7e9fe50f68302f2545df94d84f43f9c8068276aaeb76fb",
+          "text": "Revenue\nMonthly\n$48.2k\n+6.3%\nNet volume this month\nAug\nSep\nOct\nNov\nDec\nQuarterly goals\nQ3\n68%\nof Q3 target reached\nSearch\n90%\nDesign system\n68%\nMobile app\n65%\nDeploys\n12w\n1,284\nin the last 12 weeks\nEV\nAK\nSO\nUpdated 37m a"
+        },
+        {
+          "frame": 93,
+          "sha256": "8065c3ff0b1b953aacd2057468d2366a51c985343f88f4d21ff57a92ca96a10d",
+          "text": "Revenue\nMonthly\n$48.2k\n+6.3%\nNet volume this month\nAug\nSep\nOct\nNov\nDec\nQuarterly goals\nQ3\n68%\nof Q3 target reached\nSearch\n90%\nDesign system\n68%\nMobile app\n65%\nDeploys\n12w\n1,284\nin the last 12 weeks\nEV\nAK\nSO\nUpdated 37m a"
+        },
+        {
+          "frame": 143,
+          "sha256": "9b9471fc0a48b5a3a81ef68a54a19de73c37f91699696a9d1996815a8e4e5dc7",
+          "text": "Revenue\nMonthly\n$48.2k\n+6.3%\nNet volume this month\nAug\nSep\nOct\nNov\nDec\nQuarterly goals\nQ3\n68%\nof Q3 target reached\nSearch\n90%\nDesign system\n68%\nMobile app\n65%\nDeploys\n12w\n1,284\nin the last 12 weeks\nEV\nAK\nSO\nUpdated 37m a"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--terminal-3d",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 30,
+          "sha256": "19210a4ec94a1f0656b5453383e93bbcc15acc29fb260ffddcb6cd75ec316e72",
+          "text": "01\n01\nstoryboard\n~/promo — zsh\n❯ motion-prompt init\n02\n02\nrender\n~/promo — zsh\n❯ \n03\n03\nexport\n~/promo — zsh\n❯ \n▶\n↺\n8.2s"
+        },
+        {
+          "frame": 153,
+          "sha256": "e90376bd4545a1dc50a71fdc9df939e979194a7896d9d0422407adab7835fb0f",
+          "text": "01\n01\nstoryboard\n~/promo — zsh\n❯ motion-prompt init\n✓template   ink-press\n✓shots      12 recipe cards · 2.5D\n✓audio      beat grid at 120 bpm\n✓ready      next: motion-prompt render\n02\n02\nrender\n~/promo — zsh\n❯ motion-pro"
+        },
+        {
+          "frame": 234,
+          "sha256": "f767f7223fb7286040292d3457a1ada8a5b997c3b2f464ceda16f138d344c2bb",
+          "text": "01\n01\nstoryboard\n~/promo — zsh\n❯ motion-prompt init\n✓template   ink-press\n✓shots      12 recipe cards · 2.5D\n✓audio      beat grid at 120 bpm\n✓ready      next: motion-prompt render\n02\n02\nrender\n~/promo — zsh\n❯ motion-pro"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--text-as-mask",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "c7a6e80274b938d88848bde08abe7b98ac98583d15d99edbe2889f3a80c6e403",
+          "text": "motion-prompt\nOverview\nRenders\nShots\nTimeline\nGallery\nRender throughput\nLive\nLast 24 hours\nFRAMES RENDERED\n2.15M\nAVG SHOT RENDER\n42s\n−18%\nRENDER QUEUE\nFRAMES / SEC\nfps · 1s buckets\nopening\n92%\ncamera\n74%\ntransition\n58%\no"
+        },
+        {
+          "frame": 102,
+          "sha256": "c68a5f3f933171500cf2d707f823380ee8afbe61fa0bdc50017c61caee969231",
+          "text": "motion-prompt\nOverview\nRenders\nShots\nTimeline\nGallery\nRender throughput\nLive\nLast 24 hours\nFRAMES RENDERED\n2.48M\nAVG SHOT RENDER\n42s\n−18%\nRENDER QUEUE\nFRAMES / SEC\nfps · 1s buckets\nopening\n92%\ncamera\n74%\ntransition\n58%\no"
+        },
+        {
+          "frame": 157,
+          "sha256": "d9c7f6ff50071eabf99bcedfcd9c22de608f2723dcf2d7bebce86e1a50b2647a",
+          "text": "motion-prompt\nOverview\nRenders\nShots\nTimeline\nGallery\nRender throughput\nLive\nLast 24 hours\nFRAMES RENDERED\n2.48M\nAVG SHOT RENDER\n42s\n−18%\nRENDER QUEUE\nFRAMES / SEC\nfps · 1s buckets\nopening\n92%\ncamera\n74%\ntransition\n58%\no"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--text-column-converge",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 22,
+          "sha256": "849e2952c5caec413979dd0bff414af8d8e9d26c7e2f7486a149765ebc043da7",
+          "text": "NEW\nSHOT RECIPE CARDS\nFrame by frame.\n▶\n↺\n6.0s"
+        },
+        {
+          "frame": 112,
+          "sha256": "df95cbe081eaa7f84a2228d3512eae0b44d2573b088d96cfaf2360fd57ed4dc5",
+          "text": "NEW\nmotion-prompt\nFrame by frame.\n▶\n↺\n6.0s"
+        },
+        {
+          "frame": 171,
+          "sha256": "316ac9d82e1ffbf20981e8ae1a71034b8f34669c52151262b88177a16e314b22",
+          "text": "NEW\nmotion-prompt\nFrame by frame.\n▶\n↺\n6.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--theme-sweep-toggle",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "5867bb668fbdca0538a451c71b040515e4a8997881efffc82e7b4559cd40f422",
+          "text": "motion-prompt\nDay\nWeek\nMonth\nToday\nSeptember 14 – 18\nWEEK 38\nLaunch film · ships Friday\nMON\n14\nTUE\n15\nWED\n16\nTHU\n17\nFRI\n18\n9 AM\n10 AM\n11 AM\n12 PM\n1 PM\n2 PM\n3 PM\n4 PM\nStoryboard crit\n9:30 – 10:45\nShot list review\n12:30 – "
+        },
+        {
+          "frame": 87,
+          "sha256": "12122de1d3a31e3e773dca48edff1f74f0846d9e4c1ec60d0235ad541a998224",
+          "text": "motion-prompt\nDay\nWeek\nMonth\nToday\nSeptember 14 – 18\nWEEK 38\nLaunch film · ships Friday\nMON\n14\nTUE\n15\nWED\n16\nTHU\n17\nFRI\n18\n9 AM\n10 AM\n11 AM\n12 PM\n1 PM\n2 PM\n3 PM\n4 PM\nStoryboard crit\n9:30 – 10:45\nShot list review\n12:30 – "
+        },
+        {
+          "frame": 133,
+          "sha256": "6989020254574136ea34acfbb8646e44b8b68edb9f1d23a2d5f68d019bba627e",
+          "text": "motion-prompt\nDay\nWeek\nMonth\nToday\nSeptember 14 – 18\nWEEK 38\nLaunch film · ships Friday\nMON\n14\nTUE\n15\nWED\n16\nTHU\n17\nFRI\n18\n9 AM\n10 AM\n11 AM\n12 PM\n1 PM\n2 PM\n3 PM\n4 PM\nStoryboard crit\n9:30 – 10:45\nShot list review\n12:30 – "
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--palette-theme-ripple",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 19,
+          "sha256": "f35ce4ffbfe51b1be17341caa14b438d3e4634678f13fdb2ef15d8a6828dac2c",
+          "text": "motion-prompt\nHome\nShot cards\nWorkbench\nGallery\nRenders\nGallery\nAll shots\nCamera\nOutro\nMade for you\n1080p · 30fps · sorted by recent\nHorizon Push\nCamera · 2.5D\nInk Press\nOpening\nNeon Marquee\nOutro\nGlow Bloom\nEffects\nWhip"
+        },
+        {
+          "frame": 97,
+          "sha256": "3d615388b2f907365fa81f521de4044ba430591fc9e66412b67d1bb8bdfc0921",
+          "text": "motion-prompt\nHome\nShot cards\nWorkbench\nGallery\nRenders\nGallery\nAll shots\nCamera\nOutro\nMade for you\n1080p · 30fps · sorted by recent\nHorizon Push\nCamera · 2.5D\nInk Press\nOpening\nNeon Marquee\nOutro\nGlow Bloom\nEffects\nWhip"
+        },
+        {
+          "frame": 148,
+          "sha256": "393d9d90e23810518a77a48b8d8dc0ca2544811a0ddc44a33fb66da348394d1f",
+          "text": "motion-prompt\nHome\nShot cards\nWorkbench\nGallery\nRenders\nGallery\nAll shots\nCamera\nOutro\nMade for you\n1080p · 30fps · sorted by recent\nHorizon Push\nCamera · 2.5D\nInk Press\nOpening\nNeon Marquee\nOutro\nGlow Bloom\nEffects\nWhip"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--timeline-travel",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 19,
+          "sha256": "008c23ae217820e0e12173e5ec81a9e0c1fe772bf087d6a4e206c223e7bf3a4d",
+          "text": "Jul\nv1.0\nJul 2026\nv1.0\nJul 2026\nPublic launch\nShot recipe cards, a template and a gallery.\nRemotion render\nv2.0\nAug 2026\nv3.0\nSep 2026\nToday\nOct 2026\nRELEASE HISTORY\nShipping every month\n▶\n↺\n5.3s"
+        },
+        {
+          "frame": 99,
+          "sha256": "198a38520a431e1cd8179c696687456c05c9d29da0131ec11dd20dfa19d79f95",
+          "text": "Oct\nv1.0\nJul 2026\nv1.0\nJul 2026\nPublic launch\nShot recipe cards, a template and a gallery.\nRemotion render\nv2.0\nAug 2026\nv2.0\nAug 2026\nCamera & sound\n2.5D camera moves with beat-synced SFX.\nBeat-synced cuts\nv3.0\nSep 2026"
+        },
+        {
+          "frame": 152,
+          "sha256": "92c20251e887246da4f7786a82e7cd3fbca1b7ca411b76a0721d809dd7810c18",
+          "text": "Oct\nv1.0\nJul 2026\nv1.0\nJul 2026\nPublic launch\nShot recipe cards, a template and a gallery.\nRemotion render\nv2.0\nAug 2026\nv2.0\nAug 2026\nCamera & sound\n2.5D camera moves with beat-synced SFX.\nBeat-synced cuts\nv3.0\nSep 2026"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--title-demote-to-label",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 30,
+          "sha256": "210be3aed691e68bbc1c5674bbff02338e7285b6da62e7ed806f2c00d9fd011e",
+          "text": "motion-prompt\n01 / 04\nPick a shot. Each one comes with a recipe.\nRECIPE CARD\nCrash zoom punch\nSlam into the one number that matters.\ncamera / punch-in\n18f\nREVIEW\n“Camera moves I’d have keyframed for a week.”\nSaved from l"
+        },
+        {
+          "frame": 153,
+          "sha256": "7f679412cd495008bdcd6cb84533c4b7fe6ca2a08ba99fe3d2435d3c60d8bff3",
+          "text": "motion-prompt\n01 / 04\nLAUNCH FILM · STORYBOARD V4\nThe launch film opens on the dashboard,\nglides past the chart and, best of all,\nevery cut lands right on the beat.\nSound design and the logo sting come last.\nSHOT MATCH ·"
+        },
+        {
+          "frame": 234,
+          "sha256": "e383b3a5a2cecd792a8e69e4034b1a30f86a50fd4febd1a4d80f0cdec5200009",
+          "text": "motion-prompt\n02 / 04\nLAUNCH FILM · STORYBOARD V4\nThe launch film opens on the dashboard,\nglides past the chart and, best of all,\nevery cut lands right on the beat.\nSound design and the logo sting come last.\nSHOT MATCH ·"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--trailer-bumper",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "1ee7d1b997cbb0a20074c4da019566a9f9063d15e5b9a056266b2748703b6612",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nProjects\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nOnboarding flow redesign\nDesign"
+        },
+        {
+          "frame": 87,
+          "sha256": "78f5b13954351455c3dc27d7251e8db7b1d0a622548e30a897ddf8db60761e6b",
+          "text": "INTRODUCING\nmotion-prompt\nA study in timing and composition.\n▶\n↺\n4.7s"
+        },
+        {
+          "frame": 133,
+          "sha256": "7576579500244aaf5e0cdf0d26116bf3437684bce40c6c7552c4bc5956a3ebaf",
+          "text": "INTRODUCING\nmotion-prompt\nA study in timing and composition.\n▶\n↺\n4.7s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--invisible-cut",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 13,
+          "sha256": "748f12e437105923ee25bc4801a93bfa7759b9b242166a7782c348001b6f117f",
+          "text": "Shot 03\n· Golden hour\nLAUNCH FILM · FINAL CUT\nDirect the film.\nLet the agent\nshoot it.\nSHOTS\n12 cuts\nLENGTH\n0:45 · 30fps\n1080p\nh264 · beat-synced SFX\nRender\n▶\n↺\n3.7s"
+        },
+        {
+          "frame": 68,
+          "sha256": "55b56c080cf03266bc341349a2bcae3b2f270864b553ebd7c0cf0e7d3cb465dd",
+          "text": "RENDER COMPLETE\nThat’s a\nwrap.\nLaunch film · 12 shots, beat-synced,\ncrafted with motion-prompt\nMP4 and JianYing project saved to your folder\nSHOTS\n12\nLENGTH\n0:45\nRENDER\nSC-4821\n12 shots · 0:45 · 1080p\n▶\n↺\n3.7s"
+        },
+        {
+          "frame": 105,
+          "sha256": "8d7d8c322c8a1eb5f5d82c1bc7cac8b581c783da4f57a4f0798704df7ed806d8",
+          "text": "RENDER COMPLETE\nThat’s a\nwrap.\nLaunch film · 12 shots, beat-synced,\ncrafted with motion-prompt\nMP4 and JianYing project saved to your folder\nSHOTS\n12\nLENGTH\n0:45\nRENDER\nSC-4821\n12 shots · 0:45 · 1080p\n▶\n↺\n3.7s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--versus-slam",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 13,
+          "sha256": "5abb7420349ed0436e673fa6b64f871c7885ece43d373758d6b490bb52fd3986",
+          "text": "PRODUCT LAUNCH FILM\nWhat does a promo take?\nTHE OLD WAY\n14\ndays\nStoryboards, keyframes and three rounds of render notes.\n01\nStoryboard\n02\nKeyframe\n03\nRender\n04\nRepeat\nWITH MOTION-PROMPT\n1\nprompt\nYour agent shoots, cuts a"
+        },
+        {
+          "frame": 65,
+          "sha256": "ef4d2e04ab054dc2e6c23f58399fcaabd722f4e66e540213d3160d1539bca639",
+          "text": "THE OLD WAY\n14\ndays\nStoryboards, keyframes and three rounds of render notes.\n01\nStoryboard\n02\nKeyframe\n03\nRender\n04\nRepeat\nWITH MOTION-PROMPT\n1\nprompt\nYour agent shoots, cuts and scores it to the beat.\n✓\nShots picked\n✓\nB"
+        },
+        {
+          "frame": 100,
+          "sha256": "c17d23c6c96267dc231c2dc503f0eeac63bbd1bf46d5f85eceb20f8e49fce1d0",
+          "text": "THE OLD WAY\n14\ndays\nStoryboards, keyframes and three rounds of render notes.\n01\nStoryboard\n02\nKeyframe\n03\nRender\n04\nRepeat\nWITH MOTION-PROMPT\n1\nprompt\nYour agent shoots, cuts and scores it to the beat.\n✓\nShots picked\n✓\nB"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--light-leak-burn",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 16,
+          "sha256": "7ab3fef0499e18ecf82762a637afefd58c5e51e060a2ba186951055dd92b6d6d",
+          "text": "01 — NIGHT\nExplore motion.\n●\nmotion-prompt\nISO 3200 · 1/8 · ƒ1.6\nRAW · 24\nNIGHT\nGOLDEN HOUR\nPORTRAIT\n▶\n↺\n4.3s"
+        },
+        {
+          "frame": 81,
+          "sha256": "0b76f2ed4a3b6491ffd0ffbd2b88dee95316ce2a0f0fb7a48cdcb0626eded637",
+          "text": "02 — GOLDEN HOUR\nFrame by frame.\n●\nmotion-prompt\nISO 100 · 1/500 · ƒ2.8\n4K · 24\nNIGHT\nGOLDEN HOUR\nPORTRAIT\n▶\n↺\n4.3s"
+        },
+        {
+          "frame": 124,
+          "sha256": "8d966a66c2f42df0ba278b1bd9e61aded61a8655c495ad7fe397052ebcebcd8f",
+          "text": "02 — GOLDEN HOUR\nFrame by frame.\n●\nmotion-prompt\nISO 100 · 1/500 · ƒ2.8\n4K · 24\nNIGHT\nGOLDEN HOUR\nPORTRAIT\n▶\n↺\n4.3s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--letterform-zoom",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "f84053938aeeec973b5513d2b184ba053bb465d7ebe953d1b06b6397ffdfa40c",
+          "text": "EDITS\nEDITS\nEDITS\nCHAPTER 02\nYour product, in motion.\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 93,
+          "sha256": "39dc3895fb6f530c4b3c5a5fef91f96cead7ec82b5adbfd3205fa5bde418f93e",
+          "text": "motion-prompt\nShots\nWorkbench\nGallery\nRender\nLAUNCH FILM · FINAL CUT\nEvery shot.\nOne prompt.\nStoryboard, animate, sound-design and deliver — cut to the beat.\nlaunch-film.mp4\nDONE\n0\n/12\nshots rendered\nInvisible cut\nsh01\n—"
+        },
+        {
+          "frame": 143,
+          "sha256": "3a72916a20a84d4344a6699db0c66410025898a5ff215434ce5745698980c6b6",
+          "text": "motion-prompt\nShots\nWorkbench\nGallery\nRender\nLAUNCH FILM · FINAL CUT\nEvery shot.\nOne prompt.\nStoryboard, animate, sound-design and deliver — cut to the beat.\nlaunch-film.mp4\nDONE\n12\n/12\nshots rendered\nInvisible cut\nsh01\n"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--type-and-filter",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 9,
+          "sha256": "2c4b07b4add991135002fca2ad2577f93c0c3b118ef8ee181c83111395f90997",
+          "text": "▶\n↺\n2.4s"
+        },
+        {
+          "frame": 45,
+          "sha256": "e9a05d1b504e2e23fbe2ee6f0a6ef2ae187c937ef0d8806aa7be2267632fdd08",
+          "text": "nano-lab\n▶\n↺\n2.4s"
+        },
+        {
+          "frame": 69,
+          "sha256": "2c48133de64b32e27f90431e77caf051c4f5b944c47fc1fd68d209276ae35018",
+          "text": "nano-lab\n▶\n↺\n2.4s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--split-text-stagger",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 16,
+          "sha256": "bce984945af1b2480dc7f779c22987e7d309cd1c44a07cf74364cd4bcd703d08",
+          "text": "E\nx\np\nl\no\nr\ne\n \nm\no\nt\ni\no\nn\n.\n▶\n↺\n4.3s"
+        },
+        {
+          "frame": 81,
+          "sha256": "b2d3f3421ccb39b0326208aede88bf4772aff9fa2da2d1dd36ce3e100799d573",
+          "text": "E\nx\np\nl\no\nr\ne\n \nm\no\nt\ni\no\nn\n.\n▶\n↺\n4.3s"
+        },
+        {
+          "frame": 124,
+          "sha256": "cda5d2c44a2fa4088c8b3fd1fc6ef9a3f5b03f87a7ae85332489587465167971",
+          "text": "E\nx\np\nl\no\nr\ne\n \nm\no\nt\ni\no\nn\n.\n▶\n↺\n4.3s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/brand-recheck"
+    },
+    {
+      "ref": "shotcraft--drift-assembly",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "f965ccae2b37e352a53ead9b99e4615bb23f94cdae71fbe45c7cfc81da00a628",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 93,
+          "sha256": "f8b94263375c16d73cb8b3c77015a3ce0eb6b46280f41d49989bb70680884183",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 143,
+          "sha256": "c8883b6f84fabec179c96889c56ebff7b88afbed98c689dec7eef536cae8597c",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\n▶\n↺\n5.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--text-on-path",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 19,
+          "sha256": "86e7a7b2e673d92aa6149c9ed9a7e8992abb05cfc69593e84c7584a5ae546c6f",
+          "text": "$60M\n$40M\n$20M\n$0\nJAN\nMAR\nMAY\nJUL\nSEP\nNOV\n$48.6M\nARR\n▲ 312%\nFY2026 · ANNUAL REPORT\nEvery quarter beat the last one.\nU\nP\nA\nN\nD\nT\nO\nT\nH\nE\nR\nI\nG\nH\nT\n▶\n↺\n5.3s"
+        },
+        {
+          "frame": 99,
+          "sha256": "9564220bfb0e7e5309ffe19384b93bd3c25ea6d2139c2e0f454ebc2606a60d95",
+          "text": "$60M\n$40M\n$20M\n$0\nJAN\nMAR\nMAY\nJUL\nSEP\nNOV\n$48.6M\nARR\n▲ 312%\nFY2026 · ANNUAL REPORT\nEvery quarter beat the last one.\nU\nP\nA\nN\nD\nT\nO\nT\nH\nE\nR\nI\nG\nH\nT\n▶\n↺\n5.3s"
+        },
+        {
+          "frame": 152,
+          "sha256": "edc79e37c183923ec6eaf7fbb559dec7d6361fe29b7d75339e06b9edba275acb",
+          "text": "$60M\n$40M\n$20M\n$0\nJAN\nMAR\nMAY\nJUL\nSEP\nNOV\nQ2 · $11M\nQ3 · $24M\nQ4 · $37M\n$48.6M\nARR\n▲ 312%\nFY2026 · ANNUAL REPORT\nEvery quarter beat the last one.\nU\nP\nA\nN\nD\nT\nO\nT\nH\nE\nR\nI\nG\nH\nT\n▶\n↺\n5.3s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--letter-drop-physics",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "ca449e3e6639ee14337333d7a2208c4300fee38526ff25202ca7768f3a0fe7e5",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\nEvery shot lands on the beat.\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 93,
+          "sha256": "9f8d0ddf8286f6f4b5eeb912ea6b58832a212b36f1d81d16358433f48aa1badf",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\nEvery shot lands on the beat.\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 143,
+          "sha256": "68369539bf3d5b54969f9f0c701f52d3c1033f7d27ad09282cc11f03c1f6b586",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\nEvery shot lands on the beat.\n▶\n↺\n5.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--font-weight-pump",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "16aefaa37cba95d475899aab46613874d4bcde72c972cfc684fafd3bda66d35c",
+          "text": "motion-prompt\n128 BPM BAR 1 / 2\nL\nO\nU\nD\nE\nR\nL\nO\nU\nD\nE\nR\nL\nO\nU\nD\nE\nR\nBeat-synced cuts, right on the drop.\nDROP\n▶\n↺\n5.5s"
+        },
+        {
+          "frame": 102,
+          "sha256": "f996a5863df109d80a9e279ca64d232eeea3a4f3c2952bf30f198df87aee1324",
+          "text": "motion-prompt\n128 BPM BAR 2 / 2\nL\nO\nU\nD\nE\nR\nL\nO\nU\nD\nE\nR\nL\nO\nU\nD\nE\nR\nBeat-synced cuts, right on the drop.\nDROP\n▶\n↺\n5.5s"
+        },
+        {
+          "frame": 157,
+          "sha256": "2327850bd370b5d72b88b6923d3e0c4522dea23d99b429bb3b75e406c44c2fc6",
+          "text": "motion-prompt\n128 BPM BAR 2 / 2\nL\nO\nU\nD\nE\nR\nL\nO\nU\nD\nE\nR\nL\nO\nU\nD\nE\nR\nBeat-synced cuts, right on the drop.\nDROP\n▶\n↺\n5.5s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--karaoke-fill-sync",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "05650bae793e3ac173db2c35e18852dd0d5f30ee501238731a45b086ac6b5169",
+          "text": "EXPLORE\nMOTION\nMOTION\nSHOTS\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 93,
+          "sha256": "6ef867ad524c64239cb4d62eb715f55902dac3027af58e4bb95e0ecf6083f115",
+          "text": "EXPLORE\nEXPLORE\nMOTION\nMOTION\nMOTION\nMOTION\nSHOTS\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 143,
+          "sha256": "ff738a348157e0cd06d3590f64774c52422de54617d7e743a698f4df9a29abd9",
+          "text": "EXPLORE\nEXPLORE\nMOTION\nMOTION\nMOTION\nMOTION\nSHOTS\nSHOTS\n▶\n↺\n5.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/brand-recheck"
+    },
+    {
+      "ref": "shotcraft--error-retype",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 19,
+          "sha256": "3ab49bc573e71b81a6248b62cc9c3bb1aae36ede7f043a462b7946af56568ae6",
+          "text": "Introducing motion-prompt\nj\nu\ns\nt\n \na\n \ns\nl\n▶\n↺\n5.3s"
+        },
+        {
+          "frame": 99,
+          "sha256": "fc865a394c0fc85e5f486f0ba81bacd6530ffe438e2e34afc98e504be1369043",
+          "text": "Introducing motion-prompt\nj\nu\ns\nt\n \ny\no\nu\nr\n \nc\ni\nn\ne\nm\na\nt\ni\nc\n \nc\nr\ne\nw\n▶\n↺\n5.3s"
+        },
+        {
+          "frame": 152,
+          "sha256": "31d88d0d4f9a1c9d8e8be8836f018a22ebdca8f6a697d8397db456a78f95efec",
+          "text": "Introducing motion-prompt\nj\nu\ns\nt\n \ny\no\nu\nr\n \nc\ni\nn\ne\nm\na\nt\ni\nc\n \nc\nr\ne\nw\n▶\n↺\n5.3s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--ui-strip-away-outro",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 17,
+          "sha256": "79a68bdf701ae78a30a03b12937124f67dffffcf07afa70ee9889d6c96698e0b",
+          "text": "LAYERS\nLaunch film\nCold open\nHero shot\nTitle card\nSubtitle\nFeature shots\nShot — Crash zoom\nShot — Dolly push\nShot — Whip pan\nShot — Beat cut\nLogo sting\nFrame\nX\n320\nY\n130\nW\n1180\nH\n850\nLayout\nGap\n40\nPad\n70\nFill\nHex\nFFFFFF\n"
+        },
+        {
+          "frame": 89,
+          "sha256": "0bea9bf21f195182f5121609fd7f02b6ba8db1e6b301527d0bbdc9f5728523f2",
+          "text": "LAYERS\nLaunch film\nCold open\nHero shot\nTitle card\nSubtitle\nFeature shots\nShot — Crash zoom\nShot — Dolly push\nShot — Whip pan\nShot — Beat cut\nLogo sting\nFrame\nX\n320\nY\n130\nW\n1180\nH\n850\nLayout\nGap\n40\nPad\n70\nFill\nHex\nFFFFFF\n"
+        },
+        {
+          "frame": 137,
+          "sha256": "d74a72ee70421677e201d301baff66a18870db0d9e1ccff26868cb24d6457207",
+          "text": "LAYERS\nLaunch film\nCold open\nHero shot\nTitle card\nSubtitle\nFeature shots\nShot — Crash zoom\nShot — Dolly push\nShot — Whip pan\nShot — Beat cut\nLogo sting\nFrame\nX\n320\nY\n130\nW\n1180\nH\n850\nLayout\nGap\n40\nPad\n70\nFill\nHex\nFFFFFF\n"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--icon-flip-bloom",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 16,
+          "sha256": "03173488a4aec677535f8290df0c8e20ff80122f90d444426e6d050f61de1b88",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\n▶\n↺\n4.3s"
+        },
+        {
+          "frame": 81,
+          "sha256": "5b8af64241f17f93d77aac701c8ad2b8a80d6020481e0533bc5039419ce2975b",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\n▶\n↺\n4.3s"
+        },
+        {
+          "frame": 124,
+          "sha256": "fd6ecfd733b00af7c9c8f397749f5e6f34802ca321bbab7e40b366f5c45008d4",
+          "text": "m\no\nt\ni\no\nn\n-\np\nr\no\nm\np\nt\n▶\n↺\n4.3s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--input-morph-assemble",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 20,
+          "sha256": "5f4769b0e60ac20b897727b834be545fba2da7a2bf8393995cf47aedd2a58bf4",
+          "text": "#\nlaunch-film\n12 members\nM\nMaya\n8:52\nStoryboard is locked: twelve shots.\nT\nTheo\n8:55\nCrash zoom lands right on the beat.\nRender the launch film. Ship it.\nmotion-prompt\nExplore motion, frame by frame.\n▶\n↺\n5.6s"
+        },
+        {
+          "frame": 104,
+          "sha256": "a697cddd3409b06066b567347a460420ef66522970d75ef8341fd68f186ec066",
+          "text": "#\nlaunch-film\n12 members\nM\nMaya\n8:52\nStoryboard is locked: twelve shots.\nT\nTheo\n8:55\nCrash zoom lands right on the beat.\nRender the launch film. Ship it.\nmotion-prompt\nExplore motion, frame by frame.\n▶\n↺\n5.6s"
+        },
+        {
+          "frame": 160,
+          "sha256": "8d944f3ba1b8a0784dfd606f8b1c9db1e7c12083e5f63a33178ff63d0fed5962",
+          "text": "#\nlaunch-film\n12 members\nM\nMaya\n8:52\nStoryboard is locked: twelve shots.\nT\nTheo\n8:55\nCrash zoom lands right on the beat.\nRender the launch film. Ship it.\nmotion-prompt\nExplore motion, frame by frame.\n▶\n↺\n5.6s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/brand-recheck"
+    },
+    {
+      "ref": "shotcraft--value-stagger-gradient",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "eee40cc92f870a4914993bb50a378db04a1582c7eff4875e8f22d9ea5e78ce8c",
+          "text": "scale: stagger([1, 0.35])   hue: stagger([200, 320])\npulse: stagger([.06, .42], { from: 'center' })\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 93,
+          "sha256": "5ec1ee509372df29364e5a7696cf7fd8f3be4400eca46e072413f80a36844b5e",
+          "text": "scale: stagger([1, 0.35])   hue: stagger([200, 320])\npulse: stagger([.06, .42], { from: 'center' })\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 143,
+          "sha256": "340c73adf9ff62dfa1a24213419497fb4ec4e32ccb246ba1e54963901470310a",
+          "text": "scale: stagger([1, 0.35])   hue: stagger([200, 320])\npulse: stagger([.06, .42], { from: 'center' })\n▶\n↺\n5.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--vertical-word-roll-blur-cycle",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "bedba0060df4c262756ed8b06f356a71a9bf0f92473e0135adca7e118c371be1",
+          "text": "Crafted for\nLaunches\nDemos\nPromos\nEvery Shot\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 93,
+          "sha256": "8f60c9508357da5df3208d5c31f630d9e96f6639f58e0bacf0936781f5e6fa70",
+          "text": "Crafted for\nLaunches\nDemos\nPromos\nEvery Shot\n▶\n↺\n5.0s"
+        },
+        {
+          "frame": 143,
+          "sha256": "59f3e8d7a5493c6153b64e8971c163cd32154f297d2064875a7cda0d8fbaea39",
+          "text": "Crafted for\nLaunches\nDemos\nPromos\nEvery Shot\n▶\n↺\n5.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--voice-waveform-live",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 21,
+          "sha256": "a90b0ef28353edb66b1d0f4ce23d293db75b10b0e87eb0f4d8d3392c1eb735a5",
+          "text": "MakealaunchfilmforFriday,\nopenwithacrashzoom.\n✓  Sent to motion-prompt · 0:00\nmotion-prompt is listening\n0:00\n▶\n↺\n5.7s"
+        },
+        {
+          "frame": 107,
+          "sha256": "ef2a609acfcc6b2f5590334bf59b8b306be9fe3c9bf2e2a71bba59fb1e9c6944",
+          "text": "MakealaunchfilmforFriday,\nopenwithacrashzoom.\n✓  Sent to motion-prompt · 0:03\nmotion-prompt is listening\n0:03\n▶\n↺\n5.7s"
+        },
+        {
+          "frame": 163,
+          "sha256": "e1937f54c2a70e280883b76c4ba9d56becbdba4aca3358a4b897ddbe1c8e1882",
+          "text": "MakealaunchfilmforFriday,\nopenwithacrashzoom.\n✓  Sent to motion-prompt · 0:03\nmotion-prompt is listening\n0:03\n▶\n↺\n5.7s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--bento-light-up",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "df77ecd5c54b6150c2fb472663e8fc660ba9717b0e9f55e0a1a17bf26dd77d30",
+          "text": "motion-prompt\nFollow the rhythm.\nActive users\n7d\n24,812\n+12.4%\nvs. previous 7 days\nTop pages\nLive\n/changelog\n7,634\n/blog/release-notes\n6,317\n/integrations\n3,008\n/careers\n1,774\n/pricing\n1,567\n/docs/getting-started\n725\nJL\n"
+        },
+        {
+          "frame": 93,
+          "sha256": "0d7d37982a381a62e4854891e5e81734740ec29e809efae6e257b96ccbb92a99",
+          "text": "motion-prompt\nFollow the rhythm.\nActive users\n7d\n24,812\n+12.4%\nvs. previous 7 days\nTop pages\nLive\n/changelog\n7,634\n/blog/release-notes\n6,317\n/integrations\n3,008\n/careers\n1,774\n/pricing\n1,567\n/docs/getting-started\n725\nJL\n"
+        },
+        {
+          "frame": 143,
+          "sha256": "b1c8b7a08bf05724f78a90278f768c03c90ef6411de01d7df1b241ac1f13da78",
+          "text": "motion-prompt\nFollow the rhythm.\nActive users\n7d\n24,812\n+12.4%\nvs. previous 7 days\nTop pages\nLive\n/changelog\n7,634\n/blog/release-notes\n6,317\n/integrations\n3,008\n/careers\n1,774\n/pricing\n1,567\n/docs/getting-started\n725\nJL\n"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--wireframe-draw-on",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 18,
+          "sha256": "fdf7ff60818a3ef824c0970ab33163691023ffc2bdc1e0e012e2f764a76693d7",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        },
+        {
+          "frame": 93,
+          "sha256": "5b7a943814fe47bca8d9f619d02ae82427df479aed16305f250d9f945b2f972d",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        },
+        {
+          "frame": 143,
+          "sha256": "338a7be76bef839e9a282183db6b4c3cad3b85ef5ad6768b14bf9fd70d50f94a",
+          "text": "motion-prompt\nPro plan\nOverview\nAnalytics\nProjects\nMembers\nReports\nBilling\nSettings\nPROJECTS\nLaunch film\nFeature tour\nRelease reel\nUsage\n68%\nmotion-prompt\nOverview\n7d\n30d\n90d\nSearch…\n⌘K\nJL\nActive users\n7d\n24,812\n+12.4%\nv"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--white-flash-logo-simplify-cut",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 14,
+          "sha256": "a03ba6557209abbae8ac2c157cb8c11e35ff6c29096058be7db0cc1daa487107",
+          "text": "motion-prompfmotion-prompt\nmotion-prompfmotion-prompt\nmotion-prompfmotion-prompt\n▶\n↺\n4.0s"
+        },
+        {
+          "frame": 74,
+          "sha256": "3f469d6d69e9a91ad931bee2bca0ccafe3d8ff1a0f8c5f73f91e9f613df9ad4c",
+          "text": "motion-prompfmotion-prompt\nExplore motion, frame by frame.\n▶\n↺\n4.0s"
+        },
+        {
+          "frame": 114,
+          "sha256": "a96ff1024c969bec990d6c6770a8b500086cfa8f4cc45a2b7199dd86420e4568",
+          "text": "motion-prompfmotion-prompt\nExplore motion, frame by frame.\n▶\n↺\n4.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--blinds-slice",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 16,
+          "sha256": "c55cf9e24d7199b9774f624d6da07d68973cda9a63cc904c3d2d7cc803b9d1e8",
+          "text": "motion-prompt\nShot Recipe Journal\nNº 07 — 2026\nCHAPTER 01\nShot recipes for\ncinematic product films.\nFrame.\n01 / 02\n▶\n↺\n4.4s"
+        },
+        {
+          "frame": 82,
+          "sha256": "7c84be4917f5770454e902d5e3bff1d0cb7dfa8ed6fbfb58dd7d04a2c2a55acf",
+          "text": "motion-prompt\nShot Recipe Journal\nNº 07 — 2026\nCHAPTER 02\nObserve the scene.\nExplore its movement.\nCraft.\n02 / 02\n▶\n↺\n4.4s"
+        },
+        {
+          "frame": 125,
+          "sha256": "d51d2939399578d22b168014b8569572b996a57492bcaa5ee83c4ec6de7fc953",
+          "text": "motion-prompt\nShot Recipe Journal\nNº 07 — 2026\nCHAPTER 02\nObserve the scene.\nExplore its movement.\nCraft.\n02 / 02\n▶\n↺\n4.4s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--word-relay-filmstrip",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 22,
+          "sha256": "7b4691eb87b29a8cdcac189d65847d29dfa2bc11c9146ac9aed815e5671aea82",
+          "text": "PACING REPORT · LAUNCH FILM\nMotion energy, shot by shot\nS01\n24.7%\nS02\n33.5%\nS03\n46.2%\nS04\n58.0%\nS05\n69.4%\nS06\n86.1%\n12\nshots on the beat\n112\nBPM soundtrack\n0\ndropped frames\nmotion-prompt\nShots\nTemplates\nGallery\nDocs\nSTOR"
+        },
+        {
+          "frame": 112,
+          "sha256": "b0a048413c40ed62de18650dceff3e3d5acbcbacfac54d883089c3f9cda279a4",
+          "text": "motion-prompt\nShots\nTemplates\nGallery\nDocs\nSTORYBOARD · LAUNCH FILM · 42 S\nTwelve shots, one story,\nevery cut on the beat\nThe film opens on the real dashboard, pushes into the empty state, then crash-zooms onto the first"
+        },
+        {
+          "frame": 171,
+          "sha256": "52e423139eb96ccdc080149504fafe7607a93b1863f5f5081ed38c461fc7966f",
+          "text": "motion-prompt / launch-film\nmain\n● Render #1284 running\n✓\nStoryboard\n✓\nShots\n✓\nSound\n✓\nRender\n◐\nDeliver\n$ npx remotion render Main launch.mp4\n✓ Bundled 12 shots in 8.3s\n✓ 1,260 frames rendered · 0 dropped\n✓ 18 SFX cues l"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    },
+    {
+      "ref": "shotcraft--word-relay-geometry",
+      "pass": true,
+      "frames": [
+        {
+          "frame": 22,
+          "sha256": "1326593522f662d82d3e690da0dbb86b9c6f628b69b59ea26b68637f841639ca",
+          "text": "Faster\nFaster\nFrom composition to motion.\n01 / 03\nmotion-prompt\n01 FASTER\n02 TIGHTER\n03 STRONGER\n▶\n↺\n6.0s"
+        },
+        {
+          "frame": 112,
+          "sha256": "506ffeae535895fbe9ce22c902dba5a8b99ac1f592446d6d727fe458b3d92522",
+          "text": "Tighter\nTighter\nEvery cut locked to the beat.\n02 / 03\nmotion-prompt\n01 FASTER\n02 TIGHTER\n03 STRONGER\n▶\n↺\n6.0s"
+        },
+        {
+          "frame": 171,
+          "sha256": "1a01b179341c08b149b37f63f5698b499c72cb246e7c34f5edb22db573cafb6c",
+          "text": "Stronger\nStronger\nStronger\nStronger\nLaunch films that feel studio-made.\n03 / 03\nmotion-prompt\n01 FASTER\n02 TIGHTER\n03 STRONGER\n▶\n↺\n6.0s"
+        }
+      ],
+      "evidence": ".audit/shotcraft/browser-delivery"
+    }
+  ]
+}

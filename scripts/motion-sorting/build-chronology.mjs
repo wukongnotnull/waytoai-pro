@@ -8,7 +8,7 @@ const recordPath = 'scripts/motion-sorting/history.json'
 
 export function readCatalog(root = process.cwd()) {
   const context = vm.createContext({ window: {} })
-  for (const name of ['catalog', 'lucian-catalog', 'components-catalog']) {
+  for (const name of ['catalog', 'lucian-catalog', 'components-catalog', 'shotcraft-catalog']) {
     vm.runInContext(readFileSync(resolve(root, assetDirectory, `${name}.js`), 'utf8'), context)
   }
   return context.window.MP_CATALOG.elements
