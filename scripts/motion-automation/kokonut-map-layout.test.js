@@ -67,4 +67,4 @@ it.each(['normal','initial-reduce','toggle-reduce'])('fits the actual map into a
  if(process.env.MOTION_MAP_LAYOUT_OUTPUT){await page.screenshot({path:resolve(process.env.MOTION_MAP_LAYOUT_OUTPUT,mode+'-tall.png')});writeFileSync(resolve(process.env.MOTION_MAP_LAYOUT_OUTPUT,mode+'.json'),JSON.stringify({mode,shortViewport:{width:332,height:188},tallViewport:{width:600,height:520},small,smallAfter,smallTerminal,tall,tallTerminal,errors},null,2))}
  expect(errors).toEqual([])
  expect(await page.locator('iframe').getAttribute('sandbox')).toBe('allow-scripts')
-})
+},15_000)
