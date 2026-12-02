@@ -1,4 +1,191 @@
 /**
+ * @author: @kokonutui
+ * @description: Command Palette with ⌘K, nested pages, fuzzy matching and in-row action progress
+ * @version: 2.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Bell Button
+ * @version: 1.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Flick Card
+ * @version: 2.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Throw Deck
+ * @version: 2.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Momentum Rail. A card rail you can flick with the mouse: the
+ * release velocity projects an end point, a spring snaps to the nearest card
+ * and the ends rubber-band. Scroll position drives a cover-flow depth, image
+ * parallax and the centered card's details with CSS scroll-driven animations.
+ * @version: 2.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Now Playing - music card with a spinning, scrubbable disc
+ * @version: 2.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Liquid Slider
+ * @version: 1.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Split Nav
+ * @version: 2.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Particle Button
+ * @version: 2.0.0
+ * @date: 2026-10-16
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ *
+ * A status button for async actions. Return a promise from `onClick` and the
+ * label crossfades to a spinner, then to a drawn check with a burst of
+ * particles, or to an error with a shake. The width follows every label.
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Cradle Text
+ * @version: 1.0.0
+ * @date: 2026-10-15
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Plucked Text
+ * @version: 1.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Extruded Text
+ * @version: 2.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Drape Background
+ * @version: 1.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Halftone Background
+ * @version: 1.0.0
+ * @date: 2026-10-15
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Rain Glass Background
+ * @version: 1.0.0
+ * @date: 2026-10-22
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Caustics Background
+ * @version: 1.0.0
+ * @date: 2026-10-22
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Ink Background
+ * @version: 1.0.0
+ * @date: 2026-10-21
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Shadow Text
+ * @version: 1.0.0
+ * @date: 2026-10-22
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Attract Button
+ * @version: 2.0.0
+ * @date: 2026-10-16
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Shape Hero
+ * @version: 2.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
  * @author: @dorianbaffier
  * @description: Widget Grid
  * @version: 3.0.0
@@ -591,8 +778,10 @@ lucide-react/dist/esm/icons/activity.mjs:
 lucide-react/dist/esm/icons/archive.mjs:
 lucide-react/dist/esm/icons/arrow-down.mjs:
 lucide-react/dist/esm/icons/arrow-right.mjs:
+lucide-react/dist/esm/icons/arrow-up-right.mjs:
 lucide-react/dist/esm/icons/arrow-up.mjs:
 lucide-react/dist/esm/icons/ban.mjs:
+lucide-react/dist/esm/icons/book-open.mjs:
 lucide-react/dist/esm/icons/bookmark.mjs:
 lucide-react/dist/esm/icons/calendar-days.mjs:
 lucide-react/dist/esm/icons/check.mjs:
@@ -600,6 +789,7 @@ lucide-react/dist/esm/icons/chevron-down.mjs:
 lucide-react/dist/esm/icons/chevron-left.mjs:
 lucide-react/dist/esm/icons/chevron-right.mjs:
 lucide-react/dist/esm/icons/chevrons-up-down.mjs:
+lucide-react/dist/esm/icons/circle-alert.mjs:
 lucide-react/dist/esm/icons/circle-check.mjs:
 lucide-react/dist/esm/icons/copy.mjs:
 lucide-react/dist/esm/icons/corner-down-left.mjs:
@@ -607,6 +797,8 @@ lucide-react/dist/esm/icons/credit-card.mjs:
 lucide-react/dist/esm/icons/delete.mjs:
 lucide-react/dist/esm/icons/dices.mjs:
 lucide-react/dist/esm/icons/file-pen.mjs:
+lucide-react/dist/esm/icons/file-plus.mjs:
+lucide-react/dist/esm/icons/folder-input.mjs:
 lucide-react/dist/esm/icons/folder.mjs:
 lucide-react/dist/esm/icons/footprints.mjs:
 lucide-react/dist/esm/icons/globe.mjs:
@@ -616,10 +808,14 @@ lucide-react/dist/esm/icons/heart.mjs:
 lucide-react/dist/esm/icons/house.mjs:
 lucide-react/dist/esm/icons/inbox.mjs:
 lucide-react/dist/esm/icons/key-round.mjs:
+lucide-react/dist/esm/icons/keyboard.mjs:
+lucide-react/dist/esm/icons/link-2.mjs:
 lucide-react/dist/esm/icons/list-plus.mjs:
+lucide-react/dist/esm/icons/loader-circle.mjs:
 lucide-react/dist/esm/icons/locate-fixed.mjs:
 lucide-react/dist/esm/icons/lock.mjs:
 lucide-react/dist/esm/icons/log-out.mjs:
+lucide-react/dist/esm/icons/magnet.mjs:
 lucide-react/dist/esm/icons/mail.mjs:
 lucide-react/dist/esm/icons/minus.mjs:
 lucide-react/dist/esm/icons/monitor.mjs:
@@ -639,13 +835,18 @@ lucide-react/dist/esm/icons/search.mjs:
 lucide-react/dist/esm/icons/send.mjs:
 lucide-react/dist/esm/icons/settings.mjs:
 lucide-react/dist/esm/icons/shield-check.mjs:
+lucide-react/dist/esm/icons/skip-back.mjs:
+lucide-react/dist/esm/icons/skip-forward.mjs:
 lucide-react/dist/esm/icons/square-terminal.mjs:
 lucide-react/dist/esm/icons/square.mjs:
+lucide-react/dist/esm/icons/star.mjs:
+lucide-react/dist/esm/icons/sun-moon.mjs:
 lucide-react/dist/esm/icons/sun.mjs:
 lucide-react/dist/esm/icons/trash.mjs:
 lucide-react/dist/esm/icons/trending-up.mjs:
 lucide-react/dist/esm/icons/triangle-alert.mjs:
 lucide-react/dist/esm/icons/undo-2.mjs:
+lucide-react/dist/esm/icons/user-plus.mjs:
 lucide-react/dist/esm/icons/user.mjs:
 lucide-react/dist/esm/icons/users.mjs:
 lucide-react/dist/esm/icons/wand-sparkles.mjs:

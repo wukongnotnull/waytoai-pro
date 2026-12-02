@@ -5091,499 +5091,213 @@
     "expectedCount": 1
   },
   {
-    "pack": "animata",
-    "path": "animata/widget/direction-card.tsx",
-    "old": "duration?: number;",
-    "new": "duration?: number;\n  autoPlay?: boolean;",
-    "expectedCount": 1,
-    "why": "allow manual route stages under reduced motion"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/widget/direction-card.tsx",
-    "old": "duration = 5000,",
-    "new": "duration = 5000,\n  autoPlay = true,",
-    "expectedCount": 1,
-    "why": "preserve timed upstream mode"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/widget/direction-card.tsx",
-    "old": "    const changeDirectionInterval",
-    "new": "    if (!autoPlay) return;\n    const changeDirectionInterval",
-    "expectedCount": 1,
-    "why": "do not run route timers in static mode"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/widget/direction-card.tsx",
-    "old": "[duration, directionCount]",
-    "new": "[duration, directionCount, autoPlay]",
-    "expectedCount": 1,
-    "why": "settle on native preference changes"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/widget/direction-card.tsx",
-    "old": "text-black/50",
-    "new": "text-gray-300",
-    "expectedCount": 1,
-    "why": "keep units visible against black"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/widget/sleep-tracker.tsx",
-    "old": "  image: string;",
-    "new": "  image: string;\n  immediate?: boolean;",
-    "expectedCount": 1,
-    "why": "allow visible chart under reduced motion"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/widget/sleep-tracker.tsx",
-    "old": "  image = testSleepTrackerProps.image,",
-    "new": "  image = testSleepTrackerProps.image,\n  immediate = false,",
-    "expectedCount": 1,
-    "why": "preserve normal entry animation"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/widget/sleep-tracker.tsx",
-    "old": "items={items} height={40}",
-    "new": "items={items} height={40} immediate={immediate}",
-    "expectedCount": 1,
-    "why": "pass static preference to actual chart"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/graphs/bar-chart.tsx",
-    "old": "  height?: number;",
-    "new": "  height?: number;\n  immediate?: boolean;",
-    "expectedCount": 1,
-    "why": "optional immediate bar heights"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/graphs/bar-chart.tsx",
-    "old": "height: providedHeight }",
-    "new": "height: providedHeight, immediate = false }",
-    "expectedCount": 1,
-    "why": "preserve default timing"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/graphs/bar-chart.tsx",
-    "old": "shouldUseValue ?",
-    "new": "(immediate || shouldUseValue) ?",
-    "expectedCount": 1,
-    "why": "show actual bar values with frozen clock"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/card/led-board.tsx",
-    "old": "  word = \"COPY\",",
-    "new": "  word = \"COPY\",\n  still = false,",
-    "expectedCount": 1,
-    "why": "optional static LED study"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/card/led-board.tsx",
-    "old": "  word: string;",
-    "new": "  word: string;\n  still?: boolean;",
-    "expectedCount": 1,
-    "why": "expose static preference"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/card/led-board.tsx",
-    "old": "if (isHovering) {",
-    "new": "if (isHovering || still) {",
-    "expectedCount": 1,
-    "why": "no random ticks in static mode"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/card/led-board.tsx",
-    "old": "[isHovering]",
-    "new": "[isHovering, still]",
-    "expectedCount": 1,
-    "why": "cancel interval on preference change"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/card/led-board.tsx",
-    "old": "      onMouseEnter=",
-    "new": "      tabIndex={0}\n      aria-label={word + \" LED board\"}\n      onFocus={() => setIsHovering(true)}\n      onBlur={() => setIsHovering(false)}\n      onMouseEnter=",
-    "expectedCount": 1,
-    "why": "keyboard illumination"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/card/led-board.tsx",
-    "old": "\"group-hover/led:fill-purple-500\": isLit,",
-    "new": "\"fill-purple-500\": isLit && (isHovering || still),",
-    "expectedCount": 1,
-    "why": "solid pixels for focused and static glyphs"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/card/led-board.tsx",
-    "old": "!isHovering && isLit",
-    "new": "!still && !isHovering && isLit",
-    "expectedCount": 1,
-    "why": "suppress pulse in static mode"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/card/WebHooks-card.tsx",
-    "old": "  const [isHovered, setIsHovered] = useState(false);",
-    "new": "  const [hovered, setIsHovered] = useState(false);\n  const [sent, setSent] = useState(false);\n  const isHovered = hovered || sent;",
-    "expectedCount": 1,
-    "why": "allow latched delivery via keyboard or touch"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/card/WebHooks-card.tsx",
-    "old": "        <div\n          className={`z-10 flex h-24",
-    "new": "        <button\n          type=\"button\"\n          aria-pressed={sent}\n          onClick={() => setSent(value => !value)}\n          className={`z-10 flex h-24",
-    "expectedCount": 1,
-    "why": "actual interactive sender"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/card/WebHooks-card.tsx",
-    "old": "<span>{leftBoxElem}</span>\n        </div>",
-    "new": "<span>{leftBoxElem}</span>\n        </button>",
-    "expectedCount": 1,
-    "why": "retain sender label"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/background/interactive-grid.tsx",
-    "old": "function Grid() {",
-    "new": "function Grid({ still }: { still: boolean }) {",
-    "expectedCount": 1,
-    "why": "expose static grid path"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/background/interactive-grid.tsx",
-    "old": "    set();\n\n    const cycleCount",
-    "new": "    if (!squares.length) return;\n    set();\n    if (still) return;\n\n    const cycleCount",
-    "expectedCount": 1,
-    "why": "allow a still selected path and prevent empty-cell lookup"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/background/interactive-grid.tsx",
-    "old": "  }, [squares]);",
-    "new": "  }, [squares, still]);\n\n  useLayoutEffect(() => () => clearInterval(timerRef.current), [squares, still]);",
-    "expectedCount": 1,
-    "why": "cancel cycling on unmount or preference change"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/background/interactive-grid.tsx",
-    "old": "          onFocus={onActivate}",
-    "new": "          onFocus={onActivate}\n          onClick={onActivate}",
-    "expectedCount": 1,
-    "why": "enable activation on touch or Enter"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/background/interactive-grid.tsx",
-    "old": "  contentClassName,",
-    "new": "  contentClassName,\n  still = false,",
-    "expectedCount": 1,
-    "why": "preserve default cycling"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/background/interactive-grid.tsx",
-    "old": "  contentClassName?: string;",
-    "new": "  contentClassName?: string;\n  still?: boolean;",
-    "expectedCount": 1,
-    "why": "support still path setting"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/background/interactive-grid.tsx",
-    "old": "<Grid />",
-    "new": "<Grid still={still} />",
-    "expectedCount": 1,
-    "why": "forward current preference"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/text/double-underline.tsx",
-    "old": "group-hover/underline:opacity-50",
-    "new": "group-hover/underline:opacity-50 group-focus-within/underline:opacity-50",
-    "expectedCount": 1,
-    "why": "show baseline change on keyboard focus"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/text/double-underline.tsx",
-    "old": "group-hover/underline:-top-px group-hover/underline:opacity-100",
-    "new": "group-hover/underline:-top-px group-hover/underline:opacity-100 group-focus-within/underline:-top-px group-focus-within/underline:opacity-100",
-    "expectedCount": 1,
-    "why": "show upper stroke on keyboard focus"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/image/disclose-image.tsx",
-    "old": "    <div className=\"relative h-64",
-    "new": "    <div data-axis={vertical ? \"vertical\" : \"horizontal\"} className=\"relative h-64",
-    "expectedCount": 1,
-    "why": "bind door CSS to actual axis"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/image/disclose-image.tsx",
-    "old": "          <div\n            className={cn(baseClassName, doorClassName, {",
-    "new": "          <div\n            aria-hidden=\"true\"\n            data-door=\"\"\n            className={cn(baseClassName, doorClassName, {",
-    "expectedCount": 2,
-    "why": "scope missing upstream door animations to these decorative panels"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/carousel/expandable.tsx",
-    "old": "          onMouseEnter={() => {",
-    "new": "          role=\"button\"\n          tabIndex={0}\n          aria-pressed={index === activeItem}\n          onClick={() => setActiveItem(index)}\n          onKeyDown={(event) => {\n            if (event.key === \"Enter\" || event.key === \" \") {\n              event.preventDefault();\n              setActiveItem(index);\n            }\n          }}\n          onMouseEnter={() => {",
-    "expectedCount": 1,
-    "why": "make image expansion operable on touch and keyboard"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/list/transition-list.tsx",
-    "old": "const TransitionList = ({ itemList }: { itemList?: Item[] }) => {",
-    "new": "const TransitionList = ({ itemList, autoDrain = true, still = false }: { itemList?: Item[]; autoDrain?: boolean; still?: boolean }) => {",
-    "expectedCount": 1,
-    "why": "add controlled queue mode and static exit"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/list/transition-list.tsx",
-    "old": "if (!list.length)",
-    "new": "if (!autoDrain || !list.length)",
-    "expectedCount": 1,
-    "why": "avoid synthetic removal in controlled mode"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/list/transition-list.tsx",
-    "old": "  }, [list]);",
-    "new": "  }, [list, autoDrain]);\n\n  const Presence = still ? Fragment : AnimatePresence;\n  const visibleItems = autoDrain ? list : itemList ?? [];",
-    "expectedCount": 1,
-    "why": "use supplied queue and remove directly under reduction"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/list/transition-list.tsx",
-    "old": "import { type ReactNode,",
-    "new": "import { Fragment, type ReactNode,",
-    "expectedCount": 1,
-    "why": "render static rows without exit retention"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/list/transition-list.tsx",
-    "old": "<AnimatePresence>",
-    "new": "<Presence>",
-    "expectedCount": 1,
-    "why": "disable the exit lifecycle when reduced"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/list/transition-list.tsx",
-    "old": "</AnimatePresence>",
-    "new": "</Presence>",
-    "expectedCount": 1,
-    "why": "disable the exit lifecycle when reduced"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/list/transition-list.tsx",
-    "old": "{list.map((item)",
-    "new": "{visibleItems.map((item)",
-    "expectedCount": 1,
-    "why": "animate the actual controlled queue"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/card/collab-card.tsx",
-    "old": "import \"./collab-card.css\";",
-    "new": "// Styles are included by the preview stylesheet.",
-    "expectedCount": 1,
-    "why": "compile the same source CSS into gallery and reference projects"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/button/ripple-button.tsx",
-    "old": "import \"./ripple-button.css\";",
-    "new": "// Styles are included by the preview stylesheet.",
-    "expectedCount": 1,
-    "why": "compile the same source CSS into gallery and reference projects"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/fabs/speed-dial.tsx",
-    "old": "import \"./speed-dial.css\";",
-    "new": "// Styles are included by the preview stylesheet.",
-    "expectedCount": 1,
-    "why": "compile the same source CSS into gallery and reference projects"
+    "pack": "kokonut",
+    "path": "components/kokonutui/action-search-bar.tsx",
+    "old": "useReducedMotion()",
+    "new": "useSiteLiveMotion()",
+    "expectedCount": 1
   },
   {
     "pack": "kokonut",
-    "path": "components/kokonutui/bento-grid.tsx",
-    "old": "  rowHeight?: number;",
-    "new": "  rowHeight?: number;\n  still?: boolean;",
-    "expectedCount": 1,
-    "why": "expose immediate size content under reduced motion"
+    "path": "components/kokonutui/action-search-bar.tsx",
+    "old": "\"use client\";",
+    "new": "\"use client\";\nimport {useSyncExternalStore as useSiteMediaStore} from \"react\";\nfunction useSiteLiveMotion(){return useSiteMediaStore(callback=>{const media=matchMedia(\"(prefers-reduced-motion: reduce)\");media.addEventListener(\"change\",callback);return()=>media.removeEventListener(\"change\",callback)},()=>matchMedia(\"(prefers-reduced-motion: reduce)\").matches,()=>true)}\n\nconst siteRunTimers = new Map<number, () => void>();\nfunction siteRunCancel(id: number | undefined) { if (id === undefined) return; siteRunTimers.get(id)?.(); window.clearTimeout(id); }\nfunction siteRunDelay(fn: () => void, delay: number) {\n  const media = matchMedia(\"(prefers-reduced-motion: reduce)\");\n  if (media.matches) { fn(); return 0; }\n  let id = 0;\n  const cleanup = () => { window.clearTimeout(id); media.removeEventListener(\"change\", change); siteRunTimers.delete(id); };\n  const finish = () => { cleanup(); fn(); };\n  const change = () => { if (media.matches) finish(); };\n  id = window.setTimeout(finish, delay);\n  siteRunTimers.set(id, cleanup);\n  media.addEventListener(\"change\", change);\n  return id;\n}\n",
+    "expectedCount": 1
   },
   {
     "pack": "kokonut",
-    "path": "components/kokonutui/bento-grid.tsx",
-    "old": "interface CellProps {",
-    "new": "interface CellProps {\n  still: boolean;",
-    "expectedCount": 1,
-    "why": "pass reduced mode to each card"
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "useReducedMotion()",
+    "new": "useSiteLiveMotion()",
+    "expectedCount": 1
   },
   {
     "pack": "kokonut",
-    "path": "components/kokonutui/bento-grid.tsx",
-    "old": "function WidgetCell({",
-    "new": "function WidgetCell({\n  still,",
-    "expectedCount": 1,
-    "why": "select the settled content"
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "\"use client\";",
+    "new": "\"use client\";\nimport {useSyncExternalStore as useSiteMediaStore} from \"react\";\nfunction useSiteLiveMotion(){return useSiteMediaStore(callback=>{const media=matchMedia(\"(prefers-reduced-motion: reduce)\");media.addEventListener(\"change\",callback);return()=>media.removeEventListener(\"change\",callback)},()=>matchMedia(\"(prefers-reduced-motion: reduce)\").matches,()=>true)}\n\nfunction AnimatePresence(props:any){return useSiteLiveMotion()?<>{props.children}</>:<SiteDaily07Presence {...props}/>;}\n",
+    "expectedCount": 1
   },
   {
     "pack": "kokonut",
-    "path": "components/kokonutui/bento-grid.tsx",
-    "old": "          <AnimatePresence initial={false}>",
-    "new": "          {still ? <div className=\"absolute inset-0\">{item.render(size)}</div> : <AnimatePresence initial={false}>",
-    "expectedCount": 1,
-    "why": "render one fully visible size body under frozen clock"
+    "path": "components/kokonutui/morphic-navbar.tsx",
+    "old": "useReducedMotion()",
+    "new": "useSiteLiveMotion()",
+    "expectedCount": 1
   },
   {
     "pack": "kokonut",
-    "path": "components/kokonutui/bento-grid.tsx",
-    "old": "          </AnimatePresence>",
-    "new": "          </AnimatePresence>}",
-    "expectedCount": 1,
-    "why": "close conditional size body"
+    "path": "components/kokonutui/morphic-navbar.tsx",
+    "old": "\"use client\";",
+    "new": "\"use client\";\nimport {useSyncExternalStore as useSiteMediaStore} from \"react\";\nfunction useSiteLiveMotion(){return useSiteMediaStore(callback=>{const media=matchMedia(\"(prefers-reduced-motion: reduce)\");media.addEventListener(\"change\",callback);return()=>media.removeEventListener(\"change\",callback)},()=>matchMedia(\"(prefers-reduced-motion: reduce)\").matches,()=>true)}\n",
+    "expectedCount": 1
   },
   {
     "pack": "kokonut",
-    "path": "components/kokonutui/bento-grid.tsx",
-    "old": "  rowHeight = 176,",
-    "new": "  rowHeight = 176,\n  still = false,",
-    "expectedCount": 1,
-    "why": "leave upstream animated behavior by default"
+    "path": "components/kokonutui/particle-button.tsx",
+    "old": "useReducedMotion()",
+    "new": "useSiteLiveMotion()",
+    "expectedCount": 1
   },
   {
     "pack": "kokonut",
-    "path": "components/kokonutui/bento-grid.tsx",
-    "old": "              span={entry.span}",
-    "new": "              still={still}\n              span={entry.span}",
-    "expectedCount": 1,
-    "why": "pass the host preference to the widget"
+    "path": "components/kokonutui/particle-button.tsx",
+    "old": "\"use client\";",
+    "new": "\"use client\";\nimport {useSyncExternalStore as useSiteMediaStore} from \"react\";\nfunction useSiteLiveMotion(){return useSiteMediaStore(callback=>{const media=matchMedia(\"(prefers-reduced-motion: reduce)\");media.addEventListener(\"change\",callback);return()=>media.removeEventListener(\"change\",callback)},()=>matchMedia(\"(prefers-reduced-motion: reduce)\").matches,()=>true)}\n",
+    "expectedCount": 1
   },
   {
     "pack": "kokonut",
-    "path": "components/kokonutui/marker-text.tsx",
-    "old": "  useEffect(() => {\n    if (!(armed && hasStrokes)) {\n      return;\n    }\n    const timer = window.setTimeout(\n      () => onDrawnRef.current?.(),\n      reduced ? 0 : totalRef.current\n    );\n    return () => window.clearTimeout(timer);\n  }, [armed, hasStrokes, reduced]);",
-    "new": "  const reported = useRef(false);\n  useEffect(() => {\n    if (!armed) {\n      reported.current = false;\n      return;\n    }\n    if (!hasStrokes) return;\n    const finish = () => {\n      if (reported.current) return;\n      reported.current = true;\n      onDrawnRef.current?.();\n    };\n    if (reduced) {\n      finish();\n      return;\n    }\n    const timer = window.setTimeout(finish, totalRef.current);\n    return () => window.clearTimeout(timer);\n  }, [armed, hasStrokes, reduced]);",
-    "expectedCount": 1,
-    "why": "report static drawn strokes once without a frozen timer"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/carousel/expandable.tsx",
-    "old": "            duration=\"1000ms\"",
-    "new": "            duration=\"650ms\"\n            blur={false}",
-    "expectedCount": 1,
-    "why": "use supported upward caption keyframes"
+    "path": "components/kokonutui/morphic-navbar.tsx",
+    "old": "import Link from \"next/link\";",
+    "new": "const Link = \"a\";",
+    "expectedCount": 1
   },
   {
     "pack": "kokonut",
-    "path": "components/kokonutui/marker-text.tsx",
-    "old": "    setReduced(query.matches);",
-    "new": "    const syncPreference = () => setReduced(query.matches);\n    syncPreference();\n    query.addEventListener(\"change\", syncPreference);",
-    "expectedCount": 1,
-    "why": "arm immediately when native reduction freezes the preview frame scheduler"
+    "path": "components/kokonutui/morphic-navbar.tsx",
+    "old": "import { usePathname } from \"next/navigation\";",
+    "new": "const usePathname = () => window.location.pathname;",
+    "expectedCount": 1
   },
   {
     "pack": "kokonut",
-    "path": "components/kokonutui/marker-text.tsx",
-    "old": "      view.disconnect();\n    };",
-    "new": "      view.disconnect();\n      query.removeEventListener(\"change\", syncPreference);\n    };",
-    "expectedCount": 1,
-    "why": "arm immediately when native reduction freezes the preview frame scheduler"
+    "path": "components/kokonutui/rain-glass-background.tsx",
+    "old": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1800&q=80&auto=format&fit=crop",
+    "new": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fef3c7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2338bdf8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22500%22%20fill%3D%22url%28%23sky%29%22%2F%3E%3Ccircle%20cx%3D%22630%22%20cy%3D%22100%22%20r%3D%2255%22%20fill%3D%22%23fff7ed%22%2F%3E%3Cpath%20d%3D%22M0%20380L230%20170L430%20360L600%20210L800%20380V500H0Z%22%20fill%3D%22%23334155%22%2F%3E%3Cpath%20d%3D%22M0%20420L310%20300L620%20430L800%20350V500H0Z%22%20fill%3D%22%230f766e%22%2F%3E%3C%2Fsvg%3E",
+    "expectedCount": 1
   },
   {
     "pack": "kokonut",
-    "path": "components/kokonutui/marker-text.tsx",
-    "old": "    let second = 0;",
-    "new": "    if (reduced) {\n      setArmed(true);\n      return;\n    }\n    let second = 0;",
-    "expectedCount": 1,
-    "why": "arm immediately when native reduction freezes the preview frame scheduler"
+    "path": "components/kokonutui/halftone-background.tsx",
+    "old": "introStart = performance.now();",
+    "new": "introStart = Math.max(performance.now(), Number.EPSILON);",
+    "expectedCount": 1
   },
   {
     "pack": "kokonut",
-    "path": "components/kokonutui/marker-text.tsx",
-    "old": "  }, [visible]);",
-    "new": "  }, [visible, reduced]);",
-    "expectedCount": 1,
-    "why": "arm immediately when native reduction freezes the preview frame scheduler"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/button/ripple-button.tsx",
-    "old": "    if (event.target !== event.currentTarget) return;\n",
-    "new": "",
-    "expectedCount": 1,
-    "why": "preserve boundary feedback when the pointer exits through a button child"
-  },
-  {
-    "pack": "animata",
-    "path": "animata/button/ripple-button.tsx",
-    "old": "      onMouseEnter={(e) => {\n        if (e.target === e.currentTarget) {\n          createRipple(e);\n        }\n      }}\n      onMouseLeave={(e) => {\n        if (e.target === e.currentTarget) {\n          removeRipple(e);\n        }\n      }}",
-    "new": "      onMouseEnter={createRipple}\n      onMouseLeave={removeRipple}",
-    "expectedCount": 1,
-    "why": "React already dispatches enter and leave at the component boundary"
+    "path": "components/kokonutui/action-search-bar.tsx",
+    "old": "  useLayoutEffect(() => {\n    const panel = panelRef.current;\n    if (!(open && panel && fadeNextOpen.current)) {\n      return;\n    }\n    fadeNextOpen.current = false;\n    panel.animate([{ opacity: 0 }, { opacity: 1 }], {\n      duration: 120,\n      easing: EASE_OUT,\n    });\n  }, [open]);",
+    "new": "  useLayoutEffect(() => {\n    const panel = panelRef.current;\n    if (!(open && panel && fadeNextOpen.current)) {\n      return;\n    }\n    fadeNextOpen.current = false;\n    if (reduce) return;\n    const animation = panel.animate([{ opacity: 0 }, { opacity: 1 }], {\n      duration: 120,\n      easing: EASE_OUT,\n    });\n    return () => animation.cancel();\n  }, [open, reduce]);",
+    "expectedCount": 1
   },
   {
     "pack": "kokonut",
-    "path": "components/kokonutui/smooth-tab.tsx",
-    "old": "      reducedMotion.current = query.matches;",
-    "new": "      reducedMotion.current = query.matches;\n      if (query.matches) {\n        anim.current?.stop();\n        anim.current = null;\n        progress.jump(target.current);\n        paint(target.current);\n      }",
-    "expectedCount": 1,
-    "why": "settle any active spring synchronously before the preview clock freezes"
+    "path": "components/kokonutui/action-search-bar.tsx",
+    "old": "  useLayoutEffect(() => {\n    const list = listRef.current;\n    const dir = slideNext.current;\n    slideNext.current = 0;\n    if (!list || dir === 0) {\n      return;\n    }\n    list.animate(\n      [\n        {\n          transform: reduce ? \"none\" : `translateX(${dir * 14}px)`,\n          opacity: 0,\n        },\n        { transform: \"none\", opacity: 1 },\n      ],\n      { duration: 200, easing: EASE_OUT }\n    );\n  }, [stack.length]);",
+    "new": "  useLayoutEffect(() => {\n    const list = listRef.current;\n    const dir = slideNext.current;\n    slideNext.current = 0;\n    if (!list || dir === 0 || reduce) {\n      return;\n    }\n    const animation = list.animate(\n      [\n        {\n          transform: reduce ? \"none\" : `translateX(${dir * 14}px)`,\n          opacity: 0,\n        },\n        { transform: \"none\", opacity: 1 },\n      ],\n      { duration: 200, easing: EASE_OUT }\n    );\n    return () => animation.cancel();\n  }, [stack.length, reduce]);",
+    "expectedCount": 1
   },
   {
     "pack": "kokonut",
-    "path": "components/kokonutui/smooth-tab.tsx",
-    "old": "      if (opts.instant) {\n        progress.jump(index);\n        return;\n      }\n      anim.current = reducedMotion.current\n        ? animate(progress, index, { duration: 0.15, ease: EASE_OUT })\n        : animate(progress, index, { ...SPRING, velocity: opts.velocity ?? 0 });",
-    "new": "      if (opts.instant || reducedMotion.current) {\n        progress.jump(index);\n        paint(index);\n        return;\n      }\n      anim.current = animate(progress, index, { ...SPRING, velocity: opts.velocity ?? 0 });",
-    "expectedCount": 1,
-    "why": "keep tab, clip and painted panel in sync in static mode"
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "  AnimatePresence,",
+    "new": "  AnimatePresence as SiteDaily07Presence,",
+    "expectedCount": 1
   },
   {
     "pack": "kokonut",
-    "path": "components/kokonutui/smooth-tab.tsx",
-    "old": "    [progress]\n  );\n\n  const select",
-    "new": "    [paint, progress]\n  );\n\n  const select",
-    "expectedCount": 1,
-    "why": "include the synchronous painter in the settle closure"
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "  const tick = useCallback(",
+    "new": "  // Finish the committed order directly when native motion reduction freezes RAF.\n  useEffect(() => {\n    if (!reduceMotion) return;\n    cancelAnimationFrame(raf.current);\n    raf.current = 0;\n    drag.current = null;\n    progress.current = 0;\n    orderRef.current.forEach((index, depth) => {\n      bodies.current[index].phase = \"rest\";\n      bodies.current[index].z = null;\n      advance(index, depth, 0);\n    });\n  }, [reduceMotion, advance]);\n\n  const tick = useCallback(",
+    "expectedCount": 1
   },
   {
     "pack": "kokonut",
-    "path": "components/kokonutui/smooth-tab.tsx",
-    "old": "const EASE_OUT = [0.23, 1, 0.32, 1] as const;\n",
-    "new": "",
-    "expectedCount": 1,
-    "why": "drop the unused reduced-mode animation curve"
+    "path": "components/kokonutui/morphic-navbar.tsx",
+    "old": "window.history.pushState(null, \"\", href);",
+    "new": "window.location.hash = href;",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "function DeckDetails({\n  card,\n  openId,\n  actionLabel,\n  onAction,\n  onClose,\n  closeRef,\n}: {\n  card: DeckCard;\n  openId: string | null;\n  actionLabel: string;\n  onAction?: (card: DeckCard) => void;\n  onClose: () => void;\n  closeRef: RefObject<HTMLButtonElement | null>;\n}) {\n  return (\n    <motion.div\n      animate={{ opacity: 1 }}\n      className=\"absolute inset-0 z-[2000] flex items-center justify-center bg-white/85 p-3 dark:bg-zinc-950/85\"\n      exit={{ opacity: 0 }}\n      initial={{ opacity: 0 }}\n      onClick={(event) => {\n        if (event.target === event.currentTarget) {\n          onClose();\n        }\n      }}\n      transition={{ duration: 0.2, ease: EASE_OUT }}\n    >\n      <motion.div\n        aria-label={card.title}\n        aria-modal=\"true\"\n        className=\"relative flex max-h-full w-full max-w-sm flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-2 shadow-[0_24px_48px_-12px_rgb(0_0_0/0.25)] dark:border-zinc-800 dark:bg-zinc-900\"\n        layoutDependency={openId}\n        layoutId={`deck-${card.id}`}\n        role=\"dialog\"\n        transition={LAYOUT_SPRING}\n      >\n        <motion.div\n          className=\"relative aspect-[2/1] w-full shrink-0 overflow-hidden rounded-xl\"\n          layoutDependency={openId}\n          layoutId={`deck-art-${card.id}`}\n          transition={LAYOUT_SPRING}\n        >\n          {card.art}\n        </motion.div>\n        <motion.div\n          animate={{ opacity: 1, y: 0 }}\n          className=\"min-h-0 overflow-y-auto px-2 pt-3 pb-1\"\n          exit={{ opacity: 0, transition: { duration: 0.1 } }}\n          initial={{ opacity: 0, y: 6 }}\n          transition={{ duration: 0.25, delay: 0.08, ease: EASE_OUT }}\n        >\n          <div className=\"flex items-baseline justify-between gap-3\">\n            <h3 className=\"font-medium text-base text-zinc-900 dark:text-zinc-100\">\n              {card.title}\n            </h3>\n            {card.price && (\n              <span className=\"text-sm text-zinc-900 tabular-nums dark:text-zinc-100\">\n                {card.price}\n              </span>\n            )}\n          </div>\n          <p className=\"text-xs text-zinc-500 dark:text-zinc-400\">\n            {card.subtitle}\n          </p>\n          <p className=\"mt-2 text-sm text-zinc-600 leading-relaxed dark:text-zinc-300\">\n            {card.description}\n          </p>\n          <dl className=\"mt-3 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800\">\n            {card.specs.map((spec) => (\n              <div\n                className=\"min-w-0 bg-white px-2.5 py-2 dark:bg-zinc-900\"\n                key={spec.label}\n              >\n                <dt className=\"text-[11px] text-zinc-500 dark:text-zinc-400\">\n                  {spec.label}\n                </dt>\n                <dd className=\"truncate text-xs text-zinc-900 dark:text-zinc-100\">\n                  {spec.value}\n                </dd>\n              </div>\n            ))}\n          </dl>\n          <button\n            className=\"mt-3 h-9 w-full rounded-lg bg-[var(--deck-accent)] font-medium text-sm text-white transition-[filter] duration-150 ease-out hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 active:brightness-95 dark:focus-visible:ring-offset-zinc-900\"\n            onClick={() => onAction?.(card)}\n            type=\"button\"\n          >\n            {actionLabel}\n          </button>\n        </motion.div>\n        <button\n          aria-label=\"Close details\"\n          className=\"absolute top-4 right-4 flex size-7 items-center justify-center rounded-full bg-white text-zinc-600 transition-colors duration-150 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100\"\n          onClick={onClose}\n          ref={closeRef}\n          type=\"button\"\n        >\n          <X className=\"size-3.5\" />\n        </button>\n      </motion.div>\n    </motion.div>\n  );\n}\n",
+    "new": "function DeckDetails({\n  card,\n  openId,\n  actionLabel,\n  onAction,\n  onClose,\n  closeRef,\n}: {\n  card: DeckCard;\n  openId: string | null;\n  actionLabel: string;\n  onAction?: (card: DeckCard) => void;\n  onClose: () => void;\n  closeRef: RefObject<HTMLButtonElement | null>;\n}) {\n  return createPortal(\n    <motion.div\n      animate={{ opacity: 1 }}\n      className=\"daily07-deck-overlay absolute inset-0 z-[2000] flex items-center justify-center bg-white/85 p-3 dark:bg-zinc-950/85\"\n      exit={{ opacity: 0 }}\n      initial={{ opacity: 0 }}\n      onClick={(event) => {\n        if (event.target === event.currentTarget) {\n          onClose();\n        }\n      }}\n      transition={{ duration: 0.2, ease: EASE_OUT }}\n    >\n      <motion.div\n        aria-label={card.title}\n        aria-modal=\"true\"\n        className=\"relative flex max-h-full w-full max-w-sm flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-2 shadow-[0_24px_48px_-12px_rgb(0_0_0/0.25)] dark:border-zinc-800 dark:bg-zinc-900\"\n        layoutDependency={openId}\n        layoutId={`deck-${card.id}`}\n        role=\"dialog\"\n        transition={LAYOUT_SPRING}\n      >\n        <motion.div\n          className=\"relative aspect-[2/1] w-full shrink-0 overflow-hidden rounded-xl\"\n          layoutDependency={openId}\n          layoutId={`deck-art-${card.id}`}\n          transition={LAYOUT_SPRING}\n        >\n          {card.art}\n        </motion.div>\n        <motion.div\n          animate={{ opacity: 1, y: 0 }}\n          className=\"min-h-0 overflow-y-auto px-2 pt-3 pb-1\"\n          exit={{ opacity: 0, transition: { duration: 0.1 } }}\n          initial={{ opacity: 0, y: 6 }}\n          transition={{ duration: 0.25, delay: 0.08, ease: EASE_OUT }}\n        >\n          <div className=\"flex items-baseline justify-between gap-3\">\n            <h3 className=\"font-medium text-base text-zinc-900 dark:text-zinc-100\">\n              {card.title}\n            </h3>\n            {card.price && (\n              <span className=\"text-sm text-zinc-900 tabular-nums dark:text-zinc-100\">\n                {card.price}\n              </span>\n            )}\n          </div>\n          <p className=\"text-xs text-zinc-500 dark:text-zinc-400\">\n            {card.subtitle}\n          </p>\n          <p className=\"mt-2 text-sm text-zinc-600 leading-relaxed dark:text-zinc-300\">\n            {card.description}\n          </p>\n          <dl className=\"mt-3 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800\">\n            {card.specs.map((spec) => (\n              <div\n                className=\"min-w-0 bg-white px-2.5 py-2 dark:bg-zinc-900\"\n                key={spec.label}\n              >\n                <dt className=\"text-[11px] text-zinc-500 dark:text-zinc-400\">\n                  {spec.label}\n                </dt>\n                <dd className=\"truncate text-xs text-zinc-900 dark:text-zinc-100\">\n                  {spec.value}\n                </dd>\n              </div>\n            ))}\n          </dl>\n          <button\n            className=\"mt-3 h-9 w-full rounded-lg bg-[var(--deck-accent)] font-medium text-sm text-white transition-[filter] duration-150 ease-out hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 active:brightness-95 dark:focus-visible:ring-offset-zinc-900\"\n            onClick={() => onAction?.(card)}\n            type=\"button\"\n          >\n            {actionLabel}\n          </button>\n        </motion.div>\n        <button\n          aria-label=\"Close details\"\n          className=\"absolute top-4 right-4 flex size-7 items-center justify-center rounded-full bg-white text-zinc-600 transition-colors duration-150 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100\"\n          onClick={onClose}\n          ref={closeRef}\n          type=\"button\"\n        >\n          <X className=\"size-3.5\" />\n        </button>\n      </motion.div>\n    </motion.div>, document.body\n  );\n}\n",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "import { cn } from \"@kokonut/lib/utils\";",
+    "new": "import { cn } from \"@kokonut/lib/utils\";\nimport {createPortal} from \"react-dom\";",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/drape-background.tsx",
+    "old": "if (!(root && canvas && gl && probe)) {",
+    "new": "if (!(root && canvas && gl && probe)) {\n      if (root) root.dataset.graphicsFallback = \"true\";",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/drape-background.tsx",
+    "old": "if (!renderer) {",
+    "new": "if (!renderer) {\n      if (root) root.dataset.graphicsFallback = \"true\";",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/rain-glass-background.tsx",
+    "old": "if (!(root && canvas && probe && pane && water && clear)) {",
+    "new": "if (!(root && canvas && probe && pane && water && clear)) {\n      if (root) root.dataset.graphicsFallback = \"true\";",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/caustics-background.tsx",
+    "old": "if (!(root && canvas && probe && water)) {",
+    "new": "if (!(root && canvas && probe && water)) {\n      if (root) root.dataset.graphicsFallback = \"true\";",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/ink-background.tsx",
+    "old": "if (!fluid) {",
+    "new": "if (!fluid) {\n      if (root) root.dataset.graphicsFallback = \"true\";",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/action-search-bar.tsx",
+    "old": "holdTimer.current = window.setTimeout(",
+    "new": "holdTimer.current = siteRunDelay(",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/action-search-bar.tsx",
+    "old": "window.clearTimeout(holdTimer.current)",
+    "new": "siteRunCancel(holdTimer.current)",
+    "expectedCount": 2
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "            <DeckDetails\n              actionLabel=",
+    "new": "            <DeckDetails\n              accent={accent}\n              actionLabel=",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "function DeckDetails({\n  card,",
+    "new": "function DeckDetails({\n  accent,\n  card,",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "  card: DeckCard;\n  openId: string | null;",
+    "new": "  accent: string;\n  card: DeckCard;\n  openId: string | null;",
+    "expectedCount": 1
+  },
+  {
+    "pack": "kokonut",
+    "path": "components/kokonutui/card-stack.tsx",
+    "old": "className=\"daily07-deck-overlay absolute inset-0 z-[2000] flex items-center justify-center bg-white/85 p-3 dark:bg-zinc-950/85\"",
+    "new": "className=\"daily07-deck-overlay absolute inset-0 z-[2000] flex items-center justify-center bg-white/85 p-3 dark:bg-zinc-950/85\"\n      style={{ \"--deck-accent\": accent } as CSSProperties}",
+    "expectedCount": 1
   }
 ]

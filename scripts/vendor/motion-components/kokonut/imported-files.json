@@ -10,60 +10,32 @@
       "adaptation": "unchanged"
     },
     {
-      "source": "lib/utils.ts",
-      "target": "lib/utils.ts",
-      "originalSha256": "4acbc7165a8d54738ff62b51414e772c08fe78434e524e6d8770180d3ba2925f",
-      "sha256": "0f3424f0e683a582556f1c0657f32bcb0bb4ad93dbb2a43369169e652e498ec3",
-      "adaptation": "retain only upstream cn function; omit website/server helpers; Add live system-reduce subscription and state-preserving reduced Motion initial/transition/presence adapters; normal Motion is unchanged. Map children in both modes so React keys and private drafts stay stable during preference changes."
+      "source": "components/kokonutui/action-search-bar.tsx",
+      "target": "components/kokonutui/action-search-bar.tsx",
+      "originalSha256": "657c92cf00dca08acce26ad44455e3b5ae1c34d30aa80c54d5fd7b927a0eb12f",
+      "sha256": "3dd0932cbcc1467e879f4478140430bba5f0efea71ae7020fe2863dc3ad773b7",
+      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
     },
     {
-      "source": "components/kokonutui/amount-pad.tsx",
-      "target": "components/kokonutui/amount-pad.tsx",
-      "originalSha256": "51bbc53d2688e61f2cd828486a5415e1f1a75053cbb3ac7b77d269fda9349cf0",
-      "sha256": "5447030815cbf48147fe0829504ee338d5c523da1e57c397b24d1885f728b436",
-      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+      "source": "components/kokonutui/activity-terrain.tsx",
+      "target": "components/kokonutui/activity-terrain.tsx",
+      "originalSha256": "6022325210b8f2d3a596e2b859cddffcd451e7ce14d66a5091f817a9e2a9165e",
+      "sha256": "15ce3895c04595b46302f737a697ce951f4631d3ab5d1b086690a06382ad97ae",
+      "adaptation": "module alias only; Settle a live terrain rotation/flat transition at its actual target on native change.; Flat heatmaps must actually face straight on.; Dispose the terrain native subscription."
     },
     {
-      "source": "components/kokonutui/tip-selector.tsx",
-      "target": "components/kokonutui/tip-selector.tsx",
-      "originalSha256": "58256a922d14b3a33e4b3262b48c03112178d5cfc1e40e4cdbb0ce88d6c92e8a",
-      "sha256": "5dfd1e874fa93ec5f465d5aaffccbe9e3e12d0cc24eab2fbc4c8ab4442d17685",
-      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
-    },
-    {
-      "source": "components/kokonutui/seat-map.tsx",
-      "target": "components/kokonutui/seat-map.tsx",
-      "originalSha256": "b691f1db1afdd38261be6d363e15d9fb98830ad4759c213050a3a7451d2864f6",
-      "sha256": "8f9857b2b0c35deffe14d877a09ed7781104d5c44b9b7d24cca5551b479aa6e6",
-      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
-    },
-    {
-      "source": "components/kokonutui/spending-ring.tsx",
-      "target": "components/kokonutui/spending-ring.tsx",
-      "originalSha256": "bc9755aed00a0ff886c3c40291f282f61259860ad3d2db0cef10ce5794785755",
-      "sha256": "a0982ef3d2f0e0ae9d65a84784e9f9669450515a639e78a6a79133ab64a8c09e",
+      "source": "components/kokonutui/ai-agent-lanes.tsx",
+      "target": "components/kokonutui/ai-agent-lanes.tsx",
+      "originalSha256": "3547cec7105f6433171d0a26fdab1df57bb146fb870dde38119502b30f3e133e",
+      "sha256": "9c07ae182ca0fc2666e0966a07aa6104ae972e5e31af4b80da34f4c821751af0",
       "adaptation": "module alias only"
     },
     {
-      "source": "components/kokonutui/save-button.tsx",
-      "target": "components/kokonutui/save-button.tsx",
-      "originalSha256": "68767231cf177f92ba4a35dfb732aa01f54a6ed8a994c4975d1e7113582c23c4",
-      "sha256": "47cdbf177d37c26688929c293e1449357f228de6c3aa10ea437a6f3b8f0ad5ac",
-      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Use the same collection-create algorithm from real click/Enter with IME guard in opaque allow-scripts sandbox; preserve ordinary form fallback and original value state.; Use the same collection-create algorithm from real click/Enter with IME guard in opaque allow-scripts sandbox; preserve ordinary form fallback and original value state.; Use the same collection-create algorithm from real click/Enter with IME guard in opaque allow-scripts sandbox; preserve ordinary form fallback and original value state.; Use the same collection-create algorithm from real click/Enter with IME guard in opaque allow-scripts sandbox; preserve ordinary form fallback and original value state."
-    },
-    {
-      "source": "components/kokonutui/ai-token-alternatives.tsx",
-      "target": "components/kokonutui/ai-token-alternatives.tsx",
-      "originalSha256": "32dfff31b6900719dc71c3eff8dce97d811c9f4b041d01408425f9b3912bca65",
-      "sha256": "cecda25450c15aac6fd75c7184a9c71e056c2179f0dbaa37e2f881d5f71542eb",
-      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Mark only TokenView entry spread nodes which always animate to opacity1/filter blur0; a local reduce selector settles these after dynamic MQL freeze without overriding confidence bars/heat colors/intentional opacity.; When this Alternatives menu has closed during reduced/frozen playback, replace only its empty Presence boundary so the deep paused native exit cannot leave a pointer-blocking listbox. Open key, menu/focus identity, parent token choice and the normal 100ms exit remain unchanged."
-    },
-    {
-      "source": "components/kokonutui/ai-diff-review.tsx",
-      "target": "components/kokonutui/ai-diff-review.tsx",
-      "originalSha256": "35a45bce521039f82c51f7a29948dc8464f240bfce3faad9d850830128c23e14",
-      "sha256": "a374d5fc6840f74aa0e6bc7157bf5dec2b19382229fb14c26a55c4c0c64fdf24",
-      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+      "source": "components/kokonutui/ai-autocomplete.tsx",
+      "target": "components/kokonutui/ai-autocomplete.tsx",
+      "originalSha256": "01a41ce3712048687e3cb96e3835a2b6e88b864ece1ff058a7fed82501e28c5d",
+      "sha256": "334a9a129f44cb8b110072362b7075fd09f9fcc99a208f011d3079764761333a",
+      "adaptation": "module alias only; Cancel and finish only local pending state delays on native reduction; preserve normal virtual-clock timing and cancellation.; Cancel and finish only local pending state delays on native reduction; preserve normal virtual-clock timing and cancellation.; Selection measurement remains functional when visual RAF is frozen.; Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox."
     },
     {
       "source": "components/kokonutui/ai-branches.tsx",
@@ -73,18 +45,81 @@
       "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Private variant entrance becomes a visible terminal state under reduced motion."
     },
     {
-      "source": "components/kokonutui/slot-picker.tsx",
-      "target": "components/kokonutui/slot-picker.tsx",
-      "originalSha256": "acc516efd1193e46bc12a5f26433dc17d8e39b1fb46c86e28b334f03b44a1963",
-      "sha256": "ae132a51af62ee3fb5093e40b76b8219cf42b7f7885aa50a3f5195bd3b899a3a",
-      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+      "source": "components/kokonutui/ai-diff-review.tsx",
+      "target": "components/kokonutui/ai-diff-review.tsx",
+      "originalSha256": "35a45bce521039f82c51f7a29948dc8464f240bfce3faad9d850830128c23e14",
+      "sha256": "a374d5fc6840f74aa0e6bc7157bf5dec2b19382229fb14c26a55c4c0c64fdf24",
+      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
     },
     {
-      "source": "components/kokonutui/location-picker.tsx",
-      "target": "components/kokonutui/location-picker.tsx",
-      "originalSha256": "1ac3f13b530550851d8cb5596601bad6f1612e011287cd6fc5f771939b960e0b",
-      "sha256": "c5287b4c1cdb56e679b20b421cacfe85ef6a42be0f3ebf315a1a7254e49ef7f3",
-      "adaptation": "module alias only; Reach real local location terminal state synchronously under reduced motion.; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Keep the complete pickup map and fixed pin inside short preview stages. Reserve room for shell and stage padding plus local status controls; retain the upstream288px map in taller views. The existing ResizeObserver reads the actual clientHeight so curb projection and pointer/keyboard algorithms stay unchanged."
+      "source": "components/kokonutui/ai-inline-edit.tsx",
+      "target": "components/kokonutui/ai-inline-edit.tsx",
+      "originalSha256": "d577c55da4fadcf8bbb1024b5ad3b1943e59d7be9d6c239e097d6476aa8cf2d3",
+      "sha256": "ec713e6fa830d880f2daffb4b8fd63af6c42837d0c4596f98a90d8c5532c6ebf",
+      "adaptation": "module alias only; Execute local instruction from native Enter without requiring allow-forms in the preview sandbox.; Keep real submit-button activation functional without allowing sandbox form navigation; the form cannot double submit.; Cancel and finish only local pending state delays on native reduction; preserve normal virtual-clock timing and cancellation.; Cancel and finish only local pending state delays on native reduction; preserve normal virtual-clock timing and cancellation.; Selection measurement remains functional when visual RAF is frozen.; Subscribe to current native media changes instead of capturing the initial reduced flag.; Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox.; Retain normal presence transitions under their original import name.; Only reduced-mode presence bypasses exit waiting; all actual current children still render."
+    },
+    {
+      "source": "components/kokonutui/ai-memory.tsx",
+      "target": "components/kokonutui/ai-memory.tsx",
+      "originalSha256": "403ec88c06daa848f1eb4d624bae5d0904a48c8af16340438c0ba5c79081c3a1",
+      "sha256": "f40042445d6eea85bbdc0355763e9826e37f4046af108fe42a1d0c26f76fd3b9",
+      "adaptation": "module alias only; Subscribe to native mid-reply reduced motion so the local logical reply and memory commit finish without a paused typing timer.; Reactively read the actual current native preference.; Observe actual departing memory rows without relying on the animation finishing; remove unused initial preference hook.; Rows expose logical presence and render static current content in reduced mode; normal editing state stays unchanged.; Expose the actual PresenceContext for a reduced-mode immediate exit, not a fabricated row state.; Actual restored/new memories must not remain at a frozen zero-height entry state.; Expose actual undo state so reduced-mode toast visibility follows logical state immediately.; Handle the local action before the native form boundary; opaque previews keep allow-scripts and never need allow-forms.; Native Enter sends locally while IME composition is retained; no sandbox or form permission changes.; Do not start a smooth scroll during reduced-mode pointer/keyboard edits; normal scrolling is unchanged."
+    },
+    {
+      "source": "components/kokonutui/ai-message-queue.tsx",
+      "target": "components/kokonutui/ai-message-queue.tsx",
+      "originalSha256": "46c6a12b39536188f3b86b9cc0f2793c77b7c2bf5420b3ab4b0f6cfb4211f43d",
+      "sha256": "4339d2f3a9b91a8b827975a24a3bb8e0a66dd85e9b08e23796baae33e4a92efc",
+      "adaptation": "module alias only; Expose actual exit presence of removed queue rows.; Read actual native preference for current step feedback.; Paint newly sent real chat entries at their final visibility in reduced mode.; Read current native preference for active step label.; Display the actual current step without retaining a frozen old step.; Close native reduction step branch.; Give completed real reply a static reduced endpoint.; Track actual composer mode so removed controls cannot remain painted during reduction.; Keep actual action mode outside keyed transition.; Observe real queue row removal without changing its message or reorder logic.; Expose only actual current row presence for reduced static painting."
+    },
+    {
+      "source": "components/kokonutui/ai-model-selector.tsx",
+      "target": "components/kokonutui/ai-model-selector.tsx",
+      "originalSha256": "d6357d14e2df56fe3f4409d07dad67e21f42ce382f3b430b4a8dcbabeef24b12",
+      "sha256": "46707052efc2c49eb1595d42d4f93173e624ab91d41cac76c68ea3692dff9357",
+      "adaptation": "module alias only; Open inside the sandbox below its trigger rather than clipping an upward menu above the viewport; retain actual radio and effort controls.; Retain normal presence transitions under their original import name.; Only reduced-mode presence bypasses exit waiting; all actual current children still render."
+    },
+    {
+      "source": "components/kokonutui/ai-redact.tsx",
+      "target": "components/kokonutui/ai-redact.tsx",
+      "originalSha256": "7e3126b56f927293bf7c6967ef27be7382f703bfd68771b26f4f63b4f5d88517",
+      "sha256": "32570e29dd567e6e2535a1ea7999d45ecc394d89d2ac3d7eaf3338c49164e418",
+      "adaptation": "module alias only; Subscribe local reply streaming to the real native preference after the user action.; Flush actual full reply pieces when native motion reduction changes mid-reply.; Remove unused initial-only hook.; Use immediate readable reply scrolling under current native reduction.; Use the locked Motion presence API to complete real reduced exits without retaining old controls.; Preserve normal token fade exactly; reduced current chips use native buttons and real removed chips acknowledge presence immediately, so the emptied composer cannot overlay replies or retain keyboard stops.; Render the actually selected native static view background under reduction, retaining normal shared-layout movement.; The selected view must occupy its own button, not an old frozen projection from the other view.; Switch actual restored/masked segments directly under native reduced motion rather than waiting on a frozen exit.; Keep real placeholder/value restoration and the always-hidden secret invariant operable under reduced clocks; preserve normal per-token ripple unchanged."
+    },
+    {
+      "source": "components/kokonutui/ai-token-alternatives.tsx",
+      "target": "components/kokonutui/ai-token-alternatives.tsx",
+      "originalSha256": "32dfff31b6900719dc71c3eff8dce97d811c9f4b041d01408425f9b3912bca65",
+      "sha256": "cecda25450c15aac6fd75c7184a9c71e056c2179f0dbaa37e2f881d5f71542eb",
+      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Mark only TokenView entry spread nodes which always animate to opacity1/filter blur0; a local reduce selector settles these after dynamic MQL freeze without overriding confidence bars/heat colors/intentional opacity.; When this Alternatives menu has closed during reduced/frozen playback, replace only its empty Presence boundary so the deep paused native exit cannot leave a pointer-blocking listbox. Open key, menu/focus identity, parent token choice and the normal 100ms exit remain unchanged."
+    },
+    {
+      "source": "components/kokonutui/ai-tool-approval.tsx",
+      "target": "components/kokonutui/ai-tool-approval.tsx",
+      "originalSha256": "8432685ea582a97a46536993ef8a38c325ef0ffa7c0df6987227625ff5a27853",
+      "sha256": "8e7e73b8b687b33c7a0b24109b8829db42b80bc8182c0216f6291034750e42d1",
+      "adaptation": "module alias only; Retain normal presence transitions under their original import name.; Only reduced-mode presence bypasses exit waiting; all actual current children still render."
+    },
+    {
+      "source": "components/kokonutui/amount-pad.tsx",
+      "target": "components/kokonutui/amount-pad.tsx",
+      "originalSha256": "51bbc53d2688e61f2cd828486a5415e1f1a75053cbb3ac7b77d269fda9349cf0",
+      "sha256": "5447030815cbf48147fe0829504ee338d5c523da1e57c397b24d1885f728b436",
+      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+    },
+    {
+      "source": "components/kokonutui/apple-activity-card.tsx",
+      "target": "components/kokonutui/apple-activity-card.tsx",
+      "originalSha256": "756489bca154c48ce16d79e0fda0c5e36bd0d52b49438108add188ee9df3cc88",
+      "sha256": "e6a28272b3eb6830f0194c60ecccfbe73a6299c5d7422f1b66e2ca21ea7cca1f",
+      "adaptation": "module alias only; Subscribe to current native media changes instead of capturing the initial reduced flag.; Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox."
+    },
+    {
+      "source": "components/kokonutui/attract-button.tsx",
+      "target": "components/kokonutui/attract-button.tsx",
+      "originalSha256": "fc0a6eed1472bc0f2f6b2a2fe075708f89f6f147a68f24e97eb63acecab570f0",
+      "sha256": "b3fad8030fc47e6d1299df3511fd5e10cb98f14fffaf17dbfbb28f88a0b59405",
+      "adaptation": "module alias only"
     },
     {
       "source": "components/kokonutui/avatar-picker.tsx",
@@ -92,6 +127,13 @@
       "originalSha256": "7fdd0e1f68d704454e296fcd39a625ba93e8934c0f4ed8a98c6a06d8a2eff0b1",
       "sha256": "fbd25dd5f90001d2af9f28ccd24a2127e0b6a70c54a47edbf4b861589b7e761d",
       "adaptation": "module alias only; Reactively subscribe the actual face morph, gaze and picker to native mid-interaction reduced motion.; Use the actual current preference for morph, eyes and picker gestures.; Remove unused initial-only preference hook import.; Disable shared-layout flight when the coin must show its static final target.; Identify the actual selected coin and keep its natural 128px layout in reduced mode.; Unselected socket faces keep their actual static 40px layout in reduced mode.; Expose only the actual physical shade layer for a front-facing reduced coin.; Keep gaze centered under reduced motion, without changing face geometry or normal gaze.; Set actual gaze springs to their neutral target on native reduction; normal visible gaze remains unchanged.; Record the actual release target so a mid-inertia reduction can commit that chosen avatar.; Remember the actual inertial goal without altering normal release physics.; On native reduction settle an actual in-flight spin to its recorded release goal and emit the real selected seed; an active held drag still uses its normal release handler."
+    },
+    {
+      "source": "components/kokonutui/bell-button.tsx",
+      "target": "components/kokonutui/bell-button.tsx",
+      "originalSha256": "4fc7ac9d8c60ada59d376ec70a1dd5709d097dc980800bfa8f3d9fcd29666b45",
+      "sha256": "b9695e68e1363c5e84b042feee09facf202c3804a399fdd4ef3587f31dcfbead",
+      "adaptation": "module alias only"
     },
     {
       "source": "components/kokonutui/boarding-pass.tsx",
@@ -108,11 +150,67 @@
       "adaptation": "module alias only; A valid void payment callback must not fall through to the simulated timer; reduced demo payment also completes without a frozen-clock wait.; Subscribe validation text and controls to real initial and changing media preference.; Use reactive native reduction for card feedback.; Remove unused hook import.; Show current real validation hint directly when animation clocks are frozen; retain normal fades."
     },
     {
+      "source": "components/kokonutui/card-flip.tsx",
+      "target": "components/kokonutui/card-flip.tsx",
+      "originalSha256": "bb06c5db4097bbbe15a265c501fd79f837b6c984fff9289444e479902fae88c9",
+      "sha256": "682977c2af86d7cb1cfb46abcd33321412cee8587fae07b8c1f4238565db07b6",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/kokonutui/card-stack.tsx",
+      "target": "components/kokonutui/card-stack.tsx",
+      "originalSha256": "c1c2b94515884adcc3ea2733dfe2c45395935e1bbfb744a87712c6c4f5d2a0ad",
+      "sha256": "6dca6043b90122ce0dc462bea809a58d82e30d39220b7da29feb133f130e5bd5",
+      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
+    },
+    {
+      "source": "components/kokonutui/carousel-cards.tsx",
+      "target": "components/kokonutui/carousel-cards.tsx",
+      "originalSha256": "835ad02adc8f03c688749d3fca8c2c005a4e24b01ac8c46b15ac3df0d003d641",
+      "sha256": "c9f739ed3df21450b7f65e31bee21947861192f725f276cb3855c5dabff22416",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/kokonutui/cart-button.tsx",
+      "target": "components/kokonutui/cart-button.tsx",
+      "originalSha256": "9646e93ea6f9d956dd31f53538e5814e29c161a4f8be43b334c6de1b836f8974",
+      "sha256": "3357e2094f485b7682339986c0a5b10ed59c573ca9dc15a08db84f3588eeef80",
+      "adaptation": "module alias only; Keep actual quantity controls synchronized with native reduction changes. The immutable raw source has two call sites: AddToCartButton and the separate default CartButtonDemo.; Preserve normal rolling-digit presence while removing stale digit copies under reduction.; Scoped native subscription and reduced presence; shared renderer and clock stay unchanged.; Expose only the actual controlled target width for direct static paint."
+    },
+    {
+      "source": "components/kokonutui/caustics-background.tsx",
+      "target": "components/kokonutui/caustics-background.tsx",
+      "originalSha256": "c50533345458591882fbfce9b3393850d010989f3129c2aaa47fb96b57d56a48",
+      "sha256": "3a4dad0e4b86899aaf38a5bb4924e5801f0bd5344d1946897cfa6d3c6b8bcabc",
+      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay"
+    },
+    {
       "source": "components/kokonutui/clip-trimmer.tsx",
       "target": "components/kokonutui/clip-trimmer.tsx",
       "originalSha256": "9cb5f59be04f8787c40df06f6dcb619c63b6fc87dab16012878248217df01ebf",
       "sha256": "a8d4ad031a126578e18ecd238aa6418dc5e444c08bbcf33474b8454e5c66523c",
       "adaptation": "module alias only; Replace only Next image primitive with a native local image retaining fill geometry; no external image service or new dependency."
+    },
+    {
+      "source": "components/kokonutui/command-button.tsx",
+      "target": "components/kokonutui/command-button.tsx",
+      "originalSha256": "dd72e9e64ee1359b6e2a03202de80fd26ef6a59b2b93772725d8a4ed6924e0f4",
+      "sha256": "0707f212acc86df17f7b6813ae42088e7fb51b4820c83aa589c6c48e39f5b4fc",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/kokonutui/contact-sheet.tsx",
+      "target": "components/kokonutui/contact-sheet.tsx",
+      "originalSha256": "f03c3a6d604ecce33a0afeb6050df8a04c2f4ef0cd9ff169133fb3567113e226",
+      "sha256": "251468df90feb5cd981a5979bf31343877a05060d1c6b0c4501ab3c90006e444",
+      "adaptation": "module alias only; Subscribe to current native media changes instead of capturing the initial reduced flag.; Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox.; Retain normal presence transitions under their original import name.; Only reduced-mode presence bypasses exit waiting; all actual current children still render."
+    },
+    {
+      "source": "components/kokonutui/cradle-text.tsx",
+      "target": "components/kokonutui/cradle-text.tsx",
+      "originalSha256": "79ed4e5a3051a3b5383acd5a3d21f9a077a2587ffe8f6148bf20d6703d7e2816",
+      "sha256": "fed7ab03d7d5666780da39676c95a5aec2365bfc7c81e7a707d88767b74a8b7a",
+      "adaptation": "module alias only"
     },
     {
       "source": "components/kokonutui/currency-transfer.tsx",
@@ -129,11 +227,74 @@
       "adaptation": "module alias only; Subscribe to native mid-edit reduced preference; no change to normal animations, data or shared preview clocks.; Read the current native preference, including mid-interaction changes.; Remove unused initial-only preference hook import.; Reduced detent readout shows one current value instead of overlapping old/new digit slots."
     },
     {
+      "source": "components/kokonutui/drape-background.tsx",
+      "target": "components/kokonutui/drape-background.tsx",
+      "originalSha256": "856c97d730f094cae5544e9d63beec61df55aa6f27e56f528e36a9e32b5199a1",
+      "sha256": "cd6b31848e27d67c7fe41a624b49719e986a6c7cb13a2c23885b5df7407b0952",
+      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
+    },
+    {
       "source": "components/kokonutui/focal-point-picker.tsx",
       "target": "components/kokonutui/focal-point-picker.tsx",
       "originalSha256": "cad635c60e81d78835ac245093bbef3bc1b6084e73054c12ce49ea2268b46149",
       "sha256": "dd672737a5190ebf7c6715671b30decbcc4983fb9e34fb704d45be5cfc96ce5b",
       "adaptation": "module alias only; Replace only Next image primitive with a native local image retaining fill geometry; no external image service or new dependency."
+    },
+    {
+      "source": "components/kokonutui/halftone-background.tsx",
+      "target": "components/kokonutui/halftone-background.tsx",
+      "originalSha256": "200c627913a31598260cf9f95cae571cbb81ed3feca1bbf2595e36d05656f792",
+      "sha256": "922f5b24722fe5a42d186d64eebe747e3c93d025e424563d8737d043f7b50934",
+      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay"
+    },
+    {
+      "source": "components/kokonutui/hold-button.tsx",
+      "target": "components/kokonutui/hold-button.tsx",
+      "originalSha256": "1ea07be4804361b4b84be43a66ff336ccfb10249352722f17d6aab943a3be571",
+      "sha256": "98d99b97bba60757fe6d1977d57b0f5ada53031301bff29b04334a79ff3e7a41",
+      "adaptation": "module alias only; Name the real button once while its two painted clip layers animate, preserving caller override and state semantics.; Subscribe to current native media changes instead of capturing the initial reduced flag.; Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox.; Record trusted input event timestamps independently of the paused visual clock.; Preserve real pointer and keyboard down timestamps.; Static confirmation stays cancellable and does not depend on an animation completion callback.; Only a real full-duration release confirms in static mode; cancellation/blur cannot confirm.; Use the matching key release to validate duration.; Use the matching pointer release to validate duration.; Retain normal presence transitions under their original import name.; Only reduced-mode presence bypasses exit waiting; all actual current children still render.; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
+    },
+    {
+      "source": "components/kokonutui/ink-background.tsx",
+      "target": "components/kokonutui/ink-background.tsx",
+      "originalSha256": "6231233ae22d71675d704b02b20b8c38de58327b54bc0c8dd80f0df4c123b0ca",
+      "sha256": "bdd4ef65bc211250c39dca600b4d1cbc388d5a10f497c7544e1b08d96057286b",
+      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay"
+    },
+    {
+      "source": "components/kokonutui/lightbox-grid.tsx",
+      "target": "components/kokonutui/lightbox-grid.tsx",
+      "originalSha256": "68b134adfcf1e10366e8bf4f4b2b5021bcdd785b8ff0b3dd7e47bf78c08b49be",
+      "sha256": "ea17131a869db442ee719f1fee49f802177f165a97ff991b47f76ff0a1e3103b",
+      "adaptation": "module alias only; Replace framework image wrapper with native local image and preserve fill geometry; no optimizer, remote assets or new dependency.; Subscribe to current native media changes instead of capturing the initial reduced flag.; Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox.; Show the actual image synchronously in reduced mode.; Close the actual viewer without waiting for a frozen fade promise.; Viewer geometry and pixels respond to native preference changes.; Paint a real static backdrop.; Land the actual image geometry when native preference interrupts opening."
+    },
+    {
+      "source": "components/kokonutui/liquid-gauge.tsx",
+      "target": "components/kokonutui/liquid-gauge.tsx",
+      "originalSha256": "c8956a9ccc43ca89c569b1c78faea7d903b7f4372b7dc1febddf76d2b82fdda5",
+      "sha256": "7a2301d21f38f1cd35ae81c84d3ec295ed3cf5e73fbc755390ec4ca5ad47804e",
+      "adaptation": "module alias only; Settle the actual liquid level and wave geometry at the current controlled target."
+    },
+    {
+      "source": "components/kokonutui/liquid-glass-card.tsx",
+      "target": "components/kokonutui/liquid-glass-card.tsx",
+      "originalSha256": "db923775080ceb75c5914975531e6be2f45c8cd1166a74774a2ebffb649189e1",
+      "sha256": "7dc1ee65f2295cb481c2535fd40038d98adfe5bccadc4630eb32106355e79f64",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/kokonutui/liquid-slider.tsx",
+      "target": "components/kokonutui/liquid-slider.tsx",
+      "originalSha256": "004893db99ac8c3349362d88f8aea893b7d88ed2234991bff0b8923ef6e12eb5",
+      "sha256": "931806e6f3e79fab9fe26c3d1ca0842a70a27d9a62aba6604949acaf7567c6ed",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/kokonutui/location-picker.tsx",
+      "target": "components/kokonutui/location-picker.tsx",
+      "originalSha256": "1ac3f13b530550851d8cb5596601bad6f1612e011287cd6fc5f771939b960e0b",
+      "sha256": "c5287b4c1cdb56e679b20b421cacfe85ef6a42be0f3ebf315a1a7254e49ef7f3",
+      "adaptation": "module alias only; Reach real local location terminal state synchronously under reduced motion.; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Keep the complete pickup map and fixed pin inside short preview stages. Reserve room for shell and stage padding plus local status controls; retain the upstream288px map in taller views. The existing ResizeObserver reads the actual clientHeight so curb projection and pointer/keyboard algorithms stay unchanged."
     },
     {
       "source": "components/kokonutui/marking-menu.tsx",
@@ -143,11 +304,53 @@
       "adaptation": "module alias only; Expose actual target ring coordinates for the reduced-motion static endpoint only; normal springs and gestures are unchanged.; Expose the real selected sector for static reduced-motion painting rather than a frozen spring intermediate.; Expose actual logical open state so reduced-motion CSS can immediately hide a logically closed exiting menu while its shared clock is paused."
     },
     {
+      "source": "components/kokonutui/metric-card.tsx",
+      "target": "components/kokonutui/metric-card.tsx",
+      "originalSha256": "cdd584a339ca211a9273af128a85d3f22d360b471f2ab33e7bdf4a71172430f9",
+      "sha256": "767994371625d103fb99a244aed8200f311b0c4ac78c4a8e6faf2390376728a5",
+      "adaptation": "module alias only; Complete current resampled SVG paths from the actual period when native preference interrupts a morph.; Dispose the scoped SVG completion subscription."
+    },
+    {
+      "source": "components/kokonutui/morphic-navbar.tsx",
+      "target": "components/kokonutui/morphic-navbar.tsx",
+      "originalSha256": "a95e3c6659b441f949e1454b02d38e869302395e9ffb643c8af9af47686ccab1",
+      "sha256": "3253c4064cfaaefa5964b21124d756d448fb1b9c1b214c192a9e882c2b11d5a8",
+      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
+    },
+    {
+      "source": "components/kokonutui/page-flip.tsx",
+      "target": "components/kokonutui/page-flip.tsx",
+      "originalSha256": "a5161dfffcf76591475ff960e42a87433095dbfbc946a9720cdf07376336c750",
+      "sha256": "b7e5fd375cbef01228a5cd39c0be9ba7ca3031b5e8b90a3b9db7e0bf3559a67e",
+      "adaptation": "module alias only; Subscribe to current native media changes instead of capturing the initial reduced flag.; Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox.; Complete a committed page turn at its real spread when native reduction interrupts; cancel an uncommitted corner without inventing navigation."
+    },
+    {
+      "source": "components/kokonutui/particle-button.tsx",
+      "target": "components/kokonutui/particle-button.tsx",
+      "originalSha256": "7aa524b753840de287415d00f8db60b51f04d8397769732aae16dce8f7b46ef7",
+      "sha256": "655bd36841aaff7c0eb2bfdd8eff172305f5210192b7d4aa41494bfafaf2c7c9",
+      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
+    },
+    {
       "source": "components/kokonutui/photo-straighten.tsx",
       "target": "components/kokonutui/photo-straighten.tsx",
       "originalSha256": "d7670c46edcad17192034f2bab90d836fb06b28f0507ec449a0cb4ac5691ed7b",
       "sha256": "fea8418a404a0b6e2b207b54237d5ebf419e4b9d38238920b308e7f4b03af6f0",
       "adaptation": "module alias only; Replace only Next image primitive with a native local image retaining fill geometry; no external image service or new dependency.; Subscribe the actual live correction to native preference changes.; Native reactive preference, not the initial-only library hook.; Use current preference for correction and reset.; Remove unused initial-only hook.; On real reduction commit the recorded actual Auto/reset/release correction, not a frozen spring intermediate.; Keep the actual requested final angle for an in-flight native reduction.; Only commit an actual active settle on reduction; completed keyboard/pointer corrections must not revert to a previous Auto target.; Manual keyboard/pointer input and replacement settling invalidate the old animation target.; A finished spring cannot later overwrite an actual completed manual correction."
+    },
+    {
+      "source": "components/kokonutui/plucked-text.tsx",
+      "target": "components/kokonutui/plucked-text.tsx",
+      "originalSha256": "cdf819295cade1d51374efca310584a2b20f5678d96a2940bf8e43ef53f8d993",
+      "sha256": "dfe6801cb8a090be6fff190c295edcf6cafbbfa36c03fb78eabca3275d1b7dc8",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/kokonutui/profile-dropdown.tsx",
+      "target": "components/kokonutui/profile-dropdown.tsx",
+      "originalSha256": "4fa0a5395d950016f3c0d065af074b674f9fa5d5acced470c609f61f5ff68c8b",
+      "sha256": "19e26e27c3de7f15118e5716b2dbd47b3378f2c4becabec3b4c31d20c78a4454",
+      "adaptation": "module alias only"
     },
     {
       "source": "components/kokonutui/pull-cord.tsx",
@@ -157,11 +360,53 @@
       "adaptation": "module alias only; Native mid-drag/release uses the actual current preference. Cancel inertial work, retain an active real hold, and settle unheld rope to its original static rest; normal physics unchanged.; A static reduced hold is controlled by native pointer moves, without scheduling a paused animation loop.; Keep actual threshold switching and direct held geometry under reduction; the existing true pointer-up handler then draws the actual static rest endpoint."
     },
     {
+      "source": "components/kokonutui/rain-glass-background.tsx",
+      "target": "components/kokonutui/rain-glass-background.tsx",
+      "originalSha256": "a8a300d25a3fa2b26b393b14ddabc774c4061836776c817e02d1ff77ba073fd0",
+      "sha256": "f4c520eb8965863c5aedbe19085145b7df87d2dc6df79d3a4b13442281fa261d",
+      "adaptation": "module alias only; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
+    },
+    {
       "source": "components/kokonutui/receipt-printer.tsx",
       "target": "components/kokonutui/receipt-printer.tsx",
       "originalSha256": "e42fea7b144056f76567b51eca9f0c92cf660b5d9e72630329dfa4f8361340a3",
       "sha256": "8c3dabb7261aec9b5c567785f2107fc444866e9b4b6f5d9373cf0a44ee38bb6d",
       "adaptation": "module alias only; Complete actual in-flight line feed at the real hanging sheet on native reduction; settle falling to idle, retain normal physics/visibility scheduling.; Remove native preference subscription when the actual receipt instance unmounts.; Declare the actual stable phase setter used by reduced line-feed completion."
+    },
+    {
+      "source": "components/kokonutui/save-button.tsx",
+      "target": "components/kokonutui/save-button.tsx",
+      "originalSha256": "68767231cf177f92ba4a35dfb732aa01f54a6ed8a994c4975d1e7113582c23c4",
+      "sha256": "47cdbf177d37c26688929c293e1449357f228de6c3aa10ea437a6f3b8f0ad5ac",
+      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Use the same collection-create algorithm from real click/Enter with IME guard in opaque allow-scripts sandbox; preserve ordinary form fallback and original value state.; Use the same collection-create algorithm from real click/Enter with IME guard in opaque allow-scripts sandbox; preserve ordinary form fallback and original value state.; Use the same collection-create algorithm from real click/Enter with IME guard in opaque allow-scripts sandbox; preserve ordinary form fallback and original value state.; Use the same collection-create algorithm from real click/Enter with IME guard in opaque allow-scripts sandbox; preserve ordinary form fallback and original value state."
+    },
+    {
+      "source": "components/kokonutui/scroll-index.tsx",
+      "target": "components/kokonutui/scroll-index.tsx",
+      "originalSha256": "32c94ab89774da17aedda2343d589c47275c65c4e14ff102e8a9f5791b2af7fb",
+      "sha256": "4a1a23f92a969b0387c1db8fbeac489e2b9674caad97d1013a8a137873998909",
+      "adaptation": "module alias only; Read current native preference for every real navigation and track only a pending jump destination.; Remember the actual bounded scroll target.; A reader scroll cancels pending jump semantics as well as interpolation.; Finish the real pending scroll on native preference change, not via inspection scrollIntoView.; Dispose the article native subscription."
+    },
+    {
+      "source": "components/kokonutui/seat-map.tsx",
+      "target": "components/kokonutui/seat-map.tsx",
+      "originalSha256": "b691f1db1afdd38261be6d363e15d9fb98830ad4759c213050a3a7451d2864f6",
+      "sha256": "8f9857b2b0c35deffe14d877a09ed7781104d5c44b9b7d24cca5551b479aa6e6",
+      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+    },
+    {
+      "source": "components/kokonutui/shadow-text.tsx",
+      "target": "components/kokonutui/shadow-text.tsx",
+      "originalSha256": "c6cdfa86767054e80f01d9d6259a04aa1a79aafb21fb7c1a4d04859d86edecac",
+      "sha256": "da2aa503c4435ead6af70358827247693bc0318ac3715c13bb94a8d29b49c333",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/kokonutui/shape-hero.tsx",
+      "target": "components/kokonutui/shape-hero.tsx",
+      "originalSha256": "fc45470265160c6f38d73fe58b65ee468913d2d07681f07cd97d05fffd718028",
+      "sha256": "9181c93ae5fb3e63b8ae43ab8b8a9e3d5fea9a8df8e9063f987e7d29fd68319d",
+      "adaptation": "module alias only"
     },
     {
       "source": "components/kokonutui/signature-pad.tsx",
@@ -171,10 +416,38 @@
       "adaptation": "module alias only; Track native pointer event time for direct reduced-motion ink velocity; never advance the preview clock.; Reduced-motion ink must append real pointer points and paint synchronously; normal inertial pen simulation stays intact.; Start velocity timing at the actual native pointer down.; Do not require a RAF for direct reduced-motion drawing.; Real reduced pointer moves produce real pressure/velocity ink; returning to normal can resume an active stroke.; Release must commit the actual SVG synchronously in reduced mode, instead of waiting forever on a frozen pen RAF.; Native mid-stroke reduction preserves existing ink and settles actual pointer input; an in-flight clear completes to its real empty endpoint."
     },
     {
+      "source": "components/kokonutui/slot-picker.tsx",
+      "target": "components/kokonutui/slot-picker.tsx",
+      "originalSha256": "acc516efd1193e46bc12a5f26433dc17d8e39b1fb46c86e28b334f03b44a1963",
+      "sha256": "ae132a51af62ee3fb5093e40b76b8219cf42b7f7885aa50a3f5195bd3b899a3a",
+      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
+    },
+    {
+      "source": "components/kokonutui/spending-ring.tsx",
+      "target": "components/kokonutui/spending-ring.tsx",
+      "originalSha256": "bc9755aed00a0ff886c3c40291f282f61259860ad3d2db0cef10ce5794785755",
+      "sha256": "a0982ef3d2f0e0ae9d65a84784e9f9669450515a639e78a6a79133ab64a8c09e",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/kokonutui/status-island.tsx",
+      "target": "components/kokonutui/status-island.tsx",
+      "originalSha256": "79dddc9984306e15d0e243456eab6d30d939b176f400d1da75539c529e70ecf5",
+      "sha256": "cffa5b414d4d392deaa092539462a896cb5c2b4621ae7373728848f6520f149f",
+      "adaptation": "module alias only"
+    },
+    {
       "source": "components/kokonutui/stay-picker.tsx",
       "target": "components/kokonutui/stay-picker.tsx",
       "originalSha256": "7b0dd0b3f0e00e486face24631ff6da110a9fbb9dfcbd51f0ad01f0f60369243",
       "sha256": "fd055729806d1aff0b9200d8607e2d3208bc698500c54230db2a211ee0ac9991",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/kokonutui/swoosh-text.tsx",
+      "target": "components/kokonutui/swoosh-text.tsx",
+      "originalSha256": "fe8897aae8997af280666ba36a22a6bf750a9ea158b95c678fb894080cf3c71a",
+      "sha256": "8a3992947d6c3248f8dbb7b99e8f7ddee755eb2a9f8afc80289463a8fef066eb",
       "adaptation": "module alias only"
     },
     {
@@ -192,111 +465,6 @@
       "adaptation": "module alias only; Subscribe to native mid-edit reduced preference; no change to normal animations, data or shared preview clocks.; Read the current native preference, including mid-interaction changes.; Remove unused initial-only preference hook import.; Reduced numeric readouts render only the actual current count/price, with no frozen outgoing glyphs.; Mark actual rendered seat items for a static reduced layout, using real current seat data.; Keep the real overflow seat count visible in static reduced layout.; New avatars must appear immediately under reduced motion; normal animated entries remain unchanged."
     },
     {
-      "source": "components/kokonutui/timezone-planner.tsx",
-      "target": "components/kokonutui/timezone-planner.tsx",
-      "originalSha256": "26e32c3ecfa2b330b8d0c5db1da91f2acc4620c68d445ccdb33ad40e3c3922f3",
-      "sha256": "9ee5c5d636931780faa3a297f655b93069dfc20c2f609d369f61d0eb2e7c0780",
-      "adaptation": "module alias only"
-    },
-    {
-      "source": "components/kokonutui/ai-agent-lanes.tsx",
-      "target": "components/kokonutui/ai-agent-lanes.tsx",
-      "originalSha256": "3547cec7105f6433171d0a26fdab1df57bb146fb870dde38119502b30f3e133e",
-      "sha256": "9c07ae182ca0fc2666e0966a07aa6104ae972e5e31af4b80da34f4c821751af0",
-      "adaptation": "module alias only"
-    },
-    {
-      "source": "components/kokonutui/ai-memory.tsx",
-      "target": "components/kokonutui/ai-memory.tsx",
-      "originalSha256": "403ec88c06daa848f1eb4d624bae5d0904a48c8af16340438c0ba5c79081c3a1",
-      "sha256": "f40042445d6eea85bbdc0355763e9826e37f4046af108fe42a1d0c26f76fd3b9",
-      "adaptation": "module alias only; Subscribe to native mid-reply reduced motion so the local logical reply and memory commit finish without a paused typing timer.; Reactively read the actual current native preference.; Observe actual departing memory rows without relying on the animation finishing; remove unused initial preference hook.; Rows expose logical presence and render static current content in reduced mode; normal editing state stays unchanged.; Expose the actual PresenceContext for a reduced-mode immediate exit, not a fabricated row state.; Actual restored/new memories must not remain at a frozen zero-height entry state.; Expose actual undo state so reduced-mode toast visibility follows logical state immediately.; Handle the local action before the native form boundary; opaque previews keep allow-scripts and never need allow-forms.; Native Enter sends locally while IME composition is retained; no sandbox or form permission changes.; Do not start a smooth scroll during reduced-mode pointer/keyboard edits; normal scrolling is unchanged."
-    },
-    {
-      "source": "components/kokonutui/ai-message-queue.tsx",
-      "target": "components/kokonutui/ai-message-queue.tsx",
-      "originalSha256": "46c6a12b39536188f3b86b9cc0f2793c77b7c2bf5420b3ab4b0f6cfb4211f43d",
-      "sha256": "4339d2f3a9b91a8b827975a24a3bb8e0a66dd85e9b08e23796baae33e4a92efc",
-      "adaptation": "module alias only; Expose actual exit presence of removed queue rows.; Read actual native preference for current step feedback.; Paint newly sent real chat entries at their final visibility in reduced mode.; Read current native preference for active step label.; Display the actual current step without retaining a frozen old step.; Close native reduction step branch.; Give completed real reply a static reduced endpoint.; Track actual composer mode so removed controls cannot remain painted during reduction.; Keep actual action mode outside keyed transition.; Observe real queue row removal without changing its message or reorder logic.; Expose only actual current row presence for reduced static painting."
-    },
-    {
-      "source": "components/kokonutui/ai-redact.tsx",
-      "target": "components/kokonutui/ai-redact.tsx",
-      "originalSha256": "7e3126b56f927293bf7c6967ef27be7382f703bfd68771b26f4f63b4f5d88517",
-      "sha256": "32570e29dd567e6e2535a1ea7999d45ecc394d89d2ac3d7eaf3338c49164e418",
-      "adaptation": "module alias only; Subscribe local reply streaming to the real native preference after the user action.; Flush actual full reply pieces when native motion reduction changes mid-reply.; Remove unused initial-only hook.; Use immediate readable reply scrolling under current native reduction.; Use the locked Motion presence API to complete real reduced exits without retaining old controls.; Preserve normal token fade exactly; reduced current chips use native buttons and real removed chips acknowledge presence immediately, so the emptied composer cannot overlay replies or retain keyboard stops.; Render the actually selected native static view background under reduction, retaining normal shared-layout movement.; The selected view must occupy its own button, not an old frozen projection from the other view.; Switch actual restored/masked segments directly under native reduced motion rather than waiting on a frozen exit.; Keep real placeholder/value restoration and the always-hidden secret invariant operable under reduced clocks; preserve normal per-token ripple unchanged."
-    },
-    {
-      "source": "components/kokonutui/activity-terrain.tsx",
-      "target": "components/kokonutui/activity-terrain.tsx",
-      "originalSha256": "6022325210b8f2d3a596e2b859cddffcd451e7ce14d66a5091f817a9e2a9165e",
-      "sha256": "15ce3895c04595b46302f737a697ce951f4631d3ab5d1b086690a06382ad97ae",
-      "adaptation": "module alias only; Settle a live terrain rotation/flat transition at its actual target on native change.; Flat heatmaps must actually face straight on.; Dispose the terrain native subscription."
-    },
-    {
-      "source": "components/kokonutui/apple-activity-card.tsx",
-      "target": "components/kokonutui/apple-activity-card.tsx",
-      "originalSha256": "756489bca154c48ce16d79e0fda0c5e36bd0d52b49438108add188ee9df3cc88",
-      "sha256": "e6a28272b3eb6830f0194c60ecccfbe73a6299c5d7422f1b66e2ca21ea7cca1f",
-      "adaptation": "module alias only; Subscribe to current native media changes instead of capturing the initial reduced flag.; Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox."
-    },
-    {
-      "source": "components/kokonutui/metric-card.tsx",
-      "target": "components/kokonutui/metric-card.tsx",
-      "originalSha256": "cdd584a339ca211a9273af128a85d3f22d360b471f2ab33e7bdf4a71172430f9",
-      "sha256": "767994371625d103fb99a244aed8200f311b0c4ac78c4a8e6faf2390376728a5",
-      "adaptation": "module alias only; Complete current resampled SVG paths from the actual period when native preference interrupts a morph.; Dispose the scoped SVG completion subscription."
-    },
-    {
-      "source": "components/kokonutui/uptime-card.tsx",
-      "target": "components/kokonutui/uptime-card.tsx",
-      "originalSha256": "81480eb4cd8a92c8553205db4acdee86e93a2d018b263a0c356c9eeee9d4095c",
-      "sha256": "ebd5746ac240ee676bb2f34dd7e2f50bc577316ff0b2e623ca6084bf31517ee2",
-      "adaptation": "module alias only; Land actual per-day bar flex weights and dispose the native subscription."
-    },
-    {
-      "source": "components/kokonutui/liquid-gauge.tsx",
-      "target": "components/kokonutui/liquid-gauge.tsx",
-      "originalSha256": "c8956a9ccc43ca89c569b1c78faea7d903b7f4372b7dc1febddf76d2b82fdda5",
-      "sha256": "7a2301d21f38f1cd35ae81c84d3ec295ed3cf5e73fbc755390ec4ca5ad47804e",
-      "adaptation": "module alias only; Settle the actual liquid level and wave geometry at the current controlled target."
-    },
-    {
-      "source": "components/kokonutui/status-island.tsx",
-      "target": "components/kokonutui/status-island.tsx",
-      "originalSha256": "79dddc9984306e15d0e243456eab6d30d939b176f400d1da75539c529e70ecf5",
-      "sha256": "cffa5b414d4d392deaa092539462a896cb5c2b4621ae7373728848f6520f149f",
-      "adaptation": "module alias only"
-    },
-    {
-      "source": "components/kokonutui/scroll-index.tsx",
-      "target": "components/kokonutui/scroll-index.tsx",
-      "originalSha256": "32c94ab89774da17aedda2343d589c47275c65c4e14ff102e8a9f5791b2af7fb",
-      "sha256": "4a1a23f92a969b0387c1db8fbeac489e2b9674caad97d1013a8a137873998909",
-      "adaptation": "module alias only; Read current native preference for every real navigation and track only a pending jump destination.; Remember the actual bounded scroll target.; A reader scroll cancels pending jump semantics as well as interpolation.; Finish the real pending scroll on native preference change, not via inspection scrollIntoView.; Dispose the article native subscription."
-    },
-    {
-      "source": "components/kokonutui/contact-sheet.tsx",
-      "target": "components/kokonutui/contact-sheet.tsx",
-      "originalSha256": "f03c3a6d604ecce33a0afeb6050df8a04c2f4ef0cd9ff169133fb3567113e226",
-      "sha256": "251468df90feb5cd981a5979bf31343877a05060d1c6b0c4501ab3c90006e444",
-      "adaptation": "module alias only; Subscribe to current native media changes instead of capturing the initial reduced flag.; Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox.; Retain normal presence transitions under their original import name.; Only reduced-mode presence bypasses exit waiting; all actual current children still render."
-    },
-    {
-      "source": "components/kokonutui/lightbox-grid.tsx",
-      "target": "components/kokonutui/lightbox-grid.tsx",
-      "originalSha256": "68b134adfcf1e10366e8bf4f4b2b5021bcdd785b8ff0b3dd7e47bf78c08b49be",
-      "sha256": "ea17131a869db442ee719f1fee49f802177f165a97ff991b47f76ff0a1e3103b",
-      "adaptation": "module alias only; Replace framework image wrapper with native local image and preserve fill geometry; no optimizer, remote assets or new dependency.; Subscribe to current native media changes instead of capturing the initial reduced flag.; Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox.; Show the actual image synchronously in reduced mode.; Close the actual viewer without waiting for a frozen fade promise.; Viewer geometry and pixels respond to native preference changes.; Paint a real static backdrop.; Land the actual image geometry when native preference interrupts opening."
-    },
-    {
-      "source": "components/kokonutui/page-flip.tsx",
-      "target": "components/kokonutui/page-flip.tsx",
-      "originalSha256": "a5161dfffcf76591475ff960e42a87433095dbfbc946a9720cdf07376336c750",
-      "sha256": "b7e5fd375cbef01228a5cd39c0be9ba7ca3031b5e8b90a3b9db7e0bf3559a67e",
-      "adaptation": "module alias only; Subscribe to current native media changes instead of capturing the initial reduced flag.; Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox.; Complete a committed page turn at its real spread when native reduction interrupts; cancel an uncommitted corner without inventing navigation."
-    },
-    {
       "source": "components/kokonutui/tear-button.tsx",
       "target": "components/kokonutui/tear-button.tsx",
       "originalSha256": "041ea7c738b84842cceb329bb54f4ed370700b6a8bb00bc90cf9d6c595a3376a",
@@ -304,11 +472,18 @@
       "adaptation": "module alias only; Native static mode must commit the same keyboard/drag tear boundary without frozen RAF.; Track the same deterministic tear render callbacks.; Finish a current keyboard or pointer tear when native preference switches."
     },
     {
-      "source": "components/kokonutui/hold-button.tsx",
-      "target": "components/kokonutui/hold-button.tsx",
-      "originalSha256": "1ea07be4804361b4b84be43a66ff336ccfb10249352722f17d6aab943a3be571",
-      "sha256": "98d99b97bba60757fe6d1977d57b0f5ada53031301bff29b04334a79ff3e7a41",
-      "adaptation": "module alias only; Name the real button once while its two painted clip layers animate, preserving caller override and state semantics.; Subscribe to current native media changes instead of capturing the initial reduced flag.; Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox.; Record trusted input event timestamps independently of the paused visual clock.; Preserve real pointer and keyboard down timestamps.; Static confirmation stays cancellable and does not depend on an animation completion callback.; Only a real full-duration release confirms in static mode; cancellation/blur cannot confirm.; Use the matching key release to validate duration.; Use the matching pointer release to validate duration.; Retain normal presence transitions under their original import name.; Only reduced-mode presence bypasses exit waiting; all actual current children still render.; synchronous reduced/static completion without changing normal delay; synchronous reduced/static completion without changing normal delay"
+      "source": "components/kokonutui/timezone-planner.tsx",
+      "target": "components/kokonutui/timezone-planner.tsx",
+      "originalSha256": "26e32c3ecfa2b330b8d0c5db1da91f2acc4620c68d445ccdb33ad40e3c3922f3",
+      "sha256": "9ee5c5d636931780faa3a297f655b93069dfc20c2f609d369f61d0eb2e7c0780",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/kokonutui/tip-selector.tsx",
+      "target": "components/kokonutui/tip-selector.tsx",
+      "originalSha256": "58256a922d14b3a33e4b3262b48c03112178d5cfc1e40e4cdbb0ce88d6c92e8a",
+      "sha256": "5dfd1e874fa93ec5f465d5aaffccbe9e3e12d0cc24eab2fbc4c8ab4442d17685",
+      "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
     },
     {
       "source": "components/kokonutui/undo-button.tsx",
@@ -318,95 +493,32 @@
       "adaptation": "module alias only; Subscribe to current native media changes instead of capturing the initial reduced flag.; Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox.; Retain normal presence transitions under their original import name.; Only reduced-mode presence bypasses exit waiting; all actual current children still render.; Static mode gives an explicit commit choice rather than promising expiry on a paused visual clock.; Do not show a misleading frozen countdown under reduction.; Explicit static commit updates the real source phase, countdown state and callback together; normal expiry is unchanged."
     },
     {
-      "source": "components/kokonutui/cart-button.tsx",
-      "target": "components/kokonutui/cart-button.tsx",
-      "originalSha256": "9646e93ea6f9d956dd31f53538e5814e29c161a4f8be43b334c6de1b836f8974",
-      "sha256": "3357e2094f485b7682339986c0a5b10ed59c573ca9dc15a08db84f3588eeef80",
-      "adaptation": "module alias only; Keep actual quantity controls synchronized with native reduction changes. The immutable raw source has two call sites: AddToCartButton and the separate default CartButtonDemo.; Preserve normal rolling-digit presence while removing stale digit copies under reduction.; Scoped native subscription and reduced presence; shared renderer and clock stay unchanged.; Expose only the actual controlled target width for direct static paint."
+      "source": "components/kokonutui/uptime-card.tsx",
+      "target": "components/kokonutui/uptime-card.tsx",
+      "originalSha256": "81480eb4cd8a92c8553205db4acdee86e93a2d018b263a0c356c9eeee9d4095c",
+      "sha256": "ebd5746ac240ee676bb2f34dd7e2f50bc577316ff0b2e623ca6084bf31517ee2",
+      "adaptation": "module alias only; Land actual per-day bar flex weights and dispose the native subscription."
     },
     {
-      "source": "components/kokonutui/command-button.tsx",
-      "target": "components/kokonutui/command-button.tsx",
-      "originalSha256": "dd72e9e64ee1359b6e2a03202de80fd26ef6a59b2b93772725d8a4ed6924e0f4",
-      "sha256": "0707f212acc86df17f7b6813ae42088e7fb51b4820c83aa589c6c48e39f5b4fc",
+      "source": "components/ui/button.tsx",
+      "target": "components/ui/button.tsx",
+      "originalSha256": "2fdef8458b757f74223a91853177581f2c97b2ee1b62623bed9fe50726629b38",
+      "sha256": "0d0c9c5ab8d059dc669badb1f55cde5ea9a6cdacb96b850b8df03e8b6eca632c",
       "adaptation": "module alias only"
     },
     {
-      "source": "components/kokonutui/profile-dropdown.tsx",
-      "target": "components/kokonutui/profile-dropdown.tsx",
-      "originalSha256": "4fa0a5395d950016f3c0d065af074b674f9fa5d5acced470c609f61f5ff68c8b",
-      "sha256": "19e26e27c3de7f15118e5716b2dbd47b3378f2c4becabec3b4c31d20c78a4454",
+      "source": "components/ui/card.tsx",
+      "target": "components/ui/card.tsx",
+      "originalSha256": "8ad48eec6eae8d9da55463d926989c036478ec811d18f690b415159e86f0aa7a",
+      "sha256": "5840e9ffc02d63b308a6c10f6aa1d47944fb19e32fbfe63599f227ed6377bf4a",
       "adaptation": "module alias only"
     },
     {
-      "source": "components/kokonutui/ai-inline-edit.tsx",
-      "target": "components/kokonutui/ai-inline-edit.tsx",
-      "originalSha256": "d577c55da4fadcf8bbb1024b5ad3b1943e59d7be9d6c239e097d6476aa8cf2d3",
-      "sha256": "ec713e6fa830d880f2daffb4b8fd63af6c42837d0c4596f98a90d8c5532c6ebf",
-      "adaptation": "module alias only; Execute local instruction from native Enter without requiring allow-forms in the preview sandbox.; Keep real submit-button activation functional without allowing sandbox form navigation; the form cannot double submit.; Cancel and finish only local pending state delays on native reduction; preserve normal virtual-clock timing and cancellation.; Cancel and finish only local pending state delays on native reduction; preserve normal virtual-clock timing and cancellation.; Selection measurement remains functional when visual RAF is frozen.; Subscribe to current native media changes instead of capturing the initial reduced flag.; Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox.; Retain normal presence transitions under their original import name.; Only reduced-mode presence bypasses exit waiting; all actual current children still render."
-    },
-    {
-      "source": "components/kokonutui/ai-model-selector.tsx",
-      "target": "components/kokonutui/ai-model-selector.tsx",
-      "originalSha256": "d6357d14e2df56fe3f4409d07dad67e21f42ce382f3b430b4a8dcbabeef24b12",
-      "sha256": "46707052efc2c49eb1595d42d4f93173e624ab91d41cac76c68ea3692dff9357",
-      "adaptation": "module alias only; Open inside the sandbox below its trigger rather than clipping an upward menu above the viewport; retain actual radio and effort controls.; Retain normal presence transitions under their original import name.; Only reduced-mode presence bypasses exit waiting; all actual current children still render."
-    },
-    {
-      "source": "components/kokonutui/ai-tool-approval.tsx",
-      "target": "components/kokonutui/ai-tool-approval.tsx",
-      "originalSha256": "8432685ea582a97a46536993ef8a38c325ef0ffa7c0df6987227625ff5a27853",
-      "sha256": "8e7e73b8b687b33c7a0b24109b8829db42b80bc8182c0216f6291034750e42d1",
-      "adaptation": "module alias only; Retain normal presence transitions under their original import name.; Only reduced-mode presence bypasses exit waiting; all actual current children still render."
-    },
-    {
-      "source": "components/kokonutui/ai-autocomplete.tsx",
-      "target": "components/kokonutui/ai-autocomplete.tsx",
-      "originalSha256": "01a41ce3712048687e3cb96e3835a2b6e88b864ece1ff058a7fed82501e28c5d",
-      "sha256": "334a9a129f44cb8b110072362b7075fd09f9fcc99a208f011d3079764761333a",
-      "adaptation": "module alias only; Cancel and finish only local pending state delays on native reduction; preserve normal virtual-clock timing and cancellation.; Cancel and finish only local pending state delays on native reduction; preserve normal virtual-clock timing and cancellation.; Selection measurement remains functional when visual RAF is frozen.; Native subscription and scoped state completion helpers; no change to shared preview clock or sandbox."
-    },
-    {
-      "source": "components/kokonutui/bento-grid.tsx",
-      "target": "components/kokonutui/bento-grid.tsx",
-      "originalSha256": "02ae32d79145f781b4580b9101fa6eab1fc3ab8ed0207fc2165bb6ef800a7f51",
-      "sha256": "612399dcfba6cbf3d1a052aa1fe22f11ebfd9c9729ad217219f1622b25785ac9",
-      "adaptation": "module alias only; expose immediate size content under reduced motion; pass reduced mode to each card; select the settled content; render one fully visible size body under frozen clock; close conditional size body; leave upstream animated behavior by default; pass the host preference to the widget"
-    },
-    {
-      "source": "components/kokonutui/marker-text.tsx",
-      "target": "components/kokonutui/marker-text.tsx",
-      "originalSha256": "c340d25f469f143991fc60e78b8abbb9c4ffaec5892e5bb46d60fda48024081b",
-      "sha256": "254bb3f4d71c3421c8018cd85c4af2b3a803f65d5bf9d505c945d7b424f0af21",
-      "adaptation": "module alias only; report static drawn strokes once without a frozen timer; arm immediately when native reduction freezes the preview frame scheduler; arm immediately when native reduction freezes the preview frame scheduler; arm immediately when native reduction freezes the preview frame scheduler; arm immediately when native reduction freezes the preview frame scheduler"
-    },
-    {
-      "source": "components/kokonutui/split-flap-text.tsx",
-      "target": "components/kokonutui/split-flap-text.tsx",
-      "originalSha256": "229788be435b89f02e54ed170157392edf2970ef57b2201752458e3f18d08bd9",
-      "sha256": "7fcac3ed11a249e990a2a39fd11ba8f1f9af31b5bb2da04bd983a2cd346045d0",
-      "adaptation": "module alias only"
-    },
-    {
-      "source": "components/kokonutui/switch-button.tsx",
-      "target": "components/kokonutui/switch-button.tsx",
-      "originalSha256": "64ddb2ea9b310c15d9e8b4da2a131b2ece3de378402754fe9561348db77a29ab",
-      "sha256": "daa7003bd65aaa233ddf3d0ffdad5894c94b4316a2d88e4c75669011241cdc08",
-      "adaptation": "module alias only"
-    },
-    {
-      "source": "components/kokonutui/dot-field.tsx",
-      "target": "components/kokonutui/dot-field.tsx",
-      "originalSha256": "a7ea0dfda7d6ae297229ffbc61958b154a729565f6002b04548eee518161211b",
-      "sha256": "d7ec99a154f406ec1fdb71ea7f30cf95ceacd7b027f0466756490dc645f78d2d",
-      "adaptation": "module alias only"
-    },
-    {
-      "source": "components/kokonutui/smooth-tab.tsx",
-      "target": "components/kokonutui/smooth-tab.tsx",
-      "originalSha256": "208d60717174642723193a624864b4323e44d5e29b2ea820be68a4de6991213c",
-      "sha256": "60064a2ab58c5baf71419d5c9ba7aeb63e385123bb44bf2e9c51e7b5fc019c20",
-      "adaptation": "module alias only; settle any active spring synchronously before the preview clock freezes; keep tab, clip and painted panel in sync in static mode; include the synchronous painter in the settle closure; drop the unused reduced-mode animation curve"
+      "source": "lib/utils.ts",
+      "target": "lib/utils.ts",
+      "originalSha256": "4acbc7165a8d54738ff62b51414e772c08fe78434e524e6d8770180d3ba2925f",
+      "sha256": "0f3424f0e683a582556f1c0657f32bcb0bb4ad93dbb2a43369169e652e498ec3",
+      "adaptation": "retain only upstream cn function; omit website/server helpers; Add live system-reduce subscription and state-preserving reduced Motion initial/transition/presence adapters; normal Motion is unchanged. Map children in both modes so React keys and private drafts stay stable during preference changes."
     }
   ]
 }

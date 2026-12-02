@@ -861,35 +861,34 @@
       ]
     },
     {
-      "at": "2026-11-09T21:09:22.000Z",
-      "basis": "reviewed-local-record",
-      "record": "docs/wukong-code-project/specs/2026-11-10-0500-motion-daily-design.md",
-      "summary": "First local catalog build of N023–N036 and K071–K076",
-      "refs": [
-        "animata--direction-card",
-        "animata--expense-tracker",
-        "animata--sleep-tracker",
-        "animata--led-board",
-        "animata--collab-card",
-        "animata--webhooks-card",
-        "animata--interactive-grid",
-        "animata--ripple-button",
-        "animata--animatedtimeline",
-        "animata--double-underline",
-        "animata--speed-dial",
-        "animata--disclose-image",
-        "animata--expandable",
-        "animata--transition-list",
-        "kokonut--bento-grid",
-        "kokonut--marker-text",
-        "kokonut--split-flap-text",
-        "kokonut--switch-button",
-        "kokonut--dot-field",
-        "kokonut--smooth-tab"
-      ],
+      "commit": "a4c4b52a2ad65ba30788c7262215327534414681",
+      "at": "2026-11-07T01:23:02.000Z",
+      "summary": "Twenty distinct public Kokonut material and interaction studies; pre-CI local delivery.",
       "files": [
-        "scripts/motion-components/animata-catalog.mjs",
-        "scripts/motion-components/kokonut-catalog.mjs"
+        "scripts/motion-components/kokonut-catalog.mjs",
+        "public/motion-prompt/components/catalog.json"
+      ],
+      "refs": [
+        "kokonut--action-search-bar",
+        "kokonut--bell-button",
+        "kokonut--card-flip",
+        "kokonut--card-stack",
+        "kokonut--carousel-cards",
+        "kokonut--liquid-glass-card",
+        "kokonut--liquid-slider",
+        "kokonut--morphic-navbar",
+        "kokonut--particle-button",
+        "kokonut--cradle-text",
+        "kokonut--plucked-text",
+        "kokonut--swoosh-text",
+        "kokonut--drape-background",
+        "kokonut--halftone-background",
+        "kokonut--rain-glass-background",
+        "kokonut--caustics-background",
+        "kokonut--ink-background",
+        "kokonut--shadow-text",
+        "kokonut--attract-button",
+        "kokonut--shape-hero"
       ]
     }
   ],
