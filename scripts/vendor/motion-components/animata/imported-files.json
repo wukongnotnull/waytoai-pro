@@ -323,6 +323,139 @@
       "originalSha256": "96f4d2474b9b3cbfff4dc8f68e147ce0270414b17084d640da2017072fef7823",
       "sha256": "499999d355b4c49cc3127a0090214c350804f43305acd21b4a0203b9c0cf1f0e",
       "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/card/collab-card.css",
+      "target": "animata/card/collab-card.css",
+      "originalSha256": "5f09fa550d71773f9898a7c2f7070c6359a248a09c949d42f1e89e45a3cef43d",
+      "sha256": "5f09fa550d71773f9898a7c2f7070c6359a248a09c949d42f1e89e45a3cef43d",
+      "adaptation": "unchanged CSS"
+    },
+    {
+      "source": "animata/button/ripple-button.css",
+      "target": "animata/button/ripple-button.css",
+      "originalSha256": "c6f3fa942c7b2fe477e4e8a560a353021cab909b731cf26f6629b374918f0863",
+      "sha256": "c6f3fa942c7b2fe477e4e8a560a353021cab909b731cf26f6629b374918f0863",
+      "adaptation": "unchanged CSS"
+    },
+    {
+      "source": "animata/fabs/speed-dial.css",
+      "target": "animata/fabs/speed-dial.css",
+      "originalSha256": "07c0d55fe4f5dd4dd58d486edc6fead5c0ac66c1f39d9ae2ae1330bdae5dc565",
+      "sha256": "07c0d55fe4f5dd4dd58d486edc6fead5c0ac66c1f39d9ae2ae1330bdae5dc565",
+      "adaptation": "unchanged CSS"
+    },
+    {
+      "source": "animata/graphs/bar-chart.tsx",
+      "target": "animata/graphs/bar-chart.tsx",
+      "originalSha256": "5de5f13822174da5492ec1ebcb050b2ff292eded9c64256f7cbac6b9a8f9e0a4",
+      "sha256": "77243c5e98fbe688c86e5953a419f0d5d91c395e63f1a7c797e0bc7ef97271d7",
+      "adaptation": "module alias only; optional immediate bar heights; preserve default timing; show actual bar values with frozen clock"
+    },
+    {
+      "source": "animata/text/wave-reveal.tsx",
+      "target": "animata/text/wave-reveal.tsx",
+      "originalSha256": "4f4cc1690c9f84c8074b6aff0ebdaa1de19240824f5dc148e3048f1b02b0ad2e",
+      "sha256": "0a69b50fcc441e8ddaeadb92fc4121e561f80bd3f6a32b97ba150de17299b16a",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/widget/direction-card.tsx",
+      "target": "animata/widget/direction-card.tsx",
+      "originalSha256": "83f05ab4953726efe0bb408ed1745b120807298f3dbfe3c22d89e563e91d7ba3",
+      "sha256": "446c83f9b9d0aee734c2fd92899a6af4c6e215c192d3f7583787c691b91e2a9e",
+      "adaptation": "module alias only; allow manual route stages under reduced motion; preserve timed upstream mode; do not run route timers in static mode; settle on native preference changes; keep units visible against black"
+    },
+    {
+      "source": "animata/widget/expense-tracker.tsx",
+      "target": "animata/widget/expense-tracker.tsx",
+      "originalSha256": "d1013a84e158c6d21c275ea23bc1cb76be85870fb7f66a016b1fa821852a4ff5",
+      "sha256": "f593ab72c72605c9783f4f0eda27b2546c2f42063786495ac2a22976799ab43a",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/widget/sleep-tracker.tsx",
+      "target": "animata/widget/sleep-tracker.tsx",
+      "originalSha256": "d4b9b6f71b2abbc6eb1e2a5d23793820de94c8ef6bc97db3ab443be397847b6f",
+      "sha256": "69b2b6a522817ffe2c64fdaa2a70cb2c4d5a9cff5b98fa9e56ab83223230225d",
+      "adaptation": "module alias only; allow visible chart under reduced motion; preserve normal entry animation; pass static preference to actual chart"
+    },
+    {
+      "source": "animata/card/led-board.tsx",
+      "target": "animata/card/led-board.tsx",
+      "originalSha256": "a0dacd6d8e7d2aec1daa369161a53b496d4fb603af2fbfaa1b2f52681daabc61",
+      "sha256": "92e0b424afaad258cbc99bb891d0a694e06a2ed6e392e33ce22ffbe75c029bf4",
+      "adaptation": "module alias only; optional static LED study; expose static preference; no random ticks in static mode; cancel interval on preference change; keyboard illumination; solid pixels for focused and static glyphs; suppress pulse in static mode"
+    },
+    {
+      "source": "animata/card/collab-card.tsx",
+      "target": "animata/card/collab-card.tsx",
+      "originalSha256": "0de92b353d0583d4f1ba336ae60ecf5046554db8ea21d986e2d049ca8f62413d",
+      "sha256": "62fa00374e09c9e734e17aff5af4b2aeb0176c20db7870c4819be319fa9fe587",
+      "adaptation": "module alias only; compile the same source CSS into gallery and reference projects"
+    },
+    {
+      "source": "animata/card/WebHooks-card.tsx",
+      "target": "animata/card/WebHooks-card.tsx",
+      "originalSha256": "f92a633d5d951a5aca47f06e533b319a8dc1b4c8e12f08a26f358d4c2e3a7194",
+      "sha256": "f90955bd22183f8c107e1d7ec90c12917cfab76e995b88e9d9101ace3dc852a4",
+      "adaptation": "module alias only; allow latched delivery via keyboard or touch; actual interactive sender; retain sender label"
+    },
+    {
+      "source": "animata/background/interactive-grid.tsx",
+      "target": "animata/background/interactive-grid.tsx",
+      "originalSha256": "48b19b60a8a7dd935d5d6bb6b08b747ff953d1e76e0ed8c36bc7ddae36c669d8",
+      "sha256": "4c94a2fa72846363980a4be7f9da453c75502ccb94a90f78c9290b72f64a697c",
+      "adaptation": "module alias only; expose static grid path; allow a still selected path and prevent empty-cell lookup; cancel cycling on unmount or preference change; enable activation on touch or Enter; preserve default cycling; support still path setting; forward current preference"
+    },
+    {
+      "source": "animata/button/ripple-button.tsx",
+      "target": "animata/button/ripple-button.tsx",
+      "originalSha256": "73122d473eac51e5e203ff3fbb8ea01aee31dddc65f53baab7dce26dd9a91fe7",
+      "sha256": "fcc6d9cdb42cbccc0cd745926c351b04117f19fbf9dd3db26d1161b2938940ca",
+      "adaptation": "module alias only; compile the same source CSS into gallery and reference projects; preserve boundary feedback when the pointer exits through a button child; React already dispatches enter and leave at the component boundary"
+    },
+    {
+      "source": "animata/progress/animatedtimeline.tsx",
+      "target": "animata/progress/animatedtimeline.tsx",
+      "originalSha256": "2fb601739b9452ed24388d2b7b773b563a70209d98e925f5e4f49ed53af84869",
+      "sha256": "f0824025cf2d6bb16fe4569dbf35d05d8427b5679c6a445ffdf49c30320d74f5",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "animata/text/double-underline.tsx",
+      "target": "animata/text/double-underline.tsx",
+      "originalSha256": "d145bea2381d690d3d18c17d8fc2c55cf86f8789f07d50fb5d61af3be152407a",
+      "sha256": "f98cb6d62f1dd3de39dc3cf5c5b0a9b4242b3369dc36f9b699da55c2bb1e69cf",
+      "adaptation": "module alias only; show baseline change on keyboard focus; show upper stroke on keyboard focus"
+    },
+    {
+      "source": "animata/fabs/speed-dial.tsx",
+      "target": "animata/fabs/speed-dial.tsx",
+      "originalSha256": "5cbf2191b4e44e46c25350ddd7d5d43803897cbe3e04d3bef03ed506e829a55b",
+      "sha256": "6ef4ef26aa03fcddaa91afc9b216e864f33a753229b06a2c7649e29c0c9407b7",
+      "adaptation": "module alias only; compile the same source CSS into gallery and reference projects"
+    },
+    {
+      "source": "animata/image/disclose-image.tsx",
+      "target": "animata/image/disclose-image.tsx",
+      "originalSha256": "f21230012262949c328f148475ba685b3900b90edbcbea038630fb4ed7966841",
+      "sha256": "ee442c34af74dc13ba2f21feb5258ba76cc859766ffe0ac141aa4678898d7b22",
+      "adaptation": "module alias only; bind door CSS to actual axis; scope missing upstream door animations to these decorative panels"
+    },
+    {
+      "source": "animata/carousel/expandable.tsx",
+      "target": "animata/carousel/expandable.tsx",
+      "originalSha256": "fa378b13ffc517860a2614bc9880d43aeb96fe13c3dcfa9bf25fbfd9d567bbe7",
+      "sha256": "7c29737a2a850ed7b0c28f333e1df42810db5b5ddf1d0ea55f3f41a0f919d7b0",
+      "adaptation": "module alias only; make image expansion operable on touch and keyboard; use supported upward caption keyframes"
+    },
+    {
+      "source": "animata/list/transition-list.tsx",
+      "target": "animata/list/transition-list.tsx",
+      "originalSha256": "7d7f1ce0255946eb4a17388da1ec07dd0948276a919c164ce49e56248f50ac90",
+      "sha256": "3c05e2daf78bb2cf93151e3779dbe2286fb2ffe0a9c0ea8d1cc1eafdae6ac55a",
+      "adaptation": "module alias only; add controlled queue mode and static exit; avoid synthetic removal in controlled mode; use supplied queue and remove directly under reduction; render static rows without exit retention; disable the exit lifecycle when reduced; disable the exit lifecycle when reduced; animate the actual controlled queue"
     }
   ]
 }

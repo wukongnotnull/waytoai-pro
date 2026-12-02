@@ -643,6 +643,66 @@
  * @website: https://kokonutui.com
  * @github: https://github.com/kokonut-labs/kokonutui
  */
+/**
+ * @author: @dorianbaffier
+ * @description: Widget Grid
+ * @version: 3.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Marker Text
+ * @version: 1.0.0
+ * @date: 2026-10-21
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Split Flap Text
+ * @version: 1.0.0
+ * @date: 2026-10-22
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Switch Button
+ * @version: 2.0.0
+ * @date: 2026-10-16
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ *
+ * Works on its own: it toggles the `dark` class on <html>. If a theme provider
+ * owns the theme (next-themes or your own), pass `theme` and `onThemeChange`.
+ *
+ * The new theme spreads from the button as a circle (View Transitions API).
+ * Without that API, or with reduced motion, the theme switches instantly.
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Dot Field
+ * @version: 1.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Swipe Tabs
+ * @version: 2.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
 
 Bundled license information:
 
@@ -743,6 +803,7 @@ lucide-react/dist/esm/icons/folder.mjs:
 lucide-react/dist/esm/icons/footprints.mjs:
 lucide-react/dist/esm/icons/globe.mjs:
 lucide-react/dist/esm/icons/grip-vertical.mjs:
+lucide-react/dist/esm/icons/hard-drive.mjs:
 lucide-react/dist/esm/icons/heart.mjs:
 lucide-react/dist/esm/icons/house.mjs:
 lucide-react/dist/esm/icons/inbox.mjs:
@@ -759,6 +820,7 @@ lucide-react/dist/esm/icons/mail.mjs:
 lucide-react/dist/esm/icons/minus.mjs:
 lucide-react/dist/esm/icons/monitor.mjs:
 lucide-react/dist/esm/icons/moon.mjs:
+lucide-react/dist/esm/icons/notebook-pen.mjs:
 lucide-react/dist/esm/icons/pause.mjs:
 lucide-react/dist/esm/icons/pen-line.mjs:
 lucide-react/dist/esm/icons/pencil.mjs:
@@ -781,10 +843,12 @@ lucide-react/dist/esm/icons/star.mjs:
 lucide-react/dist/esm/icons/sun-moon.mjs:
 lucide-react/dist/esm/icons/sun.mjs:
 lucide-react/dist/esm/icons/trash.mjs:
+lucide-react/dist/esm/icons/trending-up.mjs:
 lucide-react/dist/esm/icons/triangle-alert.mjs:
 lucide-react/dist/esm/icons/undo-2.mjs:
 lucide-react/dist/esm/icons/user-plus.mjs:
 lucide-react/dist/esm/icons/user.mjs:
+lucide-react/dist/esm/icons/users.mjs:
 lucide-react/dist/esm/icons/wand-sparkles.mjs:
 lucide-react/dist/esm/icons/wrench.mjs:
 lucide-react/dist/esm/icons/x.mjs:

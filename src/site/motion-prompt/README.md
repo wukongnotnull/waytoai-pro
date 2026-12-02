@@ -73,6 +73,8 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 | `scripts/import-lucian-motion.mjs <checkout>` | 按锁定版本生成Lucian目录、200个预览、MIT参考代码及播放器 |
 | `scripts/build-motion-named-code.mjs` | 原集合命名参考代码；重新导入Lucian后执行，更新 `public/motion-prompt/code/` |
 
+`node scripts/import-motion-components.mjs --source animata <锁定 checkout>` 可为已收录且仓库与提交未变的审计来源重新导入当前锁定文件。单来源模式使用相同 Git 对象与本地输入校验，保留其他来源输出。新增来源或更换提交仍须全量导入。
+
 当前外部组件导入器和生成器支持输入锁中的十一个来源，新增来源保留逐文件原始/适配摘要，见vendor的`imported-files.json`。增加来源或条目需要审查导入、依赖、许可、主题、计数和生成代码，不是只添加目录数据。具体缺口见文末待办。
 
 更新流程：先按规则评估候选和重复效果，记录spec及失败测试；核实并更新输入锁和必要导入逻辑，使用干净的专用checkout导入，再重新生成产物并执行分层验证。升级原Motion Prompt时还需对照上游 `index.html` 和 `assets/site.js`，保留本站路径、语言及禁用callback的适配。

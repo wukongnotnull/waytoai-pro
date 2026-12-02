@@ -3,13 +3,6 @@
   "ref": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
   "files": [
     {
-      "source": "LICENSE",
-      "target": "LICENSE",
-      "originalSha256": "b2e018ad1fd564608cc1ee0c2ad675ce5202c8ed9f5f68e6d09e7b6bc881d5d2",
-      "sha256": "b2e018ad1fd564608cc1ee0c2ad675ce5202c8ed9f5f68e6d09e7b6bc881d5d2",
-      "adaptation": "unchanged"
-    },
-    {
       "source": "components/kokonutui/action-search-bar.tsx",
       "target": "components/kokonutui/action-search-bar.tsx",
       "originalSha256": "657c92cf00dca08acce26ad44455e3b5ae1c34d30aa80c54d5fd7b927a0eb12f",
@@ -136,6 +129,13 @@
       "adaptation": "module alias only"
     },
     {
+      "source": "components/kokonutui/bento-grid.tsx",
+      "target": "components/kokonutui/bento-grid.tsx",
+      "originalSha256": "02ae32d79145f781b4580b9101fa6eab1fc3ab8ed0207fc2165bb6ef800a7f51",
+      "sha256": "612399dcfba6cbf3d1a052aa1fe22f11ebfd9c9729ad217219f1622b25785ac9",
+      "adaptation": "module alias only; expose immediate size content under reduced motion; pass reduced mode to each card; select the settled content; render one fully visible size body under frozen clock; close conditional size body; leave upstream animated behavior by default; pass the host preference to the widget"
+    },
+    {
       "source": "components/kokonutui/boarding-pass.tsx",
       "target": "components/kokonutui/boarding-pass.tsx",
       "originalSha256": "c7953c82693c26ba6d6e1e11541e2b26493ce94909cfc71335706b38b592f77f",
@@ -227,6 +227,13 @@
       "adaptation": "module alias only; Subscribe to native mid-edit reduced preference; no change to normal animations, data or shared preview clocks.; Read the current native preference, including mid-interaction changes.; Remove unused initial-only preference hook import.; Reduced detent readout shows one current value instead of overlapping old/new digit slots."
     },
     {
+      "source": "components/kokonutui/dot-field.tsx",
+      "target": "components/kokonutui/dot-field.tsx",
+      "originalSha256": "a7ea0dfda7d6ae297229ffbc61958b154a729565f6002b04548eee518161211b",
+      "sha256": "d7ec99a154f406ec1fdb71ea7f30cf95ceacd7b027f0466756490dc645f78d2d",
+      "adaptation": "module alias only"
+    },
+    {
       "source": "components/kokonutui/drape-background.tsx",
       "target": "components/kokonutui/drape-background.tsx",
       "originalSha256": "856c97d730f094cae5544e9d63beec61df55aa6f27e56f528e36a9e32b5199a1",
@@ -295,6 +302,13 @@
       "originalSha256": "1ac3f13b530550851d8cb5596601bad6f1612e011287cd6fc5f771939b960e0b",
       "sha256": "c5287b4c1cdb56e679b20b421cacfe85ef6a42be0f3ebf315a1a7254e49ef7f3",
       "adaptation": "module alias only; Reach real local location terminal state synchronously under reduced motion.; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Keep the complete pickup map and fixed pin inside short preview stages. Reserve room for shell and stage padding plus local status controls; retain the upstream288px map in taller views. The existing ResizeObserver reads the actual clientHeight so curb projection and pointer/keyboard algorithms stay unchanged."
+    },
+    {
+      "source": "components/kokonutui/marker-text.tsx",
+      "target": "components/kokonutui/marker-text.tsx",
+      "originalSha256": "c340d25f469f143991fc60e78b8abbb9c4ffaec5892e5bb46d60fda48024081b",
+      "sha256": "254bb3f4d71c3421c8018cd85c4af2b3a803f65d5bf9d505c945d7b424f0af21",
+      "adaptation": "module alias only; report static drawn strokes once without a frozen timer; arm immediately when native reduction freezes the preview frame scheduler; arm immediately when native reduction freezes the preview frame scheduler; arm immediately when native reduction freezes the preview frame scheduler; arm immediately when native reduction freezes the preview frame scheduler"
     },
     {
       "source": "components/kokonutui/marking-menu.tsx",
@@ -423,10 +437,24 @@
       "adaptation": "module alias only; Use reactive reduce preference and stable presence; preserve every normal upstream Motion API.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged.; Direct reduced-motion terminal state, including private drawing/opacity helpers; normal value unchanged."
     },
     {
+      "source": "components/kokonutui/smooth-tab.tsx",
+      "target": "components/kokonutui/smooth-tab.tsx",
+      "originalSha256": "208d60717174642723193a624864b4323e44d5e29b2ea820be68a4de6991213c",
+      "sha256": "60064a2ab58c5baf71419d5c9ba7aeb63e385123bb44bf2e9c51e7b5fc019c20",
+      "adaptation": "module alias only; settle any active spring synchronously before the preview clock freezes; keep tab, clip and painted panel in sync in static mode; include the synchronous painter in the settle closure; drop the unused reduced-mode animation curve"
+    },
+    {
       "source": "components/kokonutui/spending-ring.tsx",
       "target": "components/kokonutui/spending-ring.tsx",
       "originalSha256": "bc9755aed00a0ff886c3c40291f282f61259860ad3d2db0cef10ce5794785755",
       "sha256": "a0982ef3d2f0e0ae9d65a84784e9f9669450515a639e78a6a79133ab64a8c09e",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/kokonutui/split-flap-text.tsx",
+      "target": "components/kokonutui/split-flap-text.tsx",
+      "originalSha256": "229788be435b89f02e54ed170157392edf2970ef57b2201752458e3f18d08bd9",
+      "sha256": "7fcac3ed11a249e990a2a39fd11ba8f1f9af31b5bb2da04bd983a2cd346045d0",
       "adaptation": "module alias only"
     },
     {
@@ -441,6 +469,13 @@
       "target": "components/kokonutui/stay-picker.tsx",
       "originalSha256": "7b0dd0b3f0e00e486face24631ff6da110a9fbb9dfcbd51f0ad01f0f60369243",
       "sha256": "fd055729806d1aff0b9200d8607e2d3208bc698500c54230db2a211ee0ac9991",
+      "adaptation": "module alias only"
+    },
+    {
+      "source": "components/kokonutui/switch-button.tsx",
+      "target": "components/kokonutui/switch-button.tsx",
+      "originalSha256": "64ddb2ea9b310c15d9e8b4da2a131b2ece3de378402754fe9561348db77a29ab",
+      "sha256": "daa7003bd65aaa233ddf3d0ffdad5894c94b4316a2d88e4c75669011241cdc08",
       "adaptation": "module alias only"
     },
     {
@@ -519,6 +554,13 @@
       "originalSha256": "4acbc7165a8d54738ff62b51414e772c08fe78434e524e6d8770180d3ba2925f",
       "sha256": "0f3424f0e683a582556f1c0657f32bcb0bb4ad93dbb2a43369169e652e498ec3",
       "adaptation": "retain only upstream cn function; omit website/server helpers; Add live system-reduce subscription and state-preserving reduced Motion initial/transition/presence adapters; normal Motion is unchanged. Map children in both modes so React keys and private drafts stay stable during preference changes."
+    },
+    {
+      "source": "LICENSE",
+      "target": "LICENSE",
+      "originalSha256": "b2e018ad1fd564608cc1ee0c2ad675ce5202c8ed9f5f68e6d09e7b6bc881d5d2",
+      "sha256": "b2e018ad1fd564608cc1ee0c2ad675ce5202c8ed9f5f68e6d09e7b6bc881d5d2",
+      "adaptation": "unchanged"
     }
   ]
 }

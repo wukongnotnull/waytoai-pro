@@ -3424,4 +3424,231 @@ export const kokonutSamples = [
 }
 ]
 
+kokonutSamples.push(...[
+  {
+    "pack": "kokonut",
+    "slug": "bento-grid",
+    "id": "K071",
+    "export": "Daily10WidgetGridDemo",
+    "component": "WidgetGrid",
+    "path": "components/kokonutui/bento-grid.tsx",
+    "taxonomy": [
+      "layout",
+      "arrangement"
+    ],
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "可重排可伸缩组件网格",
+      "zh-TW": "可重排可伸縮元件網格",
+      "en": "Reorderable, resizable widget grid"
+    },
+    "meaning": {
+      "zh-CN": "拖动或用键盘调整组件位置与列宽，其他组件实时让位。",
+      "zh-TW": "拖動或用鍵盤調整元件位置與欄寬，其他元件即時讓位。",
+      "en": "Reorder and resize widgets with drag handles or keys while neighbors make room."
+    },
+    "use": {
+      "zh-CN": "用于仪表盘的布局编辑。",
+      "zh-TW": "用於儀表板的版面編輯。",
+      "en": "Use in an editable dashboard layout."
+    },
+    "parameters": {
+      "rowHeight": 56,
+      "items": [
+        "Notes",
+        "Stats",
+        "Team"
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "marker-text",
+    "id": "K072",
+    "export": "Daily10MarkerTextDemo",
+    "component": "MarkerText",
+    "path": "components/kokonutui/marker-text.tsx",
+    "taxonomy": [
+      "text",
+      "reading"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "段落手绘批注顺序播放",
+      "zh-TW": "段落手繪批註順序播放",
+      "en": "Sequenced handwritten annotations"
+    },
+    "meaning": {
+      "zh-CN": "按序绘制高亮、圈注与框选，换行时笔迹跟随实际文本矩形。",
+      "zh-TW": "按序繪製高亮、圈註與框選，換行時筆跡跟隨實際文字矩形。",
+      "en": "Draw highlights, circles and boxes in sequence using measured text rectangles."
+    },
+    "use": {
+      "zh-CN": "用于讲义和说明文中的分步强调。",
+      "zh-TW": "用於講義和說明文中的分步強調。",
+      "en": "Use for stepwise emphasis in a passage."
+    },
+    "parameters": {
+      "gap": 90,
+      "marks": [
+        "highlight",
+        "circle",
+        "box"
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "split-flap-text",
+    "id": "K073",
+    "export": "Daily10SplitFlapTextDemo",
+    "component": "SplitFlapText",
+    "path": "components/kokonutui/split-flap-text.tsx",
+    "taxonomy": [
+      "text",
+      "headlines"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "逐字滚动翻牌告示",
+      "zh-TW": "逐字滾動翻牌告示",
+      "en": "Mechanical split-flap display"
+    },
+    "meaning": {
+      "zh-CN": "字符轮向前翻到目标字形，每格分成上下半片并错时起动。",
+      "zh-TW": "字元輪向前翻到目標字形，每格分成上下半片並錯時起動。",
+      "en": "Each split tile steps forward through its printed character set and starts slightly after its neighbor."
+    },
+    "use": {
+      "zh-CN": "用于站牌和简短状态看板。",
+      "zh-TW": "用於站牌和簡短狀態看板。",
+      "en": "Use for short station-board or status messages."
+    },
+    "parameters": {
+      "length": 4,
+      "lines": [
+        "GATE",
+        "OPEN"
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "switch-button",
+    "id": "K074",
+    "export": "Daily10SwitchButtonDemo",
+    "component": "SwitchButton",
+    "path": "components/kokonutui/switch-button.tsx",
+    "taxonomy": [
+      "actions",
+      "buttons"
+    ],
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "从按钮扩散的明暗主题",
+      "zh-TW": "從按鈕擴散的明暗主題",
+      "en": "Radial theme change"
+    },
+    "meaning": {
+      "zh-CN": "主题在预览内从按钮位置向外扩散，太阳和月亮同时切换。",
+      "zh-TW": "主題在預覽內從按鈕位置向外擴散，太陽和月亮同時切換。",
+      "en": "Spread the local theme outward from the switch while changing the sun and moon icon."
+    },
+    "use": {
+      "zh-CN": "用于支持减少动态的主题开关。",
+      "zh-TW": "用於支援減少動態的主題開關。",
+      "en": "Use for theme controls with a reduced-motion path."
+    },
+    "parameters": {
+      "size": "default",
+      "reveal": true,
+      "showLabel": true
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "dot-field",
+    "id": "K075",
+    "export": "Daily10DotFieldDemo",
+    "component": "DotField",
+    "path": "components/kokonutui/dot-field.tsx",
+    "taxonomy": [
+      "graphics",
+      "atmosphere"
+    ],
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "点阵弹性冲击波",
+      "zh-TW": "點陣彈性衝擊波",
+      "en": "Elastic dot shockwave field"
+    },
+    "meaning": {
+      "zh-CN": "点按发出环形冲击，划过点阵形成尾波，相邻圆点以耦合弹簧传播位移。",
+      "zh-TW": "點按發出環形衝擊，劃過點陣形成尾波，相鄰圓點以耦合彈簧傳播位移。",
+      "en": "Press to launch a circular shock or swipe to leave a wake in a coupled dot lattice."
+    },
+    "use": {
+      "zh-CN": "用于交互式材质背景。",
+      "zh-TW": "用於互動式材質背景。",
+      "en": "Use as an interactive material backdrop."
+    },
+    "parameters": {
+      "spacing": 14,
+      "seed": 7,
+      "interactive": true
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "smooth-tab",
+    "id": "K076",
+    "export": "Daily10SmoothTabDemo",
+    "component": "SmoothTab",
+    "path": "components/kokonutui/smooth-tab.tsx",
+    "taxonomy": [
+      "navigation",
+      "switching"
+    ],
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "带相邻预览的惯性滑页签",
+      "zh-TW": "帶相鄰預覽的慣性滑頁籤",
+      "en": "Inertial tabs with adjacent panels"
+    },
+    "meaning": {
+      "zh-CN": "拖动内容区时相邻面板跟随出现，快速滑动后指示条与面板一起落位。",
+      "zh-TW": "拖動內容區時相鄰面板跟隨出現，快速滑動後指示條與面板一起落位。",
+      "en": "Drag the content to reveal its neighbor, then release to settle both the panel and tab indicator."
+    },
+    "use": {
+      "zh-CN": "用于可扫动的并列内容面板。",
+      "zh-TW": "用於可掃動的並列內容面板。",
+      "en": "Use for adjacent, swipeable content panels."
+    },
+    "parameters": {
+      "titles": [
+        "Overview",
+        "Notes",
+        "Files"
+      ],
+      "defaultTabId": "overview"
+    }
+  }
+])
+
 export const kokonutSettings = Object.fromEntries(kokonutSamples.map(sample=>[sample.slug,sample.parameters]))

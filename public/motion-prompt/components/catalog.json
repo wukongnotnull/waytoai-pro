@@ -12856,7 +12856,7 @@
     "codeUrl": "/motion-prompt/code/kokonut--shape-hero.txt",
     "previewUrl": "/motion-prompt/components/previews/kokonut--shape-hero.html",
     "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-slot@1.5.0",
-    "usage": "export function Daily07ShapeHeroDemo(){return <Daily07Shell slug=\"shape-hero\" physical><D07ShapeHero {...{\"title\":\"Local gravity\",\"description\":\"Grab and throw the capsules\",\"fill\":0.25}} className=\"daily07-bg\" as=\"h2\" actions={null}/></Daily07Shell>}",
+    "usage": "export function Daily07ShapeHeroDemo(){return <Daily07Shell slug=\"shape-hero\" physical><D07ShapeHero {...{\"title\":\"Local gravity\",\"description\":\"Grab and throw the capsules\",\"fill\":0.25}} className=\"daily07-bg\" as=\"h2\" actions={null}/></Daily07Shell>}\n\nfunction Day10Kokonut({ children, result }: { children: React.ReactNode; result?: string }) {\n  const { reduced } = usePreviewMotion()\n  return <main className=\"day10-demo\" data-reduced={reduced}>{children}{result && <output>{result}</output>}</main>\n}",
     "license": "MIT",
     "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
     "attribution": "MIT © 2025 kokonutUI",
@@ -12891,6 +12891,593 @@
       "en": [
         "Capsules fall, collide and respond to real grabbing and throwing, sleeping once settled.",
         "Demo parameters: {\"title\":\"Local gravity\",\"description\":\"Grab and throw the capsules\",\"fill\":0.25}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "bento-grid",
+    "id": "K071",
+    "export": "Daily10WidgetGridDemo",
+    "component": "WidgetGrid",
+    "path": "components/kokonutui/bento-grid.tsx",
+    "taxonomy": {
+      "path": [
+        "layout",
+        "arrangement"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "drag"
+      ]
+    },
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "可重排可伸缩组件网格",
+      "zh-TW": "可重排可伸縮元件網格",
+      "en": "Reorderable, resizable widget grid"
+    },
+    "meaning": {
+      "zh-CN": "拖动或用键盘调整组件位置与列宽，其他组件实时让位。",
+      "zh-TW": "拖動或用鍵盤調整元件位置與欄寬，其他元件即時讓位。",
+      "en": "Reorder and resize widgets with drag handles or keys while neighbors make room."
+    },
+    "use": {
+      "zh-CN": "用于仪表盘的布局编辑。",
+      "zh-TW": "用於儀表板的版面編輯。",
+      "en": "Use in an editable dashboard layout."
+    },
+    "parameters": {
+      "rowHeight": 56,
+      "items": [
+        "Notes",
+        "Stats",
+        "Team"
+      ]
+    },
+    "source": {
+      "repo": "kokonut-labs/kokonutui",
+      "upstreamRef": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "path": "components/kokonutui/bento-grid.tsx",
+      "url": "https://github.com/kokonut-labs/kokonutui/blob/4d497b7b03f02ffd07225e638c0b9ace3f892dbb/components/kokonutui/bento-grid.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 126,
+    "cycle": 8,
+    "ref": "kokonut--bento-grid",
+    "codeUrl": "/motion-prompt/code/kokonut--bento-grid.txt",
+    "previewUrl": "/motion-prompt/components/previews/kokonut--bento-grid.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-slot@1.5.0",
+    "usage": "export function Daily10WidgetGridDemo() {\n  const { reduced } = usePreviewMotion()\n  const config = {\"rowHeight\":56,\"items\":[\"Notes\",\"Stats\",\"Team\"]}\n  const items = React.useMemo(() => config.items.map(title => ({ id: title, title, defaultSpan: 2, render: (size: string) => <small>{size.toUpperCase()} view</small> })), [config])\n  const [layout, setLayout] = useState<WidgetLayoutItem[]>(() => items.map(item => ({ id: item.id, span: 2 })))\n  return <Day10Kokonut result={layout.map(item => item.id + ' ' + item.span).join(' · ')}>\n    <WidgetGrid still={reduced} className=\"day10-bento\" items={items} layout={layout} rowHeight={config.rowHeight} onLayoutChange={setLayout} />\n  </Day10Kokonut>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
+    "attribution": "MIT © 2025 kokonutUI",
+    "tags": [
+      "Kokonut UI",
+      "bento-grid",
+      "WidgetGrid",
+      "react"
+    ],
+    "category": "arrangement",
+    "summary": {
+      "zh-CN": "拖动或用键盘调整组件位置与列宽，其他组件实时让位。",
+      "zh-TW": "拖動或用鍵盤調整元件位置與欄寬，其他元件即時讓位。",
+      "en": "Reorder and resize widgets with drag handles or keys while neighbors make room."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：可重排可伸缩组件网格",
+      "zh-TW": "請在我的專案加入這個互動：可重排可伸縮元件網格",
+      "en": "Add this interaction to my project: Reorderable, resizable widget grid"
+    },
+    "spec": {
+      "zh-CN": [
+        "拖动或用键盘调整组件位置与列宽，其他组件实时让位。",
+        "演示参数：{\"rowHeight\":56,\"items\":[\"Notes\",\"Stats\",\"Team\"]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "拖動或用鍵盤調整元件位置與欄寬，其他元件即時讓位。",
+        "示範參數：{\"rowHeight\":56,\"items\":[\"Notes\",\"Stats\",\"Team\"]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Reorder and resize widgets with drag handles or keys while neighbors make room.",
+        "Demo parameters: {\"rowHeight\":56,\"items\":[\"Notes\",\"Stats\",\"Team\"]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "marker-text",
+    "id": "K072",
+    "export": "Daily10MarkerTextDemo",
+    "component": "MarkerText",
+    "path": "components/kokonutui/marker-text.tsx",
+    "taxonomy": {
+      "path": [
+        "text",
+        "reading"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "段落手绘批注顺序播放",
+      "zh-TW": "段落手繪批註順序播放",
+      "en": "Sequenced handwritten annotations"
+    },
+    "meaning": {
+      "zh-CN": "按序绘制高亮、圈注与框选，换行时笔迹跟随实际文本矩形。",
+      "zh-TW": "按序繪製高亮、圈註與框選，換行時筆跡跟隨實際文字矩形。",
+      "en": "Draw highlights, circles and boxes in sequence using measured text rectangles."
+    },
+    "use": {
+      "zh-CN": "用于讲义和说明文中的分步强调。",
+      "zh-TW": "用於講義和說明文中的分步強調。",
+      "en": "Use for stepwise emphasis in a passage."
+    },
+    "parameters": {
+      "gap": 90,
+      "marks": [
+        "highlight",
+        "circle",
+        "box"
+      ]
+    },
+    "source": {
+      "repo": "kokonut-labs/kokonutui",
+      "upstreamRef": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "path": "components/kokonutui/marker-text.tsx",
+      "url": "https://github.com/kokonut-labs/kokonutui/blob/4d497b7b03f02ffd07225e638c0b9ace3f892dbb/components/kokonutui/marker-text.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 127,
+    "cycle": 8,
+    "ref": "kokonut--marker-text",
+    "codeUrl": "/motion-prompt/code/kokonut--marker-text.txt",
+    "previewUrl": "/motion-prompt/components/previews/kokonut--marker-text.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-slot@1.5.0",
+    "usage": "export function Daily10MarkerTextDemo() {\n  const [show, setShow] = useState(false)\n  const [drawn, setDrawn] = useState(false)\n  return <Day10Kokonut result={drawn ? 'Annotations drawn' : 'Study notes'}>\n    <MarkerText className=\"day10-markers\" show={show} gap={{\"gap\":90,\"marks\":[\"highlight\",\"circle\",\"box\"]}.gap} onDrawn={() => setDrawn(true)}>\n      <Mark>Review the draft</Mark> before <Mark type=\"circle\">Friday</Mark>, then send the <Mark type=\"box\">final notes</Mark>.\n    </MarkerText>\n    <button className=\"day10-control\" onClick={() => { setDrawn(false); setShow(!show) }}>{show ? 'Hide annotations' : 'Draw annotations'}</button>\n  </Day10Kokonut>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
+    "attribution": "MIT © 2025 kokonutUI",
+    "tags": [
+      "Kokonut UI",
+      "marker-text",
+      "MarkerText",
+      "react"
+    ],
+    "category": "reading",
+    "summary": {
+      "zh-CN": "按序绘制高亮、圈注与框选，换行时笔迹跟随实际文本矩形。",
+      "zh-TW": "按序繪製高亮、圈註與框選，換行時筆跡跟隨實際文字矩形。",
+      "en": "Draw highlights, circles and boxes in sequence using measured text rectangles."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：段落手绘批注顺序播放",
+      "zh-TW": "請在我的專案加入這個互動：段落手繪批註順序播放",
+      "en": "Add this interaction to my project: Sequenced handwritten annotations"
+    },
+    "spec": {
+      "zh-CN": [
+        "按序绘制高亮、圈注与框选，换行时笔迹跟随实际文本矩形。",
+        "演示参数：{\"gap\":90,\"marks\":[\"highlight\",\"circle\",\"box\"]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "按序繪製高亮、圈註與框選，換行時筆跡跟隨實際文字矩形。",
+        "示範參數：{\"gap\":90,\"marks\":[\"highlight\",\"circle\",\"box\"]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Draw highlights, circles and boxes in sequence using measured text rectangles.",
+        "Demo parameters: {\"gap\":90,\"marks\":[\"highlight\",\"circle\",\"box\"]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "split-flap-text",
+    "id": "K073",
+    "export": "Daily10SplitFlapTextDemo",
+    "component": "SplitFlapText",
+    "path": "components/kokonutui/split-flap-text.tsx",
+    "taxonomy": {
+      "path": [
+        "text",
+        "headlines"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "逐字滚动翻牌告示",
+      "zh-TW": "逐字滾動翻牌告示",
+      "en": "Mechanical split-flap display"
+    },
+    "meaning": {
+      "zh-CN": "字符轮向前翻到目标字形，每格分成上下半片并错时起动。",
+      "zh-TW": "字元輪向前翻到目標字形，每格分成上下半片並錯時起動。",
+      "en": "Each split tile steps forward through its printed character set and starts slightly after its neighbor."
+    },
+    "use": {
+      "zh-CN": "用于站牌和简短状态看板。",
+      "zh-TW": "用於站牌和簡短狀態看板。",
+      "en": "Use for short station-board or status messages."
+    },
+    "parameters": {
+      "length": 4,
+      "lines": [
+        "GATE",
+        "OPEN"
+      ]
+    },
+    "source": {
+      "repo": "kokonut-labs/kokonutui",
+      "upstreamRef": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "path": "components/kokonutui/split-flap-text.tsx",
+      "url": "https://github.com/kokonut-labs/kokonutui/blob/4d497b7b03f02ffd07225e638c0b9ace3f892dbb/components/kokonutui/split-flap-text.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 128,
+    "cycle": 8,
+    "ref": "kokonut--split-flap-text",
+    "codeUrl": "/motion-prompt/code/kokonut--split-flap-text.txt",
+    "previewUrl": "/motion-prompt/components/previews/kokonut--split-flap-text.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-slot@1.5.0",
+    "usage": "export function Daily10SplitFlapTextDemo() {\n  const [index, setIndex] = useState(0)\n  const config = {\"length\":4,\"lines\":[\"GATE\",\"OPEN\"]}\n  return <Day10Kokonut>\n    <div className=\"day10-flaps\"><SplitFlapText text={config.lines[index]} length={config.length} /></div>\n    <button className=\"day10-control\" onClick={() => setIndex(1 - index)}>Change board message</button>\n  </Day10Kokonut>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
+    "attribution": "MIT © 2025 kokonutUI",
+    "tags": [
+      "Kokonut UI",
+      "split-flap-text",
+      "SplitFlapText",
+      "react"
+    ],
+    "category": "headlines",
+    "summary": {
+      "zh-CN": "字符轮向前翻到目标字形，每格分成上下半片并错时起动。",
+      "zh-TW": "字元輪向前翻到目標字形，每格分成上下半片並錯時起動。",
+      "en": "Each split tile steps forward through its printed character set and starts slightly after its neighbor."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：逐字滚动翻牌告示",
+      "zh-TW": "請在我的專案加入這個互動：逐字滾動翻牌告示",
+      "en": "Add this interaction to my project: Mechanical split-flap display"
+    },
+    "spec": {
+      "zh-CN": [
+        "字符轮向前翻到目标字形，每格分成上下半片并错时起动。",
+        "演示参数：{\"length\":4,\"lines\":[\"GATE\",\"OPEN\"]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "字元輪向前翻到目標字形，每格分成上下半片並錯時起動。",
+        "示範參數：{\"length\":4,\"lines\":[\"GATE\",\"OPEN\"]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Each split tile steps forward through its printed character set and starts slightly after its neighbor.",
+        "Demo parameters: {\"length\":4,\"lines\":[\"GATE\",\"OPEN\"]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "switch-button",
+    "id": "K074",
+    "export": "Daily10SwitchButtonDemo",
+    "component": "SwitchButton",
+    "path": "components/kokonutui/switch-button.tsx",
+    "taxonomy": {
+      "path": [
+        "actions",
+        "buttons"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "从按钮扩散的明暗主题",
+      "zh-TW": "從按鈕擴散的明暗主題",
+      "en": "Radial theme change"
+    },
+    "meaning": {
+      "zh-CN": "主题在预览内从按钮位置向外扩散，太阳和月亮同时切换。",
+      "zh-TW": "主題在預覽內從按鈕位置向外擴散，太陽和月亮同時切換。",
+      "en": "Spread the local theme outward from the switch while changing the sun and moon icon."
+    },
+    "use": {
+      "zh-CN": "用于支持减少动态的主题开关。",
+      "zh-TW": "用於支援減少動態的主題開關。",
+      "en": "Use for theme controls with a reduced-motion path."
+    },
+    "parameters": {
+      "size": "default",
+      "reveal": true,
+      "showLabel": true
+    },
+    "source": {
+      "repo": "kokonut-labs/kokonutui",
+      "upstreamRef": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "path": "components/kokonutui/switch-button.tsx",
+      "url": "https://github.com/kokonut-labs/kokonutui/blob/4d497b7b03f02ffd07225e638c0b9ace3f892dbb/components/kokonutui/switch-button.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 129,
+    "cycle": 8,
+    "ref": "kokonut--switch-button",
+    "codeUrl": "/motion-prompt/code/kokonut--switch-button.txt",
+    "previewUrl": "/motion-prompt/components/previews/kokonut--switch-button.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-slot@1.5.0",
+    "usage": "export function Daily10SwitchButtonDemo() {\n  const [theme, setTheme] = useState('light')\n  return <Day10Kokonut result={'Local theme: ' + theme}>\n    <div className=\"day10-theme\"><span>Local reading surface</span><SwitchButton size=\"default\" reveal showLabel onThemeChange={setTheme} /></div>\n  </Day10Kokonut>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
+    "attribution": "MIT © 2025 kokonutUI",
+    "tags": [
+      "Kokonut UI",
+      "switch-button",
+      "SwitchButton",
+      "react"
+    ],
+    "category": "buttons",
+    "summary": {
+      "zh-CN": "主题在预览内从按钮位置向外扩散，太阳和月亮同时切换。",
+      "zh-TW": "主題在預覽內從按鈕位置向外擴散，太陽和月亮同時切換。",
+      "en": "Spread the local theme outward from the switch while changing the sun and moon icon."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：从按钮扩散的明暗主题",
+      "zh-TW": "請在我的專案加入這個互動：從按鈕擴散的明暗主題",
+      "en": "Add this interaction to my project: Radial theme change"
+    },
+    "spec": {
+      "zh-CN": [
+        "主题在预览内从按钮位置向外扩散，太阳和月亮同时切换。",
+        "演示参数：{\"size\":\"default\",\"reveal\":true,\"showLabel\":true}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "主題在預覽內從按鈕位置向外擴散，太陽和月亮同時切換。",
+        "示範參數：{\"size\":\"default\",\"reveal\":true,\"showLabel\":true}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Spread the local theme outward from the switch while changing the sun and moon icon.",
+        "Demo parameters: {\"size\":\"default\",\"reveal\":true,\"showLabel\":true}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "dot-field",
+    "id": "K075",
+    "export": "Daily10DotFieldDemo",
+    "component": "DotField",
+    "path": "components/kokonutui/dot-field.tsx",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "atmosphere"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "drag"
+      ]
+    },
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "点阵弹性冲击波",
+      "zh-TW": "點陣彈性衝擊波",
+      "en": "Elastic dot shockwave field"
+    },
+    "meaning": {
+      "zh-CN": "点按发出环形冲击，划过点阵形成尾波，相邻圆点以耦合弹簧传播位移。",
+      "zh-TW": "點按發出環形衝擊，劃過點陣形成尾波，相鄰圓點以耦合彈簧傳播位移。",
+      "en": "Press to launch a circular shock or swipe to leave a wake in a coupled dot lattice."
+    },
+    "use": {
+      "zh-CN": "用于交互式材质背景。",
+      "zh-TW": "用於互動式材質背景。",
+      "en": "Use as an interactive material backdrop."
+    },
+    "parameters": {
+      "spacing": 14,
+      "seed": 7,
+      "interactive": true
+    },
+    "source": {
+      "repo": "kokonut-labs/kokonutui",
+      "upstreamRef": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "path": "components/kokonutui/dot-field.tsx",
+      "url": "https://github.com/kokonut-labs/kokonutui/blob/4d497b7b03f02ffd07225e638c0b9ace3f892dbb/components/kokonutui/dot-field.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 130,
+    "cycle": 8,
+    "ref": "kokonut--dot-field",
+    "codeUrl": "/motion-prompt/code/kokonut--dot-field.txt",
+    "previewUrl": "/motion-prompt/components/previews/kokonut--dot-field.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-slot@1.5.0",
+    "usage": "export function Daily10DotFieldDemo() {\n  const { reduced } = usePreviewMotion()\n  return <Day10Kokonut>\n    <DotField key={String(reduced)} className=\"day10-dot-field\" {...{\"spacing\":14,\"seed\":7,\"interactive\":true}}><span>Touch the dot field</span></DotField>\n  </Day10Kokonut>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
+    "attribution": "MIT © 2025 kokonutUI",
+    "tags": [
+      "Kokonut UI",
+      "dot-field",
+      "DotField",
+      "react"
+    ],
+    "category": "atmosphere",
+    "summary": {
+      "zh-CN": "点按发出环形冲击，划过点阵形成尾波，相邻圆点以耦合弹簧传播位移。",
+      "zh-TW": "點按發出環形衝擊，劃過點陣形成尾波，相鄰圓點以耦合彈簧傳播位移。",
+      "en": "Press to launch a circular shock or swipe to leave a wake in a coupled dot lattice."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：点阵弹性冲击波",
+      "zh-TW": "請在我的專案加入這個互動：點陣彈性衝擊波",
+      "en": "Add this interaction to my project: Elastic dot shockwave field"
+    },
+    "spec": {
+      "zh-CN": [
+        "点按发出环形冲击，划过点阵形成尾波，相邻圆点以耦合弹簧传播位移。",
+        "演示参数：{\"spacing\":14,\"seed\":7,\"interactive\":true}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "點按發出環形衝擊，劃過點陣形成尾波，相鄰圓點以耦合彈簧傳播位移。",
+        "示範參數：{\"spacing\":14,\"seed\":7,\"interactive\":true}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Press to launch a circular shock or swipe to leave a wake in a coupled dot lattice.",
+        "Demo parameters: {\"spacing\":14,\"seed\":7,\"interactive\":true}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "kokonut",
+    "slug": "smooth-tab",
+    "id": "K076",
+    "export": "Daily10SmoothTabDemo",
+    "component": "SmoothTab",
+    "path": "components/kokonutui/smooth-tab.tsx",
+    "taxonomy": {
+      "path": [
+        "navigation",
+        "switching"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "drag"
+      ]
+    },
+    "triggers": [
+      "click",
+      "drag"
+    ],
+    "name": {
+      "zh-CN": "带相邻预览的惯性滑页签",
+      "zh-TW": "帶相鄰預覽的慣性滑頁籤",
+      "en": "Inertial tabs with adjacent panels"
+    },
+    "meaning": {
+      "zh-CN": "拖动内容区时相邻面板跟随出现，快速滑动后指示条与面板一起落位。",
+      "zh-TW": "拖動內容區時相鄰面板跟隨出現，快速滑動後指示條與面板一起落位。",
+      "en": "Drag the content to reveal its neighbor, then release to settle both the panel and tab indicator."
+    },
+    "use": {
+      "zh-CN": "用于可扫动的并列内容面板。",
+      "zh-TW": "用於可掃動的並列內容面板。",
+      "en": "Use for adjacent, swipeable content panels."
+    },
+    "parameters": {
+      "titles": [
+        "Overview",
+        "Notes",
+        "Files"
+      ],
+      "defaultTabId": "overview"
+    },
+    "source": {
+      "repo": "kokonut-labs/kokonutui",
+      "upstreamRef": "4d497b7b03f02ffd07225e638c0b9ace3f892dbb",
+      "path": "components/kokonutui/smooth-tab.tsx",
+      "url": "https://github.com/kokonut-labs/kokonutui/blob/4d497b7b03f02ffd07225e638c0b9ace3f892dbb/components/kokonutui/smooth-tab.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 131,
+    "cycle": 8,
+    "ref": "kokonut--smooth-tab",
+    "codeUrl": "/motion-prompt/code/kokonut--smooth-tab.txt",
+    "previewUrl": "/motion-prompt/components/previews/kokonut--smooth-tab.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0 class-variance-authority@0.7.1 @radix-ui/react-slot@1.5.0",
+    "usage": "export function Daily10SmoothTabDemo() {\n  const config = {\"titles\":[\"Overview\",\"Notes\",\"Files\"],\"defaultTabId\":\"overview\"}\n  const [value, setValue] = useState(config.defaultTabId)\n  return <Day10Kokonut>\n    <style>{'.day10-tabs [role=tabpanel] { min-height: 88px; padding: 12px; }'}</style>\n    <SmoothTab className=\"day10-tabs\" label=\"Local panels\" value={value} onChange={setValue} items={config.titles.map(title => ({ id: title.toLowerCase(), title, content: <p>{title} panel</p> }))} />\n  </Day10Kokonut>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/kokonut.txt",
+    "attribution": "MIT © 2025 kokonutUI",
+    "tags": [
+      "Kokonut UI",
+      "smooth-tab",
+      "SmoothTab",
+      "react"
+    ],
+    "category": "switching",
+    "summary": {
+      "zh-CN": "拖动内容区时相邻面板跟随出现，快速滑动后指示条与面板一起落位。",
+      "zh-TW": "拖動內容區時相鄰面板跟隨出現，快速滑動後指示條與面板一起落位。",
+      "en": "Drag the content to reveal its neighbor, then release to settle both the panel and tab indicator."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：带相邻预览的惯性滑页签",
+      "zh-TW": "請在我的專案加入這個互動：帶相鄰預覽的慣性滑頁籤",
+      "en": "Add this interaction to my project: Inertial tabs with adjacent panels"
+    },
+    "spec": {
+      "zh-CN": [
+        "拖动内容区时相邻面板跟随出现，快速滑动后指示条与面板一起落位。",
+        "演示参数：{\"titles\":[\"Overview\",\"Notes\",\"Files\"],\"defaultTabId\":\"overview\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "拖動內容區時相鄰面板跟隨出現，快速滑動後指示條與面板一起落位。",
+        "示範參數：{\"titles\":[\"Overview\",\"Notes\",\"Files\"],\"defaultTabId\":\"overview\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Drag the content to reveal its neighbor, then release to settle both the panel and tab indicator.",
+        "Demo parameters: {\"titles\":[\"Overview\",\"Notes\",\"Files\"],\"defaultTabId\":\"overview\"}",
         "Respect reduced motion; pause offscreen and preserve keyboard interaction."
       ]
     }
@@ -12966,7 +13553,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 126,
+    "no": 132,
     "cycle": 8,
     "ref": "affectui--decision-inbox",
     "codeUrl": "/motion-prompt/code/affectui--decision-inbox.txt",
@@ -13078,7 +13665,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 127,
+    "no": 133,
     "cycle": 8,
     "ref": "affectui--email-draft",
     "codeUrl": "/motion-prompt/code/affectui--email-draft.txt",
@@ -13185,7 +13772,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 128,
+    "no": 134,
     "cycle": 8,
     "ref": "affectui--smart-recommendation",
     "codeUrl": "/motion-prompt/code/affectui--smart-recommendation.txt",
@@ -13280,7 +13867,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 129,
+    "no": 135,
     "cycle": 8,
     "ref": "affectui--comment-thread",
     "codeUrl": "/motion-prompt/code/affectui--comment-thread.txt",
@@ -13382,7 +13969,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 130,
+    "no": 136,
     "cycle": 8,
     "ref": "affectui--tool-call-card",
     "codeUrl": "/motion-prompt/code/affectui--tool-call-card.txt",
@@ -13485,7 +14072,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 131,
+    "no": 137,
     "cycle": 8,
     "ref": "affectui--message-actions",
     "codeUrl": "/motion-prompt/code/affectui--message-actions.txt",
@@ -13614,7 +14201,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 132,
+    "no": 138,
     "cycle": 8,
     "ref": "affectui--filter-menu",
     "codeUrl": "/motion-prompt/code/affectui--filter-menu.txt",
@@ -13729,7 +14316,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 133,
+    "no": 139,
     "cycle": 8,
     "ref": "affectui--notification-stack",
     "codeUrl": "/motion-prompt/code/affectui--notification-stack.txt",
@@ -13846,7 +14433,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 134,
+    "no": 140,
     "cycle": 8,
     "ref": "affectui--tips-panel",
     "codeUrl": "/motion-prompt/code/affectui--tips-panel.txt",
@@ -13967,7 +14554,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 135,
+    "no": 141,
     "cycle": 8,
     "ref": "affectui--layer-stack",
     "codeUrl": "/motion-prompt/code/affectui--layer-stack.txt",
@@ -14078,7 +14665,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 136,
+    "no": 142,
     "cycle": 8,
     "ref": "smoothui--pinned-list",
     "codeUrl": "/motion-prompt/code/smoothui--pinned-list.txt",
@@ -14183,7 +14770,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 137,
+    "no": 143,
     "cycle": 8,
     "ref": "smoothui--duration-picker",
     "codeUrl": "/motion-prompt/code/smoothui--duration-picker.txt",
@@ -14301,7 +14888,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 138,
+    "no": 144,
     "cycle": 8,
     "ref": "smoothui--emoji-reaction",
     "codeUrl": "/motion-prompt/code/smoothui--emoji-reaction.txt",
@@ -14398,7 +14985,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 139,
+    "no": 145,
     "cycle": 8,
     "ref": "smoothui--vector-editor-toolbar",
     "codeUrl": "/motion-prompt/code/smoothui--vector-editor-toolbar.txt",
@@ -14526,7 +15113,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 140,
+    "no": 146,
     "cycle": 8,
     "ref": "smoothui--wallet-card",
     "codeUrl": "/motion-prompt/code/smoothui--wallet-card.txt",
@@ -14656,7 +15243,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 141,
+    "no": 147,
     "cycle": 8,
     "ref": "smoothui--dither-chart",
     "codeUrl": "/motion-prompt/code/smoothui--dither-chart.txt",
@@ -14775,7 +15362,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 142,
+    "no": 148,
     "cycle": 8,
     "ref": "smoothui--contribution-graph",
     "codeUrl": "/motion-prompt/code/smoothui--contribution-graph.txt",
@@ -14873,7 +15460,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 143,
+    "no": 149,
     "cycle": 8,
     "ref": "smoothui--book",
     "codeUrl": "/motion-prompt/code/smoothui--book.txt",
@@ -14972,7 +15559,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 144,
+    "no": 150,
     "cycle": 8,
     "ref": "smoothui--music-toggle",
     "codeUrl": "/motion-prompt/code/smoothui--music-toggle.txt",
@@ -15075,7 +15662,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 145,
+    "no": 151,
     "cycle": 8,
     "ref": "smoothui--swap-panel",
     "codeUrl": "/motion-prompt/code/smoothui--swap-panel.txt",
@@ -15173,7 +15760,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 146,
+    "no": 152,
     "cycle": 8,
     "ref": "smoothui--emboss-surface",
     "codeUrl": "/motion-prompt/code/smoothui--emboss-surface.txt",
@@ -15270,7 +15857,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 147,
+    "no": 153,
     "cycle": 8,
     "ref": "smoothui--folder-reveal",
     "codeUrl": "/motion-prompt/code/smoothui--folder-reveal.txt",
@@ -15366,7 +15953,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 148,
+    "no": 154,
     "cycle": 8,
     "ref": "smoothui--time-machine-stack",
     "codeUrl": "/motion-prompt/code/smoothui--time-machine-stack.txt",
@@ -15462,7 +16049,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 149,
+    "no": 155,
     "cycle": 8,
     "ref": "smoothui--ai-context-meter",
     "codeUrl": "/motion-prompt/code/smoothui--ai-context-meter.txt",
@@ -15565,7 +16152,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 150,
+    "no": 156,
     "cycle": 8,
     "ref": "smoothui--ai-approval",
     "codeUrl": "/motion-prompt/code/smoothui--ai-approval.txt",
@@ -15658,7 +16245,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 151,
+    "no": 157,
     "cycle": 8,
     "ref": "smoothui--ai-task-list",
     "codeUrl": "/motion-prompt/code/smoothui--ai-task-list.txt",
@@ -15755,7 +16342,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 152,
+    "no": 158,
     "cycle": 8,
     "ref": "smoothui--switchboard-card",
     "codeUrl": "/motion-prompt/code/smoothui--switchboard-card.txt",
@@ -15864,7 +16451,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 153,
+    "no": 159,
     "cycle": 8,
     "ref": "smoothui--country-picker",
     "codeUrl": "/motion-prompt/code/smoothui--country-picker.txt",
@@ -15965,7 +16552,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 154,
+    "no": 160,
     "cycle": 8,
     "ref": "smoothui--pixel-brush-canvas",
     "codeUrl": "/motion-prompt/code/smoothui--pixel-brush-canvas.txt",
@@ -16060,7 +16647,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 155,
+    "no": 161,
     "cycle": 8,
     "ref": "smoothui--morph-icon",
     "codeUrl": "/motion-prompt/code/smoothui--morph-icon.txt",
@@ -16155,7 +16742,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 156,
+    "no": 162,
     "cycle": 8,
     "ref": "smoothui--unlock-face-id",
     "codeUrl": "/motion-prompt/code/smoothui--unlock-face-id.txt",
@@ -16255,7 +16842,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 157,
+    "no": 163,
     "cycle": 8,
     "ref": "smoothui--image-metadata-preview",
     "codeUrl": "/motion-prompt/code/smoothui--image-metadata-preview.txt",
@@ -16348,7 +16935,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 158,
+    "no": 164,
     "cycle": 8,
     "ref": "smoothui--phototab",
     "codeUrl": "/motion-prompt/code/smoothui--phototab.txt",
@@ -16443,7 +17030,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 159,
+    "no": 165,
     "cycle": 8,
     "ref": "smoothui--ascii-render",
     "codeUrl": "/motion-prompt/code/smoothui--ascii-render.txt",
@@ -16544,7 +17131,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 160,
+    "no": 166,
     "cycle": 8,
     "ref": "smoothui--ransom-note",
     "codeUrl": "/motion-prompt/code/smoothui--ransom-note.txt",
@@ -16638,7 +17225,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 161,
+    "no": 167,
     "cycle": 8,
     "ref": "smoothui--ai-reasoning",
     "codeUrl": "/motion-prompt/code/smoothui--ai-reasoning.txt",
@@ -16732,7 +17319,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 162,
+    "no": 168,
     "cycle": 8,
     "ref": "smoothui--ai-artifact",
     "codeUrl": "/motion-prompt/code/smoothui--ai-artifact.txt",
@@ -16825,7 +17412,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 163,
+    "no": 169,
     "cycle": 8,
     "ref": "smoothui--social-selector",
     "codeUrl": "/motion-prompt/code/smoothui--social-selector.txt",
@@ -16925,7 +17512,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 164,
+    "no": 170,
     "cycle": 8,
     "ref": "smoothui--pixel-flow-field",
     "codeUrl": "/motion-prompt/code/smoothui--pixel-flow-field.txt",
@@ -17021,7 +17608,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 165,
+    "no": 171,
     "cycle": 8,
     "ref": "smoothui--ai-citation",
     "codeUrl": "/motion-prompt/code/smoothui--ai-citation.txt",
@@ -17115,7 +17702,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 166,
+    "no": 172,
     "cycle": 8,
     "ref": "smoothui--ai-sources",
     "codeUrl": "/motion-prompt/code/smoothui--ai-sources.txt",
@@ -17206,7 +17793,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 167,
+    "no": 173,
     "cycle": 8,
     "ref": "smoothui--ai-conversation",
     "codeUrl": "/motion-prompt/code/smoothui--ai-conversation.txt",
@@ -17299,7 +17886,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 168,
+    "no": 174,
     "cycle": 8,
     "ref": "smoothui--ai-response",
     "codeUrl": "/motion-prompt/code/smoothui--ai-response.txt",
@@ -17406,7 +17993,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 169,
+    "no": 175,
     "cycle": 8,
     "ref": "smoothui--ai-suggestions",
     "codeUrl": "/motion-prompt/code/smoothui--ai-suggestions.txt",
@@ -17523,7 +18110,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 170,
+    "no": 176,
     "cycle": 8,
     "ref": "smoothui--file-tree",
     "codeUrl": "/motion-prompt/code/smoothui--file-tree.txt",
@@ -17622,7 +18209,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 171,
+    "no": 177,
     "cycle": 8,
     "ref": "smoothui--exposure-slider",
     "codeUrl": "/motion-prompt/code/smoothui--exposure-slider.txt",
@@ -17721,7 +18308,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 172,
+    "no": 178,
     "cycle": 8,
     "ref": "smoothui--card-swipe-deck",
     "codeUrl": "/motion-prompt/code/smoothui--card-swipe-deck.txt",
@@ -17814,7 +18401,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 173,
+    "no": 179,
     "cycle": 8,
     "ref": "smoothui--app-download-stack",
     "codeUrl": "/motion-prompt/code/smoothui--app-download-stack.txt",
@@ -17907,7 +18494,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 174,
+    "no": 180,
     "cycle": 8,
     "ref": "smoothui--interactive-image-selector",
     "codeUrl": "/motion-prompt/code/smoothui--interactive-image-selector.txt",
@@ -18009,7 +18596,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 175,
+    "no": 181,
     "cycle": 8,
     "ref": "smoothui--code-block",
     "codeUrl": "/motion-prompt/code/smoothui--code-block.txt",
@@ -18108,7 +18695,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 176,
+    "no": 182,
     "cycle": 8,
     "ref": "smoothui--holographic-foil",
     "codeUrl": "/motion-prompt/code/smoothui--holographic-foil.txt",
@@ -18211,7 +18798,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 177,
+    "no": 183,
     "cycle": 8,
     "ref": "smoothui--dither-image",
     "codeUrl": "/motion-prompt/code/smoothui--dither-image.txt",
@@ -18308,7 +18895,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 178,
+    "no": 184,
     "cycle": 8,
     "ref": "smoothui--magnetic-field",
     "codeUrl": "/motion-prompt/code/smoothui--magnetic-field.txt",
@@ -18407,7 +18994,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 179,
+    "no": 185,
     "cycle": 8,
     "ref": "smoothui--cursor-image-trail",
     "codeUrl": "/motion-prompt/code/smoothui--cursor-image-trail.txt",
@@ -18507,7 +19094,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 180,
+    "no": 186,
     "cycle": 8,
     "ref": "smoothui--drawing-cursor",
     "codeUrl": "/motion-prompt/code/smoothui--drawing-cursor.txt",
@@ -18603,7 +19190,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 181,
+    "no": 187,
     "cycle": 8,
     "ref": "smoothui--orbital-image-wheel",
     "codeUrl": "/motion-prompt/code/smoothui--orbital-image-wheel.txt",
@@ -18694,7 +19281,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 182,
+    "no": 188,
     "cycle": 8,
     "ref": "smoothui--photo-stack",
     "codeUrl": "/motion-prompt/code/smoothui--photo-stack.txt",
@@ -18788,7 +19375,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 183,
+    "no": 189,
     "cycle": 8,
     "ref": "smoothui--svg-clip-mask",
     "codeUrl": "/motion-prompt/code/smoothui--svg-clip-mask.txt",
@@ -18883,7 +19470,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 184,
+    "no": 190,
     "cycle": 8,
     "ref": "smoothui--ai-prompt-input",
     "codeUrl": "/motion-prompt/code/smoothui--ai-prompt-input.txt",
@@ -18979,7 +19566,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 185,
+    "no": 191,
     "cycle": 8,
     "ref": "smoothui--dynamic-island",
     "codeUrl": "/motion-prompt/code/smoothui--dynamic-island.txt",
@@ -19076,7 +19663,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 186,
+    "no": 192,
     "cycle": 8,
     "ref": "smoothui--power-off-slide",
     "codeUrl": "/motion-prompt/code/smoothui--power-off-slide.txt",
@@ -19171,7 +19758,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 187,
+    "no": 193,
     "cycle": 8,
     "ref": "smoothui--clip-corners-button",
     "codeUrl": "/motion-prompt/code/smoothui--clip-corners-button.txt",
@@ -19268,7 +19855,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 188,
+    "no": 194,
     "cycle": 8,
     "ref": "smoothui--perspective-text-3d",
     "codeUrl": "/motion-prompt/code/smoothui--perspective-text-3d.txt",
@@ -19365,7 +19952,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 189,
+    "no": 195,
     "cycle": 8,
     "ref": "smoothui--agent-avatar",
     "codeUrl": "/motion-prompt/code/smoothui--agent-avatar.txt",
@@ -19463,7 +20050,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 190,
+    "no": 196,
     "cycle": 8,
     "ref": "smoothui--coverflow-carousel",
     "codeUrl": "/motion-prompt/code/smoothui--coverflow-carousel.txt",
@@ -19554,7 +20141,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 191,
+    "no": 197,
     "cycle": 8,
     "ref": "smoothui--morph-surface",
     "codeUrl": "/motion-prompt/code/smoothui--morph-surface.txt",
@@ -19651,7 +20238,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 192,
+    "no": 198,
     "cycle": 8,
     "ref": "smoothui--hover-image-list",
     "codeUrl": "/motion-prompt/code/smoothui--hover-image-list.txt",
@@ -19746,7 +20333,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 193,
+    "no": 199,
     "cycle": 8,
     "ref": "smoothui--image-generation-panel",
     "codeUrl": "/motion-prompt/code/smoothui--image-generation-panel.txt",
@@ -19842,7 +20429,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 194,
+    "no": 200,
     "cycle": 8,
     "ref": "smoothui--parallax-layers",
     "codeUrl": "/motion-prompt/code/smoothui--parallax-layers.txt",
@@ -19937,7 +20524,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 195,
+    "no": 201,
     "cycle": 8,
     "ref": "smoothui--inline-testimonials",
     "codeUrl": "/motion-prompt/code/smoothui--inline-testimonials.txt",
@@ -20033,7 +20620,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 196,
+    "no": 202,
     "cycle": 8,
     "ref": "smoothui--mac-terminal",
     "codeUrl": "/motion-prompt/code/smoothui--mac-terminal.txt",
@@ -20129,7 +20716,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 197,
+    "no": 203,
     "cycle": 8,
     "ref": "smoothui--expandable-navbar",
     "codeUrl": "/motion-prompt/code/smoothui--expandable-navbar.txt",
@@ -20225,7 +20812,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 198,
+    "no": 204,
     "cycle": 8,
     "ref": "smoothui--gravity-letters",
     "codeUrl": "/motion-prompt/code/smoothui--gravity-letters.txt",
@@ -20322,7 +20909,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 199,
+    "no": 205,
     "cycle": 8,
     "ref": "smoothui--gravity-stars",
     "codeUrl": "/motion-prompt/code/smoothui--gravity-stars.txt",
@@ -20424,7 +21011,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 200,
+    "no": 206,
     "cycle": 8,
     "ref": "smoothui--svg-draw-on-scroll",
     "codeUrl": "/motion-prompt/code/smoothui--svg-draw-on-scroll.txt",
@@ -20519,7 +21106,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 201,
+    "no": 207,
     "cycle": 8,
     "ref": "smoothui--scroll-image-reveal",
     "codeUrl": "/motion-prompt/code/smoothui--scroll-image-reveal.txt",
@@ -20614,7 +21201,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 202,
+    "no": 208,
     "cycle": 8,
     "ref": "smoothui--dot-morph-button",
     "codeUrl": "/motion-prompt/code/smoothui--dot-morph-button.txt",
@@ -20711,7 +21298,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 203,
+    "no": 209,
     "cycle": 8,
     "ref": "smoothui--ai-orb-face",
     "codeUrl": "/motion-prompt/code/smoothui--ai-orb-face.txt",
@@ -20816,7 +21403,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 204,
+    "no": 210,
     "cycle": 8,
     "ref": "smoothui--kinetic-type-scroll",
     "codeUrl": "/motion-prompt/code/smoothui--kinetic-type-scroll.txt",
@@ -20913,7 +21500,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 205,
+    "no": 211,
     "cycle": 8,
     "ref": "smoothui--aurora-curtain",
     "codeUrl": "/motion-prompt/code/smoothui--aurora-curtain.txt",
@@ -21010,7 +21597,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 206,
+    "no": 212,
     "cycle": 8,
     "ref": "smoothui--liquid-metal",
     "codeUrl": "/motion-prompt/code/smoothui--liquid-metal.txt",
@@ -21107,7 +21694,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 207,
+    "no": 213,
     "cycle": 8,
     "ref": "smoothui--animated-tags",
     "codeUrl": "/motion-prompt/code/smoothui--animated-tags.txt",
@@ -21202,7 +21789,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 208,
+    "no": 214,
     "cycle": 8,
     "ref": "smoothui--animated-avatar-group",
     "codeUrl": "/motion-prompt/code/smoothui--animated-avatar-group.txt",
@@ -21297,7 +21884,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 209,
+    "no": 215,
     "cycle": 8,
     "ref": "smoothui--sidebar",
     "codeUrl": "/motion-prompt/code/smoothui--sidebar.txt",
@@ -21391,7 +21978,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 210,
+    "no": 216,
     "cycle": 8,
     "ref": "smoothui--squircle",
     "codeUrl": "/motion-prompt/code/smoothui--squircle.txt",
@@ -21489,7 +22076,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 211,
+    "no": 217,
     "cycle": 8,
     "ref": "smoothui--arcade-pixel",
     "codeUrl": "/motion-prompt/code/smoothui--arcade-pixel.txt",
@@ -21583,7 +22170,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 212,
+    "no": 218,
     "cycle": 8,
     "ref": "smoothui--shader-reveal-transition",
     "codeUrl": "/motion-prompt/code/smoothui--shader-reveal-transition.txt",
@@ -21678,7 +22265,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 213,
+    "no": 219,
     "cycle": 8,
     "ref": "smoothui--prism-sweep-transition",
     "codeUrl": "/motion-prompt/code/smoothui--prism-sweep-transition.txt",
@@ -21772,7 +22359,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 214,
+    "no": 220,
     "cycle": 8,
     "ref": "smoothui--sdf-blob-transition",
     "codeUrl": "/motion-prompt/code/smoothui--sdf-blob-transition.txt",
@@ -21865,7 +22452,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 215,
+    "no": 221,
     "cycle": 8,
     "ref": "smoothui--aperture-blur-transition",
     "codeUrl": "/motion-prompt/code/smoothui--aperture-blur-transition.txt",
@@ -21958,7 +22545,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 216,
+    "no": 222,
     "cycle": 8,
     "ref": "smoothui--chroma-blur-transition",
     "codeUrl": "/motion-prompt/code/smoothui--chroma-blur-transition.txt",
@@ -22055,7 +22642,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 217,
+    "no": 223,
     "cycle": 8,
     "ref": "smoothui--animated-file-upload",
     "codeUrl": "/motion-prompt/code/smoothui--animated-file-upload.txt",
@@ -22153,7 +22740,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 218,
+    "no": 224,
     "cycle": 8,
     "ref": "smoothui--product-card",
     "codeUrl": "/motion-prompt/code/smoothui--product-card.txt",
@@ -22249,7 +22836,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 219,
+    "no": 225,
     "cycle": 8,
     "ref": "smoothui--social-hover-card",
     "codeUrl": "/motion-prompt/code/smoothui--social-hover-card.txt",
@@ -22343,7 +22930,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 220,
+    "no": 226,
     "cycle": 8,
     "ref": "smoothui--favicon-search",
     "codeUrl": "/motion-prompt/code/smoothui--favicon-search.txt",
@@ -22437,7 +23024,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 221,
+    "no": 227,
     "cycle": 8,
     "ref": "smoothui--auth-form",
     "codeUrl": "/motion-prompt/code/smoothui--auth-form.txt",
@@ -22533,7 +23120,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 222,
+    "no": 228,
     "cycle": 8,
     "ref": "smoothui--rolling-text",
     "codeUrl": "/motion-prompt/code/smoothui--rolling-text.txt",
@@ -22630,7 +23217,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 223,
+    "no": 229,
     "cycle": 8,
     "ref": "smoothui--grid-loader",
     "codeUrl": "/motion-prompt/code/smoothui--grid-loader.txt",
@@ -22725,7 +23312,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 224,
+    "no": 230,
     "cycle": 8,
     "ref": "animata--water-tracker",
     "codeUrl": "/motion-prompt/code/animata--water-tracker.txt",
@@ -22834,7 +23421,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 225,
+    "no": 231,
     "cycle": 8,
     "ref": "animata--survey-card",
     "codeUrl": "/motion-prompt/code/animata--survey-card.txt",
@@ -22937,7 +23524,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 226,
+    "no": 232,
     "cycle": 8,
     "ref": "animata--reminder-scheduler",
     "codeUrl": "/motion-prompt/code/animata--reminder-scheduler.txt",
@@ -23052,7 +23639,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 227,
+    "no": 233,
     "cycle": 8,
     "ref": "animata--calendar-widget",
     "codeUrl": "/motion-prompt/code/animata--calendar-widget.txt",
@@ -23156,7 +23743,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 228,
+    "no": 234,
     "cycle": 8,
     "ref": "animata--score-card",
     "codeUrl": "/motion-prompt/code/animata--score-card.txt",
@@ -23275,7 +23862,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 229,
+    "no": 235,
     "cycle": 8,
     "ref": "animata--team-clock",
     "codeUrl": "/motion-prompt/code/animata--team-clock.txt",
@@ -23376,7 +23963,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 230,
+    "no": 236,
     "cycle": 8,
     "ref": "animata--gooey-tabs",
     "codeUrl": "/motion-prompt/code/animata--gooey-tabs.txt",
@@ -23477,7 +24064,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 231,
+    "no": 237,
     "cycle": 8,
     "ref": "animata--sibling-focus-nav",
     "codeUrl": "/motion-prompt/code/animata--sibling-focus-nav.txt",
@@ -23594,7 +24181,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 232,
+    "no": 238,
     "cycle": 8,
     "ref": "animata--ring-chart",
     "codeUrl": "/motion-prompt/code/animata--ring-chart.txt",
@@ -23704,7 +24291,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 233,
+    "no": 239,
     "cycle": 8,
     "ref": "animata--boids-ecosystem",
     "codeUrl": "/motion-prompt/code/animata--boids-ecosystem.txt",
@@ -23800,13 +24387,13 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 234,
+    "no": 240,
     "cycle": 8,
     "ref": "animata--vpn-widget",
     "codeUrl": "/motion-prompt/code/animata--vpn-widget.txt",
     "previewUrl": "/motion-prompt/components/previews/animata--vpn-widget.html",
     "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
-    "usage": "export function VpnDailyDemo(){const [connected,setConnected]=useState(false);const {reduced}=usePreviewMotion();return <main className=\"animata-shell\" data-daily-new=\"true\" data-reduced={reduced}><div className=\"daily-stage animata-stage\"><VpnConnection {...{\"serverName\":\"Local demo\",\"latency\":\"53 ms\",\"downloadMbps\":\"57.4\",\"defaultConnected\":false}} className=\"local-vpn\" connected={connected} onConnectedChange={setConnected}/></div><Result>Local simulated connection: {connected?'connected':'disconnected'}</Result></main>}",
+    "usage": "export function VpnDailyDemo(){const [connected,setConnected]=useState(false);const {reduced}=usePreviewMotion();return <main className=\"animata-shell\" data-daily-new=\"true\" data-reduced={reduced}><div className=\"daily-stage animata-stage\"><VpnConnection {...{\"serverName\":\"Local demo\",\"latency\":\"53 ms\",\"downloadMbps\":\"57.4\",\"defaultConnected\":false}} className=\"local-vpn\" connected={connected} onConnectedChange={setConnected}/></div><Result>Local simulated connection: {connected?'connected':'disconnected'}</Result></main>}\n\nfunction Day10Animata({ children, result }: { children: React.ReactNode; result?: string }) {\n  const { reduced } = usePreviewMotion()\n  return <main className=\"day10-demo\" data-reduced={reduced}>{children}{result && <output>{result}</output>}</main>\n}\nfunction day10Artwork(index: number) {\n  const palettes = [['#1b2440', '#7168a3', '#ffc78a'], ['#123d51', '#4291a4', '#ffe1a3'], ['#173a38', '#5a8f77', '#eac78f']]\n  const [sky, ground, sun] = palettes[index % palettes.length]\n  const svg = '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 180\"><rect width=\"360\" height=\"180\" fill=\"'+sky+'\"/><circle cx=\"240\" cy=\"58\" r=\"28\" fill=\"'+sun+'\"/><path d=\"M0 154 93 72 197 135 260 101 360 151V180H0Z\" fill=\"'+ground+'\"/></svg>'\n  return 'data:image/svg+xml,' + encodeURIComponent(svg)\n}",
     "license": "MIT",
     "licenseUrl": "/motion-prompt/components/licenses/animata.txt",
     "attribution": "MIT © Animata",
@@ -23903,7 +24490,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 235,
+    "no": 241,
     "cycle": 8,
     "ref": "animata--shopping-list",
     "codeUrl": "/motion-prompt/code/animata--shopping-list.txt",
@@ -23994,7 +24581,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 236,
+    "no": 242,
     "cycle": 8,
     "ref": "animata--transaction-list",
     "codeUrl": "/motion-prompt/code/animata--transaction-list.txt",
@@ -24100,7 +24687,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 237,
+    "no": 243,
     "cycle": 8,
     "ref": "animata--fund-widget",
     "codeUrl": "/motion-prompt/code/animata--fund-widget.txt",
@@ -24191,7 +24778,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 238,
+    "no": 244,
     "cycle": 8,
     "ref": "animata--music-stack-interaction",
     "codeUrl": "/motion-prompt/code/animata--music-stack-interaction.txt",
@@ -24286,7 +24873,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 239,
+    "no": 245,
     "cycle": 8,
     "ref": "animata--category-skeleton",
     "codeUrl": "/motion-prompt/code/animata--category-skeleton.txt",
@@ -24382,7 +24969,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 240,
+    "no": 246,
     "cycle": 8,
     "ref": "animata--text-explode-imessage",
     "codeUrl": "/motion-prompt/code/animata--text-explode-imessage.txt",
@@ -24478,7 +25065,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 241,
+    "no": 247,
     "cycle": 8,
     "ref": "animata--aperture-reveal",
     "codeUrl": "/motion-prompt/code/animata--aperture-reveal.txt",
@@ -24574,7 +25161,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 242,
+    "no": 248,
     "cycle": 8,
     "ref": "animata--split-reveal",
     "codeUrl": "/motion-prompt/code/animata--split-reveal.txt",
@@ -24669,7 +25256,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 243,
+    "no": 249,
     "cycle": 8,
     "ref": "animata--delivery-card",
     "codeUrl": "/motion-prompt/code/animata--delivery-card.txt",
@@ -24760,7 +25347,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 244,
+    "no": 250,
     "cycle": 8,
     "ref": "animata--alarm-clock",
     "codeUrl": "/motion-prompt/code/animata--alarm-clock.txt",
@@ -24853,7 +25440,7 @@
     "runtime": "React / TypeScript",
     "width": 576,
     "height": 324,
-    "no": 245,
+    "no": 251,
     "cycle": 8,
     "ref": "animata--shift-tabs",
     "codeUrl": "/motion-prompt/code/animata--shift-tabs.txt",
@@ -24894,6 +25481,1429 @@
       "en": [
         "Unselected tabs hinge around the upper-right corner, while selection straightens the tab and exposes a lower edge; focus and active selection are managed separately.",
         "Demo parameters: {}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "animata",
+    "slug": "direction-card",
+    "id": "N023",
+    "export": "Daily10DirectionCardDemo",
+    "component": "DirectionCard",
+    "path": "animata/widget/direction-card.tsx",
+    "taxonomy": {
+      "path": [
+        "navigation",
+        "menus"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "逐段路线转向提示",
+      "zh-TW": "逐段路線轉向提示",
+      "en": "Turn-by-turn route cue"
+    },
+    "meaning": {
+      "zh-CN": "切换本地路线时更新当前转向、距离和相邻箭头。",
+      "zh-TW": "切換本機路線時更新目前轉向、距離和相鄰箭頭。",
+      "en": "Step through a local route and compare the current turn, distance and neighboring arrows."
+    },
+    "use": {
+      "zh-CN": "适合步行导航提示，不请求定位。",
+      "zh-TW": "適合步行導航提示，不要求定位。",
+      "en": "Use for pedestrian navigation cues with supplied route data."
+    },
+    "parameters": {
+      "duration": 6000,
+      "stops": [
+        {
+          "to": "Market",
+          "distance": 350,
+          "direction": "right"
+        },
+        {
+          "to": "Canal",
+          "distance": 220,
+          "direction": "left"
+        },
+        {
+          "to": "Bridge",
+          "distance": 500,
+          "direction": "straight"
+        }
+      ]
+    },
+    "source": {
+      "repo": "codse/animata",
+      "upstreamRef": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+      "path": "animata/widget/direction-card.tsx",
+      "url": "https://github.com/codse/animata/blob/25c27e5a874c60a56dcc1609df3b2c4f5f8456f8/animata/widget/direction-card.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 252,
+    "cycle": 8,
+    "ref": "animata--direction-card",
+    "codeUrl": "/motion-prompt/code/animata--direction-card.txt",
+    "previewUrl": "/motion-prompt/components/previews/animata--direction-card.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function Daily10DirectionCardDemo() {\n  const [stop, setStop] = useState(0)\n  const { reduced } = usePreviewMotion()\n  const config = {\"duration\":6000,\"stops\":[{\"to\":\"Market\",\"distance\":350,\"direction\":\"right\"},{\"to\":\"Canal\",\"distance\":220,\"direction\":\"left\"},{\"to\":\"Bridge\",\"distance\":500,\"direction\":\"straight\"}]}\n  const turns = { right: CornerUpRight, left: CornerUpLeft, straight: ArrowUp }\n  const ordered = [...config.stops.slice(stop), ...config.stops.slice(0, stop)]\n  return <Day10Animata>\n    <div className=\"day10-widget\"><DirectionCard key={stop} autoPlay={!reduced} duration={config.duration} directionValues={ordered.map(point => ({ ...point, iconType: turns[point.direction as keyof typeof turns] }))} /></div>\n    <button className=\"day10-control\" onClick={() => setStop((stop + 1) % config.stops.length)}>Next turn</button>\n  </Day10Animata>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/animata.txt",
+    "attribution": "MIT © Animata",
+    "tags": [
+      "Animata",
+      "direction-card",
+      "DirectionCard",
+      "react"
+    ],
+    "category": "menus",
+    "summary": {
+      "zh-CN": "切换本地路线时更新当前转向、距离和相邻箭头。",
+      "zh-TW": "切換本機路線時更新目前轉向、距離和相鄰箭頭。",
+      "en": "Step through a local route and compare the current turn, distance and neighboring arrows."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：逐段路线转向提示",
+      "zh-TW": "請在我的專案加入這個互動：逐段路線轉向提示",
+      "en": "Add this interaction to my project: Turn-by-turn route cue"
+    },
+    "spec": {
+      "zh-CN": [
+        "切换本地路线时更新当前转向、距离和相邻箭头。",
+        "演示参数：{\"duration\":6000,\"stops\":[{\"to\":\"Market\",\"distance\":350,\"direction\":\"right\"},{\"to\":\"Canal\",\"distance\":220,\"direction\":\"left\"},{\"to\":\"Bridge\",\"distance\":500,\"direction\":\"straight\"}]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "切換本機路線時更新目前轉向、距離和相鄰箭頭。",
+        "示範參數：{\"duration\":6000,\"stops\":[{\"to\":\"Market\",\"distance\":350,\"direction\":\"right\"},{\"to\":\"Canal\",\"distance\":220,\"direction\":\"left\"},{\"to\":\"Bridge\",\"distance\":500,\"direction\":\"straight\"}]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Step through a local route and compare the current turn, distance and neighboring arrows.",
+        "Demo parameters: {\"duration\":6000,\"stops\":[{\"to\":\"Market\",\"distance\":350,\"direction\":\"right\"},{\"to\":\"Canal\",\"distance\":220,\"direction\":\"left\"},{\"to\":\"Bridge\",\"distance\":500,\"direction\":\"straight\"}]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "animata",
+    "slug": "expense-tracker",
+    "id": "N024",
+    "export": "Daily10ExpenseTrackerDemo",
+    "component": "ExpenseTracker",
+    "path": "animata/widget/expense-tracker.tsx",
+    "taxonomy": {
+      "path": [
+        "data",
+        "charts"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "hover"
+      ]
+    },
+    "triggers": [
+      "click",
+      "hover"
+    ],
+    "name": {
+      "zh-CN": "周支出占比柱",
+      "zh-TW": "週支出占比柱",
+      "en": "Weekly spending share bars"
+    },
+    "meaning": {
+      "zh-CN": "每根柱按周总支出归一化，切换样本后同时更新占比与总额。",
+      "zh-TW": "每根柱按週總支出正規化，切換樣本後同時更新占比與總額。",
+      "en": "Normalize each bar to the weekly total, then switch datasets to compare proportions and totals."
+    },
+    "use": {
+      "zh-CN": "用于按日对账及异常支出定位。",
+      "zh-TW": "用於按日對帳及異常支出定位。",
+      "en": "Use to audit daily shares and spot spending outliers."
+    },
+    "parameters": {
+      "days": [
+        "M",
+        "T",
+        "W",
+        "T",
+        "F",
+        "Sa",
+        "Su"
+      ],
+      "weeks": [
+        [
+          40,
+          20,
+          30,
+          10,
+          80,
+          25,
+          35
+        ],
+        [
+          20,
+          60,
+          25,
+          15,
+          30,
+          10,
+          40
+        ]
+      ]
+    },
+    "source": {
+      "repo": "codse/animata",
+      "upstreamRef": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+      "path": "animata/widget/expense-tracker.tsx",
+      "url": "https://github.com/codse/animata/blob/25c27e5a874c60a56dcc1609df3b2c4f5f8456f8/animata/widget/expense-tracker.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 253,
+    "cycle": 8,
+    "ref": "animata--expense-tracker",
+    "codeUrl": "/motion-prompt/code/animata--expense-tracker.txt",
+    "previewUrl": "/motion-prompt/components/previews/animata--expense-tracker.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function Daily10ExpenseTrackerDemo() {\n  const [week, setWeek] = useState(0)\n  const config = {\"days\":[\"M\",\"T\",\"W\",\"T\",\"F\",\"Sa\",\"Su\"],\"weeks\":[[40,20,30,10,80,25,35],[20,60,25,15,30,10,40]]}\n  return <Day10Animata>\n    <div className=\"day10-widget\"><ExpenseTracker spending={config.days.map((day, index) => ({ day, amount: config.weeks[week][index] }))} /></div>\n    <button className=\"day10-control\" onClick={() => setWeek(1 - week)}>Change week</button>\n  </Day10Animata>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/animata.txt",
+    "attribution": "MIT © Animata",
+    "tags": [
+      "Animata",
+      "expense-tracker",
+      "ExpenseTracker",
+      "react"
+    ],
+    "category": "charts",
+    "summary": {
+      "zh-CN": "每根柱按周总支出归一化，切换样本后同时更新占比与总额。",
+      "zh-TW": "每根柱按週總支出正規化，切換樣本後同時更新占比與總額。",
+      "en": "Normalize each bar to the weekly total, then switch datasets to compare proportions and totals."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：周支出占比柱",
+      "zh-TW": "請在我的專案加入這個互動：週支出占比柱",
+      "en": "Add this interaction to my project: Weekly spending share bars"
+    },
+    "spec": {
+      "zh-CN": [
+        "每根柱按周总支出归一化，切换样本后同时更新占比与总额。",
+        "演示参数：{\"days\":[\"M\",\"T\",\"W\",\"T\",\"F\",\"Sa\",\"Su\"],\"weeks\":[[40,20,30,10,80,25,35],[20,60,25,15,30,10,40]]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "每根柱按週總支出正規化，切換樣本後同時更新占比與總額。",
+        "示範參數：{\"days\":[\"M\",\"T\",\"W\",\"T\",\"F\",\"Sa\",\"Su\"],\"weeks\":[[40,20,30,10,80,25,35],[20,60,25,15,30,10,40]]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Normalize each bar to the weekly total, then switch datasets to compare proportions and totals.",
+        "Demo parameters: {\"days\":[\"M\",\"T\",\"W\",\"T\",\"F\",\"Sa\",\"Su\"],\"weeks\":[[40,20,30,10,80,25,35],[20,60,25,15,30,10,40]]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "animata",
+    "slug": "sleep-tracker",
+    "id": "N025",
+    "export": "Daily10SleepTrackerDemo",
+    "component": "SleepTracker",
+    "path": "animata/widget/sleep-tracker.tsx",
+    "taxonomy": {
+      "path": [
+        "data",
+        "charts"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "夜间活动分段图",
+      "zh-TW": "夜間活動分段圖",
+      "en": "Night activity interval chart"
+    },
+    "meaning": {
+      "zh-CN": "本地夜景下方的细条按连续时段显示夜间活动，切换夜晚会调整整组高度。",
+      "zh-TW": "本機夜景下方的細條按連續時段顯示夜間活動，切換夜晚會調整整組高度。",
+      "en": "Switch nights to compare consecutive activity intervals beneath a local illustration."
+    },
+    "use": {
+      "zh-CN": "用于一夜的连续活动记录。",
+      "zh-TW": "用於一夜的連續活動記錄。",
+      "en": "Use for within-night activity summaries."
+    },
+    "parameters": {
+      "nights": [
+        [
+          20,
+          60,
+          88,
+          38,
+          72,
+          42,
+          17
+        ],
+        [
+          42,
+          30,
+          55,
+          84,
+          46,
+          92,
+          63
+        ]
+      ]
+    },
+    "source": {
+      "repo": "codse/animata",
+      "upstreamRef": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+      "path": "animata/widget/sleep-tracker.tsx",
+      "url": "https://github.com/codse/animata/blob/25c27e5a874c60a56dcc1609df3b2c4f5f8456f8/animata/widget/sleep-tracker.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 254,
+    "cycle": 8,
+    "ref": "animata--sleep-tracker",
+    "codeUrl": "/motion-prompt/code/animata--sleep-tracker.txt",
+    "previewUrl": "/motion-prompt/components/previews/animata--sleep-tracker.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function Daily10SleepTrackerDemo() {\n  const [night, setNight] = useState(0)\n  const { reduced } = usePreviewMotion()\n  const config = {\"nights\":[[20,60,88,38,72,42,17],[42,30,55,84,46,92,63]]}\n  return <Day10Animata result={'Night ' + (night + 1)}>\n    <div className=\"day10-widget\"><SleepTracker immediate={reduced} image={day10Artwork(night)} items={config.nights[night].map((progress, index) => ({ progress, label: (index + 1) + ':00', className: 'bg-indigo-500 rounded-t' }))} /></div>\n    <button className=\"day10-control\" onClick={() => setNight(1 - night)}>Change night</button>\n  </Day10Animata>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/animata.txt",
+    "attribution": "MIT © Animata",
+    "tags": [
+      "Animata",
+      "sleep-tracker",
+      "SleepTracker",
+      "react"
+    ],
+    "category": "charts",
+    "summary": {
+      "zh-CN": "本地夜景下方的细条按连续时段显示夜间活动，切换夜晚会调整整组高度。",
+      "zh-TW": "本機夜景下方的細條按連續時段顯示夜間活動，切換夜晚會調整整組高度。",
+      "en": "Switch nights to compare consecutive activity intervals beneath a local illustration."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：夜间活动分段图",
+      "zh-TW": "請在我的專案加入這個互動：夜間活動分段圖",
+      "en": "Add this interaction to my project: Night activity interval chart"
+    },
+    "spec": {
+      "zh-CN": [
+        "本地夜景下方的细条按连续时段显示夜间活动，切换夜晚会调整整组高度。",
+        "演示参数：{\"nights\":[[20,60,88,38,72,42,17],[42,30,55,84,46,92,63]]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "本機夜景下方的細條按連續時段顯示夜間活動，切換夜晚會調整整組高度。",
+        "示範參數：{\"nights\":[[20,60,88,38,72,42,17],[42,30,55,84,46,92,63]]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Switch nights to compare consecutive activity intervals beneath a local illustration.",
+        "Demo parameters: {\"nights\":[[20,60,88,38,72,42,17],[42,30,55,84,46,92,63]]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "animata",
+    "slug": "led-board",
+    "id": "N026",
+    "export": "Daily10LEDBoardDemo",
+    "component": "LEDBoard",
+    "path": "animata/card/led-board.tsx",
+    "taxonomy": {
+      "path": [
+        "text",
+        "headlines"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "hover"
+      ]
+    },
+    "triggers": [
+      "click",
+      "hover"
+    ],
+    "name": {
+      "zh-CN": "可点亮的 LED 字阵",
+      "zh-TW": "可點亮的 LED 字陣",
+      "en": "Interactive LED letter matrix"
+    },
+    "meaning": {
+      "zh-CN": "由发光点组成字形，悬停或聚焦集中点亮，切换字样重排矩阵。",
+      "zh-TW": "由發光點組成字形，懸停或聚焦集中點亮，切換字樣重排矩陣。",
+      "en": "Reveal letter shapes in an LED matrix and change the characters that determine its dots."
+    },
+    "use": {
+      "zh-CN": "用于物理灯牌风格标题。",
+      "zh-TW": "用於實體燈牌風格標題。",
+      "en": "Use for LED signage with discrete illuminated pixels."
+    },
+    "parameters": {
+      "words": [
+        "COPY",
+        "POP"
+      ]
+    },
+    "source": {
+      "repo": "codse/animata",
+      "upstreamRef": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+      "path": "animata/card/led-board.tsx",
+      "url": "https://github.com/codse/animata/blob/25c27e5a874c60a56dcc1609df3b2c4f5f8456f8/animata/card/led-board.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 255,
+    "cycle": 8,
+    "ref": "animata--led-board",
+    "codeUrl": "/motion-prompt/code/animata--led-board.txt",
+    "previewUrl": "/motion-prompt/components/previews/animata--led-board.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function Daily10LEDBoardDemo() {\n  const [index, setIndex] = useState(0)\n  const { reduced } = usePreviewMotion()\n  const word = {\"words\":[\"COPY\",\"POP\"]}.words[index]\n  return <Day10Animata result={'Board: ' + word}>\n    <div className=\"day10-led\"><LEDBoard word={word} still={reduced} /></div>\n    <button className=\"day10-control\" onClick={() => setIndex(1 - index)}>Change letters</button>\n  </Day10Animata>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/animata.txt",
+    "attribution": "MIT © Animata",
+    "tags": [
+      "Animata",
+      "led-board",
+      "LEDBoard",
+      "react"
+    ],
+    "category": "headlines",
+    "summary": {
+      "zh-CN": "由发光点组成字形，悬停或聚焦集中点亮，切换字样重排矩阵。",
+      "zh-TW": "由發光點組成字形，懸停或聚焦集中點亮，切換字樣重排矩陣。",
+      "en": "Reveal letter shapes in an LED matrix and change the characters that determine its dots."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：可点亮的 LED 字阵",
+      "zh-TW": "請在我的專案加入這個互動：可點亮的 LED 字陣",
+      "en": "Add this interaction to my project: Interactive LED letter matrix"
+    },
+    "spec": {
+      "zh-CN": [
+        "由发光点组成字形，悬停或聚焦集中点亮，切换字样重排矩阵。",
+        "演示参数：{\"words\":[\"COPY\",\"POP\"]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "由發光點組成字形，懸停或聚焦集中點亮，切換字樣重排矩陣。",
+        "示範參數：{\"words\":[\"COPY\",\"POP\"]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Reveal letter shapes in an LED matrix and change the characters that determine its dots.",
+        "Demo parameters: {\"words\":[\"COPY\",\"POP\"]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "animata",
+    "slug": "collab-card",
+    "id": "N027",
+    "export": "Daily10CollabCardDemo",
+    "component": "CollabCard",
+    "path": "animata/card/collab-card.tsx",
+    "taxonomy": {
+      "path": [
+        "layout",
+        "cards"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "协作光标与成员换班",
+      "zh-TW": "協作游標與成員換班",
+      "en": "Collaborator cursor handoff"
+    },
+    "meaning": {
+      "zh-CN": "两个带姓名的光标围绕问候语移动，切换本地成员更新角色标签。",
+      "zh-TW": "兩個帶姓名的游標圍繞問候語移動，切換本機成員更新角色標籤。",
+      "en": "Two named cursors move around a greeting. A local roster control changes both participants."
+    },
+    "use": {
+      "zh-CN": "用于协同编辑的在线成员介绍。",
+      "zh-TW": "用於協同編輯的線上成員介紹。",
+      "en": "Use for presenting presence in a collaborative workspace."
+    },
+    "parameters": {
+      "rosters": [
+        [
+          "Ari",
+          "Sol"
+        ],
+        [
+          "Mina",
+          "Noa"
+        ]
+      ]
+    },
+    "source": {
+      "repo": "codse/animata",
+      "upstreamRef": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+      "path": "animata/card/collab-card.tsx",
+      "url": "https://github.com/codse/animata/blob/25c27e5a874c60a56dcc1609df3b2c4f5f8456f8/animata/card/collab-card.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 256,
+    "cycle": 8,
+    "ref": "animata--collab-card",
+    "codeUrl": "/motion-prompt/code/animata--collab-card.txt",
+    "previewUrl": "/motion-prompt/components/previews/animata--collab-card.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function Daily10CollabCardDemo() {\n  const [roster, setRoster] = useState(0)\n  const [first, second] = {\"rosters\":[[\"Ari\",\"Sol\"],[\"Mina\",\"Noa\"]]}.rosters[roster]\n  return <Day10Animata>\n    <div className=\"day10-collab\"><CollabCard greeting=\"Hello!\" liveLabel=\"Local editing sample\" collaborators={[\n      { name: first, pill: 'bg-violet-600', cursor: 'text-violet-500' },\n      { name: second, pill: 'bg-rose-600', cursor: 'text-rose-500' },\n    ]} /></div>\n    <button className=\"day10-control\" onClick={() => setRoster(1 - roster)}>Change collaborators</button>\n  </Day10Animata>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/animata.txt",
+    "attribution": "MIT © Animata",
+    "tags": [
+      "Animata",
+      "collab-card",
+      "CollabCard",
+      "react"
+    ],
+    "category": "cards",
+    "summary": {
+      "zh-CN": "两个带姓名的光标围绕问候语移动，切换本地成员更新角色标签。",
+      "zh-TW": "兩個帶姓名的游標圍繞問候語移動，切換本機成員更新角色標籤。",
+      "en": "Two named cursors move around a greeting. A local roster control changes both participants."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：协作光标与成员换班",
+      "zh-TW": "請在我的專案加入這個互動：協作游標與成員換班",
+      "en": "Add this interaction to my project: Collaborator cursor handoff"
+    },
+    "spec": {
+      "zh-CN": [
+        "两个带姓名的光标围绕问候语移动，切换本地成员更新角色标签。",
+        "演示参数：{\"rosters\":[[\"Ari\",\"Sol\"],[\"Mina\",\"Noa\"]]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "兩個帶姓名的游標圍繞問候語移動，切換本機成員更新角色標籤。",
+        "示範參數：{\"rosters\":[[\"Ari\",\"Sol\"],[\"Mina\",\"Noa\"]]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Two named cursors move around a greeting. A local roster control changes both participants.",
+        "Demo parameters: {\"rosters\":[[\"Ari\",\"Sol\"],[\"Mina\",\"Noa\"]]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "animata",
+    "slug": "webhooks-card",
+    "id": "N028",
+    "export": "Daily10WebHooksDemo",
+    "component": "WebHooks",
+    "path": "animata/card/WebHooks-card.tsx",
+    "taxonomy": {
+      "path": [
+        "data",
+        "charts"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "hover"
+      ]
+    },
+    "triggers": [
+      "click",
+      "hover"
+    ],
+    "name": {
+      "zh-CN": "双节点信号传输",
+      "zh-TW": "雙節點訊號傳輸",
+      "en": "Two-node signal delivery"
+    },
+    "meaning": {
+      "zh-CN": "从发出节点触发信号，圆点沿连线到达接收节点并改变两端边框。",
+      "zh-TW": "從發出節點觸發訊號，圓點沿連線到達接收節點並改變兩端邊框。",
+      "en": "Trigger the sender to move a packet along a connector and highlight both endpoints."
+    },
+    "use": {
+      "zh-CN": "用于解释事件传输，无网络请求。",
+      "zh-TW": "用於解釋事件傳輸，無網路請求。",
+      "en": "Use to illustrate event delivery with local state."
+    },
+    "parameters": {
+      "leftBoxElem": "Sender",
+      "rightBoxElem": "Receiver"
+    },
+    "source": {
+      "repo": "codse/animata",
+      "upstreamRef": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+      "path": "animata/card/WebHooks-card.tsx",
+      "url": "https://github.com/codse/animata/blob/25c27e5a874c60a56dcc1609df3b2c4f5f8456f8/animata/card/WebHooks-card.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 257,
+    "cycle": 8,
+    "ref": "animata--webhooks-card",
+    "codeUrl": "/motion-prompt/code/animata--webhooks-card.txt",
+    "previewUrl": "/motion-prompt/components/previews/animata--webhooks-card.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function Daily10WebHooksDemo() {\n  return <Day10Animata><div className=\"day10-webhooks\"><WebHooks {...{\"leftBoxElem\":\"Sender\",\"rightBoxElem\":\"Receiver\"}} /></div></Day10Animata>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/animata.txt",
+    "attribution": "MIT © Animata",
+    "tags": [
+      "Animata",
+      "webhooks-card",
+      "WebHooks",
+      "react"
+    ],
+    "category": "charts",
+    "summary": {
+      "zh-CN": "从发出节点触发信号，圆点沿连线到达接收节点并改变两端边框。",
+      "zh-TW": "從發出節點觸發訊號，圓點沿連線到達接收節點並改變兩端邊框。",
+      "en": "Trigger the sender to move a packet along a connector and highlight both endpoints."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：双节点信号传输",
+      "zh-TW": "請在我的專案加入這個互動：雙節點訊號傳輸",
+      "en": "Add this interaction to my project: Two-node signal delivery"
+    },
+    "spec": {
+      "zh-CN": [
+        "从发出节点触发信号，圆点沿连线到达接收节点并改变两端边框。",
+        "演示参数：{\"leftBoxElem\":\"Sender\",\"rightBoxElem\":\"Receiver\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "從發出節點觸發訊號，圓點沿連線到達接收節點並改變兩端邊框。",
+        "示範參數：{\"leftBoxElem\":\"Sender\",\"rightBoxElem\":\"Receiver\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Trigger the sender to move a packet along a connector and highlight both endpoints.",
+        "Demo parameters: {\"leftBoxElem\":\"Sender\",\"rightBoxElem\":\"Receiver\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "animata",
+    "slug": "interactive-grid",
+    "id": "N029",
+    "export": "Daily10InteractiveGridDemo",
+    "component": "InteractiveGrid",
+    "path": "animata/background/interactive-grid.tsx",
+    "taxonomy": {
+      "path": [
+        "graphics",
+        "atmosphere"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "hover"
+      ]
+    },
+    "triggers": [
+      "click",
+      "hover"
+    ],
+    "name": {
+      "zh-CN": "交错格点光路",
+      "zh-TW": "交錯格點光路",
+      "en": "Sparse lattice light paths"
+    },
+    "meaning": {
+      "zh-CN": "悬停、聚焦或点击格点会点亮按几何关系分布的格子，正常模式短暂切换光路。",
+      "zh-TW": "懸停、聚焦或點擊格點會點亮按幾何關係分布的格子，正常模式短暫切換光路。",
+      "en": "Interact with a cell to illuminate related sparse tiles, with a short path cycle in normal motion."
+    },
+    "use": {
+      "zh-CN": "用于带可操作背景的介绍区。",
+      "zh-TW": "用於帶可操作背景的介紹區。",
+      "en": "Use as a sparse, responsive introduction backdrop."
+    },
+    "parameters": {
+      "label": "Trace the grid"
+    },
+    "source": {
+      "repo": "codse/animata",
+      "upstreamRef": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+      "path": "animata/background/interactive-grid.tsx",
+      "url": "https://github.com/codse/animata/blob/25c27e5a874c60a56dcc1609df3b2c4f5f8456f8/animata/background/interactive-grid.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 258,
+    "cycle": 8,
+    "ref": "animata--interactive-grid",
+    "codeUrl": "/motion-prompt/code/animata--interactive-grid.txt",
+    "previewUrl": "/motion-prompt/components/previews/animata--interactive-grid.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function Daily10InteractiveGridDemo() {\n  const { reduced } = usePreviewMotion()\n  return <Day10Animata><InteractiveGrid className=\"day10-grid\" still={reduced}>\n    <strong>{{\"label\":\"Trace the grid\"}.label}</strong>\n  </InteractiveGrid></Day10Animata>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/animata.txt",
+    "attribution": "MIT © Animata",
+    "tags": [
+      "Animata",
+      "interactive-grid",
+      "InteractiveGrid",
+      "react"
+    ],
+    "category": "atmosphere",
+    "summary": {
+      "zh-CN": "悬停、聚焦或点击格点会点亮按几何关系分布的格子，正常模式短暂切换光路。",
+      "zh-TW": "懸停、聚焦或點擊格點會點亮按幾何關係分布的格子，正常模式短暫切換光路。",
+      "en": "Interact with a cell to illuminate related sparse tiles, with a short path cycle in normal motion."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：交错格点光路",
+      "zh-TW": "請在我的專案加入這個互動：交錯格點光路",
+      "en": "Add this interaction to my project: Sparse lattice light paths"
+    },
+    "spec": {
+      "zh-CN": [
+        "悬停、聚焦或点击格点会点亮按几何关系分布的格子，正常模式短暂切换光路。",
+        "演示参数：{\"label\":\"Trace the grid\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "懸停、聚焦或點擊格點會點亮按幾何關係分布的格子，正常模式短暫切換光路。",
+        "示範參數：{\"label\":\"Trace the grid\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Interact with a cell to illuminate related sparse tiles, with a short path cycle in normal motion.",
+        "Demo parameters: {\"label\":\"Trace the grid\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "animata",
+    "slug": "ripple-button",
+    "id": "N030",
+    "export": "Daily10RippleButtonDemo",
+    "component": "RippleButton",
+    "path": "animata/button/ripple-button.tsx",
+    "taxonomy": {
+      "path": [
+        "actions",
+        "buttons"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "hover"
+      ]
+    },
+    "triggers": [
+      "click",
+      "hover"
+    ],
+    "name": {
+      "zh-CN": "随指针入口扩散的按钮",
+      "zh-TW": "隨指標入口擴散的按鈕",
+      "en": "Pointer-entry ripple button"
+    },
+    "meaning": {
+      "zh-CN": "圆形填色从指针进入点展开，随指针移动，离开时从出口收回。",
+      "zh-TW": "圓形填色從指標進入點展開，隨指標移動，離開時從出口收回。",
+      "en": "A circular fill grows from the entry point, follows the pointer and recedes at the exit."
+    },
+    "use": {
+      "zh-CN": "用于带空间反馈的行动按钮。",
+      "zh-TW": "用於帶空間回饋的行動按鈕。",
+      "en": "Use for a call to action with spatial pointer feedback."
+    },
+    "parameters": {
+      "label": "Activate ripple"
+    },
+    "source": {
+      "repo": "codse/animata",
+      "upstreamRef": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+      "path": "animata/button/ripple-button.tsx",
+      "url": "https://github.com/codse/animata/blob/25c27e5a874c60a56dcc1609df3b2c4f5f8456f8/animata/button/ripple-button.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 259,
+    "cycle": 8,
+    "ref": "animata--ripple-button",
+    "codeUrl": "/motion-prompt/code/animata--ripple-button.txt",
+    "previewUrl": "/motion-prompt/components/previews/animata--ripple-button.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function Daily10RippleButtonDemo() {\n  const [clicks, setClicks] = useState(0)\n  return <Day10Animata result={'Activated: ' + clicks}>\n    <div className=\"day10-ripple\"><RippleButton onClick={() => setClicks(clicks + 1)}>{{\"label\":\"Activate ripple\"}.label}</RippleButton></div>\n  </Day10Animata>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/animata.txt",
+    "attribution": "MIT © Animata",
+    "tags": [
+      "Animata",
+      "ripple-button",
+      "RippleButton",
+      "react"
+    ],
+    "category": "buttons",
+    "summary": {
+      "zh-CN": "圆形填色从指针进入点展开，随指针移动，离开时从出口收回。",
+      "zh-TW": "圓形填色從指標進入點展開，隨指標移動，離開時從出口收回。",
+      "en": "A circular fill grows from the entry point, follows the pointer and recedes at the exit."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：随指针入口扩散的按钮",
+      "zh-TW": "請在我的專案加入這個互動：隨指標入口擴散的按鈕",
+      "en": "Add this interaction to my project: Pointer-entry ripple button"
+    },
+    "spec": {
+      "zh-CN": [
+        "圆形填色从指针进入点展开，随指针移动，离开时从出口收回。",
+        "演示参数：{\"label\":\"Activate ripple\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "圓形填色從指標進入點展開，隨指標移動，離開時從出口收回。",
+        "示範參數：{\"label\":\"Activate ripple\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "A circular fill grows from the entry point, follows the pointer and recedes at the exit.",
+        "Demo parameters: {\"label\":\"Activate ripple\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "animata",
+    "slug": "animatedtimeline",
+    "id": "N031",
+    "export": "Daily10AnimatedTimelineDemo",
+    "component": "AnimatedTimeline",
+    "path": "animata/progress/animatedtimeline.tsx",
+    "taxonomy": {
+      "path": [
+        "data",
+        "charts"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "hover"
+      ]
+    },
+    "triggers": [
+      "click",
+      "hover"
+    ],
+    "name": {
+      "zh-CN": "时间线逐段接力",
+      "zh-TW": "時間線逐段接力",
+      "en": "Chained timeline segments"
+    },
+    "meaning": {
+      "zh-CN": "指向或聚焦节点后，之前的圆点与连线按顺序点亮，可选择实际事件。",
+      "zh-TW": "指向或聚焦節點後，之前的圓點與連線按順序點亮，可選擇實際事件。",
+      "en": "Focus a milestone to light each preceding dot and connector in order, then select the event."
+    },
+    "use": {
+      "zh-CN": "用于工序或里程碑回顾。",
+      "zh-TW": "用於工序或里程碑回顧。",
+      "en": "Use for reviewing process milestones."
+    },
+    "parameters": {
+      "events": [
+        {
+          "id": "plan",
+          "title": "Plan"
+        },
+        {
+          "id": "build",
+          "title": "Build"
+        },
+        {
+          "id": "review",
+          "title": "Review"
+        }
+      ]
+    },
+    "source": {
+      "repo": "codse/animata",
+      "upstreamRef": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+      "path": "animata/progress/animatedtimeline.tsx",
+      "url": "https://github.com/codse/animata/blob/25c27e5a874c60a56dcc1609df3b2c4f5f8456f8/animata/progress/animatedtimeline.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 260,
+    "cycle": 8,
+    "ref": "animata--animatedtimeline",
+    "codeUrl": "/motion-prompt/code/animata--animatedtimeline.txt",
+    "previewUrl": "/motion-prompt/components/previews/animata--animatedtimeline.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function Daily10AnimatedTimelineDemo() {\n  const [selected, setSelected] = useState('None')\n  return <Day10Animata result={'Milestone: ' + selected}>\n    <AnimatedTimeline className=\"day10-timeline\" events={{\"events\":[{\"id\":\"plan\",\"title\":\"Plan\"},{\"id\":\"build\",\"title\":\"Build\"},{\"id\":\"review\",\"title\":\"Review\"}]}.events} onEventClick={event => setSelected(event.title)} styles={{ dotSize: '14px', activeDotColor: '#047857', activeLineColor: '#047857', activeTitleColor: '#047857' }} />\n  </Day10Animata>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/animata.txt",
+    "attribution": "MIT © Animata",
+    "tags": [
+      "Animata",
+      "animatedtimeline",
+      "AnimatedTimeline",
+      "react"
+    ],
+    "category": "charts",
+    "summary": {
+      "zh-CN": "指向或聚焦节点后，之前的圆点与连线按顺序点亮，可选择实际事件。",
+      "zh-TW": "指向或聚焦節點後，之前的圓點與連線按順序點亮，可選擇實際事件。",
+      "en": "Focus a milestone to light each preceding dot and connector in order, then select the event."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：时间线逐段接力",
+      "zh-TW": "請在我的專案加入這個互動：時間線逐段接力",
+      "en": "Add this interaction to my project: Chained timeline segments"
+    },
+    "spec": {
+      "zh-CN": [
+        "指向或聚焦节点后，之前的圆点与连线按顺序点亮，可选择实际事件。",
+        "演示参数：{\"events\":[{\"id\":\"plan\",\"title\":\"Plan\"},{\"id\":\"build\",\"title\":\"Build\"},{\"id\":\"review\",\"title\":\"Review\"}]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "指向或聚焦節點後，之前的圓點與連線按順序點亮，可選擇實際事件。",
+        "示範參數：{\"events\":[{\"id\":\"plan\",\"title\":\"Plan\"},{\"id\":\"build\",\"title\":\"Build\"},{\"id\":\"review\",\"title\":\"Review\"}]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Focus a milestone to light each preceding dot and connector in order, then select the event.",
+        "Demo parameters: {\"events\":[{\"id\":\"plan\",\"title\":\"Plan\"},{\"id\":\"build\",\"title\":\"Build\"},{\"id\":\"review\",\"title\":\"Review\"}]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "animata",
+    "slug": "double-underline",
+    "id": "N032",
+    "export": "Daily10DoubleUnderlineDemo",
+    "component": "DoubleUnderline",
+    "path": "animata/text/double-underline.tsx",
+    "taxonomy": {
+      "path": [
+        "text",
+        "reading"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "hover"
+      ]
+    },
+    "triggers": [
+      "click",
+      "hover"
+    ],
+    "name": {
+      "zh-CN": "双线跃迁链接",
+      "zh-TW": "雙線躍遷連結",
+      "en": "Two-stroke link emphasis"
+    },
+    "meaning": {
+      "zh-CN": "下方柔和描线保留，另一道细线越过文字并停在顶端。",
+      "zh-TW": "下方柔和描線保留，另一道細線越過文字並停在頂端。",
+      "en": "Keep a soft baseline as a second stroke travels across the text and settles above it."
+    },
+    "use": {
+      "zh-CN": "用于短文字链接的焦点提示。",
+      "zh-TW": "用於短文字連結的焦點提示。",
+      "en": "Use to emphasize short text links."
+    },
+    "parameters": {
+      "label": "Read field notes"
+    },
+    "source": {
+      "repo": "codse/animata",
+      "upstreamRef": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+      "path": "animata/text/double-underline.tsx",
+      "url": "https://github.com/codse/animata/blob/25c27e5a874c60a56dcc1609df3b2c4f5f8456f8/animata/text/double-underline.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 261,
+    "cycle": 8,
+    "ref": "animata--double-underline",
+    "codeUrl": "/motion-prompt/code/animata--double-underline.txt",
+    "previewUrl": "/motion-prompt/components/previews/animata--double-underline.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function Daily10DoubleUnderlineDemo() {\n  const [opened, setOpened] = useState(false)\n  return <Day10Animata result={opened ? 'Field notes opened' : 'Field notes closed'}>\n    <DoubleUnderline className=\"day10-underline\"><a href=\"#field-notes\" onClick={event => { event.preventDefault(); setOpened(!opened) }}>{{\"label\":\"Read field notes\"}.label}</a></DoubleUnderline>\n  </Day10Animata>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/animata.txt",
+    "attribution": "MIT © Animata",
+    "tags": [
+      "Animata",
+      "double-underline",
+      "DoubleUnderline",
+      "react"
+    ],
+    "category": "reading",
+    "summary": {
+      "zh-CN": "下方柔和描线保留，另一道细线越过文字并停在顶端。",
+      "zh-TW": "下方柔和描線保留，另一道細線越過文字並停在頂端。",
+      "en": "Keep a soft baseline as a second stroke travels across the text and settles above it."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：双线跃迁链接",
+      "zh-TW": "請在我的專案加入這個互動：雙線躍遷連結",
+      "en": "Add this interaction to my project: Two-stroke link emphasis"
+    },
+    "spec": {
+      "zh-CN": [
+        "下方柔和描线保留，另一道细线越过文字并停在顶端。",
+        "演示参数：{\"label\":\"Read field notes\"}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "下方柔和描線保留，另一道細線越過文字並停在頂端。",
+        "示範參數：{\"label\":\"Read field notes\"}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Keep a soft baseline as a second stroke travels across the text and settles above it.",
+        "Demo parameters: {\"label\":\"Read field notes\"}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "animata",
+    "slug": "speed-dial",
+    "id": "N033",
+    "export": "Daily10SpeedDialDemo",
+    "component": "SpeedDial",
+    "path": "animata/fabs/speed-dial.tsx",
+    "taxonomy": {
+      "path": [
+        "navigation",
+        "menus"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "线性快捷动作拨盘",
+      "zh-TW": "線性快捷動作撥盤",
+      "en": "Linear quick-action dial"
+    },
+    "meaning": {
+      "zh-CN": "加号旋开后沿一条轴展开操作，方向键在图标动作间移动焦点。",
+      "zh-TW": "加號旋開後沿一條軸展開操作，方向鍵在圖示動作間移動焦點。",
+      "en": "Open an axial row of quick actions and move focus with directional keys."
+    },
+    "use": {
+      "zh-CN": "用于靠边的局部工具入口。",
+      "zh-TW": "用於靠邊的局部工具入口。",
+      "en": "Use for quick actions along an edge of a tool."
+    },
+    "parameters": {
+      "direction": "right",
+      "labels": [
+        "New note",
+        "Find note",
+        "Export note"
+      ]
+    },
+    "source": {
+      "repo": "codse/animata",
+      "upstreamRef": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+      "path": "animata/fabs/speed-dial.tsx",
+      "url": "https://github.com/codse/animata/blob/25c27e5a874c60a56dcc1609df3b2c4f5f8456f8/animata/fabs/speed-dial.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 262,
+    "cycle": 8,
+    "ref": "animata--speed-dial",
+    "codeUrl": "/motion-prompt/code/animata--speed-dial.txt",
+    "previewUrl": "/motion-prompt/components/previews/animata--speed-dial.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function Daily10SpeedDialDemo() {\n  const [action, setAction] = useState('None')\n  const icons = [FilePlus, Search, Download]\n  const config = {\"direction\":\"right\",\"labels\":[\"New note\",\"Find note\",\"Export note\"]}\n  return <Day10Animata result={'Action: ' + action}>\n    <div className=\"day10-dial\"><SpeedDial direction=\"right\" actionButtons={config.labels.map((label, index) => {\n      const Icon = icons[index]\n      return { label, key: label, icon: <Icon />, action: () => setAction(label) }\n    })} /></div>\n  </Day10Animata>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/animata.txt",
+    "attribution": "MIT © Animata",
+    "tags": [
+      "Animata",
+      "speed-dial",
+      "SpeedDial",
+      "react"
+    ],
+    "category": "menus",
+    "summary": {
+      "zh-CN": "加号旋开后沿一条轴展开操作，方向键在图标动作间移动焦点。",
+      "zh-TW": "加號旋開後沿一條軸展開操作，方向鍵在圖示動作間移動焦點。",
+      "en": "Open an axial row of quick actions and move focus with directional keys."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：线性快捷动作拨盘",
+      "zh-TW": "請在我的專案加入這個互動：線性快捷動作撥盤",
+      "en": "Add this interaction to my project: Linear quick-action dial"
+    },
+    "spec": {
+      "zh-CN": [
+        "加号旋开后沿一条轴展开操作，方向键在图标动作间移动焦点。",
+        "演示参数：{\"direction\":\"right\",\"labels\":[\"New note\",\"Find note\",\"Export note\"]}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "加號旋開後沿一條軸展開操作，方向鍵在圖示動作間移動焦點。",
+        "示範參數：{\"direction\":\"right\",\"labels\":[\"New note\",\"Find note\",\"Export note\"]}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Open an axial row of quick actions and move focus with directional keys.",
+        "Demo parameters: {\"direction\":\"right\",\"labels\":[\"New note\",\"Find note\",\"Export note\"]}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "animata",
+    "slug": "disclose-image",
+    "id": "N034",
+    "export": "Daily10DiscloseImageDemo",
+    "component": "DiscloseImage",
+    "path": "animata/image/disclose-image.tsx",
+    "taxonomy": {
+      "path": [
+        "media",
+        "transitions"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "单图双门揭示",
+      "zh-TW": "單圖雙門揭示",
+      "en": "Two-door image disclosure"
+    },
+    "meaning": {
+      "zh-CN": "每张图加载后两道门向相反方向分开，可切换横向和纵向重放。",
+      "zh-TW": "每張圖載入後兩道門向相反方向分開，可切換橫向和縱向重播。",
+      "en": "Reveal a single loaded image through two opposing doors and replay with the other axis."
+    },
+    "use": {
+      "zh-CN": "用于单个媒体的加载揭示。",
+      "zh-TW": "用於單個媒體的載入揭示。",
+      "en": "Use as a loading reveal for a single media asset."
+    },
+    "parameters": {
+      "initialVertical": false
+    },
+    "source": {
+      "repo": "codse/animata",
+      "upstreamRef": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+      "path": "animata/image/disclose-image.tsx",
+      "url": "https://github.com/codse/animata/blob/25c27e5a874c60a56dcc1609df3b2c4f5f8456f8/animata/image/disclose-image.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 263,
+    "cycle": 8,
+    "ref": "animata--disclose-image",
+    "codeUrl": "/motion-prompt/code/animata--disclose-image.txt",
+    "previewUrl": "/motion-prompt/components/previews/animata--disclose-image.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function Daily10DiscloseImageDemo() {\n  const [vertical, setVertical] = useState({\"initialVertical\":false}.initialVertical)\n  return <Day10Animata>\n    <div className=\"day10-disclose\"><DiscloseImage key={String(vertical)} vertical={vertical} src={day10Artwork(0)} alt=\"Local ridgeline and setting sun\" /></div>\n    <button className=\"day10-control\" onClick={() => setVertical(!vertical)}>{vertical ? 'Reveal horizontally' : 'Reveal vertically'}</button>\n  </Day10Animata>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/animata.txt",
+    "attribution": "MIT © Animata",
+    "tags": [
+      "Animata",
+      "disclose-image",
+      "DiscloseImage",
+      "react"
+    ],
+    "category": "transitions",
+    "summary": {
+      "zh-CN": "每张图加载后两道门向相反方向分开，可切换横向和纵向重放。",
+      "zh-TW": "每張圖載入後兩道門向相反方向分開，可切換橫向和縱向重播。",
+      "en": "Reveal a single loaded image through two opposing doors and replay with the other axis."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：单图双门揭示",
+      "zh-TW": "請在我的專案加入這個互動：單圖雙門揭示",
+      "en": "Add this interaction to my project: Two-door image disclosure"
+    },
+    "spec": {
+      "zh-CN": [
+        "每张图加载后两道门向相反方向分开，可切换横向和纵向重放。",
+        "演示参数：{\"initialVertical\":false}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "每張圖載入後兩道門向相反方向分開，可切換橫向和縱向重播。",
+        "示範參數：{\"initialVertical\":false}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Reveal a single loaded image through two opposing doors and replay with the other axis.",
+        "Demo parameters: {\"initialVertical\":false}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "animata",
+    "slug": "expandable",
+    "id": "N035",
+    "export": "Daily10ExpandableDemo",
+    "component": "Expandable",
+    "path": "animata/carousel/expandable.tsx",
+    "taxonomy": {
+      "path": [
+        "media",
+        "images"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click",
+        "hover"
+      ]
+    },
+    "triggers": [
+      "click",
+      "hover"
+    ],
+    "name": {
+      "zh-CN": "并列扩宽图廊",
+      "zh-TW": "並列擴寬圖廊",
+      "en": "Expanding image rail"
+    },
+    "meaning": {
+      "zh-CN": "选择图片时该条带扩宽并清晰显示，邻图压窄变虚，标题逐字升起。",
+      "zh-TW": "選擇圖片時該條帶擴寬並清晰顯示，鄰圖壓窄變虛，標題逐字升起。",
+      "en": "Expand the selected image without hiding its compressed neighbors. The active title rises into view."
+    },
+    "use": {
+      "zh-CN": "用于在同一行比较并列图片。",
+      "zh-TW": "用於在同一列比較並列圖片。",
+      "en": "Use to compare images sharing a single horizontal rail."
+    },
+    "parameters": {
+      "titles": [
+        "Dune",
+        "Harbor",
+        "Pine"
+      ],
+      "autoPlay": false
+    },
+    "source": {
+      "repo": "codse/animata",
+      "upstreamRef": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+      "path": "animata/carousel/expandable.tsx",
+      "url": "https://github.com/codse/animata/blob/25c27e5a874c60a56dcc1609df3b2c4f5f8456f8/animata/carousel/expandable.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 264,
+    "cycle": 8,
+    "ref": "animata--expandable",
+    "codeUrl": "/motion-prompt/code/animata--expandable.txt",
+    "previewUrl": "/motion-prompt/components/previews/animata--expandable.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function Daily10ExpandableDemo() {\n  const config = {\"titles\":[\"Dune\",\"Harbor\",\"Pine\"],\"autoPlay\":false}\n  return <Day10Animata><style>{'.day10-image-rail [class*=\"animate-[reveal-up]\"] { animation-fill-mode: both; }'}</style><Expandable className=\"day10-image-rail\" autoPlay={config.autoPlay} list={config.titles.map((title, index) => ({ title, image: day10Artwork(index) }))} /></Day10Animata>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/animata.txt",
+    "attribution": "MIT © Animata",
+    "tags": [
+      "Animata",
+      "expandable",
+      "Expandable",
+      "react"
+    ],
+    "category": "images",
+    "summary": {
+      "zh-CN": "选择图片时该条带扩宽并清晰显示，邻图压窄变虚，标题逐字升起。",
+      "zh-TW": "選擇圖片時該條帶擴寬並清晰顯示，鄰圖壓窄變虛，標題逐字升起。",
+      "en": "Expand the selected image without hiding its compressed neighbors. The active title rises into view."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：并列扩宽图廊",
+      "zh-TW": "請在我的專案加入這個互動：並列擴寬圖廊",
+      "en": "Add this interaction to my project: Expanding image rail"
+    },
+    "spec": {
+      "zh-CN": [
+        "选择图片时该条带扩宽并清晰显示，邻图压窄变虚，标题逐字升起。",
+        "演示参数：{\"titles\":[\"Dune\",\"Harbor\",\"Pine\"],\"autoPlay\":false}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "選擇圖片時該條帶擴寬並清晰顯示，鄰圖壓窄變虛，標題逐字升起。",
+        "示範參數：{\"titles\":[\"Dune\",\"Harbor\",\"Pine\"],\"autoPlay\":false}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Expand the selected image without hiding its compressed neighbors. The active title rises into view.",
+        "Demo parameters: {\"titles\":[\"Dune\",\"Harbor\",\"Pine\"],\"autoPlay\":false}",
+        "Respect reduced motion; pause offscreen and preserve keyboard interaction."
+      ]
+    }
+  },
+  {
+    "pack": "animata",
+    "slug": "transition-list",
+    "id": "N036",
+    "export": "Daily10TransitionListDemo",
+    "component": "TransitionList",
+    "path": "animata/list/transition-list.tsx",
+    "taxonomy": {
+      "path": [
+        "layout",
+        "arrangement"
+      ],
+      "techniques": [],
+      "triggers": [
+        "click"
+      ]
+    },
+    "triggers": [
+      "click"
+    ],
+    "name": {
+      "zh-CN": "队首收拢与逐项出队",
+      "zh-TW": "隊首收攏與逐項出隊",
+      "en": "Collapsing queue head"
+    },
+    "meaning": {
+      "zh-CN": "完成队首任务后，该行缩小并收拢高度，后续任务向上补位。",
+      "zh-TW": "完成隊首任務後，該列縮小並收攏高度，後續任務向上補位。",
+      "en": "Finish the leading task to collapse its height and scale, then let the remaining queue move up."
+    },
+    "use": {
+      "zh-CN": "用于顺序处理本地任务。",
+      "zh-TW": "用於順序處理本機任務。",
+      "en": "Use to show progress through an ordered local queue."
+    },
+    "parameters": {
+      "tasks": [
+        "Review draft",
+        "Check files",
+        "Send notes"
+      ],
+      "autoDrain": false
+    },
+    "source": {
+      "repo": "codse/animata",
+      "upstreamRef": "25c27e5a874c60a56dcc1609df3b2c4f5f8456f8",
+      "path": "animata/list/transition-list.tsx",
+      "url": "https://github.com/codse/animata/blob/25c27e5a874c60a56dcc1609df3b2c4f5f8456f8/animata/list/transition-list.tsx"
+    },
+    "renderer": "dom",
+    "runtime": "React / TypeScript",
+    "width": 576,
+    "height": 324,
+    "no": 265,
+    "cycle": 8,
+    "ref": "animata--transition-list",
+    "codeUrl": "/motion-prompt/code/animata--transition-list.txt",
+    "previewUrl": "/motion-prompt/components/previews/animata--transition-list.html",
+    "install": "npm install react@19.3.1 react-dom@19.3.1 motion@14.9.0 clsx@2.1.1 tailwind-merge@3.7.0 lucide-react@1.66.0",
+    "usage": "export function Daily10TransitionListDemo() {\n  const [offset, setOffset] = useState(0)\n  const { reduced } = usePreviewMotion()\n  const tasks = {\"tasks\":[\"Review draft\",\"Check files\",\"Send notes\"],\"autoDrain\":false}.tasks\n  const items = tasks.slice(offset).map((task, index) => ({ id: task, name: task, icon: offset + index + 1, type: 'Local', amount: offset + index + 1 }))\n  return <Day10Animata result={items.length + ' tasks remaining'}>\n    <div className=\"day10-queue\"><TransitionList itemList={items} autoDrain={false} still={reduced} /></div>\n    <button className=\"day10-control\" onClick={() => setOffset(items.length ? offset + 1 : 0)}>{items.length ? 'Complete first task' : 'Reset queue'}</button>\n  </Day10Animata>\n}",
+    "license": "MIT",
+    "licenseUrl": "/motion-prompt/components/licenses/animata.txt",
+    "attribution": "MIT © Animata",
+    "tags": [
+      "Animata",
+      "transition-list",
+      "TransitionList",
+      "react"
+    ],
+    "category": "arrangement",
+    "summary": {
+      "zh-CN": "完成队首任务后，该行缩小并收拢高度，后续任务向上补位。",
+      "zh-TW": "完成隊首任務後，該列縮小並收攏高度，後續任務向上補位。",
+      "en": "Finish the leading task to collapse its height and scale, then let the remaining queue move up."
+    },
+    "ask": {
+      "zh-CN": "请在我的项目加入这个交互：队首收拢与逐项出队",
+      "zh-TW": "請在我的專案加入這個互動：隊首收攏與逐項出隊",
+      "en": "Add this interaction to my project: Collapsing queue head"
+    },
+    "spec": {
+      "zh-CN": [
+        "完成队首任务后，该行缩小并收拢高度，后续任务向上补位。",
+        "演示参数：{\"tasks\":[\"Review draft\",\"Check files\",\"Send notes\"],\"autoDrain\":false}",
+        "遵循减少动态偏好；离开画面时暂停，保留键盘交互。"
+      ],
+      "zh-TW": [
+        "完成隊首任務後，該列縮小並收攏高度，後續任務向上補位。",
+        "示範參數：{\"tasks\":[\"Review draft\",\"Check files\",\"Send notes\"],\"autoDrain\":false}",
+        "遵循減少動態偏好；離開畫面時暫停，保留鍵盤互動。"
+      ],
+      "en": [
+        "Finish the leading task to collapse its height and scale, then let the remaining queue move up.",
+        "Demo parameters: {\"tasks\":[\"Review draft\",\"Check files\",\"Send notes\"],\"autoDrain\":false}",
         "Respect reduced motion; pause offscreen and preserve keyboard interaction."
       ]
     }
