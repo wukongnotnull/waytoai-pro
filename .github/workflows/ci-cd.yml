@@ -206,7 +206,7 @@ jobs:
 
       - name: Run full tests
         if: needs.changes.outputs.scope == 'full'
-        run: npm test
+        run: npx vitest run --maxWorkers=1 && npm run test:blockhoops
 
       - name: Preserve failed unit browser evidence
         if: failure()

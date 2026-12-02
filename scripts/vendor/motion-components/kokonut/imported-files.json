@@ -454,8 +454,8 @@
       "source": "components/kokonutui/split-flap-text.tsx",
       "target": "components/kokonutui/split-flap-text.tsx",
       "originalSha256": "229788be435b89f02e54ed170157392edf2970ef57b2201752458e3f18d08bd9",
-      "sha256": "7fcac3ed11a249e990a2a39fd11ba8f1f9af31b5bb2da04bd983a2cd346045d0",
-      "adaptation": "module alias only"
+      "sha256": "08a2422823688c517e943990a8a9eea87c7ae0bf0c52e1b8af06c255c561fb4b",
+      "adaptation": "module alias only; clear the active flap overlay when reduced motion is enabled so settled text cannot retain stale flipping halves"
     },
     {
       "source": "components/kokonutui/status-island.tsx",

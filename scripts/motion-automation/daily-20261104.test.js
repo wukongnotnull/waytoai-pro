@@ -109,7 +109,7 @@ it.each([...newDailySlugs].filter(slug=>slug!=='vpn-widget').map(slug=>({slug,de
  let last;try{await expect.poll(async()=>{try{await assertNewMidEndpoint(f,{slug});return true}catch(error){last=error;return false}},{timeout:2500}).toBe(true)}catch(error){throw last??error}
  if(input){await input.press('Escape');await expect.poll(()=>f.getByRole('button',{name:'Country: CN',exact:true}).evaluate(el=>document.activeElement===el)).toBe(true)}
  }catch(error){const out='.audit/mid-parent-order-red';mkdirSync(out,{recursive:true});await page.screenshot({path:out+'/'+slug+'-'+Date.now()+'.png'});throw error}finally{await page.close()}
-})
+},15000)
 
 it.each(['normal','initial','toggle'])('keeps the country portal in its actual host theme with readable selected text in %s mode',async mode=>{
  const page=await browser.newPage({viewport:{width:390,height:640},reducedMotion:mode==='initial'?'reduce':'no-preference'})

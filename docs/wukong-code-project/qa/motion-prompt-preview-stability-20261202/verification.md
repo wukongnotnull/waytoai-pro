@@ -15,8 +15,16 @@
 
 - `npm run build`：通过；46 个页面完成构建，发布安全检查覆盖 5,587 个文件。构建期间出现已有 Node 模块类型与 Sass 弃用警告，不影响退出状态。
 - `npx vitest run scripts/motion-automation/interactive-grid-path.test.js`：1 个测试通过。先在 helper 缺失时运行，测试按预期失败；增加实现后转绿。
+- `npx vitest run scripts/motion-components/manual-20261103.test.js --maxWorkers=1`：6 个测试通过，包含外部源码导入哈希核对。
+- `npx vitest run scripts/motion-automation/daily-20261104.test.js --maxWorkers=1 --testNamePattern=country`：4 个测试通过，覆盖 country-picker 中途减少动态与主题行为。
 - `scripts/motion-automation/daily.mjs --local`：72/72 通过。覆盖 Interactive Grid、Ink Background、Split Flap Text、Status Island；简中、英文、繁中；1280px 和 390px；normal、initial reduce、mid-flight reduce。
 - 完整矩阵 JSON：[`results.json`](./results.json)。8 张代表截图在 [`screenshots/`](./screenshots/)；CI 后续也会上传完整浏览器截图工件。
+
+## PR CI 跟进
+
+- PR CI run `46875977073` 在 `Scoped tests & production build` 的全量测试阶段失败：Vitest worker 达到约 2 GB Node 堆限制；`daily-20261104.test.js` 中 country-picker 中途减少动态用例超过默认 5 秒；Kokonut Split Flap 的导入清单仍记录修改前的 SHA-256。
+- 已将 Split Flap 实际 SHA-256 与减少动态适配说明写回来源清单，重新构建并通过 6 项来源与参考代码检查；相关 country-picker 定向检查 4 项通过。
+- CI 全量测试改为单 worker，以降低并行浏览器夹具的内存峰值；受影响的中途切换用例 timeout 提高到 15 秒。修复已提交并推送后，需以新的 PR CI run 验证；该远端重跑结果尚未验证。
 
 ## 发布状态
 
