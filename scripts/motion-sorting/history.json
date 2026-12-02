@@ -4,40 +4,6 @@
   "timeBasis": "Repository Git committer date, normalized to UTC; first recorded inclusion, not upstream publication or production deployment.",
   "additions": [
     {
-      "commit": "105a6573cc61de954d707a49425a9f3bbf300000",
-      "at": "2026-11-09T21:21:44.000Z",
-      "summary": "Twenty interactive studies from pinned sources.",
-      "files": [
-        "scripts/motion-components/animata-catalog.mjs",
-        "scripts/motion-components/animata.tsx",
-        "scripts/motion-components/kokonut-catalog.mjs",
-        "scripts/motion-components/kokonut.tsx",
-        "public/motion-prompt/components/catalog.json"
-      ],
-      "refs": [
-        "animata--animatedtimeline",
-        "animata--collab-card",
-        "animata--direction-card",
-        "animata--disclose-image",
-        "animata--double-underline",
-        "animata--expandable",
-        "animata--expense-tracker",
-        "animata--interactive-grid",
-        "animata--led-board",
-        "animata--ripple-button",
-        "animata--sleep-tracker",
-        "animata--speed-dial",
-        "animata--transition-list",
-        "animata--webhooks-card",
-        "kokonut--bento-grid",
-        "kokonut--dot-field",
-        "kokonut--marker-text",
-        "kokonut--smooth-tab",
-        "kokonut--split-flap-text",
-        "kokonut--switch-button"
-      ]
-    },
-    {
       "commit": "a325110222c6da38e870c3316011c8651756b79d",
       "at": "2026-11-01T13:08:29.000Z",
       "summary": "First local inclusion of the original 192 Canvas and 200 Lucian DOM examples.",
@@ -923,6 +889,40 @@
         "kokonut--shadow-text",
         "kokonut--attract-button",
         "kokonut--shape-hero"
+      ]
+    },
+    {
+      "commit": "105a6573cc61de954d707a49425a9f3bbf300000",
+      "at": "2026-11-09T21:21:44.000Z",
+      "summary": "Twenty interactive studies from pinned sources.",
+      "files": [
+        "scripts/motion-components/animata-catalog.mjs",
+        "scripts/motion-components/animata.tsx",
+        "scripts/motion-components/kokonut-catalog.mjs",
+        "scripts/motion-components/kokonut.tsx",
+        "public/motion-prompt/components/catalog.json"
+      ],
+      "refs": [
+        "animata--animatedtimeline",
+        "animata--collab-card",
+        "animata--direction-card",
+        "animata--disclose-image",
+        "animata--double-underline",
+        "animata--expandable",
+        "animata--expense-tracker",
+        "animata--interactive-grid",
+        "animata--led-board",
+        "animata--ripple-button",
+        "animata--sleep-tracker",
+        "animata--speed-dial",
+        "animata--transition-list",
+        "animata--webhooks-card",
+        "kokonut--bento-grid",
+        "kokonut--dot-field",
+        "kokonut--marker-text",
+        "kokonut--smooth-tab",
+        "kokonut--split-flap-text",
+        "kokonut--switch-button"
       ]
     },
     {

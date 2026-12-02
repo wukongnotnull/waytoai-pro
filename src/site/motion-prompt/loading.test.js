@@ -206,7 +206,7 @@ it('tracks only visible canvas waits, completes after a successful draw, and ret
   expect(detailRecord.destroy).toHaveBeenCalledOnce()
 })
 
-it.each(['components', 'lucian'])('installs the failure observer before any preview stylesheet (%s)', family => {
+it.each(['components', 'lucian'])('installs the failure observer before linked preview stylesheets (%s)', family => {
   const paths = family === 'components'
     ? JSON.parse(read('components/catalog.json')).map(entry => entry.previewUrl.replace('/motion-prompt/', ''))
     : JSON.parse(read('lucian/catalog.json')).elements.map(entry => 'lucian/previews/' + entry.no + '.html')
@@ -215,6 +215,7 @@ it.each(['components', 'lucian'])('installs the failure observer before any prev
     const clock = html.indexOf('clock.js')
     const stylesheet = html.indexOf('<link rel="stylesheet"')
     expect(clock, path + ' has an early failure observer').toBeGreaterThan(0)
-    expect(clock, path + ' stylesheet errors must be observed').toBeLessThan(stylesheet)
+    if (stylesheet >= 0) expect(clock, path + ' stylesheet errors must be observed').toBeLessThan(stylesheet)
+    else expect(html, path + ' uses a standalone inline stylesheet').toContain('<style')
   }
 })

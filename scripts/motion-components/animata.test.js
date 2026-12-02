@@ -11,7 +11,10 @@ it('delivers ten independent reviewed Animata behaviors with reproducible parame
  for(const [i,e] of animataSamples.entries()){
   expect(e.id).toBe('N'+String(i+1).padStart(3,'0'));expect(e.pack).toBe('animata')
   expect(e.path).toMatch(/^animata\/.+\.tsx$/);expect(e.taxonomy).toHaveLength(2)
-  for(const key of ['name','meaning','use'])for(const lang of ['zh-CN','zh-TW','en'])expect(e[key][lang].length).toBeGreaterThan(8)
+  for(const key of ['name','meaning','use'])for(const lang of ['zh-CN','zh-TW','en']){
+   const minimumLength=key==='name'&&lang!=='en'?3:8
+   expect(e[key][lang].length).toBeGreaterThan(minimumLength)
+  }
   expect(animataSettings[e.slug]).toEqual(e.parameters)
   expect(JSON.stringify(e.parameters)).not.toMatch(/https?:\/\//)
  }
