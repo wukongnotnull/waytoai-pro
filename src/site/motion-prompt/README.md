@@ -24,7 +24,15 @@
 
 ## 当前来源与目录
 
-当前生成目录为原Motion Prompt192项、Lucian200项和外部组件245项，共637项。当前CI前批次基于main `777006ebe361e2c8a8e4dd6544c5cf4475bf1927`（617/225），新增Kokonut K051–K070共20项；沿用锁定来源，不升级项目版本、上游或根依赖。新增命令页、订阅铃、惯性双面卡、详情牌组、分层场景收藏轨道、本地模拟唱片、圆柱液面选择、分裂胶囊导航、异步粒子操作，以及摆字/弦振/挤出/阴影、可抓布料、网点放大镜、雨玻璃、焦散、流体墨字、铁屑磁场和刚体胶囊。暂缓高度重复的滑动确认、颗粒剧透、滚筒时间、地形图和重复导航/表单变形。
+2026-11-24 本地新增指定 Shotcraft 网站全部 **124 张卡片 / 150 种样式**，当前合计 **807 项 = 合并后 657 + 新增 150**。新增项以“时序演示 / Timeline”标明完整场景编排，与可操作产品组件区分；按既有分类混排，不设来源筛选。锁定 `Vincentwei1021/video-shotcraft@59f3e9b9e936ff2bce0e18446226d770a3f2f61f`，Apache-2.0 © 2026 Wei Yihao；Remotion 4.0.484 自有许可单独列出，用户已确认个人或不超过 3 人团队。此段为当前新增状态，下文 617 项和各历史批次数字保留各自验收范围。
+
+导入入口为 `scripts/motion-shotcraft/import.mjs`，清单为同目录 `manifest.json`，可重现适配在 `adapt.mjs`，vendor 原始/适配 SHA 在 `scripts/vendor/motion-shotcraft/imported-files.json`。`npm run build:motion-shotcraft` 生成独立目录、10 个按需加载包、150 个隔离预览、150 份含 npm lock 的完整参考工程和页面中文补充字体；常规 `build:motion-components` 末尾也调用该构建器。新增目录进入图库轻量索引、时间排序、热度统计和来源署名。
+
+演示品牌改为 motion-prompt；原 Logo、逐字口号和独立图元拼装标志均适配，截图改用本地 SVG 界面素材。详情末尾及导出保留真实来源与完整许可证，许可路径为 `/motion-prompt/components/licenses/shotcraft.txt`。预览沿用现有并发/播放预算，提供暂停、定位、重播、键盘操作、离屏管理和减少动态；加载失败显示可读反馈。没有导入预渲染 MP4、第三方 CDN、外部字体或网络服务。
+
+本批定向验收、已知限制、来源差异与截图见[交付记录](../../../docs/wukong-code-project/qa/motion-shotcraft-20261124/verification.md)及[来源审查](../../../docs/wukong-code-project/qa/motion-shotcraft-20261124/source-review.md)。未修改项目版本号；已随 PR #119 合并；GitHub Actions 因账户付款或支出上限限制未启动，尚未部署。
+
+当前生成目录为原Motion Prompt192项、Lucian200项和外部组件265项，共657项。两批日常导入以main `777006ebe361e2c8a8e4dd6544c5cf4475bf1927`（617项、外部225项）为基线，共新增40项；其中本段列出Kokonut K051–K070的20项。沿用锁定来源，不升级项目版本、上游或根依赖。新增命令页、订阅铃、惯性双面卡、详情牌组、分层场景收藏轨道、本地模拟唱片、圆柱液面选择、分裂胶囊导航、异步粒子操作，以及摆字/弦振/挤出/阴影、可抓布料、网点放大镜、雨玻璃、焦散、流体墨字、铁屑磁场和刚体胶囊。暂缓高度重复的滑动确认、颗粒剧透、滚筒时间、地形图和重复导航/表单变形。
 
 本轮按用户要求完成必要本地验收、提交、推送与PR，CI与上线未计完成。唯一记录入口见[11月7日CI前交付](../../../docs/wukong-code-project/qa/motion-preci-20261107/verification.md)。既有[11月6日二十项](../../../docs/wukong-code-project/qa/motion-daily-20261106/verification.md)和[11月5日二十项](../../../docs/wukong-code-project/qa/motion-daily-20261105/verification.md)保留原始基线与验证范围。候选、重复、修复、未验收项不计新增。
 
