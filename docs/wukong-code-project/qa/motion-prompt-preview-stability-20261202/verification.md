@@ -26,6 +26,7 @@
 - 已将 Split Flap 实际 SHA-256 与减少动态适配说明写回来源清单，重新构建并通过 6 项来源与参考代码检查；相关 country-picker 定向检查 4 项通过。
 - 两个 CI job（仓库默认 Node 与 Node 20）的全量 Vitest 均改为单 worker，以降低并行浏览器夹具的内存峰值；受影响的中途切换用例 timeout 提高到 15 秒。
 - 后续 PR CI run `46879264563` 在仓库 workflow 契约测试处失败，因为契约仍要求工作流字面调用 `npm test`。已更新契约来验证新单 worker 命令；`npx vitest run src/ci-cd-contract.test.js --maxWorkers=1` 的 15 项通过。待最新提交的完整远端 CI 验证。
+- PR CI run `46880855444` 的 Node 20 全量 job 通过；仓库默认 Node 22 job 的 1,797 项中 1,792 项完成后 worker 仍因约 2 GB 默认堆上限退出。Node 22 全量测试步骤现指定 4 GB 堆上限；该调整待最新 CI run 验证。
 
 ## 发布状态
 
