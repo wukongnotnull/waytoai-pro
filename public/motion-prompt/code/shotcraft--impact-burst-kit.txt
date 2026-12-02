@@ -1,0 +1,2720 @@
+Motion Prompt — Impact Burst Kit · Timeline
+Source: https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/slam-entrance-moves/ImpactBurstKit.tsx
+Apache-2.0 © 2026 Wei Yihao. Remotion License applies separately (included below).
+Create the named files, run npm ci, then npm run dev or npm run build.
+This is a timed Remotion composition, not an interactive product widget. Replace demo data through the included named source files; keep frame timing and scene dimensions consistent.
+
+===== package.json =====
+{
+  "name": "motion-prompt-study",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.484",
+    "@remotion/player": "4.0.484"
+  },
+  "devDependencies": {
+    "vite": "6.4.3"
+  }
+}
+
+===== package-lock.json =====
+{
+  "name": "motion-prompt-study",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "dependencies": {
+        "@remotion/player": "4.0.484",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "remotion": "4.0.484"
+      },
+      "devDependencies": {
+        "vite": "6.4.3"
+      },
+      "name": "motion-prompt-study"
+    },
+    "node_modules/@esbuild/aix-ppc64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/aix-ppc64/-/aix-ppc64-0.25.12.tgz",
+      "integrity": "sha512-Hhmwd6CInZ3dwpuGTF8fJG6yoWmsToE+vYgD4nytZVxcu1ulHpUQRAB1UJ8+N1Am3Mz4+xOByoQoSZf4D+CpkA==",
+      "cpu": [
+        "ppc64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "aix"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/android-arm": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/android-arm/-/android-arm-0.25.12.tgz",
+      "integrity": "sha512-VJ+sKvNA/GE7Ccacc9Cha7bpS8nyzVv0jdVgwNDaR4gDMC/2TTRc33Ip8qrNYUcpkOHUT5OZ0bUcNNVZQ9RLlg==",
+      "cpu": [
+        "arm"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/android-arm64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/android-arm64/-/android-arm64-0.25.12.tgz",
+      "integrity": "sha512-6AAmLG7zwD1Z159jCKPvAxZd4y/VTO0VkprYy+3N2FtJ8+BQWFXU+OxARIwA46c5tdD9SsKGZ/1ocqBS/gAKHg==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/android-x64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/android-x64/-/android-x64-0.25.12.tgz",
+      "integrity": "sha512-5jbb+2hhDHx5phYR2By8GTWEzn6I9UqR11Kwf22iKbNpYrsmRB18aX/9ivc5cabcUiAT/wM+YIZ6SG9QO6a8kg==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/darwin-arm64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.25.12.tgz",
+      "integrity": "sha512-N3zl+lxHCifgIlcMUP5016ESkeQjLj/959RxxNYIthIg+CQHInujFuXeWbWMgnTo4cp5XVHqFPmpyu9J65C1Yg==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/darwin-x64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/darwin-x64/-/darwin-x64-0.25.12.tgz",
+      "integrity": "sha512-HQ9ka4Kx21qHXwtlTUVbKJOAnmG1ipXhdWTmNXiPzPfWKpXqASVcWdnf2bnL73wgjNrFXAa3yYvBSd9pzfEIpA==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/freebsd-arm64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/freebsd-arm64/-/freebsd-arm64-0.25.12.tgz",
+      "integrity": "sha512-gA0Bx759+7Jve03K1S0vkOu5Lg/85dou3EseOGUes8flVOGxbhDDh/iZaoek11Y8mtyKPGF3vP8XhnkDEAmzeg==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/freebsd-x64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/freebsd-x64/-/freebsd-x64-0.25.12.tgz",
+      "integrity": "sha512-TGbO26Yw2xsHzxtbVFGEXBFH0FRAP7gtcPE7P5yP7wGy7cXK2oO7RyOhL5NLiqTlBh47XhmIUXuGciXEqYFfBQ==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-arm": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-arm/-/linux-arm-0.25.12.tgz",
+      "integrity": "sha512-lPDGyC1JPDou8kGcywY0YILzWlhhnRjdof3UlcoqYmS9El818LLfJJc3PXXgZHrHCAKs/Z2SeZtDJr5MrkxtOw==",
+      "cpu": [
+        "arm"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-arm64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.25.12.tgz",
+      "integrity": "sha512-8bwX7a8FghIgrupcxb4aUmYDLp8pX06rGh5HqDT7bB+8Rdells6mHvrFHHW2JAOPZUbnjUpKTLg6ECyzvas2AQ==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-ia32": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-ia32/-/linux-ia32-0.25.12.tgz",
+      "integrity": "sha512-0y9KrdVnbMM2/vG8KfU0byhUN+EFCny9+8g202gYqSSVMonbsCfLjUO+rCci7pM0WBEtz+oK/PIwHkzxkyharA==",
+      "cpu": [
+        "ia32"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-loong64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-loong64/-/linux-loong64-0.25.12.tgz",
+      "integrity": "sha512-h///Lr5a9rib/v1GGqXVGzjL4TMvVTv+s1DPoxQdz7l/AYv6LDSxdIwzxkrPW438oUXiDtwM10o9PmwS/6Z0Ng==",
+      "cpu": [
+        "loong64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-mips64el": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-mips64el/-/linux-mips64el-0.25.12.tgz",
+      "integrity": "sha512-iyRrM1Pzy9GFMDLsXn1iHUm18nhKnNMWscjmp4+hpafcZjrr2WbT//d20xaGljXDBYHqRcl8HnxbX6uaA/eGVw==",
+      "cpu": [
+        "mips64el"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-ppc64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-ppc64/-/linux-ppc64-0.25.12.tgz",
+      "integrity": "sha512-9meM/lRXxMi5PSUqEXRCtVjEZBGwB7P/D4yT8UG/mwIdze2aV4Vo6U5gD3+RsoHXKkHCfSxZKzmDssVlRj1QQA==",
+      "cpu": [
+        "ppc64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-riscv64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-riscv64/-/linux-riscv64-0.25.12.tgz",
+      "integrity": "sha512-Zr7KR4hgKUpWAwb1f3o5ygT04MzqVrGEGXGLnj15YQDJErYu/BGg+wmFlIDOdJp0PmB0lLvxFIOXZgFRrdjR0w==",
+      "cpu": [
+        "riscv64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-s390x": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-s390x/-/linux-s390x-0.25.12.tgz",
+      "integrity": "sha512-MsKncOcgTNvdtiISc/jZs/Zf8d0cl/t3gYWX8J9ubBnVOwlk65UIEEvgBORTiljloIWnBzLs4qhzPkJcitIzIg==",
+      "cpu": [
+        "s390x"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-x64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.25.12.tgz",
+      "integrity": "sha512-uqZMTLr/zR/ed4jIGnwSLkaHmPjOjJvnm6TVVitAa08SLS9Z0VM8wIRx7gWbJB5/J54YuIMInDquWyYvQLZkgw==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/netbsd-arm64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/netbsd-arm64/-/netbsd-arm64-0.25.12.tgz",
+      "integrity": "sha512-xXwcTq4GhRM7J9A8Gv5boanHhRa/Q9KLVmcyXHCTaM4wKfIpWkdXiMog/KsnxzJ0A1+nD+zoecuzqPmCRyBGjg==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "netbsd"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/netbsd-x64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/netbsd-x64/-/netbsd-x64-0.25.12.tgz",
+      "integrity": "sha512-Ld5pTlzPy3YwGec4OuHh1aCVCRvOXdH8DgRjfDy/oumVovmuSzWfnSJg+VtakB9Cm0gxNO9BzWkj6mtO1FMXkQ==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "netbsd"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/openbsd-arm64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/openbsd-arm64/-/openbsd-arm64-0.25.12.tgz",
+      "integrity": "sha512-fF96T6KsBo/pkQI950FARU9apGNTSlZGsv1jZBAlcLL1MLjLNIWPBkj5NlSz8aAzYKg+eNqknrUJ24QBybeR5A==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "openbsd"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/openbsd-x64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/openbsd-x64/-/openbsd-x64-0.25.12.tgz",
+      "integrity": "sha512-MZyXUkZHjQxUvzK7rN8DJ3SRmrVrke8ZyRusHlP+kuwqTcfWLyqMOE3sScPPyeIXN/mDJIfGXvcMqCgYKekoQw==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "openbsd"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/openharmony-arm64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/openharmony-arm64/-/openharmony-arm64-0.25.12.tgz",
+      "integrity": "sha512-rm0YWsqUSRrjncSXGA7Zv78Nbnw4XL6/dzr20cyrQf7ZmRcsovpcRBdhD43Nuk3y7XIoW2OxMVvwuRvk9XdASg==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "openharmony"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/sunos-x64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/sunos-x64/-/sunos-x64-0.25.12.tgz",
+      "integrity": "sha512-3wGSCDyuTHQUzt0nV7bocDy72r2lI33QL3gkDNGkod22EsYl04sMf0qLb8luNKTOmgF/eDEDP5BFNwoBKH441w==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "sunos"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/win32-arm64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/win32-arm64/-/win32-arm64-0.25.12.tgz",
+      "integrity": "sha512-rMmLrur64A7+DKlnSuwqUdRKyd3UE7oPJZmnljqEptesKM8wx9J8gx5u0+9Pq0fQQW8vqeKebwNXdfOyP+8Bsg==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/win32-ia32": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/win32-ia32/-/win32-ia32-0.25.12.tgz",
+      "integrity": "sha512-HkqnmmBoCbCwxUKKNPBixiWDGCpQGVsrQfJoVGYLPT41XWF8lHuE5N6WhVia2n4o5QK5M4tYr21827fNhi4byQ==",
+      "cpu": [
+        "ia32"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/win32-x64": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.25.12.tgz",
+      "integrity": "sha512-alJC0uCZpTFrSL0CCDjcgleBXPnCrEAhTBILpeAp7M/OFgoqtAetfBzX0xM00MUsVVPpVjlPuMbREqnZCXaTnA==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@remotion/player": {
+      "version": "4.0.484",
+      "resolved": "https://registry.npmjs.org/@remotion/player/-/player-4.0.484.tgz",
+      "integrity": "sha512-GdlYGl+Y+9aOqHy+/5IEynt/ZGfDATUXlC5WrHegXyNCw4zFaCmfXC6FLtfZNEYOdwMLZ0drQehrdzs5qONL8w==",
+      "license": "SEE LICENSE IN LICENSE.md",
+      "dependencies": {
+        "remotion": "4.0.484"
+      },
+      "peerDependencies": {
+        "react": ">=16.8.0",
+        "react-dom": ">=16.8.0"
+      }
+    },
+    "node_modules/@rollup/rollup-android-arm-eabi": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-android-arm-eabi/-/rollup-android-arm-eabi-4.68.8.tgz",
+      "integrity": "sha512-7l9FdeCGjhmMTVePgndK4t9u5tLR+VuTTMoyc0PscqZDdYjS07ZsQ0vQYsWsODu/ZZYPG7WVJwbUZ77n1hVT+w==",
+      "cpu": [
+        "arm"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ]
+    },
+    "node_modules/@rollup/rollup-android-arm64": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-android-arm64/-/rollup-android-arm64-4.68.8.tgz",
+      "integrity": "sha512-kXkkIiJujBjArHwEToz99BQqIqibn4xdV6SjsoaxuZzvLUCVEzoHQ1Lp62m7xOhpLRpWpCtxL2ZUy/ADKuz9/g==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ]
+    },
+    "node_modules/@rollup/rollup-android-x64": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-android-x64/-/rollup-android-x64-4.68.8.tgz",
+      "integrity": "sha512-KYoBygnHs3zUOLR0z7SaqhMnUrSF9pbuTOJT/uHK3PrgCXdv/xaMubZD8jCpg6NTo46deasLgZRq38xFTyu8uw==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ]
+    },
+    "node_modules/@rollup/rollup-darwin-arm64": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-darwin-arm64/-/rollup-darwin-arm64-4.68.8.tgz",
+      "integrity": "sha512-YmBUNjgm5bsjOByO+H1TFbuGZe+ZnHcYtPXYj9+L1cwTu/BG8zjuUzO2PH9KwS85P0UH+WJDSb+mQ2hqjp5uBQ==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ]
+    },
+    "node_modules/@rollup/rollup-darwin-x64": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-darwin-x64/-/rollup-darwin-x64-4.68.8.tgz",
+      "integrity": "sha512-XMX5ybuOmkwiM13KJtsBxakZ69pyaR9thRYU2fMejhaB0VuzLMIkIc+9TBsu2rv34eEf6XaSMOaLOyEgHGWHTQ==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ]
+    },
+    "node_modules/@rollup/rollup-freebsd-arm64": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-freebsd-arm64/-/rollup-freebsd-arm64-4.68.8.tgz",
+      "integrity": "sha512-WuBXScWJDaqPJKwVrotUe1sM9DHWMN937C23RClt0MVHVt7A1rBy285ZfZTLccPEVMxmGJMt2jvdHMOI33lrKA==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ]
+    },
+    "node_modules/@rollup/rollup-freebsd-x64": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-freebsd-x64/-/rollup-freebsd-x64-4.68.8.tgz",
+      "integrity": "sha512-kegwGqP3rMenEMaKo8OzMBb5WvLW2h2jrQ3iKuYptTTF8C/yuxz+hinjBPrtYuIPLJDwxHc/hv2e4u5pmrqo9A==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-arm-gnueabihf": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-arm-gnueabihf/-/rollup-linux-arm-gnueabihf-4.68.8.tgz",
+      "integrity": "sha512-Qct0oLM1zGNbvqs1udQnuchg+Q9uHbkMcQqCfs3M7foNn7HvEkUypfFn9o5fklimUI5OF3A2nMknd4/vrEyeVg==",
+      "cpu": [
+        "arm"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-arm-musleabihf": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-arm-musleabihf/-/rollup-linux-arm-musleabihf-4.68.8.tgz",
+      "integrity": "sha512-xTH5vD+lW/5MU3kL/Op8RSSG/O9fxUQZuJcSBmmBeYem9uXYvCq6PDHx/oDSNeyLD/p4pGujG2PVI0R8MjAhSw==",
+      "cpu": [
+        "arm"
+      ],
+      "dev": true,
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-arm64-gnu": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-arm64-gnu/-/rollup-linux-arm64-gnu-4.68.8.tgz",
+      "integrity": "sha512-lPPStmynSHvwWpSrAsuemPFB+EWFObXjwz44EK4Hph47U6SBAk1Kehq5MkI7i8EYVjrXddaAV7YkJH8mX8QSZQ==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-arm64-musl": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-arm64-musl/-/rollup-linux-arm64-musl-4.68.8.tgz",
+      "integrity": "sha512-kZkvIYAihM6l6M+giSUHayDDf/JL+TYR5bYWiAX7/jUFWvMkMmysA4GV2F0HOsXQNEyctW3x1xLjww1GqW7Q1w==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-loong64-gnu": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-loong64-gnu/-/rollup-linux-loong64-gnu-4.68.8.tgz",
+      "integrity": "sha512-XZKLEIY977OJr6zUtK6nlQcLXme34c8HqVp3+WmKQxKVN6Nj+b9qE3ZHWIDHXznHJsGl2AsaMOgB0GL0fkZGUg==",
+      "cpu": [
+        "loong64"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-loong64-musl": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-loong64-musl/-/rollup-linux-loong64-musl-4.68.8.tgz",
+      "integrity": "sha512-+sN+Fj6F9suk8SkL6boIfXDmj9iJwSKPCTeCy8/pfTOHuzNX+duhTb9uyj6154oVK8Odl5zgL4DXRZzXjsRKcw==",
+      "cpu": [
+        "loong64"
+      ],
+      "dev": true,
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-ppc64-gnu": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-gnu/-/rollup-linux-ppc64-gnu-4.68.8.tgz",
+      "integrity": "sha512-EBCu3uDFaGwSodUl+XR8yubvVFUkSo6QK9YAIOV1vljqntzTF2/mXLM6utgLaSGf/8oM+qEe8Ai0Jd4+tyMoIQ==",
+      "cpu": [
+        "ppc64"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-ppc64-musl": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-musl/-/rollup-linux-ppc64-musl-4.68.8.tgz",
+      "integrity": "sha512-hRC0jWdsLBckCijx2wiUfk7zW1SqEW47yMsCNoDGmQfoqq0AjW+9UYZqxg3LTmG76PyHNdNGBSuspB3CqrhGIA==",
+      "cpu": [
+        "ppc64"
+      ],
+      "dev": true,
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-riscv64-gnu": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-gnu/-/rollup-linux-riscv64-gnu-4.68.8.tgz",
+      "integrity": "sha512-OZKrTRWyGnLITUTipbeXDdtb2dxQPyFk/Fbw9qER8pIvd2Ja9hHELkY0Fv5p9yYYkimqtzVhApKKXGv0cWGQGw==",
+      "cpu": [
+        "riscv64"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-riscv64-musl": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-musl/-/rollup-linux-riscv64-musl-4.68.8.tgz",
+      "integrity": "sha512-HmhSRSQ+dOeOntPfmYux4rCpOQLtsGbcGLQu4nm8ig3tuVqe/bKfDHorg36LKAqYq4X/nwFr79ImtaFHHsn4ug==",
+      "cpu": [
+        "riscv64"
+      ],
+      "dev": true,
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-s390x-gnu": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-s390x-gnu/-/rollup-linux-s390x-gnu-4.68.8.tgz",
+      "integrity": "sha512-wk1Ci1hsMREaBELoKPSnzRAh1oUULI+8kfb2F5vVmTD2IcfR9AKMskCusizZhIAvojOtPZihPj4OdKy6ifZwhQ==",
+      "cpu": [
+        "s390x"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-x64-gnu": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.68.8.tgz",
+      "integrity": "sha512-mDufoUJ6fnKZnCyjV3sGEDvXQQkM6j1UmINHheGX4Emau3TZWJzX3sCVmbzkNB+W2G84BiFQdDCcF09lv0i0VA==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-x64-musl": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-x64-musl/-/rollup-linux-x64-musl-4.68.8.tgz",
+      "integrity": "sha512-7EGVL9rYRYQZe3UC8JQzfBN9rxk484Rfs4u/yGWumTYKUdJt6tmdP+0Y3qHvAvzJCQ+JQM5rSqZbVyrJARlGpA==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-openbsd-x64": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-openbsd-x64/-/rollup-openbsd-x64-4.68.8.tgz",
+      "integrity": "sha512-Umklz+QSGwKWQVlVrsMJrwFx1oNRYHgrxSGiZM8pJCMpzWnMDMinDhPILf0BvRXfA1QOArsDcs+AE7Jd6dQxvA==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "openbsd"
+      ]
+    },
+    "node_modules/@rollup/rollup-openharmony-arm64": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-openharmony-arm64/-/rollup-openharmony-arm64-4.68.8.tgz",
+      "integrity": "sha512-BlRp6uzQDK5rczAdaXQ8dlSIRFRlkDRBqpb8GGtv8iwZxQdOjoigdFU5t5dcxpnpU0caMoT9mH27MyAl4dWwKw==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "openharmony"
+      ]
+    },
+    "node_modules/@rollup/rollup-win32-arm64-msvc": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-arm64-msvc/-/rollup-win32-arm64-msvc-4.68.8.tgz",
+      "integrity": "sha512-Sc8Mkf/fVfcV0hBJNDRIM82BjS4kJn2Of0jP8dgQ+TodquxtCZ/5D6FgSsY3uN5IBmNi8Zrb/OHd60IEYKaw+Q==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ]
+    },
+    "node_modules/@rollup/rollup-win32-ia32-msvc": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-ia32-msvc/-/rollup-win32-ia32-msvc-4.68.8.tgz",
+      "integrity": "sha512-XPTFXclN+I+Cfu3ONWDsw+uvgSZjTJa1B2u2EvtdKlSdgNU6mrOZdgeaMkvN+2T2KPTEXn6fnRY8IODlRg3/Tg==",
+      "cpu": [
+        "ia32"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ]
+    },
+    "node_modules/@rollup/rollup-win32-x64-gnu": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.68.8.tgz",
+      "integrity": "sha512-63dWiHgvpWcienfdr465lT3SIn4u3535vbDfaLKhSn0F2KJ06bbcUsewDGJZUPZCbJ67qESrPDhb85UnWdb5ew==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ]
+    },
+    "node_modules/@rollup/rollup-win32-x64-msvc": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.68.8.tgz",
+      "integrity": "sha512-/W1LBsMeQAdiCuH3Z2gkRspl3mlxL+butknhq4vXjmxO45vuT08BqhehxDoE4YS+m6s9lhpq6M9/PjTEAg8PYw==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ]
+    },
+    "node_modules/@types/estree": {
+      "version": "1.0.10",
+      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.10.tgz",
+      "integrity": "sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g==",
+      "dev": true,
+      "license": "MIT"
+    },
+    "node_modules/esbuild": {
+      "version": "0.25.12",
+      "resolved": "https://registry.npmjs.org/esbuild/-/esbuild-0.25.12.tgz",
+      "integrity": "sha512-bbPBYYrtZbkt6Os6FiTLCTFxvq4tt3JKall1vRwshA3fdVztsLAatFaZobhkBC8/BrPetoa0oksYoKXoG4ryJg==",
+      "dev": true,
+      "hasInstallScript": true,
+      "license": "MIT",
+      "bin": {
+        "esbuild": "bin/esbuild"
+      },
+      "engines": {
+        "node": ">=18"
+      },
+      "optionalDependencies": {
+        "@esbuild/aix-ppc64": "0.25.12",
+        "@esbuild/android-arm": "0.25.12",
+        "@esbuild/android-arm64": "0.25.12",
+        "@esbuild/android-x64": "0.25.12",
+        "@esbuild/darwin-arm64": "0.25.12",
+        "@esbuild/darwin-x64": "0.25.12",
+        "@esbuild/freebsd-arm64": "0.25.12",
+        "@esbuild/freebsd-x64": "0.25.12",
+        "@esbuild/linux-arm": "0.25.12",
+        "@esbuild/linux-arm64": "0.25.12",
+        "@esbuild/linux-ia32": "0.25.12",
+        "@esbuild/linux-loong64": "0.25.12",
+        "@esbuild/linux-mips64el": "0.25.12",
+        "@esbuild/linux-ppc64": "0.25.12",
+        "@esbuild/linux-riscv64": "0.25.12",
+        "@esbuild/linux-s390x": "0.25.12",
+        "@esbuild/linux-x64": "0.25.12",
+        "@esbuild/netbsd-arm64": "0.25.12",
+        "@esbuild/netbsd-x64": "0.25.12",
+        "@esbuild/openbsd-arm64": "0.25.12",
+        "@esbuild/openbsd-x64": "0.25.12",
+        "@esbuild/openharmony-arm64": "0.25.12",
+        "@esbuild/sunos-x64": "0.25.12",
+        "@esbuild/win32-arm64": "0.25.12",
+        "@esbuild/win32-ia32": "0.25.12",
+        "@esbuild/win32-x64": "0.25.12"
+      }
+    },
+    "node_modules/fdir": {
+      "version": "6.5.0",
+      "resolved": "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz",
+      "integrity": "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==",
+      "dev": true,
+      "license": "MIT",
+      "engines": {
+        "node": ">=12.0.0"
+      },
+      "peerDependencies": {
+        "picomatch": "^3 || ^4"
+      },
+      "peerDependenciesMeta": {
+        "picomatch": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/fsevents": {
+      "version": "2.3.3",
+      "resolved": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz",
+      "integrity": "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==",
+      "dev": true,
+      "hasInstallScript": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": "^8.16.0 || ^10.6.0 || >=11.0.0"
+      }
+    },
+    "node_modules/nanoid": {
+      "version": "3.3.20",
+      "resolved": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz",
+      "integrity": "sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==",
+      "dev": true,
+      "funding": [
+        {
+          "type": "github",
+          "url": "https://github.com/sponsors/ai"
+        }
+      ],
+      "license": "MIT",
+      "bin": {
+        "nanoid": "bin/nanoid.cjs"
+      },
+      "engines": {
+        "node": "^10 || ^12 || ^13.7 || ^14 || >=15.0.1"
+      }
+    },
+    "node_modules/picocolors": {
+      "version": "1.1.1",
+      "resolved": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+      "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==",
+      "dev": true,
+      "license": "ISC"
+    },
+    "node_modules/picomatch": {
+      "version": "4.0.7",
+      "resolved": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz",
+      "integrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==",
+      "dev": true,
+      "license": "MIT",
+      "engines": {
+        "node": ">=12"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/jonschlinkert"
+      }
+    },
+    "node_modules/postcss": {
+      "version": "8.5.33",
+      "resolved": "https://registry.npmjs.org/postcss/-/postcss-8.5.33.tgz",
+      "integrity": "sha512-RVHEU9/Pp1Fnjr/MpAJsZoADukCKhfIi15OunEYiGktIkYLkPVvC1sioWolGDS7XByMTx9m/IGbro0Js13zhnQ==",
+      "dev": true,
+      "funding": [
+        {
+          "type": "opencollective",
+          "url": "https://opencollective.com/postcss/"
+        },
+        {
+          "type": "tidelift",
+          "url": "https://tidelift.com/funding/github/npm/postcss"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/sponsors/ai"
+        }
+      ],
+      "license": "MIT",
+      "dependencies": {
+        "nanoid": "^3.3.20",
+        "picocolors": "^1.1.1",
+        "source-map-js": "^1.2.2"
+      },
+      "engines": {
+        "node": "^10 || ^12 || >=14"
+      }
+    },
+    "node_modules/react": {
+      "version": "19.3.1",
+      "resolved": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+      "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=0.10.0"
+      }
+    },
+    "node_modules/react-dom": {
+      "version": "19.3.1",
+      "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+      "integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==",
+      "license": "MIT",
+      "dependencies": {
+        "scheduler": "^0.28.0"
+      },
+      "peerDependencies": {
+        "react": "^19.3.1"
+      }
+    },
+    "node_modules/remotion": {
+      "version": "4.0.484",
+      "resolved": "https://registry.npmjs.org/remotion/-/remotion-4.0.484.tgz",
+      "integrity": "sha512-UJTgWindeUPqn5TTb55qOtRFhh96uTfVqJN20qb0ggi5Qq/T1OEY2nu1yi4CEbsM/+tpFDHV1aecrtrDykcdlA==",
+      "license": "SEE LICENSE IN LICENSE.md",
+      "peerDependencies": {
+        "react": ">=16.8.0",
+        "react-dom": ">=16.8.0"
+      }
+    },
+    "node_modules/rollup": {
+      "version": "4.68.8",
+      "resolved": "https://registry.npmjs.org/rollup/-/rollup-4.68.8.tgz",
+      "integrity": "sha512-IHx4DeeTGhoAPke6p1Wlg0JEQFyQoZQQjEe1iD+nhEERk7eoeHK9zyOpVJiGc54Z1MCgI96rN1tD7Ttub8XyPA==",
+      "dev": true,
+      "license": "MIT",
+      "dependencies": {
+        "@types/estree": "^1.0.10"
+      },
+      "bin": {
+        "rollup": "dist/bin/rollup"
+      },
+      "engines": {
+        "node": ">=18.0.0",
+        "npm": ">=8.0.0"
+      },
+      "optionalDependencies": {
+        "@rollup/rollup-android-arm-eabi": "4.68.8",
+        "@rollup/rollup-android-arm64": "4.68.8",
+        "@rollup/rollup-android-x64": "4.68.8",
+        "@rollup/rollup-darwin-arm64": "4.68.8",
+        "@rollup/rollup-darwin-x64": "4.68.8",
+        "@rollup/rollup-freebsd-arm64": "4.68.8",
+        "@rollup/rollup-freebsd-x64": "4.68.8",
+        "@rollup/rollup-linux-arm-gnueabihf": "4.68.8",
+        "@rollup/rollup-linux-arm-musleabihf": "4.68.8",
+        "@rollup/rollup-linux-arm64-gnu": "4.68.8",
+        "@rollup/rollup-linux-arm64-musl": "4.68.8",
+        "@rollup/rollup-linux-loong64-gnu": "4.68.8",
+        "@rollup/rollup-linux-loong64-musl": "4.68.8",
+        "@rollup/rollup-linux-ppc64-gnu": "4.68.8",
+        "@rollup/rollup-linux-ppc64-musl": "4.68.8",
+        "@rollup/rollup-linux-riscv64-gnu": "4.68.8",
+        "@rollup/rollup-linux-riscv64-musl": "4.68.8",
+        "@rollup/rollup-linux-s390x-gnu": "4.68.8",
+        "@rollup/rollup-linux-x64-gnu": "4.68.8",
+        "@rollup/rollup-linux-x64-musl": "4.68.8",
+        "@rollup/rollup-openbsd-x64": "4.68.8",
+        "@rollup/rollup-openharmony-arm64": "4.68.8",
+        "@rollup/rollup-win32-arm64-msvc": "4.68.8",
+        "@rollup/rollup-win32-ia32-msvc": "4.68.8",
+        "@rollup/rollup-win32-x64-gnu": "4.68.8",
+        "@rollup/rollup-win32-x64-msvc": "4.68.8",
+        "fsevents": "~2.3.2"
+      }
+    },
+    "node_modules/scheduler": {
+      "version": "0.28.0",
+      "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz",
+      "integrity": "sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==",
+      "license": "MIT"
+    },
+    "node_modules/source-map-js": {
+      "version": "1.2.4",
+      "resolved": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.4.tgz",
+      "integrity": "sha512-J7ZjMvHd9O1fcT/5V09QWaaSl2BbWx3F6O08spde82Namf9UB0GxRVIPiNbVsdKkoizHiSpTodo3vp2bAy91MA==",
+      "dev": true,
+      "license": "BSD-3-Clause",
+      "engines": {
+        "node": ">=6.0.0"
+      }
+    },
+    "node_modules/tinyglobby": {
+      "version": "0.2.17",
+      "resolved": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz",
+      "integrity": "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==",
+      "dev": true,
+      "license": "MIT",
+      "dependencies": {
+        "fdir": "^6.5.0",
+        "picomatch": "^4.0.4"
+      },
+      "engines": {
+        "node": ">=12.0.0"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/SuperchupuDev"
+      }
+    },
+    "node_modules/vite": {
+      "version": "6.4.3",
+      "resolved": "https://registry.npmjs.org/vite/-/vite-6.4.3.tgz",
+      "integrity": "sha512-NTKlcQjlAK7MlQoyb6LgaqHc8sso/pVyUJYWMws3jg21uTJw/LddqIFPcPqP6PzpgbIcZyKI85sFE4HBrQDA8A==",
+      "dev": true,
+      "license": "MIT",
+      "dependencies": {
+        "esbuild": "^0.25.0",
+        "fdir": "^6.4.4",
+        "picomatch": "^4.0.2",
+        "postcss": "^8.5.3",
+        "rollup": "^4.34.9",
+        "tinyglobby": "^0.2.13"
+      },
+      "bin": {
+        "vite": "bin/vite.js"
+      },
+      "engines": {
+        "node": "^18.0.0 || ^20.0.0 || >=22.0.0"
+      },
+      "funding": {
+        "url": "https://github.com/vitejs/vite?sponsor=1"
+      },
+      "optionalDependencies": {
+        "fsevents": "~2.3.3"
+      },
+      "peerDependencies": {
+        "@types/node": "^18.0.0 || ^20.0.0 || >=22.0.0",
+        "jiti": ">=1.21.0",
+        "less": "*",
+        "lightningcss": "^1.21.0",
+        "sass": "*",
+        "sass-embedded": "*",
+        "stylus": "*",
+        "sugarss": "*",
+        "terser": "^5.16.0",
+        "tsx": "^4.8.1",
+        "yaml": "^2.4.2"
+      },
+      "peerDependenciesMeta": {
+        "@types/node": {
+          "optional": true
+        },
+        "jiti": {
+          "optional": true
+        },
+        "less": {
+          "optional": true
+        },
+        "lightningcss": {
+          "optional": true
+        },
+        "sass": {
+          "optional": true
+        },
+        "sass-embedded": {
+          "optional": true
+        },
+        "stylus": {
+          "optional": true
+        },
+        "sugarss": {
+          "optional": true
+        },
+        "terser": {
+          "optional": true
+        },
+        "tsx": {
+          "optional": true
+        },
+        "yaml": {
+          "optional": true
+        }
+      }
+    }
+  }
+}
+
+
+===== index.html =====
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/scripts/motion-shotcraft/preview.css"></head><body data-sample="impact-burst-kit"><div id="root"></div><script type="module" src="/scripts/motion-shotcraft/entry.tsx"></script></body></html>
+
+===== vite.config.js =====
+import {defineConfig} from 'vite';export default defineConfig({esbuild:{jsx:'automatic'},build:{outDir:'dist'}});
+
+===== scripts/motion-shotcraft/entry.tsx =====
+import {mount,flashScene} from './host';
+import {ImpactBurstKit as C0} from '../vendor/motion-shotcraft/demos/effects/slam-entrance-moves/ImpactBurstKit.tsx';
+mount({"impact-burst-kit":{component:C0,slug:"impact-burst-kit",durationInFrames:140}});
+
+
+===== scripts/motion-shotcraft/host.tsx =====
+import React, {useEffect, useRef, useState} from 'react'
+import {createRoot} from 'react-dom/client'
+import {Player, type PlayerRef} from '@remotion/player'
+import {AbsoluteFill, Sequence} from 'remotion'
+import {playbackAllowed, readParentState} from './playback.mjs'
+
+// Listener is installed in the HTML before the deferred bundle loads. Parent
+// offscreen/reduced-motion messages must not be lost during a cold load.
+declare global {interface Window {mpShotcraftState?: {playing:boolean,reduced:boolean}}}
+type Demo = {component:React.ComponentType<any>,durationInFrames:number,slug:string}
+const query=new URLSearchParams(location.search)
+const interactive=true
+let locale=query.get('locale') || 'en'
+try { const path=new URL(document.referrer).pathname; locale=path.startsWith('/zh-TW/')?'zh-TW':path.startsWith('/en/')?'en':document.referrer?'zh-CN':locale } catch {}
+const labels=locale==='zh-CN'?['播放','暂停','重播','进度','预览无法加载，请查看参考代码。']:locale==='zh-TW'?['播放','暫停','重播','進度','預覽無法載入，請查看參考程式碼。']:['Play','Pause','Replay','Timeline','Preview unavailable. Open the reference code.']
+function status(value:string) {if(value==='ready'&&(window as any).mpShotcraftFailed)return;document.documentElement.dataset.previewStatus=value; if(parent!==window)parent.postMessage({type:'mp-preview-status',status:value},'*')}
+class Boundary extends React.Component<React.PropsWithChildren,{failed:boolean}> {
+  state={failed:false}
+  static getDerivedStateFromError(){return {failed:true}}
+  componentDidCatch(){status('failed')}
+  render(){return this.state.failed?<p role="alert">{labels[4]}</p>:this.props.children}
+}
+// Upstream FlashCut is a transition overlay. These two local scenes expose its
+// actual ten-frame interpolation instead of displaying an empty white flash.
+export function flashScene(Flash:React.ComponentType<any>) {
+  return function FlashScene(){return <AbsoluteFill style={{background:'#171714',fontFamily:'Arial',color:'#f5f3ee',alignItems:'center',justifyContent:'center',fontSize:110}}>
+    <Sequence durationInFrames={60}><AbsoluteFill style={{alignItems:'center',justifyContent:'center'}}>motion-prompt</AbsoluteFill></Sequence>
+    <Sequence from={60}><AbsoluteFill style={{background:'#d3923c',color:'#171714',alignItems:'center',justifyContent:'center'}}>Explore the next frame</AbsoluteFill></Sequence>
+    <Sequence from={56} durationInFrames={10}><Flash duration={10}/></Sequence>
+  </AbsoluteFill>}
+}
+function App({demo}:{demo:Demo}) {
+  const ref=useRef<PlayerRef>(null), range=useRef<HTMLInputElement>(null)
+  const [playing,setPlaying]=useState(false), manual=useRef(false)
+  const [ready,setReady]=useState(false)
+  const initial=Math.min(demo.durationInFrames-1,Math.round(demo.durationInFrames*.62))
+  useEffect(()=>{
+    const player=ref.current!,mql=matchMedia('(prefers-reduced-motion: reduce)')
+    let cancelled=false
+    const synchronize=()=>{
+      const state=window.mpShotcraftState||{playing:parent===window,reduced:false}
+      const allowed=playbackAllowed(state,document.hidden,mql.matches,manual.current)
+      if(allowed)player.play();else player.pause()
+      document.documentElement.dataset.reduced=String(mql.matches||state.reduced)
+    }
+    const message=(event:MessageEvent)=>{const state=readParentState(event,parent);if(state){window.mpShotcraftState=state;synchronize()}}
+    const frame=(event:any)=>{document.documentElement.dataset.frame=String(event.detail.frame);if(range.current)range.current.value=String(event.detail.frame)}
+    const play=()=>{setPlaying(true);document.documentElement.dataset.playing='true'}
+    const pause=()=>{setPlaying(false);document.documentElement.dataset.playing='false'}
+    player.addEventListener('frameupdate',frame);player.addEventListener('play',play);player.addEventListener('pause',pause)
+    window.addEventListener('message',message);document.addEventListener('visibilitychange',synchronize);mql.addEventListener('change',synchronize)
+    document.documentElement.dataset.frame=String(initial);document.documentElement.dataset.playing='false'
+    document.fonts.ready.then(()=>{if(cancelled)return;setReady(true);status('ready');synchronize()})
+    return()=>{cancelled=true;player.pause();player.removeEventListener('frameupdate',frame);player.removeEventListener('play',play);player.removeEventListener('pause',pause);window.removeEventListener('message',message);document.removeEventListener('visibilitychange',synchronize);mql.removeEventListener('change',synchronize)}
+  },[demo])
+  const toggle=()=>{if(!ready)return;manual.current=!manual.current;if(manual.current)ref.current?.pause();else {const state=window.mpShotcraftState||{playing:true,reduced:false};if(playbackAllowed(state,document.hidden,matchMedia('(prefers-reduced-motion: reduce)').matches,false))ref.current?.play()}}
+  return <><div className="stage"><Player ref={ref} component={demo.component} durationInFrames={demo.durationInFrames} compositionWidth={1920} compositionHeight={1080} fps={30} initialFrame={initial} loop controls={false} autoPlay={false} clickToPlay={false} doubleClickToFullscreen={false} spaceKeyToPlayOrPause={false} style={{width:'100%',height:'100%'}} errorFallback={()=>{status('failed');return <p role="alert">{labels[4]}</p>}}/></div>
+    {interactive&&<div className="controls"><button onClick={toggle} aria-label={playing?labels[1]:labels[0]}>{playing?'Ⅱ':'▶'}</button><button aria-label={labels[2]} onClick={()=>ref.current?.seekTo(0)}>↺</button><input ref={range} type="range" min="0" max={demo.durationInFrames-1} defaultValue={initial} aria-label={labels[3]} onChange={e=>{manual.current=true;ref.current?.pause();ref.current?.seekTo(Number(e.target.value))}}/><span>{(demo.durationInFrames/30).toFixed(1)}s</span></div>}
+  </>
+}
+export function mount(demos:Record<string,Demo>){
+  const demo=demos[document.body.dataset.sample||'']
+  if(!demo){status('failed');return}
+  document.documentElement.lang=locale
+  createRoot(document.getElementById('root')!).render(<Boundary><App demo={demo}/></Boundary>)
+}
+
+
+===== scripts/motion-shotcraft/playback.mjs =====
+export function readParentState(event, parent) {
+  if (event.source !== parent || event.data?.type !== 'mp-lucian-play') return null
+  return {playing: event.data.playing === true, reduced: event.data.reducedMotion === true}
+}
+export function playbackAllowed(state, hidden, reduced, manuallyPaused) {
+  return state.playing && !state.reduced && !hidden && !reduced && !manuallyPaused
+}
+
+
+===== scripts/motion-shotcraft/preview.css =====
+*{box-sizing:border-box}html,body,#root{width:100%;height:100%;margin:0;overflow:hidden}body{background:#171714;color:#f5f3ee;font:12px Arial,sans-serif}#root{display:flex;flex-direction:column;justify-content:center}.stage{position:relative;flex:1;min-height:0}.controls{display:flex;align-items:center;gap:8px;height:36px;padding:4px 8px;background:#252521;flex-shrink:0}button{color:inherit;background:#3b3b35;border:1px solid #646457;border-radius:4px;min-width:28px;height:28px;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #ffcd70;outline-offset:2px}input{min-width:0;flex:1;accent-color:#d3923c}p[role=alert]{padding:16px}
+
+
+===== scripts/vendor/motion-shotcraft/demos/_fixtures/Brand.tsx =====
+// Modified by Motion Prompt: demo copy/marks, local SVG assets, and required wordmark glyphs. Upstream 59f3e9b9e936ff2bce0e18446226d770a3f2f61f.
+// motion-prompt 品牌件——demo 里出现 logo / 品牌名 / 宣传语时统一用这里：
+// 标志 <ShotcraftMark>（「镜刻 / Frame Chisel」：开口取景框 + 琥珀斜切，与 assets/brand/logo-mark.svg 同一组路径）、
+// 字标 <ShotcraftWordmark>、品牌色 BRAND、宣传文案库 PITCH。规范见 assets/brand/BRAND.md：
+// 字标全小写（不做全大写科技字标）；标志不旋转斜切、不加发光/渐变/描边/投影，琥珀是唯一强调色。
+// 纯 props 函数，只依赖 react；copy demo 时连同本文件一并带上并改 import 路径。
+import React from 'react';
+
+export const BRAND = {
+  name: 'motion-prompt', // 正式名：全小写 + 连字符
+  short: 'motion-prompt', // 句中简称 / 空间受限时
+  repo: 'motion-prompt',
+  amber: '#D3923C', // 标志里的斜切色 = 品牌强调色
+  ink: '#171714', // 亮底上的取景框色
+  paper: '#F5F3EE', // 暗底上的取景框色（反白版）/ 浅色背景
+  slate: '#B5B0A5', // 次级文字（暗底）
+  font: '"Avenir Next", Avenir, Inter, "Helvetica Neue", "PingFang SC", Arial, sans-serif', // 字标字体
+} as const;
+
+// 标志的两段路径（viewBox 0 0 128 128）：frame = 开口取景框，cut = 斜切。分开导出，方便分段做动画
+// （框先画出 / 斜切后划入、斜切单独上光等）。
+export const MARK_PATHS = {
+  frame: 'M16 64L48 24V104Z',
+  cut: 'M64 24L112 64L64 104Z',
+} as const;
+
+// 标志。tone='dark' 用于暗底（取景框反白），'light' 用于亮底；frameColor / cutColor 可覆盖。
+// cutProgress 0→1：斜切沿自身方向从无到有划入（默认 1 = 完整）；frameProgress 同理按取景框描出比例裁切。
+export const ShotcraftMark: React.FC<{
+  size?: number; tone?: 'dark' | 'light'; frameColor?: string; cutColor?: string;
+  frameProgress?: number; cutProgress?: number; style?: React.CSSProperties;
+}> = ({ size = 96, tone = 'dark', frameColor, cutColor, frameProgress = 1, cutProgress = 1, style }) => {
+  const id = React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  const fp = Math.max(0, Math.min(1, frameProgress));
+  const cp = Math.max(0, Math.min(1, cutProgress));
+  return (
+    <svg width={size} height={size} viewBox="0 0 128 128" style={{ display: 'block', overflow: 'visible', ...style }}>
+      <defs>
+        {/* 取景框：自左向右揭开 */}
+        <clipPath id={`f${id}`}><rect x={16} y={0} width={96 * fp} height={128} /></clipPath>
+        {/* 斜切：沿 45° 方向从左下划向右上 */}
+        <clipPath id={`c${id}`}><polygon points={`56,84 ${56 + 36 * cp},${84 - 36 * cp} ${84 + 36 * cp},${84 - 36 * cp} 84,84`} /></clipPath>
+      </defs>
+      {fp > 0 && <path d={MARK_PATHS.frame} fill={frameColor ?? (tone === 'dark' ? BRAND.paper : BRAND.ink)} clipPath={fp < 1 ? `url(#f${id})` : undefined} />}
+      {cp > 0 && <path d={MARK_PATHS.cut} fill={cutColor ?? BRAND.amber} clipPath={cp < 1 ? `url(#c${id})` : undefined} />}
+    </svg>
+  );
+};
+
+// 字标：标志 + motion-prompt 横排（logo-lockup.svg 的比例：标志高 ≈ 字号 2.1 倍，700 字重，+0.03em 字距）。
+// size = 字号（px）；只要字不要标志时 mark={false}。
+export const ShotcraftWordmark: React.FC<{
+  size?: number; tone?: 'dark' | 'light'; color?: string; mark?: boolean;
+  markScale?: number; gap?: number; weight?: number; fontFamily?: string; style?: React.CSSProperties;
+}> = ({ size = 48, tone = 'dark', color, mark = true, markScale = 2.1, gap, weight, fontFamily, style }) => (
+  <div style={{ display: 'inline-flex', alignItems: 'center', gap: gap ?? size * 0.5, ...style }}>
+    {mark && <ShotcraftMark size={size * markScale} tone={tone} />}
+    <span style={{
+      fontFamily: fontFamily ?? BRAND.font,
+      fontSize: size, fontWeight: weight ?? 700, lineHeight: 1, letterSpacing: '0.03em', whiteSpace: 'nowrap',
+      color: color ?? (tone === 'dark' ? BRAND.paper : BRAND.ink),
+    }}>{BRAND.name}</span>
+  </div>
+);
+
+// 宣传文案库——要写口号 / 标题 / 副标题 / 评价时从这里挑或照这个口径改写，别编与事实不符的数字
+// （卡片数、star 数、用户数这类会变的数字不要写进画面）。
+export const PITCH = {
+  en: {
+    motto: 'Explore motion, frame by frame.',
+    taglines: ['Explore motion, frame by frame.', 'A study in timing and composition.', 'Follow the rhythm.', 'From layout to motion.', 'Observe. Pause. Replay.', 'Every frame tells a story.', 'A collection of motion studies.', 'Explore the next transition.'],
+    features: ['Motion studies', 'Interface layouts', 'Camera movement', 'Rhythm', 'Transitions', 'Timeline', 'Frame controls', 'Reference code'],
+    praise: ['A study in rhythm.', 'Watch the timing.', 'Follow the composition.', 'Replay the movement.', 'Explore the details.'],
+    works: 'Interactive motion studies · motion-prompt',
+  },
+  zh: {
+    motto: '逐帧探索动效。',
+    taglines: ['逐帧探索动效。', '观察时序与构图。', '感受运动节奏。', '从布局到动态。', '观察、暂停、重播。', '探索下一次转场。'],
+    features: ['动效示例', '界面布局', '镜头运动', '节奏', '转场', '时间轴', '帧控制', '参考代码'],
+    praise: ['观察运动节奏。', '跟随构图变化。', '重播每一段运动。', '探索画面细节。'],
+    works: '可控动效示例 · motion-prompt',
+  },
+} as const;
+
+
+===== scripts/vendor/motion-shotcraft/demos/_fixtures/Look.tsx =====
+// Look 视觉系统（第二轮改版）——给 demo 一套"成片级"的美术方向：调色板 LOOKS、字号阶梯 TYPE、
+// 有光源与空间感的舞台 <Stage>、逐字/逐词/逐行揭示 <TextReveal>、错峰分布 stagger、
+// 泛光 glow、单次扫光 <Sheen>、确定性粒子 <Dust>、透视网格地面 <GridFloor>。
+// 全部是 props / frame 的纯函数，确定性渲染（无 Math.random / Date）。依赖 remotion + react + ./Polish。
+// 可选共享件——copy demo 时连同 Polish.tsx 一并带上并改 import 路径。
+import React from 'react';
+import { spring, useCurrentFrame } from 'remotion';
+import { EASE, FONT, Grain, Vignette, tracking } from './Polish';
+
+// ───────────────────────── 调色板 ─────────────────────────
+// 每个 look = 一套完整的明暗、表面、文字、强调色与光色。一个镜头只用一个 look；
+// 强调色只给主角/关键信息，accent2 只做点缀（≤ 画面 5%）。
+
+export type LookName = 'midnight' | 'aurora' | 'ember' | 'graphite' | 'lime' | 'paper' | 'porcelain' | 'sand';
+
+export type Look = {
+  name: LookName;
+  dark: boolean;
+  bg: [string, string, string]; // 舞台纵向渐变：顶 / 中 / 底
+  light: string; // 主光颜色（舞台光斑）
+  surface: string; // 面板底色
+  surface2: string; // 面板内次级底色 / 输入框
+  line: string; // 发丝线
+  ink: string; // 主文字
+  ink2: string; // 次级文字
+  ink3: string; // 弱文字 / 刻度
+  accent: string;
+  accent2: string;
+  onAccent: string; // 强调色上的文字
+  shadow: string; // 阴影色（带色相）
+};
+
+export const LOOKS: Record<LookName, Look> = {
+  // 深蓝夜：科技产品、AI、数据——冷静、电光蓝
+  midnight: {
+    name: 'midnight', dark: true, bg: ['#0d1426', '#090d1a', '#05070e'], light: '#3d63ff',
+    surface: '#111827', surface2: '#172036', line: 'rgba(160,190,255,0.12)',
+    ink: '#f2f5ff', ink2: '#a9b4d0', ink3: '#5d6883', accent: '#5b8cff', accent2: '#3ee6d0', onAccent: '#050816', shadow: '#000208',
+  },
+  // 极光：发布、品牌、魔法感——紫粉渐变光
+  aurora: {
+    name: 'aurora', dark: true, bg: ['#140d24', '#0b0816', '#06040c'], light: '#8b5cf6',
+    surface: '#151024', surface2: '#1e1733', line: 'rgba(200,170,255,0.13)',
+    ink: '#f7f2ff', ink2: '#b9acd6', ink3: '#6a5f86', accent: '#a78bfa', accent2: '#f472b6', onAccent: '#0b0616', shadow: '#030108',
+  },
+  // 余烬：冲击、速度、能量——暖黑 + 橙
+  ember: {
+    name: 'ember', dark: true, bg: ['#1c100a', '#100906', '#070403'], light: '#ff6a2a',
+    surface: '#1a120e', surface2: '#251913', line: 'rgba(255,190,150,0.12)',
+    ink: '#fff5ee', ink2: '#d4b6a4', ink3: '#7d6455', accent: '#ff6b2c', accent2: '#ffc24b', onAccent: '#140802', shadow: '#050100',
+  },
+  // 石墨：电影感、克制、高级——近单色暗场，白为强调
+  graphite: {
+    name: 'graphite', dark: true, bg: ['#17181b', '#0e0f11', '#08080a'], light: '#c8ccd6',
+    surface: '#16171a', surface2: '#1e2024', line: 'rgba(255,255,255,0.09)',
+    ink: '#f4f4f2', ink2: '#a3a5ab', ink3: '#5c5f66', accent: '#ffffff', accent2: '#e4c58a', onAccent: '#0a0a0b', shadow: '#000000',
+  },
+  // 酸柠：运动、数据冲击、节奏——石墨底 + 荧光黄绿
+  lime: {
+    name: 'lime', dark: true, bg: ['#141612', '#0c0d0b', '#070806'], light: '#b8ff3a',
+    surface: '#141611', surface2: '#1c1f18', line: 'rgba(220,255,170,0.11)',
+    ink: '#f6f8f0', ink2: '#aab09e', ink3: '#5f6556', accent: '#c6f432', accent2: '#ffffff', onAccent: '#0b0d06', shadow: '#000000',
+  },
+  // 纸：编辑排版、文字、人文——暖白纸 + 墨 + 朱红
+  paper: {
+    name: 'paper', dark: false, bg: ['#f6f2ea', '#f0ebe1', '#e7e0d3'], light: '#fffaf0',
+    surface: '#fffdf8', surface2: '#f4efe5', line: 'rgba(40,30,20,0.12)',
+    ink: '#17130f', ink2: '#5e554b', ink3: '#9b9184', accent: '#e5432d', accent2: '#1f5c4a', onAccent: '#fffaf3', shadow: '#2a1d10',
+  },
+  // 瓷白：SaaS 产品界面、交互演示——冷白 + 钴蓝
+  porcelain: {
+    name: 'porcelain', dark: false, bg: ['#f7f9fc', '#eef2f8', '#e3e9f2'], light: '#ffffff',
+    surface: '#ffffff', surface2: '#f3f6fb', line: 'rgba(15,30,60,0.10)',
+    ink: '#0d1324', ink2: '#4c566e', ink3: '#8d96ab', accent: '#2f5bff', accent2: '#00b39a', onAccent: '#ffffff', shadow: '#0c1a3a',
+  },
+  // 沙：温暖、生活方式、柔和——米色 + 赤陶
+  sand: {
+    name: 'sand', dark: false, bg: ['#efe6da', '#e8ddce', '#ddd0bd'], light: '#fff6e8',
+    surface: '#fbf6ef', surface2: '#f1e9de', line: 'rgba(70,45,20,0.12)',
+    ink: '#221a12', ink2: '#6d5d4c', ink3: '#a4927d', accent: '#c4552d', accent2: '#3d5a80', onAccent: '#fff8f0', shadow: '#3a2410',
+  },
+};
+
+// hex → "r,g,b"，配 rgba(${rgbOf(c)},a) 用
+export const rgbOf = (hex: string) => {
+  const h = hex.replace('#', '');
+  const f = h.length === 3 ? h.split('').map((c) => c + c).join('') : h.slice(0, 6);
+  const n = parseInt(f, 16);
+  return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+};
+export const alpha = (hex: string, a: number) => `rgba(${rgbOf(hex)},${a})`;
+
+// ───────────────────────── 字体与字号阶梯 ─────────────────────────
+// 1080p 成片的字号档（px）。要读的文字 ≥ body（Q11：辅助 ≥32px、叙事字幕 ≥56px）；
+// 画面主标题至少 h1。label 只用于刻度/角标这类"纹理"小字。
+
+export const TYPE = { mega: 260, display: 180, h1: 120, h2: 84, h3: 60, body: 40, small: 32, label: 22 } as const;
+
+export const SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", Georgia, serif';
+
+// 一行写出标题样式：字号 + 字重 + 按字号的字距 + 行高
+export const type = (size: number, weight = 650, opts: { caps?: boolean; serif?: boolean; mono?: boolean } = {}): React.CSSProperties => ({
+  fontFamily: opts.mono ? FONT.mono : opts.serif ? SERIF : FONT.sans,
+  fontSize: size,
+  fontWeight: weight,
+  letterSpacing: opts.mono ? '0em' : tracking(size, opts.caps),
+  lineHeight: size >= 90 ? 0.94 : size >= 50 ? 1.05 : 1.3,
+  textTransform: opts.caps ? 'uppercase' : undefined,
+  fontVariantNumeric: 'tabular-nums',
+});
+
+// ───────────────────────── 时间 ─────────────────────────
+
+const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
+
+// n 个元素的错峰起点：总跨度 span 帧，按 ease 分布（EASE.exit = 越来越快、EASE.out = 先密后疏、linear = 等差）
+export const stagger = (i: number, n: number, span: number, ease: (t: number) => number = EASE.linear) =>
+  n <= 1 ? 0 : ease(i / (n - 1)) * span;
+
+// 物理弹簧（30fps）：start 帧起跳；damping 低 = 回弹多（12 活泼 / 18 利落 / 26 无回弹）
+export const springAt = (frame: number, start: number, opts: { damping?: number; stiffness?: number; mass?: number } = {}) =>
+  spring({ frame: frame - start, fps: 30, config: { damping: opts.damping ?? 18, stiffness: opts.stiffness ?? 170, mass: opts.mass ?? 1 } });
+
+// ───────────────────────── 光 ─────────────────────────
+
+// 泛光：给文字 / 发光元素的 text-shadow 或 drop-shadow 串（strength 0–1；只给主角）
+export const glow = (color: string, strength = 0.6) =>
+  `0 0 ${(6 * strength).toFixed(1)}px ${alpha(color, 0.55 * strength)}, 0 0 ${(24 * strength).toFixed(1)}px ${alpha(color, 0.45 * strength)}, 0 0 ${(70 * strength).toFixed(1)}px ${alpha(color, 0.3 * strength)}`;
+
+export const glowFilter = (color: string, strength = 0.6) =>
+  `drop-shadow(0 0 ${(8 * strength).toFixed(1)}px ${alpha(color, 0.6 * strength)}) drop-shadow(0 0 ${(30 * strength).toFixed(1)}px ${alpha(color, 0.35 * strength)})`;
+
+// 舞台：带色相的纵向渐变 + 主光斑 + 强调色余光 + 可选地平线光带 + 暗角 + 颗粒。
+// keyLight = 主光位置（0–1）；fill = 余光位置；horizon = 地平线光带高度（0–1，不给则无）；
+// breathe = 光斑随时间极缓的明暗呼吸（0–1）。
+// children 画在暗角/颗粒之下，只放背景装饰（GridFloor / Dust / 远景）；主角放在 Stage 外面（之后），免得被暗角压暗。
+// 多页叠放的镜头（擦除/转场）只画一个 Stage 做共享底，别每页各画一个——暗角和颗粒会叠两遍、接缝处露馅。
+export const Stage: React.FC<{
+  look: Look; keyLight?: { x: number; y: number }; fill?: { x: number; y: number } | null;
+  horizon?: number; intensity?: number; breathe?: number; grain?: number; vignette?: number;
+  children?: React.ReactNode; style?: React.CSSProperties;
+}> = ({ look, keyLight = { x: 0.5, y: 0.08 }, fill = { x: 0.85, y: 0.9 }, horizon, intensity = 1, breathe = 0, grain, vignette, children, style }) => {
+  const frame = useCurrentFrame();
+  const b = 1 + breathe * 0.12 * Math.sin(frame / 38);
+  const [t, m, btm] = look.bg;
+  const k = look.dark ? 0.55 * intensity * b : 0.9 * intensity;
+  const f = look.dark ? 0.22 * intensity : 0.1 * intensity;
+  return (
+    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: `linear-gradient(180deg, ${t} 0%, ${m} 52%, ${btm} 100%)`, ...style }}>
+      <div style={{
+        position: 'absolute', inset: 0,
+        background:
+          `radial-gradient(ellipse 58% 62% at ${keyLight.x * 100}% ${keyLight.y * 100}%, ${alpha(look.light, Math.min(1, k))} 0%, ${alpha(look.light, 0)} 70%)` +
+          (fill ? `, radial-gradient(ellipse 50% 46% at ${fill.x * 100}% ${fill.y * 100}%, ${alpha(look.accent2, f)} 0%, ${alpha(look.accent2, 0)} 72%)` : ''),
+        mixBlendMode: look.dark ? 'screen' : 'normal',
+      }} />
+      {horizon !== undefined && (
+        <div style={{
+          position: 'absolute', left: '-10%', right: '-10%', top: `${horizon * 100 - 9}%`, height: '18%',
+          background: `radial-gradient(ellipse 50% 50% at 50% 50%, ${alpha(look.light, look.dark ? 0.28 * intensity : 0.5)} 0%, ${alpha(look.light, 0)} 70%)`,
+          filter: 'blur(10px)',
+        }} />
+      )}
+      {children}
+      <Vignette strength={vignette ?? (look.dark ? 0.55 : 0.16)} color={look.shadow} inner={0.42} />
+      {(grain ?? (look.dark ? 0.09 : 0.05)) > 0 && (
+        <Grain opacity={grain ?? (look.dark ? 0.09 : 0.05)} blend={look.dark ? 'soft-light' : 'overlay'} />
+      )}
+    </div>
+  );
+};
+
+// 透视网格地面：地平线 horizon（0–1 帧高）以下铺一张向消失点收拢的网格（SVG 按透视公式直接算线，
+// 线宽恒定不闪），近处亮、远处隐入地平线。scroll = 网格朝镜头滚动的距离（格数，随帧递增 = 前进感）。
+export const GridFloor: React.FC<{ look: Look; horizon?: number; cell?: number; scroll?: number; opacity?: number; color?: string }> = ({
+  look, horizon = 0.62, cell = 1, scroll = 0, opacity = 0.5, color,
+}) => {
+  const W = 1920, H = 1080, hy = horizon * H, cam = (H - hy) * 1.1, focal = 1;
+  const c = color ?? (look.dark ? look.accent : look.ink);
+  const rows: number[] = [];
+  const off = ((scroll % 1) + 1) % 1;
+  for (let i = 0; i < 40; i++) {
+    const z = (0.9 + i - off) * cell;
+    if (z > 0.2) rows.push(hy + (cam * focal) / z);
+  }
+  const cols = Array.from({ length: 41 }, (_, i) => (i - 20) * cell);
+  const id = React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  return (
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', inset: 0, opacity, pointerEvents: 'none' }}>
+      <defs>
+        <linearGradient id={`gf${id}`} x1="0" y1={hy} x2="0" y2={H} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={c} stopOpacity={0} />
+          <stop offset="0.35" stopColor={c} stopOpacity={look.dark ? 0.45 : 0.22} />
+          <stop offset="1" stopColor={c} stopOpacity={look.dark ? 0.8 : 0.35} />
+        </linearGradient>
+      </defs>
+      <g stroke={`url(#gf${id})`} strokeWidth={1.5} fill="none">
+        {rows.filter((y) => y <= H + 2).map((y, i) => <line key={`r${i}`} x1={0} y1={y} x2={W} y2={y} />)}
+        {cols.map((xw, i) => {
+          const zNear = 0.25;
+          return <line key={`c${i}`} x1={W / 2 + (xw * W * 0.18) / zNear} y1={hy + cam / zNear} x2={W / 2} y2={hy} />;
+        })}
+      </g>
+    </svg>
+  );
+};
+
+const hash = (n: number) => {
+  const x = Math.sin(n * 91.345 + 47.853) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+// 确定性浮尘 / 散景：count 个柔光点在画面里缓慢漂移（速度 drift px/帧），远小近大近虚。
+// 只做氛围底层，别抢主角；暗场用。
+export const Dust: React.FC<{ look: Look; count?: number; seed?: number; drift?: number; opacity?: number; color?: string }> = ({
+  look, count = 40, seed = 1, drift = 0.25, opacity = 0.7, color,
+}) => {
+  const frame = useCurrentFrame();
+  const c = color ?? look.light;
+  return (
+    <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity }}>
+      {Array.from({ length: count }, (_, i) => {
+        const z = hash(seed * 31 + i * 7.1);
+        const size = 2 + z * z * 16;
+        const x = (((hash(seed * 13 + i * 3.7) * 2120 + frame * drift * (0.4 + z)) % 2120) + 2120) % 2120 - 100;
+        const y = hash(seed * 17 + i * 5.3) * 1080 - frame * drift * 0.3 * (0.5 + z);
+        const tw = 0.5 + 0.5 * Math.sin(frame / (14 + z * 20) + i);
+        return (
+          <div key={i} style={{
+            position: 'absolute', left: x, top: ((y % 1180) + 1180) % 1180 - 50, width: size, height: size, borderRadius: '50%',
+            background: `radial-gradient(circle, ${alpha(c, 0.9)} 0%, ${alpha(c, 0)} 70%)`,
+            opacity: (0.25 + 0.75 * tw) * (0.3 + z * 0.7), filter: z > 0.7 ? `blur(${((z - 0.7) * 10).toFixed(1)}px)` : undefined,
+          }} />
+        );
+      })}
+    </div>
+  );
+};
+
+// 单次扫光：铺满父级（父级需 overflow:hidden + 圆角，Q4 裁进边界）的一道斜向高光，
+// progress 0→1 从左扫到右；只给主角一次。
+export const Sheen: React.FC<{ progress: number; color?: string; width?: number; angle?: number; strength?: number }> = ({
+  progress, color = '#ffffff', width = 0.22, angle = 18, strength = 0.35,
+}) => {
+  if (progress <= 0 || progress >= 1) return null;
+  const p = -width + (1 + 2 * width) * progress;
+  return (
+    <div style={{
+      position: 'absolute', inset: 0, pointerEvents: 'none', mixBlendMode: 'soft-light',
+      background: `linear-gradient(${90 + angle}deg, transparent ${(p - width) * 100}%, ${alpha(color, strength)} ${p * 100}%, transparent ${(p + width) * 100}%)`,
+    }} />
+  );
+};
+
+// ───────────────────────── 文字揭示 ─────────────────────────
+// 把一段文字拆成字 / 词 / 行，逐个按 variant 揭示：
+//   rise  —— 从下方遮罩里升起（经典"字从线下冒出"，最稳重）
+//   blur  —— 由虚到实 + 轻微上浮（柔和、高级）
+//   drop  —— 从上方落下带轻微过冲（活泼）
+//   scale —— 由大缩到位 + 淡入（冲击、口号）
+//   track —— 字距由宽收紧（品牌字标）
+// start 起始帧、each 每个单元的动画时长、gap 单元间隔（帧）、ease 缓动。
+// 返回 inline-block 行内结构，外层自己定位 / 排版。
+
+type RevealVariant = 'rise' | 'blur' | 'drop' | 'scale' | 'track';
+
+export const TextReveal: React.FC<{
+  text: string; start?: number; by?: 'char' | 'word' | 'line'; variant?: RevealVariant;
+  each?: number; gap?: number; ease?: (t: number) => number; style?: React.CSSProperties; unitStyle?: (i: number) => React.CSSProperties;
+  out?: { start: number; dur?: number };
+}> = ({ text, start = 0, by = 'char', variant = 'rise', each = 18, gap, ease = EASE.snappy, style, unitStyle, out }) => {
+  const frame = useCurrentFrame();
+  const units = by === 'line' ? text.split('\n') : by === 'word' ? text.split(/(\s+)/) : Array.from(text);
+  const g = gap ?? (by === 'char' ? 1.6 : by === 'word' ? 4 : 7);
+  let k = 0;
+  const outT = out ? clamp01((frame - out.start) / (out.dur ?? 12)) : 0;
+  const outE = EASE.exit(outT);
+  return (
+    <span style={{ display: by === 'line' ? 'block' : 'inline', whiteSpace: 'pre', ...style }}>
+      {units.map((u, i) => {
+        if (by !== 'line' && /^\s+$/.test(u)) return <span key={i}>{u}</span>;
+        const idx = k++;
+        const p = ease(clamp01((frame - start - idx * g) / each));
+        const inner: React.CSSProperties = { display: 'inline-block', willChange: 'transform' };
+        if (variant === 'rise') {
+          // 位移 = 105% 字高 + 0.3em（盖过遮罩框的上下留白），未升起的字形不会从框底露出
+          inner.transform = `translateY(calc(${((1 - p) * 105 - outE * 105).toFixed(2)}% + ${((1 - p) * 0.3 - outE * 0.3).toFixed(3)}em))`;
+        } else if (variant === 'blur') {
+          inner.opacity = p * (1 - outE);
+          inner.filter = `blur(${((1 - p) * 14 + outE * 10).toFixed(2)}px)`;
+          inner.transform = `translateY(${((1 - p) * 0.25 - outE * 0.15).toFixed(3)}em)`;
+        } else if (variant === 'drop') {
+          const s = clamp01((frame - start - idx * g) / each);
+          inner.opacity = clamp01(s * 3) * (1 - outE);
+          inner.transform = `translateY(${((1 - EASE.overshoot(s)) * -0.6).toFixed(3)}em)`;
+        } else if (variant === 'scale') {
+          inner.opacity = clamp01(p * 2) * (1 - outE);
+          inner.transform = `scale(${(1 + (1 - p) * 0.6 + outE * 0.2).toFixed(3)})`;
+          inner.filter = p < 1 ? `blur(${((1 - p) * 8).toFixed(2)}px)` : undefined;
+        } else {
+          inner.opacity = p * (1 - outE);
+          inner.marginRight = `${((1 - p) * 0.5).toFixed(3)}em`;
+        }
+        const clip = variant === 'rise';
+        const body = <span style={{ ...inner, ...(unitStyle ? unitStyle(idx) : null) }}>{u}</span>;
+        return clip ? (
+          <span key={i} style={{ display: by === 'line' ? 'block' : 'inline-block', overflow: 'hidden', verticalAlign: 'top', padding: '0.06em 0.02em 0.22em', margin: '-0.06em -0.02em -0.22em' }}>
+            {body}
+          </span>
+        ) : (
+          <React.Fragment key={i}>{body}</React.Fragment>
+        );
+      })}
+    </span>
+  );
+};
+
+
+===== scripts/vendor/motion-shotcraft/demos/_fixtures/Polish.tsx =====
+// Polish 质感工具件（Phase 0）——给 demo 做"成品感"收尾的小工具：贝塞尔缓动、
+// 胶片颗粒、暗角、两层软阴影 / 发丝线 / 内高光、按速度计算的方向性运动模糊、
+// 柔光渐变背景。全部是 props / frame 的纯函数，确定性渲染（无 Math.random / Date）。
+// 依赖仅 remotion + react；可选共享件——copy demo 时一并带上并改 import 路径。
+import React from 'react';
+import { useCurrentFrame } from 'remotion';
+
+// ───────────────────────── 缓动 ─────────────────────────
+
+const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
+
+// cubic-bezier(x1,y1,x2,y2) → (t)=>number，与 CSS 同义；Newton-Raphson 求解，失败退二分。
+// x1/x2 须在 [0,1]；y 可越界（做预备/过冲）。输入 t 自动钳到 [0,1]。
+export const bezier = (x1: number, y1: number, x2: number, y2: number) => {
+  if (x1 === y1 && x2 === y2) return (t: number) => clamp01(t);
+  const ax = 1 - 3 * x2 + 3 * x1, bx = 3 * x2 - 6 * x1, cx = 3 * x1;
+  const ay = 1 - 3 * y2 + 3 * y1, by = 3 * y2 - 6 * y1, cy = 3 * y1;
+  const sx = (u: number) => ((ax * u + bx) * u + cx) * u;
+  const sy = (u: number) => ((ay * u + by) * u + cy) * u;
+  const dx = (u: number) => (3 * ax * u + 2 * bx) * u + cx;
+  const solve = (x: number) => {
+    let u = x;
+    for (let i = 0; i < 8; i++) {
+      const err = sx(u) - x;
+      if (Math.abs(err) < 1e-7) return u;
+      const d = dx(u);
+      if (Math.abs(d) < 1e-6) break;
+      u -= err / d;
+    }
+    let lo = 0, hi = 1;
+    u = x;
+    for (let i = 0; i < 40; i++) {
+      const v = sx(u);
+      if (Math.abs(v - x) < 1e-7) break;
+      if (v < x) lo = u; else hi = u;
+      u = (lo + hi) / 2;
+    }
+    return u;
+  };
+  return (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : sy(solve(t)));
+};
+
+// 命名缓动预设（入场 snappy / 换位 smooth / 出场 exit / 预备 anticip / 过冲 overshoot）
+export const EASE = {
+  snappy: bezier(0.16, 1, 0.3, 1), // 强 ease-out（≈ expo-out）：入场、急推落定
+  out: bezier(0.22, 1, 0.36, 1), // 柔一点的 ease-out（≈ quint-out）：次要元素入场、跟随
+  smooth: bezier(0.65, 0, 0.35, 1), // 对称 in-out：换位、相机平移
+  swift: bezier(0.4, 0, 0.2, 1), // 不对称 in-out（起步稍快、落点很软）：通用位移
+  exit: bezier(0.7, 0, 0.84, 0), // 强 ease-in（≈ quart-in）：出场、甩出画外
+  anticip: bezier(0.5, -0.32, 0.25, 1), // 先反向回拉 ~5% 再冲出：大动作前的预备
+  overshoot: bezier(0.34, 1.45, 0.64, 1), // 冲过头 ~8% 再回落：弹出、落座
+  linear: (t: number) => clamp01(t),
+};
+
+// 分段进度：frame 在 [start, start+dur] 内归一化 → 缓动，越界钳位（所有动效的时间轴原语）
+export const ramp = (frame: number, start: number, dur: number, ease: (t: number) => number = EASE.snappy) =>
+  ease(clamp01((frame - start) / Math.max(1e-6, dur)));
+
+// 线性混合 a→b（t 不钳位，配合 overshoot/anticip 的越界值使用）
+export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+// 数值速度（每帧位移）：中心差分 f(frame+0.5) - f(frame-0.5)。给 SpeedBlur 喂速度用
+export const velocity = (f: (frame: number) => number, frame: number) => f(frame + 0.5) - f(frame - 0.5);
+
+// ───────────────────────── 字体 ─────────────────────────
+
+export const FONT = {
+  sans: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Inter, Arial, sans-serif',
+  mono: '"SF Mono", "JetBrains Mono", Menlo, monospace',
+};
+
+// 按字号给字距（em）：大标题收紧、正文微收、小字放开；caps=true（全大写）整体放松一档
+export const tracking = (size: number, caps = false) => {
+  const base = size >= 96 ? -0.04 : size >= 56 ? -0.03 : size >= 28 ? -0.02 : size >= 16 ? -0.008 : 0.01;
+  return `${(base + (caps ? 0.03 : 0)).toFixed(3)}em`;
+};
+
+// ───────────────────────── 表面材质 ─────────────────────────
+
+const rgb = (hex: string) => {
+  const h = hex.replace('#', '');
+  const f = h.length === 3 ? h.split('').map((c) => c + c).join('') : h.slice(0, 6);
+  const n = parseInt(f, 16);
+  return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+};
+const r1 = (x: number) => Math.round(x * 10) / 10;
+
+// 两层软阴影：近地接触影（小而实，随抬高变淡）+ 远地环境影（大而虚，随抬高变大变深）。
+// elevation ≈ 物体离地像素（0 贴地 / 4 卡片静置 / 16 悬浮 / 48+ 飞起）；color 用带色相的深色。
+export const softShadow = (elevation: number, opts: { color?: string; strength?: number } = {}) => {
+  const e = Math.max(0, elevation);
+  const c = rgb(opts.color ?? '#10121a');
+  const s = opts.strength ?? 1;
+  const contactA = (0.12 * s) / (1 + e / 24);
+  const ambientA = (0.08 + (Math.min(e, 64) / 64) * 0.22) * s;
+  return `0 ${r1(0.5 + e * 0.06)}px ${r1(1 + e * 0.18)}px rgba(${c},${contactA.toFixed(3)}), ` +
+    `0 ${r1(e * 0.55)}px ${r1(e * 1.3)}px ${r1(-e * 0.22)}px rgba(${c},${ambientA.toFixed(3)})`;
+};
+
+// 1px 发丝线 border 值（用法：border: hairline()）；深色场景 tone='dark' 用白色低透明度
+export const hairline = (alpha = 0.08, tone: 'light' | 'dark' = 'light') =>
+  `1px solid ${tone === 'light' ? `rgba(20,22,28,${alpha})` : `rgba(255,255,255,${alpha})`}`;
+
+// 顶部 1px 内高光（box-shadow 片段，和 softShadow 用逗号拼接）：让面板有"受光的上沿"
+export const innerHighlight = (alpha = 0.8) => `inset 0 1px 0 rgba(255,255,255,${alpha})`;
+
+// 精致面板一把梭：背景 + 发丝线 + 圆角 + 内高光 + 两层软阴影（返回 style 对象，可再展开覆盖）
+export const surface = (opts: { tone?: 'light' | 'dark'; elevation?: number; radius?: number; background?: string } = {}): React.CSSProperties => {
+  const tone = opts.tone ?? 'light';
+  const dark = tone === 'dark';
+  return {
+    background: opts.background ?? (dark ? '#18191e' : '#ffffff'),
+    border: hairline(0.08, tone),
+    borderRadius: opts.radius ?? 14,
+    boxShadow: `${innerHighlight(dark ? 0.06 : 0.85)}, ${softShadow(opts.elevation ?? 4, { strength: dark ? 2.6 : 1, color: dark ? '#000000' : '#10121a' })}`,
+  };
+};
+
+// ───────────────────────── 叠层 ─────────────────────────
+
+const hash = (n: number) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+// 颗粒贴图缓存：6 个 feTurbulence 种子各一张无缝 data-URI 小图，Chrome 只栅格化一次
+const grainCache = new Map<string, string>();
+const grainTile = (variant: number, tile: number, freq: number) => {
+  const key = `${variant}|${tile}|${freq}`;
+  const hit = grainCache.get(key);
+  if (hit) return hit;
+  const svg =
+    `<svg xmlns='http://www.w3.org/2000/svg' width='${tile}' height='${tile}'>` +
+    `<filter id='g' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'>` +
+    `<feTurbulence type='fractalNoise' baseFrequency='${freq}' numOctaves='2' seed='${variant * 17 + 3}' stitchTiles='stitch'/>` +
+    `<feColorMatrix type='matrix' values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1'/>` +
+    `<feComponentTransfer><feFuncR type='linear' slope='2.4' intercept='-0.7'/><feFuncG type='linear' slope='2.4' intercept='-0.7'/>` +
+    `<feFuncB type='linear' slope='2.4' intercept='-0.7'/></feComponentTransfer></filter>` +
+    `<rect width='100%' height='100%' filter='url(#g)'/></svg>`;
+  const url = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+  grainCache.set(key, url);
+  return url;
+};
+
+// 胶片颗粒：铺满父级（absolute inset 0）的灰度噪点层，每 step 帧换一次纹理与偏移（确定性）。
+// 亮场 opacity 0.04–0.08、暗场 0.06–0.12；blend 默认 overlay（暗场可试 'soft-light' / 'screen'）。
+// 用途：大面积渐变防色带、给平面 UI 一点胶片质感。放在要覆盖的内容之后（上层）。
+export const Grain: React.FC<{
+  opacity?: number; step?: number; scale?: number; freq?: number;
+  blend?: React.CSSProperties['mixBlendMode']; style?: React.CSSProperties;
+}> = ({ opacity = 0.06, step = 2, scale = 1, freq = 0.85, blend = 'overlay', style }) => {
+  const frame = useCurrentFrame();
+  const k = Math.floor(frame / Math.max(1, step));
+  const tile = 256;
+  const ox = Math.floor(hash(k * 3 + 1) * tile);
+  const oy = Math.floor(hash(k * 7 + 2) * tile);
+  return (
+    <div style={{
+      position: 'absolute', inset: 0, pointerEvents: 'none', opacity, mixBlendMode: blend,
+      backgroundImage: grainTile(k % 6, tile, freq), backgroundSize: `${tile * scale}px ${tile * scale}px`,
+      backgroundPosition: `${ox}px ${oy}px`, ...style,
+    }} />
+  );
+};
+
+// 暗角：铺满父级的径向渐变压边。strength = 四角最大不透明度（0.2 轻 / 0.4 中 / 0.6 重），
+// inner = 完全透明的中心半径比例（0–1），color 用带色相的深色而非纯黑；cx/cy 可偏移光心（0–1）。
+export const Vignette: React.FC<{
+  strength?: number; inner?: number; color?: string; cx?: number; cy?: number; style?: React.CSSProperties;
+}> = ({ strength = 0.35, inner = 0.5, color = '#0b0c12', cx = 0.5, cy = 0.46, style }) => {
+  const c = rgb(color);
+  const mid = inner + (1 - inner) * 0.55;
+  return (
+    <div style={{
+      position: 'absolute', inset: 0, pointerEvents: 'none',
+      background: `radial-gradient(ellipse 72% 72% at ${cx * 100}% ${cy * 100}%, rgba(${c},0) ${inner * 100}%, ` +
+        `rgba(${c},${(strength * 0.32).toFixed(3)}) ${(mid * 100).toFixed(1)}%, rgba(${c},${strength.toFixed(3)}) 100%), ` +
+        `radial-gradient(ellipse 100% 100% at ${cx * 100}% ${cy * 100}%, rgba(${c},0) 60%, rgba(${c},${(strength * 0.6).toFixed(3)}) 100%)`,
+      ...style,
+    }} />
+  );
+};
+
+// 方向性运动模糊：把运动物体包进来，按速度（px/帧）沿运动方向做高斯拖影；速度≈0 时不加滤镜（零开销）。
+// 原理：外层旋转到运动方向 → SVG feGaussianBlur 只在本地 x 轴模糊 → 内层反向旋转复位，任意方向都对。
+// 本身是 absolute inset 0 的铺满层（子元素请自行绝对定位）；amount = 每 1px/帧 速度给多少模糊（默认 0.45），
+// max 封顶。用 velocity() 由位置函数求速度；只在快速段生效，别全程常驻。
+export const SpeedBlur: React.FC<{
+  vx: number; vy?: number; amount?: number; max?: number; children: React.ReactNode; style?: React.CSSProperties;
+}> = ({ vx, vy = 0, amount = 0.45, max = 36, children, style }) => {
+  const rid = React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  const speed = Math.hypot(vx, vy);
+  const sd = Math.min(max, speed * amount);
+  const fill: React.CSSProperties = { position: 'absolute', inset: 0 };
+  if (sd < 0.35) return <div style={{ ...fill, ...style }}>{children}</div>;
+  const deg = (Math.atan2(vy, vx) * 180) / Math.PI;
+  const id = `speedblur-${rid}`;
+  return (
+    <div style={{ ...fill, ...style }}>
+      <svg width={0} height={0} style={{ position: 'absolute' }} aria-hidden>
+        <filter id={id} x="-50%" y="-50%" width="200%" height="200%" colorInterpolationFilters="sRGB">
+          <feGaussianBlur stdDeviation={`${sd.toFixed(2)} 0`} edgeMode="none" />
+        </filter>
+      </svg>
+      <div style={{ ...fill, transform: `rotate(${deg}deg)`, filter: `url(#${id})` }}>
+        <div style={{ ...fill, transform: `rotate(${-deg}deg)` }}>{children}</div>
+      </div>
+    </div>
+  );
+};
+
+// 柔光背景：低对比纵向渐变 + 一处柔和主光斑（+ 可选强调色余光）+ 暗角 + 颗粒，替代死平纯色底。
+// tone 亮/暗；light = 主光位置（0–1，默认左上偏中）；accent 给一抹极淡的色相余光；drift>0 时光斑缓慢漂移（px 幅度）。
+export const Backdrop: React.FC<{
+  tone?: 'light' | 'dark'; light?: { x: number; y: number }; accent?: string;
+  grain?: number; vignette?: number; drift?: number; style?: React.CSSProperties;
+}> = ({ tone = 'light', light = { x: 0.32, y: 0.18 }, accent, grain, vignette, drift = 0, style }) => {
+  const frame = useCurrentFrame();
+  const dark = tone === 'dark';
+  const dx = drift * Math.sin(frame / 90);
+  const dy = drift * 0.6 * Math.cos(frame / 110);
+  const base = dark
+    ? 'linear-gradient(180deg, #13151b 0%, #0c0d11 55%, #08090c 100%)'
+    : 'linear-gradient(180deg, #f6f6f4 0%, #efefec 55%, #e8e8e4 100%)';
+  const glow = dark ? 'rgba(150,160,200,0.16)' : 'rgba(255,255,255,0.95)';
+  const lx = `calc(${light.x * 100}% + ${dx.toFixed(2)}px)`;
+  const ly = `calc(${light.y * 100}% + ${dy.toFixed(2)}px)`;
+  const tint = accent
+    ? `radial-gradient(ellipse 55% 60% at ${(1 - light.x) * 100}% ${(1 - light.y * 0.4) * 100}%, rgba(${rgb(accent)},${dark ? 0.14 : 0.07}) 0%, rgba(${rgb(accent)},0) 70%), `
+    : '';
+  return (
+    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: base, ...style }}>
+      <div style={{
+        position: 'absolute', inset: 0,
+        background: `${tint}radial-gradient(ellipse 62% 70% at ${lx} ${ly}, ${glow} 0%, rgba(255,255,255,0) 72%)`,
+      }} />
+      <Vignette strength={vignette ?? (dark ? 0.5 : 0.14)} color={dark ? '#000000' : '#2a2c36'} inner={0.45} />
+      {(grain ?? (dark ? 0.08 : 0.05)) > 0 && (
+        <Grain opacity={grain ?? (dark ? 0.08 : 0.05)} blend={dark ? 'soft-light' : 'overlay'} />
+      )}
+    </div>
+  );
+};
+
+
+===== scripts/vendor/motion-shotcraft/demos/effects/slam-entrance-moves/ImpactBurstKit.tsx =====
+// Modified by Motion Prompt: demo copy/marks, local SVG assets, and required wordmark glyphs. Upstream 59f3e9b9e936ff2bce0e18446226d770a3f2f61f.
+// 落点冲击套件（impact-burst-kit）——主卡从镜头前砸进页面里的空槽位，落点帧同帧起爆
+// 冲击环 + 碎屑迸发 + 震屏；冲击波前沿扫到左右邻卡的那一帧（按半径-距离反解 = 落点后 3f），
+// 早已驻场的邻卡被可见地向外推开、再阻尼弹回——"这一下震到了邻居"。
+//
+// 第二轮重设计（瓷白规格页 · Launch film 砸入）：
+// - look = porcelain（冷白 · 钴蓝）。页面是 motion-prompt 的成片规格区：眉题标志 + 标题「From composition to motion.」，
+//   三张 470×600 规格卡——Teaser / Walkthrough 两张白卡开场就在，中间是一个虚线空槽；主角 Launch film 卡是深墨蓝底
+//   （全片唯一的暗面 = 视觉重心），112px 时长、钴蓝 CTA，落定后头顶弹出「DIRECTOR'S CUT」签。
+// - 节奏「悬 — 砸 — 震 — 传 — 落」：0–16f 主卡悬在槽位上方的镜头前（scale 1.55→1.6、上提 20px、景深虚化，
+//   槽位里的接触影随高度变实）→ 16–22f 六帧 ease-in 加速砸落 → 22f 落点帧：卡片压扁 3f 再弹簧回正 +
+//   钴蓝冲击环（白色压力盘打底，扩散 out-cubic / 消散线性解耦）+ 18 片碎屑 + 8px 震屏 4f →
+//   25f 环前沿过邻卡中心：邻卡外推 34px + 旋转 ±3.5°，包络 cos(t/2)·e^(−t/8)，40f 硬钳 0，推开那一下给水平拖影。
+// - 落定后 28f「DIRECTOR'S CUT」签弹簧弹出，邻卡 ~65f 归位，此后整版真静止（只留极缓推镜）。
+//
+// 时间表（30fps，共 140f）：
+//   0–16    邻卡驻场 ≥15f；主卡悬停蓄力（上提 + 放大 + 虚化），空槽可见
+//   16–22   砸落（主动作 6f，ease-in）
+//   22–38   落点：压扁回弹、冲击环 16f、碎屑 22f、震屏 4f
+//   25–65   邻卡被波及：外推 → 阻尼弹回 → 硬钳归零
+//   28–40   DIRECTOR'S CUT 签弹出
+//   65–140  hold（75f）
+import React from 'react';
+import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { EASE, FONT, SpeedBlur, bezier, mix, ramp, softShadow } from '../../_fixtures/Polish';
+import { LOOKS, Stage, alpha, springAt } from '../../_fixtures/Look';
+import { BRAND, ShotcraftMark } from '../../_fixtures/Brand';
+
+export const IMPACT_BURST_KIT_DURATION = 140;
+
+const L = LOOKS.porcelain;
+const NAVY = '#0e1631';
+const CW = 470;
+const CH = 600;
+const GAP = 44;
+const X0 = (1920 - (CW * 3 + GAP * 2)) / 2; // 211
+const Y = 300;
+const CX = 960;
+const CY = Y + CH / 2; // 600
+const IMPACT = 22;
+const DROP0 = 16;
+// 冲击环半径 100→1100（16f out-cubic）。前沿到邻卡中心距 514px：(514−100)/1000=0.414 → p≈0.163 → 2.6f → 取 +3f
+const HIT = IMPACT + 3;
+const EASE_IN_CUBIC = bezier(0.55, 0.055, 0.675, 0.19);
+
+const rnd = (n: number) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+// 碎屑：钴蓝碎片 + 白纸屑，上半球为主
+const BITS = Array.from({ length: 18 }, (_, i) => ({
+  ang: -Math.PI / 2 + (rnd(i + 1) - 0.5) * Math.PI * 1.75,
+  dist: 260 + rnd(i + 40) * 300,
+  size: 12 + rnd(i + 80) * 16,
+  blue: i % 3 !== 2,
+  spin: (rnd(i + 120) - 0.5) * 720,
+  ratio: 0.35 + rnd(i + 9) * 0.5,
+}));
+
+// 邻卡被推开的阻尼包络：t=0 瞬时到 1，余弦衰减，40f 后钳 0 保证真静止
+const pushEnv = (f: number) => {
+  const t = f - HIT;
+  if (t < 0 || t >= 40) return 0;
+  return Math.cos(t * 0.5) * Math.exp(-t / 8);
+};
+
+const Check: React.FC<{ c: string }> = ({ c }) => (
+  <svg width={30} height={30} viewBox="0 0 30 30" style={{ flex: 'none' }}>
+    <circle cx={15} cy={15} r={14} fill={alpha(c, 0.14)} />
+    <path d="M9 15.5 L13.2 19.5 L21 11" fill="none" stroke={c} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+type Plan = { name: string; price: string; unit: string; blurb: string; feats: string[]; cta: string; hero?: boolean };
+// motion-prompt 的三种成片规格：大数字是片长（演示值），主角是 Launch film
+const PLANS: Plan[] = [
+  { name: 'Teaser', price: '15s', unit: '9:16 social', blurb: 'For a social drop.', feats: ['Crash-zoom open', 'Beat-synced cuts', 'Logo sting'], cta: 'Cut a teaser' },
+  { name: 'Launch film', price: '60s', unit: '16:9 · 1080p', blurb: 'Your product, in motion.', feats: ['Real page captures', '2.5D camera moves', 'Film-grade SFX'], cta: 'Render launch film', hero: true },
+  { name: 'Walkthrough', price: '90s', unit: 'with voiceover', blurb: 'Every feature, shot by shot.', feats: ['Cursor flyovers', 'Callout zooms', 'Timeline study'], cta: 'Storyboard it' },
+];
+
+const PlanCard: React.FC<{ p: Plan }> = ({ p }) => {
+  const dark = !!p.hero;
+  const ink = dark ? '#f2f5ff' : L.ink;
+  const ink2 = dark ? '#a9b4d0' : L.ink2;
+  const acc = dark ? '#7d9bff' : L.accent;
+  return (
+    <div style={{ position: 'absolute', inset: 0, padding: '44px 44px 40px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', fontFamily: FONT.sans, color: ink }}>
+      <div style={{ font: `700 34px ${FONT.sans}`, letterSpacing: '-0.02em' }}>{p.name}</div>
+      <div style={{ marginTop: 6, font: `500 26px ${FONT.sans}`, color: ink2 }}>{p.blurb}</div>
+      <div style={{ marginTop: 30, display: 'flex', alignItems: 'baseline', gap: 12 }}>
+        <span style={{ font: `820 ${dark ? 112 : 100}px ${FONT.sans}`, letterSpacing: '-0.055em', lineHeight: 0.9, fontVariantNumeric: 'tabular-nums' }}>{p.price}</span>
+        <span style={{ font: `500 26px ${FONT.sans}`, color: ink2, whiteSpace: 'nowrap' }}>{p.unit}</span>
+      </div>
+      <div style={{ marginTop: dark ? 26 : 34, height: 1, background: dark ? 'rgba(160,190,255,0.16)' : L.line }} />
+      <div style={{ marginTop: 28, display: 'flex', flexDirection: 'column', gap: 20 }}>
+        {p.feats.map((f) => (
+          <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 16, font: `550 30px ${FONT.sans}`, letterSpacing: '-0.012em' }}>
+            <Check c={acc} />
+            {f}
+          </div>
+        ))}
+      </div>
+      <div style={{
+        marginTop: 'auto', height: 72, borderRadius: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', font: `680 28px ${FONT.sans}`, letterSpacing: '-0.01em',
+        background: dark ? `linear-gradient(180deg, #5b7dff, ${L.accent})` : 'transparent', color: dark ? '#ffffff' : ink,
+        border: dark ? 'none' : `2px solid ${alpha(L.ink, 0.14)}`,
+        boxShadow: dark ? `0 14px 30px -12px ${alpha(L.accent, 0.9)}, inset 0 1px 0 rgba(255,255,255,0.3)` : 'none',
+      }}>
+        {p.cta}
+      </div>
+    </div>
+  );
+};
+
+export const ImpactBurstKit: React.FC = () => {
+  const frame = useCurrentFrame();
+
+  // ── 主卡（Launch film）：0–16 悬停蓄力 → 16–22 加速砸落 → 22 起压扁回弹
+  const wind = ramp(frame, 0, DROP0, EASE.smooth);
+  const drop = ramp(frame, DROP0, IMPACT - DROP0, EASE_IN_CUBIC);
+  const hoverScale = 1.55 + 0.05 * wind;
+  const hoverDy = -110 - 20 * wind;
+  const mScale = mix(hoverScale, 1, drop);
+  const mDy = mix(hoverDy, 0, drop);
+  const lift = Math.min(1, Math.max(0, (mScale - 1) / 0.6));
+  const dof = lift * 7;
+  const squash = frame < IMPACT ? 0 : frame < IMPACT + 3 ? ramp(frame, IMPACT, 3, EASE.out) : 1 - springAt(frame, IMPACT + 3, { damping: 12, stiffness: 320 });
+  const sx = mScale * (1 + 0.06 * squash);
+  const sy = mScale * (1 - 0.085 * squash);
+  const mOp = ramp(frame, 0, 5, EASE.out);
+
+  // ── 冲击环 + 压力盘
+  const ringP = ramp(frame, IMPACT, 16, EASE.snappy);
+  const ringLin = ramp(frame, IMPACT, 16, EASE.linear);
+  const ringOn = frame >= IMPACT && frame < IMPACT + 16;
+  const ringR = mix(100, 1100, ringP);
+  const ringOp = mix(0.95, 0, ringLin);
+  const ringW = mix(10, 1.5, ringP);
+
+  // ── 碎屑 22f
+  const pT = ramp(frame, IMPACT, 22, EASE.out);
+  const pLin = ramp(frame, IMPACT, 22, EASE.linear);
+  const pOn = frame >= IMPACT && frame < IMPACT + 22;
+
+  // ── 邻卡波及
+  const env = pushEnv(frame);
+  const pushX = 34 * env;
+  const pushRot = 3.5 * env;
+  const pushV = 34 * (pushEnv(frame + 0.5) - pushEnv(frame - 0.5));
+
+  // ── 震屏 4f，8px 衰减
+  let shakeX = 0;
+  let shakeY = 0;
+  if (frame >= IMPACT && frame < IMPACT + 4) {
+    const amp = 8 * (1 - (frame - IMPACT) / 4);
+    shakeX = (rnd(frame * 3.7) - 0.5) * 2 * amp;
+    shakeY = (frame === IMPACT ? 1 : (rnd(frame * 7.1 + 13) - 0.5) * 2) * amp;
+  }
+
+  const badge = frame < IMPACT + 6 ? 0 : springAt(frame, IMPACT + 6, { damping: 13, stiffness: 240 });
+  const push = 1 + 0.02 * ramp(frame, IMPACT, 118, EASE.swift);
+  const neighborShadow = `${softShadow(6 + Math.abs(env) * 26, { color: L.shadow })}, inset 0 0 0 1px ${alpha(L.ink, 0.07)}, inset 0 1px 0 #ffffff`;
+
+  return (
+    <AbsoluteFill style={{ overflow: 'hidden' }}>
+      <Stage look={L} keyLight={{ x: 0.5, y: 0.12 }} fill={{ x: 0.5, y: 1.0 }} />
+      <div style={{ position: 'absolute', inset: 0, transform: `translate(${shakeX.toFixed(2)}px, ${shakeY.toFixed(2)}px) scale(${push.toFixed(5)})` }}>
+        {/* 页面标题区：本来就在 */}
+        <div style={{ position: 'absolute', left: X0, top: 104, fontFamily: FONT.sans, color: L.ink }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, font: `700 24px ${FONT.mono}`, letterSpacing: '0.06em', color: L.accent }}>
+            <ShotcraftMark size={34} tone="light" />
+            <span style={{ color: L.ink }}>{BRAND.name}</span>
+            <span>· formats</span>
+          </div>
+          <div style={{ marginTop: 14, font: `780 76px ${FONT.sans}`, letterSpacing: '-0.045em', lineHeight: 1 }}>From composition to motion.</div>
+        </div>
+
+        {/* 中间空槽：虚线槽位 + 随下落变实的接触影 */}
+        <div style={{ position: 'absolute', left: X0 + CW + GAP, top: Y, width: CW, height: CH, borderRadius: 30, border: `2px dashed ${alpha(L.accent, 0.3)}`, background: alpha(L.accent, 0.035), opacity: 1 - ramp(frame, IMPACT, 3, EASE.out) }} />
+        <div style={{
+          position: 'absolute', left: X0 + CW + GAP - 30, top: Y + CH - 60, width: CW + 60, height: 120, borderRadius: '50%',
+          background: `radial-gradient(ellipse 50% 50% at 50% 50%, ${alpha(L.shadow, 0.22)} 0%, ${alpha(L.shadow, 0)} 70%)`,
+          opacity: frame < IMPACT ? mix(0.25, 1, drop) : 1 - ramp(frame, IMPACT, 4, EASE.out), transform: `scale(${mix(1.5, 1, drop).toFixed(3)})`,
+        }} />
+
+        {/* 左右邻卡：被冲击波推开再弹回 */}
+        {[0, 2].map((k) => {
+          const dir = k === 0 ? -1 : 1;
+          return (
+            <SpeedBlur key={k} vx={dir * pushV} amount={0.22} max={8}>
+              <div style={{
+                position: 'absolute', left: X0 + k * (CW + GAP), top: Y, width: CW, height: CH, borderRadius: 30, background: '#ffffff', boxShadow: neighborShadow,
+                transform: `translateX(${(dir * pushX).toFixed(2)}px) rotate(${(dir * pushRot).toFixed(3)}deg)`, transformOrigin: `50% 100%`,
+              }}>
+                <PlanCard p={PLANS[k]} />
+              </div>
+            </SpeedBlur>
+          );
+        })}
+
+        {/* 压力盘：落点一瞬的白色气浪（打底，让钴蓝环在亮底上读得出来） */}
+        {ringOn && (
+          <div style={{
+            position: 'absolute', left: CX - ringR * 0.9, top: CY - ringR * 0.9, width: ringR * 1.8, height: ringR * 1.8, borderRadius: '50%',
+            background: `radial-gradient(circle, ${alpha('#ffffff', 0)} 40%, ${alpha('#ffffff', 0.55 * (1 - ringLin))} 68%, ${alpha('#ffffff', 0)} 72%)`,
+          }} />
+        )}
+
+        {/* 主卡 Launch film */}
+        <div style={{
+          position: 'absolute', left: X0 + CW + GAP, top: Y + mDy, width: CW, height: CH, borderRadius: 30, opacity: mOp,
+          background: `linear-gradient(170deg, #1a2550 0%, ${NAVY} 55%, #0a1026 100%)`,
+          boxShadow: `0 ${(18 + lift * 60).toFixed(1)}px ${(50 + lift * 90).toFixed(1)}px -18px ${alpha('#0c1a3a', 0.55 - lift * 0.15)}, 0 0 0 1px ${alpha('#9db4ff', 0.18)}, inset 0 1px 0 ${alpha('#ffffff', 0.14)}`,
+          transform: `scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`, transformOrigin: '50% 100%',
+          filter: dof > 0.4 ? `blur(${dof.toFixed(2)}px)` : undefined,
+        }}>
+          {/* 顶部钴蓝辉光 */}
+          <div style={{ position: 'absolute', inset: 0, borderRadius: 30, overflow: 'hidden' }}>
+            <div style={{ position: 'absolute', left: -80, right: -80, top: -260, height: 420, background: `radial-gradient(ellipse 50% 50% at 50% 50%, ${alpha(L.accent, 0.45)} 0%, ${alpha(L.accent, 0)} 70%)` }} />
+          </div>
+          <PlanCard p={PLANS[1]} />
+          {/* DIRECTOR'S CUT 签：落定后弹出，骑在卡顶缘 */}
+          <div style={{ position: 'absolute', left: 0, right: 0, top: -24, display: 'flex', justifyContent: 'center' }}>
+            <div style={{
+              height: 48, padding: '0 22px', borderRadius: 24, background: L.accent, color: '#ffffff', display: 'flex', alignItems: 'center',
+              font: `800 22px ${FONT.mono}`, letterSpacing: '0.12em', transform: `scale(${badge.toFixed(4)})`, opacity: Math.min(1, badge * 2),
+              boxShadow: `0 10px 24px -8px ${alpha(L.accent, 0.8)}, inset 0 1px 0 rgba(255,255,255,0.35)`,
+            }}>
+              {"DIRECTOR'S CUT"}
+            </div>
+          </div>
+        </div>
+
+        {/* 碎屑（卡上方）：沿飞行方向按速度拉长 */}
+        {pOn && BITS.map((b, i) => {
+          const sp = Math.pow(1 - pT, 2 / 3);
+          const px = CX + Math.cos(b.ang) * (140 + b.dist * pT);
+          const py = CY - 40 + Math.sin(b.ang) * (140 + b.dist * pT) * 0.85 + 120 * pLin * pLin;
+          const s = b.size * (1 - 0.6 * pLin);
+          const stretch = 1 + Math.min(1.6, sp * 1.6);
+          return (
+            <div key={i} style={{ position: 'absolute', left: px - s / 2, top: py - (s * b.ratio) / 2, width: s, height: s * b.ratio, transform: `rotate(${((b.ang * 180) / Math.PI).toFixed(1)}deg) scaleX(${stretch.toFixed(3)})`, opacity: pLin < 0.65 ? 1 : 1 - (pLin - 0.65) / 0.35 }}>
+              <div style={{
+                position: 'absolute', inset: 0, borderRadius: 2,
+                background: b.blue ? L.accent : '#ffffff', boxShadow: b.blue ? `0 0 8px ${alpha(L.accent, 0.45)}` : `0 0 0 1px ${alpha(L.ink, 0.1)}, 0 3px 8px ${alpha(L.shadow, 0.25)}`,
+                transform: `rotate(${(b.spin * pT).toFixed(1)}deg)`,
+              }} />
+            </div>
+          );
+        })}
+
+        {/* 冲击环：钴蓝细环 + 柔辉，越扩越细 */}
+        {ringOn && (
+          <div style={{
+            position: 'absolute', left: CX - ringR, top: CY - ringR, width: ringR * 2, height: ringR * 2, borderRadius: '50%', boxSizing: 'border-box', opacity: ringOp,
+            border: `${ringW.toFixed(2)}px solid ${alpha(L.accent, 0.9)}`,
+            boxShadow: `0 0 ${(18 + ringP * 30).toFixed(0)}px ${alpha(L.accent, 0.35)}, inset 0 0 ${(18 + ringP * 30).toFixed(0)}px ${alpha(L.accent, 0.2)}`,
+          }} />
+        )}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+
+===== LICENSES.txt =====
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright 2026 Wei Yihao
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+
+LOCAL MODIFICATIONS
+Demo wording and marks replaced with motion-prompt / neutral geometry. Original SVG interface illustrations replace upstream screenshots; frame timing and layout geometry retained. FlashCut has a local two-scene wrapper. Original component identifiers are retained for traceability.
+
+
+@remotion/motion-blur@4.0.484
+@remotion/motion-blur 4.0.484
+
+License declaration: MIT
+Verified in the exact version's package.json and documentation:
+https://github.com/remotion-dev/remotion/blob/v4.0.484/packages/motion-blur/package.json
+https://github.com/remotion-dev/remotion/blob/v4.0.484/packages/docs/docs/motion-blur/index.mdx
+
+Author field (verbatim): Matt McGillivray, Ilija Boshkov <ilija@codechem.com>, Jonny Burger <jonny@remotion.dev>
+
+This published version supplies no package LICENSE file or copyright notice.
+The unmodified SPDX MIT template follows; placeholders are intentionally not filled
+and no copyright holder or year is inferred. Its remotion dependency remains
+subject to the separate Remotion License.
+Template: https://github.com/spdx/license-list-data/blob/v3.26.0/text/MIT.txt
+
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+
+@remotion/player@4.0.484
+# Remotion License
+
+In Remotion 5.0, the license will slightly change. [View the changes here](https://github.com/remotion-dev/remotion/pull/3750).
+
+---
+
+Depending on the type of your legal entity, you are granted permission to use Remotion for your project. Individuals and small companies are allowed to use Remotion to create videos for free (even commercial), while a company license is required for for-profit organizations of a certain size. This two-tier system was designed to ensure funding for this project while still allowing the source code to be available and the program to be free for most. Read below for the exact terms of use.
+
+- [Free License](#free-license)
+- [Company License](#company-license)
+
+## Free License
+
+Copyright © 2026 [Remotion](https://www.remotion.dev)
+
+### Eligibility
+
+You are eligible to use Remotion for free if you are:
+
+- an individual
+- a for-profit organization with up to 3 employees
+- a non-profit or not-for-profit organization
+- evaluating whether Remotion is a good fit, and are not yet using it in a commercial way
+
+### Allowed use cases
+
+Permission is hereby granted, free of charge, to any person eligible for the "Free License", to use the software non-commercially or commercially for the purpose of creating videos and images and to modify the software to their own liking, for the purpose of fulfilling their custom use case or to contribute bug fixes or improvements back to Remotion.
+
+### Disallowed use cases
+
+It is not allowed to copy or modify Remotion code for the purpose of selling, renting, licensing, relicensing, or sublicensing your own derivate of Remotion.
+
+### Warranty notice
+
+The software is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and non-infringement. In no event shall the author or copyright holders be liable for any claim, damages or other liability, whether in an action of contract, tort or otherwise, arising from, out of or in connection with the software or the use or other dealings in the software.
+
+### Support
+
+Support is provided on a best-we-can-do basis via GitHub Issues and Discord.
+
+## Company License
+
+You are required to obtain a Company License to use Remotion if you are not within the group of entities eligible for a Free License. This license will enable you to use Remotion for the allowed use cases specified in the Free License, and give you access to prioritized support (read the [Support Policy](https://www.remotion.dev/docs/support)).
+
+Visit [remotion.pro](https://www.remotion.pro/license) for pricing and to buy a license.
+
+### FAQs
+
+Are you not sure whether you need a Company License because of an edge case? Here are some [frequently asked questions](https://www.remotion.pro/faq).
+
+
+
+react@19.3.1
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+react-dom@19.3.1
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+remotion@4.0.484
+# Remotion License
+
+In Remotion 5.0, the license will slightly change. [View the changes here](https://github.com/remotion-dev/remotion/pull/3750).
+
+---
+
+Depending on the type of your legal entity, you are granted permission to use Remotion for your project. Individuals and small companies are allowed to use Remotion to create videos for free (even commercial), while a company license is required for for-profit organizations of a certain size. This two-tier system was designed to ensure funding for this project while still allowing the source code to be available and the program to be free for most. Read below for the exact terms of use.
+
+- [Free License](#free-license)
+- [Company License](#company-license)
+
+## Free License
+
+Copyright © 2026 [Remotion](https://www.remotion.dev)
+
+### Eligibility
+
+You are eligible to use Remotion for free if you are:
+
+- an individual
+- a for-profit organization with up to 3 employees
+- a non-profit or not-for-profit organization
+- evaluating whether Remotion is a good fit, and are not yet using it in a commercial way
+
+### Allowed use cases
+
+Permission is hereby granted, free of charge, to any person eligible for the "Free License", to use the software non-commercially or commercially for the purpose of creating videos and images and to modify the software to their own liking, for the purpose of fulfilling their custom use case or to contribute bug fixes or improvements back to Remotion.
+
+### Disallowed use cases
+
+It is not allowed to copy or modify Remotion code for the purpose of selling, renting, licensing, relicensing, or sublicensing your own derivate of Remotion.
+
+### Warranty notice
+
+The software is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and non-infringement. In no event shall the author or copyright holders be liable for any claim, damages or other liability, whether in an action of contract, tort or otherwise, arising from, out of or in connection with the software or the use or other dealings in the software.
+
+### Support
+
+Support is provided on a best-we-can-do basis via GitHub Issues and Discord.
+
+## Company License
+
+You are required to obtain a Company License to use Remotion if you are not within the group of entities eligible for a Free License. This license will enable you to use Remotion for the allowed use cases specified in the Free License, and give you access to prioritized support (read the [Support Policy](https://www.remotion.dev/docs/support)).
+
+Visit [remotion.pro](https://www.remotion.pro/license) for pricing and to buy a license.
+
+### FAQs
+
+Are you not sure whether you need a Company License because of an edge case? Here are some [frequently asked questions](https://www.remotion.pro/faq).
+
+
+
+scheduler@0.28.0
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+
+===== SOURCE.json =====
+{
+  "source": {
+    "repo": "Vincentwei1021/video-shotcraft",
+    "upstreamRef": "59f3e9b9e936ff2bce0e18446226d770a3f2f61f",
+    "path": "demos/effects/slam-entrance-moves/ImpactBurstKit.tsx",
+    "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/59f3e9b9e936ff2bce0e18446226d770a3f2f61f/demos/effects/slam-entrance-moves/ImpactBurstKit.tsx"
+  },
+  "parameters": {
+    "fps": 30,
+    "durationInFrames": 140,
+    "compositionWidth": 1920,
+    "compositionHeight": 1080,
+    "initialFrame": 87,
+    "loop": true
+  },
+  "files": [
+    {
+      "path": "demos/_fixtures/Brand.tsx",
+      "originalSha256": "7c2e412276a860605737952143050f2a316dfc95a5bd6ad4c517ebf52ee5adf4",
+      "adaptedSha256": "2d2368a73831aa8f9bde0c82b162245f0a21ca5fff8af5546cd6a82dca6c3c05"
+    },
+    {
+      "path": "demos/_fixtures/Look.tsx",
+      "originalSha256": "88b97d49a5489126eaaaff2269d02fd491ccbd7f13f3e1d6df764a592635ae28",
+      "adaptedSha256": "88b97d49a5489126eaaaff2269d02fd491ccbd7f13f3e1d6df764a592635ae28"
+    },
+    {
+      "path": "demos/_fixtures/Polish.tsx",
+      "originalSha256": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842",
+      "adaptedSha256": "21dfe2f36325c07ccaa1a619007e24a2b5b3d6a82030d3c1772de902551c2842"
+    },
+    {
+      "path": "demos/effects/slam-entrance-moves/ImpactBurstKit.tsx",
+      "originalSha256": "f1c8e291bfdea6b698948323b03449d33e91e3dbc12c05d76089141ed64b9242",
+      "adaptedSha256": "5057fba3a1d886578725866fb8e020910c91f30ff3b8185516be846bdbd56cf1"
+    }
+  ],
+  "adaptations": "scripts/motion-shotcraft/adapt.mjs; original UI bitmaps are replaced by locally generated SVG fixtures, not imported."
+}

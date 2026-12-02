@@ -1,3 +1,18 @@
+import { ArrowUp, CornerUpLeft, CornerUpRight, FilePlus, Search, Download } from 'lucide-react'
+import DirectionCard from '@animata/animata/widget/direction-card'
+import ExpenseTracker from '@animata/animata/widget/expense-tracker'
+import SleepTracker from '@animata/animata/widget/sleep-tracker'
+import LEDBoard from '@animata/animata/card/led-board'
+import CollabCard from '@animata/animata/card/collab-card'
+import { WebHooks } from '@animata/animata/card/WebHooks-card'
+import InteractiveGrid from '@animata/animata/background/interactive-grid'
+import RippleButton from '@animata/animata/button/ripple-button'
+import { AnimatedTimeline } from '@animata/animata/progress/animatedtimeline'
+import DoubleUnderline from '@animata/animata/text/double-underline'
+import SpeedDial from '@animata/animata/fabs/speed-dial'
+import DiscloseImage from '@animata/animata/image/disclose-image'
+import Expandable from '@animata/animata/carousel/expandable'
+import TransitionList from '@animata/animata/list/transition-list'
 import {fiftyAnimataDemos} from './fifty-animata'
 import VpnConnection from '@animata/animata/widget/vpn-widget'
 import React, { useEffect, useState } from 'react'
@@ -113,4 +128,137 @@ function FlockBody() {
 export function BoidsEcosystemDemo() { return <Preview body={FlockBody} name="Neighbor-aligned flock" /> }
 
 export function VpnDailyDemo(){const [connected,setConnected]=useState(false);const {reduced}=usePreviewMotion();return <main className="animata-shell" data-daily-new="true" data-reduced={reduced}><div className="daily-stage animata-stage"><VpnConnection {...settings['vpn-widget']} className="local-vpn" connected={connected} onConnectedChange={setConnected}/></div><Result>Local simulated connection: {connected?'connected':'disconnected'}</Result></main>}
-mount({...fiftyAnimataDemos, 'vpn-widget':VpnDailyDemo, 'water-tracker': WaterTrackerDemo, 'survey-card': SurveyCardDemo, 'reminder-scheduler': ReminderSchedulerDemo, 'calendar-widget': CalendarWidgetDemo, 'score-card': ScoreCardDemo, 'team-clock': TeamClockDemo, 'gooey-tabs': GooeyTabsDemo, 'sibling-focus-nav': SiblingFocusNavDemo, 'ring-chart': RingChartDemo, 'boids-ecosystem': BoidsEcosystemDemo })
+
+function Day10Animata({ children, result }: { children: React.ReactNode; result?: string }) {
+  const { reduced } = usePreviewMotion()
+  return <main className="day10-demo" data-reduced={reduced}>{children}{result && <output>{result}</output>}</main>
+}
+function day10Artwork(index: number) {
+  const palettes = [['#1b2440', '#7168a3', '#ffc78a'], ['#123d51', '#4291a4', '#ffe1a3'], ['#173a38', '#5a8f77', '#eac78f']]
+  const [sky, ground, sun] = palettes[index % palettes.length]
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180"><rect width="360" height="180" fill="'+sky+'"/><circle cx="240" cy="58" r="28" fill="'+sun+'"/><path d="M0 154 93 72 197 135 260 101 360 151V180H0Z" fill="'+ground+'"/></svg>'
+  return 'data:image/svg+xml,' + encodeURIComponent(svg)
+}
+
+export function Daily10DirectionCardDemo() {
+  const [stop, setStop] = useState(0)
+  const { reduced } = usePreviewMotion()
+  const config = settings['direction-card']
+  const turns = { right: CornerUpRight, left: CornerUpLeft, straight: ArrowUp }
+  const ordered = [...config.stops.slice(stop), ...config.stops.slice(0, stop)]
+  return <Day10Animata>
+    <div className="day10-widget"><DirectionCard key={stop} autoPlay={!reduced} duration={config.duration} directionValues={ordered.map(point => ({ ...point, iconType: turns[point.direction as keyof typeof turns] }))} /></div>
+    <button className="day10-control" onClick={() => setStop((stop + 1) % config.stops.length)}>Next turn</button>
+  </Day10Animata>
+}
+
+export function Daily10ExpenseTrackerDemo() {
+  const [week, setWeek] = useState(0)
+  const config = settings['expense-tracker']
+  return <Day10Animata>
+    <div className="day10-widget"><ExpenseTracker spending={config.days.map((day, index) => ({ day, amount: config.weeks[week][index] }))} /></div>
+    <button className="day10-control" onClick={() => setWeek(1 - week)}>Change week</button>
+  </Day10Animata>
+}
+
+export function Daily10SleepTrackerDemo() {
+  const [night, setNight] = useState(0)
+  const { reduced } = usePreviewMotion()
+  const config = settings['sleep-tracker']
+  return <Day10Animata result={'Night ' + (night + 1)}>
+    <div className="day10-widget"><SleepTracker immediate={reduced} image={day10Artwork(night)} items={config.nights[night].map((progress, index) => ({ progress, label: (index + 1) + ':00', className: 'bg-indigo-500 rounded-t' }))} /></div>
+    <button className="day10-control" onClick={() => setNight(1 - night)}>Change night</button>
+  </Day10Animata>
+}
+
+export function Daily10LEDBoardDemo() {
+  const [index, setIndex] = useState(0)
+  const { reduced } = usePreviewMotion()
+  const word = settings['led-board'].words[index]
+  return <Day10Animata result={'Board: ' + word}>
+    <div className="day10-led"><LEDBoard word={word} still={reduced} /></div>
+    <button className="day10-control" onClick={() => setIndex(1 - index)}>Change letters</button>
+  </Day10Animata>
+}
+
+export function Daily10CollabCardDemo() {
+  const [roster, setRoster] = useState(0)
+  const [first, second] = settings['collab-card'].rosters[roster]
+  return <Day10Animata>
+    <div className="day10-collab"><CollabCard greeting="Hello!" liveLabel="Local editing sample" collaborators={[
+      { name: first, pill: 'bg-violet-600', cursor: 'text-violet-500' },
+      { name: second, pill: 'bg-rose-600', cursor: 'text-rose-500' },
+    ]} /></div>
+    <button className="day10-control" onClick={() => setRoster(1 - roster)}>Change collaborators</button>
+  </Day10Animata>
+}
+
+export function Daily10WebHooksDemo() {
+  return <Day10Animata><div className="day10-webhooks"><WebHooks {...settings['webhooks-card']} /></div></Day10Animata>
+}
+
+export function Daily10InteractiveGridDemo() {
+  const { reduced } = usePreviewMotion()
+  return <Day10Animata><InteractiveGrid className="day10-grid" still={reduced}>
+    <strong>{settings['interactive-grid'].label}</strong>
+  </InteractiveGrid></Day10Animata>
+}
+
+export function Daily10RippleButtonDemo() {
+  const [clicks, setClicks] = useState(0)
+  return <Day10Animata result={'Activated: ' + clicks}>
+    <div className="day10-ripple"><RippleButton onClick={() => setClicks(clicks + 1)}>{settings['ripple-button'].label}</RippleButton></div>
+  </Day10Animata>
+}
+
+export function Daily10AnimatedTimelineDemo() {
+  const [selected, setSelected] = useState('None')
+  return <Day10Animata result={'Milestone: ' + selected}>
+    <AnimatedTimeline className="day10-timeline" events={settings.animatedtimeline.events} onEventClick={event => setSelected(event.title)} styles={{ dotSize: '14px', activeDotColor: '#047857', activeLineColor: '#047857', activeTitleColor: '#047857' }} />
+  </Day10Animata>
+}
+
+export function Daily10DoubleUnderlineDemo() {
+  const [opened, setOpened] = useState(false)
+  return <Day10Animata result={opened ? 'Field notes opened' : 'Field notes closed'}>
+    <DoubleUnderline className="day10-underline"><a href="#field-notes" onClick={event => { event.preventDefault(); setOpened(!opened) }}>{settings['double-underline'].label}</a></DoubleUnderline>
+  </Day10Animata>
+}
+
+export function Daily10SpeedDialDemo() {
+  const [action, setAction] = useState('None')
+  const icons = [FilePlus, Search, Download]
+  const config = settings['speed-dial']
+  return <Day10Animata result={'Action: ' + action}>
+    <div className="day10-dial"><SpeedDial direction="right" actionButtons={config.labels.map((label, index) => {
+      const Icon = icons[index]
+      return { label, key: label, icon: <Icon />, action: () => setAction(label) }
+    })} /></div>
+  </Day10Animata>
+}
+
+export function Daily10DiscloseImageDemo() {
+  const [vertical, setVertical] = useState(settings['disclose-image'].initialVertical)
+  return <Day10Animata>
+    <div className="day10-disclose"><DiscloseImage key={String(vertical)} vertical={vertical} src={day10Artwork(0)} alt="Local ridgeline and setting sun" /></div>
+    <button className="day10-control" onClick={() => setVertical(!vertical)}>{vertical ? 'Reveal horizontally' : 'Reveal vertically'}</button>
+  </Day10Animata>
+}
+
+export function Daily10ExpandableDemo() {
+  const config = settings.expandable
+  return <Day10Animata><style>{'.day10-image-rail [class*="animate-[reveal-up]"] { animation-fill-mode: both; }'}</style><Expandable className="day10-image-rail" autoPlay={config.autoPlay} list={config.titles.map((title, index) => ({ title, image: day10Artwork(index) }))} /></Day10Animata>
+}
+
+export function Daily10TransitionListDemo() {
+  const [offset, setOffset] = useState(0)
+  const { reduced } = usePreviewMotion()
+  const tasks = settings['transition-list'].tasks
+  const items = tasks.slice(offset).map((task, index) => ({ id: task, name: task, icon: offset + index + 1, type: 'Local', amount: offset + index + 1 }))
+  return <Day10Animata result={items.length + ' tasks remaining'}>
+    <div className="day10-queue"><TransitionList itemList={items} autoDrain={false} still={reduced} /></div>
+    <button className="day10-control" onClick={() => setOffset(items.length ? offset + 1 : 0)}>{items.length ? 'Complete first task' : 'Reset queue'}</button>
+  </Day10Animata>
+}
+
+mount({'direction-card':Daily10DirectionCardDemo, 'expense-tracker':Daily10ExpenseTrackerDemo, 'sleep-tracker':Daily10SleepTrackerDemo, 'led-board':Daily10LEDBoardDemo, 'collab-card':Daily10CollabCardDemo, 'webhooks-card':Daily10WebHooksDemo, 'interactive-grid':Daily10InteractiveGridDemo, 'ripple-button':Daily10RippleButtonDemo, 'animatedtimeline':Daily10AnimatedTimelineDemo, 'double-underline':Daily10DoubleUnderlineDemo, 'speed-dial':Daily10SpeedDialDemo, 'disclose-image':Daily10DiscloseImageDemo, 'expandable':Daily10ExpandableDemo, 'transition-list':Daily10TransitionListDemo, ...fiftyAnimataDemos, 'vpn-widget':VpnDailyDemo, 'water-tracker': WaterTrackerDemo, 'survey-card': SurveyCardDemo, 'reminder-scheduler': ReminderSchedulerDemo, 'calendar-widget': CalendarWidgetDemo, 'score-card': ScoreCardDemo, 'team-clock': TeamClockDemo, 'gooey-tabs': GooeyTabsDemo, 'sibling-focus-nav': SiblingFocusNavDemo, 'ring-chart': RingChartDemo, 'boids-ecosystem': BoidsEcosystemDemo })

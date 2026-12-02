@@ -4,7 +4,7 @@
 
 ## 首屏与增量加载（2026-11-05，本地实现）
 
-完整目录仍为597项。`gallery-data.js`在构建期执行现有目录适配和分类，生成当前语言轻量索引、完整搜索词、时间排序元数据，以及逐项逐语言详情。`src/pages/motion-prompt/data/[...asset].js`预渲染3份索引和1791份详情，路径含实际内容SHA摘要；原目录、上游输入锁、预览实现、参考代码和许可证保持原来源。
+此优化最初以597项目录测量；当前条目数量见下节生成目录。`gallery-data.js`在构建期执行现有目录适配和分类，生成当前语言轻量索引、完整搜索词、时间排序元数据，以及逐项逐语言详情。`src/pages/motion-prompt/data/[...asset].js`预渲染3份索引和逐项三语详情（原597项基准为1791份），路径含实际内容SHA摘要；原目录、上游输入锁、预览实现、参考代码和许可证保持原来源。
 
 初始HTML不再内嵌全部详情翻译，页面也不再直接下载三份完整catalog。索引保留原规范化搜索文本的唯一词集合，仍支持原来的跨语言/子串搜索；当前语言/英文名称留在索引，说明、规格、用途、提示词依赖和署名随单项详情加载。成功详情在当前页面缓存，失败不缓存；切换/关闭忽略迟到响应，慢请求可取消后重试，复制按钮仅在当前详情就绪后启用。深链启动不加载被详情覆盖的列表预览。
 
@@ -18,7 +18,7 @@
 
 筛选、排序、结果总数和详情导航基于完整数据；DOM仅渲染当前前缀，后续随滚动追加。已有卡片节点保留以恢复位置，继续浏览完整目录后DOM仍会增长，本次不是完整虚拟列表。支持`moveBefore`时仍复用已有iframe上下文；无IntersectionObserver时按滚动和实际几何回退。Canvas包仅在相关预览需要时请求，人物/天空图仅在实际绘制需要时下载，原始矢量回退保留。
 
-定向验收及数字见[验证记录](../../../docs/wukong-code-project/qa/motion-loading-performance-20261105/verification.md)。本地受控冷缓存首屏中位数：桌面3.64→2.22秒，窄屏3.34→1.80秒；每条件2样本，不代表生产速度。实际reload另有优化后补测，不将热缓存导航复访误称为刷新前后对照。本次未推送、合并或部署。
+定向验收及数字见[验证记录](../../../docs/wukong-code-project/qa/motion-loading-performance-20261105/verification.md)。本地受控冷缓存首屏中位数：桌面3.64→2.22秒，窄屏3.34→1.80秒；每条件2样本，不代表生产速度。实际reload另有优化后补测，不将热缓存导航复访误称为刷新前后对照。该优化已随PR #113合并；上述数据来自本地，不能据此声称生产部署或提速。
 
 仅本页构建与复验入口：`node scripts/motion-performance/build.mjs`、`node scripts/motion-performance/check-build.mjs`；`serve.mjs`在4330端口提供定向产物及原public资源，`MOTION_BASE_URL=http://127.0.0.1:4330 node scripts/motion-performance/verify.mjs`验证代表契约。`measure.mjs`默认对比冷缓存与热缓存导航，`MOTION_MEASURE_RELOAD=1`单测真正reload。完整命令及未验证范围见验证记录，不据此运行全站或全条目矩阵。
 
@@ -36,7 +36,17 @@
 
 ## 当前来源与目录
 
-2026-11-06 批次生成目录为原 Motion Prompt 192项、Lucian 200项和外部组件225项，共617项。该批基于不可变main `82626dd68dd58e7ddc06d7e579de2e96618e71e5`（597/205），增加Kokonut K031–K050共20项，沿用既有锁定提交，不升级来源或依赖。新增包括贡献地形、活动环、区间指标、运行时间条、液体容量、状态岛、文章定位、联系印样、灯箱、翻页、撕票、长按、撤销、购物车、快捷命令、账户菜单及四项本地文字/选择/审批交互。AI命名示例均用本地确定性回调，不请求模型或外部服务；自制图像内嵌本地SVG。候选、重复、修复和未验收项不计正式新增；本轮差异、验收、发布和清理状态统一见[每日二十项验收入口](../../../docs/wukong-code-project/qa/motion-daily-20261106/verification.md)及其引用的唯一记录。此前批次见[11月5日入口](../../../docs/wukong-code-project/qa/motion-daily-20261105/verification.md)和[五十项入口](../../../docs/wukong-code-project/qa/motion-fifty-20261104/verification.md)。数量不是未来收录上限。
+2026-11-24 本地新增指定 Shotcraft 网站全部 **124 张卡片 / 150 种样式**，当前合计 **807 项 = 合并后 657 + 新增 150**。新增项以“时序演示 / Timeline”标明完整场景编排，与可操作产品组件区分；按既有分类混排，不设来源筛选。锁定 `Vincentwei1021/video-shotcraft@59f3e9b9e936ff2bce0e18446226d770a3f2f61f`，Apache-2.0 © 2026 Wei Yihao；Remotion 4.0.484 自有许可单独列出，用户已确认个人或不超过 3 人团队。此段为当前新增状态，下文 617 项和各历史批次数字保留各自验收范围。
+
+导入入口为 `scripts/motion-shotcraft/import.mjs`，清单为同目录 `manifest.json`，可重现适配在 `adapt.mjs`，vendor 原始/适配 SHA 在 `scripts/vendor/motion-shotcraft/imported-files.json`。`npm run build:motion-shotcraft` 生成独立目录、10 个按需加载包、150 个隔离预览、150 份含 npm lock 的完整参考工程和页面中文补充字体；常规 `build:motion-components` 末尾也调用该构建器。新增目录进入图库轻量索引、时间排序、热度统计和来源署名。
+
+演示品牌改为 motion-prompt；原 Logo、逐字口号和独立图元拼装标志均适配，截图改用本地 SVG 界面素材。详情末尾及导出保留真实来源与完整许可证，许可路径为 `/motion-prompt/components/licenses/shotcraft.txt`。预览沿用现有并发/播放预算，提供暂停、定位、重播、键盘操作、离屏管理和减少动态；加载失败显示可读反馈。没有导入预渲染 MP4、第三方 CDN、外部字体或网络服务。
+
+本批定向验收、已知限制、来源差异与截图见[交付记录](../../../docs/wukong-code-project/qa/motion-shotcraft-20261124/verification.md)及[来源审查](../../../docs/wukong-code-project/qa/motion-shotcraft-20261124/source-review.md)。未修改项目版本号；已随 PR #119 合并；GitHub Actions 因账户付款或支出上限限制未启动，尚未部署。
+
+当前生成目录为原Motion Prompt192项、Lucian200项和外部组件265项，共657项。两批日常导入以main `777006ebe361e2c8a8e4dd6544c5cf4475bf1927`（617项、外部225项）为基线，共新增40项；其中本段列出Kokonut K051–K070的20项。沿用锁定来源，不升级项目版本、上游或根依赖。新增命令页、订阅铃、惯性双面卡、详情牌组、分层场景收藏轨道、本地模拟唱片、圆柱液面选择、分裂胶囊导航、异步粒子操作，以及摆字/弦振/挤出/阴影、可抓布料、网点放大镜、雨玻璃、焦散、流体墨字、铁屑磁场和刚体胶囊。暂缓高度重复的滑动确认、颗粒剧透、滚筒时间、地形图和重复导航/表单变形。
+
+本轮按用户要求完成必要本地验收、提交、推送与PR，CI与上线未计完成。唯一记录入口见[11月7日CI前交付](../../../docs/wukong-code-project/qa/motion-preci-20261107/verification.md)。既有[11月6日二十项](../../../docs/wukong-code-project/qa/motion-daily-20261106/verification.md)和[11月5日二十项](../../../docs/wukong-code-project/qa/motion-daily-20261105/verification.md)保留原始基线与验证范围。候选、重复、修复、未验收项不计新增。
 
 | 来源 | 锁定版本 | 本地完整许可 |
 | --- | --- | --- |
@@ -83,7 +93,9 @@ Lucian仅导入 Animation 201–400，本站ID为L201–L400，未导入Interfac
 | `scripts/import-lucian-motion.mjs <checkout>` | 按锁定版本生成Lucian目录、200个预览、MIT参考代码及播放器 |
 | `scripts/build-motion-named-code.mjs` | 原集合命名参考代码；重新导入Lucian后执行，更新 `public/motion-prompt/code/` |
 
-当前外部组件导入器和生成器支持输入锁中的十二个来源，新增来源保留逐文件原始/适配摘要，见vendor的`imported-files.json`。增加来源或条目需要审查导入、依赖、许可、主题、计数和生成代码，不是只添加目录数据。具体缺口见文末待办。
+`node scripts/import-motion-components.mjs --source animata <锁定 checkout>` 可为已收录且仓库与提交未变的审计来源重新导入当前锁定文件。单来源模式使用相同 Git 对象与本地输入校验，保留其他来源输出。新增来源或更换提交仍须全量导入。
+
+当前外部组件导入器和生成器支持输入锁中的十一个来源，新增来源保留逐文件原始/适配摘要，见vendor的`imported-files.json`。增加来源或条目需要审查导入、依赖、许可、主题、计数和生成代码，不是只添加目录数据。具体缺口见文末待办。
 
 更新流程：先按规则评估候选和重复效果，记录spec及失败测试；核实并更新输入锁和必要导入逻辑，使用干净的专用checkout导入，再重新生成产物并执行分层验证。升级原Motion Prompt时还需对照上游 `index.html` 和 `assets/site.js`，保留本站路径、语言及禁用callback的适配。
 

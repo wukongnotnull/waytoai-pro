@@ -64,9 +64,10 @@ it('loads both a source checkout and the active published artifact, including fu
   await put('catalog', 'window.MP_CATALOG={elements:[{pack:"ui",slug:"accordion"}]}')
   await put('lucian-catalog', 'window.MP_CATALOG.elements.push({pack:"motion",slug:"fade-in"})')
   await put('components-catalog', 'window.MP_CATALOG.elements.push({ref:"new--daily-component"})')
-  expect(await loadCatalogRefs(root)).toEqual([...refs, 'new--daily-component'])
+  await put('shotcraft-catalog', 'window.MP_CATALOG.elements.push({ref:"shotcraft--flash-cut"})')
+  expect(await loadCatalogRefs(root)).toEqual([...refs, 'new--daily-component', 'shotcraft--flash-cut'])
   await put('components-catalog', 'window.MP_CATALOG.elements.push({ref:"new--tomorrow-component"})')
-  expect(await loadCatalogRefs(root)).toEqual([...refs, 'new--tomorrow-component'])
+  expect(await loadCatalogRefs(root)).toEqual([...refs, 'new--tomorrow-component', 'shotcraft--flash-cut'])
 })
 
 it('uses real loopback HTTP for authentication and the pinned paged event-data response', async () => {

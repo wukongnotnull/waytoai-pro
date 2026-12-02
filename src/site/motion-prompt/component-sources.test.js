@@ -56,7 +56,9 @@ it('ignores retired source and pack filters while preserving category, search an
   expect(F.parse('?source=velora&pack=lucian')).toEqual({path:[],q:'',sort:'name-asc',seed:''})
   const s={path:['actions','buttons'],q:'magnetic',sort:'name-asc',seed:''}
   const entries=w.MP_CATALOG.elements.filter(e=>F.matches(e,s))
-  expect(entries).toHaveLength(2);expect(entries.some(e=>e.id==='V001')).toBe(true)
+  // Preserve the historical two-result fixture while allowing new magnetic-field interfaces.
+  expect(entries.filter(e=>['084','V001'].includes(e.id))).toHaveLength(2)
+  expect(entries.some(e=>e.id==='K069')).toBe(true)
   expect(F.parse(F.serialize(s))).toEqual(s)
   expect(F.serialize(s,'?source=velora&pack=lucian&from=test')).toBe('?from=test&category=actions%2Fbuttons&q=magnetic')
   expect(F.matches(entries.find(e=>e.id==='V001'),{...s,sources:['fluid']})).toBe(true)
