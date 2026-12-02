@@ -1,0 +1,650 @@
+{
+  "base": "http://127.0.0.1:4337",
+  "status": "passed",
+  "startedAt": "2026-12-02T11:47:30.484Z",
+  "checkedAt": "2026-12-02T11:49:46.084Z",
+  "durationMs": 135595,
+  "navigation": "gallery-cache",
+  "workers": 1,
+  "contextCount": 18,
+  "expectedCount": 72,
+  "actualCount": 72,
+  "results": [
+    {
+      "ref": "kokonut--status-island",
+      "locale": "zh-CN",
+      "width": 1280,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 3763
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "zh-CN",
+      "width": 1280,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 5783
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "zh-CN",
+      "width": 1280,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 2330
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "zh-CN",
+      "width": 1280,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 747
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "zh-CN",
+      "width": 1280,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 673
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "zh-CN",
+      "width": 1280,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 718
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "zh-CN",
+      "width": 1280,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 212
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "zh-CN",
+      "width": 1280,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 240
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "zh-CN",
+      "width": 1280,
+      "mode": "toggle",
+      "status": "passed",
+      "midAction": {
+        "nativeReduced": true,
+        "actionStartedBeforePreference": true,
+        "actionDelayMs": 60
+      },
+      "durationMs": 943
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "zh-CN",
+      "width": 1280,
+      "mode": "toggle",
+      "status": "passed",
+      "midAction": {
+        "nativeReduced": true,
+        "actionStartedBeforePreference": true,
+        "actionDelayMs": 60
+      },
+      "durationMs": 5466
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "zh-CN",
+      "width": 1280,
+      "mode": "toggle",
+      "status": "passed",
+      "durationMs": 446
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "zh-CN",
+      "width": 1280,
+      "mode": "toggle",
+      "status": "passed",
+      "durationMs": 1009
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "zh-CN",
+      "width": 390,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 2656
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "zh-CN",
+      "width": 390,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 6676
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "zh-CN",
+      "width": 390,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 2298
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "zh-CN",
+      "width": 390,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 777
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "zh-CN",
+      "width": 390,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 663
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "zh-CN",
+      "width": 390,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 716
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "zh-CN",
+      "width": 390,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 199
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "zh-CN",
+      "width": 390,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 237
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "zh-CN",
+      "width": 390,
+      "mode": "toggle",
+      "status": "passed",
+      "midAction": {
+        "nativeReduced": true,
+        "actionStartedBeforePreference": true,
+        "actionDelayMs": 60
+      },
+      "durationMs": 938
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "zh-CN",
+      "width": 390,
+      "mode": "toggle",
+      "status": "passed",
+      "midAction": {
+        "nativeReduced": true,
+        "actionStartedBeforePreference": true,
+        "actionDelayMs": 60
+      },
+      "durationMs": 6793
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "zh-CN",
+      "width": 390,
+      "mode": "toggle",
+      "status": "passed",
+      "durationMs": 449
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "zh-CN",
+      "width": 390,
+      "mode": "toggle",
+      "status": "passed",
+      "durationMs": 939
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "/en",
+      "width": 1280,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 2629
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "/en",
+      "width": 1280,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 5521
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "/en",
+      "width": 1280,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 2297
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "/en",
+      "width": 1280,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 856
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "/en",
+      "width": 1280,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 673
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "/en",
+      "width": 1280,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 735
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "/en",
+      "width": 1280,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 213
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "/en",
+      "width": 1280,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 238
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "/en",
+      "width": 1280,
+      "mode": "toggle",
+      "status": "passed",
+      "midAction": {
+        "nativeReduced": true,
+        "actionStartedBeforePreference": true,
+        "actionDelayMs": 60
+      },
+      "durationMs": 927
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "/en",
+      "width": 1280,
+      "mode": "toggle",
+      "status": "passed",
+      "midAction": {
+        "nativeReduced": true,
+        "actionStartedBeforePreference": true,
+        "actionDelayMs": 60
+      },
+      "durationMs": 5734
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "/en",
+      "width": 1280,
+      "mode": "toggle",
+      "status": "passed",
+      "durationMs": 464
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "/en",
+      "width": 1280,
+      "mode": "toggle",
+      "status": "passed",
+      "durationMs": 1038
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "/en",
+      "width": 390,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 1921
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "/en",
+      "width": 390,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 6711
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "/en",
+      "width": 390,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 2336
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "/en",
+      "width": 390,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 737
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "/en",
+      "width": 390,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 642
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "/en",
+      "width": 390,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 716
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "/en",
+      "width": 390,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 267
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "/en",
+      "width": 390,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 236
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "/en",
+      "width": 390,
+      "mode": "toggle",
+      "status": "passed",
+      "midAction": {
+        "nativeReduced": true,
+        "actionStartedBeforePreference": true,
+        "actionDelayMs": 60
+      },
+      "durationMs": 897
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "/en",
+      "width": 390,
+      "mode": "toggle",
+      "status": "passed",
+      "midAction": {
+        "nativeReduced": true,
+        "actionStartedBeforePreference": true,
+        "actionDelayMs": 60
+      },
+      "durationMs": 6133
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "/en",
+      "width": 390,
+      "mode": "toggle",
+      "status": "passed",
+      "durationMs": 897
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "/en",
+      "width": 390,
+      "mode": "toggle",
+      "status": "passed",
+      "durationMs": 993
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "/zh-TW",
+      "width": 1280,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 3415
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "/zh-TW",
+      "width": 1280,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 4575
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "/zh-TW",
+      "width": 1280,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 2307
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "/zh-TW",
+      "width": 1280,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 739
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "/zh-TW",
+      "width": 1280,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 677
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "/zh-TW",
+      "width": 1280,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 718
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "/zh-TW",
+      "width": 1280,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 213
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "/zh-TW",
+      "width": 1280,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 237
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "/zh-TW",
+      "width": 1280,
+      "mode": "toggle",
+      "status": "passed",
+      "midAction": {
+        "nativeReduced": true,
+        "actionStartedBeforePreference": true,
+        "actionDelayMs": 60
+      },
+      "durationMs": 995
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "/zh-TW",
+      "width": 1280,
+      "mode": "toggle",
+      "status": "passed",
+      "midAction": {
+        "nativeReduced": true,
+        "actionStartedBeforePreference": true,
+        "actionDelayMs": 60
+      },
+      "durationMs": 5901
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "/zh-TW",
+      "width": 1280,
+      "mode": "toggle",
+      "status": "passed",
+      "durationMs": 462
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "/zh-TW",
+      "width": 1280,
+      "mode": "toggle",
+      "status": "passed",
+      "durationMs": 956
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "/zh-TW",
+      "width": 390,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 1975
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "/zh-TW",
+      "width": 390,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 6796
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "/zh-TW",
+      "width": 390,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 2349
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "/zh-TW",
+      "width": 390,
+      "mode": "normal",
+      "status": "passed",
+      "durationMs": 769
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "/zh-TW",
+      "width": 390,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 664
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "/zh-TW",
+      "width": 390,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 715
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "/zh-TW",
+      "width": 390,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 201
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "/zh-TW",
+      "width": 390,
+      "mode": "initial",
+      "status": "passed",
+      "durationMs": 234
+    },
+    {
+      "ref": "kokonut--status-island",
+      "locale": "/zh-TW",
+      "width": 390,
+      "mode": "toggle",
+      "status": "passed",
+      "midAction": {
+        "nativeReduced": true,
+        "actionStartedBeforePreference": true,
+        "actionDelayMs": 60
+      },
+      "durationMs": 1704
+    },
+    {
+      "ref": "kokonut--ink-background",
+      "locale": "/zh-TW",
+      "width": 390,
+      "mode": "toggle",
+      "status": "passed",
+      "midAction": {
+        "nativeReduced": true,
+        "actionStartedBeforePreference": true,
+        "actionDelayMs": 60
+      },
+      "durationMs": 6632
+    },
+    {
+      "ref": "kokonut--split-flap-text",
+      "locale": "/zh-TW",
+      "width": 390,
+      "mode": "toggle",
+      "status": "passed",
+      "durationMs": 448
+    },
+    {
+      "ref": "animata--interactive-grid",
+      "locale": "/zh-TW",
+      "width": 390,
+      "mode": "toggle",
+      "status": "passed",
+      "durationMs": 1007
+    }
+  ]
+}

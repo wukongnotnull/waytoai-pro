@@ -3520,12 +3520,22 @@ export default function BoidsEcosystem({
 }
 
 
+===== scripts/vendor/motion-components/animata/animata/background/grid-path.ts =====
+export function isGridPathCell(
+  selected: { x: number; y: number },
+  cell: { x: number; y: number }
+) {
+  return selected.x === cell.x || selected.y === cell.y;
+}
+
+
 ===== scripts/vendor/motion-components/animata/animata/background/interactive-grid.tsx =====
 "use client";
 
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { cn } from "@animata/lib/utils";
+import { isGridPathCell } from "./grid-path";
 
 function useGridLayout() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -3592,7 +3602,7 @@ function Grid({ still }: { still: boolean }) {
   } = useGridLayout();
 
   const squares = useMemo(() => plotSquares(horizontal, vertical, size), [horizontal, vertical]);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState<{ x: number; y: number } | null>(null);
   const timerRef = useRef<NodeJS.Timeout>(undefined);
 
   const onActivate = useCallback(() => {
@@ -3602,7 +3612,7 @@ function Grid({ still }: { still: boolean }) {
 
     const set = () => {
       const next = squares[Math.floor(Math.random() * squares.length) % squares.length];
-      setActive(next.x + next.y);
+      setActive(next);
     };
 
     if (!squares.length) return;
@@ -3614,7 +3624,7 @@ function Grid({ still }: { still: boolean }) {
     timerRef.current = setInterval(() => {
       if (count === cycleCount) {
         clearInterval(timerRef.current);
-        setActive(0);
+        setActive(null);
         return;
       }
 
@@ -3633,7 +3643,7 @@ function Grid({ still }: { still: boolean }) {
         xPos = horizontal - x - size;
       }
 
-      const shouldHighlight = active - x === x || active - y === y;
+      const shouldHighlight = active !== null && isGridPathCell(active, { x, y });
       return (
         <button
           type="button"
@@ -12706,8 +12716,8 @@ export function PreviewPresence({children,...props}:any){
       "source": "animata/background/interactive-grid.tsx",
       "target": "animata/background/interactive-grid.tsx",
       "originalSha256": "48b19b60a8a7dd935d5d6bb6b08b747ff953d1e76e0ed8c36bc7ddae36c669d8",
-      "sha256": "4c94a2fa72846363980a4be7f9da453c75502ccb94a90f78c9290b72f64a697c",
-      "adaptation": "module alias only; expose static grid path; allow a still selected path and prevent empty-cell lookup; cancel cycling on unmount or preference change; enable activation on touch or Enter; preserve default cycling; support still path setting; forward current preference"
+      "sha256": "d1ad3e7cb21a4cc27f8f152be4ba6d32c0b1ca254a4df152485eb01e46a83616",
+      "adaptation": "module alias only; expose static grid path; allow a still selected path and prevent empty-cell lookup; cancel cycling on unmount or preference change; enable activation on touch or Enter; preserve default cycling; support still path setting; forward current preference; preserve selected row and column as coordinates and highlight both fully (grid-path.ts)"
     },
     {
       "source": "animata/button/ripple-button.tsx",
