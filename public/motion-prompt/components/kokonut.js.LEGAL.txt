@@ -187,66 +187,6 @@
  */
 /**
  * @author: @dorianbaffier
- * @description: Widget Grid
- * @version: 3.0.0
- * @date: 2026-10-14
- * @license: MIT
- * @website: https://kokonutui.com
- * @github: https://github.com/kokonut-labs/kokonutui
- */
-/**
- * @author: @dorianbaffier
- * @description: Marker Text
- * @version: 1.0.0
- * @date: 2026-10-21
- * @license: MIT
- * @website: https://kokonutui.com
- * @github: https://github.com/kokonut-labs/kokonutui
- */
-/**
- * @author: @dorianbaffier
- * @description: Split Flap Text
- * @version: 1.0.0
- * @date: 2026-10-22
- * @license: MIT
- * @website: https://kokonutui.com
- * @github: https://github.com/kokonut-labs/kokonutui
- */
-/**
- * @author: @dorianbaffier
- * @description: Switch Button
- * @version: 2.0.0
- * @date: 2026-10-16
- * @license: MIT
- * @website: https://kokonutui.com
- * @github: https://github.com/kokonut-labs/kokonutui
- *
- * Works on its own: it toggles the `dark` class on <html>. If a theme provider
- * owns the theme (next-themes or your own), pass `theme` and `onThemeChange`.
- *
- * The new theme spreads from the button as a circle (View Transitions API).
- * Without that API, or with reduced motion, the theme switches instantly.
- */
-/**
- * @author: @dorianbaffier
- * @description: Dot Field
- * @version: 1.0.0
- * @date: 2026-10-14
- * @license: MIT
- * @website: https://kokonutui.com
- * @github: https://github.com/kokonut-labs/kokonutui
- */
-/**
- * @author: @dorianbaffier
- * @description: Swipe Tabs
- * @version: 2.0.0
- * @date: 2026-10-14
- * @license: MIT
- * @website: https://kokonutui.com
- * @github: https://github.com/kokonut-labs/kokonutui
- */
-/**
- * @author: @dorianbaffier
  * @description: Activity Terrain
  * @version: 1.0.0
  * @date: 2026-10-14
@@ -699,6 +639,66 @@
  * @description: Location Picker
  * @version: 1.0.0
  * @date: 2026-10-22
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Widget Grid
+ * @version: 3.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Marker Text
+ * @version: 1.0.0
+ * @date: 2026-10-21
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Split Flap Text
+ * @version: 1.0.0
+ * @date: 2026-10-22
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Switch Button
+ * @version: 2.0.0
+ * @date: 2026-10-16
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ *
+ * Works on its own: it toggles the `dark` class on <html>. If a theme provider
+ * owns the theme (next-themes or your own), pass `theme` and `onThemeChange`.
+ *
+ * The new theme spreads from the button as a circle (View Transitions API).
+ * Without that API, or with reduced motion, the theme switches instantly.
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Dot Field
+ * @version: 1.0.0
+ * @date: 2026-10-14
+ * @license: MIT
+ * @website: https://kokonutui.com
+ * @github: https://github.com/kokonut-labs/kokonutui
+ */
+/**
+ * @author: @dorianbaffier
+ * @description: Swipe Tabs
+ * @version: 2.0.0
+ * @date: 2026-10-14
  * @license: MIT
  * @website: https://kokonutui.com
  * @github: https://github.com/kokonut-labs/kokonutui
