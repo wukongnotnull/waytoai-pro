@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Milestone Cards on a Time Ruler</title><script src="/motion-prompt/lucian/clock.js?v=557d350f61c2"></script>
+<style>:root { color-scheme: dark; font: 13px system-ui, sans-serif; background: #161e2a; color: #edf3f9; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { display: grid; min-height: 100dvh; place-content: center; gap: 4px; }
+canvas { display: block; width: min(100vw, calc((100dvh - 38px) * 16 / 9)); aspect-ratio: 16 / 9; }
+:root[data-interactive="false"] canvas { width: min(100vw, calc(100dvh * 16 / 9)); }
+#controls { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 6px; padding: 0 5px; }
+[hidden] { display: none !important; }
+button { font: inherit; font-size: 11px; line-height: 1; padding: 6px; min-height: 27px; border-radius: 5px; border: 1px solid #57708c; background: #25384d; color: inherit; white-space: nowrap; }
+button:disabled { opacity: .55; }
+input[type="range"] { width: 2em; min-width: 1.5em; flex: 1; accent-color: #9ee2ef; margin: 0; }
+:is(button, input):focus-visible { outline: 2px solid #b5f6fc; outline-offset: 1px; }
+#fallback { padding: 14px; margin: 0; }</style></head><body><main>
+<canvas role="img" aria-label="The highlighted year and editorial card advance together on a time ruler. Jump ahead one milestone."></canvas>
+<div id="controls" hidden><button id="play" type="button">Pause</button>
+<input id="range" type="range" aria-label="Animation position" min="0" max="1000" value="0">
+<button id="trigger" type="button" hidden></button><button id="reset" type="button">Reset</button></div>
+<p id="fallback" hidden>The highlighted year and editorial card advance together on a time ruler. Jump ahead one milestone. This preview requires Canvas 2D.</p>
+</main><script>
+const study = {"slug":"time-cards","palette":{"paper":"#f5ead8","back":"#fff9ef","soft":"#edd6c2","grid":"#d8c8b8","ink":"#282137","muted":"#636170","accent":"#483d86","accent2":"#bc433c","white":"#fff9ef"},"seconds":10,"still":0.59,"pointer":false,"action":"Next event"}
+const W = 960
+const H = 540
+const TAU = 2 * Math.PI
+const scenes = new Map()
+const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value))
+const lerp = (a, b, t) => a + (b - a) * t
+const ease = t => (t = clamp(t), t * t * (3 - 2 * t))
+const progress = (t, start, width) => ease((t - start) / width)
+const noise = seed => {
+  const v = Math.sin(seed * 315.154) * 43758.5453
+  return v - Math.floor(v)
+}
+
+function text(g, value, x, y, size, color, options = {}) {
+  g.fillStyle = color
+  g.font = `${options.italic ? 'italic ' : ''}${options.weight ?? 600} ${size}px ${options.font ?? 'system-ui, sans-serif'}`
+  g.textAlign = options.align ?? 'left'
+  g.textBaseline = options.baseline ?? 'middle'
+  g.fillText(String(value), x, y)
+}
+
+function rect(g, x, y, w, h, fill, radius = 0) {
+  if (w <= 0 || h <= 0) return
+  g.fillStyle = fill
+  g.beginPath()
+  g.roundRect(x, y, w, h, Math.min(radius, w / 2, h / 2))
+  g.fill()
+}
+
+function dot(g, x, y, r, fill) {
+  if (r <= 0) return
+  g.fillStyle = fill
+  g.beginPath()
+  g.arc(x, y, r, 0, TAU)
+  g.fill()
+}
+
+function line(g, points, stroke, width = 2) {
+  if (points.length < 2) return
+  g.strokeStyle = stroke
+  g.lineWidth = width
+  g.lineCap = 'round'
+  g.lineJoin = 'round'
+  g.beginPath()
+  g.moveTo(...points[0])
+  for (const p of points.slice(1)) g.lineTo(...p)
+  g.stroke()
+}
+
+function poly(g, points, fill) {
+  g.fillStyle = fill
+  g.beginPath()
+  g.moveTo(...points[0])
+  for (const p of points.slice(1)) g.lineTo(...p)
+  g.closePath()
+  g.fill()
+}
+
+function grid(g, gap, color, margin = 0) {
+  g.strokeStyle = color
+  g.lineWidth = 1
+  g.beginPath()
+  for (let x = margin; x <= W - margin; x += gap) {
+    g.moveTo(x, margin)
+    g.lineTo(x, H - margin)
+  }
+  for (let y = margin; y <= H - margin; y += gap) {
+    g.moveTo(margin, y)
+    g.lineTo(W - margin, y)
+  }
+  g.stroke()
+}
+
+function ramp(g, y0, y1, colors) {
+  const gradient = g.createLinearGradient(0, y0, 0, y1)
+  colors.forEach((color, index) => gradient.addColorStop(index / (colors.length - 1), color))
+  return gradient
+}
+
+function tag(g, label, x, y, fill, ink) {
+  g.font = '650 17px system-ui'
+  const w = g.measureText(label).width + 24
+  rect(g, x, y, w, 36, fill, 18)
+  text(g, label, x + w / 2, y + 18, 17, ink, { align: 'center' })
+  return w
+}
+
+function arc(g, x, y, r, start, end, color, width = 2) {
+  g.strokeStyle = color
+  g.lineWidth = width
+  g.lineCap = 'round'
+  g.beginPath()
+  g.arc(x, y, r, start, end)
+  g.stroke()
+}
+
+function title(g, p, value, detail) {
+  text(g, value, 48, 62, 34, p.ink)
+  text(g, detail, 48, 103, 19, p.muted, { weight: 500 })
+}
+scenes.set('time-cards', (g, s, p) => {
+  const names = [['1821', 'First weather log', 'Handwritten observations'], ['1874', 'Nautical atlas', 'Coastlines plotted by hand'], ['1931', 'Radio reports', 'Signals reach the mainland'], ['2008', 'Tide sensors', 'Measurements stream live']]
+  const phase = s.t * 4
+  const at = (Math.floor(phase) + s.action) % 4
+  const amount = progress(phase % 1, .03, .2)
+  title(g, p, 'Coastal records', 'Four milestones on a common timeline.')
+  const [year, name, detail] = names[at]
+  const x = lerp(226, 112, amount)
+  rect(g, x, 147, 740, 234, p.back, 20)
+  rect(g, x + 25, 173, 190, 184, at % 2 ? p.accent2 : p.accent, 13)
+  text(g, year, x + 119, 266, 57, p.white, { align:'center', font:'Georgia' })
+  text(g, name, x + 244, 229, 41, p.ink, { font:'Georgia' })
+  text(g, detail, x + 246, 291, 22, p.muted)
+  line(g, [[99, 436], [867, 436]], p.grid, 3)
+  names.forEach(([label], i) => {
+    const px = 112 + i * 245
+    dot(g, px, 436, i === at ? 10 : 6, i === at ? p.accent2 : p.muted)
+    text(g, label, px, 480, 19, p.muted, { align:'center', font:'monospace' })
+  })
+})
+
+scenes.set('dimension-build', (g, s, p) => {
+  const at = s.t * 4
+  const phase = Math.floor(at)
+  const f = ease(at % 1)
+  const length = clamp(at - .4, 0, 1) * 214
+  const rise = clamp(at - 1, 0, 1) * 174
+  const depth = clamp(at - 2, 0, 1) * 114
+  const a = [339, 383], b = [339 + length, 383], c = [339 + length, 383 - rise], d = [339, 383 - rise]
+  const shift = ([x,y]) => [x + depth, y - depth * .61]
+  grid(g, 39, p.grid)
+  title(g, p, ['Point to line', 'Line to surface', 'Surface to solid', 'Solid rotates'][phase] || 'Point to line', 'Watch a new dimension appear before the next one begins.')
+  if (phase === 3) { g.translate(480, 270); g.rotate(Math.sin(f * TAU) * .22); g.translate(-480, -270) }
+  if (depth > 0) {
+    poly(g, [d,c,shift(c),shift(d)], p.soft)
+    poly(g, [b,c,shift(c),shift(b)], p.back)
+    line(g, [d,shift(d),shift(c),shift(b),b], p.accent2, 3)
+  }
+  if (rise > 0) poly(g, [a,b,c,d], p.accent)
+  if (length > 0) line(g, [a,b,c,d,a], p.accent2, 4)
+  ;[a,b,c,d].forEach(([x,y]) => dot(g, x, y, 7, p.ink))
+})
+
+scenes.set('bezier-lab', (g, s, p) => {
+  title(g, p, 'Control point → trajectory', 'Move the pointer, or switch control points with the button.')
+  const [x, y] = s.pointer ?? [481 + Math.sin(s.t * TAU) * 115, 281 + Math.cos(s.t * TAU) * 81]
+  const a = [98, 432], b = [clamp(x, 180, 730), clamp(y, 145, 427)], c = [658, 173], d = [864, 152]
+  const first = s.action % 2 ? c : b
+  const second = s.action % 2 ? b : c
+  const pt = t => [0, 1].map(axis => {
+    const m = 1 - t
+    return m ** 3 * a[axis] + 3 * m * m * t * first[axis] + 3 * m * t * t * second[axis] + t ** 3 * d[axis]
+  })
+  line(g, [a, first, second, d], p.grid, 2)
+  line(g, Array.from({ length: 81 }, (_, i) => pt(i / 80)), p.accent, 5)
+  dot(g, ...first, 10, p.accent2)
+  dot(g, ...second, 10, p.accent2)
+  dot(g, ...pt(s.t), 12, p.ink)
+  text(g, 'P₁', first[0] - 12, first[1] - 22, 18, p.muted)
+  text(g, 'P₂', second[0] - 12, second[1] - 22, 18, p.muted)
+})
+
+scenes.set('point-atlas', (g, s, p) => {
+  const t = progress(s.t, .09, .74)
+  const hubs = [[309, 219], [465, 261], [704, 164], [661, 368], [249, 354]]
+  title(g, p, 'A city from moments', 'An even lattice resolves into five activity clusters.')
+  for (let i = 0; i < 216; i++) {
+    const [hx, hy] = hubs[i % hubs.length]
+    const angle = noise(i * 2 + 31) * TAU, r = 83 * noise(i * 5 + 41) ** .8
+    const angle2 = (i % 9) * .06
+    const e = progress(t, angle2, .54)
+    const x = lerp(83 + i % 24 * 34, hx + Math.cos(angle) * r, e)
+    const y = lerp(179 + Math.floor(i / 24) * 35, hy + Math.sin(angle) * r, e)
+    dot(g, x, y, lerp(3.3, 4.4 + noise(i) * 2.4, e), i % 5 < 2 ? p.accent : p.accent2)
+  }
+})
+
+scenes.set('shadow-stage', (g, s, p) => {
+  const curtain = progress(s.t, .03, .2) * (1 - progress(s.t, .79, .19))
+  const light = g.createRadialGradient(520, 237, 32, 520, 237, 423)
+  light.addColorStop(0, '#eed0aa'); light.addColorStop(1, '#a76f6b')
+  rect(g, 66, 59, 833, 424, light, 32)
+  const x = lerp(150, 805, ease(s.t))
+  const bird = [[-57, 9], [-17, -3], [-27, -27], [6, -6], [35, -20], [21, 0], [61, 10], [30, 14], [1, 30]]
+  g.save(); g.translate(x, 217 + 33 * Math.sin(s.t * TAU)); g.scale(1, 1 + Math.sin(s.t * TAU * 7) * .36); poly(g, bird, '#573745'); g.restore()
+  const skyline = Array.from({ length: 32 }, (_, i) => [i * 32, 403 - 41 * Math.sin(i * .51 + s.t)])
+  poly(g, [...skyline, [W, H], [0, H]], '#654054')
+  rect(g, 0, 0, 960, 43, '#2d1e3b')
+  rect(g, 0, 469, 960, 71, '#2d1e3b')
+  for (let i = 0; i < 10; i++) {
+    const w = lerp(440, 48, curtain)
+    const color = i % 2 ? '#67334c' : '#502b49'
+    rect(g, i * w / 11, 42, w / 8, 430, color, 14)
+    rect(g, 960 - i * w / 11 - w / 8, 42, w / 8, 430, color, 14)
+  }
+})
+const root = document.documentElement
+const interactive = !window.MP_PREVIEW_CLOCK || new URLSearchParams(location.search).get('interactive') === '1'
+const canvas = document.querySelector('canvas')
+const controls = document.getElementById('controls')
+const play = document.getElementById('play')
+const range = document.getElementById('range')
+const trigger = document.getElementById('trigger')
+const reset = document.getElementById('reset')
+const painter = scenes.get(study.slug)
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const context = canvas.getContext('2d')
+const state = { t: motion.matches ? study.still : 0, action: 0, pointer: null }
+let parentPlaying = !window.MP_PREVIEW_CLOCK
+let parentReduced = false
+let localPlaying = true
+let frame = 0
+let last = null
+let onScreen = true
+
+root.dataset.interactive = String(interactive)
+controls.hidden = !interactive
+trigger.hidden = !study.action
+trigger.textContent = study.action || ''
+
+function draw() {
+  context.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0)
+  context.clearRect(0, 0, W, H)
+  rect(context, 0, 0, W, H, study.palette.paper)
+  context.save()
+  painter(context, state, study.palette)
+  context.restore()
+  range.value = String(Math.round(state.t * 1000))
+  canvas.dataset.position = range.value
+}
+
+function resize() {
+  const box = canvas.getBoundingClientRect()
+  const dpr = Math.min(devicePixelRatio || 1, 2)
+  const width = Math.max(1, Math.round(box.width * dpr))
+  const height = Math.max(1, Math.round(box.height * dpr))
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width
+    canvas.height = height
+  }
+  draw()
+}
+
+function tick(now) {
+  frame = 0
+  if (last !== null) state.t = (state.t + (now - last) / (study.seconds * 1000)) % 1
+  last = now
+  draw()
+  sync()
+}
+
+function sync() {
+  const animate = localPlaying && parentPlaying && !motion.matches && !parentReduced && onScreen && !document.hidden
+  root.dataset.static = String(motion.matches || parentReduced)
+  play.disabled = motion.matches || parentReduced
+  play.textContent = localPlaying ? 'Pause' : 'Play'
+  play.setAttribute('aria-label', localPlaying ? 'Pause animation' : 'Play animation')
+  if (animate && !frame) frame = requestAnimationFrame(tick)
+  if (!animate) {
+    cancelAnimationFrame(frame)
+    frame = 0
+    last = null
+  }
+}
+
+function applyMotion() {
+  if (motion.matches || parentReduced) {
+    state.t = study.still
+    draw()
+  }
+  sync()
+}
+
+if (!context || !painter) {
+  canvas.hidden = true
+  controls.hidden = true
+  document.getElementById('fallback').hidden = false
+  root.dataset.previewStatus = 'failed'
+} else {
+  resize()
+  new ResizeObserver(resize).observe(canvas)
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting
+    sync()
+  }).observe(canvas)
+  window.addEventListener('message', event => {
+    if (event.source !== parent || event.data?.type !== 'mp-lucian-play') return
+    const reducedChanged = parentReduced !== Boolean(event.data.reducedMotion)
+    parentPlaying = Boolean(event.data.playing)
+    parentReduced = Boolean(event.data.reducedMotion)
+    if (reducedChanged) applyMotion()
+    else sync()
+  })
+  document.addEventListener('visibilitychange', sync)
+  motion.addEventListener('change', applyMotion)
+  play.addEventListener('click', () => { localPlaying = !localPlaying; sync() })
+  range.addEventListener('input', () => {
+    localPlaying = false
+    state.t = Number(range.value) / 1000
+    draw()
+    sync()
+  })
+  trigger.addEventListener('click', () => {
+    localPlaying = false
+    state.action += 1
+    state.t = study.still
+    draw()
+    sync()
+  })
+  reset.addEventListener('click', () => {
+    state.t = motion.matches || parentReduced ? study.still : 0
+    state.action = 0
+    state.pointer = null
+    last = null
+    draw()
+  })
+  if (study.pointer && interactive) {
+    const change = event => {
+      const box = canvas.getBoundingClientRect()
+      state.pointer = [clamp((event.clientX - box.x) / box.width) * W, clamp((event.clientY - box.y) / box.height) * H]
+      draw()
+    }
+    canvas.addEventListener('pointermove', change)
+    canvas.addEventListener('pointerleave', () => { state.pointer = null; draw() })
+  }
+  root.dataset.previewStatus = 'ready'
+  sync()
+}
+</script></body></html>

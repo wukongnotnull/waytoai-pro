@@ -29,6 +29,10 @@ function copy(from,to) { mkdirSync(dirname(to),{recursive:true});cpSync(from,to,
 withPinnedInputs(selectedLock, checkouts, (directories, localFiles) => {
 const inputs = Object.fromEntries(Object.entries(selectedLock.sources).map(([id,source])=>[id,{...source,dir:directories[id]}]))
 for(const [id,s] of Object.entries(inputs)) {
+  if(id==='mengto') {
+    for(const path of s.paths)copy(join(s.dir,path),join(dest,id,path.split('/').at(-1)))
+    continue
+  }
   copy(join(s.dir,['magicui','animata'].includes(id)?'LICENSE.md':id==='primitives'?'LICENCE.md':'LICENSE'),join(dest,id,'LICENSE'))
 }
 if (!scoped) {

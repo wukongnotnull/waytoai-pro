@@ -2,6 +2,7 @@ import { it, expect } from 'vitest'
 import { readFileSync, existsSync } from 'node:fs'
 import { JSDOM } from 'jsdom'
 import { samples } from '../../../scripts/motion-components/catalog.mjs'
+import { studies } from '../../../scripts/motion-components/web-studies/catalog.mjs'
 import { legacyGalleryHtml, revealAllCards } from './gallery-test-helpers.js'
 const root = new URL('../../../public/motion-prompt/', import.meta.url)
 const read = name => readFileSync(new URL(name, root), 'utf8')
@@ -17,7 +18,7 @@ function load(locale = 'en', query = '') {
 }
 it('adds the reviewed sample manifest as locally hosted, versioned and licensed components',()=>{
   const {dom,w}=load(),cat=w.MP_CATALOG
-  expect(cat.elements).toHaveLength(392+samples.length)
+  expect(cat.elements).toHaveLength(392+samples.length+studies.length)
   const entries=cat.elements.filter(e=>e.source)
   expect(entries).toHaveLength(samples.length)
   expect(new Set(cat.elements.map(e=>e.ref)).size).toBe(cat.elements.length)
@@ -87,6 +88,13 @@ it('provides pinned provenance and a local full license for every detail',()=>{
   const {dom,w}=load()
   for(const e of w.MP_CATALOG.elements){
     expect(e.provenance,e.ref).toBeTruthy()
+    if(e.originalStudy){
+      expect(e.provenance.url).toBe(e.codeUrl)
+      expect(e.provenance.reference).toBe(e.originalStudy.reference)
+      expect(e.provenance.repo).toBe('WayToAI')
+      expect(read(e.provenance.licenseUrl.replace('/motion-prompt/',''))).toContain('Permission is hereby granted')
+      continue
+    }
     expect(e.provenance.url).toMatch(/^https:\/\/github.com\/[^/]+\/[^/]+\/(tree|blob)\/[a-f0-9]{40}(\/|$)/)
     expect(e.provenance.repo).toBe(e.source?.repo || (e.pack==='web-motion'?'Seokwoooo/lucian-uxui-prompt':'showheyohtaki/motion-prompt'))
     expect(read(e.provenance.licenseUrl.replace('/motion-prompt/',''))).toContain('Permission is hereby granted')
@@ -137,7 +145,7 @@ it.each(['zh-CN','zh-TW','en'])('mixes all sources in categories, cleans legacy 
   expect(w.location.search).toBe(before)
   d.querySelector('#filter-packs-all').click();q.value='';q.dispatchEvent(new w.Event('input'))
   revealAllCards(d,more)
-  expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(392+samples.length)
+  expect(d.querySelectorAll('.tile-box:not([hidden])')).toHaveLength(392+samples.length+studies.length)
   const detailEntries=w.MP_CATALOG.elements.filter(e=>e.source || e.ref==='lp--magnetic-button' || e.ref==='web-motion--blur-up-gallery')
   let detailHashChanges=0,detailPopstates=0
   w.addEventListener('hashchange',()=>{detailHashChanges++})
@@ -153,7 +161,7 @@ it.each(['zh-CN','zh-TW','en'])('mixes all sources in categories, cleans legacy 
     if(!e.source)continue
     expect(d.querySelector('#detail iframe').src).toContain(e.previewUrl+'?interactive=1')
     expect(d.querySelector('#d-source').textContent).toContain(e.source.repo)
-    expect(d.querySelector('#d-sub').textContent).toContain('React')
+    expect(d.querySelector('#d-sub').textContent).toContain(e.runtime)
     d.querySelector('#d-copy-prompt').click();await Promise.resolve()
     expect(copied).toBe(d.querySelector('#d-prompt').textContent)
     d.querySelector('#d-copy-code').click();await new Promise(r=>setTimeout(r,0))

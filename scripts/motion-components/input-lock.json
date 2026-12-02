@@ -394,6 +394,22 @@
         "hooks/use-prefers-reduced-motion.ts",
         "lib/utils.ts"
       ]
+    },
+    "mengto": {
+      "repo": "MengTo/Skills",
+      "ref": "409b4d04c98559bbd9d3344260e3a0878df30d43",
+      "paths": [
+        "LICENSE",
+        "agent-skills/web-design/html-demo/demo/index.html",
+        "agent-skills/web-design/html-demo/scripts/step-window.css",
+        "agent-skills/web-design/html-demo/scripts/step-window.js"
+      ],
+      "fileHashes": {
+        "LICENSE": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+        "index.html": "a3f24a8eb91c8853b3ad8bb9957bd644e198a91c4ea15ed440e5db6eebc68051",
+        "step-window.css": "c981bb1314c9c5f6abb73d9bfd55c8dd7a1a46b9fe9d7213723658899ab2dd8d",
+        "step-window.js": "8086eea441ce6d7d507a53dd0c6342cfcedba67feca9b11d3108a872c2bba0d3"
+      }
     }
   },
   "files": {

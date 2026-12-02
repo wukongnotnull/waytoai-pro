@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Lighthouse Sweep in Fog</title><script src="/motion-prompt/lucian/clock.js?v=557d350f61c2"></script>
+<style>:root { color-scheme: dark; font: 13px system-ui, sans-serif; background: #161e2a; color: #edf3f9; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { display: grid; min-height: 100dvh; place-content: center; gap: 4px; }
+canvas { display: block; width: min(100vw, calc((100dvh - 38px) * 16 / 9)); aspect-ratio: 16 / 9; }
+:root[data-interactive="false"] canvas { width: min(100vw, calc(100dvh * 16 / 9)); }
+#controls { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 6px; padding: 0 5px; }
+[hidden] { display: none !important; }
+button { font: inherit; font-size: 11px; line-height: 1; padding: 6px; min-height: 27px; border-radius: 5px; border: 1px solid #57708c; background: #25384d; color: inherit; white-space: nowrap; }
+button:disabled { opacity: .55; }
+input[type="range"] { width: 2em; min-width: 1.5em; flex: 1; accent-color: #9ee2ef; margin: 0; }
+:is(button, input):focus-visible { outline: 2px solid #b5f6fc; outline-offset: 1px; }
+#fallback { padding: 14px; margin: 0; }</style></head><body><main>
+<canvas role="img" aria-label="A soft rotating beam sweeps the fog, above layered waves and a stationary shoreline."></canvas>
+<div id="controls" hidden><button id="play" type="button">Pause</button>
+<input id="range" type="range" aria-label="Animation position" min="0" max="1000" value="0">
+<button id="trigger" type="button" hidden></button><button id="reset" type="button">Reset</button></div>
+<p id="fallback" hidden>A soft rotating beam sweeps the fog, above layered waves and a stationary shoreline. This preview requires Canvas 2D.</p>
+</main><script>
+const study = {"slug":"lighthouse-sweep","palette":{"paper":"#121a32","back":"#1e3153","soft":"#2f4770","grid":"#394763","ink":"#f4eedf","muted":"#b1c5df","accent":"#81d9e3","accent2":"#f3ab83","white":"#17243b"},"seconds":8,"still":0.59,"pointer":false}
+const W = 960
+const H = 540
+const TAU = 2 * Math.PI
+const scenes = new Map()
+const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value))
+const lerp = (a, b, t) => a + (b - a) * t
+const ease = t => (t = clamp(t), t * t * (3 - 2 * t))
+const progress = (t, start, width) => ease((t - start) / width)
+const noise = seed => {
+  const v = Math.sin(seed * 315.154) * 43758.5453
+  return v - Math.floor(v)
+}
+
+function text(g, value, x, y, size, color, options = {}) {
+  g.fillStyle = color
+  g.font = `${options.italic ? 'italic ' : ''}${options.weight ?? 600} ${size}px ${options.font ?? 'system-ui, sans-serif'}`
+  g.textAlign = options.align ?? 'left'
+  g.textBaseline = options.baseline ?? 'middle'
+  g.fillText(String(value), x, y)
+}
+
+function rect(g, x, y, w, h, fill, radius = 0) {
+  if (w <= 0 || h <= 0) return
+  g.fillStyle = fill
+  g.beginPath()
+  g.roundRect(x, y, w, h, Math.min(radius, w / 2, h / 2))
+  g.fill()
+}
+
+function dot(g, x, y, r, fill) {
+  if (r <= 0) return
+  g.fillStyle = fill
+  g.beginPath()
+  g.arc(x, y, r, 0, TAU)
+  g.fill()
+}
+
+function line(g, points, stroke, width = 2) {
+  if (points.length < 2) return
+  g.strokeStyle = stroke
+  g.lineWidth = width
+  g.lineCap = 'round'
+  g.lineJoin = 'round'
+  g.beginPath()
+  g.moveTo(...points[0])
+  for (const p of points.slice(1)) g.lineTo(...p)
+  g.stroke()
+}
+
+function poly(g, points, fill) {
+  g.fillStyle = fill
+  g.beginPath()
+  g.moveTo(...points[0])
+  for (const p of points.slice(1)) g.lineTo(...p)
+  g.closePath()
+  g.fill()
+}
+
+function grid(g, gap, color, margin = 0) {
+  g.strokeStyle = color
+  g.lineWidth = 1
+  g.beginPath()
+  for (let x = margin; x <= W - margin; x += gap) {
+    g.moveTo(x, margin)
+    g.lineTo(x, H - margin)
+  }
+  for (let y = margin; y <= H - margin; y += gap) {
+    g.moveTo(margin, y)
+    g.lineTo(W - margin, y)
+  }
+  g.stroke()
+}
+
+function ramp(g, y0, y1, colors) {
+  const gradient = g.createLinearGradient(0, y0, 0, y1)
+  colors.forEach((color, index) => gradient.addColorStop(index / (colors.length - 1), color))
+  return gradient
+}
+
+function tag(g, label, x, y, fill, ink) {
+  g.font = '650 17px system-ui'
+  const w = g.measureText(label).width + 24
+  rect(g, x, y, w, 36, fill, 18)
+  text(g, label, x + w / 2, y + 18, 17, ink, { align: 'center' })
+  return w
+}
+
+function arc(g, x, y, r, start, end, color, width = 2) {
+  g.strokeStyle = color
+  g.lineWidth = width
+  g.lineCap = 'round'
+  g.beginPath()
+  g.arc(x, y, r, start, end)
+  g.stroke()
+}
+
+function title(g, p, value, detail) {
+  text(g, value, 48, 62, 34, p.ink)
+  text(g, detail, 48, 103, 19, p.muted, { weight: 500 })
+}
+function hills(g, ground, color, phase, height, seed) {
+  const points = Array.from({ length: 26 }, (_, i) => {
+    const x = -70 + i * 43
+    const y = ground - height * ((Math.sin(x * .006 + phase + seed) + 1) * .42 + noise(i + seed) * .16)
+    return [x, y]
+  })
+  poly(g, [...points, [W, H], [0, H]], color)
+}
+
+scenes.set('rail-window', (g, s, p) => {
+  const seasonColors = [
+    ['#9fc3d5', '#ffd7b6', '#64749d', '#567574', '#365b52'],
+    ['#83c4df', '#e6e7bb', '#658ba0', '#5c946d', '#30665a'],
+    ['#c8b6bf', '#ffe3ab', '#887a89', '#b78053', '#744552'],
+    ['#87a0cb', '#e6e7fa', '#7e8eaf', '#adb9cf', '#5b738d'],
+  ]
+  const season = (Math.floor(s.t * 4) + s.action) % 4
+  const colors = seasonColors[season]
+  rect(g, 48, 49, 864, 404, p.back, 69)
+  g.save()
+  g.beginPath(); g.roundRect(68, 68, 824, 365, 49); g.clip()
+  rect(g, 0, 0, W, H, ramp(g, 64, 380, colors.slice(0, 2)))
+  dot(g, 658 - 55 * s.t, 131, 31, '#fff2c5')
+  for (let i = 0; i < 3; i++) hills(g, 285 + i * 55, colors[i + 2], TAU * s.t * (i + 1), 93, i + 2)
+  for (let i = 0; i < 14; i++) {
+    const x = (i * 86 + W - s.t * W * 3 % W) % W
+    const height = 34 + 38 * noise(i + 4)
+    line(g, [[x, 413], [x, 403 - height]], colors[4], 5)
+    poly(g, [[x, 400 - height], [x - height * .31, 389], [x + height * .31, 389]], colors[4])
+  }
+  line(g, [[73, 423], [886, 423]], '#e9f0fb48', 3)
+  g.restore()
+  rect(g, 460, 68, 14, 365, p.back)
+  rect(g, 41, 452, 878, 18, p.accent2, 7)
+  text(g, ['Spring', 'Summer', 'Autumn', 'Winter'][season], 480, 500, 24, p.ink, { align: 'center' })
+})
+
+scenes.set('river-twilight', (g, s) => {
+  const night = .5 - .5 * Math.cos(s.t * TAU)
+  g.fillStyle = ramp(g, 0, 350, [`hsl(${220 + 15 * night}, ${48 + 14 * night}%, ${64 - 49 * night}%)`, `hsl(${24 + 178 * night}, ${52 - 2 * night}%, ${80 - 48 * night}%)`])
+  g.fillRect(0, 0, W, H)
+  dot(g, 187 + s.t * 584, 115 + 118 * night, 38 - 9 * night, night > .4 ? '#f0f3fd' : '#ffe3ac')
+  for (let i = 0; i < 58; i++) {
+    g.globalAlpha = night * (.3 + noise(i) * .6)
+    dot(g, noise(i + 4) * W, noise(i * 5 + 2) * 235, 1.3, '#f7f2ec')
+  }
+  g.globalAlpha = 1
+  hills(g, 337, `hsl(230,32%,${52 - night * 28}%)`, .4, 76, 3)
+  hills(g, 358, `hsl(226,33%,${38 - night * 22}%)`, 1.3, 71, 7)
+  rect(g, 0, 350, W, H - 350, ramp(g, 350, H, [`hsl(219,28%,${55 - night * 32}%)`, `hsl(225,46%,${35 - night * 20}%)`]))
+  const pool = 187 + s.t * 584
+  for (let i = 0; i < 43; i++) {
+    const y = 359 + i * 4.3
+    const x = pool + 27 * Math.sin(i * 2.7 - s.t * TAU * 2)
+    const width = (5 + i * 1.4) * (.3 + noise(i + 11))
+    g.globalAlpha = (1 - i / 49) * (.38 + .38 * night)
+    line(g, [[x - width, y], [x + width, y]], night > .4 ? '#a8c9ff' : '#ffd8a1', 2.2)
+  }
+  g.globalAlpha = 1
+  rect(g, 600, 301, 117, 49, '#273047')
+  poly(g, [[565, 305], [665, 248], [752, 305]], '#192638')
+  for (let i = 0; i < 4; i++) rect(g, 617 + i * 24, 316, 12, 14, night > .56 ? '#ffe8a9' : '#7c7981', 1)
+})
+
+scenes.set('lighthouse-sweep', (g, s) => {
+  rect(g, 0, 0, W, H, ramp(g, 0, H, ['#0e1534', '#253857', '#141d3a']))
+  const beam = Math.sin(TAU * s.t)
+  const head = [614, 169]
+  const spread = 104 + Math.abs(beam) * 54
+  const far = head[0] + (beam >= 0 ? 475 : -670)
+  const y = 182 + beam * 83
+  for (let i = 0; i < 40; i++) {
+    const a = i / 40
+    poly(g, [head, [far, y - spread * a], [far, y + spread * a]], `rgba(250,211,147,${.023 * (1 - a)})`)
+  }
+  for (let i = 0; i < 9; i++) {
+    const row = i
+    const wave = Array.from({ length: 33 }, (_, j) => [j * 31, 350 + row * 19 + Math.sin(j * .57 + s.t * TAU * 2 - row * 1.4) * (4 + row)])
+    poly(g, [...wave, [W + 32, H], [0, H]], `hsl(${214 + i}, 36%, ${28 - i * 1.7}%)`)
+    line(g, wave, '#9fb9d326', 2)
+  }
+  poly(g, [[475, 390], [528, 329], [748, 321], [878, 396]], '#141628')
+  poly(g, [[581, 333], [644, 333], [633, 176], [592, 176]], '#d0a68d')
+  poly(g, [[586, 253], [638, 253], [634, 218], [590, 218]], '#5f4657')
+  rect(g, 588, 147, 51, 33, '#fedaae', 4)
+  poly(g, [[577, 151], [615, 118], [651, 151]], '#4d3a55')
+  dot(g, ...head, 11, '#fff2ba')
+})
+
+scenes.set('pixel-reflection', (g, s, p) => {
+  const dpr = 8
+  const base = 320
+  const x = Math.round((172 + 550 * s.t) / dpr) * dpr
+  const y = 242 - Math.round(Math.sin(s.t * TAU) * 4) * dpr
+  grid(g, dpr * 3, '#d6e3ff09')
+  rect(g, 0, base, W, H - base, '#132943')
+  dot(g, 707, 116, 45, p.accent2)
+  for (let i = 0; i < 35; i++) {
+    const px = Math.floor(noise(i + 4) * 116) * dpr, py = Math.floor(noise(i * 3 + 1) * 22) * dpr
+    rect(g, px, py, dpr, dpr, i % 4 ? '#b1bada' : p.accent)
+  }
+  const pixels = [
+    '....111....','...12221...','..1222221..','.122121221.','12222222221','11111111111','..1133111..','...13331...','..1111111..',
+  ]
+  const colors = ['', '#b1c0eb', '#677dad', '#ffc795']
+  pixels.forEach((row, iy) => [...row].forEach((v, ix) => {
+    if (v === '.') return
+    rect(g, x + ix * dpr, y + iy * dpr, dpr, dpr, colors[Number(v)])
+    const ry = base + base - (y + iy * dpr) - dpr
+    const shift = Math.round(Math.sin(iy * 1.7 + s.t * TAU * 3) * 2) * dpr
+    g.globalAlpha = clamp(.47 - (ry - base) / 490)
+    rect(g, x + ix * dpr + shift, ry, dpr, dpr, colors[Number(v)])
+    g.globalAlpha = 1
+  }))
+  for (let i = 0; i < 11; i++) line(g, [[70 + i * 69, 386 + i % 4 * 23], [99 + i * 69, 386 + i % 4 * 23]], '#7497c340', 2)
+})
+
+scenes.set('woven-threads', (g, s, p) => {
+  const size = 29, start = [91, 140], w = 27, h = 11
+  title(g, p, 'Over and under', 'A horizontal weft threads alternating vertical warp strands.')
+  const u = s.t * h * (w + 1)
+  const running = Math.floor(u / (w + 1))
+  for (let i = 0; i < w; i++) {
+    const x = start[0] + i * size
+    rect(g, x - 5, start[1] - 3, 10, (h - 1) * size + 15, i % 3 ? p.accent : p.accent2, 5)
+  }
+  for (let row = 0; row <= running && row < h; row++) {
+    for (let col = 0; col < w; col++) {
+      const weave = row % 2 ? w - col - 1 : col
+      if (row === running && weave + 1 > u % (w + 1)) continue
+      const x = start[0] + col * size, y = start[1] + row * size
+      const color = row % 4 ? p.back : p.accent2
+      rect(g, x - size / 2, y - 6, size, 12, color, 3)
+      if ((col + row) % 2) rect(g, x - 5, y - 8, 10, 16, col % 3 ? p.accent : p.accent2, 3)
+    }
+  }
+  const k = u % (w + 1)
+  const x = running % 2 ? start[0] + (w - k) * size : start[0] + k * size
+  dot(g, x, start[1] + running * size, 9, p.ink)
+})
+
+scenes.set('lake-lensing', (g, s, p) => {
+  const center = s.pointer || [480 + 76 * Math.sin(s.t * TAU), 276]
+  const radius = 109 + 18 * Math.sin(s.t * TAU)
+  for (let i = 0; i < 182; i++) {
+    const baseX = noise(i * 7 + 3) * 1080 - 60, baseY = noise(i * 11 + 7) * H
+    const dx = baseX - center[0], dy = baseY - center[1]
+    const d = Math.hypot(dx, dy)
+    const offset = radius * .84 * Math.exp(-Math.abs(d - radius) / 123)
+    const x = baseX + dx / Math.max(1, d) * offset
+    const y = baseY + dy / Math.max(1, d) * offset
+    dot(g, x, y, 1 + noise(i + 2) * 2, i % 5 === 0 ? p.accent2 : p.muted)
+  }
+  g.save(); g.translate(...center); g.rotate(-.23)
+  for (let i = 0; i < 23; i++) {
+    g.scale(1, .48)
+    arc(g, 0, 0, radius + 20 + i * 3.1, s.t * TAU + i * .08, s.t * TAU + 4.8 + i * .08, `hsla(${31 - i * .69},89%,${70 - i * 1.6}%,${.71 - i * .024})`, 4)
+    g.scale(1, 1 / .48)
+  }
+  g.restore()
+  dot(g, ...center, radius, '#050910')
+  arc(g, ...center, radius + 2, Math.PI * .95, TAU * .86, '#efa56c', 2.9)
+})
+const root = document.documentElement
+const interactive = !window.MP_PREVIEW_CLOCK || new URLSearchParams(location.search).get('interactive') === '1'
+const canvas = document.querySelector('canvas')
+const controls = document.getElementById('controls')
+const play = document.getElementById('play')
+const range = document.getElementById('range')
+const trigger = document.getElementById('trigger')
+const reset = document.getElementById('reset')
+const painter = scenes.get(study.slug)
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const context = canvas.getContext('2d')
+const state = { t: motion.matches ? study.still : 0, action: 0, pointer: null }
+let parentPlaying = !window.MP_PREVIEW_CLOCK
+let parentReduced = false
+let localPlaying = true
+let frame = 0
+let last = null
+let onScreen = true
+
+root.dataset.interactive = String(interactive)
+controls.hidden = !interactive
+trigger.hidden = !study.action
+trigger.textContent = study.action || ''
+
+function draw() {
+  context.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0)
+  context.clearRect(0, 0, W, H)
+  rect(context, 0, 0, W, H, study.palette.paper)
+  context.save()
+  painter(context, state, study.palette)
+  context.restore()
+  range.value = String(Math.round(state.t * 1000))
+  canvas.dataset.position = range.value
+}
+
+function resize() {
+  const box = canvas.getBoundingClientRect()
+  const dpr = Math.min(devicePixelRatio || 1, 2)
+  const width = Math.max(1, Math.round(box.width * dpr))
+  const height = Math.max(1, Math.round(box.height * dpr))
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width
+    canvas.height = height
+  }
+  draw()
+}
+
+function tick(now) {
+  frame = 0
+  if (last !== null) state.t = (state.t + (now - last) / (study.seconds * 1000)) % 1
+  last = now
+  draw()
+  sync()
+}
+
+function sync() {
+  const animate = localPlaying && parentPlaying && !motion.matches && !parentReduced && onScreen && !document.hidden
+  root.dataset.static = String(motion.matches || parentReduced)
+  play.disabled = motion.matches || parentReduced
+  play.textContent = localPlaying ? 'Pause' : 'Play'
+  play.setAttribute('aria-label', localPlaying ? 'Pause animation' : 'Play animation')
+  if (animate && !frame) frame = requestAnimationFrame(tick)
+  if (!animate) {
+    cancelAnimationFrame(frame)
+    frame = 0
+    last = null
+  }
+}
+
+function applyMotion() {
+  if (motion.matches || parentReduced) {
+    state.t = study.still
+    draw()
+  }
+  sync()
+}
+
+if (!context || !painter) {
+  canvas.hidden = true
+  controls.hidden = true
+  document.getElementById('fallback').hidden = false
+  root.dataset.previewStatus = 'failed'
+} else {
+  resize()
+  new ResizeObserver(resize).observe(canvas)
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting
+    sync()
+  }).observe(canvas)
+  window.addEventListener('message', event => {
+    if (event.source !== parent || event.data?.type !== 'mp-lucian-play') return
+    const reducedChanged = parentReduced !== Boolean(event.data.reducedMotion)
+    parentPlaying = Boolean(event.data.playing)
+    parentReduced = Boolean(event.data.reducedMotion)
+    if (reducedChanged) applyMotion()
+    else sync()
+  })
+  document.addEventListener('visibilitychange', sync)
+  motion.addEventListener('change', applyMotion)
+  play.addEventListener('click', () => { localPlaying = !localPlaying; sync() })
+  range.addEventListener('input', () => {
+    localPlaying = false
+    state.t = Number(range.value) / 1000
+    draw()
+    sync()
+  })
+  trigger.addEventListener('click', () => {
+    localPlaying = false
+    state.action += 1
+    state.t = study.still
+    draw()
+    sync()
+  })
+  reset.addEventListener('click', () => {
+    state.t = motion.matches || parentReduced ? study.still : 0
+    state.action = 0
+    state.pointer = null
+    last = null
+    draw()
+  })
+  if (study.pointer && interactive) {
+    const change = event => {
+      const box = canvas.getBoundingClientRect()
+      state.pointer = [clamp((event.clientX - box.x) / box.width) * W, clamp((event.clientY - box.y) / box.height) * H]
+      draw()
+    }
+    canvas.addEventListener('pointermove', change)
+    canvas.addEventListener('pointerleave', () => { state.pointer = null; draw() })
+  }
+  root.dataset.previewStatus = 'ready'
+  sync()
+}
+</script></body></html>

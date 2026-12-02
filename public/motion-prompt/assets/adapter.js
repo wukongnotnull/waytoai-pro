@@ -47,6 +47,9 @@
     element.provenance = element.source ? {
       repo: element.source.repo, url: element.source.url,
       license: element.license, licenseUrl: element.licenseUrl
+    } : element.originalStudy ? {
+      repo: 'WayToAI', url: element.codeUrl, reference: element.originalStudy.reference,
+      license: element.license, licenseUrl: element.licenseUrl
     } : {
       repo: lucian ? 'Seokwoooo/lucian-uxui-prompt' : 'showheyohtaki/motion-prompt',
       url: lucian ? 'https://github.com/Seokwoooo/lucian-uxui-prompt/tree/7e339faa1cc5e87496cb7ce556a5b22aadbe76f8' : 'https://github.com/showheyohtaki/motion-prompt/tree/7819d3879eb7d5a1475c11c001bedffb5cab64af',
@@ -71,6 +74,16 @@
     var labels = promptLabels[lang] || promptLabels.en;
     var base = location.origin + '/motion-prompt/';
     var demo = location.origin + location.pathname + '#' + element.ref;
+    if (element.originalStudy) {
+      var originalLabels = {
+        'zh-CN': ['原生 Canvas 2D；运行时无需依赖。保留原生键盘控制、暂停及减少动态。', '灵感参考：', '实现版本（SHA-256）：'],
+        'zh-TW': ['原生 Canvas 2D；執行時無需依賴。保留原生鍵盤控制、暫停及減少動態。', '靈感參考：', '實作版本（SHA-256）：'],
+        en: ['Use native Canvas 2D with no runtime dependencies. Keep native keyboard controls, pause and reduced motion.', 'Inspiration: ', 'Implementation SHA-256: ']
+      }[lang] || [];
+      return [element.ask[lang], originalLabels[0], '', labels.spec, element.spec[lang].map(function (step) { return '- ' + step; }).join('\n'), '',
+        labels.demo + demo, labels.code + location.origin + element.codeUrl, originalLabels[1] + element.originalStudy.reference,
+        originalLabels[2] + element.originalStudy.version, element.license, location.origin + element.licenseUrl].join('\n');
+    }
     if (element.source) {
       var cn = lang === 'zh-CN', tw = lang === 'zh-TW';
       var inspect = cn ? '先检查目标项目的框架、样式、主题和现有组件，再适配此示例。保留交互、键盘操作、减少动态支持及许可证。' : tw ? '先檢查目標專案的框架、樣式、主題和現有元件，再適配此範例。保留互動、鍵盤操作、減少動態支援及授權。' : 'Inspect the target framework, styling, theme and existing components first, then adapt this example. Preserve interaction, keyboard access, reduced motion and licenses.';

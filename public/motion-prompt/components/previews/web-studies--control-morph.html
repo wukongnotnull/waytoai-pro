@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>One-surface Control Morph</title><script src="/motion-prompt/lucian/clock.js?v=557d350f61c2"></script>
+<style>:root { color-scheme: dark; font: 13px system-ui, sans-serif; background: #161e2a; color: #edf3f9; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { display: grid; min-height: 100dvh; place-content: center; gap: 4px; }
+canvas { display: block; width: min(100vw, calc((100dvh - 38px) * 16 / 9)); aspect-ratio: 16 / 9; }
+:root[data-interactive="false"] canvas { width: min(100vw, calc(100dvh * 16 / 9)); }
+#controls { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 6px; padding: 0 5px; }
+[hidden] { display: none !important; }
+button { font: inherit; font-size: 11px; line-height: 1; padding: 6px; min-height: 27px; border-radius: 5px; border: 1px solid #57708c; background: #25384d; color: inherit; white-space: nowrap; }
+button:disabled { opacity: .55; }
+input[type="range"] { width: 2em; min-width: 1.5em; flex: 1; accent-color: #9ee2ef; margin: 0; }
+:is(button, input):focus-visible { outline: 2px solid #b5f6fc; outline-offset: 1px; }
+#fallback { padding: 14px; margin: 0; }</style></head><body><main>
+<canvas role="img" aria-label="One surface interpolates width, height and radius across a button, tabs, slider, chart, command panel and confirmation."></canvas>
+<div id="controls" hidden><button id="play" type="button">Pause</button>
+<input id="range" type="range" aria-label="Animation position" min="0" max="1000" value="0">
+<button id="trigger" type="button" hidden></button><button id="reset" type="button">Reset</button></div>
+<p id="fallback" hidden>One surface interpolates width, height and radius across a button, tabs, slider, chart, command panel and confirmation. This preview requires Canvas 2D.</p>
+</main><script>
+const study = {"slug":"control-morph","palette":{"paper":"#e6eff2","back":"#f9fefc","soft":"#d0e6ef","grid":"#c2d6df","ink":"#19304b","muted":"#4c6278","accent":"#305995","accent2":"#a94c36","white":"#ffffff"},"seconds":9,"still":0.38,"pointer":false,"action":"Next state"}
+const W = 960
+const H = 540
+const TAU = 2 * Math.PI
+const scenes = new Map()
+const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value))
+const lerp = (a, b, t) => a + (b - a) * t
+const ease = t => (t = clamp(t), t * t * (3 - 2 * t))
+const progress = (t, start, width) => ease((t - start) / width)
+const noise = seed => {
+  const v = Math.sin(seed * 315.154) * 43758.5453
+  return v - Math.floor(v)
+}
+
+function text(g, value, x, y, size, color, options = {}) {
+  g.fillStyle = color
+  g.font = `${options.italic ? 'italic ' : ''}${options.weight ?? 600} ${size}px ${options.font ?? 'system-ui, sans-serif'}`
+  g.textAlign = options.align ?? 'left'
+  g.textBaseline = options.baseline ?? 'middle'
+  g.fillText(String(value), x, y)
+}
+
+function rect(g, x, y, w, h, fill, radius = 0) {
+  if (w <= 0 || h <= 0) return
+  g.fillStyle = fill
+  g.beginPath()
+  g.roundRect(x, y, w, h, Math.min(radius, w / 2, h / 2))
+  g.fill()
+}
+
+function dot(g, x, y, r, fill) {
+  if (r <= 0) return
+  g.fillStyle = fill
+  g.beginPath()
+  g.arc(x, y, r, 0, TAU)
+  g.fill()
+}
+
+function line(g, points, stroke, width = 2) {
+  if (points.length < 2) return
+  g.strokeStyle = stroke
+  g.lineWidth = width
+  g.lineCap = 'round'
+  g.lineJoin = 'round'
+  g.beginPath()
+  g.moveTo(...points[0])
+  for (const p of points.slice(1)) g.lineTo(...p)
+  g.stroke()
+}
+
+function poly(g, points, fill) {
+  g.fillStyle = fill
+  g.beginPath()
+  g.moveTo(...points[0])
+  for (const p of points.slice(1)) g.lineTo(...p)
+  g.closePath()
+  g.fill()
+}
+
+function grid(g, gap, color, margin = 0) {
+  g.strokeStyle = color
+  g.lineWidth = 1
+  g.beginPath()
+  for (let x = margin; x <= W - margin; x += gap) {
+    g.moveTo(x, margin)
+    g.lineTo(x, H - margin)
+  }
+  for (let y = margin; y <= H - margin; y += gap) {
+    g.moveTo(margin, y)
+    g.lineTo(W - margin, y)
+  }
+  g.stroke()
+}
+
+function ramp(g, y0, y1, colors) {
+  const gradient = g.createLinearGradient(0, y0, 0, y1)
+  colors.forEach((color, index) => gradient.addColorStop(index / (colors.length - 1), color))
+  return gradient
+}
+
+function tag(g, label, x, y, fill, ink) {
+  g.font = '650 17px system-ui'
+  const w = g.measureText(label).width + 24
+  rect(g, x, y, w, 36, fill, 18)
+  text(g, label, x + w / 2, y + 18, 17, ink, { align: 'center' })
+  return w
+}
+
+function arc(g, x, y, r, start, end, color, width = 2) {
+  g.strokeStyle = color
+  g.lineWidth = width
+  g.lineCap = 'round'
+  g.beginPath()
+  g.arc(x, y, r, start, end)
+  g.stroke()
+}
+
+function title(g, p, value, detail) {
+  text(g, value, 48, 62, 34, p.ink)
+  text(g, detail, 48, 103, 19, p.muted, { weight: 500 })
+}
+const controlsDemo = [
+  { name: 'Save draft', w: 268, h: 108, r: 52 },
+  { name: 'Choose a view', w: 480, h: 116, r: 28 },
+  { name: 'Tune signal', w: 512, h: 144, r: 32 },
+  { name: 'Signal history', w: 512, h: 254, r: 26 },
+  { name: 'Find a command', w: 494, h: 218, r: 34 },
+  { name: 'Draft saved', w: 347, h: 94, r: 45 },
+]
+
+scenes.set('control-morph', (g, s, p) => {
+  grid(g, 36, p.grid)
+  const phases = controlsDemo.length
+  const phase = s.t * phases
+  const index = (Math.floor(phase) + s.action) % phases
+  const a = controlsDemo[index]
+  const b = controlsDemo[(index + 1) % phases]
+  const t = progress(phase % 1, .57, .38)
+  const w = lerp(a.w, b.w, t), h = lerp(a.h, b.h, t)
+  g.shadowColor = '#14294650'
+  g.shadowBlur = 32
+  g.shadowOffsetY = 15
+  rect(g, 480 - w / 2, 261 - h / 2, w, h, p.back, lerp(a.r, b.r, t))
+  g.shadowBlur = 0
+  g.shadowOffsetY = 0
+  g.globalAlpha = Math.abs(1 - t * 2)
+  const active = t < .5 ? index : (index + 1) % phases
+  const inks = [p.ink, p.accent, p.accent2]
+  if (active === 1) {
+    for (const [i, label] of ['Map', 'Table', 'Files'].entries()) {
+      rect(g, 274 + i * 138, 230, 136, 62, i === 1 ? p.accent : p.soft, 20)
+      text(g, label, 342 + i * 138, 262, 23, i === 1 ? p.white : p.ink, { align: 'center' })
+    }
+  } else if (active === 2) {
+    rect(g, 296, 271, 367, 13, p.soft, 7)
+    rect(g, 296, 271, 228, 13, p.accent, 7)
+    dot(g, 524, 278, 19, p.accent)
+    text(g, 'Signal level', 294, 235, 22, p.ink)
+  } else if (active === 3) {
+    const heights = [33, 80, 54, 104, 123, 86, 137]
+    text(g, 'Signal history', 278, 184, 22, p.ink)
+    heights.forEach((n, i) => rect(g, 280 + i * 59, 346 - n, 42, n, inks[i % 3], 7))
+  } else if (active === 4) {
+    rect(g, 274, 180, 412, 54, p.soft, 13)
+    text(g, 'Search workspace…', 296, 205, 22, p.ink)
+    text(g, '↳ Create a board', 299, 267, 20, p.ink)
+    text(g, '↳ Export a note', 299, 308, 20, p.muted)
+  } else {
+    text(g, `${active === 5 ? '✓  ' : ''}${controlsDemo[active].name}`, 480, 262, 34, p.ink, { align: 'center' })
+  }
+  g.globalAlpha = 1
+  for (let i = 0; i < phases; i++) dot(g, 405 + i * 30, 461, i === active ? 7 : 4, i === active ? p.accent : p.muted)
+})
+
+const raceCurves = [
+  ['Linear', t => t], ['Smooth', ease], ['Expo', t => t === 1 ? 1 : 1 - 2 ** (-9 * t)],
+  ['Back', t => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2],
+  ['Elastic', t => t === 0 || t === 1 ? t : 1 - Math.cos(TAU * t * 2.5) * 2 ** (-7 * t)],
+  ['Bounce', t => {
+    if (t < 1 / 2.75) return 7.5625 * t * t
+    if (t < 2 / 2.75) return 7.5625 * (t - 1.5 / 2.75) ** 2 + .75
+    if (t < 2.5 / 2.75) return 7.5625 * (t - 2.25 / 2.75) ** 2 + .9375
+    return 7.5625 * (t - 2.625 / 2.75) ** 2 + .984375
+  }],
+]
+
+scenes.set('easing-tracks', (g, s, p) => {
+  title(g, p, 'Same distance. Different timing.', 'All six tracks share one playhead.')
+  const t = clamp(s.t / .82)
+  raceCurves.forEach(([name, curve], i) => {
+    const y = 163 + i * 55
+    text(g, name, 48, y, 23, p.ink)
+    const color = i % 2 ? p.accent : p.accent2
+    const graph = Array.from({ length: 38 }, (_, j) => [188 + j * 1.9, y + 16 - 28 * curve(j / 37)])
+    line(g, graph, color, 2.5)
+    line(g, [[306, y], [839, y]], p.grid, 3)
+    dot(g, 306 + 533 * curve(t), y, 10, color)
+  })
+  line(g, [[839, 140], [839, 456]], p.accent2, 1)
+})
+
+scenes.set('truchet-wave', (g, s, p) => {
+  const origin = s.pointer || [480 + 180 * Math.sin(s.t * TAU), 243]
+  for (let y = -1; y < 10; y++) for (let x = -1; x < 17; x++) {
+    const size = 60, px = x * size, py = y * size
+    const d = Math.hypot(px + 30 - origin[0], py + 30 - origin[1])
+    const wave = .5 + .5 * Math.sin(d * .027 - s.t * TAU * 2)
+    const ink = wave > .69 ? p.accent : wave > .44 ? p.accent2 : p.grid
+    const reverse = noise(x + 16 * y) > .5
+    rect(g, px, py, 60, 60, wave > .82 ? p.soft : p.paper)
+    if (reverse) {
+      arc(g, px + size, py, 30, Math.PI / 2, Math.PI, ink, 9)
+      arc(g, px, py + size, 30, -Math.PI / 2, 0, ink, 9)
+    } else {
+      arc(g, px, py, 30, 0, Math.PI / 2, ink, 9)
+      arc(g, px + size, py + size, 30, Math.PI, Math.PI * 1.5, ink, 9)
+    }
+  }
+  dot(g, ...origin, 8, p.ink)
+})
+
+scenes.set('aperture-print', (g, s, p) => {
+  const open = progress(s.t, .04, .25)
+  const print = progress(s.t, .34, .4)
+  const exit = progress(s.t, .8, .17)
+  const cx = 480, cy = 256
+  grid(g, 40, p.grid)
+  const y = lerp(255, 397, print) + 215 * exit
+  if (y < H + 130) {
+    g.save()
+    g.translate(cx, y)
+    g.rotate(lerp(0, -.13, print))
+    rect(g, -106, -118, 212, 246, p.white, 7)
+    rect(g, -89, -101, 178, 177, ramp(g, -101, 76, ['#ffd1a6', '#df7875', '#5f5a91']), 4)
+    dot(g, 33, -48, 27, '#fff0c4')
+    poly(g, [[-89, 74], [-89, 34], [-41, -22], [14, 46], [47, 12], [89, 51], [89, 76]], '#413d69')
+    rect(g, -57, 98, 103, 4, '#878fa0', 2)
+    g.restore()
+  }
+  const r = 161 - 61 * print
+  dot(g, cx, cy - 35 * print, r + 19, p.back)
+  g.save()
+  g.translate(cx, cy - 35 * print)
+  g.beginPath()
+  g.arc(0, 0, r, 0, TAU)
+  g.clip()
+  rect(g, -r, -r, r * 2, r * 2, p.accent2)
+  for (let i = 0; i < 7; i++) {
+    g.rotate(TAU / 7)
+    const shift = 96 * Math.sin(Math.PI * open * .95) + 40 * print
+    poly(g, [[-32, -shift], [r + 22, -r - 12], [r + 33, r], [28, 95 - shift]], i % 2 ? p.paper : p.soft)
+    line(g, [[-32, -shift], [r + 22, -r - 12]], p.grid, 2)
+  }
+  g.restore()
+})
+
+scenes.set('kinematic-ball', (g, s, p) => {
+  title(g, p, 'Contact and recovery', 'The graph and onion skins share a timebase.')
+  grid(g, 36, p.grid)
+  const yAt = q => 348 - 172 * Math.abs(Math.sin(Math.PI * q * 2)) * (1 - .39 * q)
+  for (let i = 8; i > 0; i--) {
+    const q = clamp(s.t - i * .026)
+    g.globalAlpha = .27 - .024 * i
+    dot(g, 99 + q * 477, yAt(q), 21, p.accent)
+  }
+  g.globalAlpha = 1
+  const y = yAt(s.t), squash = ease((y - 310) / 38)
+  g.fillStyle = p.accent
+  g.beginPath()
+  g.ellipse(99 + s.t * 477, y, 28 + squash * 12, 28 - squash * 13, 0, 0, TAU)
+  g.fill()
+  line(g, [[74, 369], [600, 369]], p.ink, 2)
+  rect(g, 646, 166, 262, 221, p.back, 14)
+  text(g, 'Height / time', 679, 200, 20, p.ink)
+  const graph = Array.from({ length: 71 }, (_, i) => [678 + 194 * i / 70, 348 - (348 - yAt(i / 70)) * .63])
+  line(g, graph, p.grid, 2)
+  line(g, graph.slice(0, Math.floor(s.t * 70) + 1), p.accent2, 4)
+  dot(g, 678 + 194 * s.t, 348 - (348 - y) * .63, 7, p.accent2)
+})
+
+scenes.set('poster-pressure', (g, s, p) => {
+  const pulse = Math.sin(Math.PI * ease(s.t))
+  const d = pulse * 93
+  g.strokeStyle = p.ink
+  g.lineWidth = 3
+  g.beginPath()
+  g.moveTo(162, 127)
+  g.bezierCurveTo(304, 127 - d * .78, 656, 127 - d * .78, 798, 127)
+  g.bezierCurveTo(798 + d, 183, 798 + d, 357, 798, 413)
+  g.bezierCurveTo(656, 413 + d * .78, 304, 413 + d * .78, 162, 413)
+  g.bezierCurveTo(162 - d, 357, 162 - d, 183, 162, 127)
+  g.closePath()
+  g.stroke()
+  text(g, 'PRESS', 480, 263, 113 + pulse * 66, p.accent, { align: 'center', weight: 850 })
+  text(g, `${Math.round(pulse * 100)}%`, 480, 482, 21, p.muted, { align: 'center' })
+})
+
+scenes.set('typographic-carrier', (g, s, p) => {
+  const phase = s.t * 4
+  const k = Math.floor(phase) % 4
+  const f = phase % 1
+  const x = lerp(197, 770, progress(f, .16, .63))
+  if (k === 0) {
+    text(g, 'begin', 462, 259, 139, p.ink, { align: 'center', weight: 790, font: 'Georgia' })
+    dot(g, x, 381, 18, p.accent)
+  } else if (k === 1) {
+    text(g, 'trace', 459, 261, 142, p.ink, { align: 'center', italic: true, font: 'Georgia' })
+    line(g, [[194, 358], [x, 358]], p.accent, 10)
+    dot(g, x, 358, 14, p.accent)
+  } else if (k === 2) {
+    text(g, 'circle', 467, 260, 127, p.ink, { align: 'center', font: 'Georgia' })
+    const a = TAU * f
+    arc(g, 480, 270, 204, 0, a, p.accent, 4)
+    dot(g, 480 + Math.cos(a) * 204, 270 + Math.sin(a) * 204, 14, p.accent)
+  } else {
+    text(g, 'settle', 468, 263, 130, p.ink, { align: 'center', font: 'Georgia' })
+    dot(g, lerp(734, 197, ease(f)), lerp(294, 381, ease(f)), 18, p.accent)
+  }
+})
+const root = document.documentElement
+const interactive = !window.MP_PREVIEW_CLOCK || new URLSearchParams(location.search).get('interactive') === '1'
+const canvas = document.querySelector('canvas')
+const controls = document.getElementById('controls')
+const play = document.getElementById('play')
+const range = document.getElementById('range')
+const trigger = document.getElementById('trigger')
+const reset = document.getElementById('reset')
+const painter = scenes.get(study.slug)
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const context = canvas.getContext('2d')
+const state = { t: motion.matches ? study.still : 0, action: 0, pointer: null }
+let parentPlaying = !window.MP_PREVIEW_CLOCK
+let parentReduced = false
+let localPlaying = true
+let frame = 0
+let last = null
+let onScreen = true
+
+root.dataset.interactive = String(interactive)
+controls.hidden = !interactive
+trigger.hidden = !study.action
+trigger.textContent = study.action || ''
+
+function draw() {
+  context.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0)
+  context.clearRect(0, 0, W, H)
+  rect(context, 0, 0, W, H, study.palette.paper)
+  context.save()
+  painter(context, state, study.palette)
+  context.restore()
+  range.value = String(Math.round(state.t * 1000))
+  canvas.dataset.position = range.value
+}
+
+function resize() {
+  const box = canvas.getBoundingClientRect()
+  const dpr = Math.min(devicePixelRatio || 1, 2)
+  const width = Math.max(1, Math.round(box.width * dpr))
+  const height = Math.max(1, Math.round(box.height * dpr))
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width
+    canvas.height = height
+  }
+  draw()
+}
+
+function tick(now) {
+  frame = 0
+  if (last !== null) state.t = (state.t + (now - last) / (study.seconds * 1000)) % 1
+  last = now
+  draw()
+  sync()
+}
+
+function sync() {
+  const animate = localPlaying && parentPlaying && !motion.matches && !parentReduced && onScreen && !document.hidden
+  root.dataset.static = String(motion.matches || parentReduced)
+  play.disabled = motion.matches || parentReduced
+  play.textContent = localPlaying ? 'Pause' : 'Play'
+  play.setAttribute('aria-label', localPlaying ? 'Pause animation' : 'Play animation')
+  if (animate && !frame) frame = requestAnimationFrame(tick)
+  if (!animate) {
+    cancelAnimationFrame(frame)
+    frame = 0
+    last = null
+  }
+}
+
+function applyMotion() {
+  if (motion.matches || parentReduced) {
+    state.t = study.still
+    draw()
+  }
+  sync()
+}
+
+if (!context || !painter) {
+  canvas.hidden = true
+  controls.hidden = true
+  document.getElementById('fallback').hidden = false
+  root.dataset.previewStatus = 'failed'
+} else {
+  resize()
+  new ResizeObserver(resize).observe(canvas)
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting
+    sync()
+  }).observe(canvas)
+  window.addEventListener('message', event => {
+    if (event.source !== parent || event.data?.type !== 'mp-lucian-play') return
+    const reducedChanged = parentReduced !== Boolean(event.data.reducedMotion)
+    parentPlaying = Boolean(event.data.playing)
+    parentReduced = Boolean(event.data.reducedMotion)
+    if (reducedChanged) applyMotion()
+    else sync()
+  })
+  document.addEventListener('visibilitychange', sync)
+  motion.addEventListener('change', applyMotion)
+  play.addEventListener('click', () => { localPlaying = !localPlaying; sync() })
+  range.addEventListener('input', () => {
+    localPlaying = false
+    state.t = Number(range.value) / 1000
+    draw()
+    sync()
+  })
+  trigger.addEventListener('click', () => {
+    localPlaying = false
+    state.action += 1
+    state.t = study.still
+    draw()
+    sync()
+  })
+  reset.addEventListener('click', () => {
+    state.t = motion.matches || parentReduced ? study.still : 0
+    state.action = 0
+    state.pointer = null
+    last = null
+    draw()
+  })
+  if (study.pointer && interactive) {
+    const change = event => {
+      const box = canvas.getBoundingClientRect()
+      state.pointer = [clamp((event.clientX - box.x) / box.width) * W, clamp((event.clientY - box.y) / box.height) * H]
+      draw()
+    }
+    canvas.addEventListener('pointermove', change)
+    canvas.addEventListener('pointerleave', () => { state.pointer = null; draw() })
+  }
+  root.dataset.previewStatus = 'ready'
+  sync()
+}
+</script></body></html>

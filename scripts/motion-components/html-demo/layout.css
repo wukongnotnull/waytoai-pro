@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+  --bg: #10151e;
+  --fg: #f2f4fa;
+  --fg-2: #c0cada;
+  --fg-3: #a7b4cc;
+  --accent: #9daef4;
+  --hd-font: system-ui, sans-serif;
+  --hd-mono: ui-monospace, monospace;
+}
+body { margin: 0; background: var(--bg); color: var(--fg); }
+main { width: 100%; margin: 0; padding: 0; min-height: 100dvh; display: grid; place-content: center; gap: 4px; }
+#demo, .controls { width: min(calc(100vw - 16px), 840px, max(136px, calc((100dvh - 72px) * 1.6))); }
+:root[data-interactive="false"] #demo { width: min(calc(100vw - 12px), 840px, max(136px, calc((100dvh - 22px) * 1.6))); }
+.hd-win { border-radius: 6px; box-shadow: 0 0 0 1px #424b61; }
+.hd-bar { height: 20px; background: #202a3b; }
+.hd-bar .hd-lights i { width: 6px; height: 6px; }
+.hd-tab { height: 16px; }
+.hd-steps { padding: 0 2px; background: #202a3b; }
+.hd-steps button { padding: 2px 3px 4px; display: block; font: 500 12px/1.2 var(--hd-font); text-align: center; }
+.hd-label { display: block; }
+.hd-steps i { left: 3px; right: 3px; bottom: 1px; }
+.hd-n { display: none; }
+.controls { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; font: 11px/1 system-ui, sans-serif; }
+.controls[hidden] { display: none; }
+.controls input { margin: 0; accent-color: var(--accent); }
+.controls input[type="range"] { flex: 1; min-width: 38px; }
+.controls label { display: inline-flex; align-items: center; gap: 3px; }
+.controls output { flex: none; white-space: nowrap; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.controls button { height: 26px; font: inherit; padding: 4px 5px; border: 1px solid #586583; border-radius: 4px; color: var(--fg); background: #202a3b; }
+.controls button:disabled { opacity: .55; }
+:where(.controls button, .controls input):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.paused .hd-stage, [data-local-paused="true"] .hd-stage { animation: none; }
+[data-static="true"] .hd-win *, [data-static="true"] .hd-win *::before, [data-static="true"] .hd-win *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .hd-win *, .hd-win *::before, .hd-win *::after { animation: none !important; transition: none !important; }
+}
+@media (max-width: 400px) {
+  #time { position: absolute; clip-path: inset(50%); }
+}
