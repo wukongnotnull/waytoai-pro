@@ -139,7 +139,7 @@ describe('official Deploy cannot leave the live site half-updated', () => {
     const node20 = namedJob(workflow, 'ci-node20')
     expect(node20).toMatch(/node-version:\s*'20\.19\.0'/)
     expect(node20).toMatch(/run:\s*npm ci/)
-    expect(node20).toMatch(/run:\s*npm test/)
+    expect(node20).toContain('run: npx vitest run --maxWorkers=1 && npm run test:blockhoops')
     expect(node20).toMatch(/run:\s*npm run build/)
     expect(node20).toContain("needs.changes.outputs.compatibility == 'true'")
     expect(namedJob(workflow, 'deploy')).not.toMatch(/node-version:\s*'20\.19\.0'/)
@@ -169,7 +169,7 @@ describe('official Deploy cannot leave the live site half-updated', () => {
     expect(build).toContain('npm run test:blockhoops')
     expect(build).toContain("needs.changes.outputs.blockhoops == 'true'")
     expect(build).toContain("needs.changes.outputs.scope == 'full'")
-    expect(build).toContain('run: npm test')
+    expect(build).toContain('run: npx vitest run --maxWorkers=1 && npm run test:blockhoops')
     expect(build.match(/run: npm run test:i18n-dist/g)).toHaveLength(1)
   })
 
