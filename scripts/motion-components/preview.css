@@ -9,6 +9,10 @@
 @import "../vendor/motion-components/animata/animata/scroll/aperture-reveal.css";
 @import "../vendor/motion-components/animata/animata/preloader/split-reveal.css";
 @import "../vendor/motion-components/magicui/theme.css";
+@import "./daily-20261110.css";
+@import "../vendor/motion-components/animata/animata/card/collab-card.css";
+@import "../vendor/motion-components/animata/animata/button/ripple-button.css";
+@import "../vendor/motion-components/animata/animata/fabs/speed-dial.css";
 @source "./*.tsx";
 @source "../vendor/motion-components/movin";
 @source "../vendor/motion-components/fancy";

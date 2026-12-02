@@ -254,3 +254,8 @@ html.modal-open:has(body.motion-prompt-landing) { overflow: hidden; }
 .motion-prompt-landing .d-stage-dom:has(iframe[src*="/kokonut--receipt-printer."]),
 .motion-prompt-landing .d-stage-dom:has(iframe[src*="/kokonut--synced-transcript."]),
 .motion-prompt-landing .d-stage-dom:has(iframe[src*="/kokonut--ai-memory."]){aspect-ratio:auto;height:clamp(320px,50vw,400px)}
+
+/* The cylindrical control keeps its source360px geometry and readable numeric ticks. */
+.motion-prompt-landing .d-stage-dom:has(iframe[src*="/kokonut--liquid-slider."]){aspect-ratio:auto;height:440px}
+
+.motion-prompt-landing .d-stage-dom:has(iframe[src*="/kokonut--card-stack."]),.motion-prompt-landing .d-stage-dom:has(iframe[src*="/kokonut--card-flip."]),.motion-prompt-landing .d-stage-dom:has(iframe[src*="/kokonut--carousel-cards."]),.motion-prompt-landing .d-stage-dom:has(iframe[src*="/kokonut--liquid-glass-card."]),.motion-prompt-landing .d-stage-dom:has(iframe[src*="/kokonut--morphic-navbar."]){aspect-ratio:auto;height:340px}
