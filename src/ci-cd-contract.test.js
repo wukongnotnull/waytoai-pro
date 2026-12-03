@@ -129,9 +129,10 @@ describe('official Deploy cannot leave the live site half-updated', () => {
     expect(build).toContain('path: .audit/release-manifest.json')
   })
 
-  it('gives CI jobs 15 minutes and Deploy 45 for a cold 33MB CJK-font rsync', () => {
+  it('gives CI jobs enough time for full validation and a cold 33MB CJK-font rsync', () => {
     expect(jobTimeoutMinutes(namedJob(workflow, 'ci-node20'))).toBe(15)
     expect(jobTimeoutMinutes(namedJob(workflow, 'build'))).toBe(15)
+    expect(jobTimeoutMinutes(namedJob(workflow, 'browser'))).toBe(20)
     expect(jobTimeoutMinutes(namedJob(workflow, 'deploy'))).toBe(45)
   })
 
