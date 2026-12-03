@@ -28,6 +28,7 @@
 - 后续 PR CI run `46879264563` 在仓库 workflow 契约测试处失败，因为契约仍要求工作流字面调用 `npm test`。已更新契约来验证新单 worker 命令；`npx vitest run src/ci-cd-contract.test.js --maxWorkers=1` 的 15 项通过。待最新提交的完整远端 CI 验证。
 - PR CI run `46880855444` 的 Node 20 全量 job 通过；仓库默认 Node 22 job 的 1,797 项中 1,792 项完成后 worker 仍因约 2 GB 默认堆上限退出。Node 22 全量测试步骤现指定 4 GB 堆上限；该调整待最新 CI run 验证。
 - PR CI run `46883539469` 的 Node 20/22 全量测试、构建及 5 组 Motion 浏览器矩阵通过；繁中 daily 浏览器组在 15 分钟 job timeout 到达时被取消。Motion browser job timeout 已提升到 20 分钟，并新增对应 workflow 契约断言；最新远端 CI 尚待验证。
+- PR CI run `47018279737` 的 Node 20/22 全量测试、构建、浏览器基线/减少动态/复制及简中、英文 daily 通过；繁中 daily 在桌面和手机的 Kokonut Card Stack 关闭详情步骤被外层粘性工具栏 `#d-bar` 遮挡，点击超时。验收脚本现在会在关闭内层详情前将预览 iframe 滚至视口中央，再执行真实鼠标点击；本地生产预览定向重跑 `kokonut--card-stack`、繁中、1280px/390px、normal 两种尺寸均通过。此修正待新的完整远端 CI 验证。
 
 ## 发布状态
 
