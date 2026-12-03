@@ -30,7 +30,8 @@
 - PR CI run `46883539469` 的 Node 20/22 全量测试、构建及 5 组 Motion 浏览器矩阵通过；繁中 daily 浏览器组在 15 分钟 job timeout 到达时被取消。Motion browser job timeout 已提升到 20 分钟，并新增对应 workflow 契约断言；最新远端 CI 尚待验证。
 - PR CI run `47018279737` 的 Node 20/22 全量测试、构建、浏览器基线/减少动态/复制及简中、英文 daily 通过；繁中 daily 在桌面和手机的 Kokonut Card Stack 关闭详情步骤被外层粘性工具栏 `#d-bar` 遮挡，点击超时。验收脚本现在会在关闭内层详情前将预览 iframe 滚至视口中央，再执行真实鼠标点击；本地生产预览定向重跑 `kokonut--card-stack`、繁中、1280px/390px、normal 两种尺寸均通过。此修正待新的完整远端 CI 验证。
 - PR CI run `47022773461` 最终全绿：Node 20 和默认 Node 的测试/构建、浏览器基线/减少动态/复制、简中/繁中/英文 daily 均通过。首轮 Node 20 因堆内存 OOM、简中 daily 两个 SmoothUI 页面检查失败；仅重跑这两个失败 job 后均通过。繁中 Card Stack 关闭按钮修正确认通过。
-- PR CI run `47028473757` 在 Node 20 再次因约 2 GB V8 堆上限 OOM；默认 Node 测试与生产构建通过，浏览器矩阵仍在运行时停止并调整配置。Node 20 全量测试步骤现与默认 Node 一样设置 4 GB 堆上限；对应 workflow 契约断言已补齐，最终提交 CI 待验证。
+- PR CI run `47028473757` 在 Node 20 再次因约 2 GB V8 堆上限 OOM；默认 Node 测试与生产构建通过。Node 20 全量测试步骤现与默认 Node 一样设置 4 GB 堆上限，对应 workflow 契约断言已补齐。
+- 最终代码提交 `720c92307e9964cd093b1bfb7cc3ec31326b8cdf` 的 PR CI run `47029701864` 全绿：Node 20/默认 Node 测试与构建、浏览器基线/减少动态/复制、简中/繁中/英文 daily 和总闸门均通过。部署 job 在 PR 阶段按规则跳过。
 
 ## 发布状态
 
