@@ -427,3 +427,9 @@ V9生产1440/80等通过未覆盖颜色：Country Portal在body脱离data-smooth
 单一[验证记录](../../../docs/wukong-code-project/qa/motion-daily-20261104-next/verification.md)记录最终输入、必要范围、失败与修复、完整导出实际重建、PR/CI/部署/生产、墙钟和清理。本批无页脚仓库内容变更，不额外触发页脚专项，不操作GitHub Projects。
 
 本批实际操作后的暂停门禁另覆盖力场位移保留、绘制墨迹保留/冻结、尾迹恢复后按寿命清除。宿主复用已有全局冻结时钟，不将playing=false再传为会重置上游effect的paused prop；尾迹图片数据使用稳定身份，避免暂停消息引起对象池重建。该门禁在正常模式被daily/live共享执行，区别于初始空画面的生命周期检查。
+
+## 2026-12-02 预览稳定性修正
+
+发布验收修正 Animata Interactive Grid 的坐标选择，使任意选中格都能显示其完整行列；Kokonut Split Flap 中途启用减少动态时立即落到新文字并清除旧翻页层。Ink Background 的像素验收改从浏览器合成截图读取，Status Island 检查显式悬停展开后再操作任务。Animata 适配及源码摘要见 `scripts/vendor/motion-components/animata/imported-files.json`；不改上游锁定提交。
+
+本地构建和三语、桌面/手机、普通及减少动态共 72 个定向预览组合记录在[验证记录](../../../docs/wukong-code-project/qa/motion-prompt-preview-stability-20261202/verification.md)，截图及完整结果 JSON 同目录保存。该记录是本地构建证据，不等同于线上部署验收。

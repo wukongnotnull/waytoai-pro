@@ -11,7 +11,8 @@ it('renders a bounded first batch, keeps the full count and defers unused packs 
   const s = page()
   expect(cards(s).length).toBeGreaterThan(0)
   expect(cards(s).length).toBeLessThanOrEqual(24)
-  expect(s.d.querySelector('#count').textContent).toContain('597')
+  const total = String(s.w.MP_CATALOG.elements.length)
+  expect(s.d.querySelector('#count').textContent).toContain(total)
   expect(s.d.head.querySelectorAll('script[src*="/packs/"]')).toHaveLength(0)
   expect(s.images).toEqual([])
   expect(s.w.fetch).not.toHaveBeenCalled()
@@ -27,7 +28,7 @@ it('does not start covered gallery previews when arriving at a detail deep link'
 })
 
 it('appends on scroll and keyboard approach without replacing cards or changing full result order', () => {
-  const s = page(), first = cards(s)[0]
+  const s = page(), first = cards(s)[0], total = String(s.w.MP_CATALOG.elements.length)
   s.more()
   expect(cards(s).length).toBe(48)
   expect(cards(s)[0]).toBe(first)
@@ -35,7 +36,7 @@ it('appends on scroll and keyboard approach without replacing cards or changing 
   expect(cards(s).length).toBe(72)
   const expected = [...s.w.MP_CATALOG.elements].sort((a, b) => s.w.MP_SORT.compare(a, b, 'name-asc')).map(e => e.ref)
   expect(cards(s).map(a => a._tile.el.ref)).toEqual(expected.slice(0, 72))
-  expect(cards(s)[0].parentNode.getAttribute('aria-setsize')).toBe('597')
+  expect(cards(s)[0].parentNode.getAttribute('aria-setsize')).toBe(total)
 })
 
 it('searches unrendered entries and navigates beyond the rendered batch', async () => {

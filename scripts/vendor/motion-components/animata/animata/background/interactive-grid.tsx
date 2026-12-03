@@ -3,6 +3,7 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { cn } from "@animata/lib/utils";
+import { isGridPathCell } from "./grid-path";
 
 function useGridLayout() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -69,7 +70,7 @@ function Grid({ still }: { still: boolean }) {
   } = useGridLayout();
 
   const squares = useMemo(() => plotSquares(horizontal, vertical, size), [horizontal, vertical]);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState<{ x: number; y: number } | null>(null);
   const timerRef = useRef<NodeJS.Timeout>(undefined);
 
   const onActivate = useCallback(() => {
@@ -79,7 +80,7 @@ function Grid({ still }: { still: boolean }) {
 
     const set = () => {
       const next = squares[Math.floor(Math.random() * squares.length) % squares.length];
-      setActive(next.x + next.y);
+      setActive(next);
     };
 
     if (!squares.length) return;
@@ -91,7 +92,7 @@ function Grid({ still }: { still: boolean }) {
     timerRef.current = setInterval(() => {
       if (count === cycleCount) {
         clearInterval(timerRef.current);
-        setActive(0);
+        setActive(null);
         return;
       }
 
@@ -110,7 +111,7 @@ function Grid({ still }: { still: boolean }) {
         xPos = horizontal - x - size;
       }
 
-      const shouldHighlight = active - x === x || active - y === y;
+      const shouldHighlight = active !== null && isGridPathCell(active, { x, y });
       return (
         <button
           type="button"

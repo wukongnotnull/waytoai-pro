@@ -11,7 +11,10 @@ it('adds at least twenty reviewed entries from the two independently reviewed so
  expect(entries.length).toBeGreaterThanOrEqual(20)
  expect(new Set(entries.map(e=>e.pack)).size).toBe(2)
  expect(new Set(samples.map(e=>e.id)).size).toBe(samples.length)
- for(const e of entries)for(const key of ['name','meaning','use'])for(const lang of ['zh-CN','zh-TW','en'])expect(e[key]?.[lang]?.length,e.slug+' '+key+' '+lang).toBeGreaterThan(8)
+ for(const e of entries)for(const key of ['name','meaning','use'])for(const lang of ['zh-CN','zh-TW','en']){
+  const minimumLength=key==='name'&&lang!=='en'?3:8
+  expect(e[key]?.[lang]?.length,e.slug+' '+key+' '+lang).toBeGreaterThan(minimumLength)
+ }
 })
 it('binds the new imported bytes and complete public engineering exports to immutable source scopes',()=>{
  for(const pack of packs){

@@ -109,6 +109,7 @@ function Tile({
     if (reduceMotion) {
       shownRef.current = target;
       setShown(target);
+      setFlip(null);
       return;
     }
     let timer: ReturnType<typeof setTimeout>;

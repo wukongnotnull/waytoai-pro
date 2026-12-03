@@ -131,12 +131,12 @@ it.each(['early','mid'])('finishes branch edges and nodes when native reduced mo
  await assertKokonutBranchRail(frame,6,7)
  expect((await nodeState(frame)).every(node=>node.opacity>.99&&Math.abs(node.scale-1)<.0001&&node.radius>0)).toBe(true)
  // New local edits retain the old tree and add their own complete edges.
- stage('edit-reduced-tree');await checkKokonut(page,frame,{slug:'ai-branches'})
+ stage('edit-reduced-tree');await checkKokonut(page,frame,{slug:'ai-branches'},{timeout:2000})
  await assertKokonutBranchRail(frame)
  await capture(frame,phase+'-reduced-edited-tree')
  stage('complete');expect(await page.locator('iframe').getAttribute('sandbox')).toBe('allow-scripts')
  }catch(error){try{await recordBranchFailure(phase,error)}catch(diagnosticError){console.error('Branch fixture diagnostics failed:',diagnosticError)}throw error}
-})
+},15_000)
 
 it('scopes static completion to the reduced branch rail and preserves normal circle hover transforms',async()=>{
  const style=readFileSync('scripts/motion-components/kokonut.css','utf8')

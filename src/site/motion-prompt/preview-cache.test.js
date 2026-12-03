@@ -5,7 +5,9 @@ import { createHash } from 'node:crypto'
 const base = new URL('../../../public/motion-prompt/', import.meta.url)
 const read = path => readFileSync(new URL(path, base), 'utf8')
 const version = path => createHash('sha256').update(readFileSync(new URL(path, base))).digest('hex').slice(0, 12)
-const componentPaths = JSON.parse(read('components/catalog.json')).map(entry => entry.previewUrl.replace('/motion-prompt/', ''))
+const componentEntries = JSON.parse(read('components/catalog.json'))
+const componentPaths = componentEntries.filter(entry => !['mengto', 'web-studies'].includes(entry.pack)).map(entry => entry.previewUrl.replace('/motion-prompt/', ''))
+const standalonePaths = componentEntries.filter(entry => ['mengto', 'web-studies'].includes(entry.pack)).map(entry => entry.previewUrl.replace('/motion-prompt/', ''))
 const lucianPaths = JSON.parse(read('lucian/catalog.json')).elements.map(entry => 'lucian/previews/' + entry.no + '.html')
 
 describe('preview protocol cache compatibility', () => {
@@ -27,4 +29,16 @@ describe('preview protocol cache compatibility', () => {
       expect(clockOffset).toBeLessThan(html.indexOf('<link rel="stylesheet"'))
     }
   })
+})
+
+it('keeps standalone HTML and Canvas studies on the shared clock without loading the iframe player', () => {
+  for (const path of standalonePaths) {
+    const html = read(path)
+    const urls = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(match => new URL(match[1], 'https://waytoai.cn/motion-prompt/' + path))
+    const clocks = urls.filter(url => url.pathname === '/motion-prompt/lucian/clock.js')
+    expect(clocks, path + ' shared clock').toHaveLength(1)
+    expect(clocks[0].searchParams.get('v')).toBe(version('lucian/clock.js'))
+    expect(urls.some(url => url.pathname === '/motion-prompt/components/frame.js')).toBe(false)
+    expect(html.indexOf('clock.js')).toBeLessThan(html.indexOf('<style'))
+  }
 })

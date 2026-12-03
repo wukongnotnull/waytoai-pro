@@ -136,7 +136,9 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run tests
-        run: npm test
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: npx vitest run --maxWorkers=1 && npm run test:blockhoops
 
       - name: Preserve failed unit browser evidence
         if: failure()
@@ -206,7 +208,9 @@ jobs:
 
       - name: Run full tests
         if: needs.changes.outputs.scope == 'full'
-        run: npm test
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: npx vitest run --maxWorkers=1 && npm run test:blockhoops
 
       - name: Preserve failed unit browser evidence
         if: failure()
@@ -257,7 +261,7 @@ jobs:
     needs: [changes, build]
     if: needs.changes.outputs.motion == 'true' && needs.changes.outputs.reuse != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:

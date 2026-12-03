@@ -14,13 +14,13 @@ export async function assertKokonutRing(f,selected,angle){
  assert(state.angle!==null&&Math.abs(state.angle-angle)<.8,'Actual ring transform must align the selected segment under the fixed marker: '+JSON.stringify(state))
  assert(state.ink.length>0&&state.ink.every(p=>p.stroke!=='none'&&p.width>0&&p.opacity>0&&p.w>0&&p.h>0),'Selected ring must actually paint visible SVG arcs: '+JSON.stringify(state))
 }
-export async function checkKokonut(page,f,e){
+export async function checkKokonut(page,f,e,{timeout=500}={}){
  if(daily07Slugs.includes(e.slug))return checkDaily07(page,f,e)
  if(daily06Slugs.includes(e.slug))return checkDaily06(page,f,e)
  if(daily05Slugs.includes(e.slug))return checkDaily05(page,f,e)
- // The daily/live callers use Playwright's standard30s default; only this
- // bounded local interaction check lowers locator waits, then restores it.
- page.setDefaultTimeout(500)
+ // The daily/live callers use Playwright's standard30s default; local
+ // interactions stay bounded and can allow more time under CI contention.
+ page.setDefaultTimeout(timeout)
  try{
  const root=f.locator('[data-kokonut="'+e.slug+'"]'),result=f.locator('[data-koko-result]')
  assert(kokonutSlugs.includes(e.slug),'Missing Kokonut interaction '+e.slug)

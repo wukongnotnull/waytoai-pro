@@ -129,9 +129,10 @@ describe('official Deploy cannot leave the live site half-updated', () => {
     expect(build).toContain('path: .audit/release-manifest.json')
   })
 
-  it('gives CI jobs 15 minutes and Deploy 45 for a cold 33MB CJK-font rsync', () => {
+  it('gives CI jobs enough time for full validation and a cold 33MB CJK-font rsync', () => {
     expect(jobTimeoutMinutes(namedJob(workflow, 'ci-node20'))).toBe(15)
     expect(jobTimeoutMinutes(namedJob(workflow, 'build'))).toBe(15)
+    expect(jobTimeoutMinutes(namedJob(workflow, 'browser'))).toBe(20)
     expect(jobTimeoutMinutes(namedJob(workflow, 'deploy'))).toBe(45)
   })
 
@@ -139,7 +140,8 @@ describe('official Deploy cannot leave the live site half-updated', () => {
     const node20 = namedJob(workflow, 'ci-node20')
     expect(node20).toMatch(/node-version:\s*'20\.19\.0'/)
     expect(node20).toMatch(/run:\s*npm ci/)
-    expect(node20).toMatch(/run:\s*npm test/)
+    expect(node20).toContain('run: npx vitest run --maxWorkers=1 && npm run test:blockhoops')
+    expect(node20).toContain('NODE_OPTIONS: --max-old-space-size=4096')
     expect(node20).toMatch(/run:\s*npm run build/)
     expect(node20).toContain("needs.changes.outputs.compatibility == 'true'")
     expect(namedJob(workflow, 'deploy')).not.toMatch(/node-version:\s*'20\.19\.0'/)
@@ -169,7 +171,7 @@ describe('official Deploy cannot leave the live site half-updated', () => {
     expect(build).toContain('npm run test:blockhoops')
     expect(build).toContain("needs.changes.outputs.blockhoops == 'true'")
     expect(build).toContain("needs.changes.outputs.scope == 'full'")
-    expect(build).toContain('run: npm test')
+    expect(build).toContain('run: npx vitest run --maxWorkers=1 && npm run test:blockhoops')
     expect(build.match(/run: npm run test:i18n-dist/g)).toHaveLength(1)
   })
 
