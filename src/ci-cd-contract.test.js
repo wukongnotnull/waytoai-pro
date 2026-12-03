@@ -141,6 +141,7 @@ describe('official Deploy cannot leave the live site half-updated', () => {
     expect(node20).toMatch(/node-version:\s*'20\.19\.0'/)
     expect(node20).toMatch(/run:\s*npm ci/)
     expect(node20).toContain('run: npx vitest run --maxWorkers=1 && npm run test:blockhoops')
+    expect(node20).toContain('NODE_OPTIONS: --max-old-space-size=4096')
     expect(node20).toMatch(/run:\s*npm run build/)
     expect(node20).toContain("needs.changes.outputs.compatibility == 'true'")
     expect(namedJob(workflow, 'deploy')).not.toMatch(/node-version:\s*'20\.19\.0'/)

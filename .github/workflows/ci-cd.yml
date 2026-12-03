@@ -136,6 +136,8 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run tests
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
         run: npx vitest run --maxWorkers=1 && npm run test:blockhoops
 
       - name: Preserve failed unit browser evidence
