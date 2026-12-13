@@ -1,7 +1,7 @@
 # wukong-animation 落地页：示范片分类过滤与卡片信息优化
 
 日期：2026-12-13-2219
-Issue：wukongnotnull/waytoai-pro#（见 issue 创建回执）
+Issue：wukongnotnull/waytoai-pro#125
 前置：2026-12-13-1325-wukong-animation-landing-design.md（页面已上线）
 
 ## 背景与痛点
