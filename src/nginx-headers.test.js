@@ -52,7 +52,11 @@ export const DENIED_PERMISSIONS = [
   'xr-spatial-tracking',
 ]
 
-export const PERMISSIONS_POLICY = DENIED_PERMISSIONS.map((name) => `${name}=()`).join(', ')
+/** Allowed for this origin only, so native <video> controls can go fullscreen
+ *  or picture-in-picture (wukong-animation demo films). */
+const SELF_ALLOWED = ['fullscreen', 'picture-in-picture']
+
+export const PERMISSIONS_POLICY = DENIED_PERMISSIONS.map((name) => `${name}=${SELF_ALLOWED.includes(name) ? '(self)' : '()'}`).join(', ')
 
 /** Directives that do not require a nonce/hash refactor of inline scripts or
  *  style attributes. script-src / style-src / default-src stay unset. */
@@ -66,7 +70,7 @@ export const CSP_DIRECTIVES = {
   'connect-src': "'self' https://analytics.waytoai.cn",
   'frame-src': "'none'",
   'worker-src': "'none'",
-  'media-src': "'none'",
+  'media-src': "'self'",
 }
 
 function braceBlock(source, openAt) {
@@ -147,6 +151,19 @@ function scriptSrcs(html) {
     .map((match) => match[1].match(/\bsrc=["']([^"']+)["']/i)?.[1])
     .filter(Boolean)
 }
+
+describe('nginx wukong-animation media', () => {
+  const server = apexHttpsServer(vhost)
+  const at = server.indexOf('location ^~ /media/wukong-animation/ {')
+  const block = at < 0 ? '' : braceBlock(server, server.indexOf('{', at))
+  it('serves only videos/*.mp4 and posters/*.jpg from the directory outside the site', () => {
+    expect(block).toContain('alias /var/www/waytoai-media/wukong-animation/$1/$2;')
+    expect(block).toContain('location ~ ^/media/wukong-animation/(videos|posters)/([a-z0-9-]+\\.(?:mp4|jpg))$ {')
+    expect(block).toMatch(/return 404;\s*$/)
+    expect(block).toContain('add_header Cache-Control "public, max-age=86400";')
+    expect(block).toContain('add_header X-Content-Type-Options nosniff;')
+  })
+})
 
 describe('nginx 404 handling', () => {
   it('serves the Astro 404 page instead of the default stub', () => {

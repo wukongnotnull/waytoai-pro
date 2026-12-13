@@ -12,6 +12,7 @@ export const DS_SKIN_NAMES = [
   'blockhoops-landing',
   'spider-turret-landing',
   'wukong-git-graph-landing',
+  'wukong-animation-landing',
   'home',
   'showcase',
   'product-chrome',

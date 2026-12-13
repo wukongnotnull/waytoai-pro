@@ -25,6 +25,7 @@ const EXPECTED_INVENTORY = [
   ['/block-hoops/', true],
   ['/spider-turret/', true],
   ['/wukong-git-graph/', true],
+  ['/wukong-animation/', true],
   ['/', true],
   ['/chronobee/', true],
   ['/chronobee/privacy/', true],

@@ -15,6 +15,7 @@ import { buildPanguDistillLanding } from './pangu-distill/build-landing.js'
 import { buildQnotoLanding } from './qnoto/build-landing.js'
 
 import { buildWukongGitGraphLanding } from './wukong-git-graph/build-landing.js'
+import { buildWukongAnimationLanding } from './wukong-animation/build-landing.js'
 
 export function redirectStubHtml(to) {
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0;url=${to}"><link rel="canonical" href="${SITE_ORIGIN}${to}"><title>Redirecting</title></head><body><p><a href="${to}">Continue</a></p></body></html>`
@@ -44,6 +45,7 @@ export const PAGES = [
   { id: 'blockhoops-landing', path: '/block-hoops/', emit: 'builder', build: buildBlockhoopsLanding, indexable: true },
   { id: 'spider-turret-landing', path: '/spider-turret/', emit: 'builder', build: buildSpiderTurretLanding, indexable: true },
   { id: 'wukong-git-graph-landing', path: '/wukong-git-graph/', emit: 'builder', build: buildWukongGitGraphLanding, indexable: true },
+  { id: 'wukong-animation-landing', path: '/wukong-animation/', emit: 'builder', build: buildWukongAnimationLanding, indexable: true },
   { id: 'home', path: '/', emit: 'html-input', indexable: true },
   {
     id: 'chronobee-landing',

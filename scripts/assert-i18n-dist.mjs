@@ -22,6 +22,9 @@ const sitemapLocs = [
   'https://waytoai.cn/en/motion-prompt',
   'https://waytoai.cn/zh-TW/motion-prompt',
   'https://waytoai.cn/wukong-git-graph',
+  'https://waytoai.cn/wukong-animation',
+  'https://waytoai.cn/en/wukong-animation',
+  'https://waytoai.cn/zh-TW/wukong-animation',
   'https://waytoai.cn/en/wukong-git-graph',
   'https://waytoai.cn/zh-TW/wukong-git-graph',
   'https://waytoai.cn/',
@@ -57,6 +60,7 @@ const sitemapLocs = [
 ]
 
 const checks = [
+  ...['', 'en/', 'zh-TW/'].map(prefix => ({file: prefix + 'wukong-animation/index.html', include: ['wukong-animation', 'SoftwareApplication', 'FAQPage', '/og/wukong-animation.png', 'id="showcase"', '/media/wukong-animation/videos/'], exclude: ['autoplay']})),
   ...['', 'en/', 'zh-TW/'].map(prefix => ({file: prefix + 'wukong-git-graph/index.html', include: ['Wukong Git Graph', 'SoftwareApplication', 'FAQPage', '/og/wukong-git-graph.png', 'id="install"', '/git-graph'], exclude: ['git clone', 'npx skills']})),
   {
     file: 'index.html',

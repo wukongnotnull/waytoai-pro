@@ -15,12 +15,14 @@ import niukxLandingSkin from '../styles/ds/skins/niukx-landing.css?url'
 import panguDistillLandingSkin from '../styles/ds/skins/pangu-distill-landing.css?url'
 
 import wukongGitGraphSkin from '../styles/ds/skins/wukong-git-graph-landing.css?url'
+import wukongAnimationSkin from '../styles/ds/skins/wukong-animation-landing.css?url'
 
 const TABLE = {
   'motion-prompt-landing': motionPromptSkin,
   'blockhoops-landing': blockhoopsSkin,
   'spider-turret-landing': spiderTurretSkin,
   'wukong-git-graph-landing': wukongGitGraphSkin,
+  'wukong-animation-landing': wukongAnimationSkin,
   'fonts-sc': fontsSc,
   'fonts-tc': fontsTc,
   'ds-core': dsCore,
