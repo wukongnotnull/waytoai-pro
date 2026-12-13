@@ -17,6 +17,7 @@ describe('wukong-animation showcase data', () => {
       for (const s of showcase.styles) {
         expect(s.name[locale], `${s.id} ${locale}`).toBeTruthy()
         expect(categories[s.category], `${s.category} ${locale}`).toBeTruthy()
+        if ('duration' in s) expect(s.duration, `${s.id} duration`).toBeGreaterThan(0)
       }
     }
   })
@@ -39,7 +40,24 @@ describe('wukong-animation landing', () => {
       expect(html).toContain('SoftwareApplication')
       expect(html).toContain('FAQPage')
       expect(html).toContain('/plugin install wukong-animation@wukong-animation')
-      expect(renderWukongAnimationBody(locale).html).not.toContain('<script')
+      expect(renderWukongAnimationBody(locale).html.match(/<script/g)).toHaveLength(1)
+    })
+
+    it(`renders the category filter with an all-first anchor chip row in ${locale}`, () => {
+      const html = page().build(locale)
+      const chips = html.match(/<a href="#(?:showcase|cat-[a-z]+)" data-wa-cat="[^"]+"/g)
+      expect(chips).toHaveLength(showcase.categories.length + 1)
+      expect(html).toContain(`<a href="#showcase" data-wa-cat="all" class="is-active" aria-current="true">${getWukongAnimationMessages(locale).wukongAnimationLanding.all} <span>${showcase.styles.length}</span></a>`)
+      for (const cat of showcase.categories) expect(html).toContain(`<a href="#cat-${cat}" data-wa-cat="${cat}">`)
+      for (const cat of showcase.categories) expect(html).toContain(`id="cat-${cat}"`)
+      // No-JS fallback: every chip is a real anchor and every section keeps its id.
+      for (const s of showcase.styles) {
+        expect(html).toContain(`<span class="wa-slug">${s.id}</span>`)
+        const badge = s.duration ? `<span class="wa-time">${Math.floor(s.duration / 60)}:${String(s.duration % 60).padStart(2, '0')}</span>` : ''
+        if (badge) expect(html).toContain(badge)
+      }
+      expect(html).toContain('IntersectionObserver')
+      expect(html).toContain('hashchange')
     })
   }
 

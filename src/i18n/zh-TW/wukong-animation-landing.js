@@ -4,6 +4,7 @@ export const wukongAnimationLanding = {
   lead: '每一格畫面都由程式碼逐格繪製，不呼叫AI影片生成模型。從方案、劇本、分鏡到配樂和成片，助手陪你一步步做完。',
   trust: '本機算繪 · 無生成費用 · 輸出MP4與剪映草稿',
   watch: '看示範片',
+  all: '全部',
   github: '查看GitHub',
   featuresTitle: '像一位導演，陪你從構思做到成片。',
   features: [
