@@ -22,6 +22,7 @@ describe('ds-css registry', () => {
       'blockhoops-landing',
       'spider-turret-landing',
       'wukong-git-graph-landing',
+      'wukong-animation-landing',
       'home',
       'showcase',
       'product-chrome',

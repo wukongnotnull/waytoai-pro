@@ -13,6 +13,7 @@ import { renderNiukxBody, niukxSeo } from './niukx/build-landing.js'
 import { renderPanguDistillBody, panguDistillSeo } from './pangu-distill/build-landing.js'
 
 import { renderWukongGitGraphBody, wukongGitGraphSeo } from './wukong-git-graph/build-landing.js'
+import { renderWukongAnimationBody, wukongAnimationSeo } from './wukong-animation/build-landing.js'
 
 /** Astro `[...slug]` renderers for registry pages with `emit: 'builder'`. */
 export const PRODUCT = {
@@ -20,6 +21,7 @@ export const PRODUCT = {
   'blockhoops-landing': { seo: blockhoopsSeo, body: renderBlockhoopsBody, cssNames: ['ds-core', 'product-chrome', 'blockhoops-landing'] },
   'spider-turret-landing': { seo: spiderTurretSeo, body: renderSpiderTurretBody, cssNames: ['ds-core', 'product-chrome', 'spider-turret-landing'] },
   'wukong-git-graph-landing': { seo: wukongGitGraphSeo, body: renderWukongGitGraphBody, cssNames: ['ds-core', 'product-chrome', 'wukong-git-graph-landing'] },
+  'wukong-animation-landing': { seo: wukongAnimationSeo, body: renderWukongAnimationBody, cssNames: ['ds-core', 'product-chrome', 'wukong-animation-landing'] },
   'chronobee-landing': {
     seo: chronobeeSeo,
     body: renderChronoBeeBody,

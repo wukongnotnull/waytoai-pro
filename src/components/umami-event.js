@@ -5,6 +5,9 @@ const EVENT_NAME = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
 export const TRACK_EVENT = {
   products: 'cta-products',
   productWukongGitGraph: 'cta-product-wukong-git-graph',
+  productWukongAnimation: 'cta-product-wukong-animation',
+  installWukongAnimation: 'cta-install-wukong-animation',
+  githubWukongAnimation: 'cta-github-wukong-animation',
   installWukongGitGraph: 'cta-install-wukong-git-graph',
   githubWukongGitGraph: 'cta-github-wukong-git-graph',
   membership: 'cta-membership',
@@ -91,6 +94,7 @@ const SPOTLIGHT_EVENTS = {
   '/block-hoops/': 'cta-product-blockhoops',
   '/spider-turret/': 'cta-product-spider-turret',
   '/wukong-git-graph/': TRACK_EVENT.productWukongGitGraph,
+  '/wukong-animation/': TRACK_EVENT.productWukongAnimation,
   '/qnoto/': TRACK_EVENT.productQnoto,
   '/chronobee/': TRACK_EVENT.productChronobee,
   '/vole/': TRACK_EVENT.productVole,

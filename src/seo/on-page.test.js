@@ -7,7 +7,7 @@ import { TWITTER_SITE } from './site.js'
 
 const HYPE = /全网最强|全网最牛|全網最強|全網最牛|best in the world|#1/
 const NAME_TOKEN =
-  /Block Hoops|Spider Turret|AI之道|WayToAI|Qnoto|Chrono Bee|Vole|Wukong Code|Wukong Git Graph|灵感绘|靈感繪|Image Inspirer|NiukX|盘古蒸馏|盤古蒸餾|Pangu Distill|页面不存在/
+  /Block Hoops|Spider Turret|AI之道|WayToAI|Qnoto|Chrono Bee|Vole|Wukong Code|Wukong Git Graph|wukong-animation|灵感绘|靈感繪|Image Inspirer|NiukX|盘古蒸馏|盤古蒸餾|Pangu Distill|页面不存在/
 
 function pageHtml(page, locale) {
   if (page.emit === 'html-input') {
@@ -24,8 +24,8 @@ for (const page of PAGES.filter((p) => p.indexable)) {
 }
 
 describe('on-page SEO across 简 / 繁 / EN', () => {
-  it('covers all 42 indexable URLs', () => {
-    expect(rendered).toHaveLength(14 * LOCALES.length)
+  it('covers all 45 indexable URLs', () => {
+    expect(rendered).toHaveLength(15 * LOCALES.length)
   })
 
   it.each(rendered.map((r) => r.id))('%s has one H1, a named title, and a usable description', (id) => {

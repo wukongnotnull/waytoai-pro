@@ -12,6 +12,7 @@ function pageLevelRepeatGrids(css) {
 
 const pageColumnSkins = [
   'wukong-git-graph-landing.css',
+  'wukong-animation-landing.css',
   'product-chrome.css',
   'chronobee-landing.css',
   'qnoto-landing.css',

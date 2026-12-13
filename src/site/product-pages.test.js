@@ -11,6 +11,7 @@ const BUILDER_FILES = {
   'blockhoops-landing': 'blockhoops/build-landing.js',
   'spider-turret-landing': 'spider-turret/build-landing.js',
   'wukong-git-graph-landing': 'wukong-git-graph/build-landing.js',
+  'wukong-animation-landing': 'wukong-animation/build-landing.js',
   'chronobee-landing': 'chronobee/build-landing.js',
   'chronobee-privacy': 'chronobee/build-privacy.js',
   'chronobee-support': 'chronobee/build-support.js',

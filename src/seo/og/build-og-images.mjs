@@ -170,6 +170,18 @@ function gitGraphCard(x, y, size) {
   <g transform="translate(${x + 60} ${y + 65})" fill="none" stroke="${ACCENT}" stroke-width="5"><path d="M40 0V260M40 0C40 80 160 30 160 100V170C160 230 40 190 40 260"/><circle cx="40" cy="0" r="12" fill="${CARD}"/><circle cx="160" cy="100" r="12" fill="${CARD}"/><circle cx="160" cy="170" r="12" fill="${CARD}"/><circle cx="40" cy="260" r="12" fill="${CARD}"/></g>`
 }
 
+/** A film strip: sprocket rows around one frame with a play mark. */
+function filmCard(x, y, size) {
+  const holes = (cy) => Array.from({ length: 7 }, (_, i) => `<rect x="${x + 40 + i * ((size - 104) / 6)}" y="${cy}" width="24" height="18" rx="4" fill="${RULE}"/>`).join('')
+  const fx = x + 40, fy = y + 150, fw = size - 80, fh = (size - 80) * 9 / 16
+  return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="20" fill="${CARD}" stroke="${RULE}" stroke-width="2"/>
+  <text x="${x + 40}" y="${y + 78}" font-family="${MONO}" font-size="26" fill="${INK}">s01 → s04</text>
+  ${holes(y + 108)}
+  <rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" rx="12" fill="${CARD}" stroke="${ACCENT}" stroke-width="3"/>
+  <path d="M${fx + fw / 2 - 22} ${fy + fh / 2 - 30}L${fx + fw / 2 + 32} ${fy + fh / 2}L${fx + fw / 2 - 22} ${fy + fh / 2 + 30}Z" fill="${ACCENT}"/>
+  ${holes(fy + fh + 24)}`
+}
+
 function titleMarkup(lines, size, firstBaseline) {
   return lines
     .map(
@@ -203,13 +215,15 @@ function wrapOnSeparator(text, maxLen, sep = ' · ') {
 
 function cardSvg(card, artHref) {
   const two = card.title.length > 1
-  const titleSize = card.file === 'wukong-git-graph.png' ? 100 : two ? 112 : 150
+  const titleSize = ['wukong-git-graph.png', 'wukong-animation.png'].includes(card.file) ? 100 : two ? 112 : 150
   const titleTop = two ? 268 : 312
   const subY = two ? 452 : 398
   const metaY = two ? 502 : 455
 
   const art =
-    card.motif === 'git-graph'
+    card.motif === 'film'
+      ? filmCard(90, 115, 400)
+      : card.motif === 'git-graph'
       ? gitGraphCard(90, 115, 400)
       : card.motif === 'gallery'
       ? galleryCard(90, 115, 400)
@@ -255,6 +269,7 @@ function cardSvg(card, artHref) {
 const CARDS = [
   { file: 'blockhoops.png', art: 'public/images/blockhoops/mark.svg', artSize: 400, artY: 130, eyebrow: 'INTERACTIVE 3D ARTWORK', title: [{ text: 'Block' }, { text: 'Hoops', accent: true }], subtitle: 'A city block. An endless game.', subSize: 32, meta: '4v4 basketball · In your browser' },
   { file: 'spider-turret.png', art: 'public/images/spider-turret/mark.svg', artSize: 400, artY: 130, eyebrow: 'INTERACTIVE 3D ARTWORK', title: [{ text: 'Spider' }, { text: 'Turret', accent: true }], subtitle: 'Explore motion. Look inside.', subSize: 34, meta: 'Fictional design · In your browser' },
+  { file: 'wukong-animation.png', motif: 'film', eyebrow: 'CLAUDE CODE / CODEX', title: [{text: 'wukong'}, {text: '-animation', accent: true}], subtitle: 'Tell a story, get an animated short.', subSize: 30, meta: '138 styles · drawn frame by frame in code' },
   { file: 'wukong-git-graph.png', motif: 'git-graph', eyebrow: 'CODEX / CLAUDE CODE', title: [{text: 'Wukong'}, {text: 'Git Graph', accent: true}], subtitle: 'See the story behind every commit.', subSize: 30, meta: 'Read-only · No project upload' },
   {
     file: 'home.png',

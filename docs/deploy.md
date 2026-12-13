@@ -101,7 +101,7 @@ sudo ufw enable   # 仅在尚未启用时执行
 > `Referrer-Policy`、HSTS、`Permissions-Policy`（关掉 camera / geolocation /
 > microphone / payment / usb / interest-cohort / browsing-topics 等本站不用的
 > 能力；保留 clipboard-write，灵感绘与 Vole 的复制按钮要用）与这条 CSP：
-> `frame-ancestors 'self' https://analytics.waytoai.cn; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://analytics.waytoai.cn; frame-src 'none'; worker-src 'none'; media-src 'none'`
+> `frame-ancestors 'self' https://analytics.waytoai.cn; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://analytics.waytoai.cn; frame-src 'none'; worker-src 'none'; media-src 'self'`
 > （nginx 的 `add_header` 不跨层继承）。`script-src` / `style-src` /
 > `default-src` 故意不写：产品页有内联 `<script>`，页脚、会员弹窗和
 > design-system 有 `style="…"`，收紧它们需要 nonce 或 hash 改造。
@@ -406,3 +406,25 @@ Motion Prompt三语HTML页使用`$motion_prompt_frames`映射，仅允许嵌入`
 组件预览运行在`allow-scripts`不透明origin沙箱，Inter字体为锁定字节内嵌data URL。`$motion_prompt_fonts`只对`/motion-prompt/components/previews/[a-z0-9-]+.html`（可带查询）放行`font-src 'self' data:`，其他响应仍为`font-src 'self'`。不添加`allow-same-origin`，不允许任意同源目录或外站iframe。
 
 **安装顺序**：PR CI通过并普通合并后，按§1.1将已审查权威配置备份安装，`nginx -t`成功才reload；配置和预期旧版本摘要不一致时先调查，不覆盖并发变更。静态产物由现有CI/CD发布。`npm run smoke:deploy`现在精确检查三语父页的两个目录、组件预览的data字体、Lucian和普通页面/资源的限制。该检查不能代替浏览器真实预览、交互与字体加载验收。2026-11-02线上故障证明HTTP200和仅本地预览不足以验证Nginx策略已生效。
+
+## wukong-animation 示范片视频
+
+`/wukong-animation` 落地页的示范片视频与封面不进仓库、不进 `dist/`，放在站点目录之外的
+`/var/www/waytoai-media/wukong-animation/{videos,posters}/`，CI 的 `rsync --delete` 不会触及。
+Nginx 用 `location ^~ /media/wukong-animation/` 只提供 `videos/*.mp4` 与 `posters/*.jpg`，
+其余返回 404；页面 CSP 为 `media-src 'self'`，Permissions-Policy 允许本站 `fullscreen` 与
+`picture-in-picture`，原生播放器的全屏和画中画才可用。
+
+视频由 wukong-animation 仓库生成（1080p，H.264 crf 26，AAC 128k，faststart）：
+
+```bash
+# 在 wukong-animation 仓库
+node tools/build-gallery-site.mjs [风格id…]
+ssh ubuntu@118.25.83.245 'sudo install -d -o ubuntu -g ubuntu /var/www/waytoai-media/wukong-animation'
+rsync -av --checksum dist/gallery-site/videos dist/gallery-site/posters ubuntu@118.25.83.245:/var/www/waytoai-media/wukong-animation/
+
+# 在本仓库：风格有增减时刷新清单并提交
+node scripts/import-wukong-animation-showcase.mjs /path/to/wukong-animation
+```
+
+上线顺序：先上传媒体并按 §1.1 应用 Nginx 配置，再合并页面；否则页面视频会 404。

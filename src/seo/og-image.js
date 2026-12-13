@@ -21,6 +21,7 @@ export const OG_IMAGES = {
   blockhoops: '/og/blockhoops.png',
   'spider-turret': '/og/spider-turret.png',
   'wukong-git-graph': '/og/wukong-git-graph.png',
+  'wukong-animation': '/og/wukong-animation.png',
   home: '/og/home.png',
   chronobee: '/og/chronobee.png',
   qnoto: '/og/qnoto.png',
