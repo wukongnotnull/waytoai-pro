@@ -30,16 +30,55 @@ function groups(t) {
     .filter((g) => g.items.length)
 }
 
+function formatDuration(seconds) {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+}
+
 function card(style, locale) {
   const id = escapeAttr(style.id)
-  return `<figure class="wa-film" id="style-${id}"><video controls preload="none" playsinline poster="${MEDIA_BASE}posters/${id}.jpg" src="${MEDIA_BASE}videos/${id}.mp4"></video><figcaption><a href="#style-${id}">${e(style.name[locale])}</a></figcaption></figure>`
+  const time = style.duration ? `<span class="wa-time">${formatDuration(style.duration)}</span>` : ''
+  return `<figure class="wa-film" id="style-${id}"><div class="wa-frame"><video controls preload="none" playsinline poster="${MEDIA_BASE}posters/${id}.jpg" src="${MEDIA_BASE}videos/${id}.mp4"></video>${time}</div><figcaption><a href="#style-${id}">${e(style.name[locale])}</a> <span class="wa-slug">${id}</span></figcaption></figure>`
 }
+
+// Category filter with graceful degradation: the chips are real anchors, so
+// without JS the page falls back to the previous jump-navigation behavior.
+const SHOWCASE_SCRIPT = `<script>(function(){
+var nav=document.querySelector('.wa-cats');if(!nav)return;
+var tb=document.querySelector('.doc-topbar');
+function chrome(){if(tb)document.documentElement.style.setProperty('--wa-chrome',tb.offsetHeight+'px')}
+chrome();addEventListener('resize',chrome);
+var cats=Array.prototype.slice.call(document.querySelectorAll('.wa-cat'));
+var chips=Array.prototype.slice.call(nav.querySelectorAll('a[data-wa-cat]'));
+function activate(cat,scroll){
+  chips.forEach(function(c){var on=c.getAttribute('data-wa-cat')===cat;c.classList.toggle('is-active',on);if(on)c.setAttribute('aria-current','true');else c.removeAttribute('aria-current')});
+  cats.forEach(function(s){s.classList.toggle('is-hidden',cat!=='all'&&s.id!=='cat-'+cat)});
+  if(scroll){document.getElementById('showcase').scrollIntoView({behavior:'smooth',block:'start'})}
+}
+nav.addEventListener('click',function(ev){
+  var a=ev.target.closest('a[data-wa-cat]');if(!a)return;
+  ev.preventDefault();var cat=a.getAttribute('data-wa-cat');activate(cat,true);
+  history.replaceState(null,'',cat==='all'?'#showcase':'#cat-'+cat);
+});
+function fromHash(){
+  var h=location.hash,m=h.match(/^#cat-(.+)$/),s=h.match(/^#style-(.+)$/);
+  if(m&&document.getElementById(m[0].slice(1)))activate(m[1]);
+  else if(s){var f=document.getElementById(s[0].slice(1));if(f){var sec=f.closest('.wa-cat');if(sec)activate(sec.id.slice(4));f.scrollIntoView({block:'center'})}}
+}
+fromHash();addEventListener('hashchange',fromHash);
+if('IntersectionObserver' in window){
+  var videos=document.querySelectorAll('.wa-film video[poster]');
+  videos.forEach(function(v){v.setAttribute('data-poster',v.getAttribute('poster'));v.removeAttribute('poster')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var v=en.target;v.setAttribute('poster',v.getAttribute('data-poster'));io.unobserve(v)}})},{rootMargin:'400px'});
+  videos.forEach(function(v){io.observe(v)});
+}
+})()</script>`
 
 function renderShowcase(t, locale) {
   const list = groups(t)
   return `<section class="wa-section ds-shell" id="showcase" aria-labelledby="wa-showcase-title"><p class="wa-eyebrow">02 / SHOWCASE</p><h2 id="wa-showcase-title">${e(t.showcaseTitle.replace('{count}', showcase.styles.length))}</h2><p class="wa-lead">${e(t.showcaseLead)}</p>
-      <nav class="wa-cats" aria-label="${escapeAttr(t.watch)}">${list.map((g) => `<a href="#cat-${escapeAttr(g.cat)}">${e(g.name)} <span>${g.items.length}</span></a>`).join('')}</nav>
+      <nav class="wa-cats" aria-label="${escapeAttr(t.watch)}"><a href="#showcase" data-wa-cat="all" class="is-active" aria-current="true">${e(t.all)} <span>${showcase.styles.length}</span></a>${list.map((g) => `<a href="#cat-${escapeAttr(g.cat)}" data-wa-cat="${escapeAttr(g.cat)}">${e(g.name)} <span>${g.items.length}</span></a>`).join('')}</nav>
       ${list.map((g) => `<section class="wa-cat" id="cat-${escapeAttr(g.cat)}" aria-labelledby="wa-cat-${escapeAttr(g.cat)}"><h3 id="wa-cat-${escapeAttr(g.cat)}">${e(g.name)} <span>${g.items.length}</span></h3><div class="wa-grid">${g.items.map((s) => card(s, locale)).join('')}</div></section>`).join('\n      ')}
+      ${SHOWCASE_SCRIPT}
     </section>`
 }
 

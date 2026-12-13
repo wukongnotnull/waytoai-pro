@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "https://github.com/wukongnotnull/wukong-animation",
-    "commit": "53da9e2ae16c01c990fca181cc6ce6906d2d5ef1"
+    "commit": "7e8443be92be218c2a339497f2d45e1c615529f4"
   },
   "categories": [
     "dongfang",
@@ -22,7 +22,8 @@
         "zh-CN": "工笔重彩",
         "zh-TW": "工筆重彩",
         "en": "Gongbi Fine-line Color"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "dunhuang",
@@ -32,7 +33,8 @@
         "zh-CN": "敦煌壁画",
         "zh-TW": "敦煌壁畫",
         "en": "Dunhuang Mural"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "shadow-puppet",
@@ -42,7 +44,8 @@
         "zh-CN": "皮影戏",
         "zh-TW": "皮影戲",
         "en": "Shadow Puppetry"
-      }
+      },
+      "duration": 16
     },
     {
       "id": "paper-cut",
@@ -52,7 +55,8 @@
         "zh-CN": "剪纸",
         "zh-TW": "剪紙",
         "en": "Chinese Paper-cut"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "nianhua",
@@ -62,7 +66,8 @@
         "zh-CN": "木版年画",
         "zh-TW": "木版年畫",
         "en": "Woodblock New Year Print"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "blue-white",
@@ -72,7 +77,8 @@
         "zh-CN": "青花瓷",
         "zh-TW": "青花瓷",
         "en": "Blue-and-White Porcelain"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "zoumadeng",
@@ -82,7 +88,8 @@
         "zh-CN": "走马灯",
         "zh-TW": "走馬燈",
         "en": "Revolving Shadow Lantern"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "calligraphy",
@@ -92,7 +99,8 @@
         "zh-CN": "书法笔势",
         "zh-TW": "書法筆勢",
         "en": "Calligraphy Brushwork"
-      }
+      },
+      "duration": 18
     },
     {
       "id": "pencil-sketch",
@@ -102,7 +110,8 @@
         "zh-CN": "铅笔速写",
         "zh-TW": "鉛筆速寫",
         "en": "Pencil Sketch"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "watercolor",
@@ -112,7 +121,8 @@
         "zh-CN": "水彩晕染",
         "zh-TW": "水彩暈染",
         "en": "Watercolor"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "impasto",
@@ -122,7 +132,8 @@
         "zh-CN": "油画厚涂",
         "zh-TW": "油畫厚塗",
         "en": "Impasto Oil Painting"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "crayon",
@@ -132,7 +143,8 @@
         "zh-CN": "蜡笔童趣",
         "zh-TW": "蠟筆童趣",
         "en": "Crayon Doodle"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "chalkboard",
@@ -142,7 +154,8 @@
         "zh-CN": "粉笔黑板",
         "zh-TW": "粉筆黑板",
         "en": "Chalkboard"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "charcoal",
@@ -152,7 +165,8 @@
         "zh-CN": "炭笔素描",
         "zh-TW": "炭筆素描",
         "en": "Charcoal Drawing"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "pointillism",
@@ -162,7 +176,8 @@
         "zh-CN": "点彩派",
         "zh-TW": "點彩派",
         "en": "Pointillism"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "ukiyo-e",
@@ -172,7 +187,8 @@
         "zh-CN": "浮世绘",
         "zh-TW": "浮世繪",
         "en": "Ukiyo-e Woodblock"
-      }
+      },
+      "duration": 16
     },
     {
       "id": "screen-print",
@@ -182,7 +198,8 @@
         "zh-CN": "丝网版画",
         "zh-TW": "絲網版畫",
         "en": "Screen Print"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "swiss",
@@ -192,7 +209,8 @@
         "zh-CN": "瑞士国际主义",
         "zh-TW": "瑞士國際主義",
         "en": "Swiss International Style"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "bauhaus",
@@ -202,7 +220,8 @@
         "zh-CN": "包豪斯几何",
         "zh-TW": "包豪斯幾何",
         "en": "Bauhaus Geometry"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "kinetic-type",
@@ -212,7 +231,8 @@
         "zh-CN": "动态字体",
         "zh-TW": "動態字型",
         "en": "Kinetic Typography"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "constructivism",
@@ -222,7 +242,8 @@
         "zh-CN": "构成主义海报",
         "zh-TW": "構成主義海報",
         "en": "Constructivist Poster"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "memphis",
@@ -232,7 +253,8 @@
         "zh-CN": "孟菲斯",
         "zh-TW": "孟菲斯",
         "en": "Memphis Design"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "minimal-line",
@@ -242,7 +264,8 @@
         "zh-CN": "极简线条",
         "zh-TW": "極簡線條",
         "en": "Minimal Line Art"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "collage",
@@ -252,7 +275,8 @@
         "zh-CN": "拼贴",
         "zh-TW": "拼貼",
         "en": "Collage"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "magazine",
@@ -262,7 +286,8 @@
         "zh-CN": "杂志版式",
         "zh-TW": "雜誌版式",
         "en": "Magazine Layout"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "neon-sign",
@@ -272,7 +297,8 @@
         "zh-CN": "霓虹招牌",
         "zh-TW": "霓虹招牌",
         "en": "Neon Sign"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "cel",
@@ -282,7 +308,8 @@
         "zh-CN": "赛璐璐动画",
         "zh-TW": "賽璐璐動畫",
         "en": "Cel Animation"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "chibi",
@@ -292,7 +319,8 @@
         "zh-CN": "Q 版萌系",
         "zh-TW": "Q 版萌系",
         "en": "Chibi"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "rubber-hose",
@@ -302,7 +330,8 @@
         "zh-CN": "橡皮管卡通",
         "zh-TW": "橡皮管卡通",
         "en": "Rubber Hose Cartoon"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "comic-panels",
@@ -312,7 +341,8 @@
         "zh-CN": "漫画分镜",
         "zh-TW": "漫畫分鏡",
         "en": "Comic Panels"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "lianhuanhua",
@@ -322,7 +352,8 @@
         "zh-CN": "小人书连环画",
         "zh-TW": "小人書連環畫",
         "en": "Lianhuanhua Picture-Story Book"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "sticker",
@@ -332,7 +363,8 @@
         "zh-CN": "表情包贴纸",
         "zh-TW": "表情包貼紙",
         "en": "Sticker Pack"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "stick-figure",
@@ -342,7 +374,8 @@
         "zh-CN": "火柴人",
         "zh-TW": "火柴人",
         "en": "Stick Figure"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "claymation",
@@ -352,7 +385,8 @@
         "zh-CN": "黏土定格",
         "zh-TW": "黏土定格",
         "en": "Claymation"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "paper-puppet",
@@ -362,7 +396,8 @@
         "zh-CN": "纸偶动画",
         "zh-TW": "紙偶動畫",
         "en": "Paper Puppet"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "8bit",
@@ -372,7 +407,8 @@
         "zh-CN": "8-bit 像素",
         "zh-TW": "8-bit 畫素",
         "en": "8-bit Pixel"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "16bit-rpg",
@@ -382,7 +418,8 @@
         "zh-CN": "16-bit RPG",
         "zh-TW": "16-bit RPG",
         "en": "16-bit RPG"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "isometric",
@@ -392,7 +429,8 @@
         "zh-CN": "等距视角",
         "zh-TW": "等距視角",
         "en": "Isometric"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "low-poly",
@@ -402,7 +440,8 @@
         "zh-CN": "低多边形",
         "zh-TW": "低多邊形",
         "en": "Low Poly"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "voxel",
@@ -412,7 +451,8 @@
         "zh-CN": "体素",
         "zh-TW": "體素",
         "en": "Voxel"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "cyber-hud",
@@ -422,7 +462,8 @@
         "zh-CN": "赛博朋克 HUD",
         "zh-TW": "賽博朋克 HUD",
         "en": "Cyberpunk HUD"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "arcade-crt",
@@ -432,7 +473,8 @@
         "zh-CN": "复古街机 CRT",
         "zh-TW": "復古街機 CRT",
         "en": "Retro Arcade CRT"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "ascii-rain",
@@ -442,7 +484,8 @@
         "zh-CN": "ASCII 代码雨",
         "zh-TW": "ASCII 程式碼雨",
         "en": "ASCII Rain"
-      }
+      },
+      "duration": 16
     },
     {
       "id": "vaporwave",
@@ -452,7 +495,8 @@
         "zh-CN": "蒸汽波",
         "zh-TW": "蒸汽波",
         "en": "Vaporwave"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "silent-film",
@@ -462,7 +506,8 @@
         "zh-CN": "黑白默片",
         "zh-TW": "黑白默片",
         "en": "Silent Film"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "film-70s",
@@ -472,7 +517,8 @@
         "zh-CN": "70 年代胶片",
         "zh-TW": "70 年代膠片",
         "en": "1970s Film"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "noir",
@@ -482,7 +528,8 @@
         "zh-CN": "黑色电影",
         "zh-TW": "黑色電影",
         "en": "Film Noir"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "hk-neon",
@@ -492,7 +539,8 @@
         "zh-CN": "90 年代港片霓虹",
         "zh-TW": "90 年代港片霓虹",
         "en": "90s Hong Kong Neon"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "western",
@@ -502,7 +550,8 @@
         "zh-CN": "西部宽银幕",
         "zh-TW": "西部寬銀幕",
         "en": "Widescreen Western"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "newsreel",
@@ -512,7 +561,8 @@
         "zh-CN": "老新闻片",
         "zh-TW": "老新聞片",
         "en": "Vintage Newsreel"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "wuxia",
@@ -522,7 +572,8 @@
         "zh-CN": "武侠片",
         "zh-TW": "武俠片",
         "en": "Wuxia Film"
-      }
+      },
+      "duration": 16
     },
     {
       "id": "scifi-title",
@@ -532,7 +583,8 @@
         "zh-CN": "科幻片头",
         "zh-TW": "科幻片頭",
         "en": "Sci-Fi Title"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "road-movie",
@@ -542,7 +594,8 @@
         "zh-CN": "公路片",
         "zh-TW": "公路片",
         "en": "Road Movie"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "glass",
@@ -552,7 +605,8 @@
         "zh-CN": "玻璃折射",
         "zh-TW": "玻璃折射",
         "en": "Glass Refraction"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "liquid-metal",
@@ -562,7 +616,8 @@
         "zh-CN": "液态金属",
         "zh-TW": "液態金屬",
         "en": "Liquid Metal"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "felt",
@@ -572,7 +627,8 @@
         "zh-CN": "毛毡",
         "zh-TW": "毛氈",
         "en": "Felt Craft"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "origami",
@@ -582,7 +638,8 @@
         "zh-CN": "折纸",
         "zh-TW": "摺紙",
         "en": "Origami"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "particles",
@@ -592,7 +649,8 @@
         "zh-CN": "粒子",
         "zh-TW": "粒子",
         "en": "Particles"
-      }
+      },
+      "duration": 16
     },
     {
       "id": "fluid",
@@ -602,7 +660,8 @@
         "zh-CN": "流体",
         "zh-TW": "流體",
         "en": "Fluid"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "raymarch",
@@ -612,7 +671,8 @@
         "zh-CN": "光线行进抽象",
         "zh-TW": "光線行進抽象",
         "en": "Raymarched Abstract"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "crystal",
@@ -622,7 +682,8 @@
         "zh-CN": "晶体宝石",
         "zh-TW": "晶體寶石",
         "en": "Crystal & Gem"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "bricks",
@@ -632,7 +693,8 @@
         "zh-CN": "积木",
         "zh-TW": "積木",
         "en": "Toy Bricks"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "data-viz",
@@ -642,7 +704,8 @@
         "zh-CN": "数据可视化",
         "zh-TW": "資料視覺化",
         "en": "Data Visualization"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "product-launch",
@@ -652,7 +715,8 @@
         "zh-CN": "产品发布",
         "zh-TW": "產品釋出",
         "en": "Product Launch"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "explainer",
@@ -662,7 +726,8 @@
         "zh-CN": "科普讲解",
         "zh-TW": "科普講解",
         "en": "Science Explainer"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "map-route",
@@ -672,7 +737,8 @@
         "zh-CN": "地图路线",
         "zh-TW": "地圖路線",
         "en": "Map Route"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "timeline",
@@ -682,7 +748,8 @@
         "zh-CN": "时间线",
         "zh-TW": "時間線",
         "en": "Timeline"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "whiteboard",
@@ -692,7 +759,8 @@
         "zh-CN": "白板讲解",
         "zh-TW": "白板講解",
         "en": "Whiteboard Explainer"
-      }
+      },
+      "duration": 20
     },
     {
       "id": "doc-subtitle",
@@ -702,7 +770,8 @@
         "zh-CN": "纪录片字幕",
         "zh-TW": "紀錄片字幕",
         "en": "Documentary Subtitles"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "vertical-short",
@@ -712,7 +781,8 @@
         "zh-CN": "竖屏短视频",
         "zh-TW": "豎屏短影片",
         "en": "Vertical Short"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "blueprint",
@@ -722,7 +792,8 @@
         "zh-CN": "工程蓝图",
         "zh-TW": "工程藍圖",
         "en": "Blueprint"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "risograph",
@@ -732,7 +803,8 @@
         "zh-CN": "孔版印刷",
         "zh-TW": "孔版印刷",
         "en": "Risograph"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "halftone-dossier",
@@ -742,7 +814,8 @@
         "zh-CN": "网点档案",
         "zh-TW": "網點檔案",
         "en": "Halftone Dossier"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "woodcut",
@@ -752,7 +825,8 @@
         "zh-CN": "木刻版画",
         "zh-TW": "木刻版畫",
         "en": "Woodcut"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "engraving",
@@ -762,7 +836,8 @@
         "zh-CN": "铜版雕线",
         "zh-TW": "銅版雕線",
         "en": "Engraving"
-      }
+      },
+      "duration": 18
     },
     {
       "id": "scratchboard",
@@ -772,7 +847,8 @@
         "zh-CN": "刮版长镜头",
         "zh-TW": "刮版長鏡頭",
         "en": "Scratchboard Long Take"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "pop-art",
@@ -782,7 +858,8 @@
         "zh-CN": "波普网点",
         "zh-TW": "波普網點",
         "en": "Pop Art Dots"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "art-deco",
@@ -792,7 +869,8 @@
         "zh-CN": "装饰艺术",
         "zh-TW": "裝飾藝術",
         "en": "Art Deco"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "spy-titles",
@@ -802,7 +880,8 @@
         "zh-CN": "谍战片头",
         "zh-TW": "諜戰片頭",
         "en": "Spy Title Sequence"
-      }
+      },
+      "duration": 16
     },
     {
       "id": "pictogram",
@@ -812,7 +891,8 @@
         "zh-CN": "象形图标动画",
         "zh-TW": "象形圖示動畫",
         "en": "Pictogram Animation"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "scale-zoom",
@@ -822,7 +902,8 @@
         "zh-CN": "扁平尺度漫游",
         "zh-TW": "扁平尺度漫遊",
         "en": "Flat Scale Zoom"
-      }
+      },
+      "duration": 16
     },
     {
       "id": "text-flash",
@@ -832,7 +913,8 @@
         "zh-CN": "文字闪切",
         "zh-TW": "文字閃切",
         "en": "Text Flash"
-      }
+      },
+      "duration": 17
     },
     {
       "id": "silhouette-rhythm",
@@ -842,7 +924,8 @@
         "zh-CN": "剪影律动",
         "zh-TW": "剪影律動",
         "en": "Silhouette Rhythm"
-      }
+      },
+      "duration": 17
     },
     {
       "id": "iso-infographic",
@@ -852,7 +935,8 @@
         "zh-CN": "等距信息图",
         "zh-TW": "等距資訊圖",
         "en": "Isometric Infographic"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "teardown",
@@ -862,7 +946,8 @@
         "zh-CN": "爆炸拆解",
         "zh-TW": "爆炸拆解",
         "en": "Exploded Teardown"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "cutaway",
@@ -872,7 +957,8 @@
         "zh-CN": "线稿剖面",
         "zh-TW": "線稿剖面",
         "en": "Line-Art Cutaway"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "mechanism",
@@ -882,7 +968,8 @@
         "zh-CN": "分色机械图解",
         "zh-TW": "分色機械圖解",
         "en": "Color-Coded Mechanism"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "instruction-manual",
@@ -892,7 +979,8 @@
         "zh-CN": "说明书插画",
         "zh-TW": "說明書插畫",
         "en": "Instruction Manual Art"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "pen-plotter",
@@ -902,7 +990,8 @@
         "zh-CN": "笔式绘图仪",
         "zh-TW": "筆式繪圖儀",
         "en": "Pen Plotter"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "assembly-line",
@@ -912,7 +1001,8 @@
         "zh-CN": "流水线图解",
         "zh-TW": "流水線圖解",
         "en": "Assembly-Line Diagram"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "urban-sketch",
@@ -922,7 +1012,8 @@
         "zh-CN": "钢笔淡彩",
         "zh-TW": "鋼筆淡彩",
         "en": "Urban Sketch"
-      }
+      },
+      "duration": 16
     },
     {
       "id": "colored-pencil",
@@ -932,7 +1023,8 @@
         "zh-CN": "彩铅科普",
         "zh-TW": "彩鉛科普",
         "en": "Colored Pencil Explainer"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "sketchnote",
@@ -942,7 +1034,8 @@
         "zh-CN": "视觉笔记",
         "zh-TW": "視覺筆記",
         "en": "Sketchnote"
-      }
+      },
+      "duration": 17
     },
     {
       "id": "tablet-sketch",
@@ -952,7 +1045,8 @@
         "zh-CN": "平板速写讲解",
         "zh-TW": "平板速寫講解",
         "en": "Tablet Sketch Explainer"
-      }
+      },
+      "duration": 19
     },
     {
       "id": "marker-paper",
@@ -962,7 +1056,8 @@
         "zh-CN": "马克笔速写",
         "zh-TW": "馬克筆速寫",
         "en": "Marker Sketch"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "stained-glass",
@@ -972,7 +1067,8 @@
         "zh-CN": "彩色玻璃窗",
         "zh-TW": "彩色玻璃窗",
         "en": "Stained Glass"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "gilded",
@@ -982,7 +1078,8 @@
         "zh-CN": "金箔彩绘",
         "zh-TW": "金箔彩繪",
         "en": "Gilded Illumination"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "paper-lantern",
@@ -992,7 +1089,8 @@
         "zh-CN": "纸雕灯影",
         "zh-TW": "紙雕燈影",
         "en": "Paper-cut Lightbox"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "midcentury-toon",
@@ -1002,7 +1100,8 @@
         "zh-CN": "50 年代扁平卡通",
         "zh-TW": "50 年代扁平卡通",
         "en": "Mid-century Flat Toon"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "scifi-toon",
@@ -1012,7 +1111,8 @@
         "zh-CN": "科幻情景卡通",
         "zh-TW": "科幻情景卡通",
         "en": "Sci-fi Sitcom Toon"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "comic-history",
@@ -1022,7 +1122,8 @@
         "zh-CN": "搞笑历史卡通",
         "zh-TW": "搞笑歷史卡通",
         "en": "Comic History Toon"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "hd-2d",
@@ -1032,7 +1133,8 @@
         "zh-CN": "2.5D 像素",
         "zh-TW": "2.5D 畫素",
         "en": "HD-2D Pixel Diorama"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "microgame",
@@ -1042,7 +1144,8 @@
         "zh-CN": "微游戏快闪",
         "zh-TW": "微遊戲快閃",
         "en": "Microgame Rush"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "game-show",
@@ -1052,7 +1155,8 @@
         "zh-CN": "节奏综艺",
         "zh-TW": "節奏綜藝",
         "en": "Game Show"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "ascii-crt",
@@ -1062,7 +1166,8 @@
         "zh-CN": "CRT 字符终端",
         "zh-TW": "CRT 字元終端",
         "en": "ASCII CRT Terminal"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "backrooms",
@@ -1072,7 +1177,8 @@
         "zh-CN": "后室录像带",
         "zh-TW": "後室錄影帶",
         "en": "Backrooms Tape"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "scratch-film",
@@ -1082,7 +1188,8 @@
         "zh-CN": "胶片直刻",
         "zh-TW": "膠片直刻",
         "en": "Scratch Film"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "double-exposure",
@@ -1092,7 +1199,8 @@
         "zh-CN": "双重曝光",
         "zh-TW": "雙重曝光",
         "en": "Double Exposure"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "mascot-screencast",
@@ -1102,7 +1210,8 @@
         "zh-CN": "像素小人录屏",
         "zh-TW": "畫素小人錄屏",
         "en": "Pixel Mascot Screencast"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "tabletop-flythrough",
@@ -1112,7 +1221,8 @@
         "zh-CN": "桌面卡片穿梭",
         "zh-TW": "桌面卡片穿梭",
         "en": "Tabletop Flythrough"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "spreadsheet",
@@ -1122,7 +1232,8 @@
         "zh-CN": "表格动画",
         "zh-TW": "表格動畫",
         "en": "Spreadsheet Animation"
-      }
+      },
+      "duration": 17
     },
     {
       "id": "one-bit-dither",
@@ -1132,7 +1243,8 @@
         "zh-CN": "1-bit 点阵",
         "zh-TW": "1-bit 點陣",
         "en": "1-bit Dither"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "circuit-board",
@@ -1142,7 +1254,8 @@
         "zh-CN": "电路板",
         "zh-TW": "電路板",
         "en": "Circuit Board"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "firefly",
@@ -1152,7 +1265,8 @@
         "zh-CN": "萤火光点",
         "zh-TW": "螢火光點",
         "en": "Fireflies"
-      }
+      },
+      "duration": 16
     },
     {
       "id": "flow-field",
@@ -1162,7 +1276,8 @@
         "zh-CN": "流场风线",
         "zh-TW": "流場風線",
         "en": "Flow Field"
-      }
+      },
+      "duration": 16
     },
     {
       "id": "oscilloscope",
@@ -1172,7 +1287,8 @@
         "zh-CN": "示波器数学",
         "zh-TW": "示波器數學",
         "en": "Oscilloscope Math"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "paper-popup",
@@ -1182,7 +1298,8 @@
         "zh-CN": "纸片立体书",
         "zh-TW": "紙片立體書",
         "en": "Pop-up Book"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "tilt-shift",
@@ -1192,7 +1309,8 @@
         "zh-CN": "移轴微缩",
         "zh-TW": "移軸微縮",
         "en": "Tilt-Shift Miniature"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "caption-news",
@@ -1202,7 +1320,8 @@
         "zh-CN": "字幕新闻",
         "zh-TW": "字幕新聞",
         "en": "Caption News"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "countdown",
@@ -1212,7 +1331,8 @@
         "zh-CN": "倒计时分屏",
         "zh-TW": "倒計時分屏",
         "en": "Countdown Split Screen"
-      }
+      },
+      "duration": 17
     },
     {
       "id": "city-symphony",
@@ -1222,7 +1342,8 @@
         "zh-CN": "城市交响曲",
         "zh-TW": "城市交響曲",
         "en": "City Symphony"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "visual-investigation",
@@ -1232,7 +1353,8 @@
         "zh-CN": "视觉调查",
         "zh-TW": "視覺調查",
         "en": "Visual Investigation"
-      }
+      },
+      "duration": 18
     },
     {
       "id": "kino-montage",
@@ -1242,7 +1364,8 @@
         "zh-CN": "构成主义蒙太奇",
         "zh-TW": "構成主義蒙太奇",
         "en": "Kino Montage"
-      }
+      },
+      "duration": 16
     },
     {
       "id": "telestrator",
@@ -1252,7 +1375,8 @@
         "zh-CN": "体育战术板",
         "zh-TW": "體育戰術板",
         "en": "Telestrator"
-      }
+      },
+      "duration": 16
     },
     {
       "id": "news-package",
@@ -1262,7 +1386,8 @@
         "zh-CN": "电视新闻包装",
         "zh-TW": "電視新聞包裝",
         "en": "TV News Package"
-      }
+      },
+      "duration": 16
     },
     {
       "id": "archive-lighttable",
@@ -1272,7 +1397,8 @@
         "zh-CN": "档案灯箱",
         "zh-TW": "檔案燈箱",
         "en": "Archive Light Table"
-      }
+      },
+      "duration": 18
     },
     {
       "id": "briefing-board",
@@ -1282,7 +1408,8 @@
         "zh-CN": "案情板",
         "zh-TW": "案情板",
         "en": "Briefing Board"
-      }
+      },
+      "duration": 16
     },
     {
       "id": "data-physical",
@@ -1292,7 +1419,8 @@
         "zh-CN": "实体数据",
         "zh-TW": "實體資料",
         "en": "Physical Data"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "dark-documentary",
@@ -1302,7 +1430,8 @@
         "zh-CN": "暗调纪录",
         "zh-TW": "暗調紀錄",
         "en": "Dark Documentary"
-      }
+      },
+      "duration": 19
     },
     {
       "id": "isometric-book",
@@ -1312,7 +1441,8 @@
         "zh-CN": "等距绘本",
         "zh-TW": "等距繪本",
         "en": "Isometric Picture Book"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "lidar-survey",
@@ -1322,7 +1452,8 @@
         "zh-CN": "激光点云",
         "zh-TW": "鐳射點雲",
         "en": "LiDAR Survey"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "microscope",
@@ -1332,7 +1463,8 @@
         "zh-CN": "显微镜",
         "zh-TW": "顯微鏡",
         "en": "Microscope"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "pip-simulation",
@@ -1342,7 +1474,8 @@
         "zh-CN": "画中画模拟",
         "zh-TW": "畫中畫模擬",
         "en": "Picture-in-Picture Simulation"
-      }
+      },
+      "duration": 17
     },
     {
       "id": "satellite-briefing",
@@ -1352,7 +1485,8 @@
         "zh-CN": "卫星简报",
         "zh-TW": "衛星簡報",
         "en": "Satellite Briefing"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "security-xray",
@@ -1362,7 +1496,8 @@
         "zh-CN": "安检 X 光",
         "zh-TW": "安檢 X 光",
         "en": "Security X-ray"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "thermal-camera",
@@ -1372,7 +1507,8 @@
         "zh-CN": "热成像",
         "zh-TW": "熱成像",
         "en": "Thermal Camera"
-      }
+      },
+      "duration": 15
     },
     {
       "id": "transit-map",
@@ -1382,7 +1518,8 @@
         "zh-CN": "地铁线路图",
         "zh-TW": "地鐵線路圖",
         "en": "Transit Map"
-      }
+      },
+      "duration": 17
     },
     {
       "id": "white-model",
@@ -1392,7 +1529,8 @@
         "zh-CN": "白模",
         "zh-TW": "白模",
         "en": "White Model"
-      }
+      },
+      "duration": 15
     }
   ]
 }

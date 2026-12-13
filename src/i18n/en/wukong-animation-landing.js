@@ -4,6 +4,7 @@ export const wukongAnimationLanding = {
   lead: 'Every frame is drawn by code, with no AI video generation model. From the pitch, script and storyboard to music and the final cut, the assistant works through it with you.',
   trust: 'Rendered locally · No generation fees · MP4 and CapCut drafts',
   watch: 'Watch the demos',
+  all: 'All',
   github: 'View on GitHub',
   featuresTitle: 'Like a director, from first idea to final cut.',
   features: [
