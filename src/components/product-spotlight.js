@@ -137,6 +137,13 @@ function renderSpotlightVisual(visual, label, features) {
     <path class="ps-scan" d="M248 69h49" data-motion="scan"/>
     <g class="ps-turret" data-motion="aim"><circle class="ps-art-fill" cx="180" cy="65" r="30"/><path d="M169 47h26M178 65h76v10h-76Z"/><circle cx="167" cy="61" r="4"/></g>
   </svg>`
+  if (visual === 'wukong-animation') return `<svg class="ps-line-art" viewBox="0 0 360 140" aria-hidden="true" fill="none">
+    <path class="ps-ground" d="M36 30h288M36 110h288"/>
+    <path class="ps-court" d="M36 40h288v60H36Z"/>
+    ${[48, 118, 188, 258].map((x, i) => `<rect x="${x}" y="48" width="54" height="44" rx="4" data-motion="flip" data-motion-step="${i}"/>`).join('')}
+    <path class="ps-art-fill" d="m166 62 30 8-30 8Z"/>
+    <path class="ps-art-accent" d="M36 118h288" data-motion="grow" data-motion-step="4"/>
+  </svg>`
   if (visual === 'git-graph') return renderGitGraphVisual(label)
   if (visual === 'plan-apply') return renderPlanApplyVisual()
   if (visual === 'preview-select') return renderPreviewSelectVisual()

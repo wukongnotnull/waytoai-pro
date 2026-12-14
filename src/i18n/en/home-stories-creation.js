@@ -48,5 +48,24 @@ export const creationStories = {
     "after": "Paper city",
     "prompt": "Edit the prompt",
     "result": "Your direction"
+  },
+  "wukong-animation": {
+    "label": "wukong-animation storyboard: one line of story becomes a shot list, film.json draws every frame, frames render into a short film, and the film plays on click",
+    "sample": "Story preview",
+    "product": "wukong-animation",
+    "steps": [
+      "One line of story becomes a storyboard",
+      "Code draws every frame",
+      "Render and score it into a short film",
+      "138 styles — press play"
+    ],
+    "script": "Idea",
+    "board": "Shots",
+    "render": "Frames",
+    "film": "Film",
+    "file": "film.json",
+    "format": "MP4 + Jianying",
+    "time": "0:15"
   }
+
 }

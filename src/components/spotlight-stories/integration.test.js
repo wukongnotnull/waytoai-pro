@@ -21,10 +21,10 @@ it('keeps SVG coordinate pivots when component styles enter the shared homepage 
 
 for (const locale of ['zh-CN', 'zh-TW', 'en']) {
   describe(`homepage story pilots in ${locale}`, () => {
-    it('keeps the original three pilots inside the complete thirteen-story catalog and preserves navigation', () => {
+    it('keeps the original three pilots inside the complete fourteen-story catalog and preserves navigation', () => {
       const document = new JSDOM(buildHomeHtml(locale)).window.document
-      expect(document.querySelectorAll('#work [data-spotlight-story]')).toHaveLength(13)
-      expect(document.querySelectorAll('#work .chronobee-spotlight')).toHaveLength(13)
+      expect(document.querySelectorAll('#work [data-spotlight-story]')).toHaveLength(14)
+      expect(document.querySelectorAll('#work .chronobee-spotlight')).toHaveLength(14)
       for (const [path, id] of Object.entries(pilots)) {
         const card = document.querySelector(`#work a[href="${localePath(locale, path)}"]`)
         const story = card.querySelector('[data-spotlight-story]')
