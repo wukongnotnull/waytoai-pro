@@ -52,7 +52,7 @@ var chips=Array.prototype.slice.call(nav.querySelectorAll('a[data-wa-cat]'));
 function activate(cat,scroll){
   chips.forEach(function(c){var on=c.getAttribute('data-wa-cat')===cat;c.classList.toggle('is-active',on);if(on)c.setAttribute('aria-current','true');else c.removeAttribute('aria-current')});
   cats.forEach(function(s){s.classList.toggle('is-hidden',cat!=='all'&&s.id!=='cat-'+cat)});
-  if(scroll){document.getElementById('showcase').scrollIntoView({behavior:'smooth',block:'start'})}
+  if(scroll){var first=cats.filter(function(s){return !s.classList.contains('is-hidden')})[0];if(first)first.scrollIntoView({behavior:'smooth',block:'start'})}
 }
 nav.addEventListener('click',function(ev){
   var a=ev.target.closest('a[data-wa-cat]');if(!a)return;
