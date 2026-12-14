@@ -57,7 +57,7 @@ export const creationStories = {
       "One line of story becomes a storyboard",
       "Code draws every frame",
       "Render and score it into a short film",
-      "138 styles — press play"
+      "140 styles — press play"
     ],
     "script": "Idea",
     "board": "Shots",

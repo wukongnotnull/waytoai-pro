@@ -107,7 +107,7 @@ export const home = {
     motion: { pause: 'Pause animations', play: 'Play animations' },
     stories: homeStories,
     spotlights: [
-      {"kicker": "AI filmmaking", "title": "Wukong Animation", "description": "Tell a story and your assistant films it as an animated short, with 138 built-in styles rendered frame by frame into MP4 and Jianying drafts", "cta": "Explore Wukong Animation →", "path": "/wukong-animation/", "visual": "wukong-animation"},
+      {"kicker": "AI filmmaking", "title": "Wukong Animation", "description": "Tell a story and your assistant films it as an animated short, with 140 built-in styles rendered frame by frame into MP4 and Jianying drafts", "cta": "Explore Wukong Animation →", "path": "/wukong-animation/", "visual": "wukong-animation"},
       {"kicker": "AI motion library", "title": "Motion Prompt", "description": "Explore 392 animated examples of camera moves, web effects and UI motion. Copy prompts for your AI.", "cta": "Explore Motion Prompt →", "path": "/motion-prompt/", "visual": "features", "features": ["392", "Canvas + DOM", "MIT"]},
       {"kicker": "Interactive 3D artwork", "title": "Block Hoops", "description": "Watch autonomous 4v4 basketball on a floating city block. Tune team AI, rules, time and weather.", "cta": "Experience Block Hoops →", "path": "/block-hoops/", "visual": "blockhoops"},
       {"kicker": "Interactive 3D artwork", "title": "Spider Turret", "description": "Explore a fictional quadruped robot with mechanical motion, live aiming and exploded views.", "cta": "Experience Spider Turret →", "path": "/spider-turret/", "visual": "spider-turret"},

@@ -107,7 +107,7 @@ export const home = {
     motion: { pause: '暫停動畫', play: '播放動畫' },
     stories: homeStories,
     spotlights: [
-      {"kicker": "AI動畫創作", "title": "Wukong Animation", "description": "講一個故事，助手幫你拍成動畫短片，138種內建風格逐幀渲染，輸出MP4與剪映草稿", "cta": "了解Wukong Animation →", "path": "/wukong-animation/", "visual": "wukong-animation"},
+      {"kicker": "AI動畫創作", "title": "Wukong Animation", "description": "講一個故事，助手幫你拍成動畫短片，140種內建風格逐幀渲染，輸出MP4與剪映草稿", "cta": "了解Wukong Animation →", "path": "/wukong-animation/", "visual": "wukong-animation"},
       {"kicker": "動態靈感庫", "title": "Motion Prompt", "description": "392個動態範例，探索鏡頭語言、網頁特效與UI動效，複製提示詞交給AI", "cta": "探索Motion Prompt →", "path": "/motion-prompt/", "visual": "features", "features": ["392", "Canvas + DOM", "MIT"]},
       {"kicker": "互動式3D創意作品", "title": "Block Hoops", "description": "在懸浮街區觀看4v4籃球賽，調整球隊AI、比賽規則與晝夜天氣", "cta": "體驗Block Hoops →", "path": "/block-hoops/", "visual": "blockhoops"},
       {"kicker": "互動式3D創意作品", "title": "Spider Turret", "description": "在瀏覽器中探索四足機器人，體驗機械動作、即時瞄準與爆炸圖", "cta": "體驗Spider Turret →", "path": "/spider-turret/", "visual": "spider-turret"},

@@ -43,6 +43,6 @@ export const wukongAnimationLanding = {
   navCta: '了解wukong-animation →',
   meta: {
     title: 'wukong-animation｜講一個故事，助手幫你拍成動畫短片',
-    description: '用程式碼逐格繪製動畫短片，不呼叫AI影片生成模型。138種風格示範片線上觀看，支援Claude Code、Codex等AI工具。',
+    description: '用程式碼逐格繪製動畫短片，不呼叫AI影片生成模型。140種風格示範片線上觀看，支援Claude Code、Codex等AI工具。',
   },
 }

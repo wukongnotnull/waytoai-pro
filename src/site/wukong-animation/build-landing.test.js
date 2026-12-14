@@ -10,8 +10,11 @@ const page = () => PAGES.find((p) => p.id === 'wukong-animation-landing')
 
 describe('wukong-animation showcase data', () => {
   it('lists every demo once, each with a localized name and a known category', () => {
-    expect(showcase.styles).toHaveLength(138)
-    expect(new Set(showcase.styles.map((s) => s.id)).size).toBe(138)
+    expect(showcase.styles).toHaveLength(140)
+    const ids = new Set(showcase.styles.map((s) => s.id))
+    expect(ids.size).toBe(showcase.styles.length)
+    expect(ids.has('ink-wash')).toBe(true)
+    expect(ids.has('minimal-presentation')).toBe(true)
     for (const locale of LOCALES) {
       const { categories } = getWukongAnimationMessages(locale).wukongAnimationLanding
       for (const s of showcase.styles) {

@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "https://github.com/wukongnotnull/wukong-animation",
-    "commit": "7e8443be92be218c2a339497f2d45e1c615529f4"
+    "commit": "e18c2d96324cf7b38bf7a10cd05ebdc85ddf7720"
   },
   "categories": [
     "dongfang",
@@ -14,6 +14,17 @@
     "xinxi"
   ],
   "styles": [
+    {
+      "id": "ink-wash",
+      "order": 1,
+      "category": "dongfang",
+      "name": {
+        "zh-CN": "水墨写意",
+        "zh-TW": "水墨寫意",
+        "en": "Chinese Ink Wash"
+      },
+      "duration": 12
+    },
     {
       "id": "gongbi",
       "order": 2,
@@ -761,6 +772,17 @@
         "en": "Whiteboard Explainer"
       },
       "duration": 20
+    },
+    {
+      "id": "minimal-presentation",
+      "order": 70,
+      "category": "xinxi",
+      "name": {
+        "zh-CN": "极简演示",
+        "zh-TW": "極簡演示",
+        "en": "Minimal Presentation"
+      },
+      "duration": 14
     },
     {
       "id": "doc-subtitle",

@@ -43,6 +43,6 @@ export const wukongAnimationLanding = {
   navCta: 'Explore wukong-animation →',
   meta: {
     title: 'wukong-animation — Tell a story, get an animated short',
-    description: 'Animated shorts drawn frame by frame in code, with no AI video generation model. Watch demo films in 138 styles. Works with Claude Code, Codex and more.',
+    description: 'Animated shorts drawn frame by frame in code, with no AI video generation model. Watch demo films in 140 styles. Works with Claude Code, Codex and more.',
   },
 }
