@@ -52,7 +52,7 @@ export const creationStories = {
   "wukong-animation": {
     "label": "wukong-animation剧情示意：一句想法拆成分镜，film.json逐帧绘制每个镜头，渲染连成短片，成片点开即播放",
     "sample": "剧情示意",
-    "product": "wukong-animation",
+    "product": "Wukong Animation",
     "steps": [
       "一句想法，拆成分镜",
       "代码逐帧画出每个镜头",
