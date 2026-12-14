@@ -106,12 +106,12 @@ export function renderWukongAnimationBody(locale = DEFAULT_LOCALE) {
   const { wukongAnimationLanding: t, common } = getWukongAnimationMessages(locale)
   return { bodyClass: 'ds-product wa-landing theme-light', html: `${renderWukongAnimationTopbar({ locale, brandHomeLabel: t.brandHomeLabel, productLabel: 'wukong-animation', langSwitcher: common.langSwitcher })}
     <main>
-      <section class="wa-hero ds-shell" id="top"><p class="wa-eyebrow">CLAUDE CODE / CODEX</p><p class="wa-wordmark">wukong<span>-animation</span></p><h1>${e(t.title)}</h1><p class="wa-lead">${e(t.lead)}</p>${actions(t)}<p class="wa-trust">${e(t.trust)}</p></section>
+      <section class="wa-hero ds-shell" id="top"><p class="wa-eyebrow">AI AGENT PLUGIN</p><p class="wa-wordmark">Wukong <span>Animation</span></p><h1>${e(t.title)}</h1><p class="wa-lead">${e(t.lead)}</p>${actions(t)}<p class="wa-trust">${e(t.trust)}</p></section>
       <section class="wa-section ds-shell" id="features" aria-labelledby="wa-features-title"><p class="wa-eyebrow">01 / HOW IT WORKS</p><h2 id="wa-features-title">${e(t.featuresTitle)}</h2><ol class="wa-features row g-4 ds-boxed-row">${t.features.map(([title, body], i) => `<li class="col-12 col-md-4"><span class="wa-index">0${i + 1}</span><h3>${e(title)}</h3><p>${e(body)}</p></li>`).join('')}</ol></section>
       ${renderShowcase(t, locale)}
       <section class="wa-section ds-shell" id="install" aria-labelledby="wa-install-title"><div class="row g-5 wa-install"><div class="col-12 col-lg-6"><p class="wa-eyebrow">03 / GET STARTED</p><h2 id="wa-install-title">${e(t.installTitle)}</h2><p class="wa-lead">${e(t.installLead)}</p>${external(REPO + '#开始之前你需要准备', t.installOther + ' ↗', TRACK_EVENT.installWukongAnimation)}</div><div class="col-12 col-lg-6"><pre class="wa-code"><code>${INSTALL.map(e).join('\n')}</code></pre><p class="wa-first">${e(t.firstFilm)}</p></div></div></section>
       <section class="wa-section ds-shell wa-faq" id="faq" aria-labelledby="wa-faq-title"><p class="wa-eyebrow">04 / FAQ</p><h2 id="wa-faq-title">${e(t.faqTitle)}</h2><div>${t.faq.map(({ q, a }) => `<details><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</div></section>
-      <section class="wa-close theme-dark" id="cta"><div class="ds-shell"><p class="wa-eyebrow">WUKONG-ANIMATION</p><h2>${e(t.close)}</h2><p class="wa-lead">${e(t.closeLead)}</p>${actions(t)}</div></section>
+      <section class="wa-close theme-dark" id="cta"><div class="ds-shell"><p class="wa-eyebrow">WUKONG ANIMATION</p><h2>${e(t.close)}</h2><p class="wa-lead">${e(t.closeLead)}</p>${actions(t)}</div></section>
     </main><div class="ds-shell">${renderWukongAnimationFooter({ locale, labels: { backHome: t.back, tagline: t.tagline } })}</div>` }
 }
 
