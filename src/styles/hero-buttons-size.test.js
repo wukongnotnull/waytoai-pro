@@ -85,7 +85,7 @@ describe('buildHomeHtml smoke', () => {
     expect((html.match(/service-card/g) ?? []).length).toBe(6)
     expect((html.match(/product-card/g) ?? []).length).toBe(0)
     expect(html).toContain('product-spotlight-grid')
-    expect((html.match(/chronobee-spotlight"/g) ?? []).length).toBe(13)
+    expect((html.match(/chronobee-spotlight"/g) ?? []).length).toBe(14)
     expect(html).toContain('href="/chronobee"')
     expect(html).toContain('data-spotlight-story="vole"')
     expect(html).toContain('data-spotlight-story="wukong-code"')

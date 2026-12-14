@@ -9,6 +9,7 @@ const ids = {
   'git-graph': 'git-graph', 'notch-hover': 'qnoto', tape: 'chronobee', 'plan-apply': 'vole',
   'engineering-pipeline': 'wukong-code', 'prompt-board': 'image-inspirer',
   constellation: 'niukx', 'distill-layers': 'pangu', knowledge: 'knowledge', community: 'community',
+  'wukong-animation': 'wukong-animation',
 }
 
 for (const locale of ['zh-CN', 'zh-TW', 'en']) {
@@ -17,7 +18,7 @@ for (const locale of ['zh-CN', 'zh-TW', 'en']) {
       const document = new JSDOM(buildHomeHtml(locale)).window.document
       const cards = [...document.querySelectorAll('#work .chronobee-spotlight')]
       const { home } = getHomeMessages(locale)
-      expect(cards.length).toBe(13)
+      expect(cards.length).toBe(14)
       expect(Object.keys(home.products.stories).sort()).toEqual(Object.keys(ids).sort())
       for (const card of cards) {
         const frame = card.querySelector('[data-spotlight-visual]')

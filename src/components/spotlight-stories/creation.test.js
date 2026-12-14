@@ -7,7 +7,7 @@ import { creationStories as cn } from '../../i18n/zh-CN/home-stories-creation.js
 import { creationStories as tw } from '../../i18n/zh-TW/home-stories-creation.js'
 import { creationStories as en } from '../../i18n/en/home-stories-creation.js'
 
-const mappings = { features: 'motion-prompt', 'spider-turret': 'spider-turret', 'prompt-board': 'image-inspirer' }
+const mappings = { features: 'motion-prompt', 'spider-turret': 'spider-turret', 'prompt-board': 'image-inspirer', 'wukong-animation': 'wukong-animation' }
 const documentFor = (visual, copy = cn[visual]) => {
   const html = creationRenderers[visual]?.(copy)
   expect(html, `${visual} has a real scene renderer`).toBeTruthy()
@@ -30,7 +30,7 @@ const changeAt = (visual, part) => {
 }
 
 describe('creation story catalog', () => {
-  it('registers three distinct creation stories and complete matching three-language copy', () => {
+  it('registers four distinct creation stories and complete matching three-language copy', () => {
     expect(Object.keys(creationRenderers).sort()).toEqual(Object.keys(mappings).sort())
     expect(Object.keys(creationTimelines).sort()).toEqual(Object.values(mappings).sort())
     for (const visual of Object.keys(mappings)) {
@@ -119,7 +119,7 @@ describe('creation story catalog', () => {
     const styles = ['./creation.css', '../../styles/ds/spotlight-stories.css', '../../styles/ds/spotlight-catalog.css']
       .map(path => readFileSync(new URL(path, import.meta.url), 'utf8').replace(/^@import[^;]+;/gm, ''))
       .join('\n')
-    for (const [visual, parts] of Object.entries({ features: ['mp-gallery', 'mp-selection', 'mp-result', 'mp-link'], 'spider-turret': ['st-guides', 'st-parts-label'], 'prompt-board': ['ic-gallery', 'ic-selection', 'ic-result'] })) {
+    for (const [visual, parts] of Object.entries({ features: ['mp-gallery', 'mp-selection', 'mp-result', 'mp-link'], 'spider-turret': ['st-guides', 'st-parts-label'], 'prompt-board': ['ic-gallery', 'ic-selection', 'ic-result'], 'wukong-animation': ['wa-script', 'wa-board', 'wa-strip', 'wa-result', 'wa-check'] })) {
       const { window } = new JSDOM(`<style>${styles}</style>${creationRenderers[visual](en[visual])}`)
       for (const part of parts) {
         const node = window.document.querySelector(`[data-story-part="${part}"]`)

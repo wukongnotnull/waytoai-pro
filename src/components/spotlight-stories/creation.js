@@ -73,4 +73,26 @@ function imageInspirer(copy) {
   `))
 }
 
-export const creationRenderers = { features: motionPrompt, 'spider-turret': spiderTurret, 'prompt-board': imageInspirer }
+function wukongAnimation(copy) {
+  const shot = (y, part, art) => `<g transform="translate(232 ${y})" data-story-part="${part}"><rect class="creation-card" width="140" height="52" rx="5"/>${art}</g>`
+  const cell = (x, part, art) => `<g transform="translate(${x} 68)" data-story-part="${part}"><rect class="creation-chassis" width="44" height="26" rx="3"/>${art}</g>`
+  return renderStoryFrame('wukong-animation', copy, svg(`
+    <g class="creation-result" data-story-part="wa-script"><text class="creation-key" x="20" y="46">${text(copy.script)}</text><path class="creation-paper" d="M20 62h158v196H20Z"/><path class="creation-ink" d="M36 96h124M36 122h94M36 148h112M36 174h70"/><path class="creation-accent" d="M36 186v18"/></g>
+    <g class="creation-result" data-story-part="wa-arrow1"><path class="creation-accent" d="M190 160h22m-9-9 9 9-9 9"/></g>
+    <g class="creation-result" data-story-part="wa-board"><text class="creation-key" x="224" y="46">${text(copy.board)}</text><path class="creation-paper" d="M224 58h156v212H224Z"/></g>
+    ${shot(74, 'wa-b1', '<circle class="creation-ink" cx="44" cy="20" r="10"/><path class="creation-ink" d="M68 44l20-18 16 12 16-14"/>')}
+    ${shot(136, 'wa-b2', '<ellipse class="creation-ink" cx="70" cy="26" rx="34" ry="15"/><circle class="creation-accent-fill" cx="104" cy="26" r="6"/>')}
+    ${shot(198, 'wa-b3', '<path class="creation-ink" d="M30 38q18-28 36 0t36 0"/><circle class="creation-solid" cx="98" cy="16" r="6"/>')}
+    <g class="creation-transient" data-story-part="wa-code"><path class="creation-paper" d="M240 92h136v150H240Z"/><text class="creation-small" x="252" y="118">${text(copy.file)}</text><path class="creation-ink" d="M252 132h100M252 154h84M252 176h96M252 198h68"/><path class="creation-accent" d="M354 210l8 8-8 8"/></g>
+    <path class="creation-accent creation-transient" data-story-part="wa-scan" d="M228 64v196"/>
+    <g class="creation-result" data-story-part="wa-arrow2"><path class="creation-accent" d="M390 160h20m-8-8 8 8-8 8"/></g>
+    <g class="creation-result" data-story-part="wa-strip"><text class="creation-key" x="416" y="46">${text(copy.render)}</text><path class="creation-paper" d="M416 58h166v44H416Z"/><path class="creation-guide" d="M422 62h154M422 98h154"/></g>
+    ${cell(424, 'wa-f1', '<circle class="creation-ink" cx="14" cy="10" r="5"/><path class="creation-ink" d="M6 22l8-7 6 4 8-6"/>')}
+    ${cell(476, 'wa-f2', '<circle class="creation-ink" cx="22" cy="9" r="5"/><path class="creation-ink" d="M6 22l10-8 8 5 10-7"/>')}
+    ${cell(528, 'wa-f3', '<circle class="creation-accent-fill" cx="30" cy="10" r="5"/><path class="creation-ink" d="M6 22l12-9 8 5 12-7"/>')}
+    <g class="creation-result" data-story-part="wa-result"><path class="creation-paper" d="M416 122h166v150H416Z"/><rect class="creation-card" x="430" y="136" width="138" height="78" rx="4"/><path class="creation-accent-fill" d="m491 160 28 18-28 18Z"/><text class="creation-small" x="430" y="240">${text(copy.format)}</text><text class="creation-small" x="534" y="240">${text(copy.time)}</text><text class="creation-key" x="416" y="300">${text(copy.film)}</text></g>
+    <g class="creation-result" data-story-part="wa-check"><path class="creation-accent" d="M544 256l10 10 20-24"/></g>
+  `))
+}
+
+export const creationRenderers = { features: motionPrompt, 'spider-turret': spiderTurret, 'prompt-board': imageInspirer, 'wukong-animation': wukongAnimation }

@@ -143,4 +143,29 @@ const imageInspirer = storySequence([
   ] },
 ])
 
-export const creationTimelines = { 'motion-prompt': motionPrompt, 'spider-turret': spiderTurret, 'image-inspirer': imageInspirer }
+const wukongAnimation = storySequence([
+  show('wa-script', 0),
+  show('wa-arrow1', .14),
+  show('wa-board', .18),
+  show('wa-b1', .21),
+  show('wa-b2', .24),
+  show('wa-b3', .27),
+  show('wa-code', .3, .47),
+  { part: 'wa-scan', keyframes: [
+    { offset: 0, opacity: 0, transform: 'translate(0px, 0px)' },
+    { offset: .3, opacity: 0, transform: 'translate(0px, 0px)' },
+    { offset: .32, opacity: 1, transform: 'translate(0px, 0px)' },
+    { offset: .46, opacity: 1, transform: 'translate(148px, 0px)' },
+    { offset: .48, opacity: 0, transform: 'translate(148px, 0px)' },
+    { offset: 1, opacity: 0, transform: 'translate(0px, 0px)' },
+  ] },
+  show('wa-arrow2', .5),
+  show('wa-strip', .54),
+  show('wa-f1', .58),
+  show('wa-f2', .63),
+  show('wa-f3', .68),
+  show('wa-result', .76),
+  show('wa-check', .85),
+])
+
+export const creationTimelines = { 'motion-prompt': motionPrompt, 'spider-turret': spiderTurret, 'image-inspirer': imageInspirer, 'wukong-animation': wukongAnimation }

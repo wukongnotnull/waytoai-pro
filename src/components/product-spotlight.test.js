@@ -152,10 +152,10 @@ import { buildHomeHtml } from '../site/build-home.js'
 import { getHomeMessages } from '../i18n/get-home-messages.js'
 
 for (const locale of ['zh-CN', 'zh-TW', 'en']) {
-  it(`gives all 13 ${locale} work cards an animatable visual without changing navigation`, () => {
+  it(`gives all 14 ${locale} work cards an animatable visual without changing navigation`, () => {
     const document = new JSDOM(buildHomeHtml(locale)).window.document
     const cards = [...document.querySelectorAll('#work .chronobee-spotlight')]
-    expect(cards).toHaveLength(13)
+    expect(cards).toHaveLength(14)
     const { home } = getHomeMessages(locale)
     const entries = [...home.products.spotlights, ...home.products.items]
     cards.forEach((card, index) => {
@@ -179,8 +179,9 @@ for (const locale of ['zh-CN', 'zh-TW', 'en']) {
         expect(label.closest('[aria-hidden="true"]')).toBeNull()
       }
     })
-    expect(cards[11].querySelector('[data-spotlight-visual]').dataset.spotlightVisual).toBe('knowledge')
-    expect(cards[12].querySelector('[data-spotlight-visual]').dataset.spotlightVisual).toBe('community')
+    expect(cards[0].querySelector('[data-spotlight-visual]').dataset.spotlightVisual).toBe('wukong-animation')
+    expect(cards[12].querySelector('[data-spotlight-visual]').dataset.spotlightVisual).toBe('knowledge')
+    expect(cards[13].querySelector('[data-spotlight-visual]').dataset.spotlightVisual).toBe('community')
   })
 }
 
@@ -198,5 +199,5 @@ it.each(['zh-CN', 'zh-TW', 'en'])('renders all cards without animation controls 
   const document = new JSDOM(buildHomeHtml(locale)).window.document
   expect(document.querySelectorAll('#work [data-spotlight-toggle]').length).toBe(0)
   expect(document.querySelectorAll('#work .product-motion-controls').length).toBe(0)
-  expect(document.querySelectorAll('#work .chronobee-spotlight')).toHaveLength(13)
+  expect(document.querySelectorAll('#work .chronobee-spotlight')).toHaveLength(14)
 })

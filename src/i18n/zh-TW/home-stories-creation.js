@@ -48,5 +48,24 @@ export const creationStories = {
     "after": "紙藝城市",
     "prompt": "修改提示詞",
     "result": "自己的方向"
+  },
+  "wukong-animation": {
+    "label": "wukong-animation劇情示意：一句想法拆成分鏡，film.json逐幀繪製每個鏡頭，渲染連成短片，成片點開即播放",
+    "sample": "劇情示意",
+    "product": "wukong-animation",
+    "steps": [
+      "一句想法，拆成分鏡",
+      "代碼逐幀畫出每個鏡頭",
+      "渲染配樂，連成一支短片",
+      "138種風格，點開即播放"
+    ],
+    "script": "想法",
+    "board": "分鏡",
+    "render": "逐幀",
+    "film": "成片",
+    "file": "film.json",
+    "format": "MP4 · 剪映",
+    "time": "0:15"
   }
+
 }

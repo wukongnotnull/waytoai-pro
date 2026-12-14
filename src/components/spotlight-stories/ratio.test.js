@@ -11,10 +11,10 @@ const homeStyles = readFileSync(new URL('../../styles/ds/skins/home.css', import
 
 for (const locale of ['zh-CN', 'zh-TW', 'en']) {
   describe(`${locale} work illustration frames`, () => {
-    it('gives all thirteen illustrations a border-box 3:2 frame without a competing minimum height', () => {
+    it('gives all fourteen illustrations a border-box 3:2 frame without a competing minimum height', () => {
       const { window } = new JSDOM(`<style>${styles}</style>${buildHomeHtml(locale)}`)
       const frames = [...window.document.querySelectorAll('#work .product-spotlight-visual')]
-      expect(frames).toHaveLength(13)
+      expect(frames).toHaveLength(14)
       for (const frame of frames) {
         const style = window.getComputedStyle(frame)
         expect(style.aspectRatio, frame.dataset.spotlightVisual).toBe('3 / 2')
@@ -24,10 +24,10 @@ for (const locale of ['zh-CN', 'zh-TW', 'en']) {
       }
     })
 
-    it('contains all thirteen narratives without allowing their intrinsic height to resize the frame', () => {
+    it('contains all fourteen narratives without allowing their intrinsic height to resize the frame', () => {
       const { window } = new JSDOM(`<style>${styles}</style>${buildHomeHtml(locale)}`)
       const stories = [...window.document.querySelectorAll('[data-spotlight-story]')]
-      expect(stories.length).toBe(13)
+      expect(stories.length).toBe(14)
       for (const story of stories) {
         const style = window.getComputedStyle(story)
         expect(style.position, story.id).toBe('absolute')
@@ -43,7 +43,7 @@ for (const locale of ['zh-CN', 'zh-TW', 'en']) {
     it('applies the wide, caption-free profile to every home card while keeping shared frames unchanged', () => {
       const { window } = new JSDOM(`<style>${styles}\n${homeStyles}</style><div id="home-root">${buildHomeHtml(locale)}</div>`)
       const frames = [...window.document.querySelectorAll('#work .product-spotlight-visual')]
-      expect(frames).toHaveLength(13)
+      expect(frames).toHaveLength(14)
       for (const frame of frames) {
         expect(window.getComputedStyle(frame).aspectRatio, frame.dataset.spotlightVisual).toBe('2.18 / 1')
       }

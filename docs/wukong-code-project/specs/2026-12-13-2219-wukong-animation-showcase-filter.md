@@ -79,3 +79,7 @@ Issue：wukongnotnull/waytoai-pro#125
 ## 修订（2026-12-14，issue：弹窗播放）
 
 卡片点击改为弹窗大图播放：`.wa-frame` 由内嵌 `<video>` 改为 `<a href="mp4">` + `<img loading="lazy">` 封面 + 居中播放按钮（`aria-haspopup="dialog"`）；页面共享一个 `<dialog>`，点击时替换 src/poster、`showModal()` 并自动播放，点遮罩/Esc/关闭按钮退出，关闭时移除 src 停止加载并恢复页面滚动。无 JS 时卡片链接直接打开 mp4 原文件。原生 `loading="lazy"` 取代 IntersectionObserver 海报延迟方案。新增三语 `dismiss` 键。
+
+## 修订（2026-12-14，issue #131）
+
+首页「我的作品」补 wukong-animation 入口卡片：三语 `home.js` 的 `spotlights` 首位新增 `{visual:'wukong-animation', path:'/wukong-animation/'}` 条目；按卡片规范配 12 秒四幕叙事动画——`creation.js` 新增 `wukongAnimation` 渲染器（想法纸面 → 分镜板三格 → film.json 扫描 → 胶片格逐格点亮 → 成片卡），`creation.timelines.js` 注册同 id 时间线，三语 `home-stories-creation.js` 补剧情文案；`renderSpotlightVisual` 补静态回退供 DS showcase 页使用。相关 13→14 计数与映射断言同步更新。
