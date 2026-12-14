@@ -52,7 +52,7 @@ export const creationStories = {
   "wukong-animation": {
     "label": "wukong-animation storyboard: one line of story becomes a shot list, film.json draws every frame, frames render into a short film, and the film plays on click",
     "sample": "Story preview",
-    "product": "wukong-animation",
+    "product": "Wukong Animation",
     "steps": [
       "One line of story becomes a storyboard",
       "Code draws every frame",
