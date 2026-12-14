@@ -31,7 +31,8 @@ describe('wukong-animation landing', () => {
       for (const id of ['showcase', 'install', 'faq', 'cta']) expect(html).toContain(`id="${id}"`)
       for (const s of showcase.styles) {
         expect(html).toContain(`id="style-${s.id}"`)
-        expect(html).toContain(`<video controls preload="none" playsinline poster="${MEDIA_BASE}posters/${s.id}.jpg" src="${MEDIA_BASE}videos/${s.id}.mp4"`)
+        expect(html).toContain(`<a class="wa-frame" href="${MEDIA_BASE}videos/${s.id}.mp4"`)
+        expect(html).toContain(`<img src="${MEDIA_BASE}posters/${s.id}.jpg"`)
       }
       expect(html).toContain(`>${showcase.styles[0].name[locale].replace('&', '&amp;')}<`)
       expect(html).not.toContain('autoplay')
@@ -56,7 +57,8 @@ describe('wukong-animation landing', () => {
         const badge = s.duration ? `<span class="wa-time">${Math.floor(s.duration / 60)}:${String(s.duration % 60).padStart(2, '0')}</span>` : ''
         if (badge) expect(html).toContain(badge)
       }
-      expect(html).toContain('IntersectionObserver')
+      expect(html).toContain('<dialog class="wa-dialog" id="wa-dialog">')
+      expect(html).toContain('showModal')
       expect(html).toContain('hashchange')
     })
   }

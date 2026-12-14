@@ -5,6 +5,7 @@ export const wukongAnimationLanding = {
   trust: 'Rendered locally · No generation fees · MP4 and CapCut drafts',
   watch: 'Watch the demos',
   all: 'All',
+  dismiss: 'Close',
   github: 'View on GitHub',
   featuresTitle: 'Like a director, from first idea to final cut.',
   features: [

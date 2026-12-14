@@ -75,3 +75,7 @@ Issue：wukongnotnull/waytoai-pro#125
 
 1. 全局规则 `_components.css` 的 `section { padding: var(--section-md) 0 }` 会套用到每个 `.wa-cat` 内层 section（桌面约 85px 上下内边距），叠加 `.wa-cat h3` 上边距后，过滤条与首个分类标题间出现约 130px 空白带。修复：`.wa-cat` 覆盖为 `padding:0`，分类间距改由 `.wa-cat + .wa-cat { margin-top: var(--space-8) }` 承担；`h3` 上边距收到 `space-6`；`.wa-cat`/`.wa-film` 的 `scroll-margin-top` 收窄为 `--wa-chrome + space-4`。
 2. 吸顶状态下点击过滤按钮会滚回 `#showcase` 顶部，露出「02 / SHOWCASE」标题区。修复：`activate(cat, scroll)` 的滚动目标改为过滤后第一个可见 `.wa-cat`，使其正好落在吸顶导航下方；深链（`#cat-*`/`#style-*`）行为不变。
+
+## 修订（2026-12-14，issue：弹窗播放）
+
+卡片点击改为弹窗大图播放：`.wa-frame` 由内嵌 `<video>` 改为 `<a href="mp4">` + `<img loading="lazy">` 封面 + 居中播放按钮（`aria-haspopup="dialog"`）；页面共享一个 `<dialog>`，点击时替换 src/poster、`showModal()` 并自动播放，点遮罩/Esc/关闭按钮退出，关闭时移除 src 停止加载并恢复页面滚动。无 JS 时卡片链接直接打开 mp4 原文件。原生 `loading="lazy"` 取代 IntersectionObserver 海报延迟方案。新增三语 `dismiss` 键。

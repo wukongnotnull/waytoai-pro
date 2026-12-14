@@ -31,10 +31,17 @@ body.wa-landing { --shell: var(--shell-landing); color: var(--text); background:
 .wa-cat h3 { font-size:var(--fs-display-s); margin:var(--space-6) 0 var(--space-5); }
 .wa-grid { display:flex; flex-wrap:wrap; gap:var(--space-5); }
 .wa-film { flex:1 1 20rem; max-width:calc((100% - 2 * var(--space-5)) / 3); margin:0; scroll-margin-top:calc(var(--wa-chrome, 3rem) + var(--space-4)); }
-.wa-frame { position:relative; }
-.wa-film video { display:block; width:100%; aspect-ratio:16 / 9; background:#000; border:1px solid var(--border); }
+.wa-frame { position:relative; display:block; }
+.wa-play { position:absolute; left:50%; top:50%; width:3rem; height:3rem; transform:translate(-50%,-50%); border-radius:50%; background:rgba(0,0,0,.55); pointer-events:none; }
+.wa-play::after { content:''; position:absolute; left:1.2rem; top:50%; transform:translateY(-50%); border-style:solid; border-width:.55rem 0 .55rem .9rem; border-color:transparent transparent transparent #fff; }
+.wa-frame:hover .wa-play { background:rgba(0,0,0,.78); }
+.wa-dialog { position:fixed; inset:0; margin:auto; width:fit-content; height:fit-content; padding:0; border:0; background:#000; max-width:94vw; max-height:94vh; }
+.wa-dialog::backdrop { background:rgba(0,0,0,.78); }
+.wa-dialog video { display:block; width:min(94vw, 150vh); max-width:94vw; max-height:86vh; aspect-ratio:16 / 9; }
+.wa-dialog-close { position:absolute; top:0; right:0; padding:.45rem .7rem; border:0; color:#fff; background:rgba(0,0,0,.55); font-size:1.2rem; line-height:1.2; cursor:pointer; }
+.wa-frame img { display:block; width:100%; aspect-ratio:16 / 9; object-fit:contain; background:#000; border:1px solid var(--border); }
 .wa-time { position:absolute; right:var(--space-2); bottom:var(--space-2); padding:0 var(--space-2); font-family:var(--font-mono); font-size:var(--fs-detail-xs); line-height:1.7; color:#fff; background:rgba(0,0,0,.62); border-radius:2px; pointer-events:none; }
-.wa-film:target video { outline:2px solid var(--accent-strong); outline-offset:2px; }
+.wa-film:target .wa-frame img { outline:2px solid var(--accent-strong); outline-offset:2px; }
 .wa-film figcaption { margin-top:var(--space-2); font-size:var(--fs-detail-s); }
 .wa-film figcaption a { color:var(--text); text-decoration:none; }
 .wa-slug { font-family:var(--font-mono); font-size:var(--fs-detail-xs); color:var(--text-muted); }
@@ -47,7 +54,7 @@ body.wa-landing { --shell: var(--shell-landing); color: var(--text); background:
 .wa-faq details { border-top:1px solid var(--border); padding:var(--space-5) 0; }
 .wa-faq summary { cursor:pointer; font-family:var(--font-sans); font-size:var(--fs-detail-l); }
 .wa-faq details p { font-family:var(--font-serif); color:var(--text-muted); line-height:1.85; margin:var(--space-4) 0 0; }
-.wa-landing a:focus-visible,.wa-faq summary:focus-visible,.wa-film video:focus-visible { outline:2px solid var(--text); outline-offset:5px; }
+.wa-landing a:focus-visible,.wa-faq summary:focus-visible { outline:2px solid var(--text); outline-offset:5px; }
 .wa-close { padding-block:var(--space-9); text-align:center; }
 .wa-close h2 { max-width:21em; margin:0 auto var(--space-5); }
 .wa-close .wa-lead { margin:0 auto; }
