@@ -5,6 +5,7 @@ export const wukongAnimationLanding = {
   trust: '本机渲染 · 无生成费用 · 输出MP4与剪映草稿',
   watch: '看示范片',
   all: '全部',
+  dismiss: '关闭',
   github: '查看GitHub',
   featuresTitle: '像一位导演，陪你从构思做到成片。',
   features: [

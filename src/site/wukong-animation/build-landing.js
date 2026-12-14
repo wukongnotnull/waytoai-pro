@@ -36,8 +36,9 @@ function formatDuration(seconds) {
 
 function card(style, locale) {
   const id = escapeAttr(style.id)
+  const name = e(style.name[locale])
   const time = style.duration ? `<span class="wa-time">${formatDuration(style.duration)}</span>` : ''
-  return `<figure class="wa-film" id="style-${id}"><div class="wa-frame"><video controls preload="none" playsinline poster="${MEDIA_BASE}posters/${id}.jpg" src="${MEDIA_BASE}videos/${id}.mp4"></video>${time}</div><figcaption><a href="#style-${id}">${e(style.name[locale])}</a> <span class="wa-slug">${id}</span></figcaption></figure>`
+  return `<figure class="wa-film" id="style-${id}"><a class="wa-frame" href="${MEDIA_BASE}videos/${id}.mp4" data-poster="${MEDIA_BASE}posters/${id}.jpg" data-title="${escapeAttr(style.name[locale])}" aria-haspopup="dialog"><img src="${MEDIA_BASE}posters/${id}.jpg" alt="${escapeAttr(style.name[locale])}" loading="lazy">${time}<span class="wa-play" aria-hidden="true"></span></a><figcaption><a href="#style-${id}">${name}</a> <span class="wa-slug">${id}</span></figcaption></figure>`
 }
 
 // Category filter with graceful degradation: the chips are real anchors, so
@@ -65,11 +66,21 @@ function fromHash(){
   else if(s){var f=document.getElementById(s[0].slice(1));if(f){var sec=f.closest('.wa-cat');if(sec)activate(sec.id.slice(4));f.scrollIntoView({block:'center'})}}
 }
 fromHash();addEventListener('hashchange',fromHash);
-if('IntersectionObserver' in window){
-  var videos=document.querySelectorAll('.wa-film video[poster]');
-  videos.forEach(function(v){v.setAttribute('data-poster',v.getAttribute('poster'));v.removeAttribute('poster')});
-  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var v=en.target;v.setAttribute('poster',v.getAttribute('data-poster'));io.unobserve(v)}})},{rootMargin:'400px'});
-  videos.forEach(function(v){io.observe(v)});
+var dlg=document.getElementById('wa-dialog'),dv=dlg&&dlg.querySelector('video');
+if(dv){
+  dlg.querySelector('.wa-dialog-close').addEventListener('click',function(){dlg.close()});
+  dv.addEventListener('loadedmetadata',function(){if(dv.videoWidth&&dv.videoHeight){dv.style.aspectRatio=dv.videoWidth+' / '+dv.videoHeight;dv.style.width=dv.videoWidth<dv.videoHeight?'auto':''}});
+  dlg.addEventListener('click',function(ev){if(ev.target===dlg)dlg.close()});
+  dlg.addEventListener('close',function(){dv.pause();dv.removeAttribute('src');dv.load();document.documentElement.style.overflow=''});
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest('a.wa-frame');if(!a)return;
+    ev.preventDefault();
+    dv.setAttribute('src',a.getAttribute('href'));
+    dv.setAttribute('poster',a.getAttribute('data-poster')||'');
+    var t=a.getAttribute('data-title');if(t)dlg.setAttribute('aria-label',t);
+    document.documentElement.style.overflow='hidden';
+    dlg.showModal();var p=dv.play();if(p&&p.catch)p.catch(function(){});
+  });
 }
 })()</script>`
 
@@ -78,6 +89,7 @@ function renderShowcase(t, locale) {
   return `<section class="wa-section ds-shell" id="showcase" aria-labelledby="wa-showcase-title"><p class="wa-eyebrow">02 / SHOWCASE</p><h2 id="wa-showcase-title">${e(t.showcaseTitle.replace('{count}', showcase.styles.length))}</h2><p class="wa-lead">${e(t.showcaseLead)}</p>
       <nav class="wa-cats" aria-label="${escapeAttr(t.watch)}"><a href="#showcase" data-wa-cat="all" class="is-active" aria-current="true">${e(t.all)} <span>${showcase.styles.length}</span></a>${list.map((g) => `<a href="#cat-${escapeAttr(g.cat)}" data-wa-cat="${escapeAttr(g.cat)}">${e(g.name)} <span>${g.items.length}</span></a>`).join('')}</nav>
       ${list.map((g) => `<section class="wa-cat" id="cat-${escapeAttr(g.cat)}" aria-labelledby="wa-cat-${escapeAttr(g.cat)}"><h3 id="wa-cat-${escapeAttr(g.cat)}">${e(g.name)} <span>${g.items.length}</span></h3><div class="wa-grid">${g.items.map((s) => card(s, locale)).join('')}</div></section>`).join('\n      ')}
+      <dialog class="wa-dialog" id="wa-dialog"><video controls playsinline preload="metadata"></video><button class="wa-dialog-close" type="button" aria-label="${escapeAttr(t.dismiss)}">×</button></dialog>
       ${SHOWCASE_SCRIPT}
     </section>`
 }
