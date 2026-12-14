@@ -25,11 +25,12 @@ body.wa-landing { --shell: var(--shell-landing); color: var(--text); background:
 .wa-cats a:hover { text-decoration:underline; text-underline-offset:.3em; }
 .wa-cats a.is-active { color:var(--accent-strong); text-decoration:underline; text-underline-offset:.3em; text-decoration-thickness:2px; }
 .wa-cats span,.wa-cat h3 span { color:var(--text-muted); font-weight:400; }
-.wa-cat { scroll-margin-top:calc(var(--wa-chrome, 3rem) + 3.5rem); }
+.wa-cat { padding:0; scroll-margin-top:calc(var(--wa-chrome, 3rem) + var(--space-4)); }
+.wa-cat + .wa-cat { margin-top:var(--space-8); }
 .wa-cat.is-hidden { display:none; }
-.wa-cat h3 { font-size:var(--fs-display-s); margin:var(--space-8) 0 var(--space-5); }
+.wa-cat h3 { font-size:var(--fs-display-s); margin:var(--space-6) 0 var(--space-5); }
 .wa-grid { display:flex; flex-wrap:wrap; gap:var(--space-5); }
-.wa-film { flex:1 1 20rem; max-width:calc((100% - 2 * var(--space-5)) / 3); margin:0; scroll-margin-top:calc(var(--wa-chrome, 3rem) + 3.5rem); }
+.wa-film { flex:1 1 20rem; max-width:calc((100% - 2 * var(--space-5)) / 3); margin:0; scroll-margin-top:calc(var(--wa-chrome, 3rem) + var(--space-4)); }
 .wa-frame { position:relative; }
 .wa-film video { display:block; width:100%; aspect-ratio:16 / 9; background:#000; border:1px solid var(--border); }
 .wa-time { position:absolute; right:var(--space-2); bottom:var(--space-2); padding:0 var(--space-2); font-family:var(--font-mono); font-size:var(--fs-detail-xs); line-height:1.7; color:#fff; background:rgba(0,0,0,.62); border-radius:2px; pointer-events:none; }

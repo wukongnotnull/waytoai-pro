@@ -68,3 +68,10 @@ Issue：wukongnotnull/waytoai-pro#125
 
 - 搜索框、分类多选、卡片 hover 缩放、竖屏去黑边、首页入口卡片（仍留待后续）。
 - 视频文件名、media 目录、nginx 配置不动。
+
+## 修订（2026-12-14，issue #127）
+
+线上验收反馈两处问题，做以下修正：
+
+1. 全局规则 `_components.css` 的 `section { padding: var(--section-md) 0 }` 会套用到每个 `.wa-cat` 内层 section（桌面约 85px 上下内边距），叠加 `.wa-cat h3` 上边距后，过滤条与首个分类标题间出现约 130px 空白带。修复：`.wa-cat` 覆盖为 `padding:0`，分类间距改由 `.wa-cat + .wa-cat { margin-top: var(--space-8) }` 承担；`h3` 上边距收到 `space-6`；`.wa-cat`/`.wa-film` 的 `scroll-margin-top` 收窄为 `--wa-chrome + space-4`。
+2. 吸顶状态下点击过滤按钮会滚回 `#showcase` 顶部，露出「02 / SHOWCASE」标题区。修复：`activate(cat, scroll)` 的滚动目标改为过滤后第一个可见 `.wa-cat`，使其正好落在吸顶导航下方；深链（`#cat-*`/`#style-*`）行为不变。
